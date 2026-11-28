@@ -33,8 +33,9 @@ from pathlib import Path
 import yaml
 
 SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
-#: a family name that may be looked up as a schema file or a registry entry
-_FILE_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+#: a family name that may be looked up as a schema file (a registry entry
+#: may be named anything)
+_FILE_NAME = re.compile(r"[a-z0-9][a-z0-9-]*")
 SECTIONS = ("family", "params", "tables", "selectors")
 #: documentation keys a closed params object still takes
 DOC_KEYS = ("notes", "sheets")
@@ -77,12 +78,13 @@ def _schemas_dir() -> Path:
     return Path(str(files("bimforge.author.families") / "schemas"))
 
 
-def _check_doc(doc, name: str, where: str) -> dict:
+def _check_doc(doc, name: str, where: str,
+               require_family: bool = False) -> dict:
     """A family's schema sections (a file's, or a PARAMS_SCHEMA), checked
     for their own shape; `where` names the source in the error."""
     if not isinstance(doc, dict):
         raise ValueError(f"{where}: family {name!r}: not a mapping")
-    if "family" in doc and doc["family"] != name:
+    if ("family" in doc or require_family) and doc.get("family") != name:
         raise ValueError(f"{where}: names family "
                          f"{doc.get('family')!r}, not {name!r}")
     unknown = set(doc) - set(SECTIONS)
@@ -99,17 +101,19 @@ def _check_doc(doc, name: str, where: str) -> dict:
 def _read_schema_file(path: Path) -> dict:
     """A family schema file, checked for its own shape."""
     doc = yaml.safe_load(Path(path).read_text("utf-8")) or {}
-    return _check_doc(doc, Path(path).stem, Path(path).name)
+    return _check_doc(doc, Path(path).stem, Path(path).name,
+                      require_family=True)
 
 
 def _schema_doc(name: str, family_paths=()) -> dict | None:
     """The schema file of family `name`, or its builder's PARAMS_SCHEMA,
     or None (undeclared)."""
-    if not isinstance(name, str) or not _FILE_NAME.match(name):
+    if not isinstance(name, str):
         return None
-    path = _schemas_dir() / f"{name}.yaml"
-    if path.is_file():
-        return _read_schema_file(path)
+    if _FILE_NAME.fullmatch(name):
+        path = _schemas_dir() / f"{name}.yaml"
+        if path.is_file():
+            return _read_schema_file(path)
     if family_paths is None:
         return None
     from bimforge.author.families import registry
@@ -123,6 +127,16 @@ def _schema_doc(name: str, family_paths=()) -> dict | None:
         doc = getattr(sys.modules.get(builder.__module__), "PARAMS_SCHEMA",
                       None)
     return _check_doc(doc, name, "PARAMS_SCHEMA") if doc else None
+
+
+def _is_family(name: str, family_paths=()) -> bool:
+    """Whether the registry has a family `name`."""
+    from bimforge.author.families import registry
+    try:
+        registry.get(name, family_paths)
+    except KeyError:
+        return False
+    return True
 
 
 def declared_families() -> set[str]:
@@ -198,7 +212,7 @@ def _top_level() -> dict:
                                         "the spec"},
             "outputs": {"type": "object", "additionalProperties": False,
                         "minProperties": 1, "properties": outputs},
-            "project": {"type": "object",
+            "project": {"type": "object", "additionalProperties": False,
                         "description": "bimforge.author.project."
                                        "ProjectContext.from_spec",
                         "properties": {
@@ -208,11 +222,18 @@ def _top_level() -> dict:
                                      "maxItems": 3,
                                      "items": {"type": "number"}},
                             "guid_ns": {"type": "string"},
-                            # the schemas ProjectContext.schema takes (project.py has
-                            # no constant for them)
+                            # the schemas ProjectContext.schema takes
+                            # (project.py has no constant for them)
                             "schema": {"enum": ["IFC4X3_ADD2", "IFC4"]},
                             "facility": {"type": "object"},
                             "alignments": {"type": "string"},
+                            "crs_desc": {"type": "string"},
+                            "geodetic_datum": {"type": "string"},
+                            "long_name": {"type": "string"},
+                            "site_name": {"type": "string"},
+                            "site_desc": {"type": "string"},
+                            "unit": {"enum": ["us-survey-ft", "ft"]},
+                            "allow_zero_origin": {"type": "boolean"},
                             "vertical_datum": {"type": "string"}}},
             "ifc": {"type": "object", "additionalProperties": False,
                     "properties": {"sweeps": {"enum": list(SWEEP_MODES)}}},
@@ -309,7 +330,15 @@ def _require_jsonschema():
     return jsonschema
 
 
-def _static(doc: dict, family_paths) -> list[Problem]:
+def _path_key(e) -> list:
+    """Sort key for a jsonschema error: its path, list indices numeric."""
+    return [(isinstance(x, int), x if isinstance(x, int) else 0, str(x))
+            for x in e.absolute_path]
+
+
+def _static(doc: object, family_paths) -> list[Problem]:
+    """The spec against the static schema: its problems, a notice for a
+    known family with no schema, a failure for an unknown family."""
     jsonschema = _require_jsonschema()
     name = doc.get("family") if isinstance(doc, dict) else None
     declared = isinstance(name, str) and _schema_doc(name, family_paths)
@@ -317,13 +346,17 @@ def _static(doc: dict, family_paths) -> list[Problem]:
                          {name: declared} if declared else None)
     validator = jsonschema.Draft202012Validator(schema)
     out = [Problem(_spec_path(e.absolute_path), e.message)
-           for e in sorted(validator.iter_errors(doc),
-                           key=lambda e: [(isinstance(x, int), x if isinstance(x, int)
-                                         else 0, str(x))
-                                        for x in e.absolute_path])]
+           for e in sorted(validator.iter_errors(doc), key=_path_key)]
     if isinstance(name, str) and not declared:
-        out.append(Problem("family", f"{name!r} declares no schema: its "
-                                     f"params are not checked", "notice"))
+        if _is_family(name, family_paths):
+            out.append(Problem("family", f"{name!r} declares no schema: "
+                                         f"its params are not checked",
+                               "notice"))
+        else:
+            from bimforge.author.families import registry
+            known = sorted(registry.available(family_paths))
+            out.append(Problem("family", f"unknown family {name!r} "
+                                         f"(available: {known})"))
     return out
 
 

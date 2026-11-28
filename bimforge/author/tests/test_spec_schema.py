@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import shutil
+import sys
+import types
 from importlib.resources import files
 from pathlib import Path
 
@@ -155,9 +157,8 @@ def test_a_spatial_part_may_be_a_mapping_with_a_parent(tmp_path):
 
 
 def _third_party(monkeypatch, name="third-party"):
-    import sys
-    import types
     from bimforge.author.families import registry
+    real = registry.get
     mod = types.ModuleType("fake_family_mod")
     mod.PARAMS_SCHEMA = {"params": {
         "type": "object", "properties": {"n": {"type": "integer"}}}}
@@ -166,7 +167,8 @@ def _third_party(monkeypatch, name="third-party"):
     def build(params, ctx):
         raise NotImplementedError
     build.__module__ = "fake_family_mod"
-    monkeypatch.setattr(registry, "get", lambda n, fp=(): build)
+    monkeypatch.setattr(registry, "get", lambda n, fp=(): (
+        build if n == name else real(n, fp)))
     return name
 
 
@@ -179,7 +181,6 @@ def test_a_third_party_params_schema_is_checked_by_default(tmp_path,
 
 def test_a_bad_params_schema_names_its_family(monkeypatch):
     _third_party(monkeypatch)
-    import sys
     sys.modules["fake_family_mod"].PARAMS_SCHEMA = {"params": 3}
     with pytest.raises(ValueError, match="third-party"):
         ss._schema_doc("third-party", ())
@@ -199,3 +200,35 @@ def test_list_indices_sort_numerically(tmp_path):
     paths = [p.path for p in ss.check_spec(path)]
     assert paths.index("spatial_parts[2].part") < paths.index(
         "spatial_parts[10].part")
+
+
+def test_a_misspelt_family_fails(tmp_path):
+    probs = ss.check_spec(_spec_with(tmp_path, family="demo-bx"))
+    assert [(p.path, p.layer) for p in probs] == [("family", "schema")]
+    assert "unknown family 'demo-bx'" in probs[0].message
+    assert "demo-box" in probs[0].message
+
+
+def test_a_third_party_name_need_not_be_a_file_name(tmp_path, monkeypatch):
+    name = _third_party(monkeypatch, "my_wall")
+    path = _spec_with(tmp_path, family=name, params={"n": "x"})
+    assert [p.path for p in ss.check_spec(path)] == ["params.n"]
+
+
+def test_a_name_with_a_trailing_newline_is_no_file_name():
+    assert ss._schema_doc("demo-box\n", None) is None
+
+
+def test_a_schema_file_must_carry_family(tmp_path):
+    bad = tmp_path / "demo-box.yaml"
+    bad.write_text("params: {type: object}\n", "utf-8")
+    with pytest.raises(ValueError, match="names family None"):
+        ss._read_schema_file(bad)
+
+
+def test_the_project_block_is_closed(tmp_path):
+    ok = {"name": "x", "guid_ns": "00000000-0000-0000-0000-000000000001",
+          "allow_zero_origin": True, "unit": "ft", "site_name": "s"}
+    assert ss.check_spec(_spec_with(tmp_path, project=ok)) == []
+    bad = dict(ok, guid_nz="x")
+    assert ss.failing(ss.check_spec(_spec_with(tmp_path, project=bad)))
