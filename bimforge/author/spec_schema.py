@@ -25,6 +25,7 @@ an agent that wants them).
 from __future__ import annotations
 
 import copy
+import re
 from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
@@ -32,6 +33,8 @@ from pathlib import Path
 import yaml
 
 SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
+#: a family name that may be looked up as a schema file or a registry entry
+_FILE_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SECTIONS = ("family", "params", "tables", "selectors")
 #: documentation keys a closed params object still takes
 DOC_KEYS = ("notes", "sheets")
@@ -50,6 +53,19 @@ SHARED_DEFS = {
         "type": "string", "minLength": 1,
         "description": "the project's own tables, relative to the spec, "
                        "merged over the packaged ones"},
+    "spatial_part": {
+        "description": "a spatial part: its name, or {name, ...} "
+                       "(bimforge.author.spatial.parse_part)",
+        "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"type": "object", "required": ["name"],
+             "additionalProperties": False,
+             "properties": {
+                 "name": {"type": "string", "minLength": 1},
+                 "predefined_type": {"type": "string"},
+                 "usage_type": {"type": "string"},
+                 "family_class": {"type": "string"},
+                 "parent": {"$ref": "#/$defs/spatial_part"}}}]},
     "line": {
         "type": "object",
         "description": "an alignment or profile: inline, or {ref: NAME} "
@@ -61,26 +77,36 @@ def _schemas_dir() -> Path:
     return Path(str(files("bimforge.author.families") / "schemas"))
 
 
-def _read_schema_file(path: Path) -> dict:
-    """A family schema file, checked for its own shape."""
-    doc = yaml.safe_load(Path(path).read_text("utf-8")) or {}
-    name = Path(path).stem
-    if doc.get("family") != name:
-        raise ValueError(f"{Path(path).name}: names family "
+def _check_doc(doc, name: str, where: str) -> dict:
+    """A family's schema sections (a file's, or a PARAMS_SCHEMA), checked
+    for their own shape; `where` names the source in the error."""
+    if not isinstance(doc, dict):
+        raise ValueError(f"{where}: family {name!r}: not a mapping")
+    if "family" in doc and doc["family"] != name:
+        raise ValueError(f"{where}: names family "
                          f"{doc.get('family')!r}, not {name!r}")
     unknown = set(doc) - set(SECTIONS)
     if unknown:
-        raise ValueError(f"{Path(path).name}: unknown sections "
-                         f"{sorted(unknown)}; a schema file has "
+        raise ValueError(f"{where}: family {name!r}: unknown sections "
+                         f"{sorted(unknown)}; a schema has "
                          f"{', '.join(SECTIONS)}")
     if not isinstance(doc.get("params"), dict):
-        raise ValueError(f"{Path(path).name}: params must be a JSON Schema")
-    return doc
+        raise ValueError(f"{where}: family {name!r}: params must be a "
+                         f"JSON Schema")
+    return dict(doc, family=name)
+
+
+def _read_schema_file(path: Path) -> dict:
+    """A family schema file, checked for its own shape."""
+    doc = yaml.safe_load(Path(path).read_text("utf-8")) or {}
+    return _check_doc(doc, Path(path).stem, Path(path).name)
 
 
 def _schema_doc(name: str, family_paths=()) -> dict | None:
     """The schema file of family `name`, or its builder's PARAMS_SCHEMA,
     or None (undeclared)."""
+    if not isinstance(name, str) or not _FILE_NAME.match(name):
+        return None
     path = _schemas_dir() / f"{name}.yaml"
     if path.is_file():
         return _read_schema_file(path)
@@ -96,7 +122,7 @@ def _schema_doc(name: str, family_paths=()) -> dict | None:
         import sys
         doc = getattr(sys.modules.get(builder.__module__), "PARAMS_SCHEMA",
                       None)
-    return dict(doc, family=name) if doc else None
+    return _check_doc(doc, name, "PARAMS_SCHEMA") if doc else None
 
 
 def declared_families() -> set[str]:
@@ -104,7 +130,13 @@ def declared_families() -> set[str]:
     return {p.stem for p in _schemas_dir().glob("*.yaml")}
 
 
+def escape_pointer(name: str) -> str:
+    """A name as one JSON Pointer token (RFC 6901)."""
+    return name.replace("~", "~0").replace("/", "~1")
+
+
 def _standalone(schema: dict) -> dict:
+    """A params schema made self-contained: the shared definitions added."""
     out = copy.deepcopy(schema)
     out.setdefault("$schema", SCHEMA_DIALECT)
     out["$defs"] = copy.deepcopy(SHARED_DEFS)
@@ -176,6 +208,8 @@ def _top_level() -> dict:
                                      "maxItems": 3,
                                      "items": {"type": "number"}},
                             "guid_ns": {"type": "string"},
+                            # the schemas ProjectContext.schema takes (project.py has
+                            # no constant for them)
                             "schema": {"enum": ["IFC4X3_ADD2", "IFC4"]},
                             "facility": {"type": "object"},
                             "alignments": {"type": "string"},
@@ -184,8 +218,13 @@ def _top_level() -> dict:
                     "properties": {"sweeps": {"enum": list(SWEEP_MODES)}}},
             "spatial_parts": {"type": "array", "items": {
                 "type": "object", "required": ["match", "part"],
-                "properties": {"match": {"type": "string"},
-                               "part": {"type": "string"}}}},
+                "additionalProperties": False,
+                "properties": {
+                    "match": {"type": "string", "minLength": 1},
+                    "ifc_class": {"type": "string"},
+                    "part": {"$ref": "#/$defs/spatial_part"}}}},
+            # the gate enums are lower case only: load_spec lowercases, the
+            # schema is deliberately stricter
             "gate": {"type": "object", "additionalProperties": False,
                      "properties": {
                          "solid_bodies": {"enum": list(SOLID_BODY_MODES)},
@@ -209,9 +248,11 @@ def _top_level() -> dict:
     }
 
 
-def spec_schema(families=None) -> dict:
+def spec_schema(families=None, extra=None) -> dict:
     """The whole-spec schema: the top-level keys, and each declared
-    family's params (`families`: names; default every shipped schema)."""
+    family's params (`families`: names; default every shipped schema;
+    `extra`: {name: schema doc} for families with no shipped file)."""
+    extra = extra or {}
     names = sorted(declared_families() if families is None else families)
     out = {"$schema": SCHEMA_DIALECT,
            "$id": "https://bimforge.dev/spec.schema.json",
@@ -220,7 +261,7 @@ def spec_schema(families=None) -> dict:
            "$defs": copy.deepcopy(SHARED_DEFS),
            "allOf": []}
     for name in names:
-        doc = _schema_doc(name, None)
+        doc = extra.get(name) or _schema_doc(name, None)
         if doc is None:
             continue
         out["$defs"][f"params/{name}"] = copy.deepcopy(doc["params"])
@@ -228,7 +269,7 @@ def spec_schema(families=None) -> dict:
             "if": {"properties": {"family": {"const": name}},
                    "required": ["family"]},
             "then": {"properties": {"params": {
-                "$ref": f"#/$defs/params~1{name}"}}}})
+                "$ref": f"#/$defs/params~1{escape_pointer(name)}"}}}})
     return out
 
 
@@ -246,6 +287,7 @@ class Problem:
 
 
 def failing(problems) -> list[Problem]:
+    """The problems that fail a spec (every one but the notices)."""
     return [p for p in problems if p.layer != "notice"]
 
 
@@ -271,19 +313,14 @@ def _static(doc: dict, family_paths) -> list[Problem]:
     jsonschema = _require_jsonschema()
     name = doc.get("family") if isinstance(doc, dict) else None
     declared = isinstance(name, str) and _schema_doc(name, family_paths)
-    families = [name] if declared else []
-    schema = spec_schema(families)
-    if declared and family_paths and name not in declared_families():
-        # a third-party PARAMS_SCHEMA: embed it as the shipped ones are
-        schema["$defs"][f"params/{name}"] = copy.deepcopy(declared["params"])
-        schema["allOf"] = [{
-            "if": {"properties": {"family": {"const": name}}},
-            "then": {"properties": {"params": {
-                "$ref": f"#/$defs/params~1{name}"}}}}]
+    schema = spec_schema([name] if declared else [],
+                         {name: declared} if declared else None)
     validator = jsonschema.Draft202012Validator(schema)
     out = [Problem(_spec_path(e.absolute_path), e.message)
            for e in sorted(validator.iter_errors(doc),
-                           key=lambda e: list(map(str, e.absolute_path)))]
+                           key=lambda e: [(isinstance(x, int), x if isinstance(x, int)
+                                         else 0, str(x))
+                                        for x in e.absolute_path])]
     if isinstance(name, str) and not declared:
         out.append(Problem("family", f"{name!r} declares no schema: its "
                                      f"params are not checked", "notice"))

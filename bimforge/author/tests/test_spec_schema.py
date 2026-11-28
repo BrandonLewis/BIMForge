@@ -122,3 +122,80 @@ def test_an_undeclared_family_is_a_notice_not_a_problem(tmp_path,
     probs = ss.check_spec(_demo_spec(tmp_path))
     assert [(p.layer, p.path) for p in probs] == [("notice", "family")]
     assert not ss.failing(probs)
+
+
+_REPO_SPECS = sorted(
+    list(EXAMPLES.glob("*.spec.yaml"))
+    + list((Path(str(files("bimforge.bim"))) / "tests" / "conformance_specs")
+           .glob("*.spec.yaml")), key=lambda p: p.name)
+
+
+@pytest.mark.parametrize("spec", _REPO_SPECS, ids=lambda p: p.name)
+def test_every_shipped_spec_passes_outside_params(spec):
+    bad = [p for p in ss.failing(ss.check_spec(spec))
+           if not p.path.startswith("params")]
+    assert bad == []
+
+
+def _spec_with(tmp_path, **top):
+    path = _demo_spec(tmp_path)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc.update(top)
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+def test_a_spatial_part_may_be_a_mapping_with_a_parent(tmp_path):
+    rules = [{"match": "^F", "ifc_class": "IfcFooting",
+              "part": {"name": "A", "usage_type": "LONGITUDINAL",
+                       "parent": {"name": "B"}}}]
+    assert ss.check_spec(_spec_with(tmp_path, spatial_parts=rules)) == []
+    bad = [{"match": "^F", "part": {"nme": "A"}}]
+    assert ss.failing(ss.check_spec(_spec_with(tmp_path, spatial_parts=bad)))
+
+
+def _third_party(monkeypatch, name="third-party"):
+    import sys
+    import types
+    from bimforge.author.families import registry
+    mod = types.ModuleType("fake_family_mod")
+    mod.PARAMS_SCHEMA = {"params": {
+        "type": "object", "properties": {"n": {"type": "integer"}}}}
+    monkeypatch.setitem(sys.modules, "fake_family_mod", mod)
+
+    def build(params, ctx):
+        raise NotImplementedError
+    build.__module__ = "fake_family_mod"
+    monkeypatch.setattr(registry, "get", lambda n, fp=(): build)
+    return name
+
+
+def test_a_third_party_params_schema_is_checked_by_default(tmp_path,
+                                                           monkeypatch):
+    name = _third_party(monkeypatch)
+    path = _spec_with(tmp_path, family=name, params={"n": "x"})
+    assert [p.path for p in ss.check_spec(path)] == ["params.n"]
+
+
+def test_a_bad_params_schema_names_its_family(monkeypatch):
+    _third_party(monkeypatch)
+    import sys
+    sys.modules["fake_family_mod"].PARAMS_SCHEMA = {"params": 3}
+    with pytest.raises(ValueError, match="third-party"):
+        ss._schema_doc("third-party", ())
+
+
+def test_a_family_name_cannot_reach_a_file_or_break_a_pointer(tmp_path):
+    assert ss._schema_doc("../schemas/demo-box", ()) is None
+    probs = ss.check_spec(_spec_with(tmp_path, family="../schemas/demo-box"))
+    assert all(isinstance(p, ss.Problem) for p in probs)
+    assert ss.escape_pointer("a/b~c") == "a~1b~0c"
+
+
+def test_list_indices_sort_numerically(tmp_path):
+    path = _spec_with(tmp_path, spatial_parts=[
+        {"match": "x", "part": "p"} if i not in (2, 10) else
+        {"match": "x", "part": 5} for i in range(12)])
+    paths = [p.path for p in ss.check_spec(path)]
+    assert paths.index("spatial_parts[2].part") < paths.index(
+        "spatial_parts[10].part")
