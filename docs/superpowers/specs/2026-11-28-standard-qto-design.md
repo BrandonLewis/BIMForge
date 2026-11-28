@@ -27,7 +27,11 @@ What goes in it is decided by one reviewed table, `bimforge/author/standard_qto.
 | `Qto_WallBaseQuantities` | Length, GrossVolume, GrossWeight; GrossArea as `GrossFootPrintArea` (IFC4X3) / `GrossFootprintArea` (IFC4) |
 | `Qto_FootingBaseQuantities` | Length, CrossSectionArea, GrossVolume, GrossWeight |
 | `Qto_SlabBaseQuantities` | GrossArea, Perimeter, GrossVolume, GrossWeight; dxf2bim's declared thickness as Width |
-| `Qto_BeamBaseQuantities`, `Qto_ColumnBaseQuantities`, `Qto_MemberBaseQuantities`, `Qto_PileBaseQuantities` | Length, CrossSectionArea, GrossVolume, GrossWeight |
+| `Qto_BeamBaseQuantities`, `Qto_PileBaseQuantities` | Length, CrossSectionArea, GrossVolume, GrossWeight |
+| `Qto_ColumnBaseQuantities`, `Qto_MemberBaseQuantities` | CrossSectionArea, GrossVolume, GrossWeight (BIMForge's Length on these is the footprint's long side, not the member's length) |
+| `Qto_PlateBaseQuantities` | GrossVolume, GrossWeight |
+| `Qto_PipeSegmentBaseQuantities` | Length, GrossWeight |
+| `Qto_CoveringBaseQuantities` | GrossArea (dxf2bim) |
 | `Qto_ReinforcingElementBaseQuantities` | Count, Length; GrossWeight as Weight |
 | `Qto_RailingBaseQuantities` | Length |
 | `Qto_CourseBaseQuantities`, `Qto_EarthworksCutBaseQuantities`, `Qto_EarthworksFillBaseQuantities` | as the road corridor writes them today (#118) |
@@ -52,7 +56,7 @@ Everything the standard set does not take, including:
 - Any name the class's set lacks or that the table leaves out.
 - Every quantity of a class with no standard set. These are IfcGeographicElement, IfcDiscreteAccessory, IfcMechanicalFastener, IfcElementAssembly, IfcEarthworksElement, IfcBearing, IfcBuildingElementProxy, and the IFC4X3-only classes on IFC4.
 
-Each quantity is stated once, in one of the two sets, never both. The values and units are those `base_quantities` computes today; nothing is recomputed. The name ends in `BaseQuantities`, so `takeoff.ids`' set pattern matches it unchanged; QTY001 checks only sets named `Qto_`.
+Each quantity is stated once, in one of the two sets, never both. The one exception is a family's standard value with the same name as one of BIMForge's, such as a prismatic wall's thickness as the standard Width. That value must agree with BIMForge's measured one, or the build fails. The values and units are those `base_quantities` computes today; nothing is recomputed. The name ends in `BaseQuantities`, so `takeoff.ids`' set pattern matches it unchanged; QTY001 checks only sets named `Qto_`.
 
 ### Formulas
 
@@ -60,7 +64,7 @@ The M.3 formula stays on GrossVolume, wherever the table puts it, with the same 
 
 ### The overlap release
 
-The first release writes `Qto_BaseQuantities` as well, exactly as today, with a CHANGELOG deprecation naming the release that drops it. Cost items (`estimate5d`, `IfcCostItem.CostQuantities`) reference the new sets' quantity instances only (each quantity is in exactly one of them), from the overlap release on, on every item of a schedule: never the old set's, never a mix. So no cost item points at a quantity the next release drops (ProjectCommand apportions a cost item's value through those references). `dxf2bim`'s `Qto_TakeoffBaseQuantities` is handled the same way: its quantities go to the standard set or `BIMForge_BaseQuantities` by the same table, and the old set is written through the overlap. QTY001 stays in the baseline through the overlap and leaves it in the release that drops the old sets (that release's PR removes it and C.14 records it).
+The first release writes `Qto_BaseQuantities` as well, exactly as today, with a CHANGELOG deprecation naming the release that drops it. Cost items (`estimate5d`, `IfcCostItem.CostQuantities`) reference the new sets' quantity instances only (each quantity is in exactly one of them), from the overlap release on, on every item of a schedule: never the old set's, never a mix. So no cost item points at a quantity the next release drops (ProjectCommand apportions a cost item's value through those references). dxf2bim already writes a slab's and a wall's quantities under the standard set's name, so those two have no old set to keep. The measures dxf2bim knows to have the standard meaning stay in the standard set: an area slab's thickness as Width, and a linear wall's Width and Height. An area-drawn wall's Width and Perimeter move to `BIMForge_BaseQuantities`, and its GrossArea becomes the footprint area. `dxf2bim`'s `Qto_TakeoffBaseQuantities` is handled the same way: its quantities go to the standard set or `BIMForge_BaseQuantities` by the same table, and the old set is written through the overlap. QTY001 stays in the baseline through the overlap and leaves it in the release that drops the old sets (that release's PR removes it and C.14 records it).
 
 Through the overlap a reader that adds up every quantity on an element, across all its sets, counts each one twice; a reader that reads one named quantity from one set, or set by set, does not. Accepted on 2026-11-28: the overlap is the default, and if a reader reports it, the old set becomes opt-in (`est-bim build --legacy-qto`) instead.
 
