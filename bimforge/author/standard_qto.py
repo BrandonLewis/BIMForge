@@ -328,3 +328,95 @@ def write_set(f, product, name: str, rows):
         quantities.append(q)
     qto.Quantities = tuple(quantities)
     return qto
+
+
+def moves() -> dict:
+    """Where each quantity of the old generic sets is stated now: per
+    schema and written class, {'Qto_BaseQuantities.X': 'Set.Name'} and the
+    same for Qto_TakeoffBaseQuantities, for every name BIMForge writes. The
+    shipped bimforge/bim/contract/qto_moves.json is this."""
+    out = {}
+    for key in SCHEMAS:
+        by_class = {}
+        for cls in WRITTEN_CLASSES:
+            if not schema_has(key, cls):
+                continue
+            pairs = {}
+            for name, ent in BIMFORGE_NAMES.items():
+                ((set_name, ((_e, new, _v, _f),)),) = place(
+                    key, cls, [(ent, name, 1.0)]).items()
+                for old in LEGACY_SETS:
+                    pairs[f"{old}.{name}"] = f"{set_name}.{new}"
+            by_class[cls] = pairs
+        out[key] = by_class
+    return {"format": MOVES_FORMAT,
+            "generated_by": "python -m bimforge.author.standard_qto",
+            "moves": out}
+
+
+@lru_cache(maxsize=None)
+def _shipped() -> dict:
+    from importlib.resources import files
+    return json.loads((files("bimforge.bim") / "contract" / "qto_moves.json")
+                      .read_text("utf-8"))
+
+
+def moved(schema: str, ifc_class: str, old: str) -> str | None:
+    """Where `old` ('Qto_BaseQuantities.Height') on an element written as
+    `ifc_class` is stated now ('BIMForge_BaseQuantities.Height'), by the
+    shipped moves file; None for a name, class or schema it does not cover."""
+    return (_shipped()["moves"].get(schema_key(schema) or "", {})
+            .get(ifc_class, {}).get(old))
+
+
+def moves_table() -> str:
+    """The moves as the release notes print them: per class, what goes to
+    its standard set (IFC4X3, and IFC4 where it differs); the rest goes to
+    BIMForge_BaseQuantities under its own name."""
+    data = moves()["moves"]
+
+    def into(key: str, cls: str) -> str | None:
+        pairs = data.get(key, {}).get(cls)
+        if pairs is None:
+            return None
+        got = sorted({(old.split(".", 1)[1], new) for old, new in pairs.items()
+                      if not new.startswith(BIMFORGE_SET + ".")})
+        if not got:
+            return "none"
+        set_name = got[0][1].split(".", 1)[0]
+        names = [o if n.split(".", 1)[1] == o else
+                 f"{o} as {n.split('.', 1)[1]}" for o, n in got]
+        return f"`{set_name}`: " + ", ".join(names)
+
+    lines = ["| Class | To its standard set (IFC4X3) | IFC4 |",
+             "|---|---|---|"]
+    for cls in WRITTEN_CLASSES:
+        x3, i4 = into("IFC4X3", cls), into("IFC4", cls)
+        if i4 is None:
+            i4 = "not in IFC4: written as IfcBuildingElementProxy"
+        elif i4 == x3:
+            i4 = "the same"
+        lines.append(f"| {cls} | {x3} | {i4} |")
+    lines += ["", "Every other quantity of `Qto_BaseQuantities` and "
+              "`Qto_TakeoffBaseQuantities` goes to `BIMForge_BaseQuantities` "
+              "under its own name."]
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv == ["--table"]:
+        print(moves_table())
+        return 0
+    if argv:
+        print("usage: python -m bimforge.author.standard_qto [--table]",
+              file=sys.stderr)
+        return 2
+    MOVES_PATH.write_text(json.dumps(moves(), indent=1, sort_keys=True)
+                          + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {MOVES_PATH.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

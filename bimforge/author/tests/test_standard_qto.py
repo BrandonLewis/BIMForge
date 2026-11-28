@@ -265,3 +265,62 @@ def test_write_set_refuses_an_empty_set():
     wall = ifcopenshell.api.root.create_entity(f, ifc_class="IfcWall")
     with pytest.raises(ValueError, match="at least one"):
         sq.write_set(f, wall, sq.BIMFORGE_SET, [])
+
+
+def test_the_shipped_moves_file_is_the_tables():
+    import json
+    from importlib.resources import files
+    shipped = json.loads((files("bimforge.bim") / "contract"
+                          / "qto_moves.json").read_text("utf-8"))
+    assert shipped == sq.moves(), (
+        "regenerate it: python -m bimforge.author.standard_qto")
+
+
+def test_a_walls_moves_follow_the_table():
+    w = sq.moves()["moves"]["IFC4X3"]["IfcWall"]
+    assert w["Qto_BaseQuantities.GrossVolume"] == \
+        "Qto_WallBaseQuantities.GrossVolume"
+    assert w["Qto_BaseQuantities.Count"] == "BIMForge_BaseQuantities.Count"
+    # the volume-equivalent Height is not the standard set's Height
+    assert w["Qto_BaseQuantities.Height"] == "BIMForge_BaseQuantities.Height"
+    assert w["Qto_BaseQuantities.Width"] == "BIMForge_BaseQuantities.Width"
+    assert w["Qto_BaseQuantities.GrossArea"] == \
+        "Qto_WallBaseQuantities.GrossFootPrintArea"
+    assert w["Qto_TakeoffBaseQuantities.GrossVolume"] == \
+        "Qto_WallBaseQuantities.GrossVolume"
+    assert sq.moves()["moves"]["IFC4"]["IfcWall"][
+        "Qto_BaseQuantities.GrossArea"] == \
+        "Qto_WallBaseQuantities.GrossFootprintArea"
+
+
+def test_every_quantity_of_every_class_has_a_move():
+    for schema, by_class in sq.moves()["moves"].items():
+        for cls, pairs in by_class.items():
+            assert set(pairs) == {f"{old}.{n}" for old in sq.LEGACY_SETS
+                                  for n in sq.BIMFORGE_NAMES}, (schema, cls)
+
+
+def test_moved_reads_the_shipped_file():
+    assert sq.moved("IFC4X3_ADD2", "IfcWall", "Qto_BaseQuantities.Height") \
+        == "BIMForge_BaseQuantities.Height"
+    assert sq.moved("IFC4", "IfcCourse", "Qto_BaseQuantities.Length") is None
+    assert sq.moved("IFC4", "IfcBuildingElementProxy",
+                    "Qto_BaseQuantities.Length") == \
+        "BIMForge_BaseQuantities.Length"
+    assert sq.moved("IFC4X3", "IfcWall", "Qto_WallBaseQuantities.Length") \
+        is None
+
+
+def test_the_release_notes_table_lists_every_class():
+    table = sq.moves_table()
+    for cls in sq.WRITTEN_CLASSES:
+        assert f"| {cls} |" in table
+
+
+def test_the_moves_file_ships_as_package_data():
+    import tomllib
+    from pathlib import Path
+    doc = tomllib.loads((Path(__file__).resolve().parents[3]
+                         / "pyproject.toml").read_text("utf-8"))
+    assert "contract/*.json" in \
+        doc["tool"]["setuptools"]["package-data"]["bimforge.bim"]
