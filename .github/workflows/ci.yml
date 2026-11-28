@@ -97,14 +97,45 @@ jobs:
     # propositions, industry practice) on every kind of IFC bimforge writes,
     # gated by scripts/bsi_baseline.yaml (#94). The rules are a behave suite
     # with their own pins, so they get their own venv; the commit is pinned
-    # here so a new rule lands as a deliberate bump, not a red main.
+    # in bimforge/bim/contract/bsi_rules.yaml (which ships, so est-bim
+    # validate names it too) so a new rule lands as a deliberate bump, not a
+    # red main.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: The pinned rule set (bimforge/bim/contract/bsi_rules.yaml)
+        id: pin
+        env:
+          # a fork's PR names its own pin, and the job installs and runs
+          # what the pin checks out: a fork is held to the base branch's pin
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          PIN=bimforge/bim/contract/bsi_rules.yaml
+          if [ "$FORK" = true ]; then
+            git fetch -q --depth=1 origin "$BASE_SHA"
+            git show "$BASE_SHA:$PIN" > "$RUNNER_TEMP/bsi_rules.yaml"
+            PIN="$RUNNER_TEMP/bsi_rules.yaml"
+          fi
+          # flat `key: value` lines, read without PyYAML (the runner's
+          # system Python, before setup-python, may not have it)
+          PIN="$PIN" python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import os, re
+          pin = {}
+          for line in open(os.environ["PIN"]):
+              key, sep, value = line.split("#")[0].partition(":")
+              if sep:
+                  pin[key.strip()] = value.strip()
+          # an owner/name and a full commit, nothing else
+          assert re.fullmatch(r"[\w.-]+/[\w.-]+", pin["repository"]), pin
+          assert re.fullmatch(r"[0-9a-f]{40}", pin["ref"]), pin
+          print(f"repository={pin['repository']}")
+          print(f"ref={pin['ref']}")
+          EOF
       - uses: actions/checkout@v5
         with:
-          repository: buildingSMART/ifc-gherkin-rules
-          ref: 893f8275049b8960c3ce0c7379b4b57aefeaa8f9
+          repository: ${{ steps.pin.outputs.repository }}
+          ref: ${{ steps.pin.outputs.ref }}
           path: ifc-gherkin-rules
           submodules: true
       - uses: actions/setup-python@v6
@@ -117,7 +148,10 @@ jobs:
       - name: Install bimforge, and the rules in their own venv
         run: |
           python -m pip install -U pip
-          pip install -e '.[all]' pytest
+          # ids and terrain: the conformance suite holds every file to
+          # est-bim validate's checks (ifctester) and builds the terrain
+          # variant; without them it skips and writes nothing to check
+          pip install -e '.[all,terrain,ids]' pytest
           python -m venv /tmp/rules
           /tmp/rules/bin/pip install -q -r ifc-gherkin-rules/requirements.txt \
             django ifcopenshell==0.8.5
