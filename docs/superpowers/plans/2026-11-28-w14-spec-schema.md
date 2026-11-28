@@ -649,6 +649,69 @@
 
 ---
 
+### Amendment (2026-11-28): chained selectors
+
+Read before Task 5. **This replaces the selector format and the selector code in Tasks 5, 11 and 15.** Where those tasks show `{param, table, rule, keys}` selectors, `_check_selector` or `_values_at`, use this instead. Their tests stand, with their expected messages adjusted to the new wording.
+
+Why: a row is chosen in steps, not by one parameter.
+- **D80/D81 box culvert** (`box_section.BoxCulvertSection`): `cells` picks the group (1 single, 2 double); `span_ft` and `height_ft` together pick the smallest `SxH` box covering both; `earth_cover_ft` then picks the smallest cover band of that box covering it.
+- **B3** (`alignment.WallSection`): `wall_type` picks the table (`1` → `type_1_case_1`, `1a` → `type_1a_case_1`, `5` → `type_5_case_1`, `6a`/`6b` → `type_6a_case_1`/`type_6b_case_1`; Case 1 only); each `design_h_segments[].H_ft` rounds up within its `table` with a 0.5 ft grace.
+- **D89**: one step, `design_h_ft` rounds up within `headwall`.
+
+**Format.** A selector is per item, a list of steps that walk down the merged tables:
+
+```yaml
+selectors:
+  - each: "culverts[]"            # the items a row is chosen for ("" = params itself)
+    steps:
+      - group: cells              # the param's value names the next key
+        map: {1: single, 2: double}   # optional: value -> key; else format
+      - round_up: [span_ft, height_ft]  # one param, or several matched to a compound key
+        keys: size                # how a key reads as numbers: number, feet_inches, size (SxH)
+      - into: covers              # a fixed key
+      - round_up: earth_cover_ft
+        keys: number
+        # min: <from the sheets, if they set one>  (optional lower bound)
+```
+
+**Steps.**
+- `into: KEY`: descend into `KEY`. If it is missing, report "no KEY in <what>".
+- `group: PARAM` with optional `map:` or `format:` (default `"{}"`): the item's value of `PARAM`, mapped or formatted, names the next key. A value is matched to a `map:` key as `str(v).strip().lower() == str(k).lower()`, as `WallSection` normalises `wall_type`, so `1`, `"1"` and `1A` all work. Missing: "PARAM X has no table (tables: ...)".
+- `round_up: PARAM | [PARAMS]`, `keys:`, optional `grace:` (added to each key value) and `min:`: among the current level's keys, the smallest that covers every value. `size` keys compare pairwise, (s, h), as `BoxCulvertSection._lookup` does. `PARAM` may name a list inside the item (`design_h_segments[].H_ft`): every value is checked and the step does not descend (it must be the last step). Past the largest key: "<path>: X is past the last row of <where> (N)". Below `min`: "<path>: X is below the minimum N".
+- A path in a message is the spec path of the item's param (`params.culverts[1].earth_cover_ft`).
+
+**Specialise (Task 15).** Only a selector whose steps are all `into`, plus one final single-param `round_up`, gives that param a `maximum`. Any other selector adds a description line naming the tables it is checked against. A pairwise or grouped bound cannot be put in a static schema honestly.
+
+**The selectors for the three families**, to be written in their tasks:
+
+```yaml
+# pipe-headwall (Task 5)
+selectors:
+  - each: "headwalls[]"
+    steps:
+      - into: headwall
+      - {round_up: design_h_ft, keys: feet_inches}
+# box-culvert (Task 9)
+selectors:
+  - each: "culverts[]"
+    steps:
+      - {group: cells, map: {1: single, 2: double}}
+      - {round_up: [span_ft, height_ft], keys: size}
+      - into: covers
+      - {round_up: earth_cover_ft, keys: number}   # + min: if the sheets set one
+# standard-plan, B3 (Task 11): Case 1 only, said in the schema's description
+selectors:
+  - each: "walls[]"
+    steps:
+      - group: wall_type
+        map: {"1": type_1_case_1, "1a": type_1a_case_1, "5": type_5_case_1,
+              "6a": type_6a_case_1, "6b": type_6b_case_1}
+      - into: table
+      - {round_up: "design_h_segments[].H_ft", keys: number, grace: 0.5}
+```
+
+Also in Task 5, from the Tasks 1-4 review: the top-level `project` schema gets `"required": ["name", "guid_ns"]`, since `ProjectContext.from_spec` raises without them, with a negative test that leaves out `guid_ns`. And `_static` calls `registry.available(family_paths)` once and uses it for both the unknown-family check and its message.
+
 ### Task 5: The selectors pass, and the first table-driven family (pipe-headwall)
 
 **Files:**
