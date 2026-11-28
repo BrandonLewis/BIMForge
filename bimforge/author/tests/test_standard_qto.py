@@ -185,3 +185,83 @@ def test_write_set_writes_a_count_as_an_integer_and_the_method():
     assert vol.VolumeValue == 1.5
     assert vol.Formula == "Length * Width * Height"
     assert count.Formula is None
+
+
+def _footing(build, family_spec, **kw):
+    return sq.place(X3, "IfcFooting", [("IfcQuantityLength", "Length", build)],
+                    {"Qto_FootingBaseQuantities": {"Length": family_spec}},
+                    **kw)
+
+
+def test_a_family_value_just_inside_agree_is_accepted():
+    placed = _footing(4.0, ("length", 4.0 * (1 + 0.5 * sq.AGREE)))
+    assert placed["Qto_FootingBaseQuantities"][0][2] == 4.0
+
+
+def test_a_family_value_just_outside_agree_is_refused():
+    with pytest.raises(ValueError, match="build measured"):
+        _footing(4.0, ("length", 4.0 * (1 + 2 * sq.AGREE)))
+
+
+def test_a_build_zero_agrees_with_a_family_rounding_residue():
+    placed = _footing(0.0, ("length", 1e-13))
+    assert placed["Qto_FootingBaseQuantities"][0][2] == 0.0
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf")])
+def test_a_family_value_that_is_not_finite_is_refused(bad):
+    with pytest.raises(ValueError, match="footing B1.*finite"):
+        _footing(4.0, ("length", bad), label="footing B1")
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("-inf"), None])
+def test_a_computed_value_that_is_not_a_finite_number_is_refused(bad):
+    with pytest.raises(ValueError, match="footing B1.*Length"):
+        sq.place(X3, "IfcFooting", [("IfcQuantityLength", "Length", bad)],
+                 label="footing B1")
+
+
+@pytest.mark.parametrize("spec", [("length",), (), "length", ("length", None),
+                                  ("length", "four")])
+def test_a_malformed_family_entry_is_refused_naming_the_element(spec):
+    with pytest.raises(ValueError, match="footing B1.*Length"):
+        _footing(4.0, spec, label="footing B1")
+
+
+def test_the_builds_formula_wins_over_the_familys():
+    placed = sq.place(X3, "IfcFooting",
+                      [("IfcQuantityVolume", "GrossVolume", 2.0)],
+                      {"Qto_FootingBaseQuantities": {
+                          "GrossVolume": ("volume", 2.0, "family formula")}},
+                      volume_formula="Length * Width * Height")
+    (gv,) = placed["Qto_FootingBaseQuantities"]
+    assert gv[3] == "Length * Width * Height"
+
+
+def test_a_class_two_rows_apply_to_is_refused(monkeypatch):
+    class _Two:
+        def get_applicable_names(self, ifc_class, qto_only=True):
+            return ["Qto_BodyGeometryValidation", "Qto_WallBaseQuantities",
+                    "Qto_SlabBaseQuantities"]
+    sq.standard_set.cache_clear()
+    monkeypatch.setattr(sq, "_template", lambda key: _Two())
+    try:
+        with pytest.raises(RuntimeError, match="one standard set"):
+            sq.standard_set(X3, "IfcWall")
+    finally:
+        sq.standard_set.cache_clear()
+
+
+def test_write_set_refuses_a_count_that_is_not_whole():
+    f = ifcopenshell.file(schema=X3)
+    wall = ifcopenshell.api.root.create_entity(f, ifc_class="IfcWall")
+    with pytest.raises(ValueError, match="2.5"):
+        sq.write_set(f, wall, sq.BIMFORGE_SET,
+                     [("IfcQuantityCount", "Count", 2.5, None)])
+
+
+def test_write_set_refuses_an_empty_set():
+    f = ifcopenshell.file(schema=X3)
+    wall = ifcopenshell.api.root.create_entity(f, ifc_class="IfcWall")
+    with pytest.raises(ValueError, match="at least one"):
+        sq.write_set(f, wall, sq.BIMFORGE_SET, [])

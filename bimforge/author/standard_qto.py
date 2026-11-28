@@ -38,6 +38,7 @@ generated from this table:
 from __future__ import annotations
 
 import json
+import math
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -129,7 +130,9 @@ _TEMPLATE_ENTITY = {"Q_LENGTH": "IfcQuantityLength", "Q_AREA": "IfcQuantityArea"
                     "Q_VOLUME": "IfcQuantityVolume", "Q_COUNT": "IfcQuantityCount",
                     "Q_WEIGHT": "IfcQuantityWeight", "Q_TIME": "IfcQuantityTime"}
 
-#: how far a family's value may stray from the one the build measured
+#: how far a family's value may stray from the one the build measured,
+#: relative to the larger of the two and never below AGREE in SI units (so
+#: a build's 0 agrees with a family's rounding residue)
 AGREE = 1e-6
 
 MOVES_PATH = Path(__file__).resolve().parents[1] / "bim" / "contract" / "qto_moves.json"
@@ -200,12 +203,26 @@ def row(schema: str, set_name: str) -> dict:
             for ours, std in ROWS.get(set_name, {}).items()}
 
 
+def _finite(label: str, what: str, value) -> float:
+    """`value` as a finite float, else a ValueError naming the element."""
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        v = math.nan
+    if not math.isfinite(v):
+        raise ValueError(f"{label}: {what} is {value!r}, not a finite number")
+    return v
+
+
 def _family_value(label: str, set_name: str, name: str, spec,
                   ft_to_m: float):
     """(entity, measure, SI value, formula) of one Element.standard_qto
     entry: (measure, value) or (measure, value, formula), the value in the
     feet domain (a weight in lb)."""
-    measure, value = spec[0], spec[1]
+    if not isinstance(spec, (tuple, list)) or not 2 <= len(spec) <= 3:
+        raise ValueError(f"{label}: standard quantity {set_name}.{name} is "
+                         f"{spec!r}, not (measure, value[, formula])")
+    measure = spec[0]
     if measure not in MEASURES:
         raise ValueError(f"{label}: standard quantity {set_name}.{name}: "
                          f"measure {measure!r} is not one of "
@@ -213,8 +230,9 @@ def _family_value(label: str, set_name: str, name: str, spec,
     factor = {"length": ft_to_m, "area": ft_to_m ** 2,
               "volume": ft_to_m ** 3, "count": 1.0,
               "weight": LB_TO_KG}[measure]
+    value = _finite(label, f"standard quantity {set_name}.{name}", spec[1])
     formula = spec[2] if len(spec) > 2 else None
-    return MEASURES[measure], measure, float(value) * factor, formula
+    return MEASURES[measure], measure, value * factor, formula
 
 
 def place(schema: str, ifc_class: str, computed, family=None, *,
@@ -228,8 +246,9 @@ def place(schema: str, ifc_class: str, computed, family=None, *,
     `volume_formula` the M.3 Formula of GrossVolume, wherever it lands.
 
     A family set the class does not take, a name its template does not
-    define, a measure of the wrong kind, or a value the build measured
-    differently (beyond AGREE) raises ValueError. Where the family and the
+    define, a measure of the wrong kind, a malformed entry, a value (family
+    or computed) that is not a finite number, or a value the build measured
+    differently (beyond AGREE) raises ValueError, naming `label`. Where the family and the
     build give one standard name, the build's value is written with its
     formula, else the family's."""
     key = schema_key(schema)
@@ -239,11 +258,12 @@ def place(schema: str, ifc_class: str, computed, family=None, *,
     standard: dict = {}
     own: list = []
     for ent, name, value in computed:
+        value = _finite(label, f"computed {name}", value)
         formula = volume_formula if name == "GrossVolume" else None
         if name in to_std:
-            standard[to_std[name]] = [ent, float(value), formula]
+            standard[to_std[name]] = [ent, value, formula]
         else:
-            own.append((ent, name, float(value), formula))
+            own.append((ent, name, value, formula))
     for set_name, values in (family or {}).items():
         if not values:
             continue                    # a set needs at least one quantity
@@ -263,7 +283,8 @@ def place(schema: str, ifc_class: str, computed, family=None, *,
                                  f"{tpl[name]}, not a {measure} measure")
             if name in standard:
                 have = standard[name]
-                if abs(have[1] - v) > AGREE * max(abs(have[1]), 1e-12):
+                if abs(have[1] - v) > AGREE * max(abs(have[1]), abs(v),
+                                                  1.0):
                     raise ValueError(
                         f"{label}: standard_qto gives {set_name}.{name} as "
                         f"{spec[1]!r} ({v:.9g} in the file's units), but the "
@@ -285,13 +306,22 @@ def write_set(f, product, name: str, rows):
     """One IfcElementQuantity `name` on `product` holding `rows` [(entity,
     name, SI value, formula)], MethodOfMeasurement BaseQuantities (as
     pset.add_qto writes it), a count as an integer (IFC4X3's IfcCountMeasure
-    is one). Returns the set."""
+    is one; a count that is not whole raises ValueError, as does an empty
+    `rows`: Quantities is SET [1:?]). Returns the set."""
     import ifcopenshell.api.pset
+    rows = list(rows)
+    if not rows:
+        raise ValueError(f"{name}: a quantity set needs at least one "
+                         f"quantity")
+    for ent, qname, value, _formula in rows:
+        if ent == "IfcQuantityCount" and not float(value).is_integer():
+            raise ValueError(f"{name}.{qname}: a count of {value!r} is not "
+                             f"a whole number")
     qto = ifcopenshell.api.pset.add_qto(f, product=product, name=name)
     quantities = []
     for ent, qname, value, formula in rows:
         q = f.create_entity(ent, Name=qname)
-        setattr(q, VALUE_ATTR[ent], int(round(value))
+        setattr(q, VALUE_ATTR[ent], int(value)
                 if ent == "IfcQuantityCount" else float(value))
         if formula:
             q.Formula = formula
