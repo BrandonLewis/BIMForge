@@ -417,10 +417,15 @@
                               "vertical_datum": {"type": "string"}}},
               "ifc": {"type": "object", "additionalProperties": False,
                       "properties": {"sweeps": {"enum": list(SWEEP_MODES)}}},
+              # a rule's part is a name or a mapping (spatial.parse_part);
+              # SHARED_DEFS["spatial_part"] holds both forms (review of
+              # Tasks 1-4: the string-only form failed 16 shipped specs)
               "spatial_parts": {"type": "array", "items": {
                   "type": "object", "required": ["match", "part"],
-                  "properties": {"match": {"type": "string"},
-                                 "part": {"type": "string"}}}},
+                  "additionalProperties": False,
+                  "properties": {"match": {"type": "string", "minLength": 1},
+                                 "ifc_class": {"type": "string"},
+                                 "part": {"$ref": "#/$defs/spatial_part"}}}},
               "gate": {"type": "object", "additionalProperties": False,
                        "properties": {
                            "solid_bodies": {"enum": list(SOLID_BODY_MODES)},
