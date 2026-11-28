@@ -596,7 +596,7 @@ def formula_value(formula: str, values: dict) -> float:
         if isinstance(node, ast.Name):
             if node.id not in values:
                 raise ValueError(f"formula {formula!r}: no quantity {node.id!r} "
-                                 f"in the set or the element's dimensions")
+                                 f"in the element's sets or its dimensions")
             return values[node.id]
         raise ValueError(f"{grammar} ({ast.unparse(node)!r})")
 
@@ -628,12 +628,60 @@ def _dimension_values(product) -> dict:
     return out
 
 
+def _formula_names(formula: str) -> set[str]:
+    """The quantity names a Formula reads; none when it does not parse
+    (formula_value then says why)."""
+    if len(formula) > FORMULA_MAX_CHARS:
+        return set()
+    try:
+        tree = ast.parse(formula, mode="eval")
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return set()
+    return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+
+
+def _new_set_values(product, tol: float) -> tuple[dict, dict]:
+    """({name: value}, {name: its two statements}) over `product`'s
+    quantity sets but the old generic two (M.17: its standard set and
+    BIMForge_BaseQuantities): every quantity they state, and the names two
+    of them state with values more than `tol` apart."""
+    from bimforge.author.standard_qto import LEGACY_SETS
+    values: dict = {}
+    where: dict = {}
+    clash: dict = {}
+    for rel in getattr(product, "IsDefinedBy", None) or ():
+        qset = getattr(rel, "RelatingPropertyDefinition", None)
+        if (qset is None or not qset.is_a("IfcElementQuantity")
+                or qset.Name in LEGACY_SETS):
+            continue
+        for q in qset.Quantities or ():
+            if not q.is_a("IfcPhysicalSimpleQuantity"):
+                continue
+            v = quantity_value(q)
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                continue
+            if q.Name not in values:
+                values[q.Name], where[q.Name] = v, qset.Name
+            elif abs(values[q.Name] - v) > tol * max(abs(values[q.Name]), 1e-12):
+                clash[q.Name] = (f"{where[q.Name]} {values[q.Name]:.9g} and "
+                                 f"{qset.Name} {v:.9g}")
+    return values, clash
+
+
 def formula_issues(f, tol: float = FORMULA_TOLERANCE) -> list[str]:
     """Every quantity written with a Formula (roadmap M.3) is that formula
-    over the quantities of its own set and its element's BIMForge_Dimensions,
-    as the file states them: a reader that recomputes gets the number in the
-    file. A set shared by several products is checked for each, over that
-    product's dimensions, so one that does not hold is named alone."""
+    over its element's quantities and BIMForge_Dimensions, as the file
+    states them: a reader that recomputes gets the number in the file.
+
+    A formula in one of the new sets (M.17: the class's standard set or
+    BIMForge_BaseQuantities) reads both together: the box's Length is in
+    the one and its Width and Height in the other. A name the two state
+    with values more than `tol` apart fails the formula that reads it. A
+    formula in an old generic set (Qto_BaseQuantities,
+    Qto_TakeoffBaseQuantities) reads its own set, as before. A set shared
+    by several products is checked for each, over that product's sets and
+    dimensions, so one that does not hold is named alone."""
+    from bimforge.author.standard_qto import LEGACY_SETS
     fail = []
     for qset in f.by_type("IfcElementQuantity"):
         values = {q.Name: quantity_value(q) for q in qset.Quantities
@@ -646,9 +694,19 @@ def formula_issues(f, tol: float = FORMULA_TOLERANCE) -> list[str]:
             want = quantity_value(q)
             for o in products or [None]:
                 owner = o.Name if o is not None else f"#{qset.id()}"
-                # the set's own quantities first, then the element's dimensions
+                # the element's dimensions first, then its quantities
                 names = _dimension_values(o) if o is not None else {}
-                names.update(values)
+                if o is not None and qset.Name not in LEGACY_SETS:
+                    pooled, clash = _new_set_values(o, tol)
+                else:
+                    pooled, clash = values, {}
+                names.update(pooled)
+                two = sorted(n for n in _formula_names(formula) if n in clash)
+                if two:
+                    fail.append(f"{owner}: {q.Name} formula {formula} reads "
+                                + "; ".join(f"{n}, stated as {clash[n]}"
+                                            for n in two))
+                    continue
                 try:
                     got = formula_value(formula, names)
                     if not math.isfinite(want):
