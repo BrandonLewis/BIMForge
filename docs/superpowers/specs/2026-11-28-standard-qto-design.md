@@ -62,6 +62,8 @@ The M.3 formula stays on GrossVolume, wherever the table puts it, with the same 
 
 The first release writes `Qto_BaseQuantities` as well, exactly as today, with a CHANGELOG deprecation naming the release that drops it. Cost items (`estimate5d`, `IfcCostItem.CostQuantities`) reference the new sets' quantity instances only (each quantity is in exactly one of them), from the overlap release on, on every item of a schedule: never the old set's, never a mix. So no cost item points at a quantity the next release drops (ProjectCommand apportions a cost item's value through those references). `dxf2bim`'s `Qto_TakeoffBaseQuantities` is handled the same way: its quantities go to the standard set or `BIMForge_BaseQuantities` by the same table, and the old set is written through the overlap. QTY001 stays in the baseline through the overlap and leaves it in the release that drops the old sets (that release's PR removes it and C.14 records it).
 
+Through the overlap a reader that adds up every quantity on an element, across all its sets, counts each one twice; a reader that reads one named quantity from one set, or set by set, does not. Accepted on 2026-11-28: the overlap is the default, and if a reader reports it, the old set becomes opt-in (`est-bim build --legacy-qto`) instead.
+
 ## 2. Readers
 
 - **Takeoff and ifc2gis.** A quantity name found in more than one set is read from the standard set first, then `BIMForge_BaseQuantities`, then `Qto_BaseQuantities`. The values agree through the overlap, so every takeoff is unchanged. `ifc_takeoff.MEASURE_DIM` learns the standard names it cannot read today: Depth and Thickness as lengths; UndisturbedVolume, CompactedVolume and LooseVolume as volumes; Weight as GrossWeight's alias.
