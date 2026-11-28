@@ -77,3 +77,25 @@ def test_every_parameter_a_family_reads_is_declared(spec):
                         and not ss.declared(schema, p))
     assert not undeclared, (f"{name} reads parameters its schema does not "
                             f"declare: {undeclared}")
+
+
+def _packs():
+    from bimforge import caltrans
+    return [(ed, table) for ed, tables in caltrans.EDITIONS.items()
+            for table in tables]
+
+
+@pytest.mark.parametrize("edition, table", _packs(),
+                         ids=lambda v: str(v))
+def test_every_packaged_table_fits_its_family_s_rows(edition, table):
+    import jsonschema
+    from bimforge import caltrans
+    family = caltrans.FAMILIES[table]
+    if family in PENDING:
+        pytest.skip(f"{family}: its schema is PR 2's")
+    schema = ss.tables_schema(family)
+    assert schema, f"{family} reads {table} but its schema has no tables:"
+    errors = list(jsonschema.Draft202012Validator(schema).iter_errors(
+        caltrans.load_table(table, edition)))
+    assert not errors, [f"{list(e.absolute_path)}: {e.message}"
+                        for e in errors[:10]]

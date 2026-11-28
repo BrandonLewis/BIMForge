@@ -45,6 +45,16 @@ EDITIONS: dict[str, dict[str, str]] = {
 }
 EDITION = "2025"    # the edition a call that names none reads
 
+#: the family that reads each table (its schema's `tables:` section is
+#: the row format the table is held to, bimforge.author.spec_schema)
+FAMILIES: dict[str, str] = {
+    "b3-retaining-wall": "standard-plan",
+    "d80-box-culvert": "box-culvert",
+    "d84-wingwall": "culvert-wingwall",
+    "d89-pipe-headwall": "pipe-headwall",
+    "d90-headwall": "culvert-headwall",
+}
+
 
 def tables_dir(edition: str = EDITION) -> Traversable:
     """The directory holding one edition's tables."""
