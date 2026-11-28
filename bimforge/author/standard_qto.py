@@ -131,9 +131,11 @@ _TEMPLATE_ENTITY = {"Q_LENGTH": "IfcQuantityLength", "Q_AREA": "IfcQuantityArea"
                     "Q_WEIGHT": "IfcQuantityWeight", "Q_TIME": "IfcQuantityTime"}
 
 #: how far a family's value may stray from the one the build measured,
-#: relative to the larger of the two and never below AGREE in SI units (so
-#: a build's 0 agrees with a family's rounding residue)
+#: relative to the larger of the two; AGREE_FLOOR, in the file's units, is
+#: the least it may stray (so a build's 0 agrees with a family's rounding
+#: residue)
 AGREE = 1e-6
+AGREE_FLOOR = 1e-12
 
 MOVES_PATH = Path(__file__).resolve().parents[1] / "bim" / "contract" / "qto_moves.json"
 MOVES_FORMAT = "bimforge-qto-moves/1"
@@ -204,11 +206,10 @@ def row(schema: str, set_name: str) -> dict:
 
 
 def _finite(label: str, what: str, value) -> float:
-    """`value` as a finite float, else a ValueError naming the element."""
-    try:
-        v = float(value)
-    except (TypeError, ValueError):
-        v = math.nan
+    """`value` as a finite float, else a ValueError naming the element (a
+    bool or a numeric string is not a number)."""
+    ok = isinstance(value, (int, float)) and not isinstance(value, bool)
+    v = float(value) if ok else math.nan
     if not math.isfinite(v):
         raise ValueError(f"{label}: {what} is {value!r}, not a finite number")
     return v
@@ -232,6 +233,9 @@ def _family_value(label: str, set_name: str, name: str, spec,
               "weight": LB_TO_KG}[measure]
     value = _finite(label, f"standard quantity {set_name}.{name}", spec[1])
     formula = spec[2] if len(spec) > 2 else None
+    if formula is not None and not isinstance(formula, str):
+        raise ValueError(f"{label}: standard quantity {set_name}.{name}: "
+                         f"formula {formula!r} is not a string")
     return MEASURES[measure], measure, value * factor, formula
 
 
@@ -283,8 +287,8 @@ def place(schema: str, ifc_class: str, computed, family=None, *,
                                  f"{tpl[name]}, not a {measure} measure")
             if name in standard:
                 have = standard[name]
-                if abs(have[1] - v) > AGREE * max(abs(have[1]), abs(v),
-                                                  1.0):
+                if abs(have[1] - v) > max(
+                        AGREE * max(abs(have[1]), abs(v)), AGREE_FLOOR):
                     raise ValueError(
                         f"{label}: standard_qto gives {set_name}.{name} as "
                         f"{spec[1]!r} ({v:.9g} in the file's units), but the "
@@ -343,8 +347,11 @@ def moves() -> dict:
                 continue
             pairs = {}
             for name, ent in BIMFORGE_NAMES.items():
-                ((set_name, ((_e, new, _v, _f),)),) = place(
-                    key, cls, [(ent, name, 1.0)]).items()
+                placed = place(key, cls, [(ent, name, 1.0)])
+                if len(placed) != 1 or len(next(iter(placed.values()))) != 1:
+                    raise RuntimeError(f"{key} {cls}: place put {name} in "
+                                       f"{placed!r}, not in one set")
+                ((set_name, ((_e, new, _v, _f),)),) = placed.items()
                 for old in LEGACY_SETS:
                     pairs[f"{old}.{name}"] = f"{set_name}.{new}"
             by_class[cls] = pairs
@@ -367,6 +374,11 @@ def moved(schema: str, ifc_class: str, old: str) -> str | None:
     shipped moves file; None for a name, class or schema it does not cover."""
     return (_shipped()["moves"].get(schema_key(schema) or "", {})
             .get(ifc_class, {}).get(old))
+
+
+def moves_json() -> str:
+    """The moves file's text, as main() writes it."""
+    return json.dumps(moves(), indent=1, sort_keys=True) + "\n"
 
 
 def moves_table() -> str:
@@ -412,8 +424,7 @@ def main(argv=None) -> int:
         print("usage: python -m bimforge.author.standard_qto [--table]",
               file=sys.stderr)
         return 2
-    MOVES_PATH.write_text(json.dumps(moves(), indent=1, sort_keys=True)
-                          + "\n", encoding="utf-8", newline="\n")
+    MOVES_PATH.write_text(moves_json(), encoding="utf-8", newline="\n")
     print(f"wrote {MOVES_PATH.name}")
     return 0
 

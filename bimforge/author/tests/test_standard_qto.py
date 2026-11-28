@@ -203,6 +203,26 @@ def test_a_family_value_just_outside_agree_is_refused():
         _footing(4.0, ("length", 4.0 * (1 + 2 * sq.AGREE)))
 
 
+def test_a_small_value_is_held_to_agree_relative():
+    # 4e-4 (a post's cross-section in m2) 0.1 % off is no rounding residue
+    with pytest.raises(ValueError, match="build measured"):
+        _footing(4e-4, ("length", 4e-4 * (1 + 1e-3)))
+    assert _footing(4e-4, ("length", 4e-4 * (1 + 0.5 * sq.AGREE)))
+
+
+@pytest.mark.parametrize("bad", ["4", True])
+def test_a_computed_value_that_is_not_a_number_is_refused(bad):
+    with pytest.raises(ValueError, match="footing B1.*Length"):
+        sq.place(X3, "IfcFooting", [("IfcQuantityLength", "Length", bad)],
+                 label="footing B1")
+
+
+def test_moves_names_a_name_place_does_not_put_in_one_set(monkeypatch):
+    monkeypatch.setattr(sq, "place", lambda *a, **k: {})
+    with pytest.raises(RuntimeError, match="IFC4X3.*IfcBeam.*Count"):
+        sq.moves()
+
+
 def test_a_build_zero_agrees_with_a_family_rounding_residue():
     placed = _footing(0.0, ("length", 1e-13))
     assert placed["Qto_FootingBaseQuantities"][0][2] == 0.0
@@ -222,7 +242,9 @@ def test_a_computed_value_that_is_not_a_finite_number_is_refused(bad):
 
 
 @pytest.mark.parametrize("spec", [("length",), (), "length", ("length", None),
-                                  ("length", "four")])
+                                  ("length", "four"), ("length", "4"),
+                                  ("length", True), ("length", 4.0, 7),
+                                  ("length", 4.0, ["L"])])
 def test_a_malformed_family_entry_is_refused_naming_the_element(spec):
     with pytest.raises(ValueError, match="footing B1.*Length"):
         _footing(4.0, spec, label="footing B1")
@@ -268,11 +290,10 @@ def test_write_set_refuses_an_empty_set():
 
 
 def test_the_shipped_moves_file_is_the_tables():
-    import json
     from importlib.resources import files
-    shipped = json.loads((files("bimforge.bim") / "contract"
-                          / "qto_moves.json").read_text("utf-8"))
-    assert shipped == sq.moves(), (
+    shipped = (files("bimforge.bim") / "contract"
+               / "qto_moves.json").read_bytes()
+    assert shipped == sq.moves_json().encode("utf-8"), (
         "regenerate it: python -m bimforge.author.standard_qto")
 
 
