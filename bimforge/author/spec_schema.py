@@ -20,7 +20,9 @@ The agency is never in the schema: a table-driven family's valid values
 come from the tables pack a spec names (bimforge.caltrans), so the
 static schema describes the row format and check_spec's second pass
 holds each selector to the rows (`specialise` puts them in a schema for
-an agent that wants them).
+an agent that wants them). The row format holds every row of the merged
+tables, not only the rows a spec picks: a partial row is a latent error
+for the next item that picks it.
 """
 from __future__ import annotations
 
@@ -428,28 +430,97 @@ def _covers(kv: tuple, vals: list, grace: float) -> bool:
     return all(k + 1e-9 >= v for v, k in zip(vals, kv))
 
 
+#: the steps a selector takes, and the options each one takes
+STEP_OPTIONS = {"into": (), "group": ("map", "format", "cast"),
+                "round_up": ("keys", "grace", "min", "keys_typed")}
+#: a group step's casts: the build's own (BoxCulvertSection: int(cells))
+GROUP_CASTS = {"int": int}
+
+
+def _round_up_names(step) -> list:
+    names = step["round_up"]
+    return [names] if isinstance(names, str) else list(names)
+
+
+def check_selectors_defined(sels) -> None:
+    """Raise ValueError for a selector that is badly defined (an unknown
+    step or option, keys the params cannot fill, a list param not last):
+    a schema file's bug, found by its own test, not by a user's spec."""
+    for n, sel in enumerate(sels or []):
+        if (not isinstance(sel, dict) or set(sel) - {"each", "steps"}
+                or not isinstance(sel.get("each", ""), str)
+                or not isinstance(sel.get("steps"), list)
+                or not sel["steps"]):
+            raise ValueError(f"selector {n}: a selector is "
+                             f"{{each: PATH, steps: [...]}}, not {sel!r}")
+        where = f"selector {n} ({sel.get('each', '')!r})"
+        steps = sel["steps"]
+        for i, step in enumerate(steps):
+            at = f"{where}, step {i}"
+            kinds = [k for k in STEP_OPTIONS
+                     if isinstance(step, dict) and k in step]
+            if len(kinds) != 1:
+                raise ValueError(f"{at}: unknown step {step!r} (one of "
+                                 f"{', '.join(STEP_OPTIONS)})")
+            kind = kinds[0]
+            extra = set(step) - {kind, *STEP_OPTIONS[kind]}
+            if extra:
+                raise ValueError(f"{at}: unknown {sorted(extra)} on "
+                                 f"{kind} (it takes "
+                                 f"{list(STEP_OPTIONS[kind]) or 'none'})")
+            if kind == "group" and "cast" in step \
+                    and step["cast"] not in GROUP_CASTS:
+                raise ValueError(f"{at}: cast {step['cast']!r} (only "
+                                 f"{', '.join(GROUP_CASTS)})")
+            if kind != "round_up":
+                continue
+            names = _round_up_names(step)
+            keys = step.get("keys", "number")
+            if keys not in KEY_KINDS or len(names) != KEY_KINDS[keys]:
+                raise ValueError(f"{at}: keys {keys!r} with params "
+                                 f"{names} ({KEY_KINDS})")
+            if any("[]" in nm for nm in names) and (
+                    len(names) > 1 or i != len(steps) - 1):
+                raise ValueError(f"{at}: a list param ({', '.join(names)})"
+                                 f" must be the last step, alone")
+
+
 def _group_key(step: dict, value, level: dict):
     """The key a group step's value names in `level`, or None; and the
     values that have a table there, for the message. A map's keys match
-    as WallSection normalises wall_type: 1, "1" and "1A" all work."""
+    as WallSection normalises wall_type: 1, "1" and "1A" all work; `cast`
+    is applied first, as BoxCulvertSection does int(cells)."""
     m = step.get("map")
+    valid = ([str(k) for k, t in m.items() if t in level] if m is not None
+             else [str(k) for k in level])
+    if "cast" in step:
+        try:
+            value = GROUP_CASTS[step["cast"]](value)
+        except (TypeError, ValueError):
+            return None, valid
     if m is not None:
-        valid = [str(k) for k, t in m.items() if t in level]
         norm = str(value).strip().lower()
         for k, t in m.items():
             if norm == str(k).lower():
                 return (t if t in level else None), valid
         return None, valid
     want = str(step.get("format", "{}")).format(value)
-    hit = next((k for k in level if str(k) == want), None)
-    return hit, [str(k) for k in level]
+    return next((k for k in level if str(k) == want), None), valid
 
 
-def _parsed_keys(level: dict, keys: str, at, label):
+def _parsed_keys(level: dict, step: dict, at, label):
     """[(key, value tuple)] for a level's keys, or a Problem for the
-    first that does not read as `keys`."""
+    first that the build would not read: one its parse refuses, or (with
+    keys_typed) a quoted key where the build indexes by number."""
+    keys = step.get("keys", "number")
+    name = ".".join(map(str, at)) or "the tables"
     out = []
     for k in level:
+        if step.get("keys_typed") and isinstance(k, str):
+            return Problem(_tables_path([*at, k]),
+                           f"{name}: key {k!r} is quoted; the build reads "
+                           f"these keys as numbers (quote-free YAML: {k}:)",
+                           "tables")
         try:
             kv = _key_value(k, keys)
         except ValueError:
@@ -460,22 +531,13 @@ def _parsed_keys(level: dict, keys: str, at, label):
     return out
 
 
-def _round_up(step, item, where, level, at, label, last):
+def _round_up(step, item, where, level, at, label):
     """A round_up step: (problems, the key it descends into, or None when
     it does not descend)."""
-    names = step["round_up"]
-    names = [names] if isinstance(names, str) else list(names)
-    keys = step.get("keys", "number")
+    names = _round_up_names(step)
     listy = any("[]" in n for n in names)
-    if keys not in KEY_KINDS or len(names) != KEY_KINDS[keys]:
-        raise ValueError(f"selector at {where}: keys {keys!r} with "
-                         f"params {names} ({KEY_KINDS})")
-    if listy and (len(names) > 1 or not last):
-        raise ValueError(f"selector at {where}: a list param "
-                         f"({', '.join(names)}) must be the last step, "
-                         f"alone")
     name = ".".join(map(str, at)) or "the tables"
-    parsed = _parsed_keys(level, keys, at, label)
+    parsed = _parsed_keys(level, step, at, label)
     if isinstance(parsed, Problem):
         return [parsed], None
     if not parsed:
@@ -505,11 +567,16 @@ def _round_up(step, item, where, level, at, label, last):
                  if not any(_covers(kv[i:i + 1], vals[i:i + 1], grace)
                             for _, kv in parsed)]
         path = group[alone[0] if alone else 0][0]
-        shown = ("x".join(f"{x:g}" for x in vals) if len(vals) > 1
-                 else str(group[0][1]))
-        top = max(parsed, key=lambda t: t[1])[0]
-        out.append(Problem(path, f"{shown} is past the last row of "
-                                 f"{name} ({top}) in {label}", "tables"))
+        if len(vals) > 1:
+            # a pairwise bound has no last row: say what it covers
+            shown = "x".join(f"{x:g}" for x in vals)
+            msg = (f"no tabulated size in {name} covers {shown} "
+                   f"({', '.join(p for p, _ in group)}) in {label}")
+        else:
+            top = max(parsed, key=lambda t: t[1])[0]
+            msg = (f"{group[0][1]} is past the last row of {name} "
+                   f"({top}) in {label}")
+        out.append(Problem(path, msg, "tables"))
     return out, (None if listy or out else pick)
 
 
@@ -517,7 +584,7 @@ def _chain(steps, item: dict, where: str, tables, label: str):
     """One item's steps down the tables; the first problem stops it, as
     the build stops at the first row it cannot find."""
     level, at = tables, []
-    for i, step in enumerate(steps):
+    for step in steps:
         name = ".".join(map(str, at)) or "the tables"
         if not isinstance(level, dict):
             return [Problem(_tables_path(at), f"{name} is not a table "
@@ -537,14 +604,10 @@ def _chain(steps, item: dict, where: str, tables, label: str):
                                 f"{param} {item[param]} has no table "
                                 f"(tables: {', '.join(valid)}) in {label}",
                                 "tables")]
-        elif "round_up" in step:
-            out, key = _round_up(step, item, where, level, at, label,
-                                 i == len(steps) - 1)
+        else:
+            out, key = _round_up(step, item, where, level, at, label)
             if out or key is None:
                 return out
-        else:
-            raise ValueError(f"selector at {where}: unknown step "
-                             f"{sorted(step)} (into, group, round_up)")
         level = level[key]
         at.append(key)
     return []
@@ -553,12 +616,14 @@ def _chain(steps, item: dict, where: str, tables, label: str):
 def _check_selector(sel: dict, params: dict, tables: dict, label: str):
     """A selector's steps for each of its items: the problems a build
     would meet at the family's row lookup, named by spec path."""
+    check_selectors_defined([sel])
     out = []
     for where, item in _walk(params, sel.get("each", ""), "params"):
         if isinstance(item, dict):
-            out += _chain(sel.get("steps") or [], item, where, tables,
-                          label)
-    return out
+            out += _chain(sel["steps"], item, where, tables, label)
+    # a fault in the tables (a key the build cannot read) is met by every
+    # item that reaches it: say it once
+    return list(dict.fromkeys(out))
 
 
 def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
@@ -574,9 +639,14 @@ def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
     try:
         spec = load_spec(path)
     except (ValueError, KeyError) as exc:
-        where = next((f"params.{k}" for k in ("tables_pack", "tables_file")
-                      if raw.get(k)), "(spec)")
-        return [Problem(where, str(exc), "tables")]
+        # a failure about the tables is the tables'; anything else
+        # (alignments, placement, a regex) is the spec's
+        msg = str(exc.args[0]) if exc.args else str(exc)
+        key = next((k for k in ("tables_pack", "tables_file")
+                    if k in msg), None)
+        if key:
+            return [Problem(f"params.{key}", msg, "tables")]
+        return [Problem("(spec)", msg, "schema")]
     tables = (spec.get("params") or {}).get("tables") or {}
     if tschema:
         jsonschema = _require_jsonschema()

@@ -50,6 +50,9 @@ params:
                   then: {required: [dia_ft]}
                 - if: {properties: {shape: {const: cmp_arch}}}
                   then: {required: [span_ft, rise_ft]}
+# Every row of the merged tables is held to this format, not only the rows
+# a spec's headwalls pick: a partial row is a latent error for the next
+# headwall that picks it.
 tables:
   type: object
   required: [headwall]
@@ -57,8 +60,9 @@ tables:
     headwall:
       type: object
       minProperties: 1
-      propertyNames: {pattern: "^[0-9]+-[0-9]{1,2}$",
-                      description: "design H, feet-inches (3-11)"}
+      # keys: design H, feet-inches (3-11) or feet (5, 5.0). No pattern
+      # here: the selector reads each key with the build's own parse
+      # (headwall_section._parse_h_key) and names one it cannot read.
       additionalProperties:
         type: object
         required: [T_ft, W_ft, C_ft, B_ft, F_ft, c, d, conc_cy_lf, reinf_lb_lf]
