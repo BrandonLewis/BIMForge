@@ -2,7 +2,13 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.134 — 2026-11-28
+
+One command to accept a file, `est-bim validate` (#133), with every shipped family and its options held to buildingSMART's normative rules in CI; earthwork as triangle meshes and the terrain carve as a check (#132).
+
+**For BidSheet.ai and other `est-bim validate` callers:** the output is by section with a `verdict:` line, an unreadable file exits 2, `--no-rules` exits 1 (`incomplete`), and the takeoff and rules sections need `bimforge[ids]` (now with pytest). See Changed.
+
+**For IFC readers (ProjectCommand among them):** corridor cut and fill bodies are `IfcTriangulatedFaceSet`s, and the terrain's carve is reported in `Pset_BimforgeTerrain.CarveStatus`; `Carved` is always false.
 
 ### Added
 
