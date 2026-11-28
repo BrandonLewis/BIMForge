@@ -232,3 +232,217 @@ def test_the_project_block_is_closed(tmp_path):
     assert ss.check_spec(_spec_with(tmp_path, project=ok)) == []
     bad = dict(ok, guid_nz="x")
     assert ss.failing(ss.check_spec(_spec_with(tmp_path, project=bad)))
+
+
+def test_the_project_block_needs_a_name_and_a_guid_namespace(tmp_path):
+    # ProjectContext.from_spec raises without either
+    probs = ss.failing(ss.check_spec(_spec_with(tmp_path,
+                                                project={"name": "x"})))
+    assert [p.path for p in probs] == ["project"]
+    assert "guid_ns" in probs[0].message
+
+
+def _pipe_headwall_spec(tmp_path, h=None, pack=None):
+    for f in ("caltrans-pipe-headwall.spec.yaml",
+              "caltrans-pipe-headwall.paycodes.yaml",
+              "caltrans-pipe-headwall-tables.example.yaml"):
+        shutil.copy(EXAMPLES / f, tmp_path)
+    path = tmp_path / "caltrans-pipe-headwall.spec.yaml"
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    if h is not None:
+        doc["params"]["headwalls"][1]["design_h_ft"] = h
+    if pack is not None:
+        doc["params"].pop("tables_file", None)
+        doc["params"]["tables_pack"] = pack
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+def test_the_pipe_headwall_example_is_clean(tmp_path):
+    assert ss.check_spec(_pipe_headwall_spec(tmp_path)) == []
+
+
+def test_a_design_h_past_the_last_row_is_a_tables_problem(tmp_path):
+    probs = ss.check_spec(_pipe_headwall_spec(tmp_path, h=40.0))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.headwalls[1].design_h_ft")]
+    assert "past the last row" in probs[0].message
+
+
+def test_the_packaged_table_is_read_as_the_build_reads_it(tmp_path):
+    path = _pipe_headwall_spec(tmp_path,
+                               pack="caltrans/2025/d89-pipe-headwall")
+    assert ss.check_spec(path) == []
+
+
+def test_a_pack_that_is_not_installed(tmp_path):
+    path = _pipe_headwall_spec(tmp_path,
+                               pack="caltrans/1999/d89-pipe-headwall")
+    probs = ss.check_spec(path)
+    assert [p.layer for p in probs] == ["tables"]
+
+
+def test_feet_inches_keys():
+    assert ss._key_value("3-11", "feet_inches") == pytest.approx(3 + 11 / 12)
+    assert ss._key_value("12", "number") == 12.0
+    assert ss._key_value("8X5", "size") == (8.0, 5.0)
+
+
+# the selector engine, on small inline tables
+
+_BOX = {"each": "culverts[]", "steps": [
+    {"group": "cells", "map": {1: "single", 2: "double"}},
+    {"round_up": ["span_ft", "height_ft"], "keys": "size"},
+    {"into": "covers"},
+    {"round_up": "earth_cover_ft", "keys": "number"}]}
+
+_B3 = {"each": "walls[]", "steps": [
+    {"group": "wall_type",
+     "map": {"1": "type_1_case_1", "1a": "type_1a_case_1",
+             "5": "type_5_case_1", "6a": "type_6a_case_1",
+             "6b": "type_6b_case_1"}},
+    {"into": "table"},
+    {"round_up": "design_h_segments[].H_ft", "keys": "number",
+     "grace": 0.5}]}
+
+
+def _check(sel, params, tables):
+    return [(p.path, p.message)
+            for p in ss._check_selector(sel, params, tables, "T")]
+
+
+def _box(cells=1, span=8.0, height=6.0, cover=10.0):
+    return {"culverts": [{"cells": cells, "span_ft": span,
+                          "height_ft": height, "earth_cover_ft": cover}]}
+
+
+_BOX_TABLES = {"single": {
+    "4x4": {"covers": {10: {}, 20: {}}},
+    "8x5": {"covers": {10: {}, 20: {}}},
+    "10x8": {"covers": {10: {}}}}}
+
+
+def test_a_size_covered_in_span_but_not_height_takes_the_next_size():
+    # 8x6: 8x5 covers the span, not the height, so the row is 10x8, whose
+    # covers stop at 10
+    assert _check(_BOX, _box(height=6.0, cover=10.0), _BOX_TABLES) == []
+    probs = _check(_BOX, _box(height=6.0, cover=15.0), _BOX_TABLES)
+    assert [p for p, _ in probs] == ["params.culverts[0].earth_cover_ft"]
+    assert "past the last row of single.10x8.covers (10)" in probs[0][1]
+    # 8x5 itself: its covers go to 20
+    assert _check(_BOX, _box(height=5.0, cover=15.0), _BOX_TABLES) == []
+
+
+def test_a_size_past_every_size_names_the_param():
+    probs = _check(_BOX, _box(span=12.0, height=4.0), _BOX_TABLES)
+    assert [p for p, _ in probs] == ["params.culverts[0].span_ft"]
+    assert "past the last row of single" in probs[0][1]
+    probs = _check(_BOX, _box(span=4.0, height=9.0), _BOX_TABLES)
+    assert [p for p, _ in probs] == ["params.culverts[0].height_ft"]
+    # each covered alone, no size covers both: the first param is named
+    tables = {"single": {"10x4": {"covers": {10: {}}},
+                         "4x10": {"covers": {10: {}}}}}
+    probs = _check(_BOX, _box(span=8.0, height=8.0), tables)
+    assert [p for p, _ in probs] == ["params.culverts[0].span_ft"]
+    assert "8x8" in probs[0][1]
+
+
+def test_a_group_map_matches_as_the_wall_section_normalises():
+    tables = {"type_1_case_1": {"table": {8: {}}},
+              "type_1a_case_1": {"table": {8: {}}}}
+    walls = {"walls": [
+        {"wall_type": 1, "design_h_segments": [{"H_ft": 8}]},
+        {"wall_type": "1A", "design_h_segments": [{"H_ft": 8}]},
+        {"wall_type": " 1a ", "design_h_segments": [{"H_ft": 8}]},
+        {"wall_type": 7, "design_h_segments": [{"H_ft": 8}]}]}
+    probs = _check(_B3, walls, tables)
+    assert [p for p, _ in probs] == ["params.walls[3].wall_type"]
+    assert "wall_type 7 has no table" in probs[0][1]
+
+
+def test_a_group_value_with_no_table():
+    probs = _check(_BOX, _box(cells=2), _BOX_TABLES)
+    assert [p for p, _ in probs] == ["params.culverts[0].cells"]
+    assert "cells 2 has no table (tables: 1)" in probs[0][1]
+
+
+def test_a_group_without_a_map_formats_the_value():
+    sel = {"each": "", "steps": [{"group": "n", "format": "n{}"}]}
+    assert _check(sel, {"n": 2}, {"n2": {}}) == []
+    probs = _check(sel, {"n": 3}, {"n2": {}})
+    assert probs == [("params.n", "n 3 has no table (tables: n2) in T")]
+
+
+def test_round_up_with_grace():
+    sel = {"each": "", "steps": [{"round_up": "H", "keys": "number",
+                                  "grace": 0.5}]}
+    table = {4: {}, 6: {}, 8: {}, 10: {}}
+    assert _check(sel, {"H": 10.4}, table) == []
+    assert _check(sel, {"H": 10.5}, table) == []
+    probs = _check(sel, {"H": 10.6}, table)
+    assert [p for p, _ in probs] == ["params.H"]
+    assert "10.6 is past the last row" in probs[0][1]
+
+
+def test_round_up_without_grace_allows_only_the_lookups_tolerance():
+    sel = {"each": "", "steps": [{"round_up": "H", "keys": "feet_inches"}]}
+    table = {"3-11": {}, "4-8": {}}
+    assert _check(sel, {"H": 4 + 8 / 12}, table) == []
+    assert _check(sel, {"H": 4.67}, table) != []
+
+
+def test_a_value_below_the_minimum():
+    sel = {"each": "", "steps": [{"round_up": "c", "keys": "number",
+                                  "min": 2}]}
+    probs = _check(sel, {"c": 1.0}, {10: {}})
+    assert probs == [("params.c", "1.0 is below the minimum 2")]
+
+
+def test_a_list_param_reports_every_failing_value_by_its_own_path():
+    sel = {"each": "walls[]", "steps": [
+        {"into": "table"},
+        {"round_up": "segments[].H", "keys": "number"}]}
+    params = {"walls": [{"segments": [{"H": 4}, {"H": 12}, {"H": 6}]},
+                        {"segments": [{"H": 9}]}]}
+    probs = _check(sel, params, {"table": {4: {}, 8: {}}})
+    assert [p for p, _ in probs] == ["params.walls[0].segments[1].H",
+                                     "params.walls[1].segments[0].H"]
+
+
+def test_a_list_param_must_be_the_last_step():
+    sel = {"each": "", "steps": [{"round_up": "s[].H", "keys": "number"},
+                                 {"into": "x"}]}
+    with pytest.raises(ValueError, match="last step"):
+        ss._check_selector(sel, {"s": [{"H": 1}]}, {1: {"x": {}}}, "T")
+
+
+def test_a_missing_into_key():
+    sel = {"each": "", "steps": [{"into": "headwall"}]}
+    probs = _check(sel, {}, {"other": {}})
+    assert probs == [("params.tables.headwall",
+                      "no headwall in the tables (T)")]
+
+
+def _resolved(name):
+    from bimforge.author.families.registry import load_spec
+    path = EXAMPLES / name
+    raw = yaml.safe_load(path.read_text("utf-8"))["params"]
+    return raw, load_spec(path)["params"]["tables"]
+
+
+def test_the_box_culvert_example_meets_its_selectors():
+    raw, tables = _resolved("caltrans-box-culvert.spec.yaml")
+    assert _check(_BOX, raw, tables) == []
+    raw["culverts"][0]["height_ft"] = 6.0      # no 8x6 or larger single
+    assert [p for p, _ in _check(_BOX, raw, tables)] == [
+        "params.culverts[0].height_ft"]
+
+
+@pytest.mark.parametrize("name", ["caltrans-b3-retaining-wall.spec.yaml",
+                                  "caltrans-b3-wall-types.spec.yaml"])
+def test_the_b3_examples_meet_their_selectors(name):
+    raw, tables = _resolved(name)
+    assert _check(_B3, raw, tables) == []
+    raw["walls"][0]["design_h_segments"][0]["H_ft"] = 40
+    assert [p for p, _ in _check(_B3, raw, tables)] == [
+        "params.walls[0].design_h_segments[0].H_ft"]

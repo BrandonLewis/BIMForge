@@ -129,16 +129,6 @@ def _schema_doc(name: str, family_paths=()) -> dict | None:
     return _check_doc(doc, name, "PARAMS_SCHEMA") if doc else None
 
 
-def _is_family(name: str, family_paths=()) -> bool:
-    """Whether the registry has a family `name`."""
-    from bimforge.author.families import registry
-    try:
-        registry.get(name, family_paths)
-    except KeyError:
-        return False
-    return True
-
-
 def declared_families() -> set[str]:
     """The families a shipped schema file declares."""
     return {p.stem for p in _schemas_dir().glob("*.yaml")}
@@ -171,7 +161,8 @@ def tables_schema(name: str, family_paths=()) -> dict | None:
 
 
 def selectors(name: str, family_paths=()) -> list[dict]:
-    """Family `name`'s selectors: [{param, table, rule, ...}]."""
+    """Family `name`'s selectors: [{each, steps}], each a chain of
+    into / group / round_up steps down the merged tables."""
     doc = _schema_doc(name, family_paths)
     return list((doc or {}).get("selectors") or [])
 
@@ -215,6 +206,8 @@ def _top_level() -> dict:
             "project": {"type": "object", "additionalProperties": False,
                         "description": "bimforge.author.project."
                                        "ProjectContext.from_spec",
+                        # from_spec raises without them
+                        "required": ["name", "guid_ns"],
                         "properties": {
                             "name": {"type": "string"},
                             "epsg": {"type": "integer"},
@@ -348,15 +341,15 @@ def _static(doc: object, family_paths) -> list[Problem]:
     out = [Problem(_spec_path(e.absolute_path), e.message)
            for e in sorted(validator.iter_errors(doc), key=_path_key)]
     if isinstance(name, str) and not declared:
-        if _is_family(name, family_paths):
+        from bimforge.author.families import registry
+        known = registry.available(family_paths)
+        if name in known:
             out.append(Problem("family", f"{name!r} declares no schema: "
                                          f"its params are not checked",
                                "notice"))
         else:
-            from bimforge.author.families import registry
-            known = sorted(registry.available(family_paths))
             out.append(Problem("family", f"unknown family {name!r} "
-                                         f"(available: {known})"))
+                                         f"(available: {sorted(known)})"))
     return out
 
 
@@ -371,5 +364,230 @@ def check_spec(path, family_paths=()) -> list[Problem]:
     return problems + _selectors_pass(path, doc, family_paths)
 
 
+#: how a round_up step's keys read as numbers, and how many params each
+#: compares
+KEY_KINDS = {"number": 1, "feet_inches": 1, "size": 2}
+
+
+def _key_value(key, keys: str):
+    """A table key as numbers, parsed as the family's lookup parses it:
+    feet_inches '4-8' (headwall_section._parse_h_key), size '8x5', a
+    (span, height) pair (box_section._parse_size_key), number 12."""
+    if keys == "feet_inches":
+        s = str(key).strip()
+        if "-" in s:
+            f, i = s.split("-")
+            return float(f) + float(i) / 12.0
+        return float(s)
+    if keys == "size":
+        s, h = str(key).lower().split("x")
+        return float(s), float(h)
+    if keys == "number":
+        return float(key)
+    raise ValueError(f"unknown selector keys {keys!r} "
+                     f"({', '.join(KEY_KINDS)})")
+
+
+def _walk(node, dotted: str, where: str):
+    """(spec path, value) for every value `dotted` names under node:
+    `headwalls[].design_h_ft` walks every headwall; "" is node itself."""
+    found = [(where, node)]
+    for part in filter(None, dotted.split(".")):
+        many = part.endswith("[]")
+        key = part[:-2] if many else part
+        nxt = []
+        for at, val in found:
+            if not isinstance(val, dict) or key not in val:
+                continue        # absent: the static schema's to report
+            val = val[key]
+            if not many:
+                nxt.append((f"{at}.{key}", val))
+            elif isinstance(val, list):
+                nxt += [(f"{at}.{key}[{i}]", v) for i, v in enumerate(val)]
+        found = nxt
+    return found
+
+
+def _num(v):
+    """v as a float, or None: a wrong type is the static schema's."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    return float(v)
+
+
+def _tables_path(at) -> str:
+    return _spec_path(["params", "tables", *map(str, at)])
+
+
+def _covers(kv: tuple, vals: list, grace: float) -> bool:
+    """Whether key value(s) kv cover vals, compared as the lookups do:
+    with a grace, `v <= k + grace` (WallSection._lookup_key); else
+    `k + 1e-9 >= v` (HeadwallSection, BoxCulvertSection)."""
+    if grace:
+        return all(v <= k + grace for v, k in zip(vals, kv))
+    return all(k + 1e-9 >= v for v, k in zip(vals, kv))
+
+
+def _group_key(step: dict, value, level: dict):
+    """The key a group step's value names in `level`, or None; and the
+    values that have a table there, for the message. A map's keys match
+    as WallSection normalises wall_type: 1, "1" and "1A" all work."""
+    m = step.get("map")
+    if m is not None:
+        valid = [str(k) for k, t in m.items() if t in level]
+        norm = str(value).strip().lower()
+        for k, t in m.items():
+            if norm == str(k).lower():
+                return (t if t in level else None), valid
+        return None, valid
+    want = str(step.get("format", "{}")).format(value)
+    hit = next((k for k in level if str(k) == want), None)
+    return hit, [str(k) for k in level]
+
+
+def _parsed_keys(level: dict, keys: str, at, label):
+    """[(key, value tuple)] for a level's keys, or a Problem for the
+    first that does not read as `keys`."""
+    out = []
+    for k in level:
+        try:
+            kv = _key_value(k, keys)
+        except ValueError:
+            return Problem(_tables_path([*at, k]),
+                           f"key {k!r} does not read as {keys} ({label})",
+                           "tables")
+        out.append((k, kv if isinstance(kv, tuple) else (kv,)))
+    return out
+
+
+def _round_up(step, item, where, level, at, label, last):
+    """A round_up step: (problems, the key it descends into, or None when
+    it does not descend)."""
+    names = step["round_up"]
+    names = [names] if isinstance(names, str) else list(names)
+    keys = step.get("keys", "number")
+    listy = any("[]" in n for n in names)
+    if keys not in KEY_KINDS or len(names) != KEY_KINDS[keys]:
+        raise ValueError(f"selector at {where}: keys {keys!r} with "
+                         f"params {names} ({KEY_KINDS})")
+    if listy and (len(names) > 1 or not last):
+        raise ValueError(f"selector at {where}: a list param "
+                         f"({', '.join(names)}) must be the last step, "
+                         f"alone")
+    name = ".".join(map(str, at)) or "the tables"
+    parsed = _parsed_keys(level, keys, at, label)
+    if isinstance(parsed, Problem):
+        return [parsed], None
+    if not parsed:
+        return [Problem(_tables_path(at), f"{name} has no rows ({label})",
+                        "tables")], None
+    grace = float(step.get("grace", 0.0))
+    if listy:
+        groups = [[pv] for pv in _walk(item, names[0], where)]
+    else:
+        groups = [[(f"{where}.{n}", item.get(n)) for n in names]]
+    out, pick = [], None
+    for group in groups:
+        vals = [_num(v) for _, v in group]
+        if None in vals:
+            continue            # absent or not a number: the schema's
+        if "min" in step:
+            low = float(step["min"])
+            out += [Problem(p, f"{v} is below the minimum {low:g}",
+                            "tables")
+                    for (p, v), x in zip(group, vals) if x < low]
+        fits = [(kv, k) for k, kv in parsed if _covers(kv, vals, grace)]
+        if fits:
+            pick = min(fits, key=lambda t: t[0])[1]
+            continue
+        # name the param no key covers on its own, else the first
+        alone = [i for i in range(len(vals))
+                 if not any(_covers(kv[i:i + 1], vals[i:i + 1], grace)
+                            for _, kv in parsed)]
+        path = group[alone[0] if alone else 0][0]
+        shown = ("x".join(f"{x:g}" for x in vals) if len(vals) > 1
+                 else str(group[0][1]))
+        top = max(parsed, key=lambda t: t[1])[0]
+        out.append(Problem(path, f"{shown} is past the last row of "
+                                 f"{name} ({top}) in {label}", "tables"))
+    return out, (None if listy or out else pick)
+
+
+def _chain(steps, item: dict, where: str, tables, label: str):
+    """One item's steps down the tables; the first problem stops it, as
+    the build stops at the first row it cannot find."""
+    level, at = tables, []
+    for i, step in enumerate(steps):
+        name = ".".join(map(str, at)) or "the tables"
+        if not isinstance(level, dict):
+            return [Problem(_tables_path(at), f"{name} is not a table "
+                                              f"({label})", "tables")]
+        if "into" in step:
+            key = step["into"]
+            if key not in level:
+                return [Problem(_tables_path([*at, key]),
+                                f"no {key} in {name} ({label})", "tables")]
+        elif "group" in step:
+            param = step["group"]
+            if param not in item:
+                return []       # absent: the static schema's
+            key, valid = _group_key(step, item[param], level)
+            if key is None:
+                return [Problem(f"{where}.{param}",
+                                f"{param} {item[param]} has no table "
+                                f"(tables: {', '.join(valid)}) in {label}",
+                                "tables")]
+        elif "round_up" in step:
+            out, key = _round_up(step, item, where, level, at, label,
+                                 i == len(steps) - 1)
+            if out or key is None:
+                return out
+        else:
+            raise ValueError(f"selector at {where}: unknown step "
+                             f"{sorted(step)} (into, group, round_up)")
+        level = level[key]
+        at.append(key)
+    return []
+
+
+def _check_selector(sel: dict, params: dict, tables: dict, label: str):
+    """A selector's steps for each of its items: the problems a build
+    would meet at the family's row lookup, named by spec path."""
+    out = []
+    for where, item in _walk(params, sel.get("each", ""), "params"):
+        if isinstance(item, dict):
+            out += _chain(sel.get("steps") or [], item, where, tables,
+                          label)
+    return out
+
+
 def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
-    return []      # Task 5
+    """Each selector against the tables load_spec resolves: the error a
+    build would meet at the family, found before it."""
+    name = doc["family"]
+    sels = selectors(name, family_paths)
+    tschema = tables_schema(name, family_paths)
+    if not sels and not tschema:
+        return []       # nothing to hold the tables to
+    from bimforge.author.families.registry import load_spec
+    raw = doc.get("params") or {}
+    try:
+        spec = load_spec(path)
+    except (ValueError, KeyError) as exc:
+        where = next((f"params.{k}" for k in ("tables_pack", "tables_file")
+                      if raw.get(k)), "(spec)")
+        return [Problem(where, str(exc), "tables")]
+    tables = (spec.get("params") or {}).get("tables") or {}
+    if tschema:
+        jsonschema = _require_jsonschema()
+        errors = jsonschema.Draft202012Validator(tschema).iter_errors(tables)
+        out = [Problem(_spec_path(["params", "tables", *e.absolute_path]),
+                       e.message, "tables")
+               for e in sorted(errors, key=_path_key)]
+        if out:
+            return out
+    label = spec.get("_tables_standard") or "the spec's tables"
+    out = []
+    for sel in sels:
+        out += _check_selector(sel, raw, tables, label)
+    return out

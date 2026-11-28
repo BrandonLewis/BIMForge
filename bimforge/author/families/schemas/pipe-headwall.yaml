@@ -1,0 +1,79 @@
+# pipe-headwall: D89-type straight and L headwalls (families/pipe_headwall.py).
+# The rows come from a tables pack (caltrans/2025/d89-pipe-headwall) or
+# the project's tables_file; nothing here is an agency's value.
+family: pipe-headwall
+params:
+  type: object
+  required: [headwalls]
+  anyOf:
+    - required: [tables_pack]
+    - required: [tables_file]
+    - required: [tables]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    tables_pack: {$ref: "#/$defs/tables_pack"}
+    tables_file: {$ref: "#/$defs/tables_file"}
+    tables: {type: object, description: "inline tables, the row format below"}
+    headwalls:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required: [name, design_h_ft, length_ft]
+        additionalProperties: false
+        properties:
+          name: {type: string, minLength: 1}
+          form: {enum: [straight, L, l], default: straight}
+          design_h_ft: {type: number, exclusiveMinimum: 0,
+                        description: "design H, ft: the row is the smallest tabulated H that covers it"}
+          length_ft: {type: number, exclusiveMinimum: 0}
+          return_len_ft: {type: number, exclusiveMinimum: 0,
+                          description: "an L headwall's return leg, ft"}
+          openings:
+            type: array
+            items:
+              type: object
+              required: [shape, center_ft]
+              additionalProperties: false
+              properties:
+                shape: {enum: [circular, cmp_arch]}
+                center_ft: {type: number, description: "along the wall, ft"}
+                dia_ft: {type: number, exclusiveMinimum: 0}
+                span_ft: {type: number, exclusiveMinimum: 0}
+                rise_ft: {type: number, exclusiveMinimum: 0}
+                invert_z_ft: {type: number}
+                center_z_ft: {type: number}
+              allOf:
+                - if: {properties: {shape: {const: circular}}}
+                  then: {required: [dia_ft]}
+                - if: {properties: {shape: {const: cmp_arch}}}
+                  then: {required: [span_ft, rise_ft]}
+tables:
+  type: object
+  required: [headwall]
+  properties:
+    headwall:
+      type: object
+      minProperties: 1
+      propertyNames: {pattern: "^[0-9]+-[0-9]{1,2}$",
+                      description: "design H, feet-inches (3-11)"}
+      additionalProperties:
+        type: object
+        required: [T_ft, W_ft, C_ft, B_ft, F_ft, c, d, conc_cy_lf, reinf_lb_lf]
+        properties:
+          T_ft: {type: number, exclusiveMinimum: 0}
+          W_ft: {type: number, exclusiveMinimum: 0}
+          C_ft: {type: number, minimum: 0}
+          B_ft: {type: number, exclusiveMinimum: 0}
+          F_ft: {type: number, exclusiveMinimum: 0}
+          c: {type: string, description: "bar mark c, size@spacing"}
+          d: {type: string, description: "bar mark d, size@spacing"}
+          conc_cy_lf: {type: number, exclusiveMinimum: 0}
+          reinf_lb_lf: {type: number, minimum: 0}
+selectors:
+  - each: "headwalls[]"
+    steps:
+      - into: headwall
+      - {round_up: design_h_ft, keys: feet_inches}
