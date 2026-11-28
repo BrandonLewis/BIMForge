@@ -74,7 +74,7 @@ Through the overlap a reader that adds up every quantity on an element, across a
 - **What a reader sees once.** Through the overlap each quantity is stated twice per element, so a count of stated quantities doubles and a build-to-build compare reports the added sets. BidSheet.ai stores `source` in each modelled quantity's formula text (`IFC <source>`) and matches on nothing but the `IFC` prefix. Its first import of a new-set file reports every modelled quantity as changed, with identical values. The CHANGELOG says so.
 - **Docs.** `takeoff_workbook` and the README name the new sets; the example takeoff map is unchanged (it keys on quantity names, not sets).
 
-ProjectCommand and BidSheet.ai were sent the set names and the overlap on 2026-11-28, ahead of the build, as M.17 asks. ProjectCommand reads every quantity set generically. One release of overlap is enough for it, given the cost-item rule above and the moves file. BidSheet.ai's lead has not yet answered.
+ProjectCommand and BidSheet.ai were sent the set names and the overlap on 2026-11-28, ahead of the build, as M.17 asks. ProjectCommand reads every quantity set generically. One release of overlap is enough for it, given the cost-item rule above and the moves file. BidSheet.ai stores `source` as text and never matches on it (only its `IFC` prefix is checked), and one release of overlap is enough for it too. It asks that the release notes say an import right after the switch reports every modelled element as changed, once; values, units and prices are unchanged, and the workbook fingerprint does not include the formula.
 
 ## Not changed
 
