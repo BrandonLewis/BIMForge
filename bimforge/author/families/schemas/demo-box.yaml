@@ -1,0 +1,22 @@
+# demo-box: N square footings on a line (families/demo_box.py).
+family: demo-box
+params:
+  type: object
+  required: [count, size_ft, depth_ft, spacing_ft]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    count: {type: integer, minimum: 1, description: number of footings}
+    size_ft: {type: number, exclusiveMinimum: 0,
+              description: "footing plan size, ft (square)"}
+    depth_ft: {type: number, exclusiveMinimum: 0,
+               description: "footing depth, ft"}
+    spacing_ft: {type: number, exclusiveMinimum: 0,
+                 description: "centre-to-centre spacing along the line, ft"}
+    stated_cy:
+      type: number
+      minimum: 0
+      description: >-
+        the plans' total concrete, CY, which the gate holds the model to
+        (default: the model's own)
