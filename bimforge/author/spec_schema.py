@@ -696,3 +696,47 @@ def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
     for sel in sels:
         out += _check_selector(sel, raw, tables, label)
     return out
+
+
+_TOKEN = re.compile(r"\[\d+\]|[^.\[\]]+")
+
+
+def _resolve(node, root: dict):
+    """A node with its `#/$defs/<name>` reference followed (pointer
+    escapes undone, as `escape_pointer` wrote them)."""
+    while isinstance(node, dict) and "$ref" in node:
+        ref = node["$ref"]
+        if not ref.startswith("#/$defs/"):
+            return {}
+        name = ref[len("#/$defs/"):].replace("~1", "/").replace("~0", "~")
+        node = root.get("$defs", {}).get(name, {})
+    return node
+
+
+def declared(schema: dict, read_path: str) -> bool:
+    """Whether a params read (a TrackedParams path such as
+    `headwalls[0].openings[1].dia_ft`) is one the schema declares. An
+    object with no `additionalProperties: false` declares everything
+    under it."""
+    def walk(node, tokens):
+        node = _resolve(node, schema)
+        if not tokens:
+            return True
+        if node is True or node == {}:
+            return True
+        for key in ("anyOf", "oneOf", "allOf"):
+            if any(walk(b, tokens) for b in node.get(key, [])
+                   if isinstance(b, dict)
+                   and ("properties" in b or "items" in b)):
+                return True
+        tok, rest = tokens[0], tokens[1:]
+        if tok.startswith("["):
+            items = node.get("items")
+            return items is None or walk(items, rest)
+        props = node.get("properties") or {}
+        if tok in props:
+            return walk(props[tok], rest)
+        extra = node.get("additionalProperties", True)
+        return extra is not False and walk(
+            extra if isinstance(extra, dict) else {}, rest)
+    return walk(schema, _TOKEN.findall(read_path))

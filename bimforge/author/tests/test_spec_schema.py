@@ -588,3 +588,12 @@ def test_a_tables_file_that_is_not_a_mapping(tmp_path):
     assert [(p.layer, p.path) for p in probs] == [
         ("tables", "params.tables_file")]
     assert "must be a mapping of tables" in probs[0].message
+
+
+def test_declared_walks_objects_arrays_and_open_refs():
+    sch = ss.family_schema("pipe-headwall")
+    assert ss.declared(sch, "headwalls[0].openings[1].dia_ft")
+    assert ss.declared(sch, "headwalls[3].form")
+    assert not ss.declared(sch, "headwalls[0].colour")
+    assert not ss.declared(sch, "skew_deg")
+    assert ss.declared(sch, "tables.headwall.3-11.T_ft")   # open object
