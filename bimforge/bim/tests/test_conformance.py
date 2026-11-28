@@ -219,6 +219,10 @@ def test_the_variants_options_are_inside_the_takeoff_contract(built, name,
     their quantities: the advisory coverage section names nothing but the
     pipe supports' casing, reference geometry the family leaves unpaid on
     purpose (named so no pay rule matches it)."""
+    if (name, schema) not in built:
+        pytest.skip(f"{name} names the schemas it is built on")
+    if isinstance(built[name, schema], str):
+        pytest.skip(built[name, schema])
     from bimforge.bim.validate import validate
     r = validate(built[name, schema])
     unpaid = [x.get("instance", x["check"])

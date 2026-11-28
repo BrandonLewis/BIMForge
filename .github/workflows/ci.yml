@@ -105,15 +105,30 @@ jobs:
       - uses: actions/checkout@v5
       - name: The pinned rule set (bimforge/bim/contract/bsi_rules.yaml)
         id: pin
+        env:
+          # a fork's PR names its own pin, and the job installs and runs
+          # what the pin checks out: a fork is held to the base branch's pin
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          PIN=bimforge/bim/contract/bsi_rules.yaml
+          if [ "$FORK" = true ]; then
+            git fetch -q --depth=1 origin "$BASE_SHA"
+            git show "$BASE_SHA:$PIN" > "$RUNNER_TEMP/bsi_rules.yaml"
+            PIN="$RUNNER_TEMP/bsi_rules.yaml"
+          fi
           # flat `key: value` lines, read without PyYAML (the runner's
           # system Python, before setup-python, may not have it)
-          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          PIN="$PIN" python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import os, re
           pin = {}
-          for line in open("bimforge/bim/contract/bsi_rules.yaml"):
+          for line in open(os.environ["PIN"]):
               key, sep, value = line.split("#")[0].partition(":")
               if sep:
                   pin[key.strip()] = value.strip()
+          # an owner/name and a full commit, nothing else
+          assert re.fullmatch(r"[\w.-]+/[\w.-]+", pin["repository"]), pin
+          assert re.fullmatch(r"[0-9a-f]{40}", pin["ref"]), pin
           print(f"repository={pin['repository']}")
           print(f"ref={pin['ref']}")
           EOF
