@@ -127,3 +127,105 @@ def selectors(name: str, family_paths=()) -> list[dict]:
     """Family `name`'s selectors: [{param, table, rule, ...}]."""
     doc = _schema_doc(name, family_paths)
     return list((doc or {}).get("selectors") or [])
+
+
+#: gate.schema: what est-bim build does with check_spec's problems
+SCHEMA_MODES = ("warn", "error", "off")
+
+
+def _str_or_null() -> dict:
+    return {"type": ["string", "null"]}
+
+
+def _top_level() -> dict:
+    """The spec's own keys, from the constants load_spec checks with."""
+    from bimforge.author.emit_ifc import SWEEP_MODES
+    from bimforge.author.families.registry import (OUTPUT_KEYS,
+                                                   REQUIRED_SPEC_KEYS)
+    from bimforge.author.gate import SOLID_BODY_MODES
+    from bimforge.author.modified import MODIFIED_MODES
+    from bimforge.author.params_tracking import UNREAD_PARAM_MODES
+    outputs = {k: _str_or_null() for k in OUTPUT_KEYS}
+    outputs.update({
+        "ifc_allow_local": {"type": "boolean"},
+        "ifc_sweeps": {"enum": list(SWEEP_MODES)},
+        "ifc_instancing": {"type": "boolean"},
+    })
+    return {
+        "type": "object",
+        "required": list(REQUIRED_SPEC_KEYS),
+        "additionalProperties": False,
+        "properties": {
+            "family": {"type": "string", "minLength": 1,
+                       "description": "the family that builds this spec"},
+            "params": {"type": "object",
+                       "description": "the family's parameters"},
+            "paycodes": {"type": "string", "minLength": 1,
+                         "description": "the paycodes file, relative to "
+                                        "the spec"},
+            "outputs": {"type": "object", "additionalProperties": False,
+                        "minProperties": 1, "properties": outputs},
+            "project": {"type": "object",
+                        "description": "bimforge.author.project."
+                                       "ProjectContext.from_spec",
+                        "properties": {
+                            "name": {"type": "string"},
+                            "epsg": {"type": "integer"},
+                            "base": {"type": "array", "minItems": 2,
+                                     "maxItems": 3,
+                                     "items": {"type": "number"}},
+                            "guid_ns": {"type": "string"},
+                            "schema": {"enum": ["IFC4X3_ADD2", "IFC4"]},
+                            "facility": {"type": "object"},
+                            "alignments": {"type": "string"},
+                            "vertical_datum": {"type": "string"}}},
+            "ifc": {"type": "object", "additionalProperties": False,
+                    "properties": {"sweeps": {"enum": list(SWEEP_MODES)}}},
+            "spatial_parts": {"type": "array", "items": {
+                "type": "object", "required": ["match", "part"],
+                "properties": {"match": {"type": "string"},
+                               "part": {"type": "string"}}}},
+            "gate": {"type": "object", "additionalProperties": False,
+                     "properties": {
+                         "solid_bodies": {"enum": list(SOLID_BODY_MODES)},
+                         "unread_params": {"enum": list(UNREAD_PARAM_MODES)},
+                         "ignore": {"type": "array",
+                                    "items": {"type": "string"}},
+                         "modified": {"enum": list(MODIFIED_MODES)},
+                         "schema": {"enum": list(SCHEMA_MODES)}}},
+            "style_pack": {"type": "string", "minLength": 1},
+            "ifc_surfaces": {"type": "object"},
+            "bodies": {"type": "array", "items": {
+                "type": "object", "required": ["match", "body"]}},
+            "placement": {"type": "object"},
+            "terrain": {"type": "object",
+                        "description": "bimforge.terrain.spec"},
+            "conformance": {"type": "object",
+                            "description": "read by the conformance "
+                                           "suite only"},
+            "notes": {"$ref": "#/$defs/doc"},
+        },
+    }
+
+
+def spec_schema(families=None) -> dict:
+    """The whole-spec schema: the top-level keys, and each declared
+    family's params (`families`: names; default every shipped schema)."""
+    names = sorted(declared_families() if families is None else families)
+    out = {"$schema": SCHEMA_DIALECT,
+           "$id": "https://bimforge.dev/spec.schema.json",
+           "title": "bimforge build spec",
+           **_top_level(),
+           "$defs": copy.deepcopy(SHARED_DEFS),
+           "allOf": []}
+    for name in names:
+        doc = _schema_doc(name, None)
+        if doc is None:
+            continue
+        out["$defs"][f"params/{name}"] = copy.deepcopy(doc["params"])
+        out["allOf"].append({
+            "if": {"properties": {"family": {"const": name}},
+                   "required": ["family"]},
+            "then": {"properties": {"params": {
+                "$ref": f"#/$defs/params~1{name}"}}}})
+    return out

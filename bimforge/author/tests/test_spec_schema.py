@@ -34,3 +34,31 @@ def test_a_schema_file_has_only_its_known_sections(tmp_path):
                    "utf-8")
     with pytest.raises(ValueError, match="unknown sections"):
         ss._read_schema_file(bad)
+
+
+def test_the_spec_schema_takes_the_registry_s_own_keys():
+    from bimforge.author.emit_ifc import SWEEP_MODES
+    from bimforge.author.families.registry import (OUTPUT_KEYS,
+                                                   REQUIRED_SPEC_KEYS)
+    sch = ss.spec_schema()
+    assert sch["$schema"] == ss.SCHEMA_DIALECT
+    assert set(sch["required"]) == set(REQUIRED_SPEC_KEYS)
+    outs = sch["properties"]["outputs"]["properties"]
+    assert set(OUTPUT_KEYS) <= set(outs)
+    assert outs["ifc_sweeps"]["enum"] == list(SWEEP_MODES)
+
+
+def test_the_spec_schema_picks_params_by_family():
+    sch = ss.spec_schema()
+    assert "params/demo-box" in sch["$defs"]
+    rule = next(r for r in sch["allOf"]
+                if r["if"]["properties"]["family"]["const"] == "demo-box")
+    assert rule["then"]["properties"]["params"] == {
+        "$ref": "#/$defs/params~1demo-box"}
+
+
+def test_the_gate_block_takes_every_mode():
+    from bimforge.author.params_tracking import UNREAD_PARAM_MODES
+    gate = ss.spec_schema()["properties"]["gate"]["properties"]
+    assert gate["unread_params"]["enum"] == list(UNREAD_PARAM_MODES)
+    assert gate["schema"]["enum"] == list(ss.SCHEMA_MODES)
