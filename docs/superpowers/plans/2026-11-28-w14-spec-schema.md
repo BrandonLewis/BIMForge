@@ -676,8 +676,8 @@ selectors:
 
 **Steps.**
 - `into: KEY`: descend into `KEY`. If it is missing, report "no KEY in <what>".
-- `group: PARAM` with optional `map:` or `format:` (default `"{}"`): the item's value of `PARAM`, mapped or formatted, names the next key. A value is matched to a `map:` key as `str(v).strip().lower() == str(k).lower()`, as `WallSection` normalises `wall_type`, so `1`, `"1"` and `1A` all work. Missing: "PARAM X has no table (tables: ...)".
-- `round_up: PARAM | [PARAMS]`, `keys:`, optional `grace:` (added to each key value) and `min:`: among the current level's keys, the smallest that covers every value. `size` keys compare pairwise, (s, h), as `BoxCulvertSection._lookup` does. `PARAM` may name a list inside the item (`design_h_segments[].H_ft`): every value is checked and the step does not descend (it must be the last step). Past the largest key: "<path>: X is past the last row of <where> (N)". Below `min`: "<path>: X is below the minimum N".
+- `group: PARAM` with optional `map:` or `format:` (default `"{}"`): the item's value of `PARAM`, mapped or formatted, names the next key. A value is matched to a `map:` key as `str(v).strip().lower() == str(k).lower()`, as `WallSection` normalises `wall_type`, so `1`, `"1"` and `1A` all work. Optional `cast: int` (the only cast) is applied to the value first, as `BoxCulvertSection` does `int(cells)`, so `1.0` selects `single`; B3 does not cast, since the build refuses `wall_type: 1.0`. Missing: "PARAM X has no table (tables: ...)".
+- `round_up: PARAM | [PARAMS]`, `keys:`, optional `grace:` (added to each key value), `min:` and `keys_typed: true`: among the current level's keys, the smallest that covers every value. `size` keys compare pairwise, (s, h), as `BoxCulvertSection._lookup` does; when no size covers the pair: "no tabulated size in <where> covers SxH (<param paths>)". `keys_typed: true` means a key must be a number, not a string, as the build indexes it (`BoxCulvertSection._cover_row` floats each key and indexes `covers[int(c)]` or `covers[c]`, so a quoted `"10"` crashes it): every quoted key is a problem, "<where>: key '10' is quoted; the build reads these keys as numbers (quote-free YAML: 10:)". `PARAM` may name a list inside the item (`design_h_segments[].H_ft`): every value is checked and the step does not descend (it must be the last step). Past the largest key: "<path>: X is past the last row of <where> (N)". Below `min`: "<path>: X is below the minimum N".
 - A path in a message is the spec path of the item's param (`params.culverts[1].earth_cover_ft`).
 
 **Specialise (Task 15).** Only a selector whose steps are all `into`, plus one final single-param `round_up`, gives that param a `maximum`. Any other selector adds a description line naming the tables it is checked against. A pairwise or grouped bound cannot be put in a static schema honestly.
@@ -695,10 +695,14 @@ selectors:
 selectors:
   - each: "culverts[]"
     steps:
-      - {group: cells, map: {1: single, 2: double}}
+      - {group: cells, map: {1: single, 2: double}, cast: int}
       - {round_up: [span_ft, height_ft], keys: size}
       - into: covers
-      - {round_up: earth_cover_ft, keys: number}   # + min: if the sheets set one
+      # the 2025 D80/D81 sheets set no minimum cover for the cast-in-place
+      # box ("For boxes with span or height or cover greater than those
+      # shown in tables, a special design is required"); min: 0 refuses a
+      # negative cover, which the build accepts
+      - {round_up: earth_cover_ft, keys: number, keys_typed: true, min: 0}
 # standard-plan, B3 (Task 11): Case 1 only, said in the schema's description
 selectors:
   - each: "walls[]"
@@ -708,6 +712,9 @@ selectors:
               "6a": type_6a_case_1, "6b": type_6b_case_1}
       - into: table
       - {round_up: "design_h_segments[].H_ft", keys: number, grace: 0.5}
+      # the build applies the 6-in grace to every type, Type 6 included,
+      # though B3-7A/B cap Type 6 at Design H 6'-0" with no grace note; the
+      # selector mirrors the build until that is fixed (roadmap row P.13)
 ```
 
 Also in Task 5, from the Tasks 1-4 review: the top-level `project` schema gets `"required": ["name", "guid_ns"]`, since `ProjectContext.from_spec` raises without them, with a negative test that leaves out `guid_ns`. And `_static` calls `registry.available(family_paths)` once and uses it for both the unknown-family check and its message.

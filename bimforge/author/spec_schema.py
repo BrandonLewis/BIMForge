@@ -418,6 +418,7 @@ def _num(v):
 
 
 def _tables_path(at) -> str:
+    """The spec path of a place in the merged tables: params.tables.a.b"""
     return _spec_path(["params", "tables", *map(str, at)])
 
 
@@ -438,6 +439,7 @@ GROUP_CASTS = {"int": int}
 
 
 def _round_up_names(step) -> list:
+    """A round_up step's params as a list: one name, or several."""
     names = step["round_up"]
     return [names] if isinstance(names, str) else list(names)
 
@@ -509,26 +511,30 @@ def _group_key(step: dict, value, level: dict):
 
 
 def _parsed_keys(level: dict, step: dict, at, label):
-    """[(key, value tuple)] for a level's keys, or a Problem for the
-    first that the build would not read: one its parse refuses, or (with
-    keys_typed) a quoted key where the build indexes by number."""
+    """([(key, value tuple)], [Problem]) for a level's keys: a Problem
+    for every key the build would not read, one its parse refuses or
+    (with keys_typed) a quoted key where the build indexes by number.
+    Every such key is reported, a key the lookup never reaches too: the
+    same policy as the row format's (every row, not only those picked)."""
     keys = step.get("keys", "number")
     name = ".".join(map(str, at)) or "the tables"
-    out = []
+    out, bad = [], []
     for k in level:
         if step.get("keys_typed") and isinstance(k, str):
-            return Problem(_tables_path([*at, k]),
-                           f"{name}: key {k!r} is quoted; the build reads "
-                           f"these keys as numbers (quote-free YAML: {k}:)",
-                           "tables")
+            bad.append(Problem(_tables_path([*at, k]),
+                               f"{name}: key {k!r} is quoted; the build "
+                               f"reads these keys as numbers (quote-free "
+                               f"YAML: {k}:)", "tables"))
+            continue
         try:
             kv = _key_value(k, keys)
         except ValueError:
-            return Problem(_tables_path([*at, k]),
-                           f"key {k!r} does not read as {keys} ({label})",
-                           "tables")
+            bad.append(Problem(_tables_path([*at, k]),
+                               f"key {k!r} does not read as {keys} "
+                               f"({label})", "tables"))
+            continue
         out.append((k, kv if isinstance(kv, tuple) else (kv,)))
-    return out
+    return out, bad
 
 
 def _round_up(step, item, where, level, at, label):
@@ -537,9 +543,9 @@ def _round_up(step, item, where, level, at, label):
     names = _round_up_names(step)
     listy = any("[]" in n for n in names)
     name = ".".join(map(str, at)) or "the tables"
-    parsed = _parsed_keys(level, step, at, label)
-    if isinstance(parsed, Problem):
-        return [parsed], None
+    parsed, bad = _parsed_keys(level, step, at, label)
+    if bad:
+        return bad, None
     if not parsed:
         return [Problem(_tables_path(at), f"{name} has no rows ({label})",
                         "tables")], None
@@ -626,6 +632,27 @@ def _check_selector(sel: dict, params: dict, tables: dict, label: str):
     return list(dict.fromkeys(out))
 
 
+def _tables_file_problem(path: Path, tf) -> Problem | None:
+    """A tables_file that does not parse to a mapping, which load_spec
+    would let through as a YAMLError or an AttributeError in its merge."""
+    if not isinstance(tf, str):
+        return None
+    tf_path = path.parent / tf
+    if not tf_path.is_file():
+        return None             # load_spec says it is not found
+    try:
+        data = yaml.safe_load(tf_path.read_text("utf-8"))
+    except yaml.YAMLError as exc:
+        return Problem("params.tables_file", f"{tf}: does not parse: {exc}",
+                       "tables")
+    if data is not None and not isinstance(data, dict):
+        return Problem("params.tables_file", f"{tf}: must be a mapping of "
+                                             f"tables, not a "
+                                             f"{type(data).__name__}",
+                       "tables")
+    return None
+
+
 def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
     """Each selector against the tables load_spec resolves: the error a
     build would meet at the family, found before it."""
@@ -636,11 +663,19 @@ def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
         return []       # nothing to hold the tables to
     from bimforge.author.families.registry import load_spec
     raw = doc.get("params") or {}
+    bad = _tables_file_problem(path, raw.get("tables_file"))
+    if bad:
+        return [bad]
     try:
         spec = load_spec(path)
+    except yaml.YAMLError as exc:
+        return [Problem("params.tables_file", f"does not parse: {exc}",
+                        "tables")]
     except (ValueError, KeyError) as exc:
         # a failure about the tables is the tables'; anything else
-        # (alignments, placement, a regex) is the spec's
+        # (alignments, placement, a regex) is the spec's. This relies on
+        # registry's messages naming the key: _load_tables_pack's
+        # "tables_pack ..." and load_spec's "tables_file ... not found"
         msg = str(exc.args[0]) if exc.args else str(exc)
         key = next((k for k in ("tables_pack", "tables_file")
                     if k in msg), None)

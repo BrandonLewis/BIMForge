@@ -279,7 +279,8 @@ def test_a_pack_that_is_not_installed(tmp_path):
     path = _pipe_headwall_spec(tmp_path,
                                pack="caltrans/1999/d89-pipe-headwall")
     probs = ss.check_spec(path)
-    assert [p.layer for p in probs] == ["tables"]
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables_pack")]
 
 
 def test_feet_inches_keys():
@@ -290,11 +291,13 @@ def test_feet_inches_keys():
 
 # the selector engine, on small inline tables
 
+# box-culvert's selector as Task 9 ships it (the plan's amendment)
 _BOX = {"each": "culverts[]", "steps": [
-    {"group": "cells", "map": {1: "single", 2: "double"}},
+    {"group": "cells", "map": {1: "single", 2: "double"}, "cast": "int"},
     {"round_up": ["span_ft", "height_ft"], "keys": "size"},
     {"into": "covers"},
-    {"round_up": "earth_cover_ft", "keys": "number"}]}
+    {"round_up": "earth_cover_ft", "keys": "number", "keys_typed": True,
+     "min": 0}]}
 
 _B3 = {"each": "walls[]", "steps": [
     {"group": "wall_type",
@@ -391,6 +394,8 @@ def test_round_up_without_grace_allows_only_the_lookups_tolerance():
     sel = {"each": "", "steps": [{"round_up": "H", "keys": "feet_inches"}]}
     table = {"3-11": {}, "4-8": {}}
     assert _check(sel, {"H": 4 + 8 / 12}, table) == []
+    assert _check(sel, {"H": 4 + 8 / 12 + 1e-10}, table) == []
+    assert _check(sel, {"H": 4 + 8 / 12 + 5e-9}, table) != []
     assert _check(sel, {"H": 4.67}, table) != []
 
 
@@ -413,6 +418,8 @@ def test_a_list_param_reports_every_failing_value_by_its_own_path():
 
 
 def test_a_list_param_must_be_the_last_step():
+    """The one definition check that goes through _check_selector: a
+    selector is checked before it is run."""
     sel = {"each": "", "steps": [{"round_up": "s[].H", "keys": "number"},
                                  {"into": "x"}]}
     with pytest.raises(ValueError, match="last step"):
@@ -479,16 +486,19 @@ def test_a_headwall_key_the_build_cannot_read(tmp_path):
 
 
 def test_a_group_cast_to_int_as_the_box_culvert_reads_cells():
-    sel = {"each": "culverts[]", "steps": [
-        {"group": "cells", "map": {1: "single", 2: "double"},
-         "cast": "int"},
-        {"round_up": ["span_ft", "height_ft"], "keys": "size"},
-        {"into": "covers"},
-        {"round_up": "earth_cover_ft", "keys": "number"}]}
-    assert _check(sel, _box(cells=1.0, height=5.0), _BOX_TABLES) == []
+    assert _check(_BOX, _box(cells=1.0, height=5.0), _BOX_TABLES) == []
     # without the cast, 1.0 is not 1 (str "1.0")
-    assert [p for p, _ in _check(_BOX, _box(cells=1.0, height=5.0),
+    uncast = {"each": "culverts[]", "steps": [
+        dict(_BOX["steps"][0]), *_BOX["steps"][1:]]}
+    del uncast["steps"][0]["cast"]
+    assert [p for p, _ in _check(uncast, _box(cells=1.0, height=5.0),
                                  _BOX_TABLES)] == ["params.culverts[0].cells"]
+
+
+def test_the_box_selector_refuses_a_negative_cover():
+    probs = _check(_BOX, _box(height=5.0, cover=-1.0), _BOX_TABLES)
+    assert probs == [("params.culverts[0].earth_cover_ft",
+                      "-1.0 is below the minimum 0")]
 
 
 def test_b3_does_not_cast_wall_type():
@@ -511,10 +521,14 @@ def test_typed_keys_refuse_a_quoted_key():
         {"into": "covers"},
         {"round_up": "c", "keys": "number", "keys_typed": True}]}
     assert _check(sel, {"c": 5}, {"covers": {10: {}, 20.5: {}}}) == []
-    probs = _check(sel, {"c": 5}, {"covers": {"10": {}, 20: {}}})
+    probs = _check(sel, {"c": 5}, {"covers": {"10": {}, 20: {},
+                                              "20.5": {}}})
     assert probs == [("params.tables.covers.10",
                       "covers: key '10' is quoted; the build reads these "
-                      "keys as numbers (quote-free YAML: 10:)")]
+                      "keys as numbers (quote-free YAML: 10:)"),
+                     ("params.tables.covers.20.5",
+                      "covers: key '20.5' is quoted; the build reads these "
+                      "keys as numbers (quote-free YAML: 20.5:)")]
     # untyped, a quoted key reads as a number
     sel["steps"][1].pop("keys_typed")
     assert _check(sel, {"c": 5}, {"covers": {"10": {}, 20: {}}}) == []
@@ -554,3 +568,23 @@ def test_a_badly_defined_selector_is_refused(bad, match):
 @pytest.mark.parametrize("family", sorted(ss.declared_families()))
 def test_every_shipped_schema_s_selectors_are_well_formed(family):
     ss.check_selectors_defined(ss.selectors(family))
+
+
+def _tables_file_text(tmp_path, text):
+    path = _pipe_headwall_spec(tmp_path)
+    (tmp_path / "caltrans-pipe-headwall-tables.example.yaml").write_text(
+        text, "utf-8")
+    return path
+
+
+def test_a_tables_file_that_does_not_parse(tmp_path):
+    probs = ss.check_spec(_tables_file_text(tmp_path, "headwall: [1, 2"))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables_file")]
+
+
+def test_a_tables_file_that_is_not_a_mapping(tmp_path):
+    probs = ss.check_spec(_tables_file_text(tmp_path, "[1, 2]"))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables_file")]
+    assert "must be a mapping of tables" in probs[0].message
