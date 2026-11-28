@@ -2027,8 +2027,11 @@ def test_volume_formulas_are_written_and_recompute(tmp_path):
     for el in f.by_type("IfcFooting"):
         for rel in el.IsDefinedBy:
             qset = rel.RelatingPropertyDefinition
-            if qset.is_a("IfcElementQuantity"):
-                got[el.Name] = {q.Name: q for q in qset.Quantities}
+            # the new sets (M.17): the formula's names span the two
+            if (qset.is_a("IfcElementQuantity")
+                    and qset.Name != "Qto_BaseQuantities"):
+                got.setdefault(el.Name, {}).update(
+                    {q.Name: q for q in qset.Quantities})
     assert got["box"]["GrossVolume"].Formula == "Length * Width * Height"
     assert got["beam"]["GrossVolume"].Formula == "CrossSectionArea * Length"
     assert got["beam"]["CrossSectionArea"].AreaValue == pytest.approx(
@@ -2136,26 +2139,7 @@ def test_standard_qto_refuses_an_unknown_measure(tmp_path):
         emit_ifc(m, str(tmp_path / "bad.ifc"), PC)
 
 
-def test_standard_qto_never_overrides_the_base_quantities(tmp_path):
-    import ifcopenshell
-    from bimforge.bim.ifc_takeoff import quantities_of
-
-    m = _fixture_model()
-    el = m.element("PS-1 footing")
-    out0 = tmp_path / "base.ifc"
-    emit_ifc(m, str(out0), PC)
-    f0 = ifcopenshell.open(str(out0))
-    e0 = next(e for e in f0.by_type("IfcFooting") if e.Name == "PS-1 footing")
-    base = quantities_of(e0)["Length"]
-    el.standard_qto = {"Qto_FootingBaseQuantities": {"Length": ("length", 999.0)}}
-    out = tmp_path / "clash.ifc"
-    emit_ifc(m, str(out), PC)
-    f = ifcopenshell.open(str(out))
-    e = next(e for e in f.by_type("IfcFooting") if e.Name == "PS-1 footing")
-    assert quantities_of(e)["Length"] == pytest.approx(base)
-
-
-def test_standard_qto_skips_an_empty_set(tmp_path):
+def test_an_empty_family_set_adds_nothing_to_the_standard_set(tmp_path):
     import ifcopenshell
     import ifcopenshell.util.element
 
@@ -2165,27 +2149,9 @@ def test_standard_qto_skips_an_empty_set(tmp_path):
     emit_ifc(m, str(out), PC)
     f = ifcopenshell.open(str(out))
     el = next(e for e in f.by_type("IfcFooting") if e.Name == "PS-1 footing")
-    assert "Qto_FootingBaseQuantities" not in ifcopenshell.util.element.get_psets(
-        el, qtos_only=True)
-
-
-def test_standard_qto_never_overrides_base_in_ifc2gis(tmp_path):
-    import ifcopenshell
-    from bimforge.bim.ifc2gis import _quantities
-
-    m = _fixture_model()
-    base_out = tmp_path / "base.ifc"
-    emit_ifc(m, str(base_out), PC)
-    f0 = ifcopenshell.open(str(base_out))
-    e0 = next(e for e in f0.by_type("IfcFooting") if e.Name == "PS-1 footing")
-    base = _quantities(e0, 1.0)["Length"]
-    m.element("PS-1 footing").standard_qto = {
-        "Qto_FootingBaseQuantities": {"Length": ("length", 999.0)}}
-    out = tmp_path / "clash.ifc"
-    emit_ifc(m, str(out), PC)
-    f = ifcopenshell.open(str(out))
-    e = next(e for e in f.by_type("IfcFooting") if e.Name == "PS-1 footing")
-    assert _quantities(e, 1.0)["Length"] == pytest.approx(base)
+    std = ifcopenshell.util.element.get_psets(el, qtos_only=True)[
+        "Qto_FootingBaseQuantities"]
+    assert set(std) - {"id"} == {"Length", "GrossVolume"}
 
 
 def test_a_pset_measure_is_written_typed_in_project_units(tmp_path):
@@ -2223,8 +2189,11 @@ def test_a_standard_quantity_may_carry_its_formula(tmp_path):
     out = tmp_path / "std.ifc"
     emit_ifc(m, str(out), PC)
     f = ifcopenshell.open(str(out))
+    # PS-1's own: every footing has the set now (M.17)
     q = {x.Name: x for qs in f.by_type("IfcElementQuantity")
-         if qs.Name == "Qto_FootingBaseQuantities" for x in qs.Quantities}
+         if qs.Name == "Qto_FootingBaseQuantities"
+         and qs.DefinesOccurrence[0].RelatedObjects[0].Name == "PS-1 footing"
+         for x in qs.Quantities}
     assert q["GrossVolume"].Formula == "Length * Width * Height"
     assert q["Length"].Formula is None
     assert _ifc_formula_check(m, str(out)) == []
@@ -2278,11 +2247,13 @@ def test_one_hostile_formula_fails_only_its_own_quantity(tmp_path):
     formula beside a Length whose formula is NaN fails as well."""
     from bimforge.author.gate import _ifc_formula_check
     m = _fixture_model()
+    # the values are the build's (M.17 refuses any other); the formulas
+    # are the family's
     m.element("PS-1 footing").standard_qto = {"Qto_FootingBaseQuantities": {
         "Length": ("length", 4.0, "1e309 - 1e309"),
-        "Width": ("length", 4.0), "Height": ("length", 2.0),
-        "Depth": ("length", 2.0, "Height"),                   # holds
-        "GrossVolume": ("volume", 33.0, "Length * Width * Height")}}
+        "Width": ("length", 4.0, "Length"),                   # holds
+        "Height": ("length", 2.0),
+        "GrossVolume": ("volume", 32.0, "Length * Width")}}
     out = tmp_path / "hostile.ifc"
     emit_ifc(m, str(out), PC)
     fails = _ifc_formula_check(m, str(out))
@@ -2343,10 +2314,11 @@ def test_dimensions_take_text_leave_out_an_optional_one_and_feed_a_formula(
     m = _fixture_model()
     el = m.element("PS-1 footing")
     el.family_class = "x"
-    el.dimensions = {"A": 12.0, "B": 2.5, "T": "12+50.00"}
-    # a Length over two dimensions in another set: 12 - 2.5 = 9.5 ft
+    el.dimensions = {"A": 12.0, "B": 8.0, "T": "12+50.00"}
+    # a Length over two dimensions in another set: 12 - 8 = 4 ft, the
+    # footing's measured Length (M.17 refuses any other)
     el.standard_qto = {"Qto_FootingBaseQuantities": {
-        "Length": ("length", 9.5, "A - B")}}
+        "Length": ("length", 4.0, "A - B")}}
     out = tmp_path / "dims.ifc"
     emit_ifc(m, str(out), PC)
     f = ifcopenshell.open(str(out))
@@ -2370,3 +2342,104 @@ def test_dimensions_take_text_leave_out_an_optional_one_and_feed_a_formula(
     el.dimensions = {"A": 12.0, "T": "12+50.00"}
     with pytest.raises(ValueError, match=r"requires \['A', 'B', 'T'\]"):
         emit_ifc(m, str(tmp_path / "missing.ifc"), PC)
+
+
+def test_quantities_go_to_the_standard_set_or_bimforges(tmp_path):
+    """M.17: a footing's Length and GrossVolume are in
+    Qto_FootingBaseQuantities; its Count, GrossArea, Perimeter, mean Width
+    and volume-equivalent Height in BIMForge_BaseQuantities; and the old
+    Qto_BaseQuantities beside them through the overlap release, holding
+    all of them. A fastener's class has no standard set."""
+    import ifcopenshell
+    import ifcopenshell.util.element as ue
+
+    m = _fixture_model()
+    out = tmp_path / "m17.ifc"
+    emit_ifc(m, str(out), PC)
+    f = ifcopenshell.open(str(out))
+    el = next(e for e in f.by_type("IfcFooting") if e.Name == "PS-1 footing")
+    qtos = ue.get_psets(el, qtos_only=True)
+
+    def names(s):
+        return set(qtos[s]) - {"id"}
+    assert names("Qto_FootingBaseQuantities") == {"Length", "GrossVolume"}
+    assert names("BIMForge_BaseQuantities") == {
+        "Count", "GrossArea", "Perimeter", "Height", "Width"}
+    assert names("Qto_BaseQuantities") == (
+        names("Qto_FootingBaseQuantities") | names("BIMForge_BaseQuantities"))
+    k = m.ctx.ft_to_m
+    assert qtos["Qto_FootingBaseQuantities"]["GrossVolume"] == pytest.approx(
+        32.0 * k ** 3)
+    assert qtos["BIMForge_BaseQuantities"]["Height"] == pytest.approx(2.0 * k)
+    (bolt,) = f.by_type("IfcMechanicalFastener")
+    assert set(ue.get_psets(bolt, qtos_only=True)) == {
+        "Qto_BaseQuantities", "BIMForge_BaseQuantities"}
+
+
+def test_legacy_qto_false_writes_the_new_sets_alone(tmp_path):
+    import ifcopenshell
+    m = _fixture_model()
+    out = tmp_path / "new.ifc"
+    emit_ifc(m, str(out), PC, legacy_qto=False)
+    f = ifcopenshell.open(str(out))
+    assert {q.Name for q in f.by_type("IfcElementQuantity")} == {
+        "Qto_FootingBaseQuantities", "BIMForge_BaseQuantities"}
+
+
+def test_the_new_sets_are_keyed_after_the_sweep(tmp_path):
+    """The new sets are written after the GlobalId sweep, keyed by their
+    element and name (as BIMForge_Dimensions is), so no root the sweep
+    numbers by file position moves (test_example_globalids)."""
+    import ifcopenshell
+    m = _fixture_model()
+    out = tmp_path / "keyed.ifc"
+    emit_ifc(m, str(out), PC)
+    f = ifcopenshell.open(str(out))
+    new = [q for q in f.by_type("IfcElementQuantity")
+           if q.Name != "Qto_BaseQuantities"]
+    assert new
+    for qs in new:
+        (rel,) = qs.DefinesOccurrence
+        (prod,) = rel.RelatedObjects
+        assert qs.GlobalId == m.ctx.guid(f"qto/{prod.GlobalId}/{qs.Name}")
+        assert rel.GlobalId == m.ctx.guid(
+            f"rel/IfcRelDefinesByProperties/{qs.GlobalId}")
+
+
+def test_the_box_formula_holds_across_a_walls_two_sets(tmp_path):
+    """M.3 after M.17: a wall's box GrossVolume sits in
+    Qto_WallBaseQuantities with its Length; Width and the volume-equivalent
+    Height are in BIMForge_BaseQuantities. The formula keeps its text and
+    the gate reads it over both."""
+    import ifcopenshell
+    from bimforge.author.gate import _ifc_formula_check
+    ctx = ProjectContext(name="formula", epsg=2226, base_e=6_594_000.0,
+                         base_n=1_943_000.0, guid_ns=uuid.UUID(int=32))
+    m = StructureModel("wall", ctx)
+    stem = Prism("stem", [(0, 0), (20, 0), (20, 1), (0, 1)], 0.0, 8.0)
+    m.add(Element.from_geometry("stem", stem, ifc_class="IfcWall",
+                                volume_formula="box",
+                                quantities={"length_ft": 20.0,
+                                            "width_ft": 1.0}))
+    out = tmp_path / "wall.ifc"
+    emit_ifc(m, str(out))
+    f = ifcopenshell.open(str(out))
+    (wall,) = f.by_type("IfcWall")
+    sets = {r.RelatingPropertyDefinition.Name:
+            {q.Name: q for q in r.RelatingPropertyDefinition.Quantities}
+            for r in wall.IsDefinedBy
+            if r.RelatingPropertyDefinition.is_a("IfcElementQuantity")}
+    std = sets["Qto_WallBaseQuantities"]
+    assert std["GrossVolume"].Formula == "Length * Width * Height"
+    assert {"Length", "GrossFootPrintArea"} <= set(std)
+    assert not {"Width", "Height"} & set(std)
+    assert {"Width", "Height"} <= set(sets["BIMForge_BaseQuantities"])
+    assert _ifc_formula_check(m, str(out)) == []
+
+
+def test_a_family_value_the_build_did_not_measure_is_refused(tmp_path):
+    m = _fixture_model()
+    m.element("PS-1 footing").standard_qto = {
+        "Qto_FootingBaseQuantities": {"Length": ("length", 999.0)}}
+    with pytest.raises(ValueError, match="999"):
+        emit_ifc(m, str(tmp_path / "clash.ifc"), PC)

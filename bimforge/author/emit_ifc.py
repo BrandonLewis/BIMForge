@@ -2,10 +2,13 @@
 
 * georef REQUIRED from ProjectContext (`allow_local=True` is the explicit
   opt-out — the rebar-pilot regression made local-only-by-accident a named bug);
-* Qto_BaseQuantities with the L x W invariant: Height is the VOLUME-EQUIVALENT
+* quantities with the L x W invariant: Height is the VOLUME-EQUIVALENT
   mean height (volume/area) and Length x Width == GrossArea exactly, so a
   downstream count x L x W x H reproduces GrossVolume to the last decimal
-  (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported);
+  (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported), each in the
+  class's standard set or BIMForge_BaseQuantities by
+  `bimforge.author.standard_qto` (M.17), and all of them in the old
+  Qto_BaseQuantities through the overlap release (0.1.135);
 * BidSchedule classification references, one IfcClassificationReference per
   code, associating ALL that code's products (multi-code elements carry one
   association per code — IFC4X3 permits it; the reader has been multi-code
@@ -30,6 +33,7 @@ from bimforge.author.alignment import poly_area
 from bimforge.author.ifc_styles import (material_category, resolve_surface,
                                         sanitize_pack)
 from bimforge.author.paycodes import classification_source
+from bimforge.author.standard_qto import LEGACY_SET, place, write_set
 from bimforge.author.primitives import (
     ARC_SEGMENTS, equal_area_polygon_radius, exact_of,
     taper_prism_triangles)
@@ -296,30 +300,6 @@ def base_quantities(el, ft_to_m: float):
     return out
 
 
-_QTY_ATTR = {"IfcQuantityArea": "AreaValue", "IfcQuantityLength": "LengthValue",
-             "IfcQuantityVolume": "VolumeValue", "IfcQuantityCount": "CountValue",
-             "IfcQuantityWeight": "WeightValue"}
-
-#: Element.standard_qto measure -> (IfcQuantity entity, power of ft_to_m)
-_STANDARD_MEASURES = {"length": ("IfcQuantityLength", 1),
-                      "area": ("IfcQuantityArea", 2),
-                      "volume": ("IfcQuantityVolume", 3)}
-
-
-def _standard_quantity(f, name: str, measure: str, value: float,
-                       ft_to_m: float, formula: str | None = None):
-    """One quantity of an Element.standard_qto set, converted to metres,
-    with its Formula (M.3) when the family gives one."""
-    if measure not in _STANDARD_MEASURES:
-        raise ValueError(f"standard quantity {name}: measure {measure!r} is "
-                         f"not one of {sorted(_STANDARD_MEASURES)}")
-    ent, power = _STANDARD_MEASURES[measure]
-    q = f.create_entity(ent, Name=name)
-    setattr(q, _QTY_ATTR[ent], float(value) * ft_to_m ** power)
-    if formula:
-        q.Formula = formula
-    return q
-
 #: Element.psets measure -> (IFC measure type, power of ft_to_m)
 _PSET_MEASURES = {"length": ("IfcLengthMeasure", 1),
                   "area": ("IfcAreaMeasure", 2),
@@ -344,7 +324,8 @@ def _pset_properties(f, props: dict, ft_to_m: float) -> dict:
 
 
 #: An element's `volume_formula` -> the Formula its GrossVolume is written
-#: with (roadmap M.3), over names in the same quantity set
+#: with (roadmap M.3), over names in the element's quantity sets (its
+#: standard set and BIMForge_BaseQuantities, M.17)
 VOLUME_FORMULAS = {"box": "Length * Width * Height",
                    "section": "CrossSectionArea * Length",
                    "solid": None}
@@ -368,7 +349,10 @@ def volume_formula(el) -> str | None:
                          f"count is {q['count']}")
     formula = VOLUME_FORMULAS[grade]
     if formula:
-        written = {name for _ent, name, _v in base_quantities(el, 1.0)}
+        # its names may sit in either of the element's two sets (M.17)
+        written = ({name for _ent, name, _v in base_quantities(el, 1.0)}
+                   | {name for values in (el.standard_qto or {}).values()
+                      for name in values})
         missing = [n.strip() for n in formula.split("*")
                    if n.strip() not in written]
         if missing:
@@ -1494,6 +1478,21 @@ def _dimensions(run, f, ctx, dimensioned: list) -> None:
             rel.GlobalId = ctx.guid(f"rel/IfcRelDefinesByProperties/{pset.GlobalId}")
 
 
+def _quantity_sets(f, ctx, quantified: list) -> None:
+    """Write the quantity sets (M.17) the element loop left for after the
+    sweep: each element's standard set, unless its family's own was
+    written in the loop, and its BIMForge_BaseQuantities. Each set is keyed
+    by its owner and name, its IfcRelDefinesByProperties by the set (as
+    BIMForge_Dimensions is), so no GlobalId the sweep numbered moves."""
+    for product, sets in quantified:
+        for name, rows in sets.items():
+            qto = write_set(f, product, name, rows)
+            qto.GlobalId = ctx.guid(f"qto/{product.GlobalId}/{name}")
+            for rel in qto.DefinesOccurrence or ():
+                rel.GlobalId = ctx.guid(
+                    f"rel/IfcRelDefinesByProperties/{qto.GlobalId}")
+
+
 def _routes(run, f, ctx, routed: list) -> None:
     """Write each routed element's BIMForge_Route (M.8): its Route (a
     `modified.ROUTES` value; "bespoke" when only `based_on` is set), the
@@ -2039,20 +2038,23 @@ def sweep_mode(model, override: str | None = None) -> str:
 
 def emit_ifc(model, path: str, paycodes=None, *, allow_local: bool = False,
              stylepack=None, sweeps: str | None = None, source=None,
-             source_name: str | None = None, identify: bool = True) -> str:
+             source_name: str | None = None, identify: bool = True,
+             legacy_qto: bool = True) -> str:
     """Emit one structure. A thin wrapper over emit_combined_ifc so the single-
     and multi-structure paths share one writer (issue #188)."""
     return emit_combined_ifc([model], path, paycodes,
                              allow_local=allow_local, stylepack=stylepack,
                              sweeps=sweeps, source=source,
-                             source_name=source_name, identify=identify)
+                             source_name=source_name, identify=identify,
+                             legacy_qto=legacy_qto)
 
 
 def emit_combined_ifc(models, path: str, paycodes=None, *,
                       allow_local: bool = False, stylepack=None,
                       sweeps: str | None = None, source=None,
                       source_name: str | None = None,
-                      identify: bool = True) -> str:
+                      identify: bool = True,
+                      legacy_qto: bool = True) -> str:
     """Emit one or more structures into a single IFC, each structure as its own
     named IfcBuilding under one shared IfcSite (issue #188, Lever A).
 
@@ -2071,7 +2073,14 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     `source_name` its name, for the file's BIMForge_Model set
     (bimforge.bim.model_identity, M.6); without a source the file as
     emitted identifies itself. `identify=False` writes no set: federate's
-    target, which gets its own once the sources are in."""
+    target, which gets its own once the sources are in.
+
+    Each element's quantities are in its class's standard set and
+    BIMForge_BaseQuantities (M.17). `legacy_qto=False` leaves out the old
+    generic Qto_BaseQuantities, which this release (0.1.135) still writes
+    beside them and 0.1.136 drops: the conformance suite builds one file
+    that way (outputs.ifc_legacy_qto: false) so CI holds a file without it
+    to buildingSMART's QTY001."""
     from ifcopenshell.api import run
 
     if not models:
@@ -2248,6 +2257,7 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     layered: list = []         # (product, el): Element.layer_thickness_ft
     dimensioned: list = []     # (product, el): a family_class or dimensions
     routed: list = []          # (product, el): Element.route or based_on
+    quantified: list = []      # (product, {set: rows}): written after the sweep
     map_cache: dict = {}       # (instance key, style id) -> IfcRepresentationMap
     for m in models:
         _check_parts(m)
@@ -2430,40 +2440,42 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                                          + tuple(rep.Items))
             _place_product(run, f, product, el, ctx.ft_to_m)
 
-            # Qto only when the model carries quantities: terrain and other pure
-            # reference meshes have quantities == {} and get none, while
+            # Quantities only when the model carries them: terrain and other
+            # pure reference meshes have quantities == {} and get none, while
             # unclassified-but-quantified elements keep theirs (the audit mesh
             # leg reads GrossVolume by GUID on elements with no pay code). The
             # never-a-pay-quantity contract for classifications == [] is
             # enforced by the classification loop below, not here.
-            if el.quantities:
-                qto = run("pset.add_qto", f, product=product,
-                          name="Qto_BaseQuantities")
-                quantities = []
-                formula = volume_formula(el)
-                for ent, qname, value in base_quantities(el, ctx.ft_to_m):
-                    qq = f.create_entity(ent, Name=qname)
-                    setattr(qq, _QTY_ATTR[ent],
-                            int(value) if ent == "IfcQuantityCount"
-                            else float(value))
-                    if formula and qname == "GrossVolume":
-                        qq.Formula = formula
-                    quantities.append(qq)
-                qto.Quantities = tuple(quantities)
-
-            # the class's standard set (roadmap M.17), beside the base set;
-            # it is defined for the class the model asked for only, so an
-            # element written as another (the #364 cut rewrite, the IFC4
-            # proxy fallback) carries none (bSI QTY001)
-            own_class = ifc_class == el.ifc_class
-            for qset, values in (el.standard_qto or {}).items():
-                if not values or not own_class:
-                    continue        # a set needs at least one quantity
-                sq = run("pset.add_qto", f, product=product, name=qset)
-                sq.Quantities = tuple(
-                    _standard_quantity(f, qname, spec[0], spec[1], ctx.ft_to_m,
-                                       spec[2] if len(spec) > 2 else None)
-                    for qname, spec in values.items())
+            #
+            # M.17: bimforge.author.standard_qto places each quantity in the
+            # standard set of the class written or in BIMForge_BaseQuantities.
+            # The old generic Qto_BaseQuantities is written first, where it
+            # always was, through the overlap release. A family's own
+            # standard set (Element.standard_qto, #118) is for the class the
+            # model asked for only, so an element written as another (the
+            # #364 cut rewrite, the IFC4 proxy fallback) gives none (bSI
+            # QTY001); it is written here, where it always was. Every other
+            # new set is written after the GlobalId sweep, keyed, so no
+            # recorded GlobalId moves (test_example_globalids).
+            family_sets = ((el.standard_qto or {})
+                           if ifc_class == el.ifc_class else {})
+            # plain floats: place refuses a number of any other type
+            computed = ([(ent, qname, float(value)) for ent, qname, value
+                         in base_quantities(el, ctx.ft_to_m)]
+                        if el.quantities else [])
+            formula = volume_formula(el) if el.quantities else None
+            if computed and legacy_qto:
+                write_set(f, product, LEGACY_SET, [
+                    (ent, qname, value,
+                     formula if qname == "GrossVolume" else None)
+                    for ent, qname, value in computed])
+            placed = place(ctx.schema, ifc_class, computed, family_sets,
+                           ft_to_m=ctx.ft_to_m, volume_formula=formula,
+                           label=el.name)
+            for qset in [s for s in placed if family_sets.get(s)]:
+                write_set(f, product, qset, placed.pop(qset))
+            if placed:
+                quantified.append((product, placed))
 
             # provenance rides the solids dict (smallest carrier: no new Element
             # field) and emits as a Pset on the product — terrain's source/
@@ -2640,6 +2652,7 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     _material_layers(run, f, ctx, mctx, layered)
     _dimensions(run, f, ctx, dimensioned)
     _routes(run, f, ctx, routed)
+    _quantity_sets(f, ctx, quantified)
     _declare_types(run, f, project)
 
     # then pin every relationship's member order (see _pin_relationship_order:
