@@ -385,7 +385,7 @@ def test_an_earthwork_mesh_is_written_as_one_closed_triangulated_face_set(tmp_pa
     and one index list, not a faceted brep of merged faces. Closed only
     because it is, and wound outward, so the volume reads back."""
     from bimforge.author.corridor.earthwork import EarthMesh
-    import ifcopenshell.geom as geom
+    geom = pytest.importorskip("ifcopenshell.geom")
 
     sp = SectionPrism("weir", profile=[(0, 0), (4, 0), (4, 2), (0, 2)],
                       length=10.0)

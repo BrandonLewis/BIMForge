@@ -164,3 +164,21 @@ def test_a_boolean_that_raises_is_reported_not_raised():
     res = carve(verts, tris, [([], [], -5.0, -1.0)], log=lambda m: None)
     assert res.status == BOOLEAN_FAILED
     assert res.reason
+
+
+def test_a_carve_answer_cut_short_is_reported_not_raised(monkeypatch):
+    """A child stopped while it writes its answer (killed, out of disk)
+    leaves part of one; the carve reports it as a failed boolean."""
+    pytest.importorskip("trimesh")
+    pytest.importorskip("manifold3d")
+    import subprocess
+    from pathlib import Path
+
+    def partial(cmd, **kw):
+        Path(cmd[-1] + ".out.npz").write_bytes(b"PK\x03\x04 cut short")
+    monkeypatch.setattr(subprocess, "run", partial)
+    verts, tris = _grid_surface(10, z=0.0)
+    res = carve(verts, tris, [(SQUARE, SQUARE, -5.0, -1.0)],
+                log=lambda m: None)
+    assert res.status == BOOLEAN_FAILED
+    assert "unreadable" in res.reason

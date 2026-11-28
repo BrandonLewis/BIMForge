@@ -153,11 +153,10 @@ def _worker(job: str) -> None:
         top, tf, cuts = data["top"], data["tf"], json.loads(str(data["cuts"]))
     try:
         cv, cf, removed, each = _boolean(top, tf, cuts)
+        np.savez(job + ".out.npz", cv=cv, cf=cf, removed=removed, each=each)
     except Exception as e:                      # noqa: BLE001 - reported
         Path(job + ".err").write_text(f"{type(e).__name__}: {e}",
                                       encoding="utf-8")
-        return
-    np.savez(job + ".out.npz", cv=cv, cf=cf, removed=removed, each=each)
 
 
 def carve(verts, tris, cuts, *, timeout_s: float = CARVE_TIMEOUT_S,
@@ -218,9 +217,15 @@ def carve(verts, tris, cuts, *, timeout_s: float = CARVE_TIMEOUT_S,
                    else "the carve process stopped with no answer")
             log(f"  terrain: mesh boolean failed ({why}); open surface")
             return Carve(BOOLEAN_FAILED, reason=why)
-        with np.load(str(out)) as res:        # closed before tmp goes
-            cv, cf = res["cv"], res["cf"]
-            removed, each = float(res["removed"]), float(res["each"])
+        try:
+            with np.load(str(out)) as res:    # closed before tmp goes
+                cv, cf = res["cv"], res["cf"]
+                removed, each = float(res["removed"]), float(res["each"])
+        except Exception as e:                  # noqa: BLE001 - reported
+            # a child stopped while it wrote its answer leaves part of one
+            why = f"the carve process left an unreadable answer ({e})"
+            log(f"  terrain: mesh boolean failed ({why}); open surface")
+            return Carve(BOOLEAN_FAILED, reason=why)
     out_v = [(float(y), float(x), float(z)) for x, y, z in cv]  # -> (n, e, z)
     out_t = [tuple(int(i) for i in f) for f in cf]
     log(f"  terrain: carve check, {len(cuts)} cuts take out {removed:.0f} "
