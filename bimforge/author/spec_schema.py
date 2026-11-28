@@ -25,6 +25,7 @@ an agent that wants them).
 from __future__ import annotations
 
 import copy
+from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
 
@@ -229,3 +230,76 @@ def spec_schema(families=None) -> dict:
             "then": {"properties": {"params": {
                 "$ref": f"#/$defs/params~1{name}"}}}})
     return out
+
+
+@dataclass(frozen=True)
+class Problem:
+    """One thing check_spec found. `layer`: schema (the static schema),
+    tables (a selector against the resolved tables), notice (not a
+    failure: an undeclared family)."""
+    path: str
+    message: str
+    layer: str = "schema"
+
+    def line(self) -> str:
+        return f"{self.layer}: {self.path}: {self.message}"
+
+
+def failing(problems) -> list[Problem]:
+    return [p for p in problems if p.layer != "notice"]
+
+
+def _spec_path(parts) -> str:
+    """jsonschema's absolute_path as a spec path: params.headwalls[2].x"""
+    out = ""
+    for part in parts:
+        out += f"[{part}]" if isinstance(part, int) else (
+            f".{part}" if out else str(part))
+    return out or "(spec)"
+
+
+def _require_jsonschema():
+    try:
+        import jsonschema
+    except ImportError:
+        raise ImportError("checking a spec needs jsonschema: "
+                          "pip install bimforge[schema]") from None
+    return jsonschema
+
+
+def _static(doc: dict, family_paths) -> list[Problem]:
+    jsonschema = _require_jsonschema()
+    name = doc.get("family") if isinstance(doc, dict) else None
+    declared = isinstance(name, str) and _schema_doc(name, family_paths)
+    families = [name] if declared else []
+    schema = spec_schema(families)
+    if declared and family_paths and name not in declared_families():
+        # a third-party PARAMS_SCHEMA: embed it as the shipped ones are
+        schema["$defs"][f"params/{name}"] = copy.deepcopy(declared["params"])
+        schema["allOf"] = [{
+            "if": {"properties": {"family": {"const": name}}},
+            "then": {"properties": {"params": {
+                "$ref": f"#/$defs/params~1{name}"}}}}]
+    validator = jsonschema.Draft202012Validator(schema)
+    out = [Problem(_spec_path(e.absolute_path), e.message)
+           for e in sorted(validator.iter_errors(doc),
+                           key=lambda e: list(map(str, e.absolute_path)))]
+    if isinstance(name, str) and not declared:
+        out.append(Problem("family", f"{name!r} declares no schema: its "
+                                     f"params are not checked", "notice"))
+    return out
+
+
+def check_spec(path, family_paths=()) -> list[Problem]:
+    """The spec at `path` against its schema, then (only when that is
+    clean) each selector against the tables the spec resolves."""
+    path = Path(path)
+    doc = yaml.safe_load(path.read_text("utf-8")) or {}
+    problems = _static(doc, family_paths)
+    if failing(problems):
+        return problems
+    return problems + _selectors_pass(path, doc, family_paths)
+
+
+def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
+    return []      # Task 5

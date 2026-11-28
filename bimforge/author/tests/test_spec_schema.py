@@ -1,7 +1,12 @@
 """The spec's published schema (W.14): bimforge.author.spec_schema."""
 from __future__ import annotations
 
+import shutil
+from importlib.resources import files
+from pathlib import Path
+
 import pytest
+import yaml
 
 from bimforge.author import spec_schema as ss
 
@@ -62,3 +67,58 @@ def test_the_gate_block_takes_every_mode():
     gate = ss.spec_schema()["properties"]["gate"]["properties"]
     assert gate["unread_params"]["enum"] == list(UNREAD_PARAM_MODES)
     assert gate["schema"]["enum"] == list(ss.SCHEMA_MODES)
+
+
+jsonschema = pytest.importorskip("jsonschema")
+
+EXAMPLES = Path(str(files("bimforge.author") / "examples"))
+
+
+def _demo_spec(tmp_path, **params_override):
+    doc = yaml.safe_load((EXAMPLES / "demo-box.spec.yaml")
+                         .read_text("utf-8"))
+    doc["params"].update(params_override)
+    shutil.copy(EXAMPLES / "demo-box.paycodes.yaml", tmp_path)
+    path = tmp_path / "demo-box.spec.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+def test_the_demo_box_example_is_clean(tmp_path):
+    assert ss.check_spec(_demo_spec(tmp_path)) == []
+
+
+def test_a_misspelt_parameter_is_named_by_its_path(tmp_path):
+    probs = ss.check_spec(_demo_spec(tmp_path, spacng_ft=20.0))
+    assert [(p.path, p.layer) for p in probs] == [("params", "schema")]
+    assert "spacng_ft" in probs[0].message
+
+
+def test_a_wrong_type_is_named_by_its_path(tmp_path):
+    probs = ss.check_spec(_demo_spec(tmp_path, count="two"))
+    assert [p.path for p in probs] == ["params.count"]
+
+
+def test_a_missing_required_parameter(tmp_path):
+    path = _demo_spec(tmp_path)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    del doc["params"]["depth_ft"]
+    path.write_text(yaml.safe_dump(doc), "utf-8")
+    probs = ss.check_spec(path)
+    assert len(probs) == 1 and "depth_ft" in probs[0].message
+
+
+def test_an_unknown_top_level_key(tmp_path):
+    path = _demo_spec(tmp_path)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["outptus"] = {}
+    path.write_text(yaml.safe_dump(doc), "utf-8")
+    assert [p.path for p in ss.check_spec(path)] == ["(spec)"]
+
+
+def test_an_undeclared_family_is_a_notice_not_a_problem(tmp_path,
+                                                        monkeypatch):
+    monkeypatch.setattr(ss, "_schema_doc", lambda name, fp=(): None)
+    probs = ss.check_spec(_demo_spec(tmp_path))
+    assert [(p.layer, p.path) for p in probs] == [("notice", "family")]
+    assert not ss.failing(probs)
