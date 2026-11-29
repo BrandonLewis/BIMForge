@@ -1,0 +1,4256 @@
+# Caltrans 2025 dictionary, A series (roadway standard plans): one class per type the
+# sheets define, read from the sheets the inventory classes `type` and their details.
+# Built into bimforge/caltrans/dictionary/caltrans-2025.bsdd.json by
+# scripts/build_caltrans_dictionary.py. `ifc_reason`, `notes` and `unread` stay here:
+# `unread` lists what could not be read off the sheet, never guessed.
+
+- code: a20a-traffic-stripe
+  sheet: A20A
+  also: [A20B, A20C, A20D, A20E, A20F]
+  name: Traffic stripe (traffic line)
+  definition: >-
+    A painted, thermoplastic or tape traffic line laid on the pavement in one of the numbered typical
+    details (centerlines, lane lines, no passing zones, edge lines, channelizing lines, bike lane lines,
+    preferential lane lines), solid or broken, 4" to 12" wide, white or yellow.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureLINEMARKING]
+  ifc_reason: >-
+    IfcSurfaceFeature is a modification onto the surface of an element; LINEMARKING is "2D lines painted
+    on pavement surfaces to form boundaries, centrelines and edge markings".
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840501': THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840502': THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '840505': 6" THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840506': 8" THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840507': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 8-4) (LF)
+    '840508': 8" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840522': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 6-1) (LF)
+    '840528': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840529': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840530': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 17-7) (LF)
+    '840531': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 18-12) (LF)
+    '840550': 8" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840555': 12" THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840560': THERMOPLASTIC TRAFFIC STRIPE (SPRAYABLE) (LF)
+    '840583': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '840584': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '840585': THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840586': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 6-1) (LF)
+    '840587': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '840588': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '840589': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 17-7) (LF)
+    '840590': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 18-12) (LF)
+    '840591': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840592': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 8-4) (LF)
+    '840593': 8" THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840594': 8" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '840595': 8" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '840598': 12" THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840610': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840612': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 6-1) (LF)
+    '840614': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840615': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 18-12) (LF)
+    '840616': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840617': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 6-1) (LF)
+    '840618': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 17-7) (LF)
+    '840619': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 12-3) (LF)
+    '840620': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 18-12) (LF)
+    '840621': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 17-7) (LF)
+    '840622': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 8-4) (LF)
+    '840623': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 36-12) (LF)
+    '840624': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840626': TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '840655': PAINT TRAFFIC STRIPE (1-COAT) (LF)
+    '840656': PAINT TRAFFIC STRIPE (2-COAT) (LF)
+    '846007': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '846008': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 8-4) (LF)
+    '846009': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '846010': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 12-3) (LF)
+    '846011': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 36-12) (LF)
+    '846013': 12" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '847060': 6" TRAFFIC STRIPE TAPE (LF)
+    '847062': 6" TRAFFIC STRIPE TAPE (BROKEN 18-12) (LF)
+    '847064': 6" TRAFFIC STRIPE TAPE (BROKEN 6-1) (LF)
+    '847066': 6" TRAFFIC STRIPE TAPE (BROKEN 12-3) (LF)
+    '847068': 6" TRAFFIC STRIPE TAPE (BROKEN 17-7) (LF)
+    '847070': 6" TRAFFIC STRIPE TAPE (BROKEN 36-12) (LF)
+    '847072': 6" TRAFFIC STRIPE TAPE (BROKEN 8-4) (LF)
+    '847074': 8" TRAFFIC STRIPE TAPE (LF)
+    '847076': 8" TRAFFIC STRIPE TAPE (BROKEN 12-3) (LF)
+    '847077': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 12-3) (LF)
+    '847078': 8" TRAFFIC STRIPE TAPE (BROKEN 36-12) (LF)
+    '847079': 12" TRAFFIC STRIPE TAPE (LF)
+    '847082': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (LF)
+    '847084': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 18-12) (LF)
+    '847086': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 6-1) (LF)
+    '847088': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 12-3) (LF)
+    '847090': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 17-7) (LF)
+    '847092': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 36-12) (LF)
+    '847094': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 8-4) (LF)
+    '847096': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (LF)
+    '847098': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 12-3) (LF)
+    '847100': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 36-12) (LF)
+    '847101': 12" TRAFFIC STRIPE TAPE WITH CONTRAST (LF)
+    '847103': 12" TRAFFIC STRIPE TAPE (WARRANTY) (LF)
+    '847104': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (LF)
+    '847105': 12" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (LF)
+    '847106': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 6-1) (LF)
+    '847108': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 12-3) (LF)
+    '847110': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 36-12) (LF)
+    '847112': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 17-7) (LF)
+    '847114': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 18-12) (LF)
+    '847116': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 8-4) (LF)
+    '847118': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (LF)
+    '847120': >-
+      8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 12-3) (LF)
+    '847122': >-
+      8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 36-12) (LF)
+    '847123': 12" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (LF)
+    '847128': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (LF)
+    '847130': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 18-12) (LF)
+    '847132': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 6-1) (LF)
+    '847134': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '847136': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 17-7) (LF)
+    '847138': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '847140': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 8-4) (LF)
+    '847142': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (LF)
+    '847144': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '847146': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '847147': 12" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (LF)
+    '847150': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847152': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 18-12) (LF)
+    '847154': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 6-1) (LF)
+    '847156': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847158': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 17-7) (LF)
+    '847160': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847162': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 8-4) (LF)
+    '847164': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847166': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847168': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847169': 12" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847172': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847174': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 18-12) (LF)
+    '847176': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 6-1) (LF)
+    '847178': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847180': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 17-7) (LF)
+    '847182': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847184': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 8-4) (LF)
+    '847186': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847188': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847190': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847191': 12" TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '847193': 12" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847194': CONTRAST STRIPE PAINT (1-COAT) (LF)
+    '847196': CONTRAST STRIPE PAINT (2-COAT) (LF)
+    '847198': CONTRAST STRIPE THERMOPLASTIC (LF)
+    '847210': 6" TRAFFIC STRIPE TAPE (WARRANTY) (LF)
+    '847211': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 18-12) (LF)
+    '847212': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 6-1) (LF)
+    '847213': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 17-7) (LF)
+    '847214': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (LF)
+    '847215': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 8-4) (LF)
+    '847216': 8" TRAFFIC STRIPE TAPE (WARRANTY) (LF)
+    '847217': 8" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (LF)
+    '847218': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (LF)
+    '847219': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 18-12) (LF)
+    '847220': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 6-1) (LF)
+    '847221': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 17-7) (LF)
+    '847222': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (LF)
+    '847223': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 8-4) (LF)
+    '847224': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (LF)
+    '847225': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (LF)
+    '847260': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 18-12) (LF)
+    '847261': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 6-1) (LF)
+    '847262': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 12-3) (LF)
+    '847263': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 17-7) (LF)
+    '847264': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 36-12) (LF)
+    '847265': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 8-4) (LF)
+    '847295': 8" PAINT TRAFFIC STRIPE (2-COAT) (LF)
+    '847296': 8" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 12-3) (LF)
+    '847297': 8" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 36-12) (LF)
+    '847325': 6" TRAFFIC STRIPE TAPE (WARRANTY) (RECESSED) (LF)
+    '847326': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 18-12) (RECESSED) (LF)
+    '847327': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 6-1) (RECESSED) (LF)
+    '847328': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 17-7) (RECESSED) (LF)
+    '847329': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847330': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 8-4) (RECESSED) (LF)
+    '847360': 8" TRAFFIC STRIPE TAPE (WARRANTY) (RECESSED) (LF)
+    '847361': 8" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847390': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (RECESSED) (LF)
+    '847391': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 18-12) (RECESSED) (LF)
+    '847392': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 6-1) (RECESSED) (LF)
+    '847393': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 17-7) (RECESSED) (LF)
+    '847394': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847395': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 8-4) (RECESSED) (LF)
+    '847425': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (RECESSED) (LF)
+    '847426': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847440': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 12-3) (LF)
+  properties:
+  - code: TrafficLineDetail
+    role: parameter
+    definition: >-
+      The numbered "DETAIL" of the typical traffic line details (Detail 1 to Detail 45, with lettered
+      variants; several are marked DELETED).
+  - code: StripeWidth
+    role: parameter
+    unit: in
+    values: ['4', '6', '8', '12']
+    definition: Width of the stripe as the legend prints it ("6" YELLOW LINE", "8" WHITE LINE").
+  - code: StripeColor
+    role: parameter
+    values: [WHITE, YELLOW]
+    definition: Color of the stripe.
+  - code: StripePattern
+    role: output
+    unit: ft
+    definition: >-
+      Stripe and gap lengths of a broken line as the detail dimensions them (the items name broken 6-1,
+      8-4, 12-3, 17-7, 18-12 and 36-12 patterns).
+  - code: RecessedInstallation
+    role: parameter
+    values: [surface, recessed]
+    definition: Surface-applied or recessed stripe (A20D, "RECESSED TRAFFIC STRIPE DETAIL").
+  notes: >-
+    A20E: contrast striping, black on each side of or between the stripe, "Option 1" and "Option 2". A20C:
+    "Install a minimum of 1 chevron in the gore area. If at least 1 chevron will not fit into the gore
+    area, do not install chevrons." A20D: "See Standard Specifications for recess depth and recess striping
+    material thickness."
+  unread: >-
+    The detail-by-detail stripe widths and patterns are drawn, not tabulated, and the text does not pair
+    each detail with its dimensions (7'-0", 17'-0", 12'-0", 36'-0", 18'-0", 24'-0" appear), so no pattern
+    values are given.
+- code: a20a-pavement-marker
+  sheet: A20A
+  also: [A20B, A20C, A20D, A20F, A20G]
+  name: Retroreflective pavement marker
+  definition: >-
+    A raised or recessed retroreflective marker placed with the traffic lines: Type C red-clear, Type
+    D two-way yellow, Type G one-way clear, Type H one-way yellow, Type R one-way red and Type RY red-yellow.
+  ifc: [IfcSign]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; a retroreflective marker is a small device mounted on the pavement that delineates the lane.
+    It is not a surface marking (IfcSurfaceFeature) and no IfcSign predefined type fits.
+  pset: Pset_SignCommon
+  spec_sections: [81]
+  pay_items:
+    '810230': PAVEMENT MARKER (RETROREFLECTIVE) (EA)
+    '810250': PAVEMENT MARKER (RETROREFLECTIVE-RECESSED) (EA)
+  properties:
+  - code: MarkerType
+    role: parameter
+    values: [C, D, G, H, R, RY]
+    definition: Marker type letter as the legends print it.
+  - code: RecessedInstallation
+    role: parameter
+    values: [surface, recessed]
+    definition: Raised (surface) or recessed installation (A20D recess details).
+  notes: >-
+    A20D: "The retroreflective pavement markers shown for recessed installations are not to be used for
+    non-recessed installations." "The top of pavement markers installed in recesses shall be 0" to ..."
+    below the pavement surface." Type 1 recess for one-way faces, Type 2 recess for two-way faces. A20G:
+    "The Type R marker body must be white in color." A20B: "On freeways use traffic stripe details with
+    Type RY markers."
+  unread: The maximum recess depth fraction on A20D did not extract from the text.
+- code: a24a-pavement-marking-arrow
+  sheet: A24A
+  also: [A24H]
+  name: Pavement marking arrow
+  definition: >-
+    A pavement marking arrow on a grid: Types I, IV (L), V, VI, VII (L) and VIII (with mirror images for
+    (R)), the right lane drop arrow and the bike lane arrow, each with its painted area A in square feet.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeatureSYMBOLMARKING
+  ifc_reason: >-
+    SYMBOLMARKING is "surface markings that convey information in the form of symbols and shapes such
+    as arrows, text or pictorial symbols".
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: ArrowType
+    role: parameter
+    values: [I, IV (L), V, VI, VII (L), VIII]
+    definition: Arrow type as the sheet labels it; "use mirror image" for (R).
+  - code: MarkingArea
+    role: output
+    unit: SQFT
+    values: ['3.5', '14', '15', '25', '27', '31', '33', '36', '42']
+    definition: '"A" of the marking, square feet, as printed under each figure.'
+  notes: >-
+    "Minor variations in dimensions may be accepted by the Engineer." "For left lane, use mirror image."
+  unread: >-
+    The Roman numerals are font glyphs in the text, decoded with the mapping confirmed on A62D; which
+    area goes with which arrow type was not paired. A24H's circular and U-turn arrows (Types FH I to FH
+    V, IX) are a detail of this sheet.
+- code: a24b-pavement-marking-arrow
+  sheet: A24B
+  name: Pavement marking arrow (Types II and III)
+  definition: >-
+    Pavement marking arrows Types II and III on A24B with (L), (R) and (B) variants, each with its painted
+    area A.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeatureSYMBOLMARKING
+  ifc_reason: SYMBOLMARKING covers arrows, text and pictorial symbols marked on the surface.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: ArrowType
+    role: parameter
+    values: [II (L), II (B), III (L), III (B)]
+    definition: Arrow type as the sheet labels it; "use mirror image" for (R).
+  - code: MarkingArea
+    role: output
+    unit: SQFT
+    values: ['42', '45', '59', '73']
+    definition: '"A" of the marking, square feet.'
+  unread: >-
+    The numerals are font glyphs in the text, decoded with the mapping confirmed on A62D; areas are not
+    paired to types.
+- code: a24b-railroad-crossing-symbol
+  sheet: A24B
+  name: Railroad crossing symbol
+  definition: The "RR" crossing pavement symbol with its transverse lines across the lane.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeatureSYMBOLMARKING
+  ifc_reason: SYMBOLMARKING covers pictorial and lettered symbols marked on the surface.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: MarkingArea
+    role: output
+    unit: SQFT
+    values: ['70']
+    definition: '"70 SQFT does not include the 2''-0" x variable width transverse lines."'
+  notes: '"Minor variations in dimensions may be accepted by the Engineer."'
+- code: a24c-pavement-marking-symbol
+  sheet: A24C
+  name: Pavement marking symbol
+  definition: >-
+    Pavement symbols and numerals: bike lane symbol with and without person, International Symbol of Accessibility
+    (ISA) marking (blue and white), bicycle loop detector symbol, shared roadway bicycle marking, diamond
+    symbol and numerals.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeatureSYMBOLMARKING
+  ifc_reason: SYMBOLMARKING covers symbols and numerals marked on the pavement.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: MarkingSymbol
+    role: parameter
+    values:
+    - BIKE LANE SYMBOL WITH PERSON
+    - BIKE LANE SYMBOL WITHOUT PERSON
+    - ISA MARKING
+    - BICYCLE LOOP DETECTOR SYMBOL
+    - SHARED ROADWAY BICYCLE MARKING
+    - DIAMOND SYMBOL
+    - NUMERALS
+    definition: The symbol as the sheet titles it.
+  - code: MarkingArea
+    role: output
+    unit: SQFT
+    definition: '"A" of each symbol, square feet (2 to 19.5; ISA 14 blue, 9 white).'
+  notes: '"Minor variations in dimensions may be accepted by the Engineer."'
+- code: a24d-pavement-marking-word
+  sheet: A24D
+  also: [A24E]
+  name: Pavement marking word
+  definition: >-
+    A word marking in 8'-0" (or compact) letters on a grid, with its painted area: STOP, YIELD, SCHOOL,
+    XING, SIGNAL, AHEAD, SLOW, PED, TURN, HERE, LEFT, RIGHT, WAIT, RUNAWAY VEHICLES, BIKE, LANE and the
+    A24E words (ONLY, CLEAR, BUS, KEEP, NO, HOV, TRAIL, EXPRS, directions, FWY, NO PARKING).
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeatureSYMBOLMARKING
+  ifc_reason: SYMBOLMARKING covers "text" marked on the surface.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: MarkingWord
+    role: parameter
+    definition: The word, as the WORD MARKINGS table lists it (STOP 22, YIELD 24, SCHOOL 35 ...).
+  - code: MarkingArea
+    role: output
+    unit: SQFT
+    definition: The tabulated area of the word, square feet.
+  notes: >-
+    "If a message consists of more than one word, it must read "UP", i.e., the first word must be nearest
+    the driver." "The space between words must be at least four times the height of the characters for
+    low speed roads, but not more than ten times the height of the characters." "Portions of a letter,
+    number or symbol may be separated by connecting segments not to exceed 2" in width." A24E: "NO PARKING"
+    in white letters no less than 1'-0" high on a contrasting background.
+- code: a24f-crosswalk-marking
+  sheet: A24F
+  name: Crosswalk marking
+  definition: >-
+    Crosswalk markings: the basic crosswalk (two transverse lines, 6'-0" Min apart) and the higher visibility
+    crosswalks, continental, ladder, triple four and diagonal.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureLINEMARKING]
+  ifc_reason: >-
+    LINEMARKING is lines painted on the pavement to form boundaries; a crosswalk is the pair of boundary
+    lines or the bars between them.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: CrosswalkPattern
+    role: parameter
+    values: [BASIC, CONTINENTAL, LADDER, TRIPLE FOUR, DIAGONAL]
+    definition: Crosswalk pattern as the sheet titles it.
+  - code: CrosswalkWidth
+    role: output
+    unit: ft
+    values: [6-0 Min]
+    definition: Width of the crosswalk between its outside lines.
+  notes: >-
+    "Spaces between markings must be placed in wheel tracks of each lane." "Spacings not to exceed 2.5
+    times width of longitudinal line." "All crosswalk markings must be white except those near schools
+    must be yellow."
+- code: a24g-limit-line
+  sheet: A24G
+  also: [A20G]
+  name: Limit line (stop line)
+  definition: >-
+    A transverse white line, 1'-0" to 2'-0" wide, where vehicles stop, including at exit ramps with Type
+    R markers for wrong way traffic.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureLINEMARKING]
+  ifc_reason: LINEMARKING is a line painted on the pavement to form a boundary.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: StripeWidth
+    role: parameter
+    unit: in
+    values: ['12', '24']
+    definition: '"1''-0" TO 2''-0" WHITE LINE".'
+  notes: >-
+    "If there is crosswalk at the end of the exit ramp, place Type R markers in front of the first line
+    for wrong way vehicle that travels up the ramp with the red reflective side facing the intersection."
+- code: a24g-yield-line
+  sheet: A24G
+  name: Yield line
+  definition: A row of white isosceles triangles across the lane pointing toward approaching traffic.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeatureSYMBOLMARKING
+  ifc_reason: >-
+    SYMBOLMARKING covers shapes marked on the surface; the yield line is a series of triangles, not a
+    line.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: TriangleBase
+    role: output
+    unit: ft
+    values: [1-0, 2-0]
+    definition: Base of each triangle as dimensioned.
+  - code: TriangleHeight
+    role: output
+    unit: ft
+    values: [1-0, 3-0]
+    definition: Height of each triangle as dimensioned.
+  unread: Which base goes with which height (two sizes are drawn) was not resolved from the text.
+- code: a24j-speed-measurement-marking
+  sheet: A24J
+  name: Speed measurement marking
+  definition: >-
+    White transverse marks at the edge of the lane, 1 mile apart, for speed enforced by aircraft, with
+    a white "X" at each end of the section if the markings are less than 1 mile apart.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeaturePAVEMENTSURFACEMARKING
+  ifc_reason: >-
+    PAVEMENTSURFACEMARKING is "painted or chemical lines or symbols on the surface of pavements".
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties: []
+  notes: >-
+    "Install white "X" pavement marking at each end of the section if the markings are less than 1 mile
+    apart." Used with sign R48-2 (CA).
+- code: a24k-bicycle-obstruction-marking
+  sheet: A24K
+  name: Bicycle obstruction marking (flying wedge stripe)
+  definition: >-
+    A flying wedge stripe tapering from the edge line around a pier, abutment, grate or other obstruction
+    on the shoulder, or at the beginning of a shoulder rumble strip.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureLINEMARKING]
+  ifc_reason: LINEMARKING; the wedge is a line painted on the shoulder to form a boundary.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840501': THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840502': THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '840505': 6" THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840506': 8" THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840507': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 8-4) (LF)
+    '840508': 8" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840522': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 6-1) (LF)
+    '840528': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840529': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840530': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 17-7) (LF)
+    '840531': 6" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 18-12) (LF)
+    '840550': 8" THERMOPLASTIC TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840555': 12" THERMOPLASTIC TRAFFIC STRIPE (LF)
+    '840560': THERMOPLASTIC TRAFFIC STRIPE (SPRAYABLE) (LF)
+    '840583': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '840584': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '840585': THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840586': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 6-1) (LF)
+    '840587': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '840588': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '840589': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 17-7) (LF)
+    '840590': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 18-12) (LF)
+    '840591': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840592': 6" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 8-4) (LF)
+    '840593': 8" THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840594': 8" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '840595': 8" THERMOPLASTIC TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '840598': 12" THERMOPLASTIC TRAFFIC STRIPE (RECESSED) (LF)
+    '840610': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840612': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 6-1) (LF)
+    '840614': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '840615': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 18-12) (LF)
+    '840616': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840617': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 6-1) (LF)
+    '840618': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 17-7) (LF)
+    '840619': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 12-3) (LF)
+    '840620': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 18-12) (LF)
+    '840621': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 17-7) (LF)
+    '840622': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 8-4) (LF)
+    '840623': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 36-12) (LF)
+    '840624': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '840626': TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '840655': PAINT TRAFFIC STRIPE (1-COAT) (LF)
+    '840656': PAINT TRAFFIC STRIPE (2-COAT) (LF)
+    '846007': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '846008': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 8-4) (LF)
+    '846009': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '846010': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 12-3) (LF)
+    '846011': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (BROKEN 36-12) (LF)
+    '846013': 12" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (LF)
+    '847060': 6" TRAFFIC STRIPE TAPE (LF)
+    '847062': 6" TRAFFIC STRIPE TAPE (BROKEN 18-12) (LF)
+    '847064': 6" TRAFFIC STRIPE TAPE (BROKEN 6-1) (LF)
+    '847066': 6" TRAFFIC STRIPE TAPE (BROKEN 12-3) (LF)
+    '847068': 6" TRAFFIC STRIPE TAPE (BROKEN 17-7) (LF)
+    '847070': 6" TRAFFIC STRIPE TAPE (BROKEN 36-12) (LF)
+    '847072': 6" TRAFFIC STRIPE TAPE (BROKEN 8-4) (LF)
+    '847074': 8" TRAFFIC STRIPE TAPE (LF)
+    '847076': 8" TRAFFIC STRIPE TAPE (BROKEN 12-3) (LF)
+    '847077': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 12-3) (LF)
+    '847078': 8" TRAFFIC STRIPE TAPE (BROKEN 36-12) (LF)
+    '847079': 12" TRAFFIC STRIPE TAPE (LF)
+    '847082': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (LF)
+    '847084': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 18-12) (LF)
+    '847086': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 6-1) (LF)
+    '847088': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 12-3) (LF)
+    '847090': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 17-7) (LF)
+    '847092': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 36-12) (LF)
+    '847094': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 8-4) (LF)
+    '847096': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (LF)
+    '847098': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 12-3) (LF)
+    '847100': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (BROKEN 36-12) (LF)
+    '847101': 12" TRAFFIC STRIPE TAPE WITH CONTRAST (LF)
+    '847103': 12" TRAFFIC STRIPE TAPE (WARRANTY) (LF)
+    '847104': 6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (LF)
+    '847105': 12" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (LF)
+    '847106': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 6-1) (LF)
+    '847108': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 12-3) (LF)
+    '847110': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 36-12) (LF)
+    '847112': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 17-7) (LF)
+    '847114': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 18-12) (LF)
+    '847116': >-
+      6" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 8-4) (LF)
+    '847118': 8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (LF)
+    '847120': >-
+      8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 12-3) (LF)
+    '847122': >-
+      8" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED, BROKEN 36-12) (LF)
+    '847123': 12" THERMOPLASTIC TRAFFIC STRIPE (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (LF)
+    '847128': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (LF)
+    '847130': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 18-12) (LF)
+    '847132': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 6-1) (LF)
+    '847134': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '847136': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 17-7) (LF)
+    '847138': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '847140': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 8-4) (LF)
+    '847142': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (LF)
+    '847144': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 12-3) (LF)
+    '847146': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (BROKEN 36-12) (LF)
+    '847147': 12" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (LF)
+    '847150': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847152': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 18-12) (LF)
+    '847154': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 6-1) (LF)
+    '847156': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847158': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 17-7) (LF)
+    '847160': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847162': 6" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 8-4) (LF)
+    '847164': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847166': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847168': 8" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847169': 12" METHYL METHACRYLATE PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847172': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847174': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 18-12) (LF)
+    '847176': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 6-1) (LF)
+    '847178': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847180': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 17-7) (LF)
+    '847182': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847184': 6" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 8-4) (LF)
+    '847186': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847188': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 12-3) (LF)
+    '847190': 8" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED, BROKEN 36-12) (LF)
+    '847191': 12" TWO-COMPONENT PAINT TRAFFIC STRIPE (LF)
+    '847193': 12" TWO-COMPONENT PAINT TRAFFIC STRIPE (RECESSED) (LF)
+    '847194': CONTRAST STRIPE PAINT (1-COAT) (LF)
+    '847196': CONTRAST STRIPE PAINT (2-COAT) (LF)
+    '847198': CONTRAST STRIPE THERMOPLASTIC (LF)
+    '847210': 6" TRAFFIC STRIPE TAPE (WARRANTY) (LF)
+    '847211': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 18-12) (LF)
+    '847212': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 6-1) (LF)
+    '847213': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 17-7) (LF)
+    '847214': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (LF)
+    '847215': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 8-4) (LF)
+    '847216': 8" TRAFFIC STRIPE TAPE (WARRANTY) (LF)
+    '847217': 8" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (LF)
+    '847218': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (LF)
+    '847219': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 18-12) (LF)
+    '847220': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 6-1) (LF)
+    '847221': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 17-7) (LF)
+    '847222': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (LF)
+    '847223': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 8-4) (LF)
+    '847224': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (LF)
+    '847225': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (LF)
+    '847260': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 18-12) (LF)
+    '847261': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 6-1) (LF)
+    '847262': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 12-3) (LF)
+    '847263': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 17-7) (LF)
+    '847264': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 36-12) (LF)
+    '847265': 6" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 8-4) (LF)
+    '847295': 8" PAINT TRAFFIC STRIPE (2-COAT) (LF)
+    '847296': 8" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 12-3) (LF)
+    '847297': 8" PAINT TRAFFIC STRIPE (2-COAT) (BROKEN 36-12) (LF)
+    '847325': 6" TRAFFIC STRIPE TAPE (WARRANTY) (RECESSED) (LF)
+    '847326': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 18-12) (RECESSED) (LF)
+    '847327': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 6-1) (RECESSED) (LF)
+    '847328': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 17-7) (RECESSED) (LF)
+    '847329': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847330': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 8-4) (RECESSED) (LF)
+    '847360': 8" TRAFFIC STRIPE TAPE (WARRANTY) (RECESSED) (LF)
+    '847361': 8" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847390': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (RECESSED) (LF)
+    '847391': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 18-12) (RECESSED) (LF)
+    '847392': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 6-1) (RECESSED) (LF)
+    '847393': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 17-7) (RECESSED) (LF)
+    '847394': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847395': 6" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 8-4) (RECESSED) (LF)
+    '847425': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (RECESSED) (LF)
+    '847426': 8" TRAFFIC STRIPE TAPE WITH CONTRAST (WARRANTY) (BROKEN 36-12) (RECESSED) (LF)
+    '847440': 6" TRAFFIC STRIPE TAPE (WARRANTY) (BROKEN 12-3) (LF)
+  properties:
+  - code: ObstructionOffset
+    role: project
+    unit: ft
+    definition: >-
+      "W is the offset in feet"; "Provide an additional foot of offset for a raised obstruction".
+  - code: TaperLength
+    role: output
+    unit: ft
+    definition: '"L=WS ... S is bicycle approach speed in mph"; L=(W+1)S for a raised obstruction.'
+  notes: '"Use markings only when there is 5''-0" of clear space." See A20D for Detail 39.'
+- code: a24l-speed-reduction-marking
+  sheet: A24L
+  name: Speed reduction marking
+  definition: >-
+    White transverse bars across the lane edge with a 2" black contrast treatment, at a length and spacing
+    the Engineer sets from approach and target speeds.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeaturePAVEMENTSURFACEMARKING
+  ifc_reason: PAVEMENTSURFACEMARKING is painted lines or symbols on the pavement surface.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: MarkingSpacing
+    role: project
+    definition: >-
+      "Engineer to determine length and spacing based on approach and target speeds in the field."
+  notes: >-
+    "Speed reduction markings are white. Contrast treatment is black." "Do not cover pavement markings."
+    "Exact location for speed reduction pavement markings will be determined by the Engineer."
+- code: a40b-shoulder-rumble-strip
+  sheet: A40B
+  also: [A40E, A40F, A40H, A40K, A40L]
+  name: Shoulder rumble strip (ground-in indentations)
+  definition: >-
+    Ground-in indentations in the shoulder, 5" by 1'-0" and 5/16" deep at 1'-0" centers, right or left
+    of the direction of travel, beside the edge line.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureRUMBLESTRIP]
+  ifc_reason: >-
+    RUMBLESTRIP is strips "on road center line or on shoulder ... to alert drivers by vibration and noise";
+    these are ground in rather than raised, which the type's purpose still covers.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '846051': 12" RUMBLE STRIP (ASPHALT CONCRETE PAVEMENT) (STA)
+    '846052': 12" RUMBLE STRIP (CONCRETE PAVEMENT) (STA)
+  properties:
+  - code: IndentationLength
+    role: output
+    unit: in
+    values: ['12']
+    definition: Length of each indentation across the direction of travel.
+  - code: IndentationWidth
+    role: output
+    unit: in
+    values: ['5']
+    definition: Width of each indentation along the direction of travel.
+  - code: IndentationDepth
+    role: output
+    unit: in
+    values: [5/16]
+    definition: Depth of the ground-in indentation.
+  - code: IndentationSpacing
+    role: output
+    unit: in
+    values: ['12']
+    definition: Centre-to-centre spacing of indentations ("1'-0" Typ").
+  notes: >-
+    "Where bicycles are permitted, shoulder rumble strips should not be used right of direction of travel
+    unless a minimum of 5'-0" of clear shoulder width for bicycle use is available between the rumble
+    strip and the outer edge of the shoulder. Where bicycles are not permitted, a minimum of 4'-0" ...
+    is required." Default offset 6" from the edge of traveled way. A40E: begin 100' (200' with an approach
+    taper) from ramps and intersections.
+- code: a40c-edge-line-rumble-strip
+  sheet: A40C
+  also: [A40E, A40F, A40H, A40K, A40L]
+  name: Edge line rumble strip (ground-in indentations)
+  definition: >-
+    Ground-in indentations 5" wide and 6" long under the edge line stripe, 5/16" deep at 1'-0" centers,
+    with the stripe on the surface or recessed.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureRUMBLESTRIP]
+  ifc_reason: >-
+    RUMBLESTRIP covers rumble strips at the road edge that alert drivers by vibration and noise.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '846046': 6" RUMBLE STRIP (ASPHALT CONCRETE PAVEMENT) (STA)
+    '846049': 6" RUMBLE STRIP (CONCRETE PAVEMENT) (STA)
+  properties:
+  - code: IndentationLength
+    role: output
+    unit: in
+    values: ['6']
+    definition: Length of each indentation across the direction of travel.
+  - code: IndentationWidth
+    role: output
+    unit: in
+    values: ['5']
+    definition: Width of each indentation along the direction of travel.
+  - code: IndentationDepth
+    role: output
+    unit: in
+    values: [5/16]
+    definition: Depth of the ground-in indentation.
+  - code: IndentationSpacing
+    role: output
+    unit: in
+    values: ['12']
+    definition: Centre-to-centre spacing of indentations.
+  - code: RecessedInstallation
+    role: parameter
+    values: [surface, recessed]
+    definition: Surface stripe or recessed stripe detail.
+  notes: >-
+    "Grind depth as necessary to result in 5/16" deep rumble strip after placing striping." See A40H where
+    bicyclists are permitted.
+- code: a40d-center-line-rumble-strip
+  sheet: A40D
+  also: [A40E, A40F, A40H, A40K, A40L]
+  name: Center line rumble strip (ground-in indentations)
+  definition: >-
+    Ground-in indentations 5" wide and 1'-0" long on the centerline, 5/16" deep at 1'-0" centers, under
+    the 6" yellow stripe in a passing zone or between the double yellow stripes in a no passing zone.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureRUMBLESTRIP]
+  ifc_reason: RUMBLESTRIP covers strips "on road center line".
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '846051': 12" RUMBLE STRIP (ASPHALT CONCRETE PAVEMENT) (STA)
+    '846052': 12" RUMBLE STRIP (CONCRETE PAVEMENT) (STA)
+  properties:
+  - code: IndentationLength
+    role: output
+    unit: in
+    values: ['12']
+    definition: Length of each indentation across the direction of travel.
+  - code: IndentationWidth
+    role: output
+    unit: in
+    values: ['5']
+    definition: Width of each indentation along the direction of travel.
+  - code: IndentationDepth
+    role: output
+    unit: in
+    values: [5/16]
+    definition: Depth of the ground-in indentation.
+  - code: IndentationSpacing
+    role: output
+    unit: in
+    values: ['12']
+    definition: Centre-to-centre spacing of indentations.
+  notes: >-
+    "Detail 21 and Detail 5 traffic stripes shown, see project plans for traffic stripe details."
+- code: a40g-sinusoidal-rumble-strip
+  sheet: A40G
+  also: [A40E, A40F, A40H, A40K, A40L]
+  name: Sinusoidal rumble strip (ground-in indentations)
+  definition: >-
+    A continuous ground-in indentation whose depth varies sinusoidally (depths a to e) over a 1'-2" period,
+    7" wide, placed on the shoulder, edge line or centerline.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureRUMBLESTRIP]
+  ifc_reason: RUMBLESTRIP covers rumble strips on the shoulder or centerline.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '846047': 6" RUMBLE STRIP (ASPHALT CONCRETE PAVEMENT-SINUSOIDAL) (STA)
+    '846053': 12" RUMBLE STRIP (ASPHALT CONCRETE PAVEMENT-SINUSOIDAL) (STA)
+  properties:
+  - code: RumbleStripLocation
+    role: parameter
+    values: [SHOULDER, EDGE LINE, CENTERLINE]
+    definition: Where the strip is placed.
+  - code: IndentationWidth
+    role: output
+    unit: in
+    values: ['7']
+    definition: Width of the indentation across the direction of travel.
+  - code: IndentationPeriod
+    role: output
+    unit: ft
+    values: [1-2]
+    definition: Wavelength of the sinusoidal indentation.
+  unread: The depth table (depths a to e) did not extract; its fractions read as "?".
+- code: a40j-combined-recessed-stripe-and-rumble-strip
+  sheet: A40J
+  name: Combined recessed traffic stripe and rumble strip
+  definition: >-
+    A center line rumble strip ground into the recess of a recessed traffic stripe, in passing and no
+    passing zones.
+  ifc: [IfcSurfaceFeature, IfcSurfaceFeatureRUMBLESTRIP]
+  ifc_reason: >-
+    RUMBLESTRIP; the element is the centerline rumble strip, with the recessed stripe its own LINEMARKING.
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '846051': 12" RUMBLE STRIP (ASPHALT CONCRETE PAVEMENT) (STA)
+    '846052': 12" RUMBLE STRIP (CONCRETE PAVEMENT) (STA)
+  properties:
+  - code: IndentationWidth
+    role: output
+    unit: in
+    values: ['5']
+    definition: Width of each indentation along the direction of travel.
+  notes: >-
+    "Grind depth as necessary to result in ... deep rumble strip after placing striping." See A20D and
+    A40D.
+  unread: The resulting depth fraction did not extract.
+- code: a62b-structure-excavation-retaining-wall
+  sheet: A62B
+  also: [A62A]
+  name: Structure excavation (retaining wall)
+  definition: >-
+    The excavation paid as structure excavation for a retaining wall in cut, in fill, in fill and cut,
+    in fill on slope, or in OG with a settlement period, to the limits of payment 1'-0" outside the footing.
+  ifc:
+  - IfcEarthworksCut
+  - IfcEarthworksCutBASE_EXCAVATION
+  ifc_reason: >-
+    IfcEarthworksCut is "the resulting void from ... excavation"; BASE_EXCAVATION is "excavation for basements
+    of buildings, abutments of bridges or similar structures".
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+  properties:
+  - code: WallSiteCondition
+    role: parameter
+    values:
+    - RETAINING WALL IN CUT
+    - RETAINING WALL IN FILL AND CUT
+    - RETAINING WALL IN FILL
+    - RETAINING WALL IN FILL, ON SLOPE
+    - RETAINING WALL IN OG WITH SETTLEMENT PERIOD
+    definition: The case of the sheet the wall is built in.
+  - code: PaymentLimitOffset
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Horizontal offset of the payment limit outside the structure.
+  notes: >-
+    "If no roadway or ditch excavation or embankment is involved at the wall, structure excavation will
+    be measured from the original ground." "When an embankment settlement period is required, the upper
+    limits of structure excavation are raised to conform to the required elevation of the embankment after
+    the settlement period." Embankment "must be in place before structure excavation is made." "Slope
+    assumed to be 1:1 for purposes of quantity calculations."
+- code: a62b-structure-backfill-retaining-wall
+  sheet: A62B
+  also: [A62A]
+  name: Structure backfill (retaining wall)
+  definition: >-
+    The backfill paid as structure backfill behind and over the footing of a retaining wall, to the limits
+    of payment on A62B.
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: >-
+    BACKFILL is "fill behind retaining walls or other structures such as quays, behind abutments and bridges".
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: WallSiteCondition
+    role: parameter
+    values:
+    - RETAINING WALL IN CUT
+    - RETAINING WALL IN FILL AND CUT
+    - RETAINING WALL IN FILL
+    - RETAINING WALL IN FILL, ON SLOPE
+    - RETAINING WALL IN OG WITH SETTLEMENT PERIOD
+    definition: The case of the sheet the wall is built in.
+  - code: PaymentLimitOffset
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Horizontal offset of the payment limit outside the structure.
+- code: a62b-mse-excavation-and-backfill
+  sheet: A62B
+  name: MSE excavation and backfill
+  definition: >-
+    Excavation and backfill for a mechanically stabilized earth wall, under the roadway or under a slope,
+    to a base width of the reinforcement mat length and 1'-0" above the top reinforcement layer.
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: >-
+    BACKFILL is fill behind retaining walls; the MSE backfill is the reinforced fill of the wall.
+  pset: null
+  spec_sections: [19, 47]
+  pay_items:
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: MatLength
+    role: project
+    unit: ft
+    definition: '"MAT LENGTH": length of the reinforcement mats, which sets the base width.'
+  unread: >-
+    No item names MSE excavation or MSE backfill; the retaining wall structure excavation and backfill
+    items are listed by inference from the sheet's legend. Check against the Section 47 measurement rules.
+- code: a62b-bridge-embankment-surcharge
+  sheet: A62B
+  name: Bridge embankment surcharge
+  definition: >-
+    Embankment placed above finished grade at a bridge end, 75'-0" Min beyond the abutment, "at locations
+    and to the heights listed in the special provisions", with slopes 1 1/2:1 or steeper.
+  ifc: [IfcEarthworksFill]
+  ifc_reason: >-
+    IfcEarthworksFill is fill "created by earthwork activities ... to raise the level of the ground";
+    none of its predefined types is a temporary preload (IfcReinforcedSoil SURCHARGEPRELOADED describes
+    the soil being consolidated, not the surcharge fill), so the entity is listed alone.
+  pset: null
+  spec_sections: [19]
+  pay_items: {}
+  properties:
+  - code: SurchargeHeight
+    role: project
+    unit: ft
+    definition: '"SURCHARGE HEIGHT", listed in the special provisions.'
+  - code: SurchargeLength
+    role: output
+    unit: ft
+    values: [75-0 Min]
+    definition: Length of the surcharge from the abutment.
+  notes: '"Surcharge slopes to be as steep as stability of material permits."'
+  unread: No standard item names the surcharge; it is not paid by a separate item in items.txt.
+- code: a62c-structure-excavation-bridge
+  sheet: A62C
+  name: Structure excavation (bridge)
+  definition: >-
+    Excavation for bridge footings and abutments in fill or in cut, to the payment limits 1'-0" outside
+    the footing.
+  ifc:
+  - IfcEarthworksCut
+  - IfcEarthworksCutBASE_EXCAVATION
+  ifc_reason: BASE_EXCAVATION is "excavation for ... abutments of bridges or similar structures".
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '192003': STRUCTURE EXCAVATION (BRIDGE) (CY)
+  properties:
+  - code: BridgeSiteCondition
+    role: parameter
+    values: [IN FILL, IN CUT]
+    definition: The case of the sheet.
+  - code: PaymentLimitOffset
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Horizontal offset of the payment limit outside the structure.
+  notes: >-
+    "If no roadway excavation is involved at bridge, structure excavation is measured from original ground."
+    "Embankment must be in place before structure excavation is made."
+- code: a62c-structure-backfill-bridge
+  sheet: A62C
+  name: Structure backfill (bridge)
+  definition: Backfill behind and around bridge abutments and footings to the payment limits on A62C.
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: BACKFILL is fill "behind abutments and bridges".
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '193003': STRUCTURE BACKFILL (BRIDGE) (CY)
+  properties:
+  - code: BridgeSiteCondition
+    role: parameter
+    values: [IN FILL, IN CUT]
+    definition: The case of the sheet.
+  - code: PaymentLimitOffset
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Horizontal offset of the payment limit outside the structure.
+- code: a62d-structure-excavation-culvert-concrete-pipe
+  sheet: A62D
+  also: [A62A]
+  name: Structure excavation (culvert), concrete pipe
+  definition: >-
+    Excavation for a reinforced or non-reinforced concrete pipe culvert in trench or in embankment by
+    Method 1, 2 or 3, 2'-0" clear each side of the pipe.
+  ifc: [IfcEarthworksCut, IfcEarthworksCutTRENCH]
+  ifc_reason: >-
+    TRENCH is "excavation whose length greatly exceeds the depth and width ... for buried services such
+    as drainage".
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '192025': STRUCTURE EXCAVATION (CULVERT) (CY)
+  properties:
+  - code: InstallationMethod
+    role: parameter
+    values: [METHOD 1, METHOD 2, METHOD 3]
+    definition: Method of excavation, backfill and bedding.
+  - code: InstallationCondition
+    role: parameter
+    values: [IN TRENCH, IN EMBANKMENT]
+    definition: Whether the pipe is laid in trench or in embankment.
+  - code: SideClearance
+    role: output
+    unit: ft
+    values: [2-0]
+    definition: Minimum clear width of excavation each side of the pipe.
+  notes: >-
+    "Slope or shore excavation sides as necessary." "Embankment height prior to excavation for installation
+    of all classes of RCP under Methods 2 and 3A shall be as follows: Pipe sizes 1'-0" to 3'-6", ID =
+    2'-6"; Pipe sizes 4'-0" to 7'-0", ID = 2/3 OD; Pipe sizes larger than 7'-0", ID = 5'-0"."
+- code: a62d-structure-backfill-culvert-concrete-pipe
+  sheet: A62D
+  also: [A62A]
+  name: Structure backfill (culvert), concrete pipe
+  definition: >-
+    Backfill around a concrete pipe culvert, 90% or 95% relative compaction by zone, placed full width
+    of excavation, by Method 1, 2 or 3; the method and the cover select the minimum class of RCP.
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: >-
+    BACKFILL is fill around structures; the culvert backfill is placed around the pipe in the excavation.
+  pset: null
+  spec_sections: [19, 65]
+  pay_items:
+    '193004': STRUCTURE BACKFILL (CULVERT) (CY)
+  properties:
+  - code: InstallationMethod
+    role: parameter
+    values: [METHOD 1, METHOD 2, METHOD 3]
+    definition: Method of excavation, backfill and bedding.
+  - code: MaxEarthCover
+    role: parameter
+    unit: ft
+    definition: >-
+      "Cover is defined as the maximum vertical distance from top of pipe to finished grade within the
+      length of any given culvert"; the COVER column of the tables.
+  - code: MinimumPipeClass
+    role: output
+    values: [CLASS II 1000D, CLASS III 1350D, CLASS III SPECIAL 1700D, CLASS IV 2000D, CLASS IV SPECIAL
+        2500D, CLASS V 3000D, CLASS V SPECIAL 3600D]
+    definition: '"MINIMUM CLASS AND D-LOAD" of RCP for the method and cover.'
+  - code: RelativeCompaction
+    role: output
+    values: [90%, 95%]
+    definition: Relative compaction required of the backfill zone.
+  notes: >-
+    "Unless otherwise shown on the plans or specified in the special provisions, the Contractor shall
+    have the option of selecting the class of RCP and the method of backfill to be used, provided the
+    height of cover does not exceed the value shown for the RCP selected." "The class of RCP, method of
+    backfill and bedding selected shall be the same throughout the length of any given culvert." "The
+    maximum size for all classes of RCP placed under Method 1 is 6'-6" ID." "Elliptical shaped RCP shall
+    be placed under Method 2 only." Method 1 covers 5.9' (Class II 1000D) to 17.0'-20.0' (Class V Special
+    3600D); Method 2 15.9' to 42.0'-50.0'; Method 3 25.9' to 68.0'-80.0'.
+  unread: The class numerals are read from the rendered sheet; the text carries them as font glyphs.
+- code: a62d-culvert-bedding
+  sheet: A62D
+  name: Culvert bedding (sand or soil cement)
+  definition: >-
+    The sand bedding or soil cement bedding under a Method 3 concrete pipe, in trench or in embankment,
+    0.2' to 0.3' thick under the pipe and up to 1/3 OD.
+  ifc: [IfcCourse]
+  ifc_reason: >-
+    IfcCourse is a layer "usually of a single material laid on site" of "graded sand layers" or "cement
+    bounded material"; bedding is a processed layer, not general earth fill. No predefined type fits.
+  pset: null
+  part_of: a62d-structure-backfill-culvert-concrete-pipe
+  spec_sections: [19]
+  pay_items:
+    '192502': SAND BEDDING (CY)
+  properties:
+  - code: BeddingMaterial
+    role: parameter
+    values: [SAND BEDDING, SOIL CEMENT BEDDING]
+    definition: Bedding alternative.
+  unread: No item names soil cement bedding; only sand bedding (192502) is listed.
+- code: a62da-structure-excavation-culvert-indirect-design
+  sheet: A62DA
+  name: Structure excavation (culvert), concrete pipe, indirect design method
+  definition: >-
+    Excavation for an RCP culvert placed by Installation Type 1, 2 or 3 of the indirect design method,
+    in trench or embankment.
+  ifc: [IfcEarthworksCut, IfcEarthworksCutTRENCH]
+  ifc_reason: TRENCH is excavation for buried services such as drainage.
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '192025': STRUCTURE EXCAVATION (CULVERT) (CY)
+  properties:
+  - code: InstallationMethod
+    role: parameter
+    values: [INSTALLATION TYPE 1, INSTALLATION TYPE 2, INSTALLATION TYPE 3]
+    definition: Installation type of the indirect design method.
+  - code: InstallationCondition
+    role: parameter
+    values: [TRENCH, EMBANKMENT]
+    definition: Whether the pipe is laid in trench or in embankment.
+  notes: >-
+    "Slope or shore as necessary." "Where slurry cement backfill is used, clear distance to trench wall
+    may be reduced as set forth in the Standard Specifications."
+- code: a62da-structure-backfill-culvert-indirect-design
+  sheet: A62DA
+  name: Structure backfill (culvert), concrete pipe, indirect design method
+  definition: >-
+    The haunch, outer bedding, middle bedding and lower side backfill zones of an RCP culvert by Installation
+    Type 1, 2 or 3, which with the cover and diameter select the minimum class of RCP.
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: BACKFILL is fill around structures.
+  pset: null
+  spec_sections: [19, 65]
+  pay_items:
+    '193004': STRUCTURE BACKFILL (CULVERT) (CY)
+    '193006': STRUCTURE BACKFILL (SLURRY CEMENT) (CY)
+  properties:
+  - code: InstallationMethod
+    role: parameter
+    values: [INSTALLATION TYPE 1, INSTALLATION TYPE 2, INSTALLATION TYPE 3]
+    definition: Installation type of the indirect design method.
+  - code: PipeDiameter
+    role: parameter
+    unit: in
+    values: [60 AND SMALLER, OVER 60 TO 120 Max]
+    definition: Diameter range column of the tables.
+  - code: MaxEarthCover
+    role: parameter
+    unit: ft
+    definition: The COVER column of the tables.
+  - code: MinimumPipeClass
+    role: output
+    values: [CLASS II 1000D, CLASS III 1350D, CLASS III SPECIAL 1700D, CLASS IV 2000D, CLASS IV SPECIAL
+        2500D, CLASS V 3000D, CLASS V SPECIAL 3600D]
+    definition: '"MINIMUM CLASS AND D-LOAD".'
+  - code: RelativeCompaction
+    role: output
+    values: [85%, 90%]
+    definition: Relative compaction of the haunch and outer bedding.
+  notes: >-
+    Design per AASHTO LRFD 8th edition with California Amendments; w Fe = 162 pcf Installation Type 1,
+    168 pcf Types 2 and 3. "Elliptical shaped RCP shall not be used." Bedding depth OD/24 Min, not less
+    than 3" for soil foundation; OD/12 Min, not less than 6" for rock foundation. "Slurry cement backfill
+    may be substituted for backfill in the outer bedding and haunch areas." Type 1: 90% and SE 30; Type
+    2: 90% and SE 25; Type 3: 85% (90% where fill is less than 4'-0" or 1/2 OD).
+  unread: >-
+    The class numerals are font glyphs in the text, decoded with the glyph-to-numeral mapping confirmed
+    on the rendered A62D; the cover ranges were not paired row by row.
+- code: a62e-structure-excavation-culvert-cast-in-place-box-and-arch
+  sheet: A62E
+  name: Structure excavation (culvert), cast-in-place box and arch culvert
+  definition: >-
+    Excavation for a cast-in-place reinforced concrete box or arch culvert in trench or in embankment,
+    2'-0" outside the walls.
+  ifc: [IfcEarthworksCut, IfcEarthworksCutTRENCH]
+  ifc_reason: TRENCH is excavation for buried drainage.
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '192025': STRUCTURE EXCAVATION (CULVERT) (CY)
+  properties:
+  - code: CulvertShape
+    role: parameter
+    values: [BOX CULVERT, ARCH CULVERT]
+    definition: Reinforced concrete box or arch culvert.
+  - code: InstallationCondition
+    role: parameter
+    values: [IN TRENCH, IN EMBANKMENT, EXPOSED TOP]
+    definition: The case of the sheet.
+  - code: SideClearance
+    role: output
+    unit: ft
+    values: [2-0]
+    definition: Minimum clear width of excavation outside the culvert.
+  notes: '"Slope or shore excavation sides as necessary." "Dimensions shown are minimum."'
+- code: a62e-structure-backfill-culvert-cast-in-place-box-and-arch
+  sheet: A62E
+  name: Structure backfill (culvert), cast-in-place box and arch culvert
+  definition: Backfill at 95% relative compaction around a cast-in-place box or arch culvert.
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: BACKFILL is fill around structures.
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '193004': STRUCTURE BACKFILL (CULVERT) (CY)
+  properties:
+  - code: CulvertShape
+    role: parameter
+    values: [BOX CULVERT, ARCH CULVERT]
+    definition: Reinforced concrete box or arch culvert.
+  - code: RelativeCompaction
+    role: output
+    values: [95%]
+    definition: Relative compaction of the backfill.
+- code: a62f-structure-excavation-culvert-metal-and-plastic
+  sheet: A62F
+  name: Structure excavation (culvert), metal and plastic
+  definition: >-
+    Excavation for metal and plastic pipes, corrugated metal pipe arches, structural steel plate pipe
+    arches and vehicular undercrossings, and structural steel plate arches, in trench or embankment.
+  ifc: [IfcEarthworksCut, IfcEarthworksCutTRENCH]
+  ifc_reason: TRENCH is excavation for buried drainage.
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '192025': STRUCTURE EXCAVATION (CULVERT) (CY)
+  properties:
+  - code: CulvertShape
+    role: parameter
+    values:
+    - METAL AND PLASTIC PIPES AND CORRUGATED METAL PIPE ARCHES
+    - STRUCTURAL STEEL PLATE PIPE ARCHES AND VEHICULAR UNDERCROSSING
+    - STRUCTURAL STEEL PLATE ARCHES
+    definition: The culvert group of the sheet.
+  - code: InstallationCondition
+    role: parameter
+    values: [IN TRENCH, IN EMBANKMENT]
+    definition: The case of the sheet.
+  - code: SideClearance
+    role: output
+    unit: ft
+    values: [2-0]
+    definition: Minimum clear width of excavation each side of the pipe.
+  notes: >-
+    "Diagrams do not apply to overside drains." "D is the inside diameter (ID) of the pipe." "Excavation
+    below pipe and 80% relative compaction requirements for plastic pipes only." Construction strutting
+    of structural steel plate pipe, arches and vehicular undercrossing per D88A when shown.
+- code: a62f-structure-backfill-culvert-metal-and-plastic
+  sheet: A62F
+  name: Structure backfill (culvert), metal and plastic
+  definition: >-
+    Backfill around metal and plastic culverts at 95% (and 80% for plastic pipe) relative compaction,
+    on shaped bedding.
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: BACKFILL is fill around structures.
+  pset: null
+  spec_sections: [19, 64, 66, 67]
+  pay_items:
+    '193004': STRUCTURE BACKFILL (CULVERT) (CY)
+  properties:
+  - code: CulvertShape
+    role: parameter
+    values:
+    - METAL AND PLASTIC PIPES AND CORRUGATED METAL PIPE ARCHES
+    - STRUCTURAL STEEL PLATE PIPE ARCHES AND VEHICULAR UNDERCROSSING
+    - STRUCTURAL STEEL PLATE ARCHES
+    definition: The culvert group of the sheet.
+  - code: RelativeCompaction
+    role: output
+    values: [80%, 95%]
+    definition: Relative compaction of the backfill zones.
+  notes: >-
+    "Backfill shall be placed full width of excavation except as noted." "Dimensions shown are minimum."
+  unread: >-
+    The note giving the minimum width each side for pipes (30" for diameters up to 42", then 1/2 diameter
+    up to 60") is partly garbled in the text.
+- code: a62g-structure-excavation-culvert-precast-box
+  sheet: A62G
+  name: Structure excavation (culvert), precast box culvert
+  definition: >-
+    Excavation for a precast reinforced concrete box culvert in trench or in embankment, by Method 1,
+    2 or 3.
+  ifc: [IfcEarthworksCut, IfcEarthworksCutTRENCH]
+  ifc_reason: TRENCH is excavation for buried drainage.
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '192025': STRUCTURE EXCAVATION (CULVERT) (CY)
+  properties:
+  - code: InstallationMethod
+    role: parameter
+    values: [METHOD 1, METHOD 2, METHOD 3]
+    definition: Method of excavation and backfill.
+  - code: InstallationCondition
+    role: parameter
+    values: [IN TRENCH, IN EMBANKMENT]
+    definition: The case of the sheet.
+  notes: '"Slope or shore excavation sides as necessary." "Dimensions shown are minimum."'
+- code: a62g-structure-backfill-culvert-precast-box
+  sheet: A62G
+  name: Structure backfill (culvert), precast box culvert
+  definition: >-
+    Backfill at 95% relative compaction, slurry cement backfill and sand bedding around a precast box
+    culvert by Method 1, 2 or 3, for fill height 2'-0" or less or greater than 2'-0".
+  ifc: [IfcEarthworksFill, IfcEarthworksFillBACKFILL]
+  ifc_reason: BACKFILL is fill around structures.
+  pset: null
+  spec_sections: [19]
+  pay_items:
+    '193004': STRUCTURE BACKFILL (CULVERT) (CY)
+    '193006': STRUCTURE BACKFILL (SLURRY CEMENT) (CY)
+    '192502': SAND BEDDING (CY)
+  properties:
+  - code: InstallationMethod
+    role: parameter
+    values: [METHOD 1, METHOD 2, METHOD 3]
+    definition: Method of excavation and backfill.
+  - code: FillHeightCase
+    role: parameter
+    values:
+    - FILL HEIGHT 2'-0" OR LESS
+    - FILL HEIGHT GREATER THAN 2'-0"
+    definition: The fill height case of the sheet.
+  - code: RelativeCompaction
+    role: output
+    values: [95%]
+    definition: Relative compaction of the backfill.
+  notes: >-
+    "Methods 2 and 3 for single or multiple boxes requires an approved external sealing band. See Standard
+    Plan D83A." "Construction of Roadway Pavement Structure in Method 2 or Method 3 shall not disturb
+    the external sealing band installation." 1'-0" where Method 1 or 2 backfill is used, 2'-0" where Method
+    3.
+- code: a63a-portable-concrete-barrier-type-60k
+  sheet: A63A
+  also: [A63B]
+  name: Portable concrete barrier (Type 60K)
+  definition: >-
+    "A layout of interconnected precast panels": "N" panels notched at both ends, "T" panels notched at
+    one end, and "R" panels with vertical concrete faces at both ends, joined by connection plates and
+    connection pins, 13'-1" pin to pin.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    PARAPET is "a wall-like barrier to protect human or vehicle from falling"; the existing barrier choice.
+  pset: Pset_WallCommon
+  spec_sections: [12, 83]
+  pay_items:
+    '839698': PORTABLE CONCRETE BARRIER (TYPE 60K) (LF)
+  properties:
+  - code: PanelType
+    role: parameter
+    values: [N, T, R]
+    definition: Panel type by its end conditions.
+  - code: PinToPinLength
+    role: output
+    unit: ft
+    values: [13-1]
+    definition: '"CENTER OF CONNECTION PIN HOLE TO CENTER OF CONNECTION PIN HOLE".'
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['32']
+    definition: Height of the barrier above FG.
+  - code: ConnectionPlateConfiguration
+    role: parameter
+    values: [TYPE A, TYPE B]
+    definition: Connection plate configuration at the panel ends.
+  notes: >-
+    A63B: "R" panels "are to be placed at a maximum of 10 panel segment intervals and at connections to
+    permanent concrete barrier." "If portable concrete barrier (Type 60K) is to be removed after installation,
+    "R" panels are to be removed first."
+  unread: >-
+    The barrier height is read from the "32"" in Section A-A; it is not labelled as the height.
+- code: a73a-object-marker-type-k-1
+  sheet: A73A
+  name: Object marker Type K-1 (CA)
+  definition: >-
+    A tubular flexible post object marker with yellow retroreflective sheeting, surface mount or soil
+    embedded.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: >-
+    MARKER is "a sign type formed of a vertical post (possibly with some lettering or symbols) usually
+    used to delimitate distance or the location of some equipment".
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820141': OBJECT MARKER (TYPE K-1) (EA)
+  properties:
+  - code: MountingType
+    role: parameter
+    values: [SURFACE MOUNT, SOIL EMBEDDED]
+    definition: How the marker is installed.
+- code: a73a-object-marker-type-k-2
+  sheet: A73A
+  name: Object marker Type K-2 (CA)
+  definition: A flexible post object marker with yellow retroreflective sheeting.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820143': OBJECT MARKER (TYPE K-2) (EA)
+  properties:
+  - code: MountingType
+    role: parameter
+    values: [SURFACE MOUNT, SOIL EMBEDDED]
+    definition: How the marker is installed.
+- code: a73a-object-marker-type-l-1
+  sheet: A73A
+  name: Object marker Type L-1 (CA)
+  definition: >-
+    A flexible post object marker with vertical orientation of yellow retroreflective sheeting.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820151': OBJECT MARKER (TYPE L-1) (EA)
+  properties:
+  - code: MountingType
+    role: parameter
+    values: [SURFACE MOUNT, SOIL EMBEDDED]
+    definition: How the marker is installed.
+- code: a73a-object-marker-type-l-2
+  sheet: A73A
+  name: Object marker Type L-2 (CA)
+  definition: >-
+    A flexible post object marker with horizontal orientation of yellow retroreflective sheeting.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820152': OBJECT MARKER (TYPE L-2) (EA)
+  properties:
+  - code: MountingType
+    role: parameter
+    values: [SURFACE MOUNT, SOIL EMBEDDED]
+    definition: How the marker is installed.
+- code: a73a-object-marker-type-q
+  sheet: A73A
+  name: Object marker Type Q (CA)
+  definition: >-
+    A surface-mount object marker with a white target plate and three 3" bands of yellow retroreflective
+    sheeting.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820130': OBJECT MARKER (EA)
+  properties: []
+  unread: >-
+    No item names Type Q; the general OBJECT MARKER item (820130) is listed. The marker-to-figure pairing
+    of the sheeting notes is not certain from the text.
+- code: a73b-object-marker-type-p
+  sheet: A73B
+  name: Object marker Type P (CA)
+  definition: >-
+    A 0.050" aluminum target plate with diagonal yellow retroreflective and black stripes on a metal post
+    (8'-0" post for Type P).
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820134': OBJECT MARKER (TYPE P) (EA)
+  properties: []
+  notes: >-
+    "Diagonal stripes on Type P(CA) markers shall be sloped down in the direction of travel." "Type P(CA)
+    and R(CA) markers shall have orange and white retroreflective stripes in work zones."
+- code: a73b-object-marker-type-r
+  sheet: A73B
+  name: Object marker Type R (CA)
+  definition: >-
+    A striped aluminum target plate object marker (yellow retroreflective and black stripes) on a metal
+    post.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820135': OBJECT MARKER (TYPE R) (EA)
+  properties: []
+- code: a73b-object-marker-type-n
+  sheet: A73B
+  name: Object marker Type N-1, N-2, N-3 (CA)
+  definition: >-
+    A target plate object marker with yellow (N-1), red (N-2) or orange (N-3) retroreflective sheeting
+    on a metal post.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820133': OBJECT MARKER (TYPE N) (EA)
+  properties:
+  - code: MarkerVariant
+    role: parameter
+    values: [N-1 (CA), N-2 (CA), N-3 (CA)]
+    definition: >-
+      "Yellow retroreflective. N-1(CA). Red retroreflective. N-2(CA). Orange retroreflective. N-3(CA)."
+- code: a73b-snow-pole-marker
+  sheet: A73B
+  name: Snow pole marker
+  definition: >-
+    A snow pole (by others) on a mild steel bracket fixed to a metal post, with a target plate.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820115': SNOW POLE MARKER (EA)
+  properties: []
+  notes: '"Bracket to be 3/8" x 2" mild steel galvanized after fabrication."'
+- code: a73b-treatment-bmp-marker
+  sheet: A73B
+  name: Treatment best management practice (TBMP) marker
+  definition: >-
+    A marker with a green header and white Series C letters, a white target plate with black numbers and
+    letters, and "BEGIN" or "END", on a metal post.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking the location of equipment.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820113': TREATMENT BEST MANAGEMENT PRACTICE MARKER (EA)
+  properties: []
+  notes: >-
+    "TBMP abbreviations shall be Series D letters up to a maximum of 2" tall, to fit within the available
+    maximum space of 14.5"." "See Project Plans for TBMP abbreviations."
+- code: a73b-milepost-marker
+  sheet: A73B
+  name: Milepost marker
+  definition: >-
+    A white target plate with black Series D numerals and letters giving route, county and post mile,
+    on a metal post.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post "used to delimitate distance".
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820110': MILEPOST MARKER (EA)
+  properties: []
+  notes: >-
+    "All information shall be in U.S. Customary units (miles)." A post mile prefix such as "R" and "BK"
+    or "AH" apply only when directed by the Engineer.
+- code: a73b-metal-marker-post
+  sheet: A73B
+  name: Metal marker post
+  definition: >-
+    The 72" metal post (8'-0" for Type P) that carries the A73A and A73B markers, with an optional post
+    section and a two plate post mount.
+  ifc: [IfcMember, IfcMemberPOST]
+  ifc_reason: IfcMember is a structural member; POST is a vertical member supporting the marker.
+  pset: Pset_MemberCommon
+  spec_sections: [82]
+  pay_items:
+    '820109': METAL MARKER POST (EA)
+  properties:
+  - code: PostLength
+    role: output
+    unit: in
+    values: ['72', '96']
+    definition: Length of the metal post ("8'-0" for Type P object marker").
+  notes: >-
+    "Metal post to be as shown in design and dimensions except that minor variations will be permitted
+    to meet manufacturer's standards."
+- code: a73c-delineator-class-1
+  sheet: A73C
+  name: Delineator Class 1 (flexible post)
+  definition: >-
+    A white flexible post delineator with 3" x 12" Min retroreflective sheeting, surface mount or soil
+    embedded, 2'-0" to 6'-0" outside the paved shoulder.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: >-
+    MARKER is a sign formed of a vertical post marking a location; a delineator marks the roadway edge.
+  pset: Pset_SignCommon
+  spec_sections: [81]
+  pay_items:
+    '810170': DELINEATOR (CLASS 1) (EA)
+    '810200': TEMPORARY DELINEATOR (CLASS 1) (EA)
+  properties:
+  - code: DelineatorType
+    role: parameter
+    values: [E, F, G]
+    definition: Delineator type of Table 1, by front and back sheeting colors.
+  - code: MountingType
+    role: parameter
+    values: [SURFACE MOUNT, SOIL EMBEDDED]
+    definition: How the post is installed.
+  notes: >-
+    "The type of delineator to be installed will be designated on the plans." "The retroreflective sheeting
+    used on the back of delineator shall be a minimum size of 3" x 3"." "Except Class 1 (Flexible Post),
+    temporary delineators and temporary channelizers in work zones shall be orange post with white retroreflective
+    sheeting."
+  unread: >-
+    Table 1 lists types E, F, G and a fourth column (possibly J) whose letter did not extract cleanly;
+    the front and back colors per type are not paired with confidence.
+- code: a73c-delineator-class-2
+  sheet: A73C
+  name: Delineator Class 2 (metal post)
+  definition: >-
+    A white metal post delineator (A73B metal post) with 3" x 12" Min retroreflective sheeting.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: MARKER is a sign formed of a vertical post marking a location.
+  pset: Pset_SignCommon
+  spec_sections: [81]
+  pay_items:
+    '810180': DELINEATOR (CLASS 2) (EA)
+    '810210': TEMPORARY DELINEATOR (CLASS 2) (EA)
+  properties:
+  - code: DelineatorType
+    role: parameter
+    values: [E, F, G]
+    definition: Delineator type of Table 1, by front and back sheeting colors.
+- code: a73c-channelizer
+  sheet: A73C
+  name: Channelizer
+  definition: >-
+    A surface-mount flexible channelizer post, 36" Min high, with retroreflective sheeting matching the
+    pavement marking it supplements.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: >-
+    MARKER is a sign formed of a vertical post; the channelizer post marks the lane line it supplements.
+  pset: Pset_SignCommon
+  spec_sections: [12, 81]
+  pay_items:
+    '120165': CHANNELIZER (SURFACE MOUNTED) (EA)
+  properties: []
+  notes: >-
+    "Unless shown otherwise on the plans, or as directed by the Engineer, the color of the retroreflective
+    sheeting for permanent channelizers shall conform to the color of the pavement markings it supplements."
+    36" Min "where speeds are 40 mph or less".
+  unread: Only the surface-mounted channelizer item (Section 12) names a channelizer.
+- code: a73c-barricade-type-i
+  sheet: A73C
+  name: Type I barricade
+  definition: >-
+    A barricade with one rail of alternating orange and white retroreflective stripes sloped at 45 degrees.
+  ifc: [IfcSign]
+  ifc_reason: >-
+    IfcSign is a notice in symbolic form; the barricade's striped retroreflective rails convey the closure.
+    It is not a railing built to restrain, and no IfcSign predefined type fits.
+  pset: Pset_SignCommon
+  spec_sections: [12]
+  pay_items:
+    '120140': BARRICADE (LEFT IN PLACE) (EA)
+  properties:
+  - code: RailCount
+    role: output
+    unit: EA
+    values: ['1']
+    definition: Number of rails.
+  - code: RetroreflectiveRailFaces
+    role: output
+    unit: EA
+    values: ['2']
+    definition: '"NUMBER OF RETROREFLECTIVE RAIL FACES" of Table 2.'
+  notes: >-
+    "Barricades to have a minimum of 270 square inches of retroreflective area facing traffic when used
+    on freeways, expressways, and other high speed highways." "All barricade stripes shall be retroreflective
+    and sloped downward in the direction of the opened traffic lane."
+  unread: No item names a Type I barricade; only BARRICADE (LEFT IN PLACE) is general.
+- code: a73c-barricade-type-ii
+  sheet: A73C
+  name: Type II barricade
+  definition: A barricade with two rails of alternating orange and white retroreflective stripes.
+  ifc: [IfcSign]
+  ifc_reason: >-
+    IfcSign; the striped retroreflective rails are a notice of closure, and no predefined type fits.
+  pset: Pset_SignCommon
+  spec_sections: [12]
+  pay_items:
+    '120116': TYPE II BARRICADE (EA)
+  properties:
+  - code: RailCount
+    role: output
+    unit: EA
+    values: ['2']
+    definition: Number of rails.
+  - code: RetroreflectiveRailFaces
+    role: output
+    unit: EA
+    values: ['4']
+    definition: Number of retroreflective rail faces (two each direction).
+- code: a73c-barricade-type-iii
+  sheet: A73C
+  name: Type III barricade
+  definition: A barricade with three rails of alternating orange and white retroreflective stripes.
+  ifc: [IfcSign]
+  ifc_reason: >-
+    IfcSign; the striped retroreflective rails are a notice of closure, and no predefined type fits.
+  pset: Pset_SignCommon
+  spec_sections: [12]
+  pay_items:
+    '120120': TYPE III BARRICADE (EA)
+  properties:
+  - code: RailCount
+    role: output
+    unit: EA
+    values: ['3']
+    definition: Number of rails.
+  - code: RetroreflectiveRailFaces
+    role: output
+    unit: EA
+    values: ['3', '6']
+    definition: '"3 IF FACING TRAFFIC IN ONE DIRECTION", "6 IF FACING TRAFFIC IN TWO DIRECTIONS".'
+- code: a74-survey-monument-type-a
+  sheet: A74
+  name: Survey monument Type A
+  definition: >-
+    A cast-in-place concrete monument with a marker disk, square or round (Alternative No. 1 or No. 2),
+    with
+  ifc: [IfcBuiltElement]
+  ifc_reason: >-
+    IfcBuiltElement is the general built element; a survey monument is a physical concrete marker in the
+    ground. IfcReferent is the non-physical positioning point it stands for, and no specific element class
+    fits.
+  pset: null
+  spec_sections: [78]
+  pay_items:
+    '780210': SURVEY MONUMENT (TYPE A) (EA)
+  properties:
+  - code: Variant
+    role: parameter
+    values: [Alternative No. 1, Alternative No. 2]
+    definition: Monument alternative as the sheet names it.
+  unread: The monument depths of each alternative were not paired with confidence from the text.
+- code: a74-survey-monument-type-b
+  sheet: A74
+  name: Survey monument Type B
+  definition: >-
+    A monument with a marker disk set in concrete in a cast iron monument well ring with a well cover,
+    under pavement surface.
+  ifc: [IfcBuiltElement]
+  ifc_reason: IfcBuiltElement; a physical monument for which no specific element class fits.
+  pset: null
+  spec_sections: [78]
+  pay_items:
+    '780220': SURVEY MONUMENT (TYPE B) (EA)
+  properties: []
+- code: a74-survey-monument-type-d
+  sheet: A74
+  name: Survey monument Type D
+  definition: >-
+    A monument with a disk marker on a concrete column in a non-metallic form tube, under a cast iron
+    or cast steel frame and cover with a lifting bolt, in pavement.
+  ifc: [IfcBuiltElement]
+  ifc_reason: IfcBuiltElement; a physical monument for which no specific element class fits.
+  pset: null
+  spec_sections: [78]
+  pay_items:
+    '780230': SURVEY MONUMENT (TYPE D) (EA)
+  properties: []
+  notes: >-
+    "The configuration of the cast iron or cast steel frame and cover may vary from that shown." "Frame
+    shall be embedded in the concrete a minimum of 3"."
+- code: a74a-gnss-station
+  sheet: A74A
+  name: Global navigation satellite system station
+  definition: >-
+    An 18" Dia Min CIDH concrete pillar with four #5 fiber-reinforced polymer bars, a 2" stainless steel
+    pipe antenna mount, ground rod and 1 1/2" conduits, carrying the GNSS antenna.
+  ifc: [IfcBuiltElement]
+  ifc_reason: >-
+    IfcBuiltElement; the station is a concrete monument pillar, not a load-bearing pile (IfcPile) or a
+    distribution element, and no specific class fits.
+  pset: null
+  spec_sections: [78]
+  pay_items: {}
+  properties:
+  - code: PillarDiameter
+    role: output
+    unit: in
+    values: [18 Min]
+    definition: Diameter of the CIDH concrete pillar.
+  notes: >-
+    "Stainless steel or epoxy coated bar of similar diameter may be substituted in place of fiber-reinforced
+    polymer bar."
+  unread: >-
+    No item names a GNSS station. The embedment depth (3'-6", 5'-0" and 10'-0" appear) is not assigned
+    with confidence.
+- code: a76a-concrete-barrier-type-60-series
+  sheet: A76A
+  name: Concrete barrier Type 60 series
+  definition: >-
+    The family of Type 60 concrete barriers (60M, 60MS, 60MG and their A, C, D, F and P variants), cast
+    in place on a footing or base with continuous #5 bars; "Minimum length for Concrete Barrier Type 60
+    series is 100'-0"."
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles; the existing barrier choice.
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839640': CONCRETE BARRIER (TYPE 60M) (LF)
+    '839649': CONCRETE BARRIER (TYPE 60MS) (LF)
+    '839645': CONCRETE BARRIER (TYPE 60MG) (LF)
+  properties: []
+  notes: >-
+    "The 3/4" chamfer or 1/2" radius is typical for all exposed edges for all Type 60 barriers, unless
+    shown otherwise."
+- code: a76a-concrete-barrier-type-60m
+  sheet: A76A
+  also: [A76AB]
+  name: Concrete barrier Type 60M
+  definition: A 42" high single slope median concrete barrier with ten continuous
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles; the existing barrier choice.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839640': CONCRETE BARRIER (TYPE 60M) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['42']
+    definition: Height of the barrier above FG.
+  - code: RoadbedOffset
+    role: parameter
+    unit: in
+    values: [1 1/2 Max]
+    definition: Vertical offset between the roadbed surfaces either side of the barrier.
+  notes: >-
+    "Where roadbed offset is greater than 1 1/2", use concrete barrier Type 60MC." "Where glare screen
+    is required on Concrete Barrier Type 60M, use Concrete Barrier Type 60MG." A76AB: "Midspan footing
+    is required for concrete barrier length of 1,000 feet or greater." "No scuppers or small animal crossings
+    allowed within midspan footing." 10" footing extends 10'-0" at ends, midspan footings and interruptions.
+- code: a76a-concrete-barrier-type-60ma
+  sheet: A76A
+  also: [A76AB]
+  name: Concrete barrier Type 60MA
+  definition: >-
+    Type 60M details "except as noted", abutting an existing wall or PCC pavement; minimum length 60'-0".
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839641': CONCRETE BARRIER (TYPE 60MA) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['42']
+    definition: Height of the barrier above FG.
+  notes: >-
+    "Minimum length for Concrete Barrier Type 60MA is 60'-0"." A76AB: reinforcement shown is required
+    at Type 60MA at each bridge expansion joint.
+- code: a76a-concrete-barrier-type-60mc
+  sheet: A76A
+  name: Concrete barrier Type 60MC
+  definition: >-
+    Type 60M for offset roadbed surfaces, the upper and lower roadbeds offset more than 1 1/2" and up
+    to 36", with added
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839642': CONCRETE BARRIER (TYPE 60MC) (LF)
+  properties:
+  - code: RoadbedOffset
+    role: parameter
+    unit: in
+    values: [over 1 1/2 to 36 Max]
+    definition: Vertical offset between the roadbed surfaces either side of the barrier.
+  notes: >-
+    "For roadbed surfaces offset greater than 1 1/2" and less than or equal to 3", no reinforcement required.
+    For roadbed surfaces offset greater than 3" and less than or equal to 36", use two #5 reinforcement
+    at 3" above the lower roadbed surface and two #5 reinforcement at every 8" increment vertical spacing
+    above the first two #5 reinforcement." "Reinforcing stirrup not required for roadbed offsets less
+    than 1'-0"."
+- code: a76a-concrete-barrier-type-60md
+  sheet: A76A
+  name: Concrete barrier Type 60MD
+  definition: Type 60M "except as noted", the variant drawn on a bridge deck.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839643': CONCRETE BARRIER (TYPE 60MD) (LF)
+  properties: []
+  unread: >-
+    The text does not say in words what distinguishes Type 60MD; "on bridge deck" is read from the labels
+    near its section and should be checked.
+- code: a76ac-concrete-barrier-transition-type-60m-to-type-50
+  sheet: A76AC
+  name: Concrete barrier transition, Type 60M to existing Type 50
+  definition: >-
+    A 40'-0" cast-in-place concrete barrier transition from Type 60M to an existing Type 50 barrier, on
+    a 10'-0" footing.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839745': CONCRETE BARRIER TRANSITION (LF)
+  properties:
+  - code: TransitionLength
+    role: output
+    unit: ft
+    values: [40-0]
+    definition: Length of the barrier transition.
+  notes: >-
+    "Saw cut clean 1" deep and break back to preserve in place existing #4 reinforcement. Tie lap to make
+    continuous reinforcement and add #4 stirrup through splice length to hold in place." Max roadway offset
+    1 1/2".
+- code: a76ba-concrete-barrier-type-60mp
+  sheet: A76BA
+  name: Concrete barrier Type 60MP
+  definition: >-
+    A 17'-0" length of Type 60M barrier widened to take a 4 NPS XS sign post in a 5 NPS XS pipe sleeve.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839653': CONCRETE BARRIER (TYPE 60MP) (LF)
+  properties:
+  - code: PaidLength
+    role: output
+    unit: ft
+    values: [17-0]
+    definition: '"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60MP".'
+  notes: 2'-6" depth of sign post, 2'-7" depth of pipe sleeve.
+- code: a76bb-concrete-barrier-type-60pr
+  sheet: A76BB
+  name: Concrete barrier Type 60PR
+  definition: >-
+    A 17'-0" sign post section cast into existing Type 60 barrier between removal lines, with drilled
+    and bonded
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839695': CONCRETE BARRIER (TYPE 60PR) (LF)
+  properties:
+  - code: PaidLength
+    role: output
+    unit: ft
+    values: [17-0]
+    definition: '"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60PR".'
+  notes: >-
+    "The contractor must verify all controlling field dimensions before ordering or fabricating any material."
+- code: a76bc-concrete-barrier-type-60ap
+  sheet: A76BC
+  name: Concrete barrier Type 60AP
+  definition: >-
+    A 17'-0" sign post section cast into existing Type 60A barrier on CRCP, with drilled and bonded
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839690': CONCRETE BARRIER (TYPE 60AP) (LF)
+  properties:
+  - code: PaidLength
+    role: output
+    unit: ft
+    values: [17-0]
+    definition: '"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60AP".'
+- code: a76bm-concrete-barrier-type-60m-with-small-pole
+  sheet: A76BM
+  also: [A76BO]
+  name: Concrete barrier Type 60M with small pole
+  definition: >-
+    An 8'-0" pedestal in Type 60M barrier, with 25'-0" transitions each side, carrying a Type 15, 15D,
+    21 or 21D luminaire, a Type 1A or 1D signal pole or a CCTV 25 pole, with a No. 9A pull box flush with
+    the top of barrier.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    PARAPET; the class is the widened barrier and pedestal, the pole being its own electrical element.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83, 56]
+  pay_items:
+    '839745': CONCRETE BARRIER TRANSITION (LF)
+    '839640': CONCRETE BARRIER (TYPE 60M) (LF)
+  properties:
+  - code: PoleType
+    role: parameter
+    values: [TYPE 15 LUMINAIRE, TYPE 15D LUMINAIRE, TYPE 21 LUMINAIRE, TYPE 21D LUMINAIRE, TYPE 1A SIGNAL
+        POLE, TYPE 1D SIGNAL POLE, CCTV 25]
+    definition: The pole the pedestal carries.
+  - code: PedestalLength
+    role: output
+    unit: ft
+    values: [8-0]
+    definition: Length of the pedestal.
+  - code: TransitionLength
+    role: output
+    unit: ft
+    values: [25-0]
+    definition: Length of each barrier transition.
+  notes: >-
+    Design per AASHTO LRFD 8th edition and AASHTO Standard Specifications for Structural Supports for
+    Highway Signs, Luminaires and Traffic Signals; wind 100 mph (3-second gust); vehicular collision force
+    54 kips; f'c = 3,600 psi, fy = 60,000 psi. "For pole locations, see Electrical Plans." Paid as "LIMITS
+    OF PAYMENT FOR CONCRETE BARRIER TRANSITION".
+- code: a76bn-concrete-barrier-type-60ms-with-small-pole
+  sheet: A76BN
+  also: [A76BO]
+  name: Concrete barrier Type 60MS with small pole
+  definition: >-
+    An 8'-0" pedestal in Type 60MS barrier with 35'-0" transitions each side, carrying a small luminaire,
+    signal or CCTV pole.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET; the class is the widened barrier and pedestal.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83, 56]
+  pay_items:
+    '839745': CONCRETE BARRIER TRANSITION (LF)
+    '839649': CONCRETE BARRIER (TYPE 60MS) (LF)
+  properties:
+  - code: PoleType
+    role: parameter
+    values: [TYPE 15 LUMINAIRE, TYPE 15D LUMINAIRE, TYPE 21 LUMINAIRE, TYPE 21D LUMINAIRE, TYPE 1A SIGNAL
+        POLE, TYPE 1D SIGNAL POLE, CCTV 25]
+    definition: The pole the pedestal carries.
+  - code: PedestalLength
+    role: output
+    unit: ft
+    values: [8-0]
+    definition: Length of the pedestal.
+  - code: TransitionLength
+    role: output
+    unit: ft
+    values: [35-0]
+    definition: Length of each barrier transition.
+  notes: Same design notes as A76BM.
+- code: a76bp-concrete-barrier-type-60mc-with-small-pole
+  sheet: A76BP
+  also: [A76BR]
+  name: Concrete barrier Type 60MC with small pole
+  definition: >-
+    An 8'-0" pedestal in Type 60MC barrier (offset roadbeds, 3'-0" Max to FG on the opposite side) with
+    25'-0" transitions.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET; the class is the widened barrier and pedestal.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83, 56]
+  pay_items:
+    '839745': CONCRETE BARRIER TRANSITION (LF)
+    '839642': CONCRETE BARRIER (TYPE 60MC) (LF)
+  properties:
+  - code: PoleType
+    role: parameter
+    values: [TYPE 15 LUMINAIRE, TYPE 15D LUMINAIRE, TYPE 21 LUMINAIRE, TYPE 21D LUMINAIRE, TYPE 1A SIGNAL
+        POLE, TYPE 1D SIGNAL POLE, CCTV 25]
+    definition: The pole the pedestal carries.
+  - code: PedestalLength
+    role: output
+    unit: ft
+    values: [8-0]
+    definition: Length of the pedestal.
+  - code: TransitionLength
+    role: output
+    unit: ft
+    values: [25-0]
+    definition: Length of each barrier transition.
+- code: a76bq-concrete-barrier-type-60msc-with-small-pole
+  sheet: A76BQ
+  also: [A76BR]
+  name: Concrete barrier Type 60MSC with small pole
+  definition: An 8'-0" pedestal in Type 60MSC barrier (offset roadbeds) with 35'-0" transitions.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET; the class is the widened barrier and pedestal.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83, 56]
+  pay_items:
+    '839745': CONCRETE BARRIER TRANSITION (LF)
+    '839651': CONCRETE BARRIER (TYPE 60MSC) (LF)
+  properties:
+  - code: PoleType
+    role: parameter
+    values: [TYPE 15 LUMINAIRE, TYPE 15D LUMINAIRE, TYPE 21 LUMINAIRE, TYPE 21D LUMINAIRE, TYPE 1A SIGNAL
+        POLE, TYPE 1D SIGNAL POLE, CCTV 25]
+    definition: The pole the pedestal carries.
+  - code: PedestalLength
+    role: output
+    unit: ft
+    values: [8-0]
+    definition: Length of the pedestal.
+  - code: TransitionLength
+    role: output
+    unit: ft
+    values: [35-0]
+    definition: Length of each barrier transition.
+- code: a76c-concrete-barrier-type-60mf
+  sheet: A76C
+  name: Concrete barrier Type 60MF
+  definition: >-
+    Two Type 60M barrier walls split around a bridge column or sign pedestal, with fill between and a
+    4" concrete barrier cap, transitioning at 20:1 Min.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839644': CONCRETE BARRIER (TYPE 60MF) (LF)
+  properties:
+  - code: InfillOption
+    role: parameter
+    values: [A, B, C, D]
+    definition: >-
+      "Contractor options for fill between concrete barrier walls": A 4" PCC at base; B 1'-0" granular
+      at base; C granular to bottom of cap; D monolithic concrete with foam blockouts (not permitted).
+  notes: >-
+    "Monolithic concrete with foam blockouts is not permitted." "Adjust height of concrete barrier wall
+    on low side of offset or superelevated roadways to provide level grade across top of concrete barrier
+    cap." "All locations with limited shoulder width available for barrier, see Standard Plan A76F for
+    use of Concrete Barrier Type 60MGF."
+- code: a76d-concrete-barrier-type-60mg
+  sheet: A76D
+  also: [A76E]
+  name: Concrete barrier Type 60MG
+  definition: '"Monolithic concrete glare screen/barrier", 56" high, with eleven continuous #5 bars.'
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    PARAPET is a wall-like barrier to protect vehicles; the glare screen is monolithic with it.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839645': CONCRETE BARRIER (TYPE 60MG) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['56']
+    definition: Height of the barrier above FG.
+  notes: >-
+    "Barrier marker to be used when required by the Special Provisions." "Bottom of barrier marker to
+    be placed 42" above the roadway." "Where roadbed offset is greater than 1 1/2", see Concrete Barrier
+    Type 60MGC." A76E: "Top of barrier elevation change should be no less than 20:1 for change of concrete
+    barrier types."
+- code: a76d-concrete-barrier-type-60mga
+  sheet: A76D
+  also: [A76E]
+  name: Concrete barrier Type 60MGA
+  definition: Type 60MG "except as noted", against an existing wall or PCC pavement.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839646': CONCRETE BARRIER (TYPE 60MGA) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['56']
+    definition: Height of the barrier above FG.
+- code: a76d-concrete-barrier-type-60mgc
+  sheet: A76D
+  name: Concrete barrier Type 60MGC
+  definition: Type 60MG for roadbed surfaces offset more than 1 1/2" and up to 36".
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839647': CONCRETE BARRIER (TYPE 60MGC) (LF)
+  properties:
+  - code: RoadbedOffset
+    role: parameter
+    unit: in
+    values: [over 1 1/2 to 36 Max]
+    definition: Vertical offset between the roadbed surfaces either side of the barrier.
+- code: a76f-concrete-barrier-type-60mgf
+  sheet: A76F
+  name: Concrete barrier Type 60MGF
+  definition: >-
+    Type 60MG split around a bridge column or sign pedestal with fill between the walls and a concrete
+    barrier cap, 56" high.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839648': CONCRETE BARRIER (TYPE 60MGF) (LF)
+  properties:
+  - code: InfillOption
+    role: parameter
+    values: [A, B, C, D]
+    definition: Contractor options for fill between the barrier walls (D not permitted).
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['56']
+    definition: Height of the barrier above FG.
+- code: a76g-concrete-barrier-type-60ms
+  sheet: A76G
+  also: [A76HA, A76HB]
+  name: Concrete barrier Type 60MS
+  definition: A 36" high single slope concrete barrier with eight continuous
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839649': CONCRETE BARRIER (TYPE 60MS) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['36']
+    definition: Height of the barrier above FG.
+  notes: >-
+    "Where roadbed offset is greater than 1 1/2", see Concrete Barrier Type 60MSC." "Where glare screen
+    is required on top of concrete barrier, use Concrete Barrier Type 60MG." A76HA: crash cushion connection
+    "Not for use for sand barrel crash cushions."
+- code: a76g-concrete-barrier-type-60msa
+  sheet: A76G
+  also: [A76HA]
+  name: Concrete barrier Type 60MSA
+  definition: Type 60MS "except as noted", against an existing wall or PCC pavement.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839650': CONCRETE BARRIER (TYPE 60MSA) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['36']
+    definition: Height of the barrier above FG.
+- code: a76g-concrete-barrier-type-60msc
+  sheet: A76G
+  name: Concrete barrier Type 60MSC
+  definition: Type 60MS for roadbed surfaces offset more than 1 1/2" and up to 36".
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839651': CONCRETE BARRIER (TYPE 60MSC) (LF)
+  properties:
+  - code: RoadbedOffset
+    role: parameter
+    unit: in
+    values: [over 1 1/2 to 36 Max]
+    definition: Vertical offset between the roadbed surfaces either side of the barrier.
+- code: a76i-concrete-barrier-type-60msf
+  sheet: A76I
+  name: Concrete barrier Type 60MSF
+  definition: >-
+    Type 60MS split around a bridge column or sign pedestal with fill between the walls and a concrete
+    barrier cap.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
+  pset: Pset_WallCommon
+  parent: a76a-concrete-barrier-type-60-series
+  spec_sections: [83]
+  pay_items:
+    '839652': CONCRETE BARRIER (TYPE 60MSF) (LF)
+  properties:
+  - code: InfillOption
+    role: parameter
+    values: [A, B, C, D]
+    definition: Contractor options for fill between the barrier walls (D not permitted).
+  - code: BarrierHeight
+    role: output
+    unit: in
+    values: ['36']
+    definition: Height of the barrier above FG.
+- code: a76j-wildlife-passageway-type-ms
+  sheet: A76J
+  name: Concrete barrier wildlife passageway (Type MS)
+  definition: >-
+    An opening through the base of a Type 60M concrete barrier "typically used for crossing of small size
+    animals".
+  ifc: [IfcOpeningElement, IfcOpeningElementOPENING]
+  ifc_reason: >-
+    OPENING is "an opening as subtraction feature that cuts through the element it voids"; the passageway
+    is a void through the barrier.
+  pset: Pset_OpeningElementCommon
+  part_of: a76a-concrete-barrier-type-60m
+  spec_sections: [83]
+  pay_items:
+    '833072': WILDLIFE PASSAGE WAY (TYPE S) (EA)
+  properties:
+  - code: MinimumPassagewaySpacing
+    role: output
+    unit: ft
+    values: ['100']
+    definition: '"Wildlife Passageway (Type MS) should be placed a minimum of 100 feet apart."'
+  unread: >-
+    The item is named WILDLIFE PASSAGE WAY (TYPE S); matching it to Type MS is a reading of the names.
+    The opening's width and height (24", 9" and 10" appear) were not assigned with confidence.
+- code: a76k-wildlife-passageway-type-mm
+  sheet: A76K
+  name: Concrete barrier wildlife passageway (Type MM)
+  definition: >-
+    An opening in a Type 60M concrete barrier spanned by a standard thrie beam rail element with End Caps
+    (Type TC-M) bolted to the barrier, the barrier top tapered at 6:1 to the rail, "typically used for
+    crossing of medium size animals".
+  ifc: [IfcOpeningElement, IfcOpeningElementOPENING]
+  ifc_reason: >-
+    OPENING cuts through the element it voids; the thrie beam across it is its own railing element.
+  pset: Pset_OpeningElementCommon
+  part_of: a76a-concrete-barrier-type-60m
+  spec_sections: [83]
+  pay_items:
+    '833073': WILDLIFE PASSAGE WAY (TYPE M) (EA)
+  properties:
+  - code: MinimumPassagewaySpacing
+    role: output
+    unit: ft
+    values: ['100']
+    definition: >-
+      "Wildlife passageways should be placed a minimum of 100 feet apart to allow a minimum of 100 feet
+      of concrete barrier length between openings."
+  unread: Matching item WILDLIFE PASSAGE WAY (TYPE M) to Type MM is a reading of the names.
+- code: a76l-wildlife-passageway-type-ml
+  sheet: A76L
+  name: Concrete barrier wildlife passageway (Type ML)
+  definition: >-
+    A 5'-0" Min gap between flared, offset ends of median concrete barrier, each end on a concrete footing
+    and offset 1'-5" at 30 degrees, "typically used for crossing of large size animals".
+  ifc: [IfcOpeningElement, IfcOpeningElementOPENING]
+  ifc_reason: OPENING; the passageway is a full-height opening in the barrier run.
+  pset: Pset_OpeningElementCommon
+  part_of: a76a-concrete-barrier-type-60m
+  spec_sections: [83]
+  pay_items: {}
+  properties:
+  - code: PassagewayGap
+    role: output
+    unit: ft
+    values: [5-0 Min]
+    definition: '"GAP IN BARRIER".'
+  - code: MinimumPassagewaySpacing
+    role: output
+    unit: ft
+    values: ['100']
+    definition: '"Minimum length of barrier between wildlife passageways should be 100''-0"."'
+  notes: Barrier ends flared 20:1 or flatter.
+  unread: No item names a Type L or ML wildlife passageway.
+- code: a77l1-midwest-guardrail-system
+  sheet: A77L1
+  also: [A77L2, A77M1, A77N3, A77N4]
+  name: Midwest guardrail system (MGS)
+  definition: >-
+    The W-beam guardrail family: 12 gauge rail elements spliced at 12'-6" intervals on posts at 6'-3"
+    centers with blocks, top of rail 31" +/-1", with its layouts, transitions and end anchors.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    GUARDRAIL is a railing "to provide restraint to an errant road vehicle"; the existing guardrail choice.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '832005': MIDWEST GUARDRAIL SYSTEM (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: in
+    values: [31 +/-1]
+    definition: '"TOP OF RAIL" above ground line or shoulder surfacing under the rail.'
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-3]
+    definition: '"MGS post spacing to be 6''-3" center to center, except as otherwise noted."'
+  notes: >-
+    "If railing is connected to terminal system end treatment, use 31" height terminal system end treatment."
+    A77N4: "Place rub rail when (H + Hv) is > 34" for MGS"; "The maximum height of dike or curb with MGS
+    shall be 6" and use 12" blocks"; "Do not place mountable dike under guardrail." A77P, A77Q and A77R
+    are its typical layouts.
+- code: a77l1-midwest-guardrail-system-wood-post
+  sheet: A77L1
+  also: [A77M1, A77N1, A77N3, A77N4]
+  name: Midwest guardrail system, standard railing section (wood post with wood block)
+  definition: >-
+    MGS on 6" x 8" x 6'-0" wood posts with 6" x 8" x 1'-2" wood blocks (6" x 12" x 1'-2" with 6" Type
+    A dike), toenailed.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  parent: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '832005': MIDWEST GUARDRAIL SYSTEM (LF)
+    '832007': MIDWEST GUARDRAIL SYSTEM (WOOD POST) (LF)
+    '839218': DOUBLE MIDWEST GUARDRAIL SYSTEM (LF)
+    '839221': DOUBLE MIDWEST GUARDRAIL SYSTEM (WOOD POST) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: in
+    values: [31 +/-1]
+    definition: Top of rail above ground line or shoulder surfacing.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-3]
+    definition: Post spacing, centre to centre.
+  - code: LinePostSize
+    role: output
+    values: [6x8x6-0]
+    definition: Line post size as printed.
+  - code: BlockSize
+    role: output
+    values: [6x8x1-2, 6x12x1-2]
+    definition: Block size as printed; the 6" x 12" block with 6" Type A dike.
+  notes: '"Install posts in soil." A77N3: "For Detail B, there is no wood post option."'
+- code: a77l2-midwest-guardrail-system-steel-post
+  sheet: A77L2
+  also: [A77M1, A77N2, A77N3, A77N4]
+  name: >-
+    Midwest guardrail system, standard railing section (steel post with notched wood or notched recycled
+    plastic block)
+  definition: >-
+    MGS on W6 x 8.5 or W6 x 9 x 6'-0" steel posts (8'-0" in narrow roadway installations) with notched
+    wood or recycled plastic blocks.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  parent: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '832005': MIDWEST GUARDRAIL SYSTEM (LF)
+    '832006': MIDWEST GUARDRAIL SYSTEM (STEEL POST) (LF)
+    '832017': MIDWEST GUARDRAIL SYSTEM (8' POST) (LF)
+    '832018': MIDWEST GUARDRAIL SYSTEM (8' STEEL POST) (LF)
+    '839218': DOUBLE MIDWEST GUARDRAIL SYSTEM (LF)
+    '839219': DOUBLE MIDWEST GUARDRAIL SYSTEM (STEEL POST) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: in
+    values: [31 +/-1]
+    definition: Top of rail above ground line or shoulder surfacing.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-3]
+    definition: Post spacing, centre to centre.
+  - code: LinePostSize
+    role: output
+    values: [W6x8.5, W6x9]
+    definition: Steel line post section as printed.
+  - code: PostLength
+    role: output
+    unit: ft
+    values: [6-0, 8-0]
+    definition: Post length; 8'-0" for the narrow roadway installation (A77N3 Detail B).
+  - code: BlockSize
+    role: output
+    values: [6x8x1-2, 6x12x1-2]
+    definition: Notched block size as printed.
+  notes: '"Notched face of block faces steel post." "Install posts in soil."'
+- code: a77l4-midwest-guardrail-system-transition-to-metal-beam-guardrail
+  sheet: A77L4
+  name: Midwest guardrail system transition to metal beam guardrail
+  definition: >-
+    A 25'-0" length of MGS whose rail height and splice position transition to existing metal beam guardrail
+    (MBGR), posts at 3'-1 1/2" and 6'-3".
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  parent: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '832005': MIDWEST GUARDRAIL SYSTEM (LF)
+  properties:
+  - code: TransitionLength
+    role: output
+    unit: ft
+    values: [25-0]
+    definition: Length of the transition.
+  notes: >-
+    Paid within the "LIMITS OF PAYMENT FOR MGS". "Refer to Standard Plans A77L1 and A77L2 for component
+    details for MGS not shown on this plan."
+- code: a77n4-guard-railing-delineator
+  sheet: A77N4
+  name: Guard railing delineator
+  definition: >-
+    A 3" x 1'-0" Min reflector marker fixed to the guardrail blocks, or a flexible post delineator, at
+    the start of a guardrail run.
+  ifc: [IfcSign, IfcSignMARKER]
+  ifc_reason: >-
+    MARKER is a sign formed of a vertical post marking a location; the delineator marks the guardrail.
+  pset: Pset_SignCommon
+  part_of: a77l1-midwest-guardrail-system
+  spec_sections: [81]
+  pay_items:
+    '810190': GUARD RAILING DELINEATOR (EA)
+  properties: []
+  notes: >-
+    "Do not install marker on the trailing end of a guardrail run." "When guardrail end treatment is placed
+    in a flared or offset configuration, use at least one delineator at location shown."
+- code: a77n5-minor-concrete-vegetation-control-guardrail
+  sheet: A77N5
+  also: [A77N5A, A77N6, A77N7, A77N8, A77N9, A77N10, A77N11]
+  name: Minor concrete vegetation control (guardrail system)
+  definition: >-
+    A minor concrete pad under and behind an MGS line, 2" to 3 1/2" thick, 36" behind the post, with block-out
+    material around each post and contraction joints.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    PAVING is a "rigid pavement course of a road or other paved area, usually concrete"; the vegetation
+    control is a thin concrete paved strip.
+  pset: Pset_SlabCommon
+  spec_sections: [83]
+  pay_items:
+    '832070': VEGETATION CONTROL (MINOR CONCRETE) (SQYD)
+  properties:
+  - code: Thickness
+    role: output
+    unit: in
+    values: [2 Min, 3 1/2 Max]
+    definition: Thickness of the minor concrete (2" Min, 3" Max at the post, 3 1/2" Max at the edge).
+  - code: BlockOutSize
+    role: output
+    unit: in
+    values: [8 to 9]
+    definition: Size of the block-out around each post.
+  - code: VegetationControlWidthBehindPost
+    role: output
+    unit: in
+    values: ['36']
+    definition: Extent of the vegetation control behind the post ("36" Typ").
+  notes: >-
+    "Concrete over block-out material depth, construct 3/8" Min to 5/8" Max." "Vegetation control must
+    slope to drain water." "Where the distance between back of post and hinge point is less than 42",
+    construct vegetation control to 6" from hinge point." "Vegetation control must not cover any bolts,
+    bearing plates, struts, holes in post, or hardware at ground level."
+- code: a77n12-fiber-or-rubber-mat-vegetation-control-guardrail
+  sheet: A77N12
+  also: [A77N13, A77N14, A77N15, A77N16, A77N17, A77N18]
+  name: Fiber or rubber mat vegetation control (guardrail system)
+  definition: >-
+    A fiber or rubber mat laid under an MGS line, 24" each side of the post, with post collars, caulked
+    edges and half-lap overlap joints.
+  ifc: [IfcCourse]
+  ifc_reason: >-
+    IfcCourse is a layer "usually of a single material laid on site on top of another horizontal ... built
+    element"; the mat is laid on the ground surface. None of its predefined types (armour, filter, pavement,
+    protection against erosion) fits.
+  pset: null
+  spec_sections: [83]
+  pay_items:
+    '832073': VEGETATION CONTROL MAT (RUBBER OR FIBER) (SQYD)
+  properties:
+  - code: VegetationControlWidthBehindPost
+    role: output
+    unit: in
+    values: ['24']
+    definition: Extent of the vegetation control behind the post.
+  notes: >-
+    "For fiber mat, install post collar at all posts and caulk all edges." "No longitudinal overlap allowed
+    in front of rail element on traffic side." "Vegetation control must slope in direction of water flow."
+- code: a77s1-end-anchor-assembly-type-sft-m
+  sheet: A77S1
+  also: [A77S2, A77S3]
+  name: Midwest guardrail system end anchor assembly (Type SFT-M)
+  definition: >-
+    The trailing-end anchor of an MGS run: wood posts in 4'-6" steel foundation tubes with soil plates,
+    a 3/4" anchor cable to a bearing end plate, and a 6" x 3" 10 Ga strut.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    GUARDRAIL; the end anchor is the anchored end length of the guardrail rail and posts, not an energy-absorbing
+    crash cushion.
+  pset: Pset_RailingCommon
+  part_of: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '839580': END ANCHOR ASSEMBLY (TYPE SFT-M) (EA)
+    '839583': END ANCHOR ASSEMBLY (TYPE SFT-M, WOOD POST) (EA)
+  properties: []
+  notes: >-
+    "Increased clear distance behind the rail is required from 50' prior to the last post ... increases
+    to 5'-0" at post No. 5 ... at a rate of 1.5' for each post." "Dike with a maximum height of 4" may
+    be placed under or in front of the End Anchor Assembly (Type SFT-M)." A 6'-0" foundation tube without
+    soil plate may replace the 4'-6" tube with soil plate (5'-9" Min embedment).
+- code: a77t1-end-anchor-assembly-type-ca
+  sheet: A77T1
+  name: Metal railing end anchor assembly (Type CA)
+  definition: >-
+    A concrete anchor (1'-6" Min Dia) with 1 1/4" galvanized anchor rods, anchor plates and 3/4" anchor
+    cable to the MGS or thrie beam rail, single or double, with a return cap or end cap.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL; the anchor assembly is the anchored end of the railing.
+  pset: Pset_RailingCommon
+  part_of: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '839582': END ANCHOR ASSEMBLY (TYPE CA) (EA)
+  properties:
+  - code: AnchorArrangement
+    role: parameter
+    values: [SINGLE ANCHOR, DOUBLE ANCHOR]
+    definition: Single or double anchor rods.
+  notes: >-
+    "Anchor cable to be parallel to railing for straight runs of rail." "Single sided railing installations
+    require only one anchor plate, anchor rod, and anchor cable." See A78Q2 for typical use.
+- code: a77t2-buried-post-end-anchor-type-b-f
+  sheet: A77T2
+  name: Buried post end anchor (Type B-F)
+  definition: >-
+    A 50'-0" MGS end buried into a cut slope between 3:1 and 2:1, with a W6 x 15 x 8'-0" steel anchor
+    post, flared at 15:1 Max.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL; the buried end is the anchored end length of the guardrail.
+  pset: Pset_RailingCommon
+  part_of: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '839588': BURIED POST END ANCHOR (TYPE B-F) (EA)
+  properties:
+  - code: CutSlope
+    role: parameter
+    unit: ratio
+    values: ['3:1 to 2:1']
+    definition: Cut slope the anchor is buried in.
+  - code: PaidLength
+    role: output
+    unit: ft
+    values: [50-0]
+    definition: Length between the pay limits.
+  - code: FlareRate
+    role: output
+    unit: ratio
+    values: ['15:1 Max']
+    definition: >-
+      "Maximum flare rate of guardrail should be 15:1 based on ETW"; up to 10:1 once the toe of cut slope
+      intersects the back of the post.
+  notes: >-
+    "Where slopes are steeper than 2:1, use Standard Plan A77T3." "Do not place blocks on posts where
+    blocks are in contact with soil."
+- code: a77t3-buried-post-end-anchor-type-b-s
+  sheet: A77T3
+  name: Buried post end anchor (Type B-S)
+  definition: >-
+    A 50'-0" MGS end buried into a cut slope 2:1 or steeper across a ditch, with a rub rail and a W6 x
+    15 x 8'-0" anchor post.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL; the buried end is the anchored end length of the guardrail.
+  pset: Pset_RailingCommon
+  part_of: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '839589': BURIED POST END ANCHOR (TYPE B-S) (EA)
+  properties:
+  - code: CutSlope
+    role: parameter
+    unit: ratio
+    values: ['2:1 or steeper']
+    definition: Cut slope the anchor is buried in.
+  - code: PaidLength
+    role: output
+    unit: ft
+    values: [50-0]
+    definition: Length between the pay limits.
+  - code: FlareRate
+    role: output
+    unit: ratio
+    values: ['15:1 Max']
+    definition: Flare rate from the shoulder to the ditch flowline; up to 10:1 after crossing it.
+  notes: >-
+    "Begin rub rail when the height of the guardrail is more than 34" above the ground directly below
+    the rail." "Rub rail shall be 6" minimum to 18" maximum above flowline to not restrict flow." G =
+    S + H - (SLOPE x D); 12" Min cover; maintain 3'-0" Min post embedment.
+- code: a78m1-thrie-beam-barrier-type-m
+  sheet: A78M1
+  also: [A78M2, A78M3, A78Q3, A78R]
+  name: Thrie beam barrier (Type M)
+  definition: >-
+    Thrie beam rail elements spliced at 12'-6" intervals on W6 x 8.5 or W6 x 9 x 6'-0" steel posts at
+    6'-3" centers with notched blocks, top of rail 2'-10", single or double.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839305': SINGLE THRIE BEAM BARRIER (TYPE M) (LF)
+    '839314': DOUBLE THRIE BEAM BARRIER (TYPE M) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: in
+    values: ['34']
+    definition: >-
+      "Top of barrier rail to be 2'-10" above ground line or shoulder surfacing under the rail element."
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-3]
+    definition: Post spacing, centre to centre.
+  notes: >-
+    A78Q2 (emergency passageway), A78Q3 (fixed objects in median) and A78R (bridge railing connection)
+    are its details.
+- code: a78m1-single-thrie-beam-barrier-type-m
+  sheet: A78M1
+  also: [A78M2, A78M3]
+  name: Single thrie beam barrier (Type M)
+  definition: Thrie beam barrier with a rail element on the traffic side of the posts only.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  parent: a78m1-thrie-beam-barrier-type-m
+  spec_sections: [83]
+  pay_items:
+    '839305': SINGLE THRIE BEAM BARRIER (TYPE M) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: in
+    values: ['34']
+    definition: Top of rail above ground line.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-3]
+    definition: Post spacing, centre to centre.
+  - code: LinePostSize
+    role: output
+    values: [W6x8.5, W6x9]
+    definition: Steel post section as printed.
+- code: a78m1-double-thrie-beam-barrier-type-m
+  sheet: A78M1
+  also: [A78M2, A78M3, A78Q2]
+  name: Double thrie beam barrier (Type M)
+  definition: Thrie beam barrier with rail elements on both sides of the posts, for medians.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  parent: a78m1-thrie-beam-barrier-type-m
+  spec_sections: [83]
+  pay_items:
+    '839314': DOUBLE THRIE BEAM BARRIER (TYPE M) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: in
+    values: ['34']
+    definition: Top of rail above ground line.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-3]
+    definition: Post spacing, centre to centre.
+  - code: LinePostSize
+    role: output
+    values: [W6x8.5, W6x9]
+    definition: Steel post section as printed.
+  notes: '"For double thrie beam, use 1 bolt for connecting each side of post."'
+- code: a78p1-thrie-beam-barrier-transition-to-mgs
+  sheet: A78P1
+  name: Single and double thrie beam barrier (Type M) transition to Midwest guardrail system
+  definition: >-
+    A transition section with a 10 Ga thrie beam to W-beam transition element and posts at 3'-1 1/2",
+    from standard (double) thrie beam barrier at 34" to standard (double) MGS at 31".
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  parent: a78m1-thrie-beam-barrier-type-m
+  spec_sections: [83]
+  pay_items:
+    '839305': SINGLE THRIE BEAM BARRIER (TYPE M) (LF)
+    '839314': DOUBLE THRIE BEAM BARRIER (TYPE M) (LF)
+    '832005': MIDWEST GUARDRAIL SYSTEM (LF)
+    '839218': DOUBLE MIDWEST GUARDRAIL SYSTEM (LF)
+  properties:
+  - code: Variant
+    role: parameter
+    values: [SINGLE, DOUBLE]
+    definition: Single or double thrie beam barrier.
+  notes: See A79A3 for the AGT Post T2 and transition block at post No. T2.
+  unread: >-
+    The sheet shows no limits of payment; the thrie beam and MGS items are listed on the assumption each
+    side is paid as its own railing.
+- code: a78p2-thrie-beam-barrier-transition-to-thrie-beam-rail
+  sheet: A78P2
+  name: Thrie beam barrier (Type M) transition to thrie beam rail
+  definition: >-
+    A 25'-0" transition from thrie beam rail at 32" +/-1" to thrie beam barrier (Type M) at 34" +/-1",
+    with 6" x 8" blocks 14", 19" and 22" long.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  parent: a78m1-thrie-beam-barrier-type-m
+  spec_sections: [83]
+  pay_items:
+    '839305': SINGLE THRIE BEAM BARRIER (TYPE M) (LF)
+  properties:
+  - code: TransitionLength
+    role: output
+    unit: ft
+    values: [25-0]
+    definition: Length of the transition.
+  notes: Paid within the "LIMITS OF PAYMENT FOR THRIE BEAM BARRIER (TYPE M)".
+- code: a78q1-thrie-beam-end-anchor-type-sft-m
+  sheet: A78Q1
+  name: Thrie beam barrier (Type M) end anchor assembly (Type SFT-M)
+  definition: >-
+    The End Anchor Assembly (Type SFT-M) "for traffic departure end of single thrie beam barrier (Type
+    M)", on wood posts in steel foundation tubes.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL; the anchor is the anchored end of the railing.
+  pset: Pset_RailingCommon
+  part_of: a78m1-single-thrie-beam-barrier-type-m
+  spec_sections: [83]
+  pay_items:
+    '839580': END ANCHOR ASSEMBLY (TYPE SFT-M) (EA)
+    '839583': END ANCHOR ASSEMBLY (TYPE SFT-M, WOOD POST) (EA)
+  properties: []
+  notes: >-
+    "When single sided Thrie Beam Barrier (Type M) is used with End Anchor Assembly (Type SFT-M), no blocks
+    are used for the two end posts in steel foundation tubes." "The type of terminal system to be used
+    will be shown on the Project Plans."
+- code: a78q1-thrie-beam-end-anchor-type-ca
+  sheet: A78Q1
+  also: [A77T1]
+  name: Double thrie beam barrier (Type M) end anchor assembly (Type CA)
+  definition: >-
+    The End Anchor Assembly (Type CA) with double anchor rods and a Return Cap (Type TA) for the trailing
+    end of double thrie beam barrier on one-way roadways.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL; the anchor is the anchored end of the railing.
+  pset: Pset_RailingCommon
+  part_of: a78m1-double-thrie-beam-barrier-type-m
+  spec_sections: [83]
+  pay_items:
+    '839582': END ANCHOR ASSEMBLY (TYPE CA) (EA)
+  properties: []
+  notes: >-
+    "End Anchor Assembly for use with double Thrie Beam Barrier (Type M) for trailing end only. End Anchor
+    Assembly must be shielded from head on impacts to the Return Cap (Type TA)."
+- code: a78c3-minor-concrete-vegetation-control-thrie-beam
+  sheet: A78C3
+  also: [A78C4, A78C5, A78C6]
+  name: Minor concrete vegetation control (single thrie beam barrier)
+  definition: >-
+    A minor concrete pad under a single (A78C4 double) thrie beam barrier, 36" each side of the post,
+    with 8" block-outs at the posts.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: PAVING is a rigid paved course, usually concrete.
+  pset: Pset_SlabCommon
+  spec_sections: [83]
+  pay_items:
+    '832070': VEGETATION CONTROL (MINOR CONCRETE) (SQYD)
+  properties:
+  - code: Thickness
+    role: output
+    unit: in
+    values: [2 Min, 3 Max]
+    definition: Thickness of the minor concrete.
+  - code: BlockOutSize
+    role: output
+    unit: in
+    values: [8 to 9]
+    definition: Size of the block-out around each post.
+  - code: VegetationControlWidthBehindPost
+    role: output
+    unit: in
+    values: ['36']
+    definition: Extent of the vegetation control behind the post.
+  notes: >-
+    "Use the detail on Standard Plan A77N5A when the distance from the back of post to the hinge point
+    is less than 15"."
+- code: a78c7-fiber-or-rubber-mat-vegetation-control-thrie-beam
+  sheet: A78C7
+  also: [A78C8, A78C9, A78C10, A77N12]
+  name: Fiber or rubber mat vegetation control (single thrie beam barrier)
+  definition: >-
+    A fiber or rubber mat under a single (A78C8 double) thrie beam barrier, 24" each side of the post,
+    with overlap joints per A77N12.
+  ifc: [IfcCourse]
+  ifc_reason: >-
+    IfcCourse is a layer of a single material laid on site; no predefined type fits a vegetation mat.
+  pset: null
+  spec_sections: [83]
+  pay_items:
+    '832073': VEGETATION CONTROL MAT (RUBBER OR FIBER) (SQYD)
+  properties:
+  - code: VegetationControlWidthBehindPost
+    role: output
+    unit: in
+    values: ['24']
+    definition: Extent of the vegetation control behind the post.
+- code: a79a1-transition-railing-type-agt
+  sheet: A79A1
+  also: [A79A3, A79B1, A79B2, A79C1, A79C2]
+  name: Transition railing (Type AGT)
+  definition: >-
+    The approach guardrail transition from MGS (31") to nested 12 gauge thrie beam elements on W6 x 9
+    and W6 x 15 x 7'-0" posts (T1 to T10) at 1'-6 3/4" and 3'-1 1/2", ending in an End Cap (Type TC-M)
+    bolted to a concrete bridge rail, wall or anchor block.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  part_of: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '839544': TRANSITION RAILING (TYPE AGT) (EA)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: in
+    values: ['31', '34']
+    definition: Rail height at the MGS end (31") and at the bridge rail (2'-10").
+  notes: >-
+    "Conform standard railing section height to 31" at Post No. T1." "The top elevation of bridge rail
+    or wall at connection or blocks shall not project more than 1" above the top elevation of the rail
+    element." "The maximum height of dike is 4" if placed under rail." "All 12 splice bolts and nuts are
+    required for rail splices."
+- code: a79a1-transition-railing-type-double-agt
+  sheet: A79A1
+  also: [A79A3]
+  name: Transition railing (Type Double AGT)
+  definition: >-
+    The AGT with rail elements and end caps on both sides of the posts, at a median anchor block or bridge
+    rail.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  part_of: a77l1-midwest-guardrail-system
+  spec_sections: [83]
+  pay_items:
+    '839544': TRANSITION RAILING (TYPE AGT) (EA)
+  properties: []
+  notes: >-
+    "At Double AGT connection where anchor block or bridge rail width is less than 1'-9", a metal box
+    spacer with a minimum thickness of 1 1/2" or Type B metal plate washers for less than 1 1/2" should
+    be used." "For Type Double AGT, use Type A washers on the face of both end caps at ... bolted connections."
+  unread: No item names Double AGT separately; the AGT item is listed.
+- code: a79a2-transition-railing-type-agt-to-thrie-beam-barrier
+  sheet: A79A2
+  also: [A79A3]
+  name: Transition railing (Type AGT) to thrie beam barrier (Type M)
+  definition: >-
+    The AGT connecting standard thrie beam rail (2'-10") instead of MGS to the bridge rail, wall or anchor
+    block, single or Double AGT.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: GUARDRAIL is a railing restraining errant road vehicles.
+  pset: Pset_RailingCommon
+  part_of: a78m1-thrie-beam-barrier-type-m
+  spec_sections: [83]
+  pay_items:
+    '839544': TRANSITION RAILING (TYPE AGT) (EA)
+  properties:
+  - code: Variant
+    role: parameter
+    values: [AGT, DOUBLE AGT]
+    definition: Single or double transition railing.
+- code: a81a-crash-cushion-sand-filled-unidirectional
+  sheet: A81A
+  also: [A81B]
+  name: Crash cushion, sand filled (unidirectional)
+  definition: >-
+    An array of sand filled modules in front of a fixed object, each module's sand weight painted on the
+    surface, with a Type R marker panel: Array U14M (MASH, approach speed 45 mph or more) and Arrays U11,
+    U16 and U22 (NCHRP Report 350).
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is a "road vehicle energy absorption device installed in front of one or more hazards
+    to reduce the severity of impact".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [83]
+  pay_items:
+    '839591': CRASH CUSHION, SAND FILLED (EA)
+  properties:
+  - code: ModuleArray
+    role: parameter
+    values: [U14M, U11, U16, U22]
+    definition: Array designation.
+  - code: ApproachSpeed
+    role: parameter
+    values: [LESS THAN 45 MPH, 45 MPH OR MORE]
+    definition: Approach speed the array is selected for.
+  notes: >-
+    "Approach speeds indicated conform to MASH criteria" (A81A), "to NCHRP Report 350 criteria" (A81B).
+    "Modules shall be placed on hot mix asphalt, epoxy mortar or concrete surface." "Module blocking,
+    epoxied to the deck surface, is required for all modules placed on bridge decks." "Sand must contain
+    no more than 7 percent water."
+- code: a81c-crash-cushion-sand-filled-bidirectional
+  sheet: A81C
+  name: Crash cushion, sand filled (bidirectional)
+  definition: >-
+    An array of sand filled modules with Type P marker panels, Array B11 (less than 45 mph) or B14 (45
+    mph or more), that may be angled up to 10 degrees toward approaching traffic.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: CRASHCUSHION is a road vehicle energy absorption device installed in front of a hazard.
+  pset: Pset_ElementComponentCommon
+  spec_sections: [83]
+  pay_items:
+    '839591': CRASH CUSHION, SAND FILLED (EA)
+  properties:
+  - code: ModuleArray
+    role: parameter
+    values: [B11, B14]
+    definition: Array designation.
+  - code: ApproachSpeed
+    role: parameter
+    values: [LESS THAN 45 MPH, 45 MPH OR MORE]
+    definition: Approach speed the array is selected for.
+  notes: >-
+    "Bidirectional crash cushion arrays may be angled toward approaching traffic. Amount of angle not
+    to exceed 10 degrees." "Approach speeds indicated conform to NCHRP Report 350 criteria."
+- code: a81a-sand-filled-module
+  sheet: A81A
+  also: [A81B, A81C]
+  name: Crash cushion module, sand filled
+  definition: >-
+    One sand filled module of a crash cushion array, 3'-2" ID, filled to a nominal sand weight.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: CRASHCUSHION; each module is one energy-absorbing unit of the cushion.
+  pset: Pset_ElementComponentCommon
+  part_of: a81a-crash-cushion-sand-filled-unidirectional
+  spec_sections: [83]
+  pay_items:
+    '839631': CRASH CUSHION MODULE, SAND FILLED (EA)
+  properties:
+  - code: SandWeight
+    role: output
+    unit: LB
+    values: ['200', '400', '700', '1400', '2100']
+    definition: '"Weight of sand in pounds for each module" ("All sand weights are nominal").'
+  - code: ModuleDiameter
+    role: output
+    unit: ft
+    values: [3-2]
+    definition: Inside diameter of the module.
+  notes: >-
+    "Module spacing is based on the greater diameter of the modules." "Modules to be placed on surfacing
+    with greater than 5% downward slope shall be seated as shown."
+- code: a84a-temporary-desert-tortoise-fence
+  sheet: A84A
+  name: Temporary desert tortoise fence
+  definition: >-
+    1" x 2" galvanized steel hardware cloth, 24" high above ground, bent at the ground surface and held
+    down by 6" U-shaped pins, on steel posts at 10' with barbless wire and hog ring ties.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    FENCE is a "non-load bearing vertical construction, usually lightweight, which bounds or subdivides
+    an external area".
+  pset: Pset_RailingCommon
+  spec_sections: [80]
+  pay_items:
+    '803210': TEMPORARY DESERT TORTOISE FENCE (LF)
+  properties:
+  - code: MeshHeight
+    role: output
+    unit: in
+    values: ['24']
+    definition: Height of the hardware cloth above ground.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: ['10']
+    definition: Steel post spacing ("10' Typ").
+  notes: >-
+    "Horizontal portion of hardware cloth must be on habitat side of posts." "Exact locations for temporary
+    desert tortoise fence are shown on the plans." Sections overlap 6" to 8" at posts.
+- code: a84b-desert-tortoise-fence
+  sheet: A84B
+  name: Desert tortoise fence
+  definition: >-
+    1" x 2" galvanized steel hardware cloth, 24" above ground and buried 12" deep in a backfilled trench,
+    on steel posts at 10' with barbless wire, with a transition for bedrock or caliche substrate.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: FENCE is a lightweight vertical construction bounding an external area.
+  pset: Pset_RailingCommon
+  spec_sections: [80]
+  pay_items:
+    '803220': DESERT TORTOISE FENCE (LF)
+  properties:
+  - code: MeshHeight
+    role: output
+    unit: in
+    values: ['24']
+    definition: Height of the hardware cloth above ground.
+  - code: MeshBurialDepth
+    role: output
+    unit: in
+    values: ['12']
+    definition: '"12" DEEP HARDWARE CLOTH BURIED MESH".'
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: ['10']
+    definition: Steel post spacing.
+- code: a85-chain-link-fence
+  sheet: A85
+  also: [A85A, A85B]
+  name: Chain link fence
+  definition: >-
+    Chain link fabric on line posts at 10'-0" Max, with tension wires, braced line posts at intervals
+    not exceeding 1000', end and corner post assemblies with braces and truss rods, posts set in concrete.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    FENCE is a lightweight vertical construction bounding an external area; the existing choice for chain
+    link.
+  pset: Pset_RailingCommon
+  spec_sections: [80]
+  pay_items:
+    '800320': CHAIN LINK FENCE (TYPE CL-4) (LF)
+    '800321': CHAIN LINK FENCE (TYPE CL-4, VINYL-CLAD) (LF)
+    '800340': CHAIN LINK FENCE (TYPE CL-5) (LF)
+    '800341': CHAIN LINK FENCE (TYPE CL-5, VINYL-CLAD) (LF)
+    '800360': CHAIN LINK FENCE (TYPE CL-6) (LF)
+    '800361': CHAIN LINK FENCE (TYPE CL-6, VINYL-CLAD) (LF)
+    '800363': CHAIN LINK FENCE (TYPE CL-6, EXTENSION ARM) (LF)
+    '800365': CHAIN LINK FENCE (TYPE CL-6, SLATTED) (LF)
+    '800400': CHAIN LINK FENCE (TYPE CL-8) (LF)
+    '802900': CHAIN LINK FENCE (TYPE CL-8, EXTENSION ARM) (LF)
+  properties:
+  - code: FenceType
+    role: parameter
+    values: [CL-4, CL-6]
+    definition: '"TYPE CL-4 = 4''-0" FABRIC", "TYPE CL-6 = 6''-0" FABRIC".'
+  - code: FenceHeight
+    role: parameter
+    unit: ft
+    values: [5-0, 6-0, 8-0, 10-0]
+    definition: '"FENCE HEIGHT (Max)", the row of the TYPICAL MEMBER DIMENSIONS table.'
+  - code: Slatted
+    role: parameter
+    values: ['NO', 'YES']
+    definition: Whether the fence is slatted, the second key of the table.
+  - code: FabricHeight
+    role: output
+    unit: ft
+    values: [4-0, 6-0]
+    definition: Width of the chain link fabric as installed.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [10-0 Max]
+    definition: Line post spacing.
+  - code: LinePostDiameter
+    role: output
+    unit: in
+    values: ['1.90', '2.38', '2.88', '3.50', '4.00', '4.50', '5.56', '6.63']
+    definition: Round pipe OD of the line post.
+  - code: PostWeightPerLength
+    role: output
+    unit: LB/LF
+    definition: Weight of the post per foot, Group 1A and Group 1C pipe.
+  - code: PostFootingWidth
+    role: output
+    unit: in
+    values: ['8', '10', '12', '14', '18', '20']
+    definition: >-
+      "B": footing width, "not less than 3 times maximum cross section of post with minimum of 8"".
+  - code: PostFootingDepth
+    role: output
+    unit: ft
+    values: [2-6, 3-0, 3-6, 4-0]
+    definition: '"D": depth of the post footing.'
+  notes: >-
+    "The table to the right shows minimum sized posts and braces complying with the specifications. Larger
+    or heavier post and brace sizes may be used upon approval." "Options exercised shall be uniform on
+    any one project." "Offset to be 2'-0" at monument locations, measured at right angles to R/W lines.
+    Taper to achieve offset to be at least 20'-0" long."
+  unread: >-
+    The sheet keys fabric types CL-4 and CL-6 and fence heights to 10'-0"; the items for CL-5 and CL-8
+    are listed because those heights are in the table, which is an inference from the item names.
+- code: a85-chain-link-gate
+  sheet: A85
+  also: [A85A]
+  name: Chain link gate
+  definition: >-
+    A single or double chain link gate of 1 1/2" galvanized pipe frame on gate posts set in concrete,
+    with latch, plunger rod and vertical stay; walk gate on A85A.
+  ifc: [IfcDoor, IfcDoorGATE]
+  ifc_reason: IfcDoor GATE is the swinging closure of an opening in a fence.
+  pset: Pset_DoorCommon
+  part_of: a85-chain-link-fence
+  spec_sections: [80]
+  pay_items:
+    '802100': 4' CHAIN LINK GATE (TYPE CL-4) (EA)
+    '802110': 5' CHAIN LINK GATE (TYPE CL-4) (EA)
+    '802120': 6' CHAIN LINK GATE (TYPE CL-4) (EA)
+    '802180': 12' CHAIN LINK GATE (TYPE CL-4) (EA)
+    '802340': 8' CHAIN LINK GATE (TYPE CL-5) (EA)
+    '802400': 14' CHAIN LINK GATE (TYPE CL-5) (EA)
+    '802420': 16' CHAIN LINK GATE (TYPE CL-5) (EA)
+    '802440': 18' CHAIN LINK GATE (TYPE CL-5) (EA)
+    '802500': 3' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802501': 4' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802502': 4' CHAIN LINK GATE (TYPE CL-6, VINYL-CLAD) (EA)
+    '802503': 4' CHAIN LINK GATE (TYPE CL-6, EXTENSION ARM) (EA)
+    '802504': 4' CHAIN LINK GATE (TYPE CL-6, SLATTED) (EA)
+    '802510': 5' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802520': 6' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802540': 8' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802543': 8' CHAIN LINK GATE (TYPE CL-6, EXTENSION ARM) (EA)
+    '802550': 9' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802560': 10' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802580': 12' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802601': 14' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802620': 16' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802640': 18' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802660': 20' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802670': 24' CHAIN LINK GATE (TYPE CL-6) (EA)
+    '802901': 4' CHAIN LINK GATE (TYPE CL-8) (EA)
+    '802902': 4' CHAIN LINK GATE (TYPE CL-8, EXTENSION ARM) (EA)
+    '802920': 6' CHAIN LINK GATE (TYPE CL-8) (EA)
+    '802941': 8' CHAIN LINK GATE (TYPE CL-8, EXTENSION ARM) (EA)
+  properties:
+  - code: GateNominalWidth
+    role: project
+    unit: ft
+    definition: '"GATE WIDTH AS SPECIFIED"; "Maximum Gate Width is 12''-0"" for each gate.'
+  - code: FenceHeight
+    role: parameter
+    unit: ft
+    values: [5-0, 6-0, 8-0, 10-0]
+    definition: Fence height, the row of the GATE POST table.
+  - code: Slatted
+    role: parameter
+    values: ['NO', 'YES']
+    definition: Whether the fence is slatted.
+  - code: GatePostDiameter
+    role: output
+    unit: in
+    values: ['3.50', '4.00', '4.50', '5.56', '6.63']
+    definition: Round pipe OD of the gate post.
+  - code: PostFootingWidth
+    role: output
+    unit: in
+    values: ['12', '14', '18', '20']
+    definition: '"B" of the gate post footing.'
+  - code: PostFootingDepth
+    role: output
+    unit: ft
+    values: [2-6, 3-0, 3-6, 4-0]
+    definition: '"D" of the gate post footing.'
+  notes: '"Vertical Stay is required in middle of gate greater than 8''-0" in width."'
+- code: a86-fence-type-bw
+  sheet: A86
+  also: [A86A, A86B, A86C, A86D]
+  name: Barbed wire fence (Type BW)
+  definition: >-
+    Barbed wire strands on wood or metal line posts, 7'-0" line posts at 12'-0" Max (wood) or 10'-0" Max
+    (metal), with end, corner and pull post assemblies at 1320' Max.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: FENCE is a lightweight vertical construction bounding an external area.
+  pset: Pset_RailingCommon
+  spec_sections: [80]
+  pay_items:
+    '800001': FENCE (TYPE BW, METAL POST) (LF)
+    '800002': FENCE (TYPE BW, WOOD POST) (LF)
+    '800006': FENCE (TYPE BW, 6-STRAND, WOOD POST) (LF)
+    '800008': FENCE (TYPE BW, 4-STRAND, METAL POST) (LF)
+    '800010': FENCE (TYPE BW, 4-STRAND, WOOD POST) (LF)
+    '800016': FENCE (TYPE BW, 6-STRAND, METAL POST) (LF)
+  properties:
+  - code: PostMaterial
+    role: parameter
+    values: [WOOD, METAL]
+    definition: Wood post or metal post installation.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [10-0 Max, 12-0 Max]
+    definition: Line post spacing, metal and wood post installations.
+  - code: PullPostInterval
+    role: output
+    unit: ft
+    values: ['1320']
+    definition: '"At 1320''-0" maximum intervals for BW fence."'
+  notes: >-
+    "Offset to be 2'-0" at monument locations." "Post dimensions and weights are minimums. Larger sizes
+    may be used on approval of the Engineer."
+  unread: >-
+    The number of barbed wire strands is not stated on the sheet; the 4-strand and 6-strand items are
+    listed as variants of Type BW.
+- code: a86-fence-type-wm
+  sheet: A86
+  also: [A86A, A86B, A86C, A86D]
+  name: Wire mesh fence (Type WM)
+  definition: >-
+    Wire mesh with barbed wire on wood or metal line posts, with end, corner and pull post assemblies
+    at 660' Max.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: FENCE is a lightweight vertical construction bounding an external area.
+  pset: Pset_RailingCommon
+  spec_sections: [80]
+  pay_items:
+    '800051': FENCE (TYPE WM, METAL POST) (LF)
+    '800052': FENCE (TYPE WM, WOOD POST) (LF)
+  properties:
+  - code: PostMaterial
+    role: parameter
+    values: [WOOD, METAL]
+    definition: Wood post or metal post installation.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [10-0 Max, 12-0 Max]
+    definition: Line post spacing, metal and wood post installations.
+  - code: PullPostInterval
+    role: output
+    unit: ft
+    values: ['660']
+    definition: '"At 660''-0" maximum intervals for WM fence."'
+- code: a86-wire-mesh-gate
+  sheet: A86
+  name: Wire mesh gate
+  definition: >-
+    A wire mesh gate of 8'-0" Max panels with vertical stay and truss rods on metal gate posts and 7'-0"
+    metal braces, for either wood or metal post fences.
+  ifc: [IfcDoor, IfcDoorGATE]
+  ifc_reason: IfcDoor GATE is the swinging closure of an opening in a fence.
+  pset: Pset_DoorCommon
+  part_of: a86-fence-type-wm
+  spec_sections: [80]
+  pay_items:
+    '801110': 4' WIRE MESH GATE (EA)
+    '801120': 5' WIRE MESH GATE (EA)
+    '801130': 6' WIRE MESH GATE (EA)
+    '801150': 8' WIRE MESH GATE (EA)
+    '801170': 10' WIRE MESH GATE (EA)
+    '801190': 12' WIRE MESH GATE (EA)
+    '801210': 14' WIRE MESH GATE (EA)
+    '801220': 15' WIRE MESH GATE (EA)
+    '801230': 16' WIRE MESH GATE (EA)
+    '801270': 20' WIRE MESH GATE (EA)
+    '801271': 21' WIRE MESH GATE (EA)
+  properties:
+  - code: GateNominalWidth
+    role: project
+    unit: ft
+    values: [UP THRU 6-0, OVER 6-0 THRU 12-0, OVER 12-0 THRU 18-0, OVER 18-0 TO 24-0 Max]
+    definition: '"GATE WIDTHS", the row of the WIRE MESH GATE POST table; gate length "AS SPECIFIED".'
+  - code: GatePostDiameter
+    role: output
+    unit: in
+    values: [2 1/2, 3 1/2, '5', '6']
+    definition: Nominal diameter of the gate post.
+  - code: PostWeightPerLength
+    role: output
+    unit: LB/LF
+    values: ['5.79', '9.11', '14.62', '18.97']
+    definition: '"WEIGHT PER FOOT" of the gate post.'
+- code: a86-gateway
+  sheet: A86
+  name: Gateway (barbed wire or wire mesh fence)
+  definition: >-
+    A wire gateway across a BW or WM fence with pretwisted vertical stays, wire loops and a latching device
+    of end bar and short link coil chain.
+  ifc: [IfcDoor, IfcDoorGATE]
+  ifc_reason: IfcDoor GATE; the gateway closes an opening in the fence.
+  pset: Pset_DoorCommon
+  part_of: a86-fence-type-bw
+  spec_sections: [80]
+  pay_items: {}
+  properties:
+  - code: GateNominalWidth
+    role: project
+    unit: ft
+    definition: '"GATEWAY WIDTH".'
+  unread: No item names a gateway; it may be paid with the fence.
+- code: a87a-curb-type-a1
+  sheet: A87A
+  name: Curb Type A1
+  definition: A barrier curb with a battered face, A1-6 (6" face) or A1-8 (8" face).
+  ifc: [IfcKerb]
+  ifc_reason: >-
+    IfcKerb is "a border of stone, concrete or other rigid material formed at the edge of the carriageway
+    or footway"; it has no predefined types beyond user-defined.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '730010': MINOR CONCRETE (CURB) (LF) (LF)
+    '730020': MINOR CONCRETE (CURB) (CY) (CY)
+  properties:
+  - code: CurbDesignation
+    role: parameter
+    values: [A1-6, A1-8]
+    definition: Curb type and face height as Table A keys it.
+  - code: CurbDimensionH1
+    role: output
+    unit: in
+    values: ['14', '16']
+    definition: '"H1" of Table A (1''-2", 1''-4").'
+  - code: CurbDimensionH2
+    role: output
+    unit: in
+    values: ['6', '8']
+    definition: '"H2" of Table A.'
+  - code: CurbDimensionW1
+    role: output
+    unit: in
+    values: [7 1/2, '8']
+    definition: '"W1" of Table A.'
+  - code: CurbDimensionW2
+    role: output
+    unit: in
+    values: [1 1/2, '2']
+    definition: '"W2" of Table A.'
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.02585', '0.03084']
+    definition: '"CURB QUANTITIES", cubic yards per linear foot.'
+  notes: >-
+    "Retaining curbs and acquisition of construction easement may be necessary for narrow sidewalks or
+    curb heights in excess of 6"."
+- code: a87a-curb-type-a2
+  sheet: A87A
+  name: Curb Type A2 (curb and gutter)
+  definition: A Type A curb cast with a 2'-0" gutter, A2-6 or A2-8.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway; the gutter is cast with it.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '731504': MINOR CONCRETE (CURB AND GUTTER) (CY)
+  properties:
+  - code: CurbDesignation
+    role: parameter
+    values: [A2-6, A2-8]
+    definition: Curb type and face height as Table A keys it.
+  - code: CurbDimensionH1
+    role: output
+    unit: in
+    values: ['12', '14']
+    definition: '"H1" of Table A.'
+  - code: CurbDimensionH2
+    role: output
+    unit: in
+    values: ['6', '8']
+    definition: '"H2" of Table A.'
+  - code: CurbDimensionW1
+    role: output
+    unit: in
+    values: [31 1/2, '32']
+    definition: '"W1" of Table A (2''-7 1/2", 2''-8").'
+  - code: CurbDimensionW2
+    role: output
+    unit: in
+    values: [1 1/2, '2']
+    definition: '"W2" of Table A.'
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.05903', '0.06379']
+    definition: Cubic yards per linear foot.
+  notes: >-
+    "Across the pedestrian route at curb ramp locations, the gutter pan slope shall not exceed 1" of depth
+    for each 2'-0" of width."
+- code: a87a-curb-type-a3
+  sheet: A87A
+  name: Curb Type A3
+  definition: A Type A curb "superimposed on existing pavement", doweled with
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '730010': MINOR CONCRETE (CURB) (LF) (LF)
+    '730020': MINOR CONCRETE (CURB) (CY) (CY)
+  properties:
+  - code: CurbDesignation
+    role: parameter
+    values: [A3-6, A3-8]
+    definition: Curb type and face height as Table A keys it.
+  - code: CurbDimensionH1
+    role: output
+    unit: in
+    values: ['6', '8']
+    definition: '"H1" of Table A.'
+  - code: CurbDimensionH2
+    role: output
+    unit: in
+    values: ['5', '7']
+    definition: '"H2" of Table A.'
+  - code: CurbDimensionW1
+    role: output
+    unit: in
+    values: [7 1/4, 7 3/4]
+    definition: '"W1" of Table A.'
+  - code: CurbDimensionW2
+    role: output
+    unit: in
+    values: [1 1/4, 1 3/4]
+    definition: '"W2" of Table A.'
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.01036', '0.01435']
+    definition: Cubic yards per linear foot.
+- code: a87a-curb-type-b1
+  sheet: A87A
+  name: Curb Type B1
+  definition: A curb with a sloped face, B1-4 or B1-6.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '730010': MINOR CONCRETE (CURB) (LF) (LF)
+    '730020': MINOR CONCRETE (CURB) (CY) (CY)
+  properties:
+  - code: CurbDesignation
+    role: parameter
+    values: [B1-4, B1-6]
+    definition: Curb type and face height as Table A keys it.
+  - code: CurbDimensionH1
+    role: output
+    unit: in
+    values: ['12', '14']
+    definition: '"H1" of Table A.'
+  - code: CurbDimensionH2
+    role: output
+    unit: in
+    values: ['4', '6']
+    definition: '"H2" of Table A.'
+  - code: CurbDimensionW1
+    role: output
+    unit: in
+    values: [7 1/2, '9']
+    definition: '"W1" of Table A.'
+  - code: CurbDimensionW2
+    role: output
+    unit: in
+    values: [2 1/2, '4']
+    definition: '"W2" of Table A.'
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.02185', '0.02930']
+    definition: Cubic yards per linear foot.
+- code: a87a-curb-type-b2
+  sheet: A87A
+  name: Curb Type B2 (curb and gutter)
+  definition: A Type B curb cast with a 2'-0" gutter, B2-4 or B2-6.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway; the gutter is cast with it.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '731504': MINOR CONCRETE (CURB AND GUTTER) (CY)
+  properties:
+  - code: CurbDesignation
+    role: parameter
+    values: [B2-4, B2-6]
+    definition: Curb type and face height as Table A keys it.
+  - code: CurbDimensionH1
+    role: output
+    unit: in
+    values: ['10', '12']
+    definition: '"H1" of Table A.'
+  - code: CurbDimensionH2
+    role: output
+    unit: in
+    values: ['4', '6']
+    definition: '"H2" of Table A.'
+  - code: CurbDimensionW1
+    role: output
+    unit: in
+    values: [31 1/2, '33']
+    definition: '"W1" of Table A (2''-7 1/2", 2''-9").'
+  - code: CurbDimensionW2
+    role: output
+    unit: in
+    values: [2 1/2, '4']
+    definition: '"W2" of Table A.'
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.05515', '0.06171']
+    definition: Cubic yards per linear foot.
+- code: a87a-curb-type-b3
+  sheet: A87A
+  name: Curb Type B3
+  definition: A Type B curb "superimposed on existing pavement", doweled with
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '730010': MINOR CONCRETE (CURB) (LF) (LF)
+    '730020': MINOR CONCRETE (CURB) (CY) (CY)
+  properties:
+  - code: CurbDesignation
+    role: parameter
+    values: [B3-4, B3-6]
+    definition: Curb type and face height as Table A keys it.
+  - code: CurbDimensionH1
+    role: output
+    unit: in
+    values: ['4', '6']
+    definition: '"H1" of Table A.'
+  - code: CurbDimensionH2
+    role: output
+    unit: in
+    values: ['3', '5']
+    definition: '"H2" of Table A.'
+  - code: CurbDimensionW1
+    role: output
+    unit: in
+    values: ['7', 8 1/2]
+    definition: '"W1" of Table A.'
+  - code: CurbDimensionW2
+    role: output
+    unit: in
+    values: ['2', 3 1/2]
+    definition: '"W2" of Table A.'
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.00641', '0.01074']
+    definition: Cubic yards per linear foot.
+- code: a87a-curb-type-b4
+  sheet: A87A
+  name: Curb Type B4 (curb and gutter)
+  definition: A rolled 2" curb with a 2'-0" gutter, 2'-9" overall and 9" deep.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway; the gutter is cast with it.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '731504': MINOR CONCRETE (CURB AND GUTTER) (CY)
+  properties:
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.05709']
+    definition: Cubic yards per linear foot.
+- code: a87a-curb-type-d
+  sheet: A87A
+  name: Curb Type D
+  definition: A mountable curb with a 4:1 sloped top, D-4 or D-6.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '730010': MINOR CONCRETE (CURB) (LF) (LF)
+    '730020': MINOR CONCRETE (CURB) (CY) (CY)
+  properties:
+  - code: CurbDesignation
+    role: parameter
+    values: [D-4, D-6]
+    definition: Curb type and face height as Table A keys it.
+  - code: CurbDimensionH1
+    role: output
+    unit: in
+    values: ['10', '12']
+    definition: '"H1" of Table A.'
+  - code: CurbDimensionH2
+    role: output
+    unit: in
+    values: ['4', '6']
+    definition: '"H2" of Table A.'
+  - code: CurbDimensionW1
+    role: output
+    unit: in
+    values: ['18', '26']
+    definition: '"W1" of Table A (1''-6", 2''-2").'
+  - code: CurbDimensionW2
+    role: output
+    unit: in
+    values: ['13', '21']
+    definition: '"W2" of Table A (1''-1", 1''-9").'
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.04083', '0.06804']
+    definition: Cubic yards per linear foot.
+- code: a87a-curb-type-e
+  sheet: A87A
+  name: Curb Type E
+  definition: >-
+    A curb 1'-0" deep with a 1'-0" top and a 2'-0" sloped section, drawn with 6" and 1'-0" radii.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '730010': MINOR CONCRETE (CURB) (LF) (LF)
+    '730020': MINOR CONCRETE (CURB) (CY) (CY)
+  properties:
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.06661']
+    definition: Cubic yards per linear foot.
+- code: a87a-curb-type-h
+  sheet: A87A
+  name: Curb Type H (on bridges)
+  definition: >-
+    An 8" curb on a bridge between the finished roadway surface and the bridge sidewalk, with a 1.5% Max
+    sidewalk slope.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway or footway.
+  pset: null
+  spec_sections: [73]
+  pay_items:
+    '730010': MINOR CONCRETE (CURB) (LF) (LF)
+    '730020': MINOR CONCRETE (CURB) (CY) (CY)
+  properties: []
+  unread: >-
+    Type H is not in the CURB QUANTITIES table; its quantity and item on bridges may be structural concrete
+    instead of minor concrete.
+- code: a87a-driveway
+  sheet: A87A
+  name: Driveway
+  definition: >-
+    A concrete driveway through the curb with a ramp of width W, 45 degree or warped flares and a 1/2"
+    lip above gutter grade; Case A sidewalk not depressed, Case B with depressed sidewalk.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    PAVING is a rigid pavement course of a paved area, usually concrete; the driveway ramp is a concrete
+    paved area.
+  pset: Pset_SlabCommon
+  spec_sections: [73]
+  pay_items:
+    '731516': MINOR CONCRETE (DRIVEWAY) (CY)
+    '731510': MINOR CONCRETE (CURB, GUTTER, SIDEWALK AND DRIVEWAY) (CY)
+  properties:
+  - code: DrivewayCase
+    role: parameter
+    values: [CASE A, CASE B]
+    definition: '"Case A driveway section typically applies."'
+  - code: DrivewayUse
+    role: parameter
+    values: [RESIDENTIAL, COMMERCIAL]
+    definition: Use, which sets the thickness.
+  - code: Thickness
+    role: output
+    unit: in
+    values: ['4', '6']
+    definition: >-
+      "Sidewalk and ramp thickness "T" at driveway shall be 4" for residental and 6" for commercial."
+  - code: DrivewayWidth
+    role: project
+    unit: ft
+    definition: '"W", the driveway width.'
+  notes: >-
+    "X=3'-0" except for curb heights over 10" where 4:1 slopes shall be used on curb slope." "Difference
+    in slope of the driveway ramp and the slope of a line between the gutter and a point on the roadway
+    5'-0" from gutter line shall not exceed 15%." "Minimum width of clear passageway for sidewalk shall
+    be 4'-2"."
+- code: a87b-hot-mix-asphalt-dike-type-a
+  sheet: A87B
+  name: Hot mix asphalt dike Type A
+  definition: >-
+    A 6" HMA dike with a 5" top on 3" slopes, "only to be used where restrictive slope conditions do not
+    provide enough width to use Type D or Type E dike".
+  ifc: [IfcKerb]
+  ifc_reason: >-
+    IfcKerb is a border of rigid material formed at the edge of the carriageway; the HMA dike is the asphalt
+    border of the shoulder that carries the flow line.
+  pset: null
+  spec_sections: [39]
+  pay_items:
+    '394073': PLACE HOT MIX ASPHALT DIKE (TYPE A) (LF)
+  properties:
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.0135']
+    definition: '"DIKE QUANTITIES", cubic yards per linear foot ("Quantities based on 5% cross slope").'
+  notes: '"Use Type A or Type F dike, where dike is required with guardrail installations."'
+- code: a87b-hot-mix-asphalt-dike-type-c
+  sheet: A87B
+  name: Hot mix asphalt dike Type C
+  definition: A 2" mountable HMA dike 3'-0" wide with a 4" top.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [39]
+  pay_items:
+    '394074': PLACE HOT MIX ASPHALT DIKE (TYPE C) (LF)
+  properties:
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.0038']
+    definition: Cubic yards per linear foot.
+  notes: A77N4 "Type C Dike may be placed at any offset in front of guardrail or terminal system."
+- code: a87b-hot-mix-asphalt-dike-type-d
+  sheet: A87B
+  name: Hot mix asphalt dike Type D
+  definition: >-
+    A 6" HMA dike 2'-2" wide with a 4:1 face and 1'-8" top, backfilled by Case C-1, C-2, F or R.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [39]
+  pay_items:
+    '394075': PLACE HOT MIX ASPHALT DIKE (TYPE D) (LF)
+  properties:
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.0293']
+    definition: Cubic yards per linear foot.
+  - code: DikeBackfillCase
+    role: parameter
+    values: [CASE C-1, CASE C-2, CASE F, CASE R]
+    definition: Type D and E backfill details.
+  notes: >-
+    "Case R applies to retrofit only projects where restrictive conditions do not provide enough width
+    for Case F backfill." Case F: 5'-0" for Type D. "Fill and compact with excavated material to top of
+    dike."
+- code: a87b-hot-mix-asphalt-dike-type-e
+  sheet: A87B
+  name: Hot mix asphalt dike Type E
+  definition: >-
+    A 4" HMA dike 1'-4" wide with a 4:1 face and 1'-0" top, backfilled by Case C-1, C-2, F or R.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [39]
+  pay_items:
+    '394076': PLACE HOT MIX ASPHALT DIKE (TYPE E) (LF)
+  properties:
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.0130']
+    definition: Cubic yards per linear foot.
+  - code: DikeBackfillCase
+    role: parameter
+    values: [CASE C-1, CASE C-2, CASE F, CASE R]
+    definition: Type D and E backfill details.
+  notes: Case F 3'-0" for Type E.
+- code: a87b-hot-mix-asphalt-dike-type-f
+  sheet: A87B
+  name: Hot mix asphalt dike Type F
+  definition: A 4" HMA dike with a 4" top on 2" slopes.
+  ifc: [IfcKerb]
+  ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
+  pset: null
+  spec_sections: [39]
+  pay_items:
+    '394077': PLACE HOT MIX ASPHALT DIKE (TYPE F) (LF)
+  properties:
+  - code: GrossVolumePerLength
+    role: output
+    unit: CY/LF
+    values: ['0.0066']
+    definition: Cubic yards per linear foot.
+  notes: '"Use Type A or Type F dike, where dike is required with guardrail installations."'
+- code: a88a-curb-ramp
+  sheet: A88A
+  name: Curb ramp
+  definition: >-
+    A concrete curb ramp from sidewalk to street, Case A to Case G, at a corner (one or two ramps) or
+    mid block: a 7.5% Max ramp, 4'-2" Min landing at 1.5% Max, flares at 9.0% Max at curb or retaining
+    curbs, and a detectable warning surface.
+  ifc: [IfcRamp, IfcRampSTRAIGHT_RUN_RAMP]
+  ifc_reason: >-
+    IfcRamp is "a vertical passageway which provides a human ... circulation link between one floor level
+    and another floor level at a different elevation"; STRAIGHT_RUN_RAMP is one straight flight without
+    turns.
+  pset: Pset_RampCommon
+  spec_sections: [73]
+  pay_items:
+    '731623': MINOR CONCRETE (CURB RAMP) (CY)
+    '731626': MINOR CONCRETE (CURB AND CURB RAMP) (CY)
+    '731627': MINOR CONCRETE (CURB, SIDEWALK AND CURB RAMP) (CY)
+  properties:
+  - code: CurbRampCase
+    role: parameter
+    values: [CASE A, CASE B, CASE C, CASE D, CASE E, CASE F, CASE G]
+    definition: The curb ramp case of the sheet.
+  - code: RampSlope
+    role: output
+    values: [7.5% Max]
+    definition: Running slope of the ramp.
+  - code: LandingLength
+    role: output
+    unit: ft
+    values: [4-2 Min]
+    definition: Length of the landing (platform) at the top of the ramp.
+  - code: Thickness
+    role: output
+    unit: in
+    values: [3 1/2 Min]
+    definition: '"Sidewalk and ramp thickness "T", shall be 3 1/2" minimum."'
+  notes: >-
+    "Side slope of ramp flares vary uniformly from a maximum of 9.0% at curb to conform with longitudinal
+    sidewalk slope adjacent to top of the ramp, except in Case C and Case F." "Counter slopes of adjoining
+    gutters and road surfaces immediately adjacent to and within 24 inches of the curb ramp shall not
+    be steeper than 1V:20H (5.0%)." "Gutter pan slope shall not exceed 1" of depth for each 2'-0" of width."
+- code: a88a-detectable-warning-surface
+  sheet: A88A
+  also: [A88B]
+  name: Detectable warning surface
+  definition: >-
+    Raised truncated domes in-line, 0.9" to 0.92" base and 0.45" to 0.47" top diameter, 0.2" high at 2.3"
+    to 2.4" centers, the full width and 3'-0" depth of the ramp.
+  ifc: [IfcSurfaceFeature]
+  ifc_reason: >-
+    IfcSurfaceFeature is "a modification at (onto, or into) the surface of an element" whose volume is
+    small compared to the element; the domes are added onto the ramp surface. No predefined type (markings,
+    rumble strips, non-skid surfacing) fits a tactile surface.
+  pset: null
+  part_of: a88a-curb-ramp
+  spec_sections: [73]
+  pay_items:
+    '730070': DETECTABLE WARNING SURFACE (SQFT)
+  properties:
+  - code: DetectableWarningDepth
+    role: output
+    unit: ft
+    values: [3-0, 2-0]
+    definition: >-
+      Depth of the surface in the direction of travel (3'-0" at ramps; 2'-0" in island passageways 6'-0"
+      to 8'-0" long).
+  - code: DomeSpacing
+    role: output
+    unit: in
+    values: [2.3 to 2.4]
+    definition: Centre-to-centre spacing of the domes.
+  notes: >-
+    "Detectable warning surfaces shall extend the full width of the ramp except a maximum gap of 1 inch
+    is allowed on each side of the ramp." "Detectable warning surface may have to be cut to allow removal
+    of utility covers while maintaining detectable warning width and depth."
+- code: a88b-curb-ramp-case-cm-and-ch
+  sheet: A88B
+  name: Curb ramp (Case CM and Case CH)
+  definition: >-
+    The A88B curb ramps, Case CM and Case CH, with retaining curbs 6" Min high and a curb transition from
+    full height to zero height.
+  ifc: [IfcRamp, IfcRampSTRAIGHT_RUN_RAMP]
+  ifc_reason: IfcRamp is a passageway linking two levels; STRAIGHT_RUN_RAMP is a single straight flight.
+  pset: Pset_RampCommon
+  spec_sections: [73]
+  pay_items:
+    '731623': MINOR CONCRETE (CURB RAMP) (CY)
+    '731626': MINOR CONCRETE (CURB AND CURB RAMP) (CY)
+    '731627': MINOR CONCRETE (CURB, SIDEWALK AND CURB RAMP) (CY)
+  properties:
+  - code: CurbRampCase
+    role: parameter
+    values: [CASE CM, CASE CH]
+    definition: The curb ramp case of the sheet.
+  - code: Thickness
+    role: output
+    unit: in
+    values: [3 1/2 Min]
+    definition: '"Sidewalk, ramp and passageway thickness "T", shall be 3 1/2" minimum."'
+- code: a88b-island-passageway-type-a
+  sheet: A88B
+  name: Island passageway Type A
+  definition: >-
+    A passageway cut at street level through a raised island between two traveled ways, 5'-0" Min wide,
+    sloped to drain at 1.5% Max.
+  ifc: [IfcSlab, IfcSlabSIDEWALK]
+  ifc_reason: >-
+    SIDEWALK is "the slab used to represent a sidewalk"; the passageway is the pedestrian slab through
+    the island.
+  pset: Pset_SlabCommon
+  spec_sections: [73]
+  pay_items: {}
+  properties:
+  - code: Thickness
+    role: output
+    unit: in
+    values: [3 1/2 Min]
+    definition: Passageway thickness "T".
+  notes: >-
+    "Where an island passageway length is greater than or equal to 6'-0", but less than 8'-0", each detectable
+    warning surface shall extend the full width and 2'-0" depth of the passageway length. Where ... greater
+    than or equal to 8'-0", ... 3'-0" depth."
+  unread: >-
+    No item names an island passageway; the 5'-0" Min width is read from the plan label and may belong
+    to the crosswalk.
+- code: a88b-island-passageway-type-b
+  sheet: A88B
+  name: Island passageway Type B
+  definition: >-
+    An island passageway with a curb ramp at one end, through a raised island between traveled ways.
+  ifc: [IfcSlab, IfcSlabSIDEWALK]
+  ifc_reason: SIDEWALK is the pedestrian slab through the island.
+  pset: Pset_SlabCommon
+  spec_sections: [73]
+  pay_items: {}
+  properties:
+  - code: Thickness
+    role: output
+    unit: in
+    values: [3 1/2 Min]
+    definition: Passageway thickness "T".
+  unread: >-
+    No item names an island passageway; the Type B and Type C configurations (curb ramps at one or both
+    ends) are read from the plan labels and should be checked.
+- code: a88b-island-passageway-type-c
+  sheet: A88B
+  name: Island passageway Type C
+  definition: >-
+    An island passageway with curb ramps up to a raised level across the island, 4'-2" Min level platform.
+  ifc: [IfcSlab, IfcSlabSIDEWALK]
+  ifc_reason: SIDEWALK is the pedestrian slab through the island.
+  pset: Pset_SlabCommon
+  spec_sections: [73]
+  pay_items: {}
+  properties:
+  - code: Thickness
+    role: output
+    unit: in
+    values: [3 1/2 Min]
+    definition: Passageway thickness "T".
+  unread: No item names an island passageway.
