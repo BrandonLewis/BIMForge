@@ -210,19 +210,62 @@ def _load_tables_pack(spec_name: str, ref) -> dict:
         raise ValueError(f"{spec_name}: tables_pack {ref!r}: {exc.args[0]}") from None
 
 
+def _numeric_key(key):
+    """A table key's number (10, 20.5 or a quoted "10"), else None."""
+    if isinstance(key, bool):
+        return None
+    if isinstance(key, (int, float)):
+        return float(key)
+    if isinstance(key, str):
+        try:
+            return float(key.strip())
+        except ValueError:
+            return None
+    return None
+
+
 def _merge_tables(into: dict, more: dict) -> None:
-    """Merge `more` over `into`, mapping by mapping; anything else replaces."""
+    """Merge `more` over `into`, mapping by mapping; anything else replaces.
+    A numeric key matches the same number written another way (a pack's
+    `10:` and a project's `"10":`), so the later file's row lands on that
+    row instead of sitting beside it (and being shadowed by it); the key
+    keeps the earlier spelling, so the M.9 differences name only the
+    fields the project changed."""
     for key, value in more.items():
+        if key not in into:
+            n = _numeric_key(key)
+            if n is not None:
+                key = next((k for k in into if _numeric_key(k) == n), key)
         if isinstance(value, dict) and isinstance(into.get(key), dict):
             _merge_tables(into[key], value)
         else:
             into[key] = value
 
 
+def _refuse_bool_keys(spec_name: str, node, where: str = "") -> None:
+    """YAML 1.1 reads a bare on/off/yes/no mapping key as True/False, so a
+    run written `on:` (or a curve's `no:`) silently loses its key; refuse
+    one anywhere below. `where` is the dotted path so far ("" at the top)."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            here = str(key).lower() if isinstance(key, bool) else str(key)
+            here = f"{where}.{here}" if where else here
+            if isinstance(key, bool):
+                raise ValueError(
+                    f"{spec_name}: {here}: key read as "
+                    f"true/false by YAML 1.1 (a bare on/off/yes/no); quote "
+                    f"it, e.g. \"on\":")
+            _refuse_bool_keys(spec_name, value, here)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            _refuse_bool_keys(spec_name, value, f"{where}[{i}]")
+
+
 def load_spec(path: Path | str) -> dict:
     """Parse + validate a build spec; relative paths resolve from the spec."""
     path = Path(path)
     spec = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    _refuse_bool_keys(path.name, spec)
     missing = [k for k in REQUIRED_SPEC_KEYS if not spec.get(k)]
     if missing:
         raise ValueError(f"{path.name}: missing spec keys {missing}")
@@ -273,8 +316,10 @@ def load_spec(path: Path | str) -> dict:
             if not tf_path.exists():
                 raise ValueError(f"{path.name}: tables_file {tf!r} not found "
                                  f"at {tf_path}")
-            _merge_tables(tables, yaml.safe_load(
-                tf_path.read_text(encoding="utf-8")) or {})
+            project_tables = yaml.safe_load(
+                tf_path.read_text(encoding="utf-8")) or {}
+            _refuse_bool_keys(tf_path.name, project_tables)
+            _merge_tables(tables, project_tables)
         params["tables"] = tables
         spec["params"] = params
         if standard_refs:
@@ -563,6 +608,8 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     if modified == "warn":
         for line in mod.modified_lines(model):
             print(f"modified: {line}", file=sys.stderr)
+    for line in alignment_notes(model):
+        print(f"warning: {line}", file=sys.stderr)
     if not rep.passed:
         return 1
     if check_only:
@@ -643,6 +690,23 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     post = gate.run_post(model, written, pc, extra_checks=extra_post)
     print(post.format("post"), file=sys.stderr)
     return 0 if post.passed else 1
+
+
+def alignment_notes(model) -> list[str]:
+    """Each line the model's alignments warn of (a curve whose length is not
+    radius x delta: `Alignment.curve_length_notes`), once per alignment."""
+    from bimforge.author.emit_alignment import model_alignments
+    try:
+        found = model_alignments([model])
+    except Exception:                      # a geometry the scan cannot read
+        return []
+    seen, out = set(), []
+    for al, _prof, _origin in found:
+        notes = getattr(al, "curve_length_notes", None)
+        if notes is not None and id(al) not in seen:
+            seen.add(id(al))
+            out += notes()
+    return out
 
 
 def terrain_from_spec(spec_path: Path | str, refresh: bool = False,

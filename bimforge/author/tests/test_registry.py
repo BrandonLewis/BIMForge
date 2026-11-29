@@ -4,6 +4,7 @@ import uuid
 from pathlib import Path
 
 import pytest
+import yaml
 
 from bimforge.author.families import registry
 from bimforge.author.families.demo_box import build as demo_build
@@ -53,6 +54,102 @@ def test_load_spec_validation(tmp_path):
         registry.load_spec(spec)
 
 
+@pytest.mark.parametrize("params, where", [
+    ("{runs: [{name: R, on: {from_station: 0, to_station: 10, offset: 0}}]}",
+     "params.runs[0].true"),
+    ("{a: {b: {no: 1}}}", "params.a.b.false"),
+    ("{yes: 1}", "params.true"),
+    ("{a: [[{off: 1}]]}", "params.a[0][0].false"),
+])
+def test_load_spec_refuses_a_key_yaml_read_as_bool(tmp_path, params, where):
+    # YAML 1.1: a bare on/off/yes/no key is True/False, so a barrier run
+    # written `on:` lost its placement silently
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        f"family: demo-box\nparams: {params}\npaycodes: p.yaml\n"
+        "outputs: {ifc: x.ifc}\nproject: {name: x}\n", encoding="utf-8")
+    with pytest.raises(ValueError) as exc:
+        registry.load_spec(spec)
+    msg = str(exc.value)
+    assert msg.startswith(f"s.yaml: {where}: key read as true/false by "
+                          "YAML 1.1 (a bare on/off/yes/no); quote it")
+    assert '"on":' in msg
+
+
+@pytest.mark.parametrize("section, where", [
+    ("project: {name: x, alignments: [{segments: [{no: 3}]}]}",
+     "project.alignments[0].segments[0].false"),
+    ("project: {name: x}\ngate: {yes: warn}", "gate.true"),
+    ("project: {name: x}\nplacement: {off: 1}", "placement.false"),
+    ("project: {name: x}\non: 1", "true"),
+])
+def test_load_spec_refuses_a_bool_key_in_any_section(tmp_path, section, where):
+    # not only params: a curve's `no:` under project.alignments lost its
+    # number the same way
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "family: demo-box\nparams: {a: 1}\npaycodes: p.yaml\n"
+        f"outputs: {{ifc: x.ifc}}\n{section}\n", encoding="utf-8")
+    with pytest.raises(ValueError) as exc:
+        registry.load_spec(spec)
+    assert str(exc.value).startswith(
+        f"s.yaml: {where}: key read as true/false by YAML 1.1")
+
+
+def test_load_spec_refuses_a_bool_key_in_its_tables_file(tmp_path):
+    (tmp_path / "t.yaml").write_text(
+        "runs:\n  - {on: {offset: 0}}\n", encoding="utf-8")
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "family: demo-box\nparams: {tables_file: ./t.yaml}\n"
+        "paycodes: p.yaml\noutputs: {ifc: x.ifc}\nproject: {name: x}\n",
+        encoding="utf-8")
+    with pytest.raises(ValueError) as exc:
+        registry.load_spec(spec)
+    assert str(exc.value).startswith(
+        "t.yaml: runs[0].true: key read as true/false by YAML 1.1")
+
+
+def test_a_project_cover_row_replaces_the_packs_however_its_key_is_written(
+        tmp_path):
+    # the d80 pack keys its covers 10:, 20:; a project tables_file that
+    # quotes "10": must land on that row, not sit beside it and lose
+    from bimforge.caltrans import load_ref
+    from bimforge.author.box_section import BoxCulvertSection
+    pack_covers = load_ref("d80-box-culvert")["single"]["10x10"]["covers"]
+    assert 10 in pack_covers and "10" not in pack_covers
+    row = dict(pack_covers[10], lb_per_lf=12345)
+    (tmp_path / "t.yaml").write_text(yaml.safe_dump(
+        {"single": {"10x10": {"covers": {"10": row}}}}), encoding="utf-8")
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "family: box-culvert\n"
+        "params: {tables_pack: caltrans/d80-box-culvert, "
+        "tables_file: ./t.yaml}\n"
+        "paycodes: p.yaml\noutputs: {ifc: x.ifc}\nproject: {name: x}\n",
+        encoding="utf-8")
+    loaded = registry.load_spec(spec)
+    tables = loaded["params"]["tables"]
+    covers = tables["single"]["10x10"]["covers"]
+    assert "10" not in covers and covers[10]["lb_per_lf"] == 12345
+    s = BoxCulvertSection(1, 10.0, 10.0, 10.0, tables)
+    assert s.cover_key == 10 and s.lb_per_lf == 12345
+    # the standard comparison names only the field the project changed
+    assert [d.path for d in loaded["_tables_differences"]] == [
+        ("single", "10x10", "covers", 10, "lb_per_lf")]
+
+
+def test_load_spec_keeps_a_quoted_on_key(tmp_path):
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "family: demo-box\nparams: {runs: [{\"on\": {offset: 0}}], "
+        "flag: yes}\npaycodes: p.yaml\n"
+        "outputs: {ifc: x.ifc}\nproject: {name: x}\n", encoding="utf-8")
+    loaded = registry.load_spec(spec)
+    assert loaded["params"]["runs"][0]["on"] == {"offset": 0}
+    assert loaded["params"]["flag"] is True      # a bool VALUE is fine
+
+
 def _stage_example(tmp_path) -> Path:
     for f in ("demo-box.spec.yaml", "demo-box.paycodes.yaml"):
         shutil.copy(EXAMPLES / f, tmp_path / f)
@@ -75,6 +172,35 @@ def test_check_only_writes_nothing(tmp_path):
     rc = registry.build_from_spec(spec, check_only=True)
     assert rc == 0
     assert not (tmp_path / "out").exists()
+
+
+def test_alignment_notes_once_per_alignment():
+    """An alignment swept under two profiles warns once; two alignments
+    whose notes read the same both warn."""
+    from types import SimpleNamespace
+
+    class Al:
+        def __init__(self):
+            self.calls = 0
+
+        def curve_length_notes(self):
+            self.calls += 1
+            return ["alignment ML: curve 1 is off"]
+
+    a, b = Al(), Al()
+    model = SimpleNamespace(elements=[], ctx=object(),
+                            alignments=[(a, "p1"), (a, "p2"), (b, "p1")])
+    assert registry.alignment_notes(model) == [
+        "alignment ML: curve 1 is off", "alignment ML: curve 1 is off"]
+    assert (a.calls, b.calls) == (1, 1)
+
+
+def test_build_prints_the_alignment_notes(tmp_path, capsys, monkeypatch):
+    spec = _stage_example(tmp_path)
+    monkeypatch.setattr(registry, "alignment_notes",
+                        lambda model: ["alignment ML: curve 1 is off"])
+    assert registry.build_from_spec(spec, check_only=True) == 0
+    assert "warning: alignment ML: curve 1 is off" in capsys.readouterr().err
 
 
 def test_build_happy_path_and_round_trip(tmp_path):

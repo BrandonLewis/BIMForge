@@ -182,8 +182,11 @@ def build_barrier(tmpl: BarrierTemplate, params: dict, ctx) -> StructureModel:
             _build_curved_run(tmpl, run, name, model)
             continue
         if "straight_length_ft" not in run:
-            raise ValueError(f"{name}: straight_length_ft is required "
-                             f"(alignment-bound runs are a follow-on, issue #149)")
+            raise ValueError(
+                f"{name}: a run needs straight_length_ft, path or on "
+                f"(a straight length; a path of straight and arc segments; "
+                f"or \"on\": {{from_station, to_station, offset}} along the "
+                f"project's alignment)")
         length = float(run["straight_length_ft"])
         start_kind, end_kind = end_kinds(run)
         for lbl, v in (("start", start_kind), ("end", end_kind)):

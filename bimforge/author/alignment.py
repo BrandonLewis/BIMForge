@@ -52,15 +52,36 @@ def parse_bearing(bearing: str) -> float:
 
 
 def parse_batter(text) -> float:
-    """'0.5:12' -> 0.5/12 horizontal run per unit rise. 'NONE' -> 0.0."""
+    """'0.5:12' -> 0.5/12 horizontal run per unit rise. 'NONE', '' or any
+    numeric zero (0, 0.0, '0.00') -> 0.0."""
     s = str(text).strip().upper()
-    if s in ("NONE", "0", ""):
+    if s in ("NONE", ""):
         return 0.0
+    if ":" not in s:
+        try:
+            bare = float(s)
+        except ValueError:
+            bare = None
+        if bare == 0.0:
+            return 0.0
+        raise ValueError(f"batter {text!r} must be run:rise (e.g. 0.5:12), "
+                         f"'NONE' or 0")
     num, den = s.split(":")
     return float(num) / float(den)
 
 
 # ------------------------------------------------------------------- alignment
+#: how far a curve's length may be from radius x delta, feet: 0.01 mm, the
+#: tolerance buildingSMART's ALS016 holds segment ends to
+CURVE_END_TOL_FT = 0.01 / 304.8
+
+
+def _ft5(x: float) -> str:
+    """A length to 5 decimals, trailing zeros dropped: unlike `:g`, a
+    4-digit length keeps the digits a 0.01 mm gap shows in."""
+    return f"{x:.5f}".rstrip("0").rstrip(".")
+
+
 class Alignment:
     """Tangent/curve traverse with exact station-offset resolution."""
 
@@ -102,6 +123,27 @@ class Alignment:
         self.s_start = pob["station"]
         self.s_end = station
         self.end_point = (n, e)
+
+    def curve_length_notes(self, tol_ft: float = CURVE_END_TOL_FT) -> list[str]:
+        """A line for each curve whose length is not its radius times its
+        delta. The traverse ends a curve by its delta and stations it by its
+        length; IFC ends it at length / radius, so the next segment starts
+        that far from where IFC puts the curve's end (buildingSMART's ALS016
+        allows 0.01 mm). Plans print the length rounded, so a spec typed from
+        them usually has one: which to trust is the engineer's call."""
+        out = []
+        for i, seg in enumerate(s for s in self.segments if s["kind"] == "curve"):
+            exact = seg["radius"] * math.radians(seg["delta"])
+            gap = seg["length"] - exact
+            if abs(gap) > tol_ft:
+                out.append(
+                    f"alignment {self.name}: curve {seg.get('no') or i + 1} at "
+                    f"{sta(seg['s0'])} has length {_ft5(seg['length'])} ft, but "
+                    f"R {_ft5(seg['radius'])} x delta {seg['delta']:.6g} deg is "
+                    f"{exact:.5f} ft: in IFC its end is {abs(gap) * 304.8:.2f} mm "
+                    "from where the next segment starts. Give the length to "
+                    "5 decimals, or the delta that matches it")
+        return out
 
     # -- core ---------------------------------------------------------------
     def point_az(self, station: float) -> tuple[float, float, float]:

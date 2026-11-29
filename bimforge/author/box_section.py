@@ -85,10 +85,16 @@ class BoxCulvertSection:
 
     @staticmethod
     def _cover_row(covers: dict, cover_ft: float):
-        """Smallest tabulated MAX-EARTH-COVER row that covers the request."""
-        for c in sorted(float(k) for k in covers):
+        """Smallest tabulated MAX-EARTH-COVER row that covers the request,
+        under its key as written (10, 20.5, or a quoted "10"). Two keys for
+        one cover (10 and "10") are refused: one row would shadow the other."""
+        rows = sorted(((float(k), k) for k in covers), key=lambda ck: ck[0])
+        for (a, ka), (b, kb) in zip(rows, rows[1:]):
+            if a == b:
+                raise ValueError(f"earth cover {a:g} is tabulated twice "
+                                 f"({ka!r} and {kb!r}); keep one row")
+        for c, key in rows:
             if cover_ft <= c + 1e-9:
-                key = int(c) if float(c).is_integer() else c
                 return key, covers[key]
         raise ValueError(f"earth cover {cover_ft} exceeds the tabulated covers")
 

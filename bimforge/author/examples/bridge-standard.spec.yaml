@@ -11,8 +11,8 @@ params:
     pob: {station: 100.0, northing: 1943000.0, easting: 6594000.0}
     run:                                # tangent-continuous: the sweep
       - {kind: tangent, bearing: "N 10-0-0 E", length: 100.0}
-      - {kind: curve, delta: "30-0-0", radius: 800.0, turn: R, length: 418.88}
-      - {kind: curve, delta: "20-0-0", radius: 500.0, turn: R, length: 174.53}
+      - {kind: curve, delta: "30-0-0", radius: 800.0, turn: R, length: 418.87902}
+      - {kind: curve, delta: "20-0-0", radius: 500.0, turn: R, length: 174.53293}
       - {kind: tangent, bearing: "N 60-0-0 E", length: 100.0}
   profile:                              # one crest VC over the whole bridge
     curves:

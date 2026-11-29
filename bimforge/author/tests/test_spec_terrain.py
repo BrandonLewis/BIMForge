@@ -52,10 +52,10 @@ def _terrain_pset(element):
         if not rel.is_a("IfcRelDefinesByProperties"):
             continue
         pd = rel.RelatingPropertyDefinition
-        if pd.Name == "Pset_BimforgeTerrain":
+        if pd.Name == "BIMForge_Terrain":
             return {p.Name: p.NominalValue.wrappedValue
                     for p in pd.HasProperties}
-    raise AssertionError("no Pset_BimforgeTerrain")
+    raise AssertionError("no BIMForge_Terrain")
 
 
 def test_a_b3_wall_gets_one_ground_around_it(tmp_path, monkeypatch, capsys):

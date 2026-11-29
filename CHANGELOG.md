@@ -4,6 +4,49 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For readers of the terrain set:** the terrain's provenance
+set is renamed `Pset_BimforgeTerrain` -> `BIMForge_Terrain`, same
+properties; a reader of the old name must read the new one.
+
+### Added
+
+- **A curve whose length is not radius x delta is named at build.** Plans
+  print curve lengths rounded, so a spec typed from them ends each curve
+  (by its delta) up to a millimetre or so from where IFC ends it (by its
+  length): the build prints `warning: alignment ML: curve 1 at 16+00.00 has
+  length 349.07 ft, but R 1000 x delta 20 deg is 349.06585 ft: ...` for
+  each such curve over 0.01 mm (ALS016's tolerance), and builds on.
+  `Alignment.curve_length_notes`.
+
+### Changed
+
+- **The terrain's own set leaves the `Pset_` prefix (C.14, PSE001).**
+  `Pset_BimforgeTerrain` is now `BIMForge_Terrain`, beside
+  `BIMForge_Dimensions`, `BIMForge_Route` and `BIMForge_Model`:
+  buildingSMART keeps `Pset_` for its standard sets. Nothing in BIMForge
+  read the old name.
+- **The examples' curves are their radius times their delta (C.14,
+  ALS016).** The bridge example's curves are 418.87902 and 174.53293 ft
+  (were 418.88 and 174.53) and the road corridor's 349.06585 ft (349.07),
+  so each ends in IFC (length / radius) where the next segment starts; the
+  road's EC and end move 0.004 ft back, to 19+49.06585 and 25+49.06585,
+  its profiles with them. ALS016 and PSE001 leave `scripts/bsi_baseline.yaml`.
+
+### Fixed
+
+- A wall table's `batter: 0.0` (or any numeric zero) reads as no batter; a
+  bare non-zero number is refused as not `run:rise` (e.g. `0.5:12`).
+- Box culvert tables with quoted cover keys (`"10":`, `"20.5":`) find their row;
+  a project `tables_file` row keyed `"10":` replaces a pack's `10:` row instead
+  of being shadowed by it, and one cover tabulated twice is refused.
+- standard-plan refuses a `top_of_wall.grid_ft` that is not a finite number
+  greater than zero (zero or less looped forever; true, inf, null, "8").
+- A spec (any section, and its `tables_file`) that holds a bare `on:`/`off:`/`yes:`/`no:` key (read as
+  true/false by YAML 1.1) is refused with the path to quote; a barrier run
+  with no length names its three forms (`straight_length_ft`, `path`, `on`).
+
+## 0.1.135 — 2026-11-29
+
 Quantities in buildingSMART's standard quantity sets (M.17, #139). This release is the overlap: the old generic sets are still written beside the new ones, so readers can move first.
 
 **For every reader: `Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` are deprecated.** 0.1.135 writes them as before; 0.1.136 drops them, and buildingSMART's QTY001 leaves `scripts/bsi_baseline.yaml` with them (C.14). Read each element's standard set for its class (`Qto_WallBaseQuantities`, `Qto_FootingBaseQuantities`, ...) and `BIMForge_BaseQuantities` instead. The table at the end of this section, and `bimforge/bim/contract/qto_moves.json` per schema and class, say where each old quantity is now. Until 0.1.136 each quantity is stated twice per element. A reader that reads one named quantity from one set, or set by set, sees no change. A reader that adds up every quantity across all of an element's sets counts each one twice. If a reader reports that, the fallback is to make the old set opt-in (a `--legacy-qto` flag, not built) instead. A `dxf2bim` slab or wall never had an old set, so some of its quantities move now (see Changed).

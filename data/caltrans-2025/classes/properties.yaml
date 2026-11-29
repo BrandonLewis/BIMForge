@@ -1,0 +1,955 @@
+# The properties the Caltrans 2025 classes use, once each: a code means one thing
+# in every class. `units` are the units the sheets print it in; a class's
+# own `unit` says which its sheet uses.
+
+AbutmentType:
+  name: Abutment type
+  datatype: String
+  definition: Abutment the slab ties to, which selects the abutment tie detail.
+AnchorBars:
+  name: Anchor bars
+  datatype: String
+  definition: '"A" bars (pile anchor bars) for the tension column.'
+AnchorPileSpacingA:
+  name: Anchor pile spacing a
+  datatype: Real
+  units: [ft]
+  definition: Dimension "A" between anchor piles in the five-pile group.
+AnchorPileSpacingB:
+  name: Anchor pile spacing b
+  datatype: Real
+  units: [ft]
+  definition: Dimension "B" between anchor piles.
+AnchorSpacing:
+  name: Anchor spacing
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the "Min L" tables
+    on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not tabulated.
+ArchSize:
+  name: Arch size
+  datatype: String
+  definition: Pipe-arch size, span x rise, as the sheet prints it.
+BarrierDepth:
+  name: Barrier depth
+  datatype: String
+  units: [ft]
+  definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
+BarrierHeight:
+  name: Barrier height
+  datatype: String
+  units: [ft]
+  definition: Height of the barrier above the deck or finished grade.
+BarsA:
+  name: Bars a
+  datatype: String
+  definition: 'The "a" bars of the sheet''s table: size and spacing as printed.'
+BarsB:
+  name: Bars b
+  datatype: String
+  definition: 'The "b" bars of the sheet''s table: size and spacing as printed.'
+BarsC:
+  name: Bars c
+  datatype: String
+  definition: 'The "c" bars of the sheet''s table: size and spacing as printed.'
+BarsD:
+  name: Bars d
+  datatype: String
+  definition: 'The "d" bars of the sheet''s table: size and spacing as printed.'
+BarsE:
+  name: Bars e
+  datatype: String
+  definition: 'The "e" bars of the sheet''s table: size and spacing as printed.'
+BarsF:
+  name: Bars f
+  datatype: String
+  definition: '"f" bars; "Spacing shown is between long and short "f" bars."'
+BarsH:
+  name: Bars h
+  datatype: String
+  definition: '"h" bars, size and spacing as printed.'
+BarsH1:
+  name: Bars h1
+  datatype: String
+  definition: h1 bars as tabulated.
+BarsH2:
+  name: Bars h2
+  datatype: String
+  definition: h2 bars as tabulated.
+BarsH3:
+  name: Bars h3
+  datatype: String
+  definition: h3 bars as tabulated.
+BarsK:
+  name: Bars k
+  datatype: String
+  definition: '"k" bars, size and spacing (#4@12 at H=3'' to #5@4 at H=14'').'
+BarsL:
+  name: Bars l
+  datatype: String
+  definition: '"L" bars, bar size.'
+BarsLCount:
+  name: Bars lcount
+  datatype: Integer
+  units: [EA]
+  definition: '"L" bars, number each wall.'
+BaseSlabReinforcement:
+  name: Base slab reinforcement
+  datatype: String
+  definition: >-
+    Table F base slab reinforcement, by height range (and, for G2 and G4, by the larger interior span
+    "a").
+BasketHeight:
+  name: Basket height
+  datatype: Real
+  units: [ft]
+  definition: Height 3'-0", 1'-6" or 1'-0".
+BasketLength:
+  name: Basket length
+  datatype: Real
+  units: [ft]
+  definition: Length 6'-0", 9'-0" or 12'-0".
+Batter:
+  name: Batter
+  datatype: Real
+  units: [ratio]
+  definition: Batter of the stem's sloped face, horizontal per 12 vertical as printed.
+BeamBars:
+  name: Beam bars
+  datatype: String
+  definition: Total longitudinal bars, or "NO BEAM. PLACE 2-#6 IN EACH FACE ALONG TOP OF WALL."
+BeamDepth:
+  name: Beam depth
+  datatype: String
+  units: [ft]
+  definition: '"B" dimension of the stiffening beam.'
+BeamWidth:
+  name: Beam width
+  datatype: String
+  units: [ft]
+  definition: '"A" dimension of the stiffening beam.'
+BearingService:
+  name: Bearing service
+  datatype: Real
+  units: [ksf]
+  definition: 'Ser (q''o, B''): net bearing stress and effective footing width, service limit.'
+BearingStrength:
+  name: Bearing strength
+  datatype: Real
+  units: [ksf]
+  definition: 'Str (q''o, B''): net bearing stress and effective footing width, strength limit.'
+BleederSpacing:
+  name: Bleeder spacing
+  datatype: Real
+  units: [ft]
+  definition: '"PIPE 2 Std DRAIN @ 20''-0" Max CENTERS ON LOW SIDE OF DECK".'
+BottomSlabThickness:
+  name: Bottom slab thickness
+  datatype: Real
+  units: [in]
+  definition: Thickness of the bottom slab (invert).
+BoxExpanded:
+  name: Box expanded
+  datatype: String
+  definition: >-
+    Standard box or expanded box (L1 or L2 greater than 2'-10"). For the expanded box D72B Table 1 gives
+    T = 12" for "L1 OR L2 > 2'-10"" (read off the sheet image), with reinforcement from Table C on D72G.
+BoxHeight:
+  name: Box height
+  datatype: Real
+  units: [ft]
+  definition: Clear height "H" of the box, the table column.
+BridgeType:
+  name: Bridge type
+  datatype: String
+  definition: 'Bridge type column of the "a" table: CIP/PS (cast-in-place prestressed) or all others.'
+CableDiameter:
+  name: Cable diameter
+  datatype: String
+  units: [in]
+  definition: >-
+    Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: "3/4" dia cable shown, 1/2"
+    dia cable is allowable for pipe downdrain diameters of 8" to 15". Use 1 1/2" dimension for 3/4" cable
+    and 1 1/4" dimension for 1/2" cable." Cable is "6 x 19 - IWRC (GALVANIZED)".
+CellCount:
+  name: Cell count
+  datatype: String
+  units: [EA]
+  definition: >-
+    Number of cells. D82: "For culverts with more than two cells, use dimensions and reinforcement for
+    the standard "double box culvert". Reduce spacing of "f" bars and "b" bars by 1/2"".
+ChannelDepth:
+  name: Channel depth
+  datatype: Real
+  units: [in]
+  definition: >-
+    "Precast polymer concrete drain sections are available in non-sloped channel uniform depth sections
+    4 1/4" to 12" or in 0.6 percent pre-sloped sections with graduated depths from 4 1/4" to 12"."
+ChannelWidth:
+  name: Channel width
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Channel width. Read off the RSP D98I image, Section C-C: channel "Var 4" TO 9"" wide at the grate,
+    frame "Var 5" TO 12 1/4"", "12 3/4" Max" overall; the "Var, 1'-4" TO 6'-7" Max" string is the length
+    of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. "Minimum channel width
+    must be equal or greater than maximum channel width of grated line drain section."
+ConcreteStrength:
+  name: Concrete strength
+  datatype: String
+  definition: Concrete compressive strength f'c of the wall table, ksi.
+ConduitDiameter:
+  name: Conduit diameter
+  datatype: Real
+  units: [in]
+  definition: >-
+    Nominal conduit size; the sheet covers conduit less than 4" (2" Max in railing and overhang, 3" Max
+    in box girder).
+ConnectionType:
+  name: Connection type
+  datatype: String
+  definition: >-
+    Alternative connection for pipe to metal flared end section: circular 12"-24" Type I or III, 30"-84"
+    Type II or III; pipe-arches 21"x15" thru 57"x38" Type II or III, 64"x43" thru 83"x57" Type III.
+CulvertSpan:
+  name: Culvert span
+  datatype: Real
+  units: [in]
+  definition: Diameter or span of the culvert the wall is built around.
+CurbOpeningLength:
+  name: Curb opening length
+  datatype: Real
+  units: [ft]
+  definition: Length of the inlet's curb opening, as the tables key it.
+CurbTypeInQuantities:
+  name: Curb type in quantities
+  datatype: String
+  definition: 'Table D: the curb type included in the tabulated quantities.'
+DeckConcretePlaced:
+  name: Deck concrete placed
+  datatype: String
+  definition: Season the deck concrete is placed, which selects the "a" column.
+DesignCapacity:
+  name: Design capacity
+  datatype: String
+  definition: The pile's design capacity class, as the sheet's DESIGN CAPACITY heading prints it.
+DesignDepth:
+  name: Design depth
+  datatype: Real
+  units: [ft]
+  definition: '"DESIGN DEPTH D", shown on the plans.'
+DesignHeight:
+  name: Design height
+  datatype: String
+  units: [ft]
+  definition: 'Design "H": the height the sheet''s table is entered with.'
+DesignWallHeight:
+  name: Design wall height
+  datatype: Real
+  units: [ft]
+  definition: Design "H" of the inlet wall, shown on the plans.
+DesignWidth:
+  name: Design width
+  datatype: Real
+  units: [ft]
+  definition: '"DESIGN WIDTH W", shown on the plans.'
+DiaphragmCount:
+  name: Diaphragm count
+  datatype: Integer
+  units: [EA]
+  definition: Number of diaphragms.
+DimensionB:
+  name: Dimension b
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Tabulated DIMENSION "B", ft-inch. Read off the sheet image: on both typical sections "B" is drawn
+    in the roof and the invert from the outside face of the exterior wall to the end of the "a" bars,
+    i.e. the length the "a" bars run into the span.
+DimensionBm:
+  name: Dimension bm
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Tabulated DIM "Bm", ft-inch. Read off the sheet image: drawn in the roof and invert from the centerline
+    of the RCB (the interior wall) to the end of the short "f" bars.
+DimensionM:
+  name: Dimension m
+  datatype: Real
+  units: [ft]
+  definition: '"M", shown on the plans.'
+DimensionN:
+  name: Dimension n
+  datatype: Real
+  units: [ft]
+  definition: '"N", shown on the plans.'
+DimensionW:
+  name: Dimension w
+  datatype: Real
+  units: [ft]
+  definition: '"W", shown on the plans.'
+DischargeCapacity:
+  name: Discharge capacity
+  datatype: String
+  definition: Required discharge capacity, cfs.
+DitchSection:
+  name: Ditch section
+  datatype: String
+  definition: Cross section of the slope ditch.
+DrainDiameter:
+  name: Drain diameter
+  datatype: Real
+  units: [in]
+  definition: Diameter of the pipe drain the riser connects to ("36" Min", "60" Max").
+DrainLocation:
+  name: Drain location
+  datatype: String
+  definition: Where the drain sits in the deck section, as the sheet labels it.
+EdgeType:
+  name: Edge type
+  datatype: String
+  definition: Approach slab edge detail on B9-5.
+EffectiveFootingWidthExtremeI:
+  name: Effective footing width extreme i
+  datatype: Real
+  units: [ft]
+  definition: B' at the extreme event limit state I (Ext I row).
+EffectiveFootingWidthExtremeII:
+  name: Effective footing width extreme ii
+  datatype: Real
+  units: [ft]
+  definition: B' at the extreme event limit state II (Ext II row, collision load CT).
+EffectiveFootingWidthService:
+  name: Effective footing width service
+  datatype: Real
+  units: [ft]
+  definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+EffectiveFootingWidthStrength:
+  name: Effective footing width strength
+  datatype: Real
+  units: [ft]
+  definition: B' at the strength limit state I (Str row).
+ElementSlope:
+  name: Element slope
+  datatype: String
+  units: [ratio]
+  definition: 'The ELEMENT SLOPE row of the WARPED WINGWALLS table: 1/4:1, 3/4:1 or 1 1/4:1 as printed.'
+EllipticalCageSteelArea:
+  name: Elliptical cage steel area
+  datatype: String
+  definition: Ase, elliptical single cage reinforcement, square inches per LF.
+EmbedmentE:
+  name: Embedment e
+  datatype: String
+  units: [ft]
+  definition: '"E" dimension (anchor bar embedment) for the tension column.'
+EndSectionDimensions:
+  name: End section dimensions
+  datatype: Real
+  units: [ft]
+  definition: The end section's tabulated dimensions, as printed.
+EndSectionThickness:
+  name: End section thickness
+  datatype: Real
+  units: [in]
+  definition: Metal thickness (0.064", 0.079", 0.109"; 3-piece bodies 0.109" sides, 0.138" center).
+EndSlope:
+  name: End slope
+  datatype: Real
+  units: [ratio]
+  definition: End "Slope", shown on the plans.
+EndTreatment:
+  name: End treatment
+  datatype: String
+  definition: The end bevel alternative.
+FabricHeight:
+  name: Fabric height
+  datatype: String
+  units: [ft]
+  definition: Width of the chain link fabric as installed.
+FillSlope:
+  name: Fill slope
+  datatype: Real
+  units: [ratio]
+  definition: Fill slope the flume is laid on ("2:1 OR FLATTER FILL SLOPE").
+FlareAngle:
+  name: Flare angle
+  datatype: Real
+  units: [deg]
+  definition: Angle of flare of a wingwall.
+FlowRate:
+  name: Flow rate
+  datatype: String
+  definition: Design flow rate, cfs.
+FootingDepth:
+  name: Footing depth
+  datatype: Real
+  units: [ft]
+  definition: '"D": trench footing depth from the TRENCH FOOTING table.'
+FootingThickness:
+  name: Footing thickness
+  datatype: String
+  units: [ft]
+  definition: 'F: footing thickness.'
+FootingWidth:
+  name: Footing width
+  datatype: Real
+  units: [ft]
+  definition: 'W: overall footing width, toe edge to heel edge.'
+FrontFaceReinforcement:
+  name: Front face reinforcement
+  datatype: String
+  definition: >-
+    Front face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12,
+    #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12
+    at every "H".
+GabionSize:
+  name: Gabion size
+  datatype: String
+  definition: >-
+    Standard gabion size letter code. STANDARD GABION SIZES, read off the sheet image (length x width
+    x height, diaphragms, CY): A 6'-0" x 3'-0" x 3'-0", 1, 2.0; B 9'-0" x 3'-0" x 3'-0", 2, 3.0; C 12'-0"
+    x 3'-0" x 3'-0", 3, 4.0; D 6'-0" x 3'-0" x 1'-6", 1, 1.0; E 9'-0" x 3'-0" x 1'-6", 2, 1.5; F 12'-0"
+    x 3'-0" x 1'-6", 3, 2.0; G 6'-0" x 3'-0" x 1'-0", 1, 0.66; H 9'-0" x 3'-0" x 1'-0", 2, 1.0; I 12'-0"
+    x 3'-0" x 1'-0", 3, 1.33.
+GateWidth:
+  name: Gate width
+  datatype: String
+  units: [ft]
+  definition: Gate width.
+GrateCount:
+  name: Grate count
+  datatype: Integer
+  units: [EA]
+  definition: '"W=2''-11 7/8" for one grate. Add 3''-5 5/8" for additional grates in tandem."'
+GrateDesignation:
+  name: Grate designation
+  datatype: String
+  definition: Grate designation as the grate sheets print it.
+GrateSlotHeight:
+  name: Grate slot height
+  datatype: String
+  units: [in]
+  definition: Grate slot height (2 1/2" or 6" grate).
+GrateType:
+  name: Grate type
+  datatype: String
+  definition: The grate type an inlet or frame takes (Standard Plans D77A, D77B).
+GrossBearingStressExtremeI:
+  name: Gross bearing stress extreme i
+  datatype: Real
+  units: [ksf]
+  definition: qo at the extreme event limit state I.
+GrossBearingStressExtremeII:
+  name: Gross bearing stress extreme ii
+  datatype: Real
+  units: [ksf]
+  definition: qo at the extreme event limit state II.
+GrossBearingStressStrength:
+  name: Gross bearing stress strength
+  datatype: Real
+  units: [ksf]
+  definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+GrossVolume:
+  name: Gross volume
+  datatype: Real
+  units: [CY]
+  definition: Concrete or fill volume of one unit, as tabulated.
+GrossVolumePerAddedHeight:
+  name: Gross volume per added height
+  datatype: Real
+  units: [CY/LF]
+  definition: Table A "additional concrete per foot" of height above the tabulated base height.
+GrossVolumePerLength:
+  name: Gross volume per length
+  datatype: Real
+  units: [CF/LF, CY/LF]
+  definition: Concrete volume per foot of length, as tabulated.
+GroundCase:
+  name: Ground case
+  datatype: String
+  definition: >-
+    Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+    ground on the opposite side.
+HaunchDimension:
+  name: Haunch dimension
+  datatype: Real
+  units: [in]
+  definition: >-
+    "H1 minimum shall equal the wall thickness. H1 maximum shall be 8" for spans through 8' and 14" for
+    spans over 8'."
+HeadwallShape:
+  name: Headwall shape
+  datatype: String
+  definition: Straight or "L" headwall.
+HeadwallType:
+  name: Headwall type
+  datatype: String
+  definition: Type letter.
+HeelStirrupCount:
+  name: Heel stirrup count
+  datatype: Integer
+  units: [EA]
+  definition: '"No. of Heel Stirrups" as tabulated.'
+HeelWidth:
+  name: Heel width
+  datatype: Real
+  units: [ft]
+  definition: 'B: heel width, from the stem''s front face to the footing''s heel edge.'
+IBarCount:
+  name: Ibar count
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    "i" bars for earth covers up to and including 10'-0", NUMBER by span; over 10'-0" use #4 @ 12 max.
+InletConnectionDepth:
+  name: Inlet connection depth
+  datatype: Real
+  units: [ft]
+  definition: >-
+    "d" of the cast-in-place inlet connection, which sets concrete backfill thickness and "a" bars where
+    "d" exceeds 3'-0".
+InletHeight:
+  name: Inlet height
+  datatype: Real
+  units: [ft]
+  definition: Inlet height "H", as the inlet sheet defines it.
+InletPipeDiameter:
+  name: Inlet pipe diameter
+  datatype: Real
+  units: [ft]
+  definition: D1, "limited to 12' maximum diameter".
+InnerCageSteelArea:
+  name: Inner cage steel area
+  datatype: String
+  definition: Asi, inner cage (or single circular cage) reinforcement, square inches per LF.
+InsideDiameter:
+  name: Inside diameter
+  datatype: Real
+  units: [in]
+  definition: Pipe inside diameter "ID", the table row.
+InsideLength:
+  name: Inside length
+  datatype: Real
+  units: [ft]
+  definition: Inside length of the device.
+InspectionTubes:
+  name: Inspection tubes
+  datatype: String
+  definition: Whether the pile is built with or without inspection tubes.
+InstallationMethod:
+  name: Installation method
+  datatype: String
+  definition: Method of excavation, backfill and bedding, or installation type.
+InstallationType:
+  name: Installation type
+  datatype: String
+  definition: How the line is carried, as the sheet's installation views label it.
+InteriorHeight:
+  name: Interior height
+  datatype: Real
+  units: [ft]
+  definition: >-
+    "Hb is equal to the largest inside height dimension between the top and bottom slabs", tabulated against
+    span. Read off the D91B image: HEIGHT Hb is 5'-6" for spans 4' and 5', and equals the span for spans
+    6' to 12'.
+InteriorSpan:
+  name: Interior span
+  datatype: Real
+  units: [in]
+  definition: >-
+    Interior spans "A" and "B" of an expanded box, set by the pipe penetration (diameter + 3" min, 90"
+    max).
+IntermediateScreenedPipeCount:
+  name: Intermediate screened pipe count
+  datatype: Integer
+  units: [EA]
+  definition: Number of intermediate screened pipes.
+InvertType:
+  name: Invert type
+  datatype: String
+  definition: >-
+    Invert alternative. Single cell: sloped unless trapezoidal, flat or V invert is designated; multiple
+    cell: vee unless flat invert is specified (D82).
+JointOpeningWidth:
+  name: Joint opening width
+  datatype: Real
+  units: [in]
+  definition: '"a": the joint opening required, from the DIMENSIONS "a" OF JOINT REQUIRED table.'
+LateralSkew:
+  name: Lateral skew
+  datatype: Real
+  units: [deg]
+  definition: '"Maximum skew for lateral pipe B is 45 degrees."'
+LinearRadialType:
+  name: Linear radial type
+  datatype: String
+  definition: High velocity type, by number of intermediate screened pipes.
+LoadingCase:
+  name: Loading case
+  datatype: String
+  definition: The design loading case the sheet's table is read for.
+MarkerLegend:
+  name: Marker legend
+  datatype: String
+  definition: >-
+    The legend and graphic printed on the marker (receiving water body and aquatic creature graphic).
+MaxEarthCover:
+  name: Max earth cover
+  datatype: Real
+  units: [ft]
+  definition: The maximum earth cover column of the sheet's table.
+MaxWallHeight:
+  name: Max wall height
+  datatype: String
+  units: [ft]
+  definition: Maximum wall height "H", the row of the sheet's table.
+MaxWingwallLength:
+  name: Max wingwall length
+  datatype: Real
+  units: [ft]
+  definition: Maximum "L", the column of the stiffening beam table.
+MaximumFillHeight:
+  name: Maximum fill height
+  datatype: Real
+  units: [ft]
+  definition: MAXIMUM HEIGHT OF FILL for the span and plate thickness.
+MaximumTensileTestForce:
+  name: Maximum tensile test force
+  datatype: String
+  definition: Maximum tensile test force per pile, as printed (kips).
+MovementRange:
+  name: Movement range
+  datatype: String
+  units: [in]
+  definition: MR, movement range of the joint, shown on other plan sheets.
+NetBearingStressService:
+  name: Net bearing stress service
+  datatype: Real
+  units: [ksf]
+  definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+NominalDiameter:
+  name: Nominal diameter
+  datatype: String
+  units: [in]
+  definition: Nominal diameter of the pipe.
+OuterCageSteelArea:
+  name: Outer cage steel area
+  datatype: String
+  definition: Aso, outer cage reinforcement, square inches per LF.
+OutletDiameter:
+  name: Outlet diameter
+  datatype: Real
+  units: [in]
+  definition: '"4" OUTLET, 2" OR 3" IF NOTED".'
+OutletPipeDiameter:
+  name: Outlet pipe diameter
+  datatype: Real
+  units: [ft]
+  definition: D2, "limited to 12' maximum diameter".
+PileAlternative:
+  name: Pile alternative
+  datatype: String
+  definition: The pile alternative the Contractor builds, by the sheet's letter.
+PileDiameter:
+  name: Pile diameter
+  datatype: Real
+  units: [in]
+  definition: Nominal pile diameter.
+PileLength:
+  name: Pile length
+  datatype: Real
+  units: [ft]
+  definition: '"L": pile length from the pile data table.'
+PileReinforcement:
+  name: Pile reinforcement
+  datatype: String
+  definition: Pile longitudinal reinforcement from the pile data table.
+PileSpacing:
+  name: Pile spacing
+  datatype: Real
+  units: [ft]
+  definition: '"S": pile spacing from the pile data table (maximum; may be reduced).'
+PileType:
+  name: Pile type
+  datatype: String
+  definition: The pile type the load test pile and anchor piles are built as.
+PipeDiameter:
+  name: Pipe diameter
+  datatype: Real
+  units: [in]
+  definition: Diameter of the pipe, the row the sheet's table is read on.
+PipeOpeningSize:
+  name: Pipe opening size
+  datatype: Real
+  units: [in]
+  definition: Inlet and outlet pipe openings, 30" max, "shown on the Drainage Plans".
+PipeWallThickness:
+  name: Pipe wall thickness
+  datatype: Real
+  units: [in]
+  definition: Thickness of the pipe wall.
+PlateThickness:
+  name: Plate thickness
+  datatype: Real
+  units: [in]
+  definition: Specified steel plate thickness (includes galvanization).
+PostSpacing:
+  name: Post spacing
+  datatype: Real
+  units: [ft]
+  definition: Post spacing, centre to centre, within the sheet's limits.
+RailHeight:
+  name: Rail height
+  datatype: String
+  units: [ft]
+  definition: Height of the top of rail above the walking or deck surface.
+RearFaceReinforcement:
+  name: Rear face reinforcement
+  datatype: String
+  definition: >-
+    Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
+    at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
+    #6@7, #6@6, #7@6.
+RequiredNominalTensionResistance:
+  name: Required nominal tension resistance
+  datatype: String
+  definition: >-
+    The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
+    the Pile Data Table on the project plans.
+Rise:
+  name: Rise
+  datatype: String
+  units: [ft]
+  definition: >-
+    Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).
+RiserDiameter:
+  name: Riser diameter
+  datatype: Real
+  units: [in]
+  definition: Nominal diameter of the riser.
+RiserHeight:
+  name: Riser height
+  datatype: Real
+  units: [ft]
+  definition: Riser height "H", shown on the plans.
+RiserType:
+  name: Riser type
+  datatype: String
+  definition: Riser form.
+RoadwayPavement:
+  name: Roadway pavement
+  datatype: String
+  definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+ScreenLength:
+  name: Screen length
+  datatype: String
+  units: [ft]
+  definition: >-
+    Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+    image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
+ScreenMaterial:
+  name: Screen material
+  datatype: String
+  definition: >-
+    Inclined screen material: wedge-wire (D139F1/F2) or pultruded FRP (D139G1/G2); paid by separate items.
+ScreenedPipeLength:
+  name: Screened pipe length
+  datatype: Real
+  units: [ft]
+  definition: Total screened pipe length "T_S".
+SideOpeningCount:
+  name: Side opening count
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    "More than one side opening may be required. Location and number as ordered by the Engineer."
+Skew:
+  name: Skew
+  datatype: String
+  units: [deg]
+  definition: Skew angle of the joint, slab or drain layout.
+SkewArrangement:
+  name: Skew arrangement
+  datatype: String
+  definition: Plan arrangement of the drain assembly by skew, as the sheet labels it.
+SlabLength:
+  name: Slab length
+  datatype: String
+  units: [ft]
+  definition: Approach slab length along the roadway, to the transverse joint.
+SlopeLength:
+  name: Slope length
+  datatype: Real
+  units: [ft]
+  definition: Length down the slope, shown on the plans.
+SoilFrictionAngle:
+  name: Soil friction angle
+  datatype: Real
+  units: [deg]
+  definition: Soil friction angle (phi) column the footing or pile table is entered with.
+SoilPressure:
+  name: Soil pressure
+  datatype: Real
+  units: [ksf]
+  definition: Soil pressure under the structure, as tabulated, ksf.
+SoilPressureService:
+  name: Soil pressure service
+  datatype: Real
+  units: [ksf]
+  definition: Soil pressure at the service limit state, as tabulated, ksf.
+SoilPressureStrength:
+  name: Soil pressure strength
+  datatype: Real
+  units: [ksf]
+  definition: Soil pressure at the strength limit state, as tabulated, ksf.
+SpacingS:
+  name: Spacing s
+  datatype: Real
+  units: [in]
+  definition: >-
+    SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+    vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+    "@ "S"".
+Span:
+  name: Span
+  datatype: String
+  units: [ft]
+  definition: Clear span, as the sheet's table keys it.
+StemThickness:
+  name: Stem thickness
+  datatype: Real
+  units: [ft]
+  definition: 'T: stem or wall thickness.'
+StirrupsZone1:
+  name: Stirrups zone1
+  datatype: String
+  definition: Zone 1 s bars (stirrups) as tabulated.
+StirrupsZone2:
+  name: Stirrups zone2
+  datatype: String
+  definition: Zone 2 s bars (stirrups) as tabulated.
+SupportSpacing:
+  name: Support spacing
+  datatype: String
+  units: [ft]
+  definition: >-
+    Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
+    image); box girder cradles "@ 10'-0" CENTERS".
+TaperDimensions:
+  name: Taper dimensions
+  datatype: Real
+  units: [ft]
+  definition: Dimensions A, B, C, D, E, F, G as tabulated.
+TerminalType:
+  name: Terminal type
+  datatype: String
+  definition: Cable anchor terminal.
+Thickness:
+  name: Thickness
+  datatype: String
+  units: [ft]
+  definition: Thickness of the slab or layer, as the sheet gives it.
+ThicknessAtCulvert:
+  name: Thickness at culvert
+  datatype: Real
+  units: [in]
+  definition: >-
+    "D" at culvert. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8 1/2", 10",
+    11 1/2", 1'-1 1/2" (read off the sheet image).
+ThicknessAtCutoffWall:
+  name: Thickness at cutoff wall
+  datatype: Real
+  units: [in]
+  definition: >-
+    "D" at cutoff wall. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8", 8
+    1/2", 10", 11 1/2" (read off the sheet image).
+ToeStirrupCount:
+  name: Toe stirrup count
+  datatype: Integer
+  units: [EA]
+  definition: '"No. of Toe Stirrups" as tabulated.'
+ToeWidth:
+  name: Toe width
+  datatype: Real
+  units: [ft]
+  definition: 'C: toe width, from the footing''s toe edge to the stem''s front face.'
+TopElevation:
+  name: Top elevation
+  datatype: Real
+  units: [ft]
+  definition: Elevation of the top of the wall (Elev "a"), shown on the plans.
+TopSlabThickness:
+  name: Top slab thickness
+  datatype: Real
+  units: [in]
+  definition: Thickness of the top slab (roof).
+UnderdrainLocation:
+  name: Underdrain location
+  datatype: String
+  definition: Location of the underdrain.
+Variant:
+  name: Variant
+  datatype: String
+  definition: Variant of the type, as the sheet names it.
+WallDesignation:
+  name: Wall designation
+  datatype: String
+  definition: >-
+    The wall table the pipe is designed in, each with its f'c as printed (read off the sheet images):
+    D79 WALL A 6 ksi, WALL B 5 ksi, WALL X 6 ksi, WALL AA 7 ksi, WALL BB 6 ksi for 24" to 54" ID and 7
+    ksi for 60" to 96"; D79A WALL B 6 ksi, WALL C 5 ksi, WALL X 6 ksi, WALL BB 6 ksi for 24" to 84" and
+    7 ksi for 90" to 120", WALL CC 6 ksi for 24" to 42" and 7 ksi for 48" to 96".
+WallHeight:
+  name: Wall height
+  datatype: String
+  units: [ft]
+  definition: Wall height "H" the sheet's tables are entered with.
+WallOpening:
+  name: Wall opening
+  datatype: String
+  units: [ft]
+  definition: Clear wall opening for the gate.
+WallReinforcement:
+  name: Wall reinforcement
+  datatype: String
+  definition: The wall bars of the sheet's table, as printed.
+WallThickness:
+  name: Wall thickness
+  datatype: Real
+  units: [in]
+  definition: Wall thickness, as tabulated.
+Weight:
+  name: Weight
+  datatype: Real
+  units: [LB]
+  definition: Weight of one unit, as tabulated, LB.
+WeightPerAddedHeight:
+  name: Weight per added height
+  datatype: Real
+  units: [LB/LF]
+  definition: Table B "additional reinforcement per foot" of height.
+WeightPerLength:
+  name: Weight per length
+  datatype: Real
+  units: [LB/LF]
+  definition: Reinforcement weight per foot of length, as tabulated.
+WeldedWireFabricArea:
+  name: Welded wire fabric area
+  datatype: String
+  definition: Minimum welded wire fabric "a" to "f", square inches per foot.
+WingwallHeight:
+  name: Wingwall height
+  datatype: Real
+  units: [ft]
+  definition: Wingwall height "H", the column of the sheet's table.
+WingwallLength:
+  name: Wingwall length
+  datatype: Real
+  units: [ft]
+  definition: Wingwall length "L", shown on the plans.
+WingwallType:
+  name: Wingwall type
+  datatype: String
+  definition: Wingwall type letter.
