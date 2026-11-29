@@ -142,6 +142,14 @@
    "build"
   ]
  },
+ "applies|pset|BIMForge_Terrain|IfcGeographicElement": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|BidSheet_Activity|IfcTask": {
   "IFC4": [
    "estimate-model"
@@ -202,14 +210,6 @@
    "estimate-model",
    "schedule + cost5d",
    "schedule --returned"
-  ]
- },
- "applies|pset|Pset_BimforgeTerrain|IfcGeographicElement": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
   ]
  },
  "applies|pset|Pset_FootingCommon|IfcFooting": {
@@ -2333,6 +2333,174 @@
    "build"
   ]
  },
+ "pset|BIMForge_Terrain": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|AcquisitionEnd": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|AcquisitionStart": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|AppliedVerticalShift": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|CarveStatus": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|Carved": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|License": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|MeshSpacing": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|MeshSpacingUnit": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|PlaneElevation": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|PlaneSlopeE": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|PlaneSlopeN": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|QualityLevel": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|Source": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SourceCRS": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SourceProject": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SourceService": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SourceVerticalDatum": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SourceWorkUnit": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SurveyGrade": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|VerticalShiftSource": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BidSheet_Activity": {
   "IFC4": [
    "estimate-model"
@@ -2685,174 +2853,6 @@
   "IFC4X3": [
    "schedule + cost5d",
    "schedule --returned"
-  ]
- },
- "pset|Pset_BimforgeTerrain": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|AcquisitionEnd": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|AcquisitionStart": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|AppliedVerticalShift": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|CarveStatus": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|Carved": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|License": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|MeshSpacing": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|MeshSpacingUnit": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|PlaneElevation": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|PlaneSlopeE": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|PlaneSlopeN": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|QualityLevel": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|Source": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|SourceCRS": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|SourceProject": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|SourceService": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|SourceVerticalDatum": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|SourceWorkUnit": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|SurveyGrade": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "pset|Pset_BimforgeTerrain|VerticalShiftSource": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
   ]
  },
  "pset|Pset_FootingCommon": {

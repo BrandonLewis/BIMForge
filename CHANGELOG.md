@@ -4,6 +4,34 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For readers of the terrain set:** the terrain's provenance
+set is renamed `Pset_BimforgeTerrain` -> `BIMForge_Terrain`, same
+properties; a reader of the old name must read the new one.
+
+### Added
+
+- **A curve whose length is not radius x delta is named at build.** Plans
+  print curve lengths rounded, so a spec typed from them ends each curve
+  (by its delta) up to a millimetre or so from where IFC ends it (by its
+  length): the build prints `warning: alignment ML: curve 1 at 16+00.00 has
+  length 349.07 ft, but R 1000 x delta 20 deg is 349.06585 ft: ...` for
+  each such curve over 0.01 mm (ALS016's tolerance), and builds on.
+  `Alignment.curve_length_notes`.
+
+### Changed
+
+- **The terrain's own set leaves the `Pset_` prefix (C.14, PSE001).**
+  `Pset_BimforgeTerrain` is now `BIMForge_Terrain`, beside
+  `BIMForge_Dimensions`, `BIMForge_Route` and `BIMForge_Model`:
+  buildingSMART keeps `Pset_` for its standard sets. Nothing in BIMForge
+  read the old name.
+- **The examples' curves are their radius times their delta (C.14,
+  ALS016).** The bridge example's curves are 418.87902 and 174.53293 ft
+  (were 418.88 and 174.53) and the road corridor's 349.06585 ft (349.07),
+  so each ends in IFC (length / radius) where the next segment starts; the
+  road's EC and end move 0.004 ft back, to 19+49.06585 and 25+49.06585,
+  its profiles with them. ALS016 and PSE001 leave `scripts/bsi_baseline.yaml`.
+
 ### Fixed
 
 - A wall table's `batter: 0.0` (or any numeric zero) reads as no batter; a
