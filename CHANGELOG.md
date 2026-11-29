@@ -4,7 +4,7 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
-Quantities in buildingSMART's standard quantity sets (M.17, #<PR>). This release is the overlap: the old generic sets are still written beside the new ones, so readers can move first.
+Quantities in buildingSMART's standard quantity sets (M.17, #139). This release is the overlap: the old generic sets are still written beside the new ones, so readers can move first.
 
 **For every reader: `Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` are deprecated.** 0.1.135 writes them as before; 0.1.136 drops them, and buildingSMART's QTY001 leaves `scripts/bsi_baseline.yaml` with them (C.14). Read each element's standard set for its class (`Qto_WallBaseQuantities`, `Qto_FootingBaseQuantities`, ...) and `BIMForge_BaseQuantities` instead. The table at the end of this section, and `bimforge/bim/contract/qto_moves.json` per schema and class, say where each old quantity is now. Until 0.1.136 each quantity is stated twice per element. A reader that reads one named quantity from one set, or set by set, sees no change. A reader that adds up every quantity across all of an element's sets counts each one twice. If a reader reports that, the fallback is to make the old set opt-in (a `--legacy-qto` flag, not built) instead. A `dxf2bim` slab or wall never had an old set, so some of its quantities move now (see Changed).
 
