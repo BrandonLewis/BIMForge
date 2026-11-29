@@ -3,7 +3,8 @@
 A wall, headwall or barrier beside a road is the road's (IfcRoad, its
 ROADSIDE part); a culvert is a bridge (IfcBridge CULVERT); a barrier or
 railing mounted on a bridge deck is the bridge's surface structure; an
-approach slab is the bridge's, in its abutment. Every
+approach slab is the bridge's, in its abutment. A structure that serves
+neither (a spillway) is a plain IfcFacility. Every
 element is contained in the facility or one of its parts, and the ground,
 when there is one, in the site.
 """
@@ -34,6 +35,7 @@ FACILITIES = {
     "concrete-barrier-842": ("IfcBridge", None, {"SURFACESTRUCTURE"}),
     "tubular-handrail": ("IfcBridge", None, {"SURFACESTRUCTURE"}),
     "demo-box": ("IfcFacility", None, set()),
+    "spillway": ("IfcFacility", None, set()),
     "road-corridor": ("IfcRoad", None,
                       {"ROADSEGMENT", "CARRIAGEWAY", "SHOULDER"}),
 }
