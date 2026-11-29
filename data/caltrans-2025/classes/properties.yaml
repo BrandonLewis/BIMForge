@@ -281,9 +281,10 @@ RequiredNominalTensionResistance:
     the Pile Data Table on the project plans.
 Rise:
   name: Rise
-  datatype: Real
+  datatype: String
   units: [ft]
-  definition: Rise of the undercrossing, from the LAYOUT DATA table.
+  definition: >-
+    Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).
 RoadwayPavement:
   name: Roadway pavement
   datatype: String
@@ -316,10 +317,13 @@ SpacingS:
   name: Spacing s
   datatype: Real
   units: [in]
-  definition: The value in the table's "S" row, as printed.
+  definition: >-
+    SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+    vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+    "@ "S"".
 Span:
   name: Span
-  datatype: Real
+  datatype: String
   units: [ft]
   definition: Clear span, as the sheet's table keys it.
 StemThickness:
@@ -337,9 +341,11 @@ StirrupsZone2:
   definition: Zone 2 s bars (stirrups) as tabulated.
 SupportSpacing:
   name: Support spacing
-  datatype: Real
+  datatype: String
   units: [ft]
-  definition: Spacing of conduit cradles, hangers or straps (Table A).
+  definition: >-
+    Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
+    image); box girder cradles "@ 10'-0" CENTERS".
 Thickness:
   name: Thickness
   datatype: String

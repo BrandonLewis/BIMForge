@@ -536,7 +536,7 @@
           "PropertyCode": "EmbedmentE",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"E\" dimension (anchor bar embedment) for the tension column. Tabulated by the sheet for the selected type.",
+          "Description": "\"E\" dimension (anchor bar embedment) for the tension column: 1'-8\" for 75 kips OR LESS, 2'-8\" for GREATER THAN 75 kips. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1-8",
@@ -1575,7 +1575,7 @@
           "PropertyCode": "SpacingS",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "The value in the table's \"S\" row, as printed. Tabulated by the sheet for the selected type."
+          "Description": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsA",
@@ -2054,7 +2054,7 @@
           "PropertyCode": "SpacingS",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "The value in the table's \"S\" row, as printed. Tabulated by the sheet for the selected type."
+          "Description": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\". Note 5: toe and heel stirrups are spaced \"with alternating transverse reinforcement at 2 x \"S\"\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsA",
@@ -2498,7 +2498,7 @@
           "PropertyCode": "SpacingS",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "The value in the table's \"S\" row, as printed. Tabulated by the sheet for the selected type."
+          "Description": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\". Note 5: toe and heel stirrups are spaced \"with alternating transverse reinforcement at 2 x \"S\"\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsA",
@@ -4331,7 +4331,7 @@
       "Code": "b3-7a-retaining-wall-type-6a-case-1",
       "Name": "Retaining wall Type 6A (Case 1)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the lead's reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe: on TYPE 6A WALL the 8\" dimension runs from the stem's back (retained-side) face to the heel edge, read off the sheet image), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -4602,7 +4602,7 @@
       "Code": "b3-7a-retaining-wall-type-6b-case-1",
       "Name": "Retaining wall Type 6B (Case 1)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the lead's reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel: on TYPE 6B WALL the 8\" dimension runs from the toe edge to the stem's front (exposed) face, read off the sheet image), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -4880,7 +4880,7 @@
       "Code": "b3-7b-retaining-wall-type-6a-case-2",
       "Name": "Retaining wall Type 6A (Case 2)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe: on TYPE 6A WALL the 8\" dimension runs from the stem's back (retained-side) face to the heel edge, read off the sheet image), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -5172,7 +5172,7 @@
       "Code": "b3-7b-retaining-wall-type-6b-case-2",
       "Name": "Retaining wall Type 6B (Case 2)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel: on TYPE 6B WALL the 8\" dimension runs from the toe edge to the stem's front (exposed) face, read off the sheet image), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -6570,7 +6570,7 @@
           "PropertyCode": "Thickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Slab thickness. Tabulated by the sheet for the selected type.",
+          "Description": "Slab thickness, 1'-3\" (read off the sheet image, SECTION A-A). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1-3",
@@ -6928,7 +6928,7 @@
           "PropertyCode": "Thickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Slab thickness. Tabulated by the sheet for the selected type.",
+          "Description": "Slab thickness, 1'-0\" (read off the sheet image, SECTION A-A). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1-0",
@@ -7442,7 +7442,7 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type."
+          "Description": "Height of the barrier above bridge deck or FG. SECTION A-A (read off the sheet image) prints no single overall height: top of parapet 2'-8\" above the top of curb at the sidewalk edge, then a small \"Var\" step, then the curb face 8\" above the BRIDGE DECK OR FG; the parapet is \"1'-2\"\" over \"Var SEE NOTE 2\" (\"Dimensions will vary with cross slope and if applicable, overlay thickness\"). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -7776,7 +7776,7 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type.",
+          "Description": "Height of the barrier above FG on the wall. Read off B11-82 (RSP): SECTION A-A, drawn on a wingwall with WALL Reinf, prints 3'-6\" from top of barrier to FG; the TYPE 842A section adds no other height, and \"Type 842A and Type 842B are similar to Type 842 except as noted.\" Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "3-6",
@@ -7844,7 +7844,7 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type.",
+          "Description": "Height of the barrier above FG. The TYPE 842B section on B11-82 (RSP) prints no height (it dimensions the trench footing: 1'-11\" wide, 2'-6\" Min deep, 3'-0\" Min to a 2:1 or flatter slope); \"Type 842A and Type 842B are similar to Type 842 except as noted\", so 3'-6\" as Type 842 (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "3-6",
@@ -7919,7 +7919,13 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type."
+          "Description": "Height of the concrete barrier above bridge deck or FG, read off the TYPICAL SECTION image: 1'-0\" upper beam + 1'-0\" + 1'-0\"* = 3'-0\" (\"* Dimension must be 1'-0\" above top of Bridge Deck or FG (including overlay). Increase lower beam (curb) height by 2\" Max to match overlay depth.\"); the tubular bicycle railing sits above it. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3-0",
+              "Value": "3-0"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -7988,7 +7994,13 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type."
+          "Description": "Height of the concrete barrier above FG on the wall: the TYPE 85A section on B11-83A prints 3'-0\" from top of barrier to FG (read off the sheet image); FG 6\" Min above the wall joint. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3-0",
+              "Value": "3-0"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -8057,7 +8069,13 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type."
+          "Description": "Height of the concrete barrier above FG. The TYPE 85B section on B11-83A prints no height (trench footing 2'-6\" Min deep, 3'-0\" Min to a 2:1 or flatter slope); B11-83A Note 2, \"For details not shown, see Standard Plans B11-83 and B11-84\", gives the TYPICAL SECTION's 3'-0\" (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3-0",
+              "Value": "3-0"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -8609,7 +8627,7 @@
           "PropertyCode": "RailHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Top of rail above top of deck or finish grade, as for the non-sidewalk rail. Tabulated by the sheet for the selected type.",
+          "Description": "Top of the pedestrian hand railing (HSS3x2x3/16) above the TOP OF SIDEWALK, 3'-6\" (6\" + 10\" + 10\" + 10\" + 6\"), read off the B11-205 TYPICAL SECTION image. Measured from the sidewalk, not from the deck as on ST-75. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "3-6",
@@ -8684,7 +8702,7 @@
           "PropertyCode": "RailHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Top of rail above top of deck or finish grade, as for the non-sidewalk rail. Tabulated by the sheet for the selected type.",
+          "Description": "Top of the pedestrian hand railing (HSS3x2x3/16) above the TOP OF SIDEWALK, 4'-0\" (1'-0\" + 10\" + 10\" + 10\" + 6\"), read off the B11-215 TYPICAL SECTION image. Measured from the sidewalk, not from the deck as on ST-76. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "4-0",
@@ -8758,14 +8776,154 @@
           "PropertyCode": "Span",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Span of the structural steel plate undercrossing, from the LAYOUT DATA table. Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "Span of the structural steel plate undercrossing, the row of the LAYOUT DATA / MAXIMUM HEIGHT OF FILL table (read off the sheet image). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "12-2",
+              "Value": "12-2"
+            },
+            {
+              "Code": "12-11",
+              "Value": "12-11"
+            },
+            {
+              "Code": "13-2",
+              "Value": "13-2"
+            },
+            {
+              "Code": "13-10",
+              "Value": "13-10"
+            },
+            {
+              "Code": "14-1",
+              "Value": "14-1"
+            },
+            {
+              "Code": "14-6",
+              "Value": "14-6"
+            },
+            {
+              "Code": "14-10",
+              "Value": "14-10"
+            },
+            {
+              "Code": "15-6",
+              "Value": "15-6"
+            },
+            {
+              "Code": "15-9",
+              "Value": "15-9"
+            },
+            {
+              "Code": "16-4",
+              "Value": "16-4"
+            },
+            {
+              "Code": "16-5",
+              "Value": "16-5"
+            },
+            {
+              "Code": "16-9",
+              "Value": "16-9"
+            },
+            {
+              "Code": "17-3",
+              "Value": "17-3"
+            },
+            {
+              "Code": "18-4",
+              "Value": "18-4"
+            },
+            {
+              "Code": "19-2",
+              "Value": "19-2"
+            },
+            {
+              "Code": "19-6",
+              "Value": "19-6"
+            },
+            {
+              "Code": "20-4",
+              "Value": "20-4"
+            }
+          ]
         },
         {
           "Code": "Rise",
           "PropertyCode": "Rise",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Rise of the undercrossing, from the LAYOUT DATA table. Tabulated by the sheet for the selected type."
+          "Description": "Rise of the undercrossing, paired with the span on the same table row (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "11-0",
+              "Value": "11-0"
+            },
+            {
+              "Code": "11-3",
+              "Value": "11-3"
+            },
+            {
+              "Code": "11-11",
+              "Value": "11-11"
+            },
+            {
+              "Code": "12-3",
+              "Value": "12-3"
+            },
+            {
+              "Code": "12-10",
+              "Value": "12-10"
+            },
+            {
+              "Code": "13-6",
+              "Value": "13-6"
+            },
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            },
+            {
+              "Code": "14-4",
+              "Value": "14-4"
+            },
+            {
+              "Code": "15-1",
+              "Value": "15-1"
+            },
+            {
+              "Code": "15-5",
+              "Value": "15-5"
+            },
+            {
+              "Code": "16-1",
+              "Value": "16-1"
+            },
+            {
+              "Code": "16-3",
+              "Value": "16-3"
+            },
+            {
+              "Code": "17-0",
+              "Value": "17-0"
+            },
+            {
+              "Code": "16-11",
+              "Value": "16-11"
+            },
+            {
+              "Code": "17-2",
+              "Value": "17-2"
+            },
+            {
+              "Code": "17-7",
+              "Value": "17-7"
+            },
+            {
+              "Code": "17-10",
+              "Value": "17-10"
+            }
+          ]
         },
         {
           "Code": "PlateThickness",
@@ -8812,7 +8970,57 @@
           "PropertyCode": "SoilPressure",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Strength I soil pressure, Table A. Tabulated by the sheet for the selected type."
+          "Description": "Strength I soil pressure, Table A, by gage and span band (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6.0",
+              "Value": "6.0"
+            },
+            {
+              "Code": "10.0",
+              "Value": "10.0"
+            },
+            {
+              "Code": "12.0",
+              "Value": "12.0"
+            },
+            {
+              "Code": "17.0",
+              "Value": "17.0"
+            },
+            {
+              "Code": "20.0",
+              "Value": "20.0"
+            },
+            {
+              "Code": "22.0",
+              "Value": "22.0"
+            },
+            {
+              "Code": "4.9",
+              "Value": "4.9"
+            },
+            {
+              "Code": "8.1",
+              "Value": "8.1"
+            },
+            {
+              "Code": "9.7",
+              "Value": "9.7"
+            },
+            {
+              "Code": "13.7",
+              "Value": "13.7"
+            },
+            {
+              "Code": "16.2",
+              "Value": "16.2"
+            },
+            {
+              "Code": "17.8",
+              "Value": "17.8"
+            }
+          ]
         },
         {
           "Code": "EndTreatment",
@@ -8885,7 +9093,13 @@
           "PropertyCode": "SupportSpacing",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Spacing of conduit cradles, hangers or straps (Table A). Tabulated by the sheet for the selected type."
+          "Description": "Spacing of conduit hangers or straps from TABLE A, 10'-0\" for every conduit size (read off the sheet image); box girder cradles \"@ 10'-0\" CENTERS\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "10-0",
+              "Value": "10-0"
+            }
+          ]
         },
         {
           "Code": "InstallationType",
@@ -9271,7 +9485,7 @@
           "PropertyCode": "FootingThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "F: footing thickness. Tabulated by the sheet for the selected type.",
+          "Description": "F: footing thickness, 1'-0\" in both Case 1 and Case 2 (read off the SPREAD FOOTING SECTION image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1-0",
@@ -9624,7 +9838,7 @@
       "Code": "b15-3-sound-wall-pile-cap",
       "Name": "Sound wall pile cap",
       "ClassType": "Class",
-      "Definition": "The reinforced concrete pile cap under a masonry block sound wall, tied to the CIDH piles with pile reinforcement extensions.",
+      "Definition": "The reinforced concrete pile cap under a masonry block sound wall, tied to the CIDH piles with pile reinforcement extensions; 1'-9\" deep (\"1'-9\" PILE CAP\") by 1'-6\" wide (9\" each side of the pile centreline), read off the PILE CAP SECTION image.",
       "RelatedIfcEntityNamesList": [
         "IfcFooting",
         "IfcFootingPILE_CAP"
@@ -11308,8 +11522,8 @@
     {
       "Code": "Rise",
       "Name": "Rise",
-      "DataType": "Real",
-      "Definition": "Rise of the undercrossing, from the LAYOUT DATA table.",
+      "DataType": "String",
+      "Definition": "Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).",
       "Units": [
         "ft"
       ]
@@ -11366,7 +11580,7 @@
       "Code": "SpacingS",
       "Name": "Spacing s",
       "DataType": "Real",
-      "Definition": "The value in the table's \"S\" row, as printed.",
+      "Definition": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\".",
       "Units": [
         "in"
       ]
@@ -11374,7 +11588,7 @@
     {
       "Code": "Span",
       "Name": "Span",
-      "DataType": "Real",
+      "DataType": "String",
       "Definition": "Clear span, as the sheet's table keys it.",
       "Units": [
         "ft"
@@ -11404,8 +11618,8 @@
     {
       "Code": "SupportSpacing",
       "Name": "Support spacing",
-      "DataType": "Real",
-      "Definition": "Spacing of conduit cradles, hangers or straps (Table A).",
+      "DataType": "String",
+      "Definition": "Spacing of conduit hangers or straps from TABLE A, 10'-0\" for every conduit size (read off the sheet image); box girder cradles \"@ 10'-0\" CENTERS\".",
       "Units": [
         "ft"
       ]
