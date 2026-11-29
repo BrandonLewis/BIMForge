@@ -29,7 +29,7 @@ BarrierHeight:
   name: Barrier height
   datatype: String
   units: [ft]
-  definition: Height of the barrier above bridge deck or FG.
+  definition: Height of the barrier above the deck or finished grade.
 BarsA:
   name: Bars a
   datatype: String
@@ -67,6 +67,11 @@ Batter:
   datatype: Real
   units: [ratio]
   definition: Batter of the stem's sloped face, horizontal per 12 vertical as printed.
+BleederSpacing:
+  name: Bleeder spacing
+  datatype: Real
+  units: [ft]
+  definition: '"PIPE 2 Std DRAIN @ 20''-0" Max CENTERS ON LOW SIDE OF DECK".'
 BridgeType:
   name: Bridge type
   datatype: String
@@ -221,6 +226,11 @@ NominalDiameter:
   datatype: String
   units: [in]
   definition: Nominal diameter of the pipe.
+OutletDiameter:
+  name: Outlet diameter
+  datatype: Real
+  units: [in]
+  definition: '"4" OUTLET, 2" OR 3" IF NOTED".'
 PileAlternative:
   name: Pile alternative
   datatype: String
@@ -334,7 +344,7 @@ Thickness:
   name: Thickness
   datatype: String
   units: [ft]
-  definition: Slab thickness.
+  definition: Thickness of the slab or layer, as the sheet gives it.
 ToeStirrupCount:
   name: Toe stirrup count
   datatype: Integer

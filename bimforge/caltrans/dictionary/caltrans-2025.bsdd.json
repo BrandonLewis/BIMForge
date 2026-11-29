@@ -6050,6 +6050,315 @@
       ]
     },
     {
+      "Code": "b7-5-deck-drain-type-a",
+      "Name": "Deck drain Type A",
+      "ClassType": "Class",
+      "Definition": "DRAIN - TYPE \"A\" DETAIL 7-1: a PIPE 6 Std (Galv) drain through the deck under bars 3/4\" dia x 1'-3\", its top set 1/2\" below the deck roadway surface, in a 1'-3\" sloped-concrete basin.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-drain-type-b",
+      "Name": "Deck drain Type B",
+      "ClassType": "Class",
+      "Definition": "DRAIN - TYPE \"B\" DETAIL 7-3, \"For Type 25 barrier railing\": a PIPE 6 Std (Galv) drain at the barrier, 1'-6\" wide recess, 4'-0\" Min from an expansion joint in the rail, an electrolier or a pull box.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-area-drain",
+      "Name": "Area drain",
+      "ClassType": "Class",
+      "Definition": "AREA DRAIN DETAIL 7-4: a 9\" dia cast iron galvanized unit with a grate held by 1/4\" dia x 3/4\" long brass machine screws, 5\" deep, with a 4\" outlet (\"2\" OR 3\" IF NOTED\").",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "OutletDiameter",
+          "PropertyCode": "OutletDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"4\" OUTLET, 2\" OR 3\" IF NOTED\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "2",
+              "Value": "2"
+            },
+            {
+              "Code": "3",
+              "Value": "3"
+            },
+            {
+              "Code": "4",
+              "Value": "4"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-pedestrian-structure-drain",
+      "Name": "Pedestrian structure drain",
+      "ClassType": "Class",
+      "Definition": "PEDESTRIAN STRUCTURE DRAIN DETAIL 7-5: a PIPE 4 Std x 6\" drain, male threads if required, under bars 1/2\" dia x 9\" and 3/4\" dia x 8\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-bleeder-drain",
+      "Name": "Deck bleeder drain",
+      "ClassType": "Class",
+      "Definition": "DECK BLEEDER DRAIN DETAIL 7-6: PIPE 2 Std drains through the deck at the deck seal under HMA, at 20'-0\" Max centers on the low side of the deck, with galv wire mesh 6\" square between the deck seal and the HMA.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "BleederSpacing",
+          "PropertyCode": "BleederSpacing",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"PIPE 2 Std DRAIN @ 20'-0\" Max CENTERS ON LOW SIDE OF DECK\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "Code": "b9-1-structure-approach-type-n-30",
       "Name": "Structure approach Type N (30)",
       "ClassType": "Class",
@@ -10580,7 +10889,7 @@
       "Code": "BarrierHeight",
       "Name": "Barrier height",
       "DataType": "String",
-      "Definition": "Height of the barrier above bridge deck or FG.",
+      "Definition": "Height of the barrier above the deck or finished grade.",
       "Units": [
         "ft"
       ]
@@ -10640,6 +10949,15 @@
       "Definition": "Batter of the stem's sloped face, horizontal per 12 vertical as printed.",
       "Units": [
         "ratio"
+      ]
+    },
+    {
+      "Code": "BleederSpacing",
+      "Name": "Bleeder spacing",
+      "DataType": "Real",
+      "Definition": "\"PIPE 2 Std DRAIN @ 20'-0\" Max CENTERS ON LOW SIDE OF DECK\".",
+      "Units": [
+        "ft"
       ]
     },
     {
@@ -10901,6 +11219,15 @@
       ]
     },
     {
+      "Code": "OutletDiameter",
+      "Name": "Outlet diameter",
+      "DataType": "Real",
+      "Definition": "\"4\" OUTLET, 2\" OR 3\" IF NOTED\".",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "PileAlternative",
       "Name": "Pile alternative",
       "DataType": "String",
@@ -11087,7 +11414,7 @@
       "Code": "Thickness",
       "Name": "Thickness",
       "DataType": "String",
-      "Definition": "Slab thickness.",
+      "Definition": "Thickness of the slab or layer, as the sheet gives it.",
       "Units": [
         "ft"
       ]
