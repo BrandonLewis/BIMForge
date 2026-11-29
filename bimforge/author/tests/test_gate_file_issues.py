@@ -155,3 +155,63 @@ def test_the_gate_wrappers_return_the_file_functions_findings(
     found = getattr(gate, fn)(ifcopenshell.open(str(path)))
     assert found                         # something to compare, not [] == []
     assert getattr(gate, check)(None, str(path)) == found
+
+
+def _wall_with_sets(f, sets):
+    """A wall carrying {set name: [quantities]}."""
+    wall = ifcopenshell.api.root.create_entity(f, ifc_class="IfcWall", name="W")
+    for name, quantities in sets.items():
+        qset = f.createIfcElementQuantity(ifcopenshell.guid.new(), None, name,
+                                          None, "BaseQuantities", quantities)
+        f.createIfcRelDefinesByProperties(ifcopenshell.guid.new(), None, None,
+                                          None, [wall], qset)
+    return wall
+
+
+def _box(f, volume=24.0, formula="Length * Width * Height"):
+    return [f.createIfcQuantityLength("Length", None, None, 2.0),
+            f.createIfcQuantityVolume("GrossVolume", None, None, volume,
+                                      formula)]
+
+
+def test_a_formula_reads_the_standard_set_and_bimforges_together():
+    f = _project()
+    _wall_with_sets(f, {
+        "Qto_WallBaseQuantities": _box(f),
+        "BIMForge_BaseQuantities": [
+            f.createIfcQuantityLength("Width", None, None, 3.0),
+            f.createIfcQuantityLength("Height", None, None, 4.0)]})
+    assert gate.formula_issues(f) == []
+
+
+def test_a_name_the_two_new_sets_state_differently_fails_its_formula():
+    f = _project()
+    _wall_with_sets(f, {
+        "Qto_WallBaseQuantities": _box(f) + [
+            f.createIfcQuantityLength("Width", None, None, 2.5)],
+        "BIMForge_BaseQuantities": [
+            f.createIfcQuantityLength("Width", None, None, 3.0),
+            f.createIfcQuantityLength("Height", None, None, 4.0)]})
+    (issue,) = gate.formula_issues(f)
+    assert "W: GrossVolume" in issue and "Width, stated as" in issue
+
+
+def test_a_formula_naming_a_quantity_in_no_set_fails():
+    f = _project()
+    _wall_with_sets(f, {
+        "Qto_WallBaseQuantities": _box(f, formula="Length * Depth"),
+        "BIMForge_BaseQuantities": [
+            f.createIfcQuantityLength("Width", None, None, 3.0)]})
+    (issue,) = gate.formula_issues(f)
+    assert "no quantity 'Depth'" in issue
+
+
+def test_a_formula_in_the_old_set_reads_its_own_set_alone():
+    f = _project()
+    _wall_with_sets(f, {
+        "Qto_BaseQuantities": _box(f),
+        "BIMForge_BaseQuantities": [
+            f.createIfcQuantityLength("Width", None, None, 3.0),
+            f.createIfcQuantityLength("Height", None, None, 4.0)]})
+    (issue,) = gate.formula_issues(f)
+    assert "no quantity 'Width'" in issue

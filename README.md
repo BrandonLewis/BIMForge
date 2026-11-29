@@ -122,8 +122,10 @@ runs every check that ships with bimforge on any IFC and gives one verdict:
 the schema and its where and global rules, buildingSMART's alignment checks,
 the structure checks the build gate makes on a written file (the spatial
 tree and facility parts, quantity formulas, representation types, an
-unhosted cut), and the takeoff contract (`takeoff.ids` and each `--ids`
-document; `takeoff-coverage.ids` is advisory). It prints one line per
+unhosted cut), and the takeoff contract (`takeoff.ids`, each `--ids`
+document, and validate's own check that a classified element carries a
+quantity to measure in some quantity set, which IDS cannot state;
+`takeoff-coverage.ids` is advisory). It prints one line per
 section, the element counts per class, the verdict, and a line naming the
 buildingSMART rule set it did not run (`--json -` prints the JSON result
 instead):
@@ -156,8 +158,25 @@ python -m ifctester bimforge/bim/contract/takeoff.ids model.ifc
 ```
 
 A failure there is a pay quantity that would come out wrong or missing.
+That a classified element carries a quantity to measure is not in it, since
+IDS cannot say "in some quantity set": `est-bim validate` checks it.
 `takeoff-coverage.ids` beside it is advisory: it lists measured elements with
 no classification code, which the takeoff only warns about.
+
+Every element's quantities are in buildingSMART's standard quantity set for
+its class (`Qto_WallBaseQuantities`, `Qto_FootingBaseQuantities`, ...) under
+the standard names, where the standard meaning is what bimforge measured,
+and the rest in `BIMForge_BaseQuantities`: Count outside a reinforcing set,
+the footprint's mean Width, the volume-equivalent Height, and every quantity
+of a class with no standard set. One reviewed table,
+`bimforge/author/standard_qto.py`, decides. Through 0.1.135 the old generic
+`Qto_BaseQuantities` (dxf2bim's `Qto_TakeoffBaseQuantities`) is written
+beside them; 0.1.136 drops it. `bimforge/bim/contract/qto_moves.json` says,
+per schema and class, where each of its quantities is now. The takeoff reads
+the standard set first, then `BIMForge_BaseQuantities`, then the old set,
+and a map's `GrossArea` reads a wall's `GrossFootPrintArea` (IFC4:
+`GrossFootprintArea`), so a wall from another tool that states only
+`Qto_WallBaseQuantities` is measured too.
 
 ## Web pages: takeoff and the 4D/5D dashboard
 

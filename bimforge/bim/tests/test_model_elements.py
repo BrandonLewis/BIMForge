@@ -314,7 +314,7 @@ def test_non_finite_quantity_skips_the_element(monkeypatch):
     f = _file()
     bad = {_element(f, "IfcFooting", "F-1", None, {}).id(): float("nan"),
            _element(f, "IfcFooting", "F-2", None, {}).id(): float("inf")}
-    monkeypatch.setattr(model_elements, "quantity_sets",
+    monkeypatch.setattr(model_elements, "takeoff_sets",
                         lambda el: [_Qto(bad[el.id()])])
     plan = plan_modelled_elements(f)
     assert plan["elements"] == []
