@@ -2824,7 +2824,9 @@ def main(argv=None) -> int:
                     help="JSON {classification code: structure id}")
     me.add_argument("--form-area", dest="form_area",
                     help="the Qto quantity holding the formed area "
-                         "(Qto_Set.Name, or a bare name) -> form_contact_sf; "
+                         "(Qto_Set.Name, or a bare name; an old "
+                         "Qto_BaseQuantities.Name is followed to the set the "
+                         "element states it in now) -> form_contact_sf; "
                          "never inferred")
     me.add_argument("--schedule",
                     help="match --items only against this schedule label "

@@ -89,7 +89,8 @@ when the file has it, all in the units BidSheet.ai stores (never m):
   "station_start", "station_end", "offset_left_min", "offset_left_max",
   "unit": "FT"};
 - `formula` on a quantity: the source quantity's Formula (M.3), over names
-  in the source's set;
+  in the element's quantity sets (its standard set and
+  BIMForge_BaseQuantities, M.17);
 - `checks`: each measurement check on the element (M.5, `bim.checks`,
   ProjectCommand's or `est-bim check`'s), [{"what": "<set>.<name>",
   "unit" (FT, SF or CY), "sheet_value", "model_value", "value_now",
@@ -122,9 +123,10 @@ from typing import Optional
 
 import ifcopenshell
 
+from bimforge.author.standard_qto import LEGACY_SETS, moved
 from bimforge.bim.ifc_takeoff import (
     QUANTITY_DIM, classifications_of, family_class_of, quantity_scale,
-    quantity_sets, _unit_scales)
+    quantity_sets, set_rank, _unit_scales)
 
 CY_M3 = 0.764554857984         # one cubic yard in m3
 SF_M2 = 0.09290304             # one square foot in m2
@@ -237,9 +239,10 @@ def _qto_values(element, scales: dict):
 
 
 def _pick(values, names: tuple[str, ...], dim: str):
-    """The (set, name, value) of the most-preferred name, a standard
-    `Qto_` set first when several sets carry it."""
-    hits = [(names.index(n), not s.startswith("Qto_"), s, n, v)
+    """The (set, name, value) of the most-preferred name, read from the
+    standard set first when several sets carry it, then
+    BIMForge_BaseQuantities, then the old generic sets (M.17)."""
+    hits = [(names.index(n), -set_rank(s), s, n, v)
             for s, n, v, d in values if d == dim and n in names]
     if not hits:
         return None
@@ -247,13 +250,20 @@ def _pick(values, names: tuple[str, ...], dim: str):
     return s, n, v
 
 
-def _form_pick(values, form_area: str):
+def _form_pick(values, form_area: str, element=None):
     """The caller-named formed-area quantity: `Set.Name`, or a bare name in
-    any set (a standard Qto_ set first)."""
+    any set (the standard set first). An old generic set's `Set.Name`
+    (Qto_BaseQuantities.OuterSurfaceArea) the element no longer carries is
+    followed to where it states the quantity now, by
+    bimforge/bim/contract/qto_moves.json (M.17)."""
     if "." in form_area:
         want_set, want = form_area.split(".", 1)
         hits = [(s, n, v) for s, n, v, d in values
                 if s == want_set and n == want and d == "area"]
+        if not hits and element is not None and want_set in LEGACY_SETS:
+            dest = moved(element.file.schema, element.is_a(), form_area)
+            if dest is not None:
+                return _form_pick(values, dest)
         return hits[0] if hits else None
     return _pick(values, (form_area,), "area")
 
@@ -663,7 +673,7 @@ def plan_modelled_elements(ifc, items=None, *, structure_id: str | None = None,
                 quantities["pile_lf"] = _quantity(v / LF_M, "LF", s, n,
                                                   warnings, label)
         if form_area and vkey == "concrete_cy":
-            form = _form_pick(values, form_area)
+            form = _form_pick(values, form_area, el)
             if form is not None:
                 s, n, v = form
                 quantities["form_contact_sf"] = _quantity(

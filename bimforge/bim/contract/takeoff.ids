@@ -387,6 +387,8 @@
               <xs:enumeration value="Perimeter" />
               <xs:enumeration value="Width" />
               <xs:enumeration value="Height" />
+              <xs:enumeration value="Depth" />
+              <xs:enumeration value="Thickness" />
             </xs:restriction>
           </ids:baseName>
         </ids:property>
@@ -400,6 +402,8 @@
             <xs:restriction base="xs:string">
               <xs:enumeration value="GrossArea" />
               <xs:enumeration value="NetArea" />
+              <xs:enumeration value="GrossFootPrintArea" />
+              <xs:enumeration value="GrossFootprintArea" />
             </xs:restriction>
           </ids:baseName>
         </ids:property>
@@ -413,6 +417,9 @@
             <xs:restriction base="xs:string">
               <xs:enumeration value="GrossVolume" />
               <xs:enumeration value="NetVolume" />
+              <xs:enumeration value="UndisturbedVolume" />
+              <xs:enumeration value="CompactedVolume" />
+              <xs:enumeration value="LooseVolume" />
             </xs:restriction>
           </ids:baseName>
         </ids:property>
