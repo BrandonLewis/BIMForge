@@ -502,7 +502,7 @@
     H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+    (from the first reading of the sheet). The meaning of the "S" row was not read; SpacingS carries it as printed.
 - code: b3-1a-retaining-wall-type-1-case-1-footing
   sheet: B3-1A
   also: [B3-5]
@@ -637,7 +637,7 @@
     definition: d bars as tabulated (size @ spacing).
   notes: >-
     No collision load (no Ext II). T and batter reach far beyond Case 1 at large H (T to 3'-7" at H 36
-    per the lead's reading). Bundle d bars for H > 26'. Extend c bars to end of toe for H = 4' to 8'.
+    per the first reading). Bundle d bars for H > 26'. Extend c bars to end of toe for H = 4' to 8'.
     "Design H may be exceeded by 6" before going to the next size. Special footing design is required
     where foundation material is incapable of supporting bearing stress listed in the table." Design:
     AASHTO LRFD 8th Ed. with California Amendments; soil backfill phi = 34 deg, 120 pcf; base friction
@@ -647,7 +647,7 @@
     for H = 4' to 22', 1'-6" for H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+    (from the first reading of the sheet). The meaning of the "S" row was not read; SpacingS carries it as printed.
 - code: b3-1b-retaining-wall-type-1-case-2-footing
   sheet: B3-1B
   also: [B3-5]
@@ -790,7 +790,7 @@
     not required unless shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+    (from the first reading of the sheet). The meaning of the "S" row was not read; SpacingS carries it as printed.
 - code: b3-1c-retaining-wall-type-1-case-3-footing
   sheet: B3-1C
   also: [B3-5]
@@ -920,7 +920,7 @@
     shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    (from the first reading of the sheet).
 - code: b3-3a-retaining-wall-type-1a-case-1-footing
   sheet: B3-3A
   also: [B3-5]
@@ -1047,7 +1047,7 @@
     shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    (from the first reading of the sheet).
 - code: b3-3b-retaining-wall-type-1a-case-2-footing
   sheet: B3-3B
   also: [B3-5]
@@ -1169,7 +1169,7 @@
     22', 1'-6" for H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    (from the first reading of the sheet).
 - code: b3-4a-retaining-wall-type-5-case-1-footing
   sheet: B3-4A
   also: [B3-5]
@@ -1285,7 +1285,7 @@
     shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    (from the first reading of the sheet).
 - code: b3-4b-retaining-wall-type-5-case-2-footing
   sheet: B3-4B
   also: [B3-5]
@@ -1397,7 +1397,7 @@
     for H = 4' to 22', 1'-6" for H = 24' to 36'.
   unread: >-
     Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    (from the first reading of the sheet).
 - code: b3-4c-retaining-wall-type-5-case-3-footing
   sheet: B3-4C
   also: [B3-5]
@@ -1466,7 +1466,7 @@
   name: Retaining wall Type 6A (Case 1)
   definition: >-
     Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the heel, long toe, per the lead's reading of the footing dimensions), Case 1: level FG; "LIVE
+    at the heel, long toe, per the first reading of the footing dimensions), Case 1: level FG; "LIVE
     LOAD SURCHARGE AT 1'-0" CLEAR OF GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE
     6A WALL / 5'-0" Min FOR TYPE 6B WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
@@ -1499,7 +1499,7 @@
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Type 6A table: W, Ser/Str/Ext I
     B', q and a bars; Type 6B table adds e bars.
   unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    The first reading found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
     face to the heel edge); the stance in the definition is that reading, not re-checked here.
 - code: b3-7a-retaining-wall-type-6a-case-1-footing
   sheet: B3-7A
@@ -1562,7 +1562,7 @@
   name: Retaining wall Type 6B (Case 1)
   definition: >-
     Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the toe, long heel, per the lead's reading of the footing dimensions), Case 1: level FG; "LIVE
+    at the toe, long heel, per the first reading of the footing dimensions), Case 1: level FG; "LIVE
     LOAD SURCHARGE AT 1'-0" CLEAR OF GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE
     6A WALL / 5'-0" Min FOR TYPE 6B WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
@@ -1598,7 +1598,7 @@
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Type 6A table: W, Ser/Str/Ext I
     B', q and a bars; Type 6B table adds e bars.
   unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    The first reading found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
     face to the heel edge); the stance in the definition is that reading, not re-checked here.
 - code: b3-7a-retaining-wall-type-6b-case-1-footing
   sheet: B3-7A
@@ -1661,7 +1661,7 @@
   name: Retaining wall Type 6A (Case 2)
   definition: >-
     Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the heel, long toe, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the
+    at the heel, long toe, per the first reading of the footing dimensions), Case 2: 2:1 slope from the
     top of wall up to a guard railing, 240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED
     SLOPE HEIGHT = 26'-0""; railing "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
@@ -1703,7 +1703,7 @@
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Tables carry W, bearing rows and
     a, b, c, d bars (6A) or a to e bars (6B). A variant is drawn with "DESIGN H 4'-8" Max".
   unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    The first reading found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
     face to the heel edge); the stance in the definition is that reading, not re-checked here.
 - code: b3-7b-retaining-wall-type-6a-case-2-footing
   sheet: B3-7B
@@ -1766,7 +1766,7 @@
   name: Retaining wall Type 6B (Case 2)
   definition: >-
     Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the toe, long heel, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the
+    at the toe, long heel, per the first reading of the footing dimensions), Case 2: 2:1 slope from the
     top of wall up to a guard railing, 240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED
     SLOPE HEIGHT = 26'-0""; railing "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
@@ -1811,7 +1811,7 @@
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Tables carry W, bearing rows and
     a, b, c, d bars (6A) or a to e bars (6B). A variant is drawn with "DESIGN H 4'-8" Max".
   unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    The first reading found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
     face to the heel edge); the stance in the definition is that reading, not re-checked here.
 - code: b3-7b-retaining-wall-type-6b-case-2-footing
   sheet: B3-7B
@@ -1880,7 +1880,7 @@
   ifc_reason: >-
     IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
     bridges an expansion joint.
-  pset: null
+  pset: Pset_ElementComponentCommon
   spec_sections: [51]
   pay_items:
     '519080': JOINT SEAL (LF)
@@ -1923,7 +1923,7 @@
   ifc_reason: >-
     IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
     bridges an expansion joint.
-  pset: null
+  pset: Pset_ElementComponentCommon
   spec_sections: [51]
   pay_items:
     '519102': JOINT SEAL (TYPE AL) (LF)
@@ -1939,7 +1939,7 @@
   ifc_reason: >-
     IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
     bridges an expansion joint.
-  pset: null
+  pset: Pset_ElementComponentCommon
   spec_sections: [51]
   pay_items:
     '519080': JOINT SEAL (LF)
@@ -1977,7 +1977,7 @@
     e.g. MR 2", all except CIP/PS: 1 1/2" / 1 1/4" / 3/4".
 - code: b7-6-deck-drain-type-d-1
   sheet: B7-6
-  also: [B7-5, B7-8]
+  also: [B7-8]
   name: Deck drain Type D-1
   definition: >-
     A bridge deck drain assembly (frame, grate, lock bar and 0.135" sheet metal pan) set in the deck bay,
@@ -2001,7 +2001,7 @@
     Drain pipe slope 2% Min.
 - code: b7-6-deck-drain-type-d-2
   sheet: B7-6
-  also: [B7-5, B7-8]
+  also: [B7-8]
   name: Deck drain Type D-2
   definition: A bridge deck drain assembly as D-1, set in the deck overhang.
   ifc: [IfcWasteTerminal, IfcWasteTerminalGULLYSUMP]
@@ -3084,7 +3084,7 @@
     "B" two thicknesses greater than thickness "A" except for 0.249" and 0.280" thicknesses." Soil 140
     pcf; steel plate f = 33 ksi.
   unread: >-
-    items.txt has no pay item for a structural steel plate vehicular undercrossing; pay_items left empty.
+    The 2026-04-20 item code list has no pay item for a structural steel plate vehicular undercrossing; pay_items left empty.
     The LAYOUT DATA and MAXIMUM HEIGHT OF FILL tables were not read cell by cell.
 - code: b14-3-communication-and-sprinkler-control-conduit
   sheet: B14-3
@@ -3120,7 +3120,7 @@
     Expansion fittings provide "a minimum movement or 1 1/2" (T + 1/2")". "Cradles to be precast concrete."
     Supports 2'-0" maximum each side of expansion assemblies.
   unread: >-
-    No item in items.txt names communication or sprinkler control conduit on a bridge; pay_items left
+    No item in the 2026-04-20 item code list names communication or sprinkler control conduit on a bridge; pay_items left
     empty. Table A (support spacing by conduit size) was not read.
 - code: b14-4-water-supply-line-bridge
   sheet: B14-4
@@ -3149,7 +3149,7 @@
     unit: in
     values: ['2', 2 1/2, '3']
     definition: >-
-      Nominal pipe size; the sheet covers pipe sizes less than 4". Values are the sizes items.txt pays
+      Nominal pipe size; the sheet covers pipe sizes less than 4". Values are the sizes the 2026-04-20 item code list pays
       on a bridge.
   - code: InstallationType
     role: parameter
@@ -3162,7 +3162,7 @@
     plans." "Openings through diaphragm and bent caps shall be 6" diameter". "Extend pipe 5'-0"+ beyond
     the edge of shoulder". "These details are not designed for seismic and wind loads."
   unread: >-
-    The sheet allows any size below 4"; items.txt has bridge supply line items only for 2", 2 1/2" and
+    The sheet allows any size below 4"; the 2026-04-20 item code list has bridge supply line items only for 2", 2 1/2" and
     3" (and 4" and up, outside the sheet).
 - code: b15-1-sound-wall-masonry-block-on-footing
   sheet: B15-1
@@ -3356,7 +3356,7 @@
     IfcFooting carries the wall to the piles; PILE_CAP is the footing that caps a row of piles.
   pset: Pset_FootingCommon
   part_of: b15-3-sound-wall-masonry-block-on-pile-cap
-  spec_sections: [51, 52]
+  spec_sections: [19, 51, 52]
   pay_items:
     '510061': STRUCTURAL CONCRETE, SOUND WALL (CY)
     '520105': BAR REINFORCING STEEL (SOUND WALL) (LB)
@@ -3605,10 +3605,10 @@
     values: [3-0]
     definition: Height of the barrier above bridge deck or FG.
   notes: >-
-    One class with a Variant parameter: the sheet draws 836S and 836SV together and items.txt has no separate
+    One class with a Variant parameter: the sheet draws 836S and 836SV together and the 2026-04-20 item code list has no separate
     item for either. "Slope ground at traffic side of barrier to drain. Maximum slope +/-10%." "Barrier
     shall not be used to retain earth" (Case 1).
-  unread: items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
+  unread: The 2026-04-20 item code list has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
 - code: b15-10-sound-wall-access-gate-on-footing-or-pile-cap
   sheet: B15-10
   also: [B15-11, B15-14]
@@ -3754,4 +3754,4 @@
     values: [1-0, 2-0, 3-0, 4-0]
     definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
   notes: One class with a Variant parameter, as on B15-6.
-  unread: items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
+  unread: The 2026-04-20 item code list has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.

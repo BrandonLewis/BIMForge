@@ -4331,7 +4331,7 @@
       "Code": "b3-7a-retaining-wall-type-6a-case-1",
       "Name": "Retaining wall Type 6A (Case 1)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the lead's reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the first reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -4602,7 +4602,7 @@
       "Code": "b3-7a-retaining-wall-type-6b-case-1",
       "Name": "Retaining wall Type 6B (Case 1)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the lead's reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the first reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -4880,7 +4880,7 @@
       "Code": "b3-7b-retaining-wall-type-6a-case-2",
       "Name": "Retaining wall Type 6A (Case 2)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the first reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -5172,7 +5172,7 @@
       "Code": "b3-7b-retaining-wall-type-6b-case-2",
       "Name": "Retaining wall Type 6B (Case 2)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the first reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -5480,6 +5480,14 @@
       "DocumentReference": "Caltrans 2025 Standard Plans B6-21",
       "ClassProperties": [
         {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "B6-21",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
           "Code": "StandardPlan",
           "PropertyCode": "StandardPlan",
           "PropertySet": "Caltrans_StandardPlan",
@@ -5616,6 +5624,14 @@
       "DocumentReference": "Caltrans 2025 Standard Plans B6-21",
       "ClassProperties": [
         {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "B6-21",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
           "Code": "StandardPlan",
           "PropertyCode": "StandardPlan",
           "PropertySet": "Caltrans_StandardPlan",
@@ -5662,6 +5678,14 @@
       "CountryOfOrigin": "US",
       "DocumentReference": "Caltrans 2025 Standard Plans B6-21",
       "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "B6-21",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
         {
           "Code": "StandardPlan",
           "PropertyCode": "StandardPlan",
@@ -5814,7 +5838,7 @@
         "IfcWasteTerminalGULLYSUMP"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-5, B7-8",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-8",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -5890,7 +5914,7 @@
         "IfcWasteTerminalGULLYSUMP"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-5, B7-8",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-8",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -8964,7 +8988,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal pipe size; the sheet covers pipe sizes less than 4\". Values are the sizes items.txt pays on a bridge. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal pipe size; the sheet covers pipe sizes less than 4\". Values are the sizes the 2026-04-20 item code list pays on a bridge. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "2",
@@ -9686,6 +9710,11 @@
           "PropertySet": "Caltrans_Specification",
           "IsRequired": false,
           "AllowedValues": [
+            {
+              "Code": "19",
+              "Value": "19",
+              "Description": "Section 19 EARTHWORK"
+            },
             {
               "Code": "51",
               "Value": "51",
@@ -10880,19 +10909,13 @@
       "Code": "BarrierDepth",
       "Name": "Barrier depth",
       "DataType": "String",
-      "Definition": "\"He\": depth of the barrier below profile grade, 1'-0\" Min to 4'-0\" Max.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "\"He\": depth of the barrier below profile grade, 1'-0\" Min to 4'-0\" Max. Printed in ft."
     },
     {
       "Code": "BarrierHeight",
       "Name": "Barrier height",
       "DataType": "String",
-      "Definition": "Height of the barrier above the deck or finished grade.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Height of the barrier above the deck or finished grade. Printed in ft."
     },
     {
       "Code": "BarsA",
@@ -10991,10 +11014,7 @@
       "Code": "DesignHeight",
       "Name": "Design height",
       "DataType": "String",
-      "Definition": "Design \"H\": the height the sheet's table is entered with.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Design \"H\": the height the sheet's table is entered with. Printed in ft."
     },
     {
       "Code": "DrainLocation",
@@ -11048,10 +11068,7 @@
       "Code": "EmbedmentE",
       "Name": "Embedment e",
       "DataType": "String",
-      "Definition": "\"E\" dimension (anchor bar embedment) for the tension column.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "\"E\" dimension (anchor bar embedment) for the tension column. Printed in ft."
     },
     {
       "Code": "EndTreatment",
@@ -11063,10 +11080,7 @@
       "Code": "FabricHeight",
       "Name": "Fabric height",
       "DataType": "String",
-      "Definition": "Width of the chain link fabric as installed.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Width of the chain link fabric as installed. Printed in ft."
     },
     {
       "Code": "FootingDepth",
@@ -11081,10 +11095,7 @@
       "Code": "FootingThickness",
       "Name": "Footing thickness",
       "DataType": "String",
-      "Definition": "F: footing thickness.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "F: footing thickness. Printed in ft."
     },
     {
       "Code": "FootingWidth",
@@ -11099,10 +11110,7 @@
       "Code": "GateWidth",
       "Name": "Gate width",
       "DataType": "String",
-      "Definition": "Gate width.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Gate width. Printed in ft."
     },
     {
       "Code": "GrossBearingStressExtremeI",
@@ -11195,10 +11203,7 @@
       "Code": "MovementRange",
       "Name": "Movement range",
       "DataType": "String",
-      "Definition": "MR, movement range of the joint, shown on other plan sheets.",
-      "Units": [
-        "in"
-      ]
+      "Definition": "MR, movement range of the joint, shown on other plan sheets. Printed in in."
     },
     {
       "Code": "NetBearingStressService",
@@ -11213,10 +11218,7 @@
       "Code": "NominalDiameter",
       "Name": "Nominal diameter",
       "DataType": "String",
-      "Definition": "Nominal diameter of the pipe.",
-      "Units": [
-        "in"
-      ]
+      "Definition": "Nominal diameter of the pipe. Printed in in."
     },
     {
       "Code": "OutletDiameter",
@@ -11294,10 +11296,7 @@
       "Code": "RailHeight",
       "Name": "Rail height",
       "DataType": "String",
-      "Definition": "Height of the top of rail above the walking or deck surface.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Height of the top of rail above the walking or deck surface. Printed in ft."
     },
     {
       "Code": "RequiredNominalTensionResistance",
@@ -11324,10 +11323,7 @@
       "Code": "Skew",
       "Name": "Skew",
       "DataType": "String",
-      "Definition": "Skew angle of the joint, slab or drain layout.",
-      "Units": [
-        "deg"
-      ]
+      "Definition": "Skew angle of the joint, slab or drain layout. Printed in deg."
     },
     {
       "Code": "SkewArrangement",
@@ -11339,10 +11335,7 @@
       "Code": "SlabLength",
       "Name": "Slab length",
       "DataType": "String",
-      "Definition": "Approach slab length along the roadway, to the transverse joint.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Approach slab length along the roadway, to the transverse joint. Printed in ft."
     },
     {
       "Code": "SoilFrictionAngle",
@@ -11414,10 +11407,7 @@
       "Code": "Thickness",
       "Name": "Thickness",
       "DataType": "String",
-      "Definition": "Thickness of the slab or layer, as the sheet gives it.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Thickness of the slab or layer, as the sheet gives it. Printed in ft."
     },
     {
       "Code": "ToeStirrupCount",
@@ -11447,19 +11437,13 @@
       "Code": "WallHeight",
       "Name": "Wall height",
       "DataType": "String",
-      "Definition": "Wall height \"H\" the sheet's tables are entered with.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Wall height \"H\" the sheet's tables are entered with. Printed in ft."
     },
     {
       "Code": "WallOpening",
       "Name": "Wall opening",
       "DataType": "String",
-      "Definition": "Clear wall opening for the gate.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Clear wall opening for the gate. Printed in ft."
     }
   ]
 }
