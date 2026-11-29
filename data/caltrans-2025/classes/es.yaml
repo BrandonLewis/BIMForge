@@ -333,9 +333,9 @@
   unread: >-
     Foundation plan dimensions (4'-7", 2'-6", 9'-9", 5'-4" and others) are printed around the views; which
     are foundation outline and which pad length is not tabulated, so they are not recorded.
-- code: es-3c-controller-cabinet-foundation-type-lx
-  sheet: ES-3C
-  also: [ES-3C1, ES-3C2]
+- code: es-3c1-controller-cabinet-foundation-type-lx
+  sheet: ES-3C1
+  also: [ES-3C2]
   name: Controller cabinet foundation and pad (Type LX)
   definition: >-
     Foundation and pad for a Model 342LX, 344LX or 346LX controller cabinet (ES-3C1), and for a Model
@@ -540,7 +540,7 @@
     not tied to a type.
 - code: es-4b-pedestrian-signal-head
   sheet: ES-4B
-  also: [ES-4D]
+  also: [ES-4D, ES-4A]
   name: Pedestrian signal head
   definition: >-
     LED countdown pedestrian signal face module (person walking, flashing and steady upraised hand intervals),
@@ -5220,7 +5220,7 @@
     recorded per type.
 - code: es-7j-flashing-beacon
   sheet: ES-7J
-  also: [ES-4A, ES-4D]
+  also: [ES-4A, ES-4D, ES-14B]
   name: Flashing beacon
   definition: >-
     12" signal section with backplate used as a flashing beacon, on a Type 1 standard (Detail D), on a
@@ -5252,7 +5252,7 @@
     the item.
 - code: es-7j-flashing-beacon-standard-type-15-fbs
   sheet: ES-7J
-  also: [ES-6A, ES-6F, ES-7M, ES-7N, ES-7O]
+  also: [ES-6A, ES-6F, ES-7M, ES-7N, ES-7O, ES-14B]
   name: Flashing beacon standard Type 15-FBS
   definition: >-
     Type 15-FBS: tapered steel pole 8" x 5 3/8" x 18'-3", 0.1196" thick, on a slip base, carrying two
@@ -5297,7 +5297,7 @@
     item.
 - code: es-7j-flashing-beacon-standard-type-40-0-100
   sheet: ES-7J
-  also: [ES-7M, ES-7N, ES-7O]
+  also: [ES-7M, ES-7N, ES-7O, ES-14B]
   name: Flashing beacon standard Type 40-0-100
   definition: >-
     Type 40-0-100: tapered steel pole 9 9/16" x 12" x 17'-0", 0.2391" or 0.25" thick, with a 40'-0" tapered
@@ -5361,7 +5361,7 @@
     the item.
 - code: es-7k-flashing-beacon-with-type-9-sign
   sheet: ES-7K
-  also: [ES-7L, ES-7M, ES-7N, ES-7O]
+  also: [ES-7L, ES-7M, ES-7N, ES-7O, ES-14B]
   name: Flashing beacon with Type 9 sign
   definition: >-
     Flashing beacon standard with a Type 9 sign: 20'-0" tapered steel pole (9 5/8" Min OD at the base,
@@ -5407,7 +5407,7 @@
     Type 9 is not tabulated; the foundation depth is not legible in the text.
 - code: es-7k-flashing-beacon-with-type-9a-sign
   sheet: ES-7K
-  also: [ES-7L, ES-7M, ES-7N, ES-7O]
+  also: [ES-7L, ES-7M, ES-7N, ES-7O, ES-14B]
   name: Flashing beacon with Type 9A sign
   definition: >-
     Flashing beacon standard with a Type 9A sign: 20'-0" tapered steel pole (9 5/8" Min OD at the base,
@@ -5453,7 +5453,7 @@
     to Type 9A is not tabulated; the foundation depth is not legible in the text.
 - code: es-7k-flashing-beacon-with-type-9b-sign
   sheet: ES-7K
-  also: [ES-7L, ES-7M, ES-7N, ES-7O]
+  also: [ES-7L, ES-7M, ES-7N, ES-7O, ES-14B]
   name: Flashing beacon with Type 9B sign
   definition: >-
     Flashing beacon standard with a Type 9B sign: 20'-0" tapered steel pole (9 5/8" Min OD at the base,
@@ -7201,7 +7201,7 @@
   notes: Paid as part of 871900 FIBER OPTIC CABLE SYSTEMS (LS).
 - code: es-18b-temporary-wood-pole
   sheet: ES-18B
-  also: [ES-18C, ES-18D, ES-18E, ES-19A, ES-19B, ES-19C, ES-19D, ES-19E]
+  also: [ES-19A, ES-19B, ES-19C, ES-19D, ES-19E]
   name: Temporary wood pole
   definition: >-
     Temporary wood pole for staged signal and lighting work, non-guyed or guyed, with or without signal
@@ -7247,9 +7247,142 @@
   notes: >-
     "In addition to other restrictions on maximum horizontal span, this horizontal span must not exceed
     100'." Case 5N: Class 1, E = 10'. "For Case 1N without an overhead bundle, use minimum pole class
-    H-1 with E=11'." Guyed poles and signal faces on spans: ES-18C to ES-18E; details ES-19A to ES-19E;
-    general notes ES-18A (not modelled). Paid as part of 872001, 872002 or 872004 TEMPORARY ... SYSTEMS
-    (LS).
-  unread: >-
-    The pole selection tables of ES-18C, ES-18D and ES-18E (guyed and signals-on-span cases) are not transcribed;
-    only ES-18B's are summarized, and not cell by cell.
+    H-1 with E=11'." Guyed poles and signal faces on spans are ES-18C to ES-18E's types; details ES-19A
+    to ES-19E; general notes ES-18A (not modelled). Paid as part of 872001, 872002 or 872004 TEMPORARY
+    ... SYSTEMS (LS).
+  unread: ES-18B's pole selection table is summarized, not transcribed cell by cell.
+- code: es-18c-temporary-wood-pole-guyed
+  sheet: ES-18C
+  also: [ES-19A, ES-19B, ES-19C, ES-19D, ES-19E]
+  name: Temporary wood pole, guyed, no signals on spans
+  definition: >-
+    Guyed temporary wood pole carrying an overhead bundle with no signals on its spans: Case 1G pole at
+    dead end, 2G pole at dead end, 3G pole at corner and 4G pole at junction, with attachments, guyed
+    by a 1/2" guy wire with a white guy marker and strain insulator.
+  ifc: [IfcMember, IfcMemberPOST]
+  ifc_reason: >-
+    IfcMember POST is "a linear (usually vertical) member used to support something or to mark a point";
+    this pole has no mast arm and carries its equipment on the shaft or at the top.
+  pset: Pset_MemberCommon
+  spec_sections: [86, 87, 12]
+  pay_items:
+    '872001': TEMPORARY LIGHTING SYSTEMS (LS)
+    '872002': TEMPORARY SIGNAL SYSTEMS (LS)
+    '872004': TEMPORARY FLASHING BEACON SYSTEMS (LS)
+  properties:
+  - code: PoleCase
+    role: parameter
+    values: [1G, 2G, 3G, 4G]
+    definition: Pole case of the pole selection table, as the sheet labels it.
+  - code: OverheadSpan
+    role: parameter
+    unit: ft
+    values: ['50', '100', '150', '200']
+    definition: Overhead bundle horizontal span (Max), the row group of the table.
+  - code: MaximumSag
+    role: parameter
+    unit: in
+    values: ['1.0', '1.5', '2.0', '2.5']
+    definition: '"Maximum dp" column of the pole selection table.'
+  - code: MinimumPoleClass
+    role: output
+    values: ['1', H-1, H-2, H-3, H-4, H-5, H-6]
+    definition: Minimum wood pole class from the pole selection table.
+  - code: PoleEmbedment
+    role: output
+    unit: ft
+    values: [9', 10', 11', 12']
+    definition: Pole embedment "E" from the pole selection table.
+  notes: >-
+    "In addition to other restrictions on maximum horizontal span, this horizontal span must not exceed
+    100'." "Guy wire in line with opposing span +-5 deg." Guy anchorage: ES-19B.
+- code: es-18d-temporary-wood-pole-guyed-with-signal-faces-on-spans
+  sheet: ES-18D
+  also: [ES-19A, ES-19B, ES-19C, ES-19D, ES-19E]
+  name: Temporary wood pole, guyed, with signal faces on spans
+  definition: >-
+    Guyed temporary wood pole carrying an overhead bundle with signal faces on its spans: Case 1GT pole
+    at dead end, 2GT pole at corner and 3GT pole at junction, with attachments.
+  ifc: [IfcMember, IfcMemberPOST]
+  ifc_reason: >-
+    IfcMember POST is "a linear (usually vertical) member used to support something or to mark a point";
+    this pole has no mast arm and carries its equipment on the shaft or at the top.
+  pset: Pset_MemberCommon
+  spec_sections: [86, 87, 12]
+  pay_items:
+    '872001': TEMPORARY LIGHTING SYSTEMS (LS)
+    '872002': TEMPORARY SIGNAL SYSTEMS (LS)
+    '872004': TEMPORARY FLASHING BEACON SYSTEMS (LS)
+  properties:
+  - code: PoleCase
+    role: parameter
+    values: [1GT, 2GT, 3GT]
+    definition: Pole case of the pole selection table, as the sheet labels it.
+  - code: OverheadSpan
+    role: parameter
+    unit: ft
+    values: ['50', '100', '150']
+    definition: Overhead bundle horizontal span (Max), the row group of the table.
+  - code: MaximumSag
+    role: parameter
+    unit: in
+    values: ['1.0', '1.5', '2.0']
+    definition: '"Maximum dp" column of the pole selection table.'
+  - code: MinimumPoleClass
+    role: output
+    values: [H-2, H-3, H-4, H-5]
+    definition: Minimum wood pole class from the pole selection table.
+  - code: PoleEmbedment
+    role: output
+    unit: ft
+    values: [10', 11']
+    definition: Pole embedment "E" from the pole selection table.
+  notes: >-
+    "Maximum of 2 signal faces per span within the hatched regions indicated by "LOCATION OF SIGNAL FACES"":
+    within 32'-0" Max of each pole; "SIGNAL FACES NOT ALLOWED" between. "Guy wire in line with opposing
+    span +-5 deg."
+- code: es-18e-temporary-wood-pole-non-guyed-with-signal-faces-on-span
+  sheet: ES-18E
+  also: [ES-19A, ES-19B, ES-19C, ES-19D, ES-19E]
+  name: Temporary wood pole, non-guyed, with signal faces on span
+  definition: >-
+    Non-guyed temporary wood pole at a dead end (Case 1NT) carrying an overhead bundle with signal faces
+    on its span, 75' horizontal span Max.
+  ifc: [IfcMember, IfcMemberPOST]
+  ifc_reason: >-
+    IfcMember POST is "a linear (usually vertical) member used to support something or to mark a point";
+    this pole has no mast arm and carries its equipment on the shaft or at the top.
+  pset: Pset_MemberCommon
+  spec_sections: [86, 87, 12]
+  pay_items:
+    '872001': TEMPORARY LIGHTING SYSTEMS (LS)
+    '872002': TEMPORARY SIGNAL SYSTEMS (LS)
+    '872004': TEMPORARY FLASHING BEACON SYSTEMS (LS)
+  properties:
+  - code: PoleCase
+    role: parameter
+    values: [1NT]
+    definition: Pole case of the pole selection table, as the sheet labels it.
+  - code: OverheadSpan
+    role: parameter
+    unit: ft
+    values: ['75']
+    definition: Overhead bundle horizontal span (Max), the row group of the table.
+  - code: MaximumSag
+    role: parameter
+    unit: in
+    values: ['1.0', '1.5', '2.0']
+    definition: '"Maximum dp" column of the pole selection table.'
+  - code: MinimumPoleClass
+    role: output
+    values: [H-5, H-6]
+    definition: Minimum wood pole class from the pole selection table.
+  - code: PoleEmbedment
+    role: output
+    unit: ft
+    values: [13']
+    definition: Pole embedment "E" from the pole selection table.
+  notes: >-
+    "Maximum of 2 signal faces per span within the hatched regions indicated by "LOCATION OF SIGNAL FACES"":
+    within 32'-0" Max of each pole. Pole selection: dp 1.0" H-5, 1.5" and 2.0" H-6; E = 13' (read off
+    the sheet image).
