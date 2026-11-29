@@ -260,19 +260,34 @@ def _move_checks(rebuilt, report: CarryReport) -> None:
     shipped moves file and never by name: the old volume-equivalent Height
     goes to BIMForge_BaseQuantities.Height, not to a standard set's Height,
     which means something else. The approval's Identifier and the metrics'
-    reference paths are rewritten (and the titles, when the name changes).
-    A rebuilt element that does not state the quantity there (a rebuild of
-    an older file) keeps the check as it was."""
-    from bimforge.author.standard_qto import LEGACY_SETS, moved
+    reference paths are rewritten (and, when the name changes, the titles
+    of the objective, the approval and the relationships associating
+    them, whose GlobalIds stay). A rebuilt element that does not state the
+    quantity there (a rebuild of an older file) keeps the check as it was.
+
+    One check per thing: a check already on the destination wins, and of
+    old-set checks on one destination (Qto_BaseQuantities.X and
+    Qto_TakeoffBaseQuantities.X) the later approved moves,
+    Qto_BaseQuantities on a tie. A move not made is reported with
+    `skipped`; its check stays on the old set, where it is still a check
+    of what the overlap release writes."""
+    from bimforge.author.standard_qto import LEGACY_SET, LEGACY_SETS, moved
     from bimforge.bim.checks import LEVEL
     links: dict[int, list] = {}
     for link in rebuilt.by_type("IfcResourceApprovalRelationship"):
         if link.RelatingApproval is not None:
             links.setdefault(link.RelatingApproval.id(), []).append(link)
+    held: set[str] = set()                  # Identifiers checks are on now
+    wanted: dict[str, list] = {}            # destination -> its candidates
+    seen: set[int] = set()
     for rel in rebuilt.by_type("IfcRelAssociatesApproval"):
         a = rel.RelatingApproval
-        if a is None or a.Level != LEVEL or not foreign(rel):
+        if a is None or a.Level != LEVEL:
             continue
+        held.add(a.Identifier)
+        if not foreign(rel) or a.id() in seen:
+            continue
+        seen.add(a.id())
         gid, _, rest = (a.Identifier or "").partition("/")
         set_name, _, name = rest.partition("/")
         if set_name not in LEGACY_SETS or not name:
@@ -287,24 +302,45 @@ def _move_checks(rebuilt, report: CarryReport) -> None:
         new_set, new_name = dest.split(".", 1)
         if not _states(element, new_set, new_name):
             continue
-        a.Identifier = f"{gid}/{new_set}/{new_name}"
-        retitle = new_name != name
-        for link in links.get(a.id(), ()):
-            for obj in link.RelatedResourceObjects or ():
-                for m in getattr(obj, "BenchmarkValues", None) or ():
-                    ref = m.ReferencePath
-                    if (ref is not None and ref.InstanceName == set_name
-                            and ref.InnerReference is not None
-                            and ref.InnerReference.InstanceName == name):
-                        ref.InstanceName = new_set
-                        ref.InnerReference.InstanceName = new_name
-                if retitle and obj.Name == f"Check: {name}":
-                    obj.Name = f"Check: {new_name}"
-        if retitle and a.Name == f"Check: {name}":
-            a.Name = f"Check: {new_name}"
-        report.moved.append({"global_id": gid, "class": element.is_a(),
-                             "name": getattr(element, "Name", None),
-                             "from": f"{set_name}.{name}", "to": dest})
+        wanted.setdefault(f"{gid}/{new_set}/{new_name}", []).append(
+            (a, element, set_name, name, dest))
+    for ident, candidates in wanted.items():
+        candidates.sort(key=lambda c: (c[0].TimeOfApproval or "",
+                                       c[2] == LEGACY_SET), reverse=True)
+        for i, (a, element, set_name, name, dest) in enumerate(candidates):
+            entry = {"global_id": element.GlobalId, "class": element.is_a(),
+                     "name": getattr(element, "Name", None),
+                     "from": f"{set_name}.{name}", "to": dest}
+            if ident in held or i:
+                entry["skipped"] = "a check on the destination exists"
+            else:
+                _move(rebuilt, a, links.get(a.id(), ()), ident, set_name,
+                      name, *dest.split(".", 1))
+            report.moved.append(entry)
+
+
+def _move(rebuilt, a, links, ident: str, set_name: str, name: str,
+          new_set: str, new_name: str) -> None:
+    """Re-key one check onto new_set.new_name, retitling its parts when
+    the name changes."""
+    a.Identifier = ident
+    titled = [a] + [r for r in rebuilt.get_inverse(a)
+                    if r.is_a("IfcRelAssociatesApproval")]
+    for link in links:
+        for obj in link.RelatedResourceObjects or ():
+            for m in getattr(obj, "BenchmarkValues", None) or ():
+                ref = m.ReferencePath
+                if (ref is not None and ref.InstanceName == set_name
+                        and ref.InnerReference is not None
+                        and ref.InnerReference.InstanceName == name):
+                    ref.InstanceName = new_set
+                    ref.InnerReference.InstanceName = new_name
+            titled += [obj] + [r for r in rebuilt.get_inverse(obj)
+                               if r.is_a("IfcRelAssociatesConstraint")]
+    if new_name != name:
+        for ent in titled:
+            if ent.Name == f"Check: {name}":
+                ent.Name = f"Check: {new_name}"
 
 
 def _modified(returned, rebuilt, report: CarryReport) -> None:

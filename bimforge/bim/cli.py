@@ -475,8 +475,13 @@ def _report_carry(carried, out: str, path: str | None) -> None:
     print(f"Carried {carried.carried} addition(s) from {apps} "
           f"({carried.already_present} already present); report {path}")
     for m in carried.moved:
-        print(f"  moved check {m['from']} -> {m['to']} on {m['class']} "
-              f"{m.get('name') or ''} {m['global_id']} (M.17)")
+        on = " ".join(x for x in (m["class"], m.get("name"), m["global_id"])
+                      if x)
+        if m.get("skipped"):
+            print(f"  kept check {m['from']} on {on}: {m['skipped']} "
+                  f"({m['to']}) (M.17)")
+        else:
+            print(f"  moved check {m['from']} -> {m['to']} on {on} (M.17)")
     for label, rows in (
             ("addition(s) dropped: nothing left to relate", carried.dropped),
             ("addition(s) lost a target", carried.vanished),

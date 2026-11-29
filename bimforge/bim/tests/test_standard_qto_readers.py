@@ -79,7 +79,8 @@ def test_the_takeoff_is_the_same_from_all_three_sets_and_the_new_alone(
     # an element entry records the name it was read under, as for the other
     # aliases (a declared Weight read as GrossWeight): a wall with the new
     # sets alone states its GrossArea as the standard GrossFootPrintArea
-    assert _rows(_without(path, lambda n: n in LEGACY_SETS)) ==         _named(every, "W", "GrossFootPrintArea")
+    assert _rows(_without(path, lambda n: n in LEGACY_SETS)) == \
+        _named(every, "W", "GrossFootPrintArea")
     assert _rows(_without(path, lambda n: n not in LEGACY_SETS)) == every
     # a wall's GrossArea is its standard GrossFootPrintArea
     assert every["W"][0] == pytest.approx(20.0, rel=1e-4)
@@ -143,7 +144,8 @@ def test_the_standard_set_wins_a_repeated_name():
                                   "Qto_TakeoffBaseQuantities",
                                   "BIMForge_BaseQuantities",
                                   "Qto_WallBaseQuantities",
-                                  "Qto_BodyGeometryValidation")] ==         [0, 0, 1, 2, 0]
+                                  "Qto_BodyGeometryValidation")] == \
+        [0, 0, 1, 2, 0]
 
 
 def test_a_body_check_set_does_not_tie_with_the_standard_set():

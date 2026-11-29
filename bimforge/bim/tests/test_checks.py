@@ -233,10 +233,17 @@ def test_cli_refuses_a_file_that_is_not_ifc(tmp_path, capsys):
     assert "error:" in capsys.readouterr().err
 
 
-def test_a_missing_quantity_names_the_classs_standard_set():
-    """M.17: the error names where a wall's quantities are now."""
+@pytest.mark.parametrize("name, now", [
+    ("Height", "BIMForge_BaseQuantities.Height"),
+    ("GrossArea", "Qto_WallBaseQuantities.GrossFootprintArea")])
+def test_a_missing_quantity_names_the_classs_standard_set(name, now):
+    """M.17: the error names where a wall's quantities are now, and where
+    the name asked is stated (an IFC4 wall's footprint is spelt so)."""
     f = _model()
-    with pytest.raises(ValueError, match="Qto_WallBaseQuantities and "
-                                         "BIMForge_BaseQuantities"):
-        record_check(f, WALL, "Qto_BaseQuantities", "Height", sheet="S-3",
+    with pytest.raises(ValueError) as err:
+        record_check(f, WALL, "Qto_BaseQuantities", name, sheet="S-3",
                      sheet_value=8.0, unit="FT")
+    msg = str(err.value)
+    assert ("; an IfcWall's quantities are in Qto_WallBaseQuantities and "
+            "BIMForge_BaseQuantities" in msg)
+    assert msg.endswith(f"; {name} is {now}")
