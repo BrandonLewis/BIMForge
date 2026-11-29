@@ -173,13 +173,13 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | BIMForge_MassHaul | CumulativeVolume, EndStation, EndStationText, StartStation, StartStationText | IfcBuildingElementProxy, IfcEarthworksCut, IfcEarthworksFill | build | both |
 | BIMForge_Model | BimforgeVersion, BuildId, Schema, Source | IfcProject | build, dxf2bim | both |
 | BIMForge_Route | BasedOn, Batter, F_ft, HeelWidth, Route, StemThickness, ToeWidth, W_ft, stem_h_ft | IfcFooting, IfcWall | build | both |
+| BIMForge_Terrain | AcquisitionEnd, AcquisitionStart, AppliedVerticalShift, CarveStatus, Carved, License, MeshSpacing, MeshSpacingUnit, PlaneElevation, PlaneSlopeE, PlaneSlopeN, QualityLevel, Source, SourceCRS, SourceProject, SourceService, SourceVerticalDatum, SourceWorkUnit, SurveyGrade, VerticalShiftSource | IfcGeographicElement | build | both |
 | BidSheet_Activity | ActivityId, Cost, CostCode, HomeItemId, Kind, Manhours | IfcTask | estimate-model | both |
 | BidSheet_Crew | CrewId, Headcount, Members, Writer | IfcLaborResource | estimate-model | both |
 | BidSheet_EstimateItem | AllocatedTotal, CostKey, ItemCode, ItemId, ItemNumber, PricingSource, Quantity, Schedule, Total, Unit, UnitPrice | IfcCostItem | estimate-model | both |
 | BidSheet_EstimateModel | EstimateId, WorkSchedule, Writer | IfcCostSchedule, IfcWorkSchedule | estimate-model | both |
 | Bimforge_CostItem | ActivityId, ElementGlobalId, ElementId, ExactCost, Fraction, ItemId, LaborHours, Reason, TaskId | IfcCostItem | estimate-model, schedule + cost5d | both |
 | Bimforge_Task | MatchIfcClass, TaskId, Wbs | IfcTask | estimate-model, schedule + cost5d, schedule --returned | both |
-| Pset_BimforgeTerrain | AcquisitionEnd, AcquisitionStart, AppliedVerticalShift, CarveStatus, Carved, License, MeshSpacing, MeshSpacingUnit, PlaneElevation, PlaneSlopeE, PlaneSlopeN, QualityLevel, Source, SourceCRS, SourceProject, SourceService, SourceVerticalDatum, SourceWorkUnit, SurveyGrade, VerticalShiftSource | IfcGeographicElement | build | both |
 | Pset_FootingCommon | Reference | IfcFooting | build | both |
 | Pset_RailingCommon | Reference | IfcRailing | build | both |
 | Pset_Stationing | Station | IfcReferent | build | IFC4X3 |
