@@ -211,3 +211,52 @@ def test_the_closing_segment_carries_the_final_direction(tmp_path, bearing,
     assert term.SegmentLength == 0.0
     d = term.StartDirection - _end_direction(last)
     assert abs(math.atan2(math.sin(d), math.cos(d))) < 1e-9
+
+
+def _spliced_kinked_alignment():
+    """A line spliced from two pieces whose join kinks, as a LandXML line is
+    read in when its elements' directions disagree: a tangent at N 10 E,
+    then a right curve leaving 0.5 deg further east than the tangent ran."""
+    a = Alignment(POB, [{"kind": "tangent", "bearing": "N 10-0-0 E",
+                         "length": 120.0}], name="KL")
+    n1, e1 = a.end_point[0], a.end_point[1]
+    b = Alignment({"station": a.s_end, "northing": n1, "easting": e1,
+                   "azimuth": 10.5},
+                  [{"kind": "curve", "delta": "25-0-0", "radius": 400.0,
+                    "turn": "R", "length": 174.533},
+                   {"kind": "tangent", "bearing": "N 35-30-0 E",
+                    "length": 100.0}], name="KL")
+    a.segments.extend(b.segments)
+    a.s_end, a.end_point = b.s_end, b.end_point
+    return a
+
+
+def test_a_curve_after_a_kink_leaves_on_its_own_heading(tmp_path):
+    """At a kinked join point_az(s0) resolves to the previous segment, whose
+    heading the arc used to take: the IFC's arc then ran 0.5 deg off the
+    model's and ended ~1.5 ft from the next tangent (DISCONTINUOUS, which
+    also broke IfcCompositeCurve.CurveContinuous)."""
+    from bimforge.author.placement import ifc_alignment_problems
+    ctx = ProjectContext(name="Kink Fixture", schema="IFC4X3_ADD2", epsg=2226,
+                         base_e=6_594_000.0, base_n=1_943_000.0, base_h=200.0,
+                         guid_ns=uuid.UUID(int=333))
+    al = _spliced_kinked_alignment()
+    seg = al.segments[1]
+    assert seg["kind"] == "curve"
+    assert abs(al.point_az(seg["s0"])[2] - seg["az0"]) > 0.4   # the kink
+    # a sweep refuses a kink; it runs past the join, the IfcAlignment is whole
+    sw = SweptSection("deck", RECT, al, 1130.0, al.s_end - 10.0, origin=ctx)
+    m = StructureModel("kink", ctx)
+    m.add(Element.from_geometry("deck", sw, ifc_class="IfcSlab",
+                                quantities={"volume_cf": sw.volume_cf}))
+    out, f = _emit(tmp_path, m)
+    assert ifc_alignment_problems(m, out) == []
+    hz = [s for s in f.by_type("IfcAlignmentHorizontalSegment")
+          if s.PredefinedType == "CIRCULARARC"]
+    assert len(hz) == 1
+    assert math.isclose(hz[0].StartDirection,
+                        math.radians(90.0 - seg["az0"]), abs_tol=1e-9)
+    # only the closing segment of the plan curve is DISCONTINUOUS
+    for cc in f.by_type("IfcCompositeCurve"):
+        segs = [s for s in cc.Segments if s.is_a("IfcCurveSegment")]
+        assert [s.Transition for s in segs].count("DISCONTINUOUS") <= 1

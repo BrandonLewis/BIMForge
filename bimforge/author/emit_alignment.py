@@ -18,6 +18,7 @@ import math
 import sys
 
 from bimforge.author.alignment import sta
+from bimforge.cad.formats import forward as fwd
 from bimforge.author.sweep import to_model, to_model_elev
 
 
@@ -77,7 +78,12 @@ def _horizontal(f, layout, al, origin, k):
             r = 0.0
             kind = "LINE"
         else:
-            n0, e0, az = al.point_az(seg["s0"])
+            # the curve's own start, never point_az(s0): at a join where
+            # the line kinks (an alignment spliced from LandXML pieces)
+            # point_az resolves s0 to the PREVIOUS segment and its heading,
+            # and the arc would leave on that heading, off the model's
+            n0, e0 = fwd(seg["cn"], seg["ce"], seg["radial0"], seg["radius"])
+            az = seg["az0"]
             # IFC: positive radius turns counter-clockwise (left); bimforge's
             # sign is +1 for a RIGHT turn.
             r = -seg["sign"] * seg["radius"] * k
