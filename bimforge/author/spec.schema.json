@@ -5036,6 +5036,9 @@
         "ifc_instancing": {
           "type": "boolean"
         },
+        "ifc_legacy_qto": {
+          "type": "boolean"
+        },
         "ifc_sweeps": {
           "enum": [
             "exact",

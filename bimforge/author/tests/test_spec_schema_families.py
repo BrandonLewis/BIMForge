@@ -28,6 +28,22 @@ def _family(path: Path) -> str:
     return yaml.safe_load(path.read_text("utf-8"))["family"]
 
 
+@pytest.fixture(scope="session")
+def staged(tmp_path_factory) -> Path:
+    """The examples and the conformance specs in one directory, as the
+    conformance suite builds them (_conformance.build_all): a conformance
+    spec may name an example's tables or paycodes file. Anything a check
+    writes beside a spec (a terrain cache) lands here, not in the tree."""
+    out = tmp_path_factory.mktemp("specs")
+    for entry in EXAMPLES.iterdir():
+        if entry.name.endswith(".yaml"):
+            (out / entry.name).write_bytes(entry.read_bytes())
+    for entry in CONFORMANCE.iterdir():
+        if entry.is_file():
+            (out / entry.name).write_bytes(entry.read_bytes())
+    return out
+
+
 def test_every_shipped_family_has_a_schema_and_no_schema_is_stray():
     from bimforge.author.families.registry import _shipped
     shipped = set(_shipped())
@@ -41,10 +57,10 @@ def test_every_shipped_family_has_a_schema_and_no_schema_is_stray():
 
 
 @pytest.mark.parametrize("spec", SPECS, ids=lambda p: p.stem)
-def test_a_spec_passes_check_spec(spec):
+def test_a_spec_passes_check_spec(spec, staged):
     if _family(spec) in PENDING:
         pytest.skip(f"{_family(spec)}: its schema is PR 2's")
-    problems = ss.check_spec(spec)
+    problems = ss.check_spec(staged / spec.name)
     assert not problems, "\n".join(p.line() for p in problems)
 
 
@@ -62,13 +78,14 @@ def _reads(spec: Path, monkeypatch) -> set[str]:
 
 
 @pytest.mark.parametrize("spec", SPECS, ids=lambda p: p.stem)
-def test_every_parameter_a_family_reads_is_declared(spec, monkeypatch):
+def test_every_parameter_a_family_reads_is_declared(spec, monkeypatch,
+                                                    staged):
     name = _family(spec)
     if name in PENDING:
         pytest.skip(f"{name}: its schema is PR 2's")
     schema = ss.family_schema(name)
     assert schema, f"{name} declares no schema"
-    undeclared = sorted(p for p in _reads(spec, monkeypatch)
+    undeclared = sorted(p for p in _reads(staged / spec.name, monkeypatch)
                         if not p.startswith("tables")
                         and not ss.declared(schema, p))
     assert not undeclared, (f"{name} reads parameters its schema does not "

@@ -244,6 +244,8 @@ def _top_level() -> dict:
         "ifc_allow_local": {"type": "boolean"},
         "ifc_sweeps": {"enum": list(SWEEP_MODES)},
         "ifc_instancing": {"type": "boolean"},
+        # M.17: false writes no Qto_BaseQuantities (load_spec: a bool)
+        "ifc_legacy_qto": {"type": "boolean"},
     }
     outputs.update({k: option_types[k] for k in OUTPUT_OPTIONS})
     return {
