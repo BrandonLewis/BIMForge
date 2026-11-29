@@ -4952,14 +4952,18 @@
           "enum": [
             "warn",
             "error",
-            "off"
+            "off",
+            false,
+            null
           ]
         },
         "schema": {
           "enum": [
             "warn",
             "error",
-            "off"
+            "off",
+            false,
+            null
           ]
         },
         "solid_bodies": {
@@ -4973,7 +4977,8 @@
           "enum": [
             "off",
             "warn",
-            "error"
+            "error",
+            null
           ]
         }
       },

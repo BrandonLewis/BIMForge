@@ -84,7 +84,8 @@ def test_unread_params_warn_error_and_off(tmp_path, capsys):
                   skew_deg=12.0)
     spec = _spec(tmp_path, family="demo-box", params=params)
     assert registry.build_from_spec(spec, check_only=True) == 0      # off by default
-    assert "skew_deg" not in capsys.readouterr().err
+    # (the schema gate names the undeclared key; unread_params says nothing)
+    assert "spec declares 'skew_deg'" not in capsys.readouterr().err
     assert registry.build_from_spec(spec, check_only=True, unread_params="warn") == 0
     assert "spec declares 'skew_deg'" in capsys.readouterr().err
 

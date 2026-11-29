@@ -447,7 +447,11 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     # notice (a family that declares no schema yet) prints nothing here; a
     # missing jsonschema never fails a build, one notice and it goes on.
     from bimforge.author import spec_schema as ss
-    schema_mode = str(gate_cfg.get("schema", "warn")).lower()
+    # as gate.modified reads it: YAML 1.1 reads an unquoted `off` as
+    # false, and an empty `schema:` is the default
+    schema_raw = gate_cfg.get("schema")
+    schema_mode = ("warn" if schema_raw is None else "off"
+                   if schema_raw is False else str(schema_raw).lower())
     if schema_mode not in ss.SCHEMA_MODES:
         raise ValueError(f"{Path(spec_path).name}: gate.schema "
                          f"{schema_mode!r} must be one of {ss.SCHEMA_MODES}")

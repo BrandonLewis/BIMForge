@@ -76,8 +76,10 @@ def test_the_spec_schema_picks_params_by_family():
 def test_the_gate_block_takes_every_mode():
     from bimforge.author.params_tracking import UNREAD_PARAM_MODES
     gate = ss.spec_schema()["properties"]["gate"]["properties"]
-    assert gate["unread_params"]["enum"] == list(UNREAD_PARAM_MODES)
-    assert gate["schema"]["enum"] == list(ss.SCHEMA_MODES)
+    # every mode, plus the YAML forms each entry's code takes: an empty
+    # value (null), and an unquoted `off` (false) where it means off
+    assert gate["unread_params"]["enum"] == [*UNREAD_PARAM_MODES, None]
+    assert gate["schema"]["enum"] == [*ss.SCHEMA_MODES, False, None]
 
 
 jsonschema = pytest.importorskip("jsonschema")
@@ -1265,6 +1267,30 @@ def test_build_with_gate_schema_off_says_nothing(tmp_path, capsys):
     path.write_text(yaml.safe_dump(doc), "utf-8")
     assert build_from_spec(str(path), check_only=True) == 0
     assert "schema:" not in capsys.readouterr().err
+
+
+def test_an_unquoted_off_in_the_gate_reads_as_the_build_reads_it(tmp_path,
+                                                                 capsys):
+    """YAML 1.1 reads `off` as false: gate.schema and gate.modified take it
+    as off (as modified_mode does), gate.unread_params and solid_bodies
+    refuse it (as load_spec and configure_solid_bodies do)."""
+    from bimforge.author.families.registry import build_from_spec
+    path = _demo_spec(tmp_path, spacng_ft=20.0)
+    text = path.read_text("utf-8")
+    path.write_text(text + "gate: {schema: off, modified: off}\n", "utf-8")
+    assert yaml.safe_load(path.read_text("utf-8"))["gate"]["schema"] is False
+    assert build_from_spec(str(path), check_only=True) == 0
+    assert "schema:" not in capsys.readouterr().err
+
+    clean = _demo_spec(tmp_path)
+    base = clean.read_text("utf-8")
+    for gate, ok in (("{modified: off}", True), ("{schema: off}", True),
+                     ("{modified: }", True), ("{unread_params: }", True),
+                     ("{unread_params: off}", False),
+                     ("{solid_bodies: off}", False)):
+        clean.write_text(base + f"gate: {gate}\n", "utf-8")
+        problems = ss.failing(ss.check_spec(clean))
+        assert (not problems) is ok, (gate, [p.line() for p in problems])
 
 
 def test_build_with_an_unknown_gate_schema_mode(tmp_path):

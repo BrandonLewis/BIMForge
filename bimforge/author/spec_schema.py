@@ -300,12 +300,20 @@ def _top_level() -> dict:
             # schema is deliberately stricter
             "gate": {"type": "object", "additionalProperties": False,
                      "properties": {
+                         # YAML 1.1 reads an unquoted `off` as false and an
+                         # empty value as null: each entry takes what the
+                         # code reading it takes (solid_bodies: neither;
+                         # unread_params: null; modified_mode and gate.schema:
+                         # both, false meaning off)
                          "solid_bodies": {"enum": list(SOLID_BODY_MODES)},
-                         "unread_params": {"enum": list(UNREAD_PARAM_MODES)},
+                         "unread_params": {
+                             "enum": [*UNREAD_PARAM_MODES, None]},
                          "ignore": {"type": "array",
                                     "items": {"type": "string"}},
-                         "modified": {"enum": list(MODIFIED_MODES)},
-                         "schema": {"enum": list(SCHEMA_MODES)}}},
+                         "modified": {
+                             "enum": [*MODIFIED_MODES, False, None]},
+                         "schema": {
+                             "enum": [*SCHEMA_MODES, False, None]}}},
             "style_pack": {"type": "string", "minLength": 1},
             "ifc_surfaces": {"type": "object"},
             "bodies": {"type": "array", "items": {
