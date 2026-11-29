@@ -1,6 +1,7 @@
 """The spec's published schema (W.14): bimforge.author.spec_schema."""
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 import types
@@ -1024,3 +1025,28 @@ def test_a_bare_on_key_is_named_as_yaml_reads_it(tmp_path):
 def test_bool_keys_are_found_anywhere():
     assert [p.path for p in ss._bool_keys(
         {"a": [{"b": {False: 1}}], True: 2}, [])] == ["a[0].b.false", "true"]
+
+
+def test_the_shipped_spec_schema_json_is_current():
+    shipped = Path(str(files("bimforge.author") / "spec.schema.json"))
+    assert shipped.is_file(), "run: python scripts/spec_schema.py"
+    assert json.loads(shipped.read_text("utf-8")) == ss.spec_schema(), (
+        "spec.schema.json is stale: run python scripts/spec_schema.py")
+
+
+def test_the_spec_schema_is_a_valid_schema():
+    jsonschema.Draft202012Validator.check_schema(ss.spec_schema())
+
+
+def test_the_spec_schema_renders_the_same_every_time():
+    # sorted keys, LF endings: byte-stable on Windows and Linux CI
+    import importlib.util
+    path = (Path(__file__).resolve().parents[3] / "scripts"
+            / "spec_schema.py")
+    mod_spec = importlib.util.spec_from_file_location(
+        "_spec_schema_script", path)
+    script = importlib.util.module_from_spec(mod_spec)
+    mod_spec.loader.exec_module(script)
+    text = script.render()
+    assert text == script.render()
+    assert "\r" not in text and text.endswith("}\n")
