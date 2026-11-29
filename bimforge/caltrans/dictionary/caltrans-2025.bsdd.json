@@ -1070,7 +1070,7 @@
         "IfcSurfaceFeatureSYMBOLMARKING"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans A24A, A24H",
+      "DocumentReference": "Caltrans 2025 Standard Plans A24A",
       "ClassProperties": [
         {
           "Code": "StandardPlan",
@@ -1154,6 +1154,204 @@
             {
               "Code": "42",
               "Value": "42"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "84",
+              "Value": "84",
+              "Description": "Section 84 MARKINGS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "840515",
+              "Value": "840515",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840516",
+              "Value": "840516",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)"
+            },
+            {
+              "Code": "840517",
+              "Value": "840517",
+              "Description": "PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840519",
+              "Value": "840519",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840596",
+              "Value": "840596",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "840597",
+              "Value": "840597",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "840625",
+              "Value": "840625",
+              "Description": "TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840637",
+              "Value": "840637",
+              "Description": "TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840665",
+              "Value": "840665",
+              "Description": "PAINT PAVEMENT MARKING (1-COAT) (SQFT)"
+            },
+            {
+              "Code": "840666",
+              "Value": "840666",
+              "Description": "PAINT PAVEMENT MARKING (2-COAT) (SQFT)"
+            },
+            {
+              "Code": "846012",
+              "Value": "846012",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)"
+            },
+            {
+              "Code": "847080",
+              "Value": "847080",
+              "Description": "CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)"
+            },
+            {
+              "Code": "847102",
+              "Value": "847102",
+              "Description": "CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)"
+            },
+            {
+              "Code": "847124",
+              "Value": "847124",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "847126",
+              "Value": "847126",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "847148",
+              "Value": "847148",
+              "Description": "METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "847170",
+              "Value": "847170",
+              "Description": "METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "847192",
+              "Value": "847192",
+              "Description": "TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "a24h-pavement-marking-arrow",
+      "Name": "Pavement marking arrow (circular and U-turn)",
+      "ClassType": "Class",
+      "Definition": "A pavement marking arrow on a 1'-0\" grid: Type IX (U-turn) and Types FH I to FH V, the optional and mandatory lane use circular arrows, each with its painted area A in square feet.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSurfaceFeature",
+        "IfcSurfaceFeatureSYMBOLMARKING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans A24H",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "A24H",
+          "IsRequired": true
+        },
+        {
+          "Code": "ArrowType",
+          "PropertyCode": "ArrowType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Arrow type as the sheet labels it: IX U-turn; FH III optional lane use circular; FH V mandatory lane use circular. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "IX",
+              "Value": "IX"
+            },
+            {
+              "Code": "FH I",
+              "Value": "FH I"
+            },
+            {
+              "Code": "FH II",
+              "Value": "FH II"
+            },
+            {
+              "Code": "FH III",
+              "Value": "FH III"
+            },
+            {
+              "Code": "FH IV",
+              "Value": "FH IV"
+            },
+            {
+              "Code": "FH V",
+              "Value": "FH V"
+            }
+          ]
+        },
+        {
+          "Code": "MarkingArea",
+          "PropertyCode": "MarkingArea",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"A\" of the marking, square feet, as printed under each figure: IX 26, FH I 50, FH II 38, FH III 35, FH IV 28, FH V 23 (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "26",
+              "Value": "26"
+            },
+            {
+              "Code": "50",
+              "Value": "50"
+            },
+            {
+              "Code": "38",
+              "Value": "38"
+            },
+            {
+              "Code": "35",
+              "Value": "35"
+            },
+            {
+              "Code": "28",
+              "Value": "28"
+            },
+            {
+              "Code": "23",
+              "Value": "23"
             }
           ]
         },
@@ -20872,6 +21070,315 @@
             {
               "Code": "DRAIN WITH HAUNCHED OVERHANG",
               "Value": "DRAIN WITH HAUNCHED OVERHANG"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-drain-type-a",
+      "Name": "Deck drain Type A",
+      "ClassType": "Class",
+      "Definition": "DRAIN - TYPE \"A\" DETAIL 7-1: a PIPE 6 Std (Galv) drain through the deck under bars 3/4\" dia x 1'-3\", its top set 1/2\" below the deck roadway surface, in a 1'-3\" sloped-concrete basin.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-drain-type-b",
+      "Name": "Deck drain Type B",
+      "ClassType": "Class",
+      "Definition": "DRAIN - TYPE \"B\" DETAIL 7-3, \"For Type 25 barrier railing\": a PIPE 6 Std (Galv) drain at the barrier, 1'-6\" wide recess, 4'-0\" Min from an expansion joint in the rail, an electrolier or a pull box.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-area-drain",
+      "Name": "Area drain",
+      "ClassType": "Class",
+      "Definition": "AREA DRAIN DETAIL 7-4: a 9\" dia cast iron galvanized unit with a grate held by 1/4\" dia x 3/4\" long brass machine screws, 5\" deep, with a 4\" outlet (\"2\" OR 3\" IF NOTED\").",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "OutletDiameter",
+          "PropertyCode": "OutletDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"4\" OUTLET, 2\" OR 3\" IF NOTED\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "2",
+              "Value": "2"
+            },
+            {
+              "Code": "3",
+              "Value": "3"
+            },
+            {
+              "Code": "4",
+              "Value": "4"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-pedestrian-structure-drain",
+      "Name": "Pedestrian structure drain",
+      "ClassType": "Class",
+      "Definition": "PEDESTRIAN STRUCTURE DRAIN DETAIL 7-5: a PIPE 4 Std x 6\" drain, male threads if required, under bars 1/2\" dia x 9\" and 3/4\" dia x 8\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-bleeder-drain",
+      "Name": "Deck bleeder drain",
+      "ClassType": "Class",
+      "Definition": "DECK BLEEDER DRAIN DETAIL 7-6: PIPE 2 Std drains through the deck at the deck seal under HMA, at 20'-0\" Max centers on the low side of the deck, with galv wire mesh 6\" square between the deck seal and the HMA.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "BleederSpacing",
+          "PropertyCode": "BleederSpacing",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"PIPE 2 Std DRAIN @ 20'-0\" Max CENTERS ON LOW SIDE OF DECK\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20"
             }
           ]
         },
@@ -42893,7 +43400,7 @@
       ]
     },
     {
-      "Code": "es-3c-controller-cabinet-foundation-type-lx",
+      "Code": "es-3c1-controller-cabinet-foundation-type-lx",
       "Name": "Controller cabinet foundation and pad (Type LX)",
       "ClassType": "Class",
       "Definition": "Foundation and pad for a Model 342LX, 344LX or 346LX controller cabinet (ES-3C1), and for a Model 342LX or 344LX cabinet with the LX BBS cabinet, right-hand or left-hand installation (ES-3C2): two 9\" x 12\" conduit areas (controller side and 120 V service) and a 10' grounding electrode \"placed 3 inches in front of the service conduit area\".",
@@ -42902,13 +43409,13 @@
         "IfcFootingPAD_FOOTING"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-3C, ES-3C1, ES-3C2",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-3C1, ES-3C2",
       "ClassProperties": [
         {
           "Code": "Reference",
           "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
           "PropertySet": "Pset_FootingCommon",
-          "PredefinedValue": "ES-3C",
+          "PredefinedValue": "ES-3C1",
           "IsRequired": true,
           "Description": "The standard plan the element is built to."
         },
@@ -42916,7 +43423,7 @@
           "Code": "StandardPlan",
           "PropertyCode": "StandardPlan",
           "PropertySet": "Caltrans_StandardPlan",
-          "PredefinedValue": "ES-3C",
+          "PredefinedValue": "ES-3C1",
           "IsRequired": true
         },
         {
@@ -43609,7 +44116,7 @@
         "IfcSignalVISUAL"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-4B, ES-4D",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-4B, ES-4D, ES-4A",
       "ClassProperties": [
         {
           "Code": "StandardPlan",
@@ -56710,7 +57217,7 @@
         "IfcSignalVISUAL"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-7J, ES-4A, ES-4D",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-7J, ES-4A, ES-4D, ES-14B",
       "ClassProperties": [
         {
           "Code": "StandardPlan",
@@ -56801,7 +57308,7 @@
         "IfcElementAssemblySIGNALASSEMBLY"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-7J, ES-6A, ES-6F, ES-7M, ES-7N, ES-7O",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-7J, ES-6A, ES-6F, ES-7M, ES-7N, ES-7O, ES-14B",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -56923,7 +57430,7 @@
         "IfcElementAssemblyMAST"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-7J, ES-7M, ES-7N, ES-7O",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-7J, ES-7M, ES-7N, ES-7O, ES-14B",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -57097,7 +57604,7 @@
         "IfcElementAssemblySIGNALASSEMBLY"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-7K, ES-7L, ES-7M, ES-7N, ES-7O",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-7K, ES-7L, ES-7M, ES-7N, ES-7O, ES-14B",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -57211,7 +57718,7 @@
         "IfcElementAssemblySIGNALASSEMBLY"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-7K, ES-7L, ES-7M, ES-7N, ES-7O",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-7K, ES-7L, ES-7M, ES-7N, ES-7O, ES-14B",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -57325,7 +57832,7 @@
         "IfcElementAssemblySIGNALASSEMBLY"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-7K, ES-7L, ES-7M, ES-7N, ES-7O",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-7K, ES-7L, ES-7M, ES-7N, ES-7O, ES-14B",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -62238,7 +62745,7 @@
         "IfcMemberPOST"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans ES-18B, ES-18C, ES-18D, ES-18E, ES-19A, ES-19B, ES-19C, ES-19D, ES-19E",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-18B, ES-19A, ES-19B, ES-19C, ES-19D, ES-19E",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -62401,6 +62908,550 @@
             {
               "Code": "12'",
               "Value": "12'"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "86",
+              "Value": "86",
+              "Description": "Section 86 GENERAL"
+            },
+            {
+              "Code": "87",
+              "Value": "87",
+              "Description": "Section 87 ELECTRICAL SYSTEMS"
+            },
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "872001",
+              "Value": "872001",
+              "Description": "TEMPORARY LIGHTING SYSTEMS (LS)"
+            },
+            {
+              "Code": "872002",
+              "Value": "872002",
+              "Description": "TEMPORARY SIGNAL SYSTEMS (LS)"
+            },
+            {
+              "Code": "872004",
+              "Value": "872004",
+              "Description": "TEMPORARY FLASHING BEACON SYSTEMS (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "es-18c-temporary-wood-pole-guyed",
+      "Name": "Temporary wood pole, guyed, no signals on spans",
+      "ClassType": "Class",
+      "Definition": "Guyed temporary wood pole carrying an overhead bundle with no signals on its spans: Case 1G pole at dead end, 2G pole at dead end, 3G pole at corner and 4G pole at junction, with attachments, guyed by a 1/2\" guy wire with a white guy marker and strain insulator.",
+      "RelatedIfcEntityNamesList": [
+        "IfcMember",
+        "IfcMemberPOST"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-18C, ES-19A, ES-19B, ES-19C, ES-19D, ES-19E",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_MemberCommon",
+          "PredefinedValue": "ES-18C",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "ES-18C",
+          "IsRequired": true
+        },
+        {
+          "Code": "PoleCase",
+          "PropertyCode": "PoleCase",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Pole case of the pole selection table, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1G",
+              "Value": "1G"
+            },
+            {
+              "Code": "2G",
+              "Value": "2G"
+            },
+            {
+              "Code": "3G",
+              "Value": "3G"
+            },
+            {
+              "Code": "4G",
+              "Value": "4G"
+            }
+          ]
+        },
+        {
+          "Code": "OverheadSpan",
+          "PropertyCode": "OverheadSpan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Overhead bundle horizontal span (Max), the row group of the table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "50",
+              "Value": "50"
+            },
+            {
+              "Code": "100",
+              "Value": "100"
+            },
+            {
+              "Code": "150",
+              "Value": "150"
+            },
+            {
+              "Code": "200",
+              "Value": "200"
+            }
+          ]
+        },
+        {
+          "Code": "MaximumSag",
+          "PropertyCode": "MaximumSag",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"Maximum dp\" column of the pole selection table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            },
+            {
+              "Code": "1.5",
+              "Value": "1.5"
+            },
+            {
+              "Code": "2.0",
+              "Value": "2.0"
+            },
+            {
+              "Code": "2.5",
+              "Value": "2.5"
+            }
+          ]
+        },
+        {
+          "Code": "MinimumPoleClass",
+          "PropertyCode": "MinimumPoleClass",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Minimum wood pole class from the pole selection table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1",
+              "Value": "1"
+            },
+            {
+              "Code": "H-1",
+              "Value": "H-1"
+            },
+            {
+              "Code": "H-2",
+              "Value": "H-2"
+            },
+            {
+              "Code": "H-3",
+              "Value": "H-3"
+            },
+            {
+              "Code": "H-4",
+              "Value": "H-4"
+            },
+            {
+              "Code": "H-5",
+              "Value": "H-5"
+            },
+            {
+              "Code": "H-6",
+              "Value": "H-6"
+            }
+          ]
+        },
+        {
+          "Code": "PoleEmbedment",
+          "PropertyCode": "PoleEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pole embedment \"E\" from the pole selection table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "9'",
+              "Value": "9'"
+            },
+            {
+              "Code": "10'",
+              "Value": "10'"
+            },
+            {
+              "Code": "11'",
+              "Value": "11'"
+            },
+            {
+              "Code": "12'",
+              "Value": "12'"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "86",
+              "Value": "86",
+              "Description": "Section 86 GENERAL"
+            },
+            {
+              "Code": "87",
+              "Value": "87",
+              "Description": "Section 87 ELECTRICAL SYSTEMS"
+            },
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "872001",
+              "Value": "872001",
+              "Description": "TEMPORARY LIGHTING SYSTEMS (LS)"
+            },
+            {
+              "Code": "872002",
+              "Value": "872002",
+              "Description": "TEMPORARY SIGNAL SYSTEMS (LS)"
+            },
+            {
+              "Code": "872004",
+              "Value": "872004",
+              "Description": "TEMPORARY FLASHING BEACON SYSTEMS (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "es-18d-temporary-wood-pole-guyed-with-signal-faces-on-spans",
+      "Name": "Temporary wood pole, guyed, with signal faces on spans",
+      "ClassType": "Class",
+      "Definition": "Guyed temporary wood pole carrying an overhead bundle with signal faces on its spans: Case 1GT pole at dead end, 2GT pole at corner and 3GT pole at junction, with attachments.",
+      "RelatedIfcEntityNamesList": [
+        "IfcMember",
+        "IfcMemberPOST"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-18D, ES-19A, ES-19B, ES-19C, ES-19D, ES-19E",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_MemberCommon",
+          "PredefinedValue": "ES-18D",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "ES-18D",
+          "IsRequired": true
+        },
+        {
+          "Code": "PoleCase",
+          "PropertyCode": "PoleCase",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Pole case of the pole selection table, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1GT",
+              "Value": "1GT"
+            },
+            {
+              "Code": "2GT",
+              "Value": "2GT"
+            },
+            {
+              "Code": "3GT",
+              "Value": "3GT"
+            }
+          ]
+        },
+        {
+          "Code": "OverheadSpan",
+          "PropertyCode": "OverheadSpan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Overhead bundle horizontal span (Max), the row group of the table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "50",
+              "Value": "50"
+            },
+            {
+              "Code": "100",
+              "Value": "100"
+            },
+            {
+              "Code": "150",
+              "Value": "150"
+            }
+          ]
+        },
+        {
+          "Code": "MaximumSag",
+          "PropertyCode": "MaximumSag",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"Maximum dp\" column of the pole selection table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            },
+            {
+              "Code": "1.5",
+              "Value": "1.5"
+            },
+            {
+              "Code": "2.0",
+              "Value": "2.0"
+            }
+          ]
+        },
+        {
+          "Code": "MinimumPoleClass",
+          "PropertyCode": "MinimumPoleClass",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Minimum wood pole class from the pole selection table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "H-2",
+              "Value": "H-2"
+            },
+            {
+              "Code": "H-3",
+              "Value": "H-3"
+            },
+            {
+              "Code": "H-4",
+              "Value": "H-4"
+            },
+            {
+              "Code": "H-5",
+              "Value": "H-5"
+            }
+          ]
+        },
+        {
+          "Code": "PoleEmbedment",
+          "PropertyCode": "PoleEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pole embedment \"E\" from the pole selection table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "10'",
+              "Value": "10'"
+            },
+            {
+              "Code": "11'",
+              "Value": "11'"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "86",
+              "Value": "86",
+              "Description": "Section 86 GENERAL"
+            },
+            {
+              "Code": "87",
+              "Value": "87",
+              "Description": "Section 87 ELECTRICAL SYSTEMS"
+            },
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "872001",
+              "Value": "872001",
+              "Description": "TEMPORARY LIGHTING SYSTEMS (LS)"
+            },
+            {
+              "Code": "872002",
+              "Value": "872002",
+              "Description": "TEMPORARY SIGNAL SYSTEMS (LS)"
+            },
+            {
+              "Code": "872004",
+              "Value": "872004",
+              "Description": "TEMPORARY FLASHING BEACON SYSTEMS (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "es-18e-temporary-wood-pole-non-guyed-with-signal-faces-on-span",
+      "Name": "Temporary wood pole, non-guyed, with signal faces on span",
+      "ClassType": "Class",
+      "Definition": "Non-guyed temporary wood pole at a dead end (Case 1NT) carrying an overhead bundle with signal faces on its span, 75' horizontal span Max.",
+      "RelatedIfcEntityNamesList": [
+        "IfcMember",
+        "IfcMemberPOST"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans ES-18E, ES-19A, ES-19B, ES-19C, ES-19D, ES-19E",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_MemberCommon",
+          "PredefinedValue": "ES-18E",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "ES-18E",
+          "IsRequired": true
+        },
+        {
+          "Code": "PoleCase",
+          "PropertyCode": "PoleCase",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Pole case of the pole selection table, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1NT",
+              "Value": "1NT"
+            }
+          ]
+        },
+        {
+          "Code": "OverheadSpan",
+          "PropertyCode": "OverheadSpan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Overhead bundle horizontal span (Max), the row group of the table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75"
+            }
+          ]
+        },
+        {
+          "Code": "MaximumSag",
+          "PropertyCode": "MaximumSag",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"Maximum dp\" column of the pole selection table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            },
+            {
+              "Code": "1.5",
+              "Value": "1.5"
+            },
+            {
+              "Code": "2.0",
+              "Value": "2.0"
+            }
+          ]
+        },
+        {
+          "Code": "MinimumPoleClass",
+          "PropertyCode": "MinimumPoleClass",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Minimum wood pole class from the pole selection table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "H-5",
+              "Value": "H-5"
+            },
+            {
+              "Code": "H-6",
+              "Value": "H-6"
+            }
+          ]
+        },
+        {
+          "Code": "PoleEmbedment",
+          "PropertyCode": "PoleEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pole embedment \"E\" from the pole selection table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "13'",
+              "Value": "13'"
             }
           ]
         },
@@ -67965,7 +69016,7 @@
     },
     {
       "Code": "p51-edge-drain-outlet",
-      "Name": "Edge drain outlet, vent and cleanout",
+      "Name": "Edge drain outlet and vent",
       "ClassType": "Class",
       "Definition": "\"EDGE DRAIN OUTLET AND VENT DETAILS\" and \"EDGE DRAIN CLEANOUT AND VENT DETAILS\": unslotted 3\" plastic pipe from the edge drain to an outlet (Types A to E), a vent (Types F, G) or a cleanout (Types 1 to 3), with smooth curves R=30\" Min, couplings, Y fittings and a concrete splash pad where shown.",
       "RelatedIfcEntityNamesList": [
@@ -67973,7 +69024,7 @@
         "IfcPipeSegmentRIGIDSEGMENT"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans P51, P52",
+      "DocumentReference": "Caltrans 2025 Standard Plans P51",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -67995,7 +69046,7 @@
           "PropertyCode": "OutletType",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet, Type E outlet connection to drainage pipe, Type F vent, Type G vent (concrete shoulders, P52), Type 1, 2 and 3 cleanouts (P52). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet, Type E outlet connection to drainage pipe, Type F vent. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "A",
@@ -68020,11 +69071,100 @@
             {
               "Code": "F",
               "Value": "F"
+            }
+          ]
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Outlet pipe diameter, \"(UNSLOTTED) 3\" PLASTIC PIPE\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681107",
+              "Value": "681107",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
             },
             {
-              "Code": "G",
-              "Value": "G"
+              "Code": "681112",
+              "Value": "681112",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
             },
+            {
+              "Code": "681113",
+              "Value": "681113",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/p50-pavement-structure-drainage-system"
+        }
+      ]
+    },
+    {
+      "Code": "p52-edge-drain-cleanout-and-vent",
+      "Name": "Edge drain cleanout and vent",
+      "ClassType": "Class",
+      "Definition": "EDGE DRAIN CLEANOUT AND VENT DETAILS: unslotted 3\" plastic pipe from the slotted edge drain through a \"Y\" fitting, R=30\" Min, to a Type 1 or Type 2 cleanout under an HMA shoulder, or a Type 3 cleanout or Type G vent at a concrete shoulder, closed by a plastic pipe plug (Detail A) or a vent cover.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P52",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P52",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P52",
+          "IsRequired": true
+        },
+        {
+          "Code": "CleanoutType",
+          "PropertyCode": "CleanoutType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Type 1 cleanout, Type 2 cleanout, Type 3 cleanout or Type G vent (Types 3 and G at concrete shoulders, Note 4). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
             {
               "Code": "1",
               "Value": "1"
@@ -68036,6 +69176,10 @@
             {
               "Code": "3",
               "Value": "3"
+            },
+            {
+              "Code": "G",
+              "Value": "G"
             }
           ]
         },
@@ -68044,7 +69188,7 @@
           "PropertyCode": "DrainDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Outlet pipe diameter, \"(UNSLOTTED) 3\" PLASTIC PIPE\". Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "\"3\" PLASTIC PIPE (UNSLOTTED)\". Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "3",
@@ -68512,6 +69656,15 @@
       "Definition": "Bedding alternative."
     },
     {
+      "Code": "BleederSpacing",
+      "Name": "Bleeder spacing",
+      "DataType": "Real",
+      "Definition": "\"PIPE 2 Std DRAIN @ 20'-0\" Max CENTERS ON LOW SIDE OF DECK\".",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "BlockOutSize",
       "Name": "Block out size",
       "DataType": "String",
@@ -68632,6 +69785,12 @@
       "Units": [
         "ft"
       ]
+    },
+    {
+      "Code": "CleanoutType",
+      "Name": "Cleanout type",
+      "DataType": "String",
+      "Definition": "Type 1 cleanout, Type 2 cleanout, Type 3 cleanout or Type G vent (Types 3 and G at concrete shoulders, Note 4)."
     },
     {
       "Code": "ConcreteStrength",
@@ -70006,6 +71165,15 @@
       "Definition": "Aso, outer cage reinforcement, square inches per LF."
     },
     {
+      "Code": "OutletDiameter",
+      "Name": "Outlet diameter",
+      "DataType": "Real",
+      "Definition": "\"4\" OUTLET, 2\" OR 3\" IF NOTED\".",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "OutletPipeDiameter",
       "Name": "Outlet pipe diameter",
       "DataType": "Real",
@@ -70018,7 +71186,7 @@
       "Code": "OutletType",
       "Name": "Outlet type",
       "DataType": "String",
-      "Definition": "Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet, Type E outlet connection to drainage pipe, Type F vent, Type G vent (concrete shoulders, P52), Type 1, 2 and 3 cleanouts (P52)."
+      "Definition": "Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet, Type E outlet connection to drainage pipe, Type F vent."
     },
     {
       "Code": "OutsideLength",
