@@ -234,16 +234,20 @@ def _top_level() -> dict:
     """The spec's own keys, from the constants load_spec checks with."""
     from bimforge.author.emit_ifc import SWEEP_MODES
     from bimforge.author.families.registry import (OUTPUT_KEYS,
+                                                   OUTPUT_OPTIONS,
                                                    REQUIRED_SPEC_KEYS)
     from bimforge.author.gate import SOLID_BODY_MODES
     from bimforge.author.modified import MODIFIED_MODES
     from bimforge.author.params_tracking import UNREAD_PARAM_MODES
     outputs = {k: _str_or_null() for k in OUTPUT_KEYS}
-    outputs.update({
+    # every option load_spec allows, typed here: a new one in
+    # OUTPUT_OPTIONS fails here until it is given its type
+    option_types = {
         "ifc_allow_local": {"type": "boolean"},
         "ifc_sweeps": {"enum": list(SWEEP_MODES)},
         "ifc_instancing": {"type": "boolean"},
-    })
+    }
+    outputs.update({k: option_types[k] for k in OUTPUT_OPTIONS})
     return {
         "type": "object",
         "required": list(REQUIRED_SPEC_KEYS),

@@ -56,6 +56,14 @@ def test_the_spec_schema_takes_the_registry_s_own_keys():
     assert outs["ifc_sweeps"]["enum"] == list(SWEEP_MODES)
 
 
+def test_the_outputs_are_load_spec_s_files_and_options_exactly():
+    """The schema's outputs keys are load_spec's own two sets, so an
+    option added to OUTPUT_OPTIONS cannot be missed by the schema."""
+    from bimforge.author.families.registry import OUTPUT_KEYS, OUTPUT_OPTIONS
+    outs = ss.spec_schema()["properties"]["outputs"]["properties"]
+    assert set(outs) == set(OUTPUT_KEYS) | set(OUTPUT_OPTIONS)
+
+
 def test_the_spec_schema_picks_params_by_family():
     sch = ss.spec_schema()
     assert "params/demo-box" in sch["$defs"]

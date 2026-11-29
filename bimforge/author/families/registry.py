@@ -166,6 +166,9 @@ def get(name: str, family_paths=()):
 REQUIRED_SPEC_KEYS = ("family", "params", "paycodes", "outputs", "project")
 OUTPUT_KEYS = ("dxf", "ifc", "takeoff_map", "qto", "step", "bbs", "masshaul",
                "walls", "structures", "guardrail", "path", "path_checks")
+#: outputs keys that set how a file is written, not a file to write
+#: (spec_schema types each one, so a new option is typed there too)
+OUTPUT_OPTIONS = ("ifc_allow_local", "ifc_sweeps", "ifc_instancing")
 #: outputs a family writes from StructureModel.tables, as CSV
 TABLE_OUTPUTS = ("walls", "structures", "guardrail", "path", "path_checks")
 
@@ -222,8 +225,7 @@ def load_spec(path: Path | str) -> dict:
     if missing:
         raise ValueError(f"{path.name}: missing spec keys {missing}")
     outs = spec["outputs"]
-    unknown = set(outs) - set(OUTPUT_KEYS) - {"ifc_allow_local", "ifc_sweeps",
-                                              "ifc_instancing"}
+    unknown = set(outs) - set(OUTPUT_KEYS) - set(OUTPUT_OPTIONS)
     if unknown:
         raise ValueError(f"{path.name}: unknown outputs keys {sorted(unknown)}")
     from bimforge.author.emit_ifc import SWEEP_MODES
