@@ -10,9 +10,10 @@ The parent's Identification is the bare item number of the map entry's
 none), so every code a bid item takes off lands under ONE pay
 item, and an internal ESTIMATE schedule can pair its parents with these by
 Identification alone. Each child's CostQuantities references the element's
-OWN Qto quantity entity — `ifcopenshell.api.cost.assign_cost_item_quantity`
-appends the same entity instance, not a copy, and control-links the element
-— so the priced quantity IS the model quantity. The parent carries no cost
+OWN Qto quantity entity — the same entity instance, not a copy, and only
+the one priced (M.17: one set family per schedule, `_cost_sets`), the child
+control-linking the element — so the priced quantity IS the model quantity,
+counted once. The parent carries no cost
 value; consumers sum a valueless parent's children (children partition the
 quantities, so the sum is honest).
 
@@ -84,10 +85,12 @@ from bimforge.bim.cost5d import (_classification, _code_reference,
                                  ifc_datetime, remove_declared_cost_schedule)
 from bimforge.bim.costload import (ITEMS_KEY, code_costs, pay_item_id,
                                    validate_costs)
+from bimforge.author.standard_qto import LEGACY_SETS
 from bimforge.bim.ifc_takeoff import (
     DEFAULT_UNIT, MEASURE_DIM, classifications_of, convert, count_quantity,
-    QUANTITY_DIM, normalize_map, quantities_of, quantity_entities,
-    quantity_scale, resolve_measure, _declared, _unit_scales)
+    QUANTITY_DIM, normalize_map, quantity_entities, quantity_scale,
+    quantity_sets, resolve_measure, states_new_sets, _declared,
+    _unit_scales)
 
 #: stage -> (IfcCostScheduleTypeEnum, Status)
 STAGES = {"tender": ("TENDER", "PLANNED"),
@@ -370,6 +373,40 @@ def _leaf_money(ci, scales: dict) -> float:
     return total
 
 
+def _new_set(name: str) -> bool:
+    return name not in LEGACY_SETS
+
+
+def _old_set(name: str) -> bool:
+    return name in LEGACY_SETS
+
+
+def _cost_sets(model):
+    """element -> the predicate on a set's name its cost quantities are read
+    through (M.17), one set family per schedule. A file that states its
+    quantities in the new sets (ifc_takeoff.states_new_sets) is read
+    through those alone, on every item, so no cost item points at a
+    quantity of Qto_BaseQuantities, which the next release drops
+    (ProjectCommand apportions a cost item's value through these
+    references). An older file reads each element's old generic set where
+    it has one, else its others."""
+    if states_new_sets(model):
+        return lambda el: _new_set
+
+    def per_element(el):
+        return (_old_set if any(q.Name in LEGACY_SETS
+                                for q in quantity_sets(el)) else None)
+    return per_element
+
+
+def _on_occurrence(el, q) -> bool:
+    """Whether quantity `q` is in one of `el`'s own sets, not its type's."""
+    return any(q in (rel.RelatingPropertyDefinition.Quantities or ())
+               for rel in getattr(el, "IsDefinedBy", None) or ()
+               if rel.is_a("IfcRelDefinesByProperties")
+               and rel.RelatingPropertyDefinition.is_a("IfcElementQuantity"))
+
+
 def embed_estimate(model, tmap: dict, costs: dict, *,
                    schedule_name: str | None = None,
                    stage: str = "tender",
@@ -423,6 +460,7 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
     _remove_named(model, cost_name, legacy_name=f"{name} estimate")
     scales = _unit_scales(model)
     basis_of = _UnitBasis(model)
+    cost_sets = _cost_sets(model)
 
     cs = add_declared_cost_schedule(model, name=cost_name,
                                     predefined_type=schedule_type,
@@ -467,7 +505,11 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
             elements = elements_by_code.get(code, [])
             eligible = []
             for el in elements:
-                qtys = quantities_of(el)          # NATIVE — matches the rate
+                # one set family for the whole schedule (M.17, _cost_sets)
+                ents = quantity_entities(el, sets=cost_sets(el))
+                qtys = {n: float(q[3]) for n, q in ents.items()   # NATIVE
+                        if isinstance(q[3], (int, float))
+                        and not isinstance(q[3], bool)}
                 # the takeoff's aliases (#363): a map's plain Weight reads
                 # an element's GrossWeight, and the other way round
                 found = resolve_measure(qtys, measure)
@@ -477,7 +519,7 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
                     continue
                 # the raw value's own scale: its quantity's Unit when it
                 # names one, else the project unit of the dimension
-                q_ent = quantity_entities(el).get(found)
+                q_ent = ents[found]
                 eligible.append((el, found, qtys[found], q_ent,
                                  quantity_scale(q_ent, scales, dim)))
             if not eligible:
@@ -496,28 +538,25 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
             priced = []   # (cost value, rate per raw unit, raw qty, scale)
             for el, found, raw_qty, q_ent, q_scale in eligible:
                 rate = per_si * q_scale
-                child = cost.add_cost_item(model, cost_item=parent)
-                cost.edit_cost_item(model, child, attributes={
-                    "Name": el.Name or f"{el.is_a()}-{el.GlobalId[:6]}"})
-                cost.assign_cost_item_quantity(model, cost_item=child,
-                                               products=[el],
-                                               prop_name=found)
-                if not (child.CostQuantities or ()):
+                if not _on_occurrence(el, q_ent):
                     # The measure passed eligibility off an INHERITED type
-                    # Qto (quantities_of reads the type; assign walks only
-                    # the occurrence's IsDefinedBy) — pricing this child
-                    # would leave a rate with no quantities, which consumers
-                    # read as a lump total. Unwind it: unassign first
-                    # (remove_cost_item skips rels it is RelatingControl of,
-                    # which would dangle), then reroute the element.
-                    for arel in list(child.Controls or []):
-                        ctl.unassign_control(
-                            model, relating_control=child,
-                            related_objects=list(arel.RelatedObjects))
-                    cost.remove_cost_item(model, cost_item=child)
+                    # Qto (quantity_entities reads the type): a child priced
+                    # on it would hold none of its element's own quantities,
+                    # which consumers read as a lump total. Reroute the
+                    # element instead.
                     report.elements_missing_measure.append(
                         (el.Name or el.is_a(), code, measure))
                     continue
+                child = cost.add_cost_item(model, cost_item=parent)
+                cost.edit_cost_item(model, child, attributes={
+                    "Name": el.Name or f"{el.is_a()}-{el.GlobalId[:6]}"})
+                # the one quantity priced (M.17), never every same-named
+                # quantity of the element's sets, which
+                # assign_cost_item_quantity(prop_name=) would reference:
+                # through the overlap that is the old set's too
+                ctl.assign_control(model, related_objects=[el],
+                                   relating_control=child)
+                child.CostQuantities = (q_ent,)
                 cv = cost.add_cost_value(model, parent=child)
                 cv.UnitBasis = basis_of(q_ent, dim, q_scale)
                 priced.append((cv, rate, raw_qty, q_scale))

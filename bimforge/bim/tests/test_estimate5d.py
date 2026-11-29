@@ -1050,3 +1050,56 @@ def test_a_credit_snaps_to_its_cost():
     report = estimate5d.embed_estimate(model, PILE_MAP, costs)
     assert "PILE-200W-FRN" in report.snapped_to_cost
     assert report.by_code["PILE-200W-FRN"]["extended"] ==         pytest.approx(-615.16, abs=1e-9)
+
+
+def _pile_with_sets(sets):
+    """_pile_ifc's pile with its quantity sets replaced by {set: values}."""
+    f = _pile_ifc()
+    pile = f.by_type("IfcPile")[0]
+    for rel in list(pile.IsDefinedBy or ()):
+        if rel.RelatingPropertyDefinition.is_a("IfcElementQuantity"):
+            ifcopenshell.api.pset.remove_pset(
+                f, product=pile, pset=rel.RelatingPropertyDefinition)
+    for name, values in sets.items():
+        qto = ifcopenshell.api.pset.add_qto(f, product=pile, name=name)
+        ifcopenshell.api.pset.edit_qto(f, qto=qto, properties=values)
+    return f
+
+
+def _cost_sets(f):
+    """[[the set of each CostQuantities entry] per cost item that has one]."""
+    out = []
+    for ci in f.by_type("IfcCostItem"):
+        if ci.CostQuantities:
+            out.append([next(e.Name for e in f.get_inverse(q)
+                             if e.is_a("IfcElementQuantity"))
+                        for q in ci.CostQuantities])
+    return out
+
+
+def test_cost_items_reference_the_new_sets_only():
+    """M.17: through the overlap the pile's Length is in the old set and its
+    standard set; the cost item references the standard set's alone."""
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Length": 12_500.0},
+        "BIMForge_BaseQuantities": {"Count": 1}})
+    estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert _cost_sets(f) == [["Qto_PileBaseQuantities"]]
+
+
+def test_a_file_from_before_references_its_old_set_once():
+    f = _pile_with_sets({"Qto_BaseQuantities": {"Length": 12_500.0,
+                                                "Count": 1}})
+    estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert _cost_sets(f) == [["Qto_BaseQuantities"]]
+
+
+def test_a_file_whose_standard_set_holds_part_never_mixes():
+    # a 0.1.132-0.1.134 road corridor: a standard set beside the old one,
+    # which alone has the element's Count
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Length": 12_500.0}})
+    estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert _cost_sets(f) == [["Qto_BaseQuantities"]]
