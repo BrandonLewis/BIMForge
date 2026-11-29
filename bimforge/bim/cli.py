@@ -3427,7 +3427,7 @@ def main(argv=None) -> int:
 def _schema_dependency(exc: ImportError) -> int:
     """A missing jsonschema, named with the extra that installs it (the
     generic handler in main names only bimforge[all])."""
-    if exc.name and exc.name != "jsonschema":
+    if exc.name != "jsonschema":
         raise exc
     print("error: missing dependency (jsonschema): spec-check needs it; "
           "install with:\n"

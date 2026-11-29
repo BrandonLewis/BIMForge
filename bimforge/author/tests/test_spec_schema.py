@@ -1246,7 +1246,7 @@ def test_build_warns_on_a_schema_problem_and_builds(tmp_path, capsys):
     from bimforge.author.families.registry import build_from_spec
     path = _demo_spec(tmp_path, spacng_ft=20.0)
     assert build_from_spec(str(path), check_only=True) == 0
-    assert "schema: params:" in capsys.readouterr().err
+    assert "spec-check: schema: params:" in capsys.readouterr().err
 
 
 def test_build_refuses_with_gate_schema_error(tmp_path, capsys):
@@ -1256,7 +1256,7 @@ def test_build_refuses_with_gate_schema_error(tmp_path, capsys):
     doc["gate"] = {"schema": "error"}
     path.write_text(yaml.safe_dump(doc), "utf-8")
     assert build_from_spec(str(path), check_only=True) == 1
-    assert "schema: params:" in capsys.readouterr().err
+    assert "spec-check: schema: params:" in capsys.readouterr().err
 
 
 def test_build_with_gate_schema_off_says_nothing(tmp_path, capsys):

@@ -59,8 +59,6 @@ SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 #: may be named anything)
 _FILE_NAME = re.compile(r"[a-z0-9][a-z0-9-]*")
 SECTIONS = ("family", "params", "tables", "selectors")
-#: documentation keys a closed params object still takes
-DOC_KEYS = ("notes", "sheets")
 
 _PACK_REF = r"^[a-z0-9_]+/([0-9]{4}/)?[a-z0-9_-]+$"
 SHARED_DEFS = {
@@ -386,7 +384,8 @@ def _require_jsonschema():
         import jsonschema
     except ImportError:
         raise ImportError("checking a spec needs jsonschema: "
-                          "pip install bimforge[schema]") from None
+                          "pip install bimforge[schema]",
+                          name="jsonschema") from None
     return jsonschema
 
 

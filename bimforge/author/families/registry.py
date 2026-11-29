@@ -456,17 +456,27 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         raise ValueError(f"{Path(spec_path).name}: gate.schema "
                          f"{schema_mode!r} must be one of {ss.SCHEMA_MODES}")
     if schema_mode != "off":
+        # its lines carry `spec-check:` so they are not read as the
+        # build's own `tables:` report of a project's table changes (M.9)
         try:
             schema_bad = ss.failing(ss.check_spec(spec_path, family_paths))
         except ImportError as exc:
             schema_bad = []
             print(f"notice: the spec is not checked against its schema "
                   f"({exc})", file=sys.stderr)
+        except ValueError as exc:
+            # a schema that cannot be read (a third party's PARAMS_SCHEMA):
+            # warn never fails a build for it, error does
+            if schema_mode == "error":
+                raise
+            schema_bad = []
+            print(f"notice: the spec is not checked against its schema "
+                  f"({exc})", file=sys.stderr)
         for p in schema_bad:
-            print(p.line(), file=sys.stderr)
+            print(f"spec-check: {p.line()}", file=sys.stderr)
         if schema_bad and schema_mode == "error":
             return 1
-    unread =str(gate_cfg.get("unread_params", unread_params)).lower()
+    unread = str(gate_cfg.get("unread_params", unread_params)).lower()
     ignore = tuple(gate_cfg.get("ignore") or ())
     params = spec_params(spec, alignments)
     terrain = spec.get("_terrain")
