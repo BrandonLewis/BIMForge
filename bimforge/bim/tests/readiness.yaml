@@ -217,8 +217,8 @@ specs:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
-  approach-slab:
-    grid: Approach slab (B9) *
+  caltrans-b9-approach-slab:
+    grid: Approach slab (B9)
     elements: 1
     typed: none
     class: none
@@ -233,7 +233,7 @@ specs:
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
   spillway:
-    grid: Spillway *
+    grid: Spillway
     elements: 17
     typed: none
     class: none
@@ -247,8 +247,8 @@ specs:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
-  headwall-926-rack-guardrail:
-    grid: Headwall 926 *
+  sacramento-county-9-26h-headwall:
+    grid: Headwall (Sac. County 9-26H)
     elements: 7
     typed: 1
     class: 1
@@ -266,7 +266,7 @@ specs:
       standard_qto: 'M.17: IfcDiscreteAccessory (the trash rack): buildingSMART
         has no standard quantity set for it'
   pipe-supports:
-    grid: Pipe supports *
+    grid: Pipe supports
     elements: 24
     typed: none
     class: none
