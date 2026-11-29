@@ -27,6 +27,14 @@ into `bimforge/caltrans/dictionary/caltrans-2025.bsdd.json` (bSDD import
 format), and `tests/test_caltrans_dictionary.py` holds the two in step and
 against the inventory.
 
+`item-codes.yaml` is every standard item code of the 2026-04-20 list, with its
+unit, its specification section, whether it is a final pay item, and the
+PAYMENT clause that measures it, quoting that clause's sentences where they
+define the item's payment quantity by name. The same script builds it into
+the pay item dictionary, `caltrans-items-2025.bsdd.json`: a class per code,
+related to the Caltrans types whose `pay_items` name it.
+`tests/test_caltrans_items.py` checks it.
+
 The tables are package data now: `bimforge/caltrans/tables/2025/`, read with
 `bimforge.caltrans.load_table` or a spec's `params.tables_pack`. They are
 hand-transcribed dimension, quantity and reinforcement tables from the
