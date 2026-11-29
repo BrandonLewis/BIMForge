@@ -131,11 +131,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  [{i}/{len(targets)}] {status:4s} [{series}] {name} ({len(data):,} B)")
 
     manifest_path = args.out.parent / "manifest.json"
+    # The documents (book, errata, specifications, item codes) are recorded by
+    # hand, not fetched here; carry them over rather than drop them.
+    previous = (json.loads(manifest_path.read_text(encoding="utf-8"))
+                if manifest_path.exists() else {})
+    documents = {k: previous[k] for k in ("documents_page", "documents")
+                 if k in previous}
     manifest_path.write_text(
         json.dumps(
             {"index_url": args.index_url,
              "scope": "B-series (excl. b15 masonry soundwalls) + D80-D86,D89-D91B",
-             "count": len(manifest), "files": manifest},
+             "count": len(manifest), **documents, "files": manifest},
             indent=2,
         )
     )

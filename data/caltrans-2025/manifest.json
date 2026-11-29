@@ -2,6 +2,41 @@
   "index_url": "https://dot.ca.gov/programs/design/2025-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2025-standards",
   "scope": "B-series (excl. b15 masonry soundwalls) + D80-D86,D89-D91B",
   "count": 91,
+  "documents_page": "https://dot.ca.gov/programs/design/2025-ccs-standard-plans-and-standard-specifications",
+  "documents": [
+    {
+      "id": "standard-plans-2025",
+      "title": "Standard Plans, 2025 Edition",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2025-standard-plans-locked.pdf",
+      "sha256": "788fada6fce52540726b15d7d8234a49b41ddbdcf9e18d1ed8a971272f7b39db",
+      "bytes": 91102876,
+      "fetched": "2026-11-29"
+    },
+    {
+      "id": "standard-plans-2025-errata-1",
+      "title": "2025 Standard Plans Errata No. 1 (Revised Standard Plans of 2026-04-20)",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2025-standard-plans-errata-no1-locked-a11y.pdf",
+      "sha256": "2972fc288d1a2091e5e281d80dc6030706834b2203b18963c26e4cad46274ccd",
+      "bytes": 12391005,
+      "fetched": "2026-11-29"
+    },
+    {
+      "id": "standard-specifications-2025",
+      "title": "Standard Specifications, 2025 Edition",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2025_stdspecs.pdf",
+      "sha256": "08e25fddcb3e5154e1373117b8f37df0b94d0e33d4603ceca87dbdb8653977aa",
+      "bytes": 14907779,
+      "fetched": "2026-11-29"
+    },
+    {
+      "id": "item-codes-2026-04-20",
+      "title": "Contract item codes, revised 2026-04-20, listed numerically",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/bid_items_04-20-2026_numerically-a11y.xlsx",
+      "sha256": "79d7241131cad07acf4c44d8e1233c65019d170ad255c1b37bead4f03c91cd93",
+      "bytes": 116028,
+      "fetched": "2026-11-29"
+    }
+  ],
   "files": [
     {
       "series": "B",
