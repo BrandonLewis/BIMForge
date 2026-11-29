@@ -24826,6 +24826,11 @@
           "IsRequired": false,
           "AllowedValues": [
             {
+              "Code": "61",
+              "Value": "61",
+              "Description": "Section 61 GENERAL"
+            },
+            {
               "Code": "66",
               "Value": "66",
               "Description": "Section 66 CORRUGATED METAL PIPE"
@@ -24937,6 +24942,11 @@
           "PropertySet": "Caltrans_Specification",
           "IsRequired": false,
           "AllowedValues": [
+            {
+              "Code": "61",
+              "Value": "61",
+              "Description": "Section 61 GENERAL"
+            },
             {
               "Code": "64",
               "Value": "64",
