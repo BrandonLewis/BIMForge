@@ -95845,6 +95845,26 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-7-deck-drain-type-d-3"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-deck-drain-type-a"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-deck-drain-type-b"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-area-drain"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-pedestrian-structure-drain"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-deck-bleeder-drain"
         }
       ]
     },
@@ -114572,6 +114592,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -114648,6 +114672,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -114730,6 +114758,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -114806,6 +114838,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -116096,6 +116132,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -116172,6 +116212,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -117014,6 +117058,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -117145,6 +117193,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -117370,6 +117422,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -117446,6 +117502,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -117815,6 +117875,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -119595,6 +119659,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -120236,6 +120304,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -121062,6 +121134,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -121138,6 +121214,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -121785,6 +121865,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -122429,6 +122513,10 @@
         },
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24b-pavement-marking-arrow"
         },
         {
@@ -123070,6 +123158,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24a-pavement-marking-arrow"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/a24h-pavement-marking-arrow"
         },
         {
           "RelationType": "HasReference",
@@ -126094,7 +126186,7 @@
         },
         {
           "RelationType": "HasReference",
-          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-3c-controller-cabinet-foundation-type-lx"
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-3c1-controller-cabinet-foundation-type-lx"
         },
         {
           "RelationType": "HasReference",
@@ -126457,7 +126549,7 @@
         },
         {
           "RelationType": "HasReference",
-          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-3c-controller-cabinet-foundation-type-lx"
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-3c1-controller-cabinet-foundation-type-lx"
         },
         {
           "RelationType": "HasReference",
@@ -126736,7 +126828,7 @@
         },
         {
           "RelationType": "HasReference",
-          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-3c-controller-cabinet-foundation-type-lx"
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-3c1-controller-cabinet-foundation-type-lx"
         },
         {
           "RelationType": "HasReference",
@@ -127496,6 +127588,18 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18b-temporary-wood-pole"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18c-temporary-wood-pole-guyed"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18d-temporary-wood-pole-guyed-with-signal-faces-on-spans"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18e-temporary-wood-pole-non-guyed-with-signal-faces-on-span"
         }
       ]
     },
@@ -127715,6 +127819,18 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18b-temporary-wood-pole"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18c-temporary-wood-pole-guyed"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18d-temporary-wood-pole-guyed-with-signal-faces-on-spans"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18e-temporary-wood-pole-non-guyed-with-signal-faces-on-span"
         }
       ]
     },
@@ -127786,6 +127902,18 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18b-temporary-wood-pole"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18c-temporary-wood-pole-guyed"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18d-temporary-wood-pole-guyed-with-signal-faces-on-spans"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-18e-temporary-wood-pole-non-guyed-with-signal-faces-on-span"
         }
       ]
     },

@@ -261,7 +261,6 @@
   unread: The maximum recess depth fraction on A20D did not extract from the text.
 - code: a24a-pavement-marking-arrow
   sheet: A24A
-  also: [A24H]
   name: Pavement marking arrow
   definition: >-
     A pavement marking arrow on a grid: Types I, IV (L), V, VI, VII (L) and VIII (with mirror images for
@@ -308,8 +307,55 @@
     "Minor variations in dimensions may be accepted by the Engineer." "For left lane, use mirror image."
   unread: >-
     The Roman numerals are font glyphs in the text, decoded with the mapping confirmed on A62D; which
-    area goes with which arrow type was not paired. A24H's circular and U-turn arrows (Types FH I to FH
-    V, IX) are a detail of this sheet.
+    area goes with which arrow type was not paired.
+- code: a24h-pavement-marking-arrow
+  sheet: A24H
+  name: Pavement marking arrow (circular and U-turn)
+  definition: >-
+    A pavement marking arrow on a 1'-0" grid: Type IX (U-turn) and Types FH I to FH V, the optional and
+    mandatory lane use circular arrows, each with its painted area A in square feet.
+  ifc:
+  - IfcSurfaceFeature
+  - IfcSurfaceFeatureSYMBOLMARKING
+  ifc_reason: >-
+    SYMBOLMARKING is "surface markings that convey information in the form of symbols and shapes such
+    as arrows, text or pictorial symbols".
+  pset: null
+  spec_sections: [84]
+  pay_items:
+    '840515': THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840516': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '840517': PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)
+    '840519': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840596': THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)
+    '840597': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '840625': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '840637': TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)
+    '840665': PAINT PAVEMENT MARKING (1-COAT) (SQFT)
+    '840666': PAINT PAVEMENT MARKING (2-COAT) (SQFT)
+    '846012': THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)
+    '847080': CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)
+    '847102': CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)
+    '847124': THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847126': >-
+      THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)
+    '847148': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)
+    '847170': METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+    '847192': TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)
+  properties:
+  - code: ArrowType
+    role: parameter
+    values: [IX, FH I, FH II, FH III, FH IV, FH V]
+    definition: >-
+      Arrow type as the sheet labels it: IX U-turn; FH III optional lane use circular; FH V mandatory
+      lane use circular.
+  - code: MarkingArea
+    role: output
+    unit: SQFT
+    values: ['26', '50', '38', '35', '28', '23']
+    definition: >-
+      "A" of the marking, square feet, as printed under each figure: IX 26, FH I 50, FH II 38, FH III
+      35, FH IV 28, FH V 23 (read off the sheet image).
 - code: a24b-pavement-marking-arrow
   sheet: A24B
   name: Pavement marking arrow (Types II and III)
