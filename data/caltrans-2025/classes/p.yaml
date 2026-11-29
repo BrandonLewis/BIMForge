@@ -859,8 +859,7 @@
     P52 shows the Type 3 cleanout and Type G vent "for use with concrete shoulders" on this system.
 - code: p51-edge-drain-outlet
   sheet: P51
-  also: [P52]
-  name: Edge drain outlet, vent and cleanout
+  name: Edge drain outlet and vent
   definition: >-
     "EDGE DRAIN OUTLET AND VENT DETAILS" and "EDGE DRAIN CLEANOUT AND VENT DETAILS": unslotted 3" plastic
     pipe from the edge drain to an outlet (Types A to E), a vent (Types F, G) or a cleanout (Types 1 to
@@ -878,11 +877,10 @@
   properties:
   - code: OutletType
     role: parameter
-    values: [A, B, C, D, E, F, G, '1', '2', '3']
+    values: [A, B, C, D, E, F]
     definition: >-
       Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet,
-      Type E outlet connection to drainage pipe, Type F vent, Type G vent (concrete shoulders, P52), Type
-      1, 2 and 3 cleanouts (P52).
+      Type E outlet connection to drainage pipe, Type F vent.
   - code: DrainDiameter
     role: parameter
     unit: in
@@ -896,6 +894,39 @@
     B outlets." "See project plans for location and type of outlet and/or vent installations." "Other
     types of plugs may be substituted with the Engineer's approval." The inventory classes P51 and P52
     as details.
+- code: p52-edge-drain-cleanout-and-vent
+  sheet: P52
+  name: Edge drain cleanout and vent
+  definition: >-
+    EDGE DRAIN CLEANOUT AND VENT DETAILS: unslotted 3" plastic pipe from the slotted edge drain through
+    a "Y" fitting, R=30" Min, to a Type 1 or Type 2 cleanout under an HMA shoulder, or a Type 3 cleanout
+    or Type G vent at a concrete shoulder, closed by a plastic pipe plug (Detail A) or a vent cover.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: 'As P51: unslotted PVC pipe (68-4.02B), a rigid pipe segment.'
+  pset: Pset_PipeSegmentTypeCommon
+  part_of: p50-pavement-structure-drainage-system
+  spec_sections: [68]
+  pay_items:
+    '681107': 3" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)
+    '681112': 4" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)
+    '681113': 6" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)
+  properties:
+  - code: CleanoutType
+    role: parameter
+    values: ['1', '2', '3', G]
+    definition: >-
+      Type 1 cleanout, Type 2 cleanout, Type 3 cleanout or Type G vent (Types 3 and G at concrete shoulders,
+      Note 4).
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: '"3" PLASTIC PIPE (UNSLOTTED)".'
+  notes: >-
+    "See project plans for location and type of cleanout or vent installations." "Other types of plugs
+    may be substituted with the Engineer's approval." "The Type 3 cleanout and Type G vent is for use
+    with concrete shoulders." The edge drain outlet pay limit is at the "Y" fitting (68-4.01: outlets
+    include cleanouts).
 - code: p53-cross-drain-interceptor
   sheet: P53
   also: [P30, P51, P52]
