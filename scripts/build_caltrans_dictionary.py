@@ -21,7 +21,7 @@ A class source entry:
       ifc_reason: ...                 # why, from the IFC4X3 definition (not written out)
       pset: Pset_WallCommon           # where the IFC Reference goes; null if none
       parent: b3-retaining-wall       # a grouping class
-      part_of: null                   # the whole, for a part
+      part_of: null                   # the whole (or a list of them), for a part
       spec_sections: [51, 52]
       pay_items: {'510060': STRUCTURAL CONCRETE, RETAINING WALL}
       properties:
@@ -143,9 +143,10 @@ def build() -> dict:
         if c.get("parent"):
             entry["ParentClassCode"] = c["parent"]
         entry["ClassProperties"] = cps
-        if c.get("part_of"):
+        if c.get("part_of"):                            # one whole, or a list
+            wholes = c["part_of"] if isinstance(c["part_of"], list) else [c["part_of"]]
             entry["ClassRelations"] = [{"RelationType": "IsPartOf",
-                                        "RelatedClassUri": class_uri(c["part_of"])}]
+                                        "RelatedClassUri": class_uri(w)} for w in wholes]
         out_classes.append(entry)
 
     properties = [{"Code": k, **v} for k, v in FIXED.items()]
