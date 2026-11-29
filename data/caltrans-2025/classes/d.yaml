@@ -2802,7 +2802,7 @@
     this sheet is not intended to be used in a corrosive environment." fy = 65 ksi.
   unread: >-
     Which wall table carries which cover columns, and the 30'-0" column, could not be aligned from the
-    jumbled text; the cell values were not read. The 102" to 120" sizes have no item code in items.txt;
+    jumbled text; the cell values were not read. The 102" to 120" sizes have no item code in the 2026-04-20 item code list;
     only the sizes with a "REINFORCED CONCRETE PIPE" item are listed.
 - code: d80-box-culvert
   sheet: D80
@@ -3099,7 +3099,7 @@
     the Table shall have an additional 1" and quantities shall be revised accordingly." "Wingwalls shall
     be cast-in-place and shall conform to standard plan details for box culvert wingwalls."
   unread: >-
-    No item in items.txt names a precast box culvert; the concrete and fabric items that pay for it were
+    No item in the 2026-04-20 item code list names a precast box culvert; the concrete and fabric items that pay for it were
     not identified, so only the culvert excavation and backfill items are listed.
 - code: d84-wingwall
   sheet: D84
@@ -3534,9 +3534,7 @@
     at cutoff wall to that at culvert, for maximum "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10',
     2'-0" for max "H" > 10'. LS: 2 ft surcharge on level ground surface.
   unread: >-
-    The element slope headings extract as "?:1, ?:1, 1?:1"; the lead's findings read 1/4:1, 3/4:1 and
-    1 1/4:1 while the transcribed table keys 0.5:1, 0.75:1, 1.5:1. The values above follow the transcribed
-    table and are unconfirmed against the image. The WARPED WINGWALLS table keys ELEMENT SLOPE 1/4:1,
+    The element slope headings extract as "?:1, ?:1, 1?:1". The WARPED WINGWALLS table keys ELEMENT SLOPE 1/4:1,
     3/4:1, 1 1/4:1 (read on the sheet image of D86A); bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml
     keys its warped rows 0.5:1, 0.75:1, 1.5:1, which the table owner should check.
 - code: d86a-warped-wingwall-stiffening-beam
@@ -3693,10 +3691,8 @@
     at cutoff wall to that at culvert, for maximum "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10',
     2'-0" for max "H" > 10'. LS: 2 ft surcharge on level ground surface.
   unread: >-
-    The element slope headings extract as "?:1, ?:1, 1?:1"; the lead's findings read 1/4:1, 3/4:1 and
-    1 1/4:1 while the transcribed table keys 0.5:1, 0.75:1, 1.5:1. The values above follow the transcribed
-    table and are unconfirmed against the image. The lead read the D86B/D86C tables at overview only and
-    found them the same as D86A; not verified cell by cell. The WARPED WINGWALLS table keys ELEMENT SLOPE
+    The element slope headings extract as "?:1, ?:1, 1?:1". The D86B/D86C tables were read at overview
+    only and found the same as D86A; not verified cell by cell. The WARPED WINGWALLS table keys ELEMENT SLOPE
     1/4:1, 3/4:1, 1 1/4:1 (read on the sheet image of D86A); bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml
     keys its warped rows 0.5:1, 0.75:1, 1.5:1, which the table owner should check.
 - code: d86b-warped-wingwall-stiffening-beam
@@ -3850,10 +3846,8 @@
     at cutoff wall to that at culvert, for maximum "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10',
     2'-0" for max "H" > 10'. LS: 2 ft surcharge on level ground surface.
   unread: >-
-    The element slope headings extract as "?:1, ?:1, 1?:1"; the lead's findings read 1/4:1, 3/4:1 and
-    1 1/4:1 while the transcribed table keys 0.5:1, 0.75:1, 1.5:1. The values above follow the transcribed
-    table and are unconfirmed against the image. The lead read the D86B/D86C tables at overview only and
-    found them the same as D86A; not verified cell by cell. The WARPED WINGWALLS table keys ELEMENT SLOPE
+    The element slope headings extract as "?:1, ?:1, 1?:1". The D86B/D86C tables were read at overview
+    only and found the same as D86A; not verified cell by cell. The WARPED WINGWALLS table keys ELEMENT SLOPE
     1/4:1, 3/4:1, 1 1/4:1 (read on the sheet image of D86A); bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml
     keys its warped rows 0.5:1, 0.75:1, 1.5:1, which the table owner should check.
 - code: d86c-warped-wingwall-stiffening-beam
@@ -4565,7 +4559,7 @@
     "Minimum thickness around pipe connections shall be 8"." "Side walls shall be flush with the inside
     of the inlet and outlet pipes when pipe diameters are 3.5' or more." "Each riser shall have a ladder."
   unread: >-
-    No items.txt code names a junction structure (only REMOVE DRAINAGE JUNCTION STRUCTURE); the general
+    No code in the 2026-04-20 item code list names a junction structure (only REMOVE DRAINAGE JUNCTION STRUCTURE); the general
     STRUCTURAL CONCRETE and BAR REINFORCING STEEL items are listed as a judgment. The span list (4' to
     12') and the 10'/20' cover columns were read from the jumbled table text and not checked on the image;
     the "Maximum fill height = 10.0'" note on D91A appears to conflict with the 20' cover column and was
@@ -4826,7 +4820,7 @@
     A set of cables, clamps and a terminal anchor holding the downdrain; an accessory of the downdrain
     with no fitting IfcDiscreteAccessoryTypeEnum value.
   pset: Pset_ElementComponentCommon
-  part_of: d87a-corrugated-metal-pipe-downdrain
+  part_of: [d87a-corrugated-metal-pipe-downdrain, d87b-plastic-pipe-downdrain]
   spec_sections: [69]
   pay_items:
     '692381': CONCRETE ANCHOR AND CABLE ASSEMBLY (EA)
@@ -5442,7 +5436,7 @@
   - code: GrossVolume
     role: output
     unit: CY
-    values: ['2.0', '3.0', '4.0', '1.0', '1.5', '2.0', '0.66', '1.0', '1.33']
+    values: ['0.66', '1.0', '1.33', '1.5', '2.0', '3.0', '4.0']
     definition: Basket volume as tabulated.
   notes: >-
     "Internal connecting wires required on all gabions 3'-0" high." "Place rock in end gabion cell first,
