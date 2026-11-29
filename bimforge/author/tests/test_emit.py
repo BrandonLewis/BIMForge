@@ -2384,6 +2384,17 @@ def test_legacy_qto_false_writes_the_new_sets_alone(tmp_path):
     f = ifcopenshell.open(str(out))
     assert {q.Name for q in f.by_type("IfcElementQuantity")} == {
         "Qto_FootingBaseQuantities", "BIMForge_BaseQuantities"}
+    # and they are the sets the overlap release writes beside the old one
+    both = tmp_path / "both.ifc"
+    emit_ifc(m, str(both), PC)
+
+    def new_sets(path):
+        g = ifcopenshell.open(str(path))     # held: its entities die with it
+        return {(qs.DefinesOccurrence[0].RelatedObjects[0].Name, qs.Name):
+                [(q.Name, q[3], q.Formula) for q in qs.Quantities]
+                for qs in g.by_type("IfcElementQuantity")
+                if qs.Name != "Qto_BaseQuantities"}
+    assert new_sets(out) == new_sets(both)
 
 
 def test_the_new_sets_are_keyed_after_the_sweep(tmp_path):
@@ -2392,18 +2403,26 @@ def test_the_new_sets_are_keyed_after_the_sweep(tmp_path):
     numbers by file position moves (test_example_globalids)."""
     import ifcopenshell
     m = _fixture_model()
+    # a family's own standard set is written in the loop, where it always
+    # was, so the sweep numbers it: the one new set that is not keyed
+    m.element("PS-1 footing").standard_qto = {
+        "Qto_FootingBaseQuantities": {"Length": ("length", 4.0)}}
     out = tmp_path / "keyed.ifc"
     emit_ifc(m, str(out), PC)
     f = ifcopenshell.open(str(out))
     new = [q for q in f.by_type("IfcElementQuantity")
            if q.Name != "Qto_BaseQuantities"]
     assert new
+    unkeyed = []
     for qs in new:
         (rel,) = qs.DefinesOccurrence
         (prod,) = rel.RelatedObjects
-        assert qs.GlobalId == m.ctx.guid(f"qto/{prod.GlobalId}/{qs.Name}")
+        if qs.GlobalId != m.ctx.guid(f"qto/{prod.GlobalId}/{qs.Name}"):
+            unkeyed.append((prod.Name, qs.Name))
+            continue
         assert rel.GlobalId == m.ctx.guid(
             f"rel/IfcRelDefinesByProperties/{qs.GlobalId}")
+    assert unkeyed == [("PS-1 footing", "Qto_FootingBaseQuantities")]
 
 
 def test_the_box_formula_holds_across_a_walls_two_sets(tmp_path):
@@ -2435,6 +2454,57 @@ def test_the_box_formula_holds_across_a_walls_two_sets(tmp_path):
     assert not {"Width", "Height"} & set(std)
     assert {"Width", "Height"} <= set(sets["BIMForge_BaseQuantities"])
     assert _ifc_formula_check(m, str(out)) == []
+
+
+def _section_beam(ifc_class="IfcBeam", schema="IFC4X3_ADD2"):
+    """A 36 ft beam of a 1 x 2 ft section, its GrossVolume a section
+    formula, with no section_sf: only a family can give CrossSectionArea."""
+    from bimforge.author.primitives import SectionPrism
+    ctx = ProjectContext(name="section", schema=schema, epsg=2226,
+                         base_e=6_594_000.0, base_n=1_943_000.0,
+                         guid_ns=uuid.UUID(int=33))
+    m = StructureModel("section", ctx)
+    beam = SectionPrism("beam", [(-0.5, 0.0), (0.5, 0.0), (0.5, 2.0),
+                                 (-0.5, 2.0)], 36.0)
+    el = Element.from_geometry("beam", beam, ifc_class=ifc_class,
+                               volume_formula="section",
+                               quantities={"length_ft": 36.0, "width_ft": 1.0})
+    m.add(el)
+    return m, el
+
+
+def test_a_formula_over_a_family_quantity_is_not_on_the_old_set(tmp_path):
+    """A section formula whose CrossSectionArea only the family gives is
+    written on the standard set, where the gate reads it over both new
+    sets; the old Qto_BaseQuantities, gated against itself alone, has no
+    CrossSectionArea, so its GrossVolume is written without the formula."""
+    import ifcopenshell
+    from bimforge.author.gate import _ifc_formula_check
+    m, el = _section_beam()
+    el.standard_qto = {"Qto_BeamBaseQuantities": {
+        "CrossSectionArea": ("area", 2.0)}}
+    out = tmp_path / "beam.ifc"
+    emit_ifc(m, str(out))
+    f = ifcopenshell.open(str(out))
+    sets = {qs.Name: {q.Name: q for q in qs.Quantities}
+            for qs in f.by_type("IfcElementQuantity")}
+    assert sets["Qto_BeamBaseQuantities"]["GrossVolume"].Formula == (
+        "CrossSectionArea * Length")
+    assert "CrossSectionArea" not in sets["Qto_BaseQuantities"]
+    assert sets["Qto_BaseQuantities"]["GrossVolume"].Formula is None
+    assert _ifc_formula_check(m, str(out)) == []
+
+
+def test_a_formula_over_a_dropped_family_set_is_refused(tmp_path):
+    """A family set is dropped when the element is written as another
+    class (here IFC4's proxy for an IfcEarthworksFill), so a formula over
+    one of its names reads a quantity the file never states: refused, as
+    it was before M.17."""
+    m, el = _section_beam("IfcEarthworksFill", "IFC4")
+    el.standard_qto = {"Qto_EarthworksFillBaseQuantities": {
+        "CrossSectionArea": ("area", 2.0)}}
+    with pytest.raises(ValueError, match="needs CrossSectionArea"):
+        emit_ifc(m, str(tmp_path / "proxy.ifc"))
 
 
 def test_a_family_value_the_build_did_not_measure_is_refused(tmp_path):

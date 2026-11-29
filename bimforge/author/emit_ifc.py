@@ -331,9 +331,17 @@ VOLUME_FORMULAS = {"box": "Length * Width * Height",
                    "solid": None}
 
 
-def volume_formula(el) -> str | None:
+def formula_reads(formula: str) -> set[str]:
+    """The quantity names a VOLUME_FORMULAS product reads."""
+    return {n.strip() for n in formula.split("*")}
+
+
+def volume_formula(el, family=None) -> str | None:
     """The Formula of `el`'s GrossVolume, or None. Raises when the element
-    names a grade its quantities cannot carry."""
+    names a grade its quantities cannot carry. `family` is the
+    Element.standard_qto the emit writes (none when the element is written
+    as another class): its names count as given, the element's own
+    standard_qto does not."""
     grade = el.volume_formula
     if grade is None:
         return None
@@ -351,7 +359,7 @@ def volume_formula(el) -> str | None:
     if formula:
         # its names may sit in either of the element's two sets (M.17)
         written = ({name for _ent, name, _v in base_quantities(el, 1.0)}
-                   | {name for values in (el.standard_qto or {}).values()
+                   | {name for values in (family or {}).values()
                       for name in values})
         missing = [n.strip() for n in formula.split("*")
                    if n.strip() not in written]
@@ -2463,11 +2471,18 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             computed = ([(ent, qname, float(value)) for ent, qname, value
                          in base_quantities(el, ctx.ft_to_m)]
                         if el.quantities else [])
-            formula = volume_formula(el) if el.quantities else None
+            formula = (volume_formula(el, family_sets) if el.quantities
+                       else None)
             if computed and legacy_qto:
+                # the old set is gated against itself alone, so its
+                # GrossVolume carries the formula only when the set holds
+                # every name it reads (a family's CrossSectionArea is in the
+                # standard set only)
+                own = formula if formula and formula_reads(formula) <= {
+                    qname for _ent, qname, _v in computed} else None
                 write_set(f, product, LEGACY_SET, [
                     (ent, qname, value,
-                     formula if qname == "GrossVolume" else None)
+                     own if qname == "GrossVolume" else None)
                     for ent, qname, value in computed])
             placed = place(ctx.schema, ifc_class, computed, family_sets,
                            ft_to_m=ctx.ft_to_m, volume_formula=formula,

@@ -228,6 +228,9 @@ def load_spec(path: Path | str) -> dict:
                                               "ifc_legacy_qto"}
     if unknown:
         raise ValueError(f"{path.name}: unknown outputs keys {sorted(unknown)}")
+    if not isinstance(outs.get("ifc_legacy_qto", True), bool):
+        raise ValueError(f"{path.name}: outputs.ifc_legacy_qto "
+                         f"{outs['ifc_legacy_qto']!r} must be true or false")
     from bimforge.author.emit_ifc import SWEEP_MODES
     if outs.get("ifc_sweeps", "exact") not in SWEEP_MODES:
         raise ValueError(f"{path.name}: outputs.ifc_sweeps "
@@ -537,8 +540,7 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
                            allow_local=bool(outs.get("ifc_allow_local")),
                            stylepack=spec_stylepack(spec, style_pack),
                            sweeps=outs.get("ifc_sweeps"),   # None: the model's
-                           legacy_qto=outs.get("ifc_legacy_qto", True)
-                           is not False,
+                           legacy_qto=outs.get("ifc_legacy_qto", True),
                            source=spec_source(spec_path, builder, style_pack),
                            source_name=Path(spec_path).name),
                   file=sys.stderr)
