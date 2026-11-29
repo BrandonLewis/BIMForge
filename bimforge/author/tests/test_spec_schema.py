@@ -1050,3 +1050,119 @@ def test_the_spec_schema_renders_the_same_every_time():
     text = script.render()
     assert text == script.render()
     assert "\r" not in text and text.endswith("}\n")
+
+
+def _nodes(node, key):
+    """Every value of `key` anywhere in a schema."""
+    if isinstance(node, dict):
+        yield from ([node[key]] if key in node else [])
+        for v in node.values():
+            yield from _nodes(v, key)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _nodes(v, key)
+
+
+def test_specialise_puts_a_pack_s_rows_in_the_schema():
+    sch = ss.specialise("pipe-headwall", ["caltrans/2025/d89-pipe-headwall"])
+    h = (sch["properties"]["headwalls"]["items"]["properties"]
+         ["design_h_ft"])
+    from bimforge import caltrans
+    rows = caltrans.load_table("d89-pipe-headwall")["headwall"]
+    assert h["maximum"] == pytest.approx(
+        max(ss._key_value(k, "feet_inches") for k in rows))
+    assert "caltrans/2025/d89-pipe-headwall" in h["description"]
+    # the static description is kept, the pack's line added under it
+    assert h["description"].startswith(
+        ss.family_schema("pipe-headwall")["properties"]["headwalls"]
+        ["items"]["properties"]["design_h_ft"]["description"])
+    jsonschema.Draft202012Validator.check_schema(sch)
+    # a spec's design H past the last row is refused by the schema itself
+    v = jsonschema.Draft202012Validator(sch)
+    item = {"name": "HW1", "design_h_ft": h["maximum"] + 0.1,
+            "length_ft": 10.0}
+    assert any(e.validator == "maximum" for e in v.iter_errors(
+        {"headwalls": [item]}))
+
+
+def test_specialise_takes_a_ref_without_its_edition():
+    sch = ss.specialise("pipe-headwall", "caltrans/d89-pipe-headwall")
+    h = (sch["properties"]["headwalls"]["items"]["properties"]
+         ["design_h_ft"])
+    assert "caltrans/2025/d89-pipe-headwall" in h["description"]
+
+
+def test_specialise_gives_a_pairwise_bound_no_maximum():
+    # the cover step follows a size step picked by span and height
+    # together: no single maximum is honest, so a line names the tables
+    sch = ss.specialise("box-culvert", ["caltrans/2025/d80-box-culvert"])
+    assert list(_nodes(sch, "maximum")) == list(
+        _nodes(ss.family_schema("box-culvert"), "maximum"))
+    props = sch["properties"]["culverts"]["items"]["properties"]
+    for p in ("span_ft", "height_ft", "earth_cover_ft"):
+        assert "caltrans/2025/d80-box-culvert" in props[p]["description"], p
+        assert "maximum" not in props[p]
+    # cells: the enum keeps the values that have a table in the pack
+    assert props["cells"]["enum"] == [1, 2]
+    jsonschema.Draft202012Validator.check_schema(sch)
+
+
+def test_specialise_filters_a_group_enum_to_the_tables_a_pack_has(
+        monkeypatch):
+    from bimforge.author.families import registry
+    real = registry._load_tables_pack
+
+    def only_single(name, ref):
+        tables = real(name, ref)
+        return {"single": tables["single"]}
+    monkeypatch.setattr(registry, "_load_tables_pack", only_single)
+    sch = ss.specialise("box-culvert", ["caltrans/2025/d80-box-culvert"])
+    cells = sch["properties"]["culverts"]["items"]["properties"]["cells"]
+    assert cells["enum"] == [1]
+
+
+def test_specialise_gives_a_grouped_bound_no_maximum():
+    # the wall type picks the table, so the H bound is per wall type
+    sch = ss.specialise("standard-plan", ["caltrans/2025/b3-retaining-wall"])
+    walls = sch["properties"]["walls"]["items"]["properties"]
+    h = walls["design_h_segments"]["items"]["properties"]["H_ft"]
+    assert "maximum" not in h
+    assert "caltrans/2025/b3-retaining-wall" in h["description"]
+    assert "type_1_case_1" in h["description"]
+    # wall_type is a pattern, matched as the build normalises it: no enum
+    assert "enum" not in walls["wall_type"]
+    assert "caltrans/2025/b3-retaining-wall" in walls["wall_type"][
+        "description"]
+    jsonschema.Draft202012Validator.check_schema(sch)
+
+
+def test_specialise_leaves_a_family_with_no_selectors_unchanged():
+    assert not ss.selectors("demo-box")
+    assert ss.specialise("demo-box", []) == ss.family_schema("demo-box")
+
+
+def test_specialise_refuses_an_unknown_family_and_a_missing_pack():
+    with pytest.raises(KeyError, match="no-such-family"):
+        ss.specialise("no-such-family", [])
+    with pytest.raises(ValueError, match="tables_pack"):
+        ss.specialise("pipe-headwall", ["caltrans/2025/no-such-table"])
+    with pytest.raises(ValueError, match="tables_pack"):
+        ss.specialise("pipe-headwall", ["nopack/2025/d89-pipe-headwall"])
+
+
+def test_specialise_bounds_a_param_by_every_into_only_selector():
+    sels = [{"each": "items[]", "steps": [
+        {"into": "t"}, {"round_up": "h", "keys": "number", "grace": 0.5,
+                        "min": 1}]}]
+    doc = {"params": {"type": "object", "properties": {"items": {
+        "type": "array", "items": {"type": "object", "properties": {
+            "h": {"type": "number", "maximum": 100}}}}}},
+        "selectors": sels}
+    h = ss._specialised(doc, {"t": {4: {}, 8: {}, "6": {}}}, "pack/t")[
+        "properties"]["items"]["items"]["properties"]["h"]
+    assert h["maximum"] == 8.5 and h["minimum"] == 1
+    # a where: bounds only some items, so it bounds none
+    doc["selectors"][0]["where"] = {"kind": ["a"]}
+    h = ss._specialised(doc, {"t": {4: {}, 8: {}}}, "pack/t")[
+        "properties"]["items"]["items"]["properties"]["h"]
+    assert h["maximum"] == 100 and "pack/t" in h["description"]

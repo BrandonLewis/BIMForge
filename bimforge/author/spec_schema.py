@@ -1071,3 +1071,192 @@ def tracked_reads(spec_path, family_paths=()) -> tuple[set, set]:
     pc_mod.apply(model, pc)
     gate.run_pre(model, pc)
     return tracked.seen(), tracked.tried()
+
+
+def _param_node(schema: dict, dotted: str) -> dict | None:
+    """The schema node of a dotted params path (`headwalls[].design_h_ft`;
+    "" is the schema itself), or None where the schema does not spell it
+    out as properties and items."""
+    node = schema
+    for part in filter(None, dotted.split(".")):
+        many = part.endswith("[]")
+        props = node.get("properties") if isinstance(node, dict) else None
+        node = (props or {}).get(part[:-2] if many else part)
+        if many and isinstance(node, dict):
+            node = node.get("items")
+        if not isinstance(node, dict):
+            return None
+    return node
+
+
+def _step_params(steps) -> list[str]:
+    """The params a selector's steps read, in order (group, round_up)."""
+    out = []
+    for step in steps:
+        names = ([step["group"]] if "group" in step
+                 else _round_up_names(step) if "round_up" in step else [])
+        out += [n for n in names if n not in out]
+    return out
+
+
+def _describe(sel: dict, tables: dict, label: str) -> str:
+    """A selector as one description line: the tables it walks in `label`,
+    step by step, and the params that pick each row."""
+    level, parts = tables, []
+    for step in sel["steps"]:
+        if "into" in step:
+            parts.append(str(step["into"]))
+            level = level.get(step["into"]) if isinstance(level, dict) \
+                else None
+        elif "into_any" in step:
+            parts.append(" or ".join(step["into_any"]))
+            level = None
+        elif "group" in step:
+            m = step.get("map")
+            targets = [str(t) for t in (m.values() if m is not None else [])
+                       if not isinstance(level, dict) or t in level]
+            parts.append(f"the table {step['group']} names"
+                         + (f" ({', '.join(targets)})" if targets else ""))
+            level = None
+        else:
+            names = " x ".join(_round_up_names(step))
+            grace = float(step.get("grace", 0.0))
+            parts.append((f"the first row whose {step['field']} covers "
+                          if "field" in step else
+                          "the smallest row covering ") + names
+                         + (f" (+{grace:g} grace)" if grace else ""))
+            level = None
+    where = sel.get("where")
+    only = (f", for items with {', '.join(map(str, where))} as listed"
+            if where else "")
+    return (f"checked against {label}: {' > '.join(parts)}{only} "
+            f"(est-bim spec-check)")
+
+
+def _walk_into(steps, tables):
+    """(level, at) after a run of into steps, or (None, at) when the
+    tables lack one."""
+    level, at = tables, []
+    for step in steps:
+        if not isinstance(level, dict) or step["into"] not in level:
+            return None, at
+        level = level[step["into"]]
+        at.append(step["into"])
+    return level, at
+
+
+def _only_into(steps) -> bool:
+    return all(set(s) == {"into"} for s in steps)
+
+
+def _bound(sel: dict, tables: dict, label: str):
+    """(maximum, minimum or None, the last key) for a selector whose steps
+    are all into plus one final single-param round_up, over every item
+    (no where): the one bound a static schema can carry honestly. None
+    for any other selector, or tables that do not parse (check_spec
+    names those)."""
+    *head, last = sel["steps"]
+    if sel.get("where") or not _only_into(head) or "round_up" not in last \
+            or len(_round_up_names(last)) != 1:
+        return None
+    level, at = _walk_into(head, tables)
+    if not isinstance(level, list if "field" in last else dict):
+        return None
+    parsed, bad = _parsed_keys(level, last, at, label)
+    if bad or not parsed:
+        return None
+    _, kv, shown = max(parsed, key=lambda t: t[1])
+    low = float(last["min"]) if "min" in last else None
+    return kv[0] + float(last.get("grace", 0.0)), low, shown
+
+
+def _group_enum(sel: dict, param: str, node: dict, tables: dict):
+    """The enum a selector's first group step gives its param, or None:
+    the param's own enum kept to the values that have a table (matched as
+    the build matches them), or, with a plain "{}" format, no map and no
+    cast on a string param, the keys themselves. Only when every step
+    before it is into and the selector takes every item (no where)."""
+    if sel.get("where"):
+        return None
+    steps = sel["steps"]
+    i = next((n for n, s in enumerate(steps) if "group" in s), None)
+    if i is None or steps[i]["group"] != param or not _only_into(steps[:i]):
+        return None
+    step = steps[i]
+    level, _ = _walk_into(steps[:i], tables)
+    if not isinstance(level, dict):
+        return None
+    if isinstance(node.get("enum"), list):
+        return [v for v in node["enum"]
+                if _group_key(step, v, level)[0] is not None]
+    if ("map" in step or "cast" in step
+            or str(step.get("format", "{}")) != "{}"
+            or node.get("type") != "string"
+            or not all(isinstance(k, str) for k in level)):
+        return None
+    return sorted(level)
+
+
+def _specialised(doc: dict, tables: dict, label: str) -> dict:
+    """A schema doc's params with the merged `tables` written in, per
+    selector: a maximum (and minimum) where _bound gives one, a group
+    param's enum where _group_enum gives one, and on every param the
+    selector reads, a description line naming the tables it is checked
+    against."""
+    schema = copy.deepcopy(doc["params"])
+    for sel in doc.get("selectors") or []:
+        check_selectors_defined([sel])
+        item = _param_node(schema, sel.get("each", ""))
+        if item is None:
+            continue
+        line = _describe(sel, tables, label)
+        bound = _bound(sel, tables, label)
+        for param in _step_params(sel["steps"]):
+            node = _param_node(item, param)
+            if node is None:
+                continue
+            said = line
+            if bound and param in _round_up_names(sel["steps"][-1]):
+                top, low, shown = bound
+                node["maximum"] = min(node.get("maximum", top), top)
+                if low is not None:
+                    node["minimum"] = max(node.get("minimum", low), low)
+                said = f"at most {top:g} (the last row, {shown}): {line}"
+            enum = _group_enum(sel, param, node, tables)
+            if enum is not None:
+                node["enum"] = enum
+            text = node.get("description", "")
+            if said not in text.split("\n"):
+                node["description"] = f"{text}\n{said}" if text else said
+    return schema
+
+
+def specialise(name: str, refs, family_paths=()) -> dict:
+    """Family `name`'s params schema with the tables packs `refs` (one
+    ref or a list, merged in order as load_spec merges a tables_pack)
+    written into it, for an agent writing a spec against one agency's
+    tables; the shipped schema stays agency-neutral. A selector whose
+    steps are all into plus one final single-param round_up gives that
+    param a maximum, the last row's value plus any grace; a group step
+    may keep its param's enum to the values that have a table. Any other
+    bound (pairwise, as box culvert's span x height; or grouped, as B3's
+    H per wall type) cannot be put in a static schema honestly: the
+    params it reads get a description line naming the tables instead,
+    which est-bim spec-check holds the spec to. A family with no
+    selectors comes back as family_schema gives it.
+
+    Raises KeyError for a family that declares no schema, ValueError for
+    a ref that names no packaged table."""
+    from bimforge.author.families.registry import (_load_tables_pack,
+                                                   _merge_tables,
+                                                   _pack_label)
+    doc = _schema_doc(name, family_paths)
+    if doc is None:
+        raise KeyError(f"{name!r} declares no schema")
+    refs = [refs] if isinstance(refs, str) else list(refs)
+    tables: dict = {}
+    for ref in refs:
+        # a copy: a later pack's merge must not reach a cached table
+        _merge_tables(tables, copy.deepcopy(_load_tables_pack(name, ref)))
+    label = " + ".join(_pack_label(r) for r in refs) or "no tables pack"
+    return _standalone(_specialised(doc, tables, label))
