@@ -2,7 +2,8 @@
 
 A wall, headwall or barrier beside a road is the road's (IfcRoad, its
 ROADSIDE part); a culvert is a bridge (IfcBridge CULVERT); a barrier or
-railing mounted on a bridge deck is the bridge's surface structure. Every
+railing mounted on a bridge deck is the bridge's surface structure; an
+approach slab is the bridge's, in its abutment. Every
 element is contained in the facility or one of its parts, and the ground,
 when there is one, in the site.
 """
@@ -21,6 +22,7 @@ yaml = pytest.importorskip("yaml")
 FACILITIES = {
     "bridge-standard": ("IfcBridge", "GIRDER",
                         {"SUPERSTRUCTURE", "SUBSTRUCTURE", "ABUTMENT", "PIER"}),
+    "caltrans-b9-approach-slab": ("IfcBridge", None, {"ABUTMENT"}),
     "caltrans-box-culvert": ("IfcBridge", "CULVERT", set()),
     "caltrans-culvert-wingwall": ("IfcBridge", "CULVERT", {"ABUTMENT"}),
     "caltrans-b3-retaining-wall": ("IfcRoad", None, {"ROADSIDE"}),
