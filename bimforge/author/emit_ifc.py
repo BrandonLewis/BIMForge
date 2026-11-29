@@ -844,7 +844,7 @@ def solids_for(f, el, ft_to_m: float, curves=None):
                 # verts scaled by the dict's units factor, one facet per
                 # triangle — the same exact-triangulation argument as the
                 # taper above. An optional "provenance" dict on this solids
-                # dict emits as Pset_BimforgeTerrain (see the element loop).
+                # dict emits as BIMForge_Terrain (see the element loop).
                 # A mesh that still IS its exact form is written as that
                 # solid instead (#330, #332; primitives.exact_of).
                 ex = exact_of(d)
@@ -2493,7 +2493,8 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
 
             # provenance rides the solids dict (smallest carrier: no new Element
             # field) and emits as a Pset on the product — terrain's source/
-            # vintage/datum-shift record (design: Pset_BimforgeTerrain).
+            # vintage/datum-shift record, BIMForge_Terrain: our own set, not
+            # under the Pset_ prefix buildingSMART keeps for its own (PSE001).
             prov: dict = {}
             for g in (el.geometry if isinstance(el.geometry, (list, tuple))
                       else [el.geometry]):
@@ -2501,7 +2502,7 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                     prov.update(g["provenance"])
             if prov:
                 pset = run("pset.add_pset", f, product=product,
-                           name="Pset_BimforgeTerrain")
+                           name="BIMForge_Terrain")
                 run("pset.edit_pset", f, pset=pset, properties=prov)
 
             for code in el.classifications:

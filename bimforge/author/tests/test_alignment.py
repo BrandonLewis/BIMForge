@@ -493,3 +493,39 @@ def test_profile_breaks_two_curves_dedup_shared_station():
     assert p.breaks(0.0, 500.0) == [pytest.approx(100.0),
                                     pytest.approx(300.0),
                                     pytest.approx(400.0)]   # 300 once, not twice
+
+
+def _one_curve(length):
+    return Alignment({"station": 1000.0, "northing": 0.0, "easting": 0.0},
+                     [{"kind": "tangent", "bearing": "N 0-0-0 E", "length": 600.0},
+                      {"kind": "curve", "delta": "20-0-0", "radius": 1000.0,
+                       "turn": "R", "length": length},
+                      {"kind": "tangent", "bearing": "N 20-0-0 E", "length": 600.0}],
+                     name="ML")
+
+
+def test_a_curve_length_rounded_as_plans_print_it_is_named():
+    """ALS016: IFC ends a curve at length / radius, the traverse at its
+    delta; a plan's 349.07 for 1000 x 20 deg (349.06585) leaves 1.26 mm."""
+    (note,) = _one_curve(349.07).curve_length_notes()
+    assert "curve 1 at 16+00.00" in note
+    assert "349.06585 ft" in note and "1.26 mm" in note
+
+
+def test_a_curve_length_to_five_decimals_is_not():
+    assert _one_curve(349.06585).curve_length_notes() == []
+
+
+def test_a_long_curve_length_is_printed_to_its_last_digit():
+    """A 4-digit curve 0.0001 ft long must not print as the exact length:
+    `:g` would show 1000 against 1000.00000."""
+    al = Alignment({"station": 1000.0, "northing": 0.0, "easting": 0.0},
+                   [{"kind": "tangent", "bearing": "N 0-0-0 E", "length": 600.0},
+                    {"kind": "curve", "delta": "57-17-44.8062",
+                     "radius": 1000.0, "turn": "R", "length": 1000.0001},
+                    {"kind": "tangent", "bearing": "N 57-17-44.8062 E",
+                     "length": 600.0}], name="ML")
+    (note,) = al.curve_length_notes()
+    assert "has length 1000.0001 ft" in note
+    assert "is 1000.00000 ft" in note and "0.03 mm" in note
+    assert "R 1000 x" in note
