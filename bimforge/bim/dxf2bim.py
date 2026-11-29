@@ -233,6 +233,8 @@ def _write_quantities(model, element, feature: Feature) -> None:
     already in the file's units (metres), so place's ft_to_m stays 1."""
     from bimforge.author.standard_qto import (LEGACY_TAKEOFF_SET, place,
                                               standard_set, write_set)
+    # looked up by the class written: an IFC4 IfcWallStandardCase layer is
+    # no IfcWall here, so its Width and Height go to BIMForge_BaseQuantities
     cls = element.is_a()
     if cls not in _STANDARD_NAMED:
         _add_quantities(model, element, LEGACY_TAKEOFF_SET, feature.measures)
@@ -240,7 +242,10 @@ def _write_quantities(model, element, feature: Feature) -> None:
     declared = _STANDARD_MEASURES.get((cls, feature.kind), ()) if std else ()
     known = {n: ("length", float(v)) for n, v in feature.measures.items()
              if n in declared}
-    computed = [(_QTY_ENTITY.get(n, ("IfcQuantityLength",))[0], n, float(v))
+    # a count is whole, as _add_quantities writes it on IFC4X3 (write_set
+    # refuses one that is not)
+    computed = [(_QTY_ENTITY.get(n, ("IfcQuantityLength",))[0], n,
+                 float(round(v)) if n == "Count" else float(v))
                 for n, v in feature.measures.items() if n not in known]
     placed = place(model.schema, cls, computed,
                    {std: known} if known else None, label=feature.name)

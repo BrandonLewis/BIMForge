@@ -25,7 +25,7 @@ def _feature(cls, kind, measures, name):
                    classification=None, properties={}, name=name)
 
 
-def _build(tmp_path, schema, unit="mm"):
+def _build(tmp_path, schema):
     features = [_feature("IfcColumn", "area", COLUMN, "COL-1"),
                 _feature("IfcSlab", "area", SLAB, "SLAB-1"),
                 _feature("IfcBuildingElementProxy", "area", SLAB, "PROXY-1"),
@@ -33,8 +33,7 @@ def _build(tmp_path, schema, unit="mm"):
     out = tmp_path / "m.ifc"
     build_ifc(features, {"project": {
         "schema": schema,
-        "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"},
-        "units": {"dxf_length_unit": unit}}, str(out))
+        "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"}}, str(out))
     return ifcopenshell.open(str(out))
 
 
@@ -68,14 +67,83 @@ def test_dxf2bim_writes_the_standard_sets(tmp_path, schema):
     assert ifc_takeoff.states_new_sets(model)
 
 
+@pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
+def test_what_the_table_leaves_moves_to_bimforge(tmp_path, schema):
+    """An area wall's footprint and volume are standard, its Perimeter and
+    Width BIMForge's; a linear slab's and a count's measures move too, and a
+    slab's or a wall's set never had an old twin."""
+    out = tmp_path / "m.ifc"
+    build_ifc([_feature("IfcWall", "area", SLAB, "WALL-A"),
+               _feature("IfcSlab", "linear", WALL, "SLAB-L"),
+               _feature("IfcSlab", "count", {"Count": 1.0}, "SLAB-C"),
+               _feature("IfcWall", "count", {"Count": 1.0}, "WALL-C")],
+              {"project": {"schema": schema,
+                           "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"}},
+              str(out))
+    got = _sets(ifcopenshell.open(str(out)))
+    footprint = "GrossFootprintArea" if schema == "IFC4" else "GrossFootPrintArea"
+    assert got["WALL-A"] == {
+        "Qto_WallBaseQuantities": {footprint: 2.0, "GrossVolume": 0.6},
+        "BIMForge_BaseQuantities": {"Perimeter": 6.0, "Width": 0.3}}
+    # refinement 6 gives an area slab its Width: a linear slab's own
+    # measures are not the standard ones, so they move
+    assert got["SLAB-L"] == {
+        "Qto_SlabBaseQuantities": {"GrossVolume": 1.2},
+        "BIMForge_BaseQuantities": {"Length": 2.0, "Width": 0.2,
+                                    "Height": 3.0}}
+    assert got["SLAB-C"] == {"BIMForge_BaseQuantities": {"Count": 1}}
+    assert got["WALL-C"] == {"BIMForge_BaseQuantities": {"Count": 1}}
+
+
+@pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
+def test_a_count_is_written_whole(tmp_path, schema):
+    """A hand-built Feature's count of 2.4 builds as before: the old set's
+    as _add_quantities writes it, the new sets' rounded."""
+    out = tmp_path / "m.ifc"
+    build_ifc([_feature("IfcBuildingElementProxy", "count", {"Count": 2.4},
+                        "PROXY-C"),
+               _feature("IfcSlab", "count", {"Count": 2.4}, "SLAB-C")],
+              {"project": {"schema": schema,
+                           "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"}},
+              str(out))
+    got = _sets(ifcopenshell.open(str(out)))
+    assert got["PROXY-C"]["BIMForge_BaseQuantities"] == {"Count": 2}
+    assert got["PROXY-C"]["Qto_TakeoffBaseQuantities"] == {
+        "Count": 2.4 if schema == "IFC4" else 2}
+    assert got["SLAB-C"] == {"BIMForge_BaseQuantities": {"Count": 2}}
+
+
 def test_the_standard_measures_are_in_the_files_units(tmp_path):
-    """A feature's measures are already metres (extract_features scales
-    them), so the ones given as the standard set's are written as they are,
-    whatever the drawing's unit: place's ft_to_m stays 1."""
-    for unit in ("mm", "ft"):
-        sub = tmp_path / unit
-        sub.mkdir()
-        got = _sets(_build(sub, "IFC4X3_ADD2", unit))
-        assert got["SLAB-1"]["Qto_SlabBaseQuantities"]["Width"] == 0.3
-        assert got["WALL-1"]["Qto_WallBaseQuantities"]["Width"] == 0.2
-        assert got["WALL-1"]["Qto_WallBaseQuantities"]["Height"] == 3.0
+    """A drawing in feet is read into metres (extract_features scales it),
+    and the standard sets carry those metres: place's ft_to_m stays 1."""
+    ezdxf = pytest.importorskip("ezdxf")
+    from bimforge.bim.dxf2bim import UNIT_TO_M, extract_features
+    doc = ezdxf.new()
+    msp = doc.modelspace()
+    msp.add_lwpolyline([(0, 0), (10, 0), (10, 5), (0, 5)], close=True,
+                       dxfattribs={"layer": "SLAB"})
+    msp.add_line((0, 10), (20, 10), dxfattribs={"layer": "WALL"})
+    dxf = tmp_path / "ft.dxf"
+    doc.saveas(dxf)
+    layers = {"SLAB": {"feature": "area", "ifc_class": "IfcSlab",
+                       "height": 0.3},
+              "WALL": {"feature": "linear", "ifc_class": "IfcWall",
+                       "width": 0.2, "height": 3.0}}
+    features = extract_features(str(dxf), layers, UNIT_TO_M["ft"])
+    out = tmp_path / "m.ifc"
+    build_ifc(features, {"project": {
+        "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"},
+        "units": {"dxf_length_unit": "ft"}}, str(out))
+    got = {name.split("-")[0]: sets
+           for name, sets in _sets(ifcopenshell.open(str(out))).items()}
+    slab = got["SLAB"]["Qto_SlabBaseQuantities"]
+    wall = got["WALL"]["Qto_WallBaseQuantities"]
+    ft = 0.3048
+    assert slab["GrossArea"] == pytest.approx(50 * ft * ft)
+    assert slab["Perimeter"] == pytest.approx(30 * ft)
+    assert slab["Width"] == pytest.approx(0.3)
+    assert slab["GrossVolume"] == pytest.approx(50 * ft * ft * 0.3)
+    assert wall["Length"] == pytest.approx(20 * ft)
+    assert (wall["Width"], wall["Height"]) == (pytest.approx(0.2),
+                                               pytest.approx(3.0))
+    assert wall["GrossVolume"] == pytest.approx(20 * ft * 0.2 * 3.0)

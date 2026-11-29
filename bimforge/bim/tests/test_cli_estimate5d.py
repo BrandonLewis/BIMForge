@@ -159,7 +159,6 @@ def test_cli_estimate5d_warns_on_a_lump_sum_over_zero_counts(tmp_path, capsys):
             "of 1 cannot be priced off them -- extended $0") in err
 
 
-
 def test_cli_estimate5d_says_it_read_the_new_sets(tmp_path, capsys):
     ifc = tmp_path / "m.ifc"
     _pile_ifc(ifc)

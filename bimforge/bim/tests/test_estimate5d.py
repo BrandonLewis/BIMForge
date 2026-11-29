@@ -1164,6 +1164,7 @@ def test_body_geometry_validation_is_never_a_cost_set():
     assert report.elements_missing_measure == [
         ("P-1", "PILE-200W-FRN", "Length")]
 
+
 def test_a_body_check_does_not_state_an_old_quantity():
     # the old set's Length is elsewhere only in Qto_BodyGeometryValidation,
     # which is no takeoff: the file is not new-sets, the old set is read
