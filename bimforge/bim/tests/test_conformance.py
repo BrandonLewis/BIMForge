@@ -195,6 +195,168 @@ def _clean(f, name):
         f.write(str(Path(out) / f"{name}.ifc"))
 
 
+def _built_or_skip(built, name, schema):
+    if (name, schema) not in built:
+        pytest.skip(f"{name} names the schemas it is built on")
+    if isinstance(built[name, schema], str):
+        pytest.skip(built[name, schema])
+    return built[name, schema]
+
+
+def _spec_doc(name: str) -> dict:
+    """The spec `name` is built from: a conformance spec or an example."""
+    p = CONFORMANCE_SPECS / f"{name}.spec.yaml"
+    text = (p.read_text("utf-8") if p.exists() else
+            (files("bimforge.author") / "examples" / f"{name}.spec.yaml")
+            .read_text("utf-8"))
+    return yaml.safe_load(text)
+
+
+def _qsets(el) -> dict:
+    """{set name: {quantity name: (entity, value)}} of el's own sets."""
+    out = {}
+    for rel in el.IsDefinedBy or ():
+        d = rel.RelatingPropertyDefinition
+        if rel.is_a("IfcRelDefinesByProperties") and \
+                d.is_a("IfcElementQuantity"):
+            out[d.Name] = {q.Name: (q.is_a(), q[3]) for q in d.Quantities or ()
+                           if q.is_a("IfcPhysicalSimpleQuantity")}
+    return out
+
+
+def _standard_set_findings(f) -> list[str]:
+    """QTY001 as bimforge holds itself to it (M.17), on every set but the
+    old generic two: a Qto_ set is the standard set the templates apply to
+    the element's class, holding only its template's names in its
+    template's entities, MethodOfMeasurement BaseQuantities; and no name is
+    in both of an element's new sets."""
+    from bimforge.author.standard_qto import (BIMFORGE_SET, LEGACY_SETS,
+                                              standard_set,
+                                              template_quantities)
+    found = []
+    for el in f.by_type("IfcElement"):
+        for rel in el.IsDefinedBy or ():
+            d = rel.RelatingPropertyDefinition
+            if not (rel.is_a("IfcRelDefinesByProperties")
+                    and d.is_a("IfcElementQuantity")) or d.Name in LEGACY_SETS:
+                continue
+            where = f"{el.Name} ({el.is_a()}) {d.Name}"
+            if d.MethodOfMeasurement != "BaseQuantities":
+                found.append(f"{where}: MethodOfMeasurement "
+                             f"{d.MethodOfMeasurement!r}")
+            if d.Name == BIMFORGE_SET:
+                continue
+            std = standard_set(f.schema, el.is_a())
+            if d.Name != std:
+                found.append(f"{where}: not the class's standard set ({std})")
+                continue
+            tpl = template_quantities(f.schema, d.Name)
+            for q in d.Quantities or ():
+                if tpl.get(q.Name) != q.is_a():
+                    found.append(f"{where}.{q.Name}: a {q.is_a()}; the "
+                                 f"template has {tpl.get(q.Name)}")
+        sets = _qsets(el)
+        own = set(sets.get(BIMFORGE_SET, {}))
+        for s, quantities in sets.items():
+            if s not in LEGACY_SETS and s != BIMFORGE_SET \
+                    and own & set(quantities):
+                found.append(f"{el.Name}: {sorted(own & set(quantities))} "
+                             f"stated in {s} and {BIMFORGE_SET}")
+    return found
+
+
+def _moves_findings(f, legacy: str) -> list[str]:
+    """Every quantity of the old set `legacy` is, by qto_moves.json, in the
+    set and name the element states it in now, the same entity and value."""
+    from bimforge.author.standard_qto import moved
+    found = []
+    for el in f.by_type("IfcElement"):
+        sets = _qsets(el)
+        for name, (ent, value) in sets.get(legacy, {}).items():
+            dest = moved(f.schema, el.is_a(), f"{legacy}.{name}")
+            if dest is None:
+                found.append(f"{el.Name} ({el.is_a()}): qto_moves.json has no "
+                             f"move for {legacy}.{name}")
+                continue
+            s, n = dest.split(".", 1)
+            got = sets.get(s, {}).get(n)
+            if got is None or got[0] != ent or abs(float(got[1]) - float(
+                    value)) > 1e-9 * max(abs(float(value)), 1e-12):
+                found.append(f"{el.Name} ({el.is_a()}): {legacy}.{name} = "
+                             f"{value} moves to {dest}, which is {got}")
+    return found
+
+
+def _without_sets(path, drop):
+    """The IFC at `path` with the quantity sets `drop(name)` picks removed."""
+    f = ifcopenshell.open(str(path))
+    for rel in list(f.by_type("IfcRelDefinesByProperties")):
+        d = rel.RelatingPropertyDefinition
+        if d.is_a("IfcElementQuantity") and drop(d.Name):
+            quantities = list(d.Quantities or ())
+            f.remove(rel)
+            f.remove(d)
+            for q in quantities:
+                f.remove(q)
+    return f
+
+
+def _pay(f, tmap) -> list:
+    """The takeoff's rows: code, item, unit, quantity, and each element's
+    GlobalId and value."""
+    from bimforge.bim.ifc_takeoff import _build_takeoff
+    takeoff, _ = _build_takeoff(f, tmap)
+    return [(r["cost_code"], r["item_number"], r["unit"], r["quantity"],
+             sorted((e["global_id"], None if e["value_si"] is None
+                     else round(e["value_si"], 9)) for e in r["elements"]))
+            for r in takeoff["rows"]]
+
+
+@pytest.mark.parametrize("schema", SCHEMAS)
+@pytest.mark.parametrize("name", EXAMPLES + VARIANTS)
+def test_every_quantity_is_in_its_standard_set_or_bimforges(built, name,
+                                                            schema):
+    """M.17, on every output: each standard set is the class's, holds only
+    its template's names, no name is in both new sets, and every quantity
+    of the old set is where qto_moves.json says, with its value."""
+    f = ifcopenshell.open(str(_built_or_skip(built, name, schema)))
+    assert _standard_set_findings(f) == []
+    assert _moves_findings(f, "Qto_BaseQuantities") == []
+
+
+@pytest.mark.parametrize("schema", SCHEMAS)
+@pytest.mark.parametrize("name", EXAMPLES + VARIANTS)
+def test_the_takeoff_is_one_from_either_set_family(built, name, schema):
+    """M.17: all three sets (this release's file), the new sets alone (the
+    next release's) and the old sets alone (a file from before) give one
+    takeoff, row by row and element by element."""
+    from bimforge.author.standard_qto import LEGACY_SETS
+    path = _built_or_skip(built, name, schema)
+    doc = _spec_doc(name)
+    rel = (doc.get("outputs") or {}).get("takeoff_map")
+    if not rel:
+        pytest.skip(f"{name} writes no takeoff map")
+    tmp = Path(path).parents[len(Path(doc["outputs"]["ifc"]).parts) - 1]
+    tmap = yaml.safe_load((tmp / rel).read_text("utf-8"))
+    every = _pay(ifcopenshell.open(str(path)), tmap)
+    assert _pay(_without_sets(path, lambda n: n in LEGACY_SETS), tmap) == every
+    f = ifcopenshell.open(str(path))
+    if any(q.Name in LEGACY_SETS for q in f.by_type("IfcElementQuantity")):
+        assert _pay(_without_sets(path, lambda n: n not in LEGACY_SETS),
+                    tmap) == every
+
+
+@pytest.mark.parametrize("schema", SCHEMAS)
+def test_the_standard_sets_alone_variant_writes_no_old_set(built, schema):
+    from bimforge.author.standard_qto import LEGACY_SETS
+    f = ifcopenshell.open(str(_built_or_skip(built, "standard-qto-only",
+                                             schema)))
+    names = {q.Name for q in f.by_type("IfcElementQuantity")}
+    assert not names & set(LEGACY_SETS)
+    assert {"Qto_WallBaseQuantities", "Qto_FootingBaseQuantities",
+            "BIMForge_BaseQuantities"} <= names
+
+
 @pytest.mark.parametrize("schema", SCHEMAS)
 @pytest.mark.parametrize("name", EXAMPLES + VARIANTS)
 def test_every_spec_builds_conformant(built, name, schema):
@@ -302,6 +464,9 @@ def test_dxf2bim_sample_is_conformant(tmp_path, schema):
     f = ifcopenshell.open(str(out))
     assert f.schema == _schema_of(schema)
     _clean(f, _label("dxf2bim-sample", schema))
+    # M.17: the standard sets, and the old generic set's moves
+    assert _standard_set_findings(f) == []
+    assert _moves_findings(f, "Qto_TakeoffBaseQuantities") == []
 
 
 @pytest.mark.parametrize("schema", SCHEMAS)
