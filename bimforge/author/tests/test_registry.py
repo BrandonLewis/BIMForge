@@ -230,3 +230,25 @@ def test_a_corridor_table_output_needs_a_family_that_makes_it(tmp_path, key):
                     encoding="utf-8")
     with pytest.raises(ValueError, match=rf"outputs\.{key}.*demo-box.*no {key} table"):
         registry.build_from_spec(spec, check_only=True)
+
+
+def test_ifc_legacy_qto_false_reaches_the_emit(tmp_path):
+    """outputs.ifc_legacy_qto: false (M.17) builds the IFC without the old
+    Qto_BaseQuantities; anything but true or false is refused."""
+    ifcopenshell = pytest.importorskip("ifcopenshell")
+    spec = _stage_example(tmp_path)
+    text = spec.read_text(encoding="utf-8")
+    spec.write_text(text.replace("outputs:\n",
+                                 "outputs:\n  ifc_legacy_qto: false\n", 1),
+                    encoding="utf-8")
+    assert registry.build_from_spec(spec) == 0
+    names = {q.Name for q in ifcopenshell.open(
+        str(tmp_path / "out" / "demo-box.ifc")).by_type("IfcElementQuantity")}
+    assert "Qto_BaseQuantities" not in names
+    assert "BIMForge_BaseQuantities" in names
+    spec.write_text(text.replace("outputs:\n",
+                                 "outputs:\n  ifc_legacy_qto: \"no\"\n", 1),
+                    encoding="utf-8")
+    with pytest.raises(ValueError, match="ifc_legacy_qto 'no' must be true "
+                                         "or false"):
+        registry.load_spec(spec)

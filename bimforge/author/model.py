@@ -153,14 +153,18 @@ class Element:
     #: A ("length" | "area" | "volume", value) pair, the value in the feet
     #: domain, is written as that IFC measure in the file's metres.
     psets: dict = field(default_factory=dict)
-    #: The class's standard quantity set (roadmap M.17), {set name:
-    #: {quantity name: (measure, value) or (measure, value, formula)}},
-    #: measure one of "length", "area", "volume", values in the feet
-    #: domain: emit_ifc writes each as an IfcElementQuantity beside
-    #: Qto_BaseQuantities, which consumers read until M.17 retires it, a
-    #: formula as the quantity's Formula (M.3), over names in the same set or
-    #: the element's BIMForge_Dimensions ({"Qto_CourseBaseQuantities":
-    #: {"Length": ("length", 100.0, "EndStation - StartStation")}}).
+    #: What only the family knows of the class's standard quantity set
+    #: (roadmap M.17), {set name: {quantity name: (measure, value) or
+    #: (measure, value, formula)}}, measure one of "length", "area",
+    #: "volume", "count", "weight", values in the feet domain (a weight in
+    #: lb): bimforge.author.standard_qto places them in the class's
+    #: standard set with the quantities the build measured, a formula as
+    #: the quantity's Formula (M.3), over names in the element's quantity
+    #: sets or its BIMForge_Dimensions ({"Qto_CourseBaseQuantities":
+    #: {"Length": ("length", 100.0, "EndStation - StartStation")}}). It is
+    #: dropped when the element is written as another class; otherwise a set
+    #: the class does not take, a name its template does not define, or a
+    #: value the build measured differently fails the emit.
     standard_qto: dict = field(default_factory=dict)
     #: The element this one is a PART of (IfcRelAggregates), by name: a
     #: post or rail of a handrail run, an end block of a barrier run. The
