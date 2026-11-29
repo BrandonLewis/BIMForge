@@ -474,6 +474,9 @@ def _report_carry(carried, out: str, path: str | None) -> None:
     apps = ", ".join(carried.applications) or "no other application"
     print(f"Carried {carried.carried} addition(s) from {apps} "
           f"({carried.already_present} already present); report {path}")
+    for m in carried.moved:
+        print(f"  moved check {m['from']} -> {m['to']} on {m['class']} "
+              f"{m.get('name') or ''} {m['global_id']} (M.17)")
     for label, rows in (
             ("addition(s) dropped: nothing left to relate", carried.dropped),
             ("addition(s) lost a target", carried.vanished),
@@ -2639,8 +2642,11 @@ def main(argv=None) -> int:
     ck.add_argument("--list", action="store_true",
                     help="list the measurement checks the model carries")
     ck.add_argument("--element", help="the element's GlobalId")
-    ck.add_argument("--what", help="SET.NAME measured: a quantity "
-                                   "(Qto_BaseQuantities.GrossVolume) or a "
+    ck.add_argument("--what", help="SET.NAME measured: a quantity in the "
+                                   "element's standard set "
+                                   "(Qto_WallBaseQuantities.GrossVolume on a "
+                                   "wall) or in BIMForge_BaseQuantities "
+                                   "(BIMForge_BaseQuantities.Height), or a "
                                    "property (BIMForge_Dimensions.DesignHeight)")
     ck.add_argument("--sheet", help="the plan sheet, e.g. S-3")
     ck.add_argument("--revision", help="the plan set's revision or addendum")

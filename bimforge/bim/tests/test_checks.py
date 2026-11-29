@@ -231,3 +231,12 @@ def test_cli_refuses_a_file_that_is_not_ifc(tmp_path, capsys):
     path.write_text("not an IFC file")
     assert main(["check", "--ifc", str(path), "--list"]) == 1
     assert "error:" in capsys.readouterr().err
+
+
+def test_a_missing_quantity_names_the_classs_standard_set():
+    """M.17: the error names where a wall's quantities are now."""
+    f = _model()
+    with pytest.raises(ValueError, match="Qto_WallBaseQuantities and "
+                                         "BIMForge_BaseQuantities"):
+        record_check(f, WALL, "Qto_BaseQuantities", "Height", sheet="S-3",
+                     sheet_value=8.0, unit="FT")

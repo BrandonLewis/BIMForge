@@ -19,6 +19,11 @@ returned file alone (nothing of an earlier carry is read):
   (a measurement check's IfcResourceApprovalRelationship from its approval
   to its objective, M.5), is copied too.
 
+A measurement check keyed to a quantity of the old generic sets
+(Qto_BaseQuantities, Qto_TakeoffBaseQuantities) is moved onto the set the
+rebuilt element states that quantity in, by
+bimforge/bim/contract/qto_moves.json (M.17), and the move is reported.
+
 Nothing is merged field by field. The report says, both ways, what no longer
 lines up: additions whose target is gone (dropped, or the whole relationship
 when nothing is left to relate), our tasks and elements no downstream task
@@ -46,6 +51,9 @@ class CarryReport:
     uncovered_tasks: list[dict] = field(default_factory=list)
     uncovered_elements: list[dict] = field(default_factory=list)
     modified: list[dict] = field(default_factory=list)
+    #: checks moved off the old generic quantity sets (M.17):
+    #: {global_id, class, name, from, to}
+    moved: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -210,6 +218,7 @@ def carry_forward(returned, rebuilt) -> CarryReport:
             report.vanished.append({**_label(rel), "missing": [
                 _label(e) for e in gone]})
     report.links = _resource_links(returned, copier)
+    _move_checks(rebuilt, report)
     for gid, ent in copier.missing.items():
         if not any(gid in [m["global_id"] for m in r["missing"]]
                    for r in report.vanished + report.dropped):
@@ -236,6 +245,66 @@ def _resource_links(returned, copier) -> int:
             copier.entity(rel)
             n += 1
     return n
+
+
+def _states(element, set_name: str, name: str) -> bool:
+    from bimforge.bim.ifc_takeoff import quantity_sets
+    return any(qto.Name == set_name
+               and any(q.Name == name for q in qto.Quantities or ())
+               for qto in quantity_sets(element))
+
+
+def _move_checks(rebuilt, report: CarryReport) -> None:
+    """Move each carried measurement check keyed to a quantity of an old
+    generic set onto where the rebuilt element states it (M.17), by the
+    shipped moves file and never by name: the old volume-equivalent Height
+    goes to BIMForge_BaseQuantities.Height, not to a standard set's Height,
+    which means something else. The approval's Identifier and the metrics'
+    reference paths are rewritten (and the titles, when the name changes).
+    A rebuilt element that does not state the quantity there (a rebuild of
+    an older file) keeps the check as it was."""
+    from bimforge.author.standard_qto import LEGACY_SETS, moved
+    from bimforge.bim.checks import LEVEL
+    links: dict[int, list] = {}
+    for link in rebuilt.by_type("IfcResourceApprovalRelationship"):
+        if link.RelatingApproval is not None:
+            links.setdefault(link.RelatingApproval.id(), []).append(link)
+    for rel in rebuilt.by_type("IfcRelAssociatesApproval"):
+        a = rel.RelatingApproval
+        if a is None or a.Level != LEVEL or not foreign(rel):
+            continue
+        gid, _, rest = (a.Identifier or "").partition("/")
+        set_name, _, name = rest.partition("/")
+        if set_name not in LEGACY_SETS or not name:
+            continue
+        try:
+            element = rebuilt.by_guid(gid)
+        except RuntimeError:
+            continue
+        dest = moved(rebuilt.schema, element.is_a(), f"{set_name}.{name}")
+        if dest is None:
+            continue
+        new_set, new_name = dest.split(".", 1)
+        if not _states(element, new_set, new_name):
+            continue
+        a.Identifier = f"{gid}/{new_set}/{new_name}"
+        retitle = new_name != name
+        for link in links.get(a.id(), ()):
+            for obj in link.RelatedResourceObjects or ():
+                for m in getattr(obj, "BenchmarkValues", None) or ():
+                    ref = m.ReferencePath
+                    if (ref is not None and ref.InstanceName == set_name
+                            and ref.InnerReference is not None
+                            and ref.InnerReference.InstanceName == name):
+                        ref.InstanceName = new_set
+                        ref.InnerReference.InstanceName = new_name
+                if retitle and obj.Name == f"Check: {name}":
+                    obj.Name = f"Check: {new_name}"
+        if retitle and a.Name == f"Check: {name}":
+            a.Name = f"Check: {new_name}"
+        report.moved.append({"global_id": gid, "class": element.is_a(),
+                             "name": getattr(element, "Name", None),
+                             "from": f"{set_name}.{name}", "to": dest})
 
 
 def _modified(returned, rebuilt, report: CarryReport) -> None:
