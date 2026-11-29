@@ -1,0 +1,88 @@
+# tubular-handrail: Caltrans B11-51 tubular handrailing
+# (families/tubular_handrail.py): one or more straight runs, each a call
+# into rail_run.build_run with rail_section.CONFIG_B11_51 (top and lower
+# rails, posts in mortar pockets with dowels, end returns and rail caps,
+# splice sleeves at the joints).
+#
+# Not table-driven: the B11-51 section is rail_section's, not the spec's;
+# a run gives only its length, height, post spacing and ends.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building:
+# a joint station inside the run, 0 < station < straight_length_ft (a
+# comparison of two values, which a schema cannot say); two runs of one
+# name ("duplicate element name": a schema cannot hold a key unique
+# across a list's items); and the pre-emit gate's own
+# geometry and quantity checks.
+family: tubular-handrail
+params:
+  type: object
+  # build(): "params.runs is required" when runs is absent, null or empty
+  required: [runs]
+  # every object below is closed: a misspelt key would be silently lost
+  # (exception 2)
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    runs:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        # "only straight_length_ft runs are supported in v1"
+        required: [straight_length_ft]
+        additionalProperties: false
+        properties:
+          # run_name.lower() is searched for rail_run's reserved element
+          # tokens, which collide with the paycodes' name matching: the
+          # build refuses a name containing any of them, in any case
+          name:
+            type: string
+            default: handrail
+            description: "the run's location label (NB), the prefix of its
+              elements' names"
+            not:
+              pattern: "[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]"
+          # post_stations: "run length must be positive"
+          straight_length_ft: {type: number, exclusiveMinimum: 0,
+                               description: "the run's straight length,
+                                 ft"}
+          base_z_ft: {type: number, default: 0.0,
+                      description: "top of the barrier or curb the run
+                        stands on, ft"}
+          # exception 2: a zero spacing divides by zero, a negative one is
+          # physically impossible (post_stations lays one bay). The default
+          # is the build's 6 + 2/12, 6'-2" nominal
+          post_spacing_ft: {type: number, exclusiveMinimum: 0,
+                            default: 6.166666666666667,
+                            description: "nominal post spacing, ft: the
+                              bays are equal, none over 9.5 ft"}
+          # read for truth: exception 1, a boolean
+          anchorage: {type: boolean, default: true,
+                      description: "posts in mortar pockets with dowels"}
+          # _as_list: a bare string is one entry, null none; build_run
+          # refuses any entry but start or end, and an end given twice
+          # (its return's name twice: "duplicate element name")
+          end_posts:
+            default: [start, end]
+            description: "the ends that get an end return and rail cap"
+            oneOf:
+              - type: "null"
+              - {enum: [start, end]}
+              - type: array
+                uniqueItems: true
+                items: {enum: [start, end]}
+          # _as_list: a bare number is one joint, null none; build_run
+          # refuses a station outside (0, length) and two alike
+          joints:
+            description: "deck/wall joint stations along the run, ft: a
+              splice sleeve at each"
+            oneOf:
+              - type: "null"
+              - {type: number, exclusiveMinimum: 0}
+              - type: array
+                uniqueItems: true
+                items: {type: number, exclusiveMinimum: 0}
