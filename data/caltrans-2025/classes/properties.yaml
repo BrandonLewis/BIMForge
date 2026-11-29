@@ -6,6 +6,11 @@ AbutmentType:
   name: Abutment type
   datatype: String
   definition: Abutment the slab ties to, which selects the abutment tie detail.
+AdditionalBarSpacing:
+  name: Additional bar spacing
+  datatype: String
+  units: [in]
+  definition: Table No. 1 "ADDITIONAL BARS AT TRANSVERSE CONSTRUCTION JOINT", spacing 2 x B.
 AnchorArrangement:
   name: Anchor arrangement
   datatype: String
@@ -270,6 +275,10 @@ ConnectionPlateConfiguration:
   name: Connection plate configuration
   datatype: String
   definition: Connection plate configuration at the panel ends.
+ConnectionToExisting:
+  name: Connection to existing
+  datatype: String
+  definition: How the new JPCP joins the existing concrete pavement ("PLAN TIED" or "PLAN ISOLATED").
 ConnectionType:
   name: Connection type
   datatype: String
@@ -430,6 +439,11 @@ DomeSpacing:
   datatype: String
   units: [in]
   definition: Centre-to-centre spacing of the domes.
+DowelBarCount:
+  name: Dowel bar count
+  datatype: Integer
+  units: [EA]
+  definition: '"8 DOWEL BARS PER JOINT, Typ" at transverse construction joints, at 1''-0" C-C.'
 DrainDiameter:
   name: Drain diameter
   datatype: Real
@@ -439,6 +453,10 @@ DrainLocation:
   name: Drain location
   datatype: String
   definition: Where the drain sits in the deck section, as the sheet labels it.
+DrainageSystemType:
+  name: Drainage system type
+  datatype: String
+  definition: The pavement structure drainage system type.
 DrivewayCase:
   name: Driveway case
   datatype: String
@@ -509,6 +527,11 @@ EndTreatment:
   name: End treatment
   datatype: String
   definition: The end bevel alternative.
+ExpansionJointOpening:
+  name: Expansion joint opening
+  datatype: Real
+  units: [in]
+  definition: Joint opening "a", per Standard Plan B6-21.
 ExtensionDepth:
   name: Extension depth
   datatype: String
@@ -689,6 +712,21 @@ HeelWidth:
   datatype: Real
   units: [ft]
   definition: 'B: heel width, from the stem''s front face to the footing''s heel edge.'
+HmaBackfillDepth:
+  name: Hma backfill depth
+  datatype: Real
+  units: [ft]
+  definition: '"HMA BACKFILL 0.70'' Min, SEE NOTE 4".'
+HmaDepth:
+  name: Hma depth
+  datatype: Real
+  units: [in]
+  definition: '"A = Depth of HMA as shown on Project Plans".'
+HmaTransitionLength:
+  name: Hma transition length
+  datatype: String
+  units: [ft]
+  definition: Length of the temporary or transition HMA pavement, 20'-0".
 IBarCount:
   name: Ibar count
   datatype: Integer
@@ -782,6 +820,12 @@ InstallationType:
   name: Installation type
   datatype: String
   definition: How the line is carried, as the sheet's installation views label it.
+InterceptorLocation:
+  name: Interceptor location
+  datatype: String
+  definition: >-
+    "INTERMEDIATE CROSS DRAIN INTERCEPTOR" (at 500'-0"+/- where profile grade > 4%), "TERMINAL CROSS DRAIN
+    INTERCEPTOR", "CROSS DRAIN INTERCEPTOR AT END ANCHOR", "CROSS DRAIN INTERCEPTOR AT STRUCTURE APPROACH".
 InteriorHeight:
   name: Interior height
   datatype: Real
@@ -807,6 +851,10 @@ InvertType:
   definition: >-
     Invert alternative. Single cell: sloped unless trapezoidal, flat or V invert is designated; multiple
     cell: vee unless flat invert is specified (D82).
+JointLayout:
+  name: Joint layout
+  datatype: String
+  definition: '"MEDIAN ADDITION TO LANE WITH STRAIGHT JOINTS" or "... WITH SKEW JOINTS".'
 JointOpeningWidth:
   name: Joint opening width
   datatype: Real
@@ -839,6 +887,27 @@ LoadingCase:
   name: Loading case
   datatype: String
   definition: The design loading case the sheet's table is read for.
+LongitudinalBarClearance:
+  name: Longitudinal bar clearance
+  datatype: String
+  units: [in]
+  definition: Table No. 1 clearance X to the longitudinal bars.
+LongitudinalBarFirstSpacing:
+  name: Longitudinal bar first spacing
+  datatype: String
+  units: [in]
+  definition: Table No. 1 "FIRST SPACING AT EDGE OR JOINT", A.
+LongitudinalBarSize:
+  name: Longitudinal bar size
+  datatype: String
+  definition: Table No. 1 bar size (#6 for D = 0.75' to 1.00',
+LongitudinalBarSpacing:
+  name: Longitudinal bar spacing
+  datatype: String
+  units: [in]
+  definition: >-
+    Table No. 1 regular bar spacing B (7" at D=0.75' down to 5" at D=1.00'; 6 1/2" and 6 1/4" for the
+    #7 rows).
 LoopConductorType:
   name: Loop conductor type
   datatype: String
@@ -1004,6 +1073,11 @@ MovementRange:
   datatype: String
   units: [in]
   definition: MR, movement range of the joint, shown on other plan sheets.
+MovementRating:
+  name: Movement rating
+  datatype: Real
+  units: [in]
+  definition: Joint Seal Type B movement rating, "MR=2"", and the 2" dowel movement.
 NetBearingStressService:
   name: Net bearing stress service
   datatype: Real
@@ -1029,6 +1103,13 @@ OutletPipeDiameter:
   datatype: Real
   units: [ft]
   definition: D2, "limited to 12' maximum diameter".
+OutletType:
+  name: Outlet type
+  datatype: String
+  definition: >-
+    Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet,
+    Type E outlet connection to drainage pipe, Type F vent, Type G vent (concrete shoulders, P52), Type
+    1, 2 and 3 cleanouts (P52).
 OutsideLength:
   name: Outside length
   datatype: String
@@ -1058,6 +1139,11 @@ PassagewayGap:
   datatype: String
   units: [ft]
   definition: '"GAP IN BARRIER".'
+PavementThickness:
+  name: Pavement thickness
+  datatype: Real
+  units: [ft]
+  definition: Thickness of the concrete pavement slab, as shown on the project plans.
 PaymentLimitOffset:
   name: Payment limit offset
   datatype: String
@@ -1225,12 +1311,27 @@ RelativeCompaction:
   name: Relative compaction
   datatype: String
   definition: Relative compaction required of the backfill zone.
+ReplacementLayout:
+  name: Replacement layout
+  datatype: String
+  definition: '"SINGLE SLAB REPLACEMENT" or "MULTIPLE SLAB REPLACEMENT".'
 RequiredNominalTensionResistance:
   name: Required nominal tension resistance
   datatype: String
   definition: >-
     The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
     the Pile Data Table on the project plans.
+ReservoirDepth:
+  name: Reservoir depth
+  datatype: Real
+  units: [in]
+  definition: Reservoir depth D, by joint seal.
+ReservoirWidth:
+  name: Reservoir width
+  datatype: Real
+  units: [in]
+  definition: >-
+    Reservoir width W, by sealant or nominal seal width (and, for preformed seals, by construction season).
 RetroreflectiveRailFaces:
   name: Retroreflective rail faces
   datatype: Integer
@@ -1293,6 +1394,10 @@ ScreenedPipeLength:
   datatype: Real
   units: [ft]
   definition: Total screened pipe length "T_S".
+SealType:
+  name: Seal type
+  datatype: String
+  definition: The joint seal, which selects the table of reservoir dimensions.
 ServiceFrameType:
   name: Service frame type
   datatype: String
@@ -1311,6 +1416,10 @@ ServiceVoltage:
   name: Service voltage
   datatype: String
   definition: Service voltage and phase as the sheet's wiring diagram prints it.
+ShoulderType:
+  name: Shoulder type
+  datatype: String
+  definition: The shoulder beside the widened lane ("SHOULDER HMA" or "SHOULDER JPCP").
 SideClearance:
   name: Side clearance
   datatype: String
@@ -1437,6 +1546,21 @@ StripeWidth:
   datatype: Real
   units: [in]
   definition: Width of the stripe as the legend prints it ("6" YELLOW LINE", "8" WHITE LINE").
+SupportSlabLength:
+  name: Support slab length
+  datatype: String
+  units: [ft]
+  definition: Support slab length, 24'-0".
+SupportSlabThickness:
+  name: Support slab thickness
+  datatype: Real
+  units: [in]
+  definition: Support slab thickness, 10".
+SupportSlabWidth:
+  name: Support slab width
+  datatype: Real
+  units: [in]
+  definition: Support slab width, 14" + 15" between the 3" ends as dimensioned.
 SupportSpacing:
   name: Support spacing
   datatype: Real
@@ -1462,6 +1586,10 @@ TaperLength:
   datatype: Real
   units: [ft]
   definition: '"L=WS ... S is bicycle approach speed in mph"; L=(W+1)S for a raised obstruction.'
+TerminalJointType:
+  name: Terminal joint type
+  datatype: String
+  definition: The terminal joint, chosen by what the CRCP ends against.
 TerminalType:
   name: Terminal type
   datatype: String
@@ -1485,6 +1613,18 @@ ThicknessAtCutoffWall:
   datatype: Real
   units: [in]
   definition: '"D" at cutoff wall.'
+TieBarSpacing:
+  name: Tie bar spacing
+  datatype: String
+  units: [ft]
+  definition: >-
+    Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C" (first bar 1'-3" Min from a transverse
+    joint).
+TieBars:
+  name: Tie bars
+  datatype: String
+  definition: >-
+    Tie bars at the longitudinal contraction joint, "#6 @ 24"; intermediate transverse bars "#6 @ 48".
 ToeStirrupCount:
   name: Toe stirrup count
   datatype: Integer
@@ -1516,6 +1656,31 @@ TransitionLength:
   datatype: String
   units: [ft]
   definition: Length of the barrier transition.
+TransitionSlabLength:
+  name: Transition slab length
+  datatype: String
+  units: [ft]
+  definition: Transition slab length, 14'-0".
+TransverseBars:
+  name: Transverse bars
+  datatype: String
+  definition: Transverse bars, "#6 @ 48".
+TransverseJointSpacing:
+  name: Transverse joint spacing
+  datatype: String
+  units: [ft]
+  definition: Spacing L of transverse joints, "L = 14'-0" Typ".
+TrenchDepth:
+  name: Trench depth
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Trench depth below the existing base, "0.90' SEE NOTE 6" (1.0' Min for pavements thicker than 0.75').
+TrenchWidth:
+  name: Trench width
+  datatype: Real
+  units: [ft]
+  definition: Treated permeable material trench width, 1.0'.
 TriangleBase:
   name: Triangle base
   datatype: String

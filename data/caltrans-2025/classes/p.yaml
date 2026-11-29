@@ -1,0 +1,933 @@
+# Caltrans 2025 dictionary, P series (pavement standard plans): one class per type the
+# sheets define, read from the sheets the inventory classes `type` and their details.
+# Built into bimforge/caltrans/dictionary/caltrans-2025.bsdd.json by
+# scripts/build_caltrans_dictionary.py. `ifc_reason`, `notes` and `unread` stay here:
+# `unread` lists what could not be read off the sheet, never guessed.
+
+- code: p1-jointed-plain-concrete-pavement
+  sheet: P1
+  also: [P10, P12, P15, P17, P18, P20, P30]
+  name: Jointed plain concrete pavement (new construction)
+  definition: >-
+    "JOINTED PLAIN CONCRETE PAVEMENT - NEW CONSTRUCTION": JPCP lanes and JPCP shoulders on base, with
+    transverse joints with dowel bars and longitudinal joints at lane lines with tie bars.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete", which is
+    the JPCP slab layer the sheet draws and the item pays by volume; the base below is shown on the project
+    plans.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '401050': JOINTED PLAIN CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: Thickness of the concrete pavement slab, as shown on the project plans.
+  - code: TransverseJointSpacing
+    role: output
+    unit: ft
+    values: [14-0]
+    definition: Spacing L of transverse joints, "L = 14'-0" Typ".
+  - code: TieBarSpacing
+    role: output
+    unit: ft
+    values: [2-4]
+    definition: >-
+      Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C" (first bar 1'-3" Min from a transverse
+      joint).
+  notes: >-
+    "Transverse joint spacing may be adjusted to no less than 10' and no more than 14' to conform to bridges,
+    change in pavement type, and hardened concrete pavement." Transverse joint and dowel bar details:
+    P10; longitudinal joint and tie bar details: P15; longitudinal joint layout and dowel bars at longitudinal
+    joint: P18. "For joint layout at intersections, see Project Plans." Dowel bars and tie bars are paid
+    with the pavement (40-1.04: "The payment quantity for any type of concrete pavement is the volume
+    determined by the dimensions shown"), so they are not classes of their own.
+- code: p2-jointed-plain-concrete-pavement-widened-lane
+  sheet: P2
+  also: [P10, P12, P15, P17, P18, P20, P30]
+  name: Jointed plain concrete pavement (widened lane, new construction)
+  definition: >-
+    "JOINTED PLAIN CONCRETE PAVEMENT (WIDENED LANE) - NEW CONSTRUCTION": the outside JPCP lane slab is
+    widened beyond the edge of traveled way, next to an HMA or JPCP shoulder, with rumble strip limits
+    per the project plans.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the JPCP
+    slab layer.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '401050': JOINTED PLAIN CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: Thickness of the concrete pavement slab, as shown on the project plans.
+  - code: TransverseJointSpacing
+    role: output
+    unit: ft
+    values: [14-0]
+    definition: Spacing L of transverse joints, "L = 14'-0" Typ".
+  - code: TieBarSpacing
+    role: output
+    unit: ft
+    values: [2-4]
+    definition: Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C".
+  - code: ShoulderType
+    role: parameter
+    values: [HMA, JPCP]
+    definition: The shoulder beside the widened lane ("SHOULDER HMA" or "SHOULDER JPCP").
+  notes: >-
+    Longitudinal joint at the HMA shoulder: "NO TIE BARS"; the transverse joint across the widened part
+    beside an HMA shoulder carries "NO DOWEL BARS". "For limits of rumble strips, see Projects Plans."
+    Transverse joint spacing as P1 (10' to 14').
+  unread: >-
+    The widening dimensions (2'-0", 1'-0", 4", 6" are printed in Details A and B) could not be tied to
+    the widened slab width and the rumble strip offsets from the text; not recorded.
+- code: p3a-jointed-plain-concrete-pavement-lane-and-shoulder-addition
+  sheet: P3A
+  also: [P10, P12, P15, P17, P18, P20, P30]
+  name: Jointed plain concrete pavement (lane and shoulder addition or replacement)
+  definition: >-
+    "JOINTED PLAIN CONCRETE PAVEMENT - LANE AND SHOULDER ADDITION OR REPLACEMENT": new JPCP lanes and
+    shoulder beside existing concrete pavement, either tied (tie bars, transverse joints matching the
+    existing) or isolated (longitudinal isolation joint).
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the new
+    JPCP slab layer.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '401050': JOINTED PLAIN CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: Thickness of the concrete pavement slab, as shown on the project plans.
+  - code: ConnectionToExisting
+    role: parameter
+    values: [tied, isolated]
+    definition: How the new JPCP joins the existing concrete pavement ("PLAN TIED" or "PLAN ISOLATED").
+  - code: TransverseJointSpacing
+    role: output
+    unit: ft
+    values: [14-0, 15-6]
+    definition: >-
+      "L=14'-0" Typ" for the isolated layout; "15'-6" Max SPACING, MATCH Exist TRANSVERSE Jt" for the
+      tied layout.
+  - code: TieBarSpacing
+    role: output
+    unit: ft
+    values: [2-4]
+    definition: Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C".
+  notes: >-
+    "Transverse joint spacing may be adjusted to no less than 10' and no more than 15'-6" to conform to
+    bridges, change in pavement type and existing pavement." "Omit longitudinal joint when edge of new
+    concrete pavement is 3'-3" or less from JPCP lane line." "For isolation joints, see Detail A on Standard
+    Plan P18."
+- code: p3b-jointed-plain-concrete-pavement-widened-lane-addition
+  sheet: P3B
+  also: [P10, P12, P15, P17, P18, P20, P30]
+  name: Jointed plain concrete pavement (widened lane, lane and shoulder addition or replacement)
+  definition: >-
+    "JOINTED PLAIN CONCRETE PAVEMENT (WIDENED LANE) - LANE AND SHOULDER ADDITION OR REPLACEMENT": a widened
+    new JPCP lane beside existing concrete pavement, tied or isolated, with an HMA or JPCP shoulder.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the new
+    JPCP slab layer.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '401050': JOINTED PLAIN CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: Thickness of the concrete pavement slab, as shown on the project plans.
+  - code: ConnectionToExisting
+    role: parameter
+    values: [tied, isolated]
+    definition: How the new JPCP joins the existing concrete pavement ("PLAN TIED" or "PLAN ISOLATED").
+  - code: ShoulderType
+    role: parameter
+    values: [HMA, JPCP]
+    definition: The shoulder beside the widened lane ("SHOULDER HMA" or "SHOULDER JPCP").
+  - code: TransverseJointSpacing
+    role: output
+    unit: ft
+    values: [14-0, 15-6]
+    definition: '"L=14''-0" Typ", or "15''-6" SPACING, MATCH Exist TRANSVERSE Jt" where tied.'
+  - code: TieBarSpacing
+    role: output
+    unit: ft
+    values: [2-4]
+    definition: Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C".
+  notes: >-
+    Notes as P3A (joint spacing 10' to 15'-6"; omit the longitudinal joint 3'-3" or less from the lane
+    line; isolation joints per P18 Detail A). At the HMA shoulder: "NO TIE BARS" and "NO DOWEL BARS" across
+    the widened part.
+- code: p3c-jointed-plain-concrete-pavement-median-addition
+  sheet: P3C
+  also: [P10, P15, P18]
+  name: Jointed plain concrete pavement (median addition or reconstruction)
+  definition: >-
+    "JOINTED PLAIN CONCRETE PAVEMENT - MEDIAN ADDITION/RECONSTRUCTION": new JPCP median slab added to
+    existing JPCP or existing nondowel JPCP, with straight or skew joints matching the existing transverse
+    joints.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the new
+    median slab.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '401050': JOINTED PLAIN CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: Thickness of the concrete pavement slab, as shown on the project plans.
+  - code: JointLayout
+    role: parameter
+    values: [straight joints, skew joints]
+    definition: '"MEDIAN ADDITION TO LANE WITH STRAIGHT JOINTS" or "... WITH SKEW JOINTS".'
+  - code: ConnectionToExisting
+    role: parameter
+    values: [tied, isolated]
+    definition: >-
+      "LONGITUDINAL Jt WITH TIE BARS" (see P15) or "LONGITUDINAL ISOLATION Jt, NO TIE BARS" (see P18).
+  - code: TransverseJointSpacing
+    role: output
+    unit: ft
+    values: [14-0]
+    definition: '"L=14''-0", Typ".'
+  - code: TieBarSpacing
+    role: output
+    unit: ft
+    values: [2-4]
+    definition: Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C".
+  notes: >-
+    Issued by RSP P3C dated April 20, 2026, which "SUPPLEMENTS THE STANDARD PLANS BOOK DATED 2025". Transverse
+    joints "WITH DOWEL BARS, SEE STANDARD PLAN P10". Dowel bars also shown at "Typ 1'-0" C-C".
+  unread: >-
+    Which existing-pavement case (existing JPCP vs existing nondowel JPCP) takes the isolation joint and
+    which takes tie bars is not clear from the text order.
+- code: p4-continuously-reinforced-concrete-pavement
+  sheet: P4
+  also: [P10, P12, P13, P14, P15, P16, P17, P18, P20, P30]
+  name: Continuously reinforced concrete pavement
+  definition: >-
+    "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT": CRCP lanes and shoulders with continuous longitudinal
+    bars over #6 @ 48 transverse bars, tie bars and intermediate transverse bars at longitudinal contraction
+    joints at lane lines.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the reinforced
+    concrete pavement slab layer.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    values: ['0.75', '0.80', '0.85', '0.90', '0.95', '1.00', '1.05', '1.10']
+    definition: '"D - Thickness of CRCP", the row of Table No. 1 Longitudinal Bar Reinforcement.'
+  - code: LongitudinalBarSize
+    role: output
+    values: ['#6', '#7']
+    definition: Table No. 1 bar size (#6 for D = 0.75' to 1.00',
+  - code: LongitudinalBarFirstSpacing
+    role: output
+    unit: in
+    values: [3" TO 4"]
+    definition: Table No. 1 "FIRST SPACING AT EDGE OR JOINT", A.
+  - code: LongitudinalBarSpacing
+    role: output
+    unit: in
+    values: ['7', 6 1/2, '6', 5 1/2, 5 1/4, '5', 6 1/4]
+    definition: >-
+      Table No. 1 regular bar spacing B (7" at D=0.75' down to 5" at D=1.00'; 6 1/2" and 6 1/4" for the
+      #7 rows).
+  - code: AdditionalBarSpacing
+    role: output
+    unit: in
+    values: ['14', '13', '12', '11', 10 1/2, '10', 12 1/2]
+    definition: Table No. 1 "ADDITIONAL BARS AT TRANSVERSE CONSTRUCTION JOINT", spacing 2 x B.
+  - code: LongitudinalBarClearance
+    role: output
+    unit: in
+    values: ['4', '5', 5 1/2]
+    definition: Table No. 1 clearance X to the longitudinal bars.
+  - code: TransverseBars
+    role: output
+    values: ['#6 @ 48']
+    definition: Transverse bars, "#6 @ 48".
+  - code: TieBars
+    role: output
+    values: ['#6 @ 24']
+    definition: >-
+      Tie bars at the longitudinal contraction joint, "#6 @ 24"; intermediate transverse bars "#6 @ 48".
+  notes: >-
+    "Place tie bars and intermediate transverse bars parallel to and in the same plane as transverse bars."
+    Longitudinal contraction and construction joints, curved lane layout, tie bars and intermediate transverse
+    bars: P16. Transverse construction joint and additional longitudinal bars: P14 Detail A. Reinforcement
+    is paid with the pavement (no separate item).
+- code: p5a-continuously-reinforced-concrete-pavement-widened-lane
+  sheet: P5A
+  also: [P13, P14, P16, P18, P20, P30]
+  name: Continuously reinforced concrete pavement (widened lane)
+  definition: >-
+    "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (WIDENED LANE)": a CRCP lane widened beyond the edge of
+    traveled way next to an HMA or concrete (JPCP) shoulder, with rumble strip.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the CRCP
+    slab layer.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: >-
+      "D = Thickness of CRCP"; bar size, spacing and clearances per Standard Plan P4 Table No. 1.
+  - code: ShoulderType
+    role: parameter
+    values: [HMA, Conc]
+    definition: The shoulder beside the widened lane ("SHOULDER HMA" or "SHOULDER Conc").
+  - code: TransverseBars
+    role: output
+    values: ['#6 @ 48']
+    definition: Transverse bars and intermediate transverse bars, "#6 @ 48".
+  notes: >-
+    "For longitudinal bar size, spacing and clearances, see Standard Plan P4." A concrete shoulder is
+    JPCP: "Construct transverse joints at right angle to the longitudinal joints in adjacent CRCP. Space
+    joints at no less than 10'-0" intervals and no more than 14'-0" intervals. Match location of JPCP
+    transverse joint with CRCP transverse construction joint or expansion joint. Omit dowel bars." "For
+    limits of rumble strips, see Project Plans."
+- code: p5b-continuously-reinforced-concrete-pavement-widened-lane-addition
+  sheet: P5B
+  also: [P13, P14, P16, P18, P20, P30]
+  name: >-
+    Continuously reinforced concrete pavement (widened lane, lane and shoulder addition or replacement)
+  definition: >-
+    "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (WIDENED LANE) - LANE AND SHOULDER ADDITION OR REPLACEMENT":
+    a widened CRCP lane added beside existing concrete pavement with a longitudinal isolation joint (P18).
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the new
+    CRCP slab layer.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 52, 90]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: >-
+      "D - Thickness of CRCP"; bar size, spacing and clearances per Standard Plan P4 Table No. 1.
+  - code: ShoulderType
+    role: parameter
+    values: [HMA, Conc]
+    definition: The shoulder beside the widened lane ("SHOULDER HMA" or "SHOULDER Conc").
+  - code: TransverseBars
+    role: output
+    values: ['#6 @ 48']
+    definition: Transverse bars and intermediate transverse bars, "#6 @ 48".
+  notes: >-
+    "Do not construct longitudinal contraction joint when edge of new CRCP is less than 3'-3" from lane
+    line." JPCP shoulder transverse joints at 10' to 14', matched to CRCP "transverse construction joint,
+    expansion joint or wide flange beam. Omit dowel bars." Longitudinal isolation joint to existing pavement:
+    P18.
+- code: p8a-individual-slab-replacement-rapid-strength-concrete
+  sheet: P8A
+  also: [P8B, P10, P12]
+  name: Individual slab replacement with rapid strength concrete
+  definition: >-
+    "INDIVIDUAL SLAB REPLACEMENT WITH RAPID STRENGTH CONCRETE": an existing JPCP slab removed and replaced
+    with RSC on the base, single or multiple slabs, with 8 dowel bars per transverse joint and a date
+    stamp.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    IfcSlab PAVING is "rigid pavement course of a road or other paved area, usually concrete": the replacement
+    slab.
+  pset: Pset_SlabCommon
+  spec_sections: [40, 41, 90]
+  pay_items:
+    '411105': INDIVIDUAL SLAB REPLACEMENT (RSC) (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: Thickness D of the existing pavement the replacement slab matches.
+  - code: ReplacementLayout
+    role: parameter
+    values: [single slab, multiple slabs]
+    definition: '"SINGLE SLAB REPLACEMENT" or "MULTIPLE SLAB REPLACEMENT".'
+  - code: DowelBarCount
+    role: output
+    unit: EA
+    values: ['8']
+    definition: '"8 DOWEL BARS PER JOINT, Typ" at transverse construction joints, at 1''-0" C-C.'
+  notes: >-
+    Issued by RSP P8A dated April 20, 2026; replaces cancelled P8. "Do not place tie bars at longitudinal
+    joints." "Where the transverse joint spacing exceeds 15'-0", construct an additional transverse contraction
+    joint midway between the joints." "Transverse joints to match skew of existing joint unless otherwise
+    specified." "Use side forms where edge of RSC pavement is adjacent to asphalt concrete." "Date stamp
+    on the first and last panel if there are multiple panels in a row." Dowel bar baskets (and skewed
+    baskets): RSP P8B.
+- code: p20-joint-seal
+  sheet: P20
+  name: Joint seal
+  definition: >-
+    "JOINT SEALS": liquid joint sealant (silicone or asphalt rubber) over a backer rod in a sawn reservoir,
+    or a preformed compression joint seal, in concrete pavement transverse and longitudinal contraction
+    joints.
+  ifc: [IfcDiscreteAccessory, IfcDiscreteAccessoryFILLER]
+  ifc_reason: >-
+    FILLER is "sealant, gap filler rod, packing material or other used to close a gap", which a joint
+    sealant or preformed compression seal in a pavement joint is.
+  pset: Pset_ElementComponentCommon
+  spec_sections: [41]
+  pay_items:
+    '414200': JOINT SEAL (ASPHALT RUBBER) (LF)
+    '414201': JOINT SEAL (SILICONE) (LF)
+    '414202': JOINT SEAL (PREFORMED COMPRESSION) (LF)
+    '414240': ISOLATION JOINT SEAL (ASPHALT RUBBER) (LF)
+    '414241': ISOLATION JOINT SEAL (SILICONE) (LF)
+    '414242': ISOLATION JOINT SEAL (PREFORMED COMPRESSION) (LF)
+  properties:
+  - code: SealType
+    role: parameter
+    values: [silicone, asphalt rubber, preformed compression]
+    definition: The joint seal, which selects the table of reservoir dimensions.
+  - code: ReservoirWidth
+    role: output
+    unit: in
+    definition: >-
+      Reservoir width W, by sealant or nominal seal width (and, for preformed seals, by construction season).
+  - code: ReservoirDepth
+    role: output
+    unit: in
+    definition: Reservoir depth D, by joint seal.
+  notes: >-
+    Paid on its own (section 41-5: "Pavement joints include isolation joints"), so a class; it serves
+    every concrete pavement type (P1 to P5B), hence no single part_of. "Details do not apply to isolation
+    joints and longitudinal construction joints." "Depths are measured from the final concrete pavement
+    surface elevation after any grinding." "Asphalt rubber sealant recess depth "r" varies from 1/4" to
+    3/8"."
+  unread: >-
+    The reservoir and seal dimension tables print fractions the text extraction renders as "?"; their
+    values are not recorded. The inventory classes P20 as a detail, so the class cites a detail sheet.
+- code: p31a-crcp-terminal-joint
+  sheet: P31A
+  also: [P10, P32]
+  name: CRCP terminal joint
+  definition: >-
+    "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - TERMINAL JOINT DETAILS": the end of CRCP where it meets
+    existing AC, future pavement, HMA pavement, a structure approach slab or JPCP/existing CRCP (Types
+    A, B, C, F, G).
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: >-
+    A grouping of the terminal joint types; each is the end region of the CRCP slab (with its support
+    slab for B and C), IfcSlab PAVING "rigid pavement course".
+  pset: Pset_SlabCommon
+  spec_sections: [40]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: TerminalJointType
+    role: parameter
+    values: [A, B, C, F, G]
+    definition: The terminal joint, chosen by what the CRCP ends against.
+  notes: >-
+    40-2.01A: "Constructing continuously reinforced concrete pavement includes terminal joints and expansion
+    joints", so terminal joints are paid as CRCP. "For layout, tolerances, and other details not shown,
+    see Standard Plan P10." "See Standard Plan B6-21 for "a"." Abbreviations: "D = Thickness of CRCP",
+    "A = Depth of HMA as shown on Project Plans", "U = Thickness of Base".
+- code: p31a-crcp-terminal-joint-type-a
+  sheet: P31A
+  name: CRCP terminal joint Type A (for existing AC)
+  definition: >-
+    "TERMINAL JOINT TYPE A - For Existing AC": the CRCP ends against existing AC, with contraction joints
+    (saw cut per P16) at 15'-0" and 10'-0" from the end and a 2" step at the end.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: IfcSlab PAVING, "rigid pavement course of a road", for the end panels of the CRCP slab.
+  pset: Pset_SlabCommon
+  parent: p31a-crcp-terminal-joint
+  spec_sections: [40]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: '"D = Thickness of CRCP".'
+- code: p31a-crcp-terminal-joint-type-b
+  sheet: P31A
+  name: CRCP terminal joint Type B (for future pavement)
+  definition: >-
+    "TERMINAL JOINT TYPE B - For Future Pavement": the CRCP ends on a 10" thick support slab with #5 bars
+    A and B at 12" C-C and 3 #5 longitudinal bars, the future pavement side graded 3:1 or flatter to drain.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: IfcSlab PAVING, "rigid pavement course of a road", for the CRCP end and its support slab.
+  pset: Pset_SlabCommon
+  parent: p31a-crcp-terminal-joint
+  spec_sections: [40, 52]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: '"D = Thickness of CRCP".'
+  - code: SupportSlabThickness
+    role: output
+    unit: in
+    values: ['10']
+    definition: Support slab thickness, 10".
+  - code: SupportSlabWidth
+    role: output
+    unit: in
+    definition: Support slab width, 14" + 15" between the 3" ends as dimensioned.
+  notes: >-
+    Bar A: #5 at 12" C-C, 5" + 23" legs with a D leg; bar B: #5 at 12" C-C, 12" + 12" legs at 45 deg with
+    a D+3" rise. "PERMISSIBLE CONSTRUCTION JOINT AND UPPER LIMIT OF SUPPORT SLAB" shown. The support slab
+    is not paid on its own, so it is not a class.
+  unread: >-
+    The overall support slab width is printed as parts (3", 14", 15", 3"); no total is printed.
+- code: p31a-crcp-terminal-joint-type-c
+  sheet: P31A
+  name: CRCP terminal joint Type C (for HMA pavement)
+  definition: >-
+    "TERMINAL JOINT TYPE C - For HMA Pavement": permanent CRCP ending on a 10" support slab, next to temporary
+    or transition HMA pavement 20'-0" long of depth A over the base, sloped 1:1 at its end.
+  ifc: [IfcSlab, IfcSlabPAVING]
+  ifc_reason: IfcSlab PAVING, "rigid pavement course of a road", for the CRCP end and its support slab.
+  pset: Pset_SlabCommon
+  parent: p31a-crcp-terminal-joint
+  spec_sections: [40, 52]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: '"D = Thickness of CRCP".'
+  - code: SupportSlabThickness
+    role: output
+    unit: in
+    values: ['10']
+    definition: Support slab thickness, 10".
+  - code: HmaTransitionLength
+    role: output
+    unit: ft
+    values: [20-0]
+    definition: Length of the temporary or transition HMA pavement, 20'-0".
+  - code: HmaDepth
+    role: project
+    unit: in
+    definition: '"A = Depth of HMA as shown on Project Plans".'
+  notes: Bars A and B as Type B. The HMA transition is paid as HMA, not with this class.
+- code: p31a-crcp-terminal-joint-type-f
+  sheet: P31A
+  also: [P32]
+  name: CRCP terminal joint Type F (for structure approach slabs)
+  definition: >-
+    "TERMINAL JOINT TYPE F - For Structure Approach Slabs": the CRCP of an expansion terminal joint system
+    joined to the structure approach slab with dowel bars 1 1/2" below the bottom of the longitudinal
+    bars, 3" Typ from the joint.
+  ifc: [IfcDiscreteAccessory]
+  ifc_reason: >-
+    A doweled joint connecting two slabs; an accessory between elements. EXPANSION_JOINT_DEVICE ("to allow
+    for thermic differential expansions") does not fit a doweled butt joint, so no predefined type.
+  pset: Pset_ElementComponentCommon
+  parent: p31a-crcp-terminal-joint
+  part_of: p32-crcp-expansion-terminal-joint-system
+  spec_sections: [40]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: '"D = Thickness of CRCP".'
+  notes: '"See Standard Plan P32" (note 3). Dowel bars per note 2, P10.'
+- code: p31a-crcp-terminal-joint-type-g
+  sheet: P31A
+  name: CRCP terminal joint Type G (for new or existing JPCP or existing CRCP)
+  definition: >-
+    "TERMINAL JOINT TYPE G - For New or Existing JPCP or Existing CRCP": a pavement expansion joint between
+    new CRCP and the other pavement, with dowel bars carrying "2" MOVEMENT WITH PLASTIC CAP" and a Joint
+    Seal Type B (MR=2") per B6-21.
+  ifc:
+  - IfcDiscreteAccessory
+  - IfcDiscreteAccessoryEXPANSION_JOINT_DEVICE
+  ifc_reason: >-
+    EXPANSION_JOINT_DEVICE is an "assembly connection element between construction elements to allow for
+    thermic differential expansions": the capped doweled joint with 2" movement and joint seal.
+  pset: Pset_ElementComponentCommon
+  parent: p31a-crcp-terminal-joint
+  spec_sections: [40]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: ExpansionJointOpening
+    role: project
+    unit: in
+    definition: Joint opening "a", per Standard Plan B6-21.
+  - code: MovementRating
+    role: output
+    unit: in
+    values: ['2']
+    definition: Joint Seal Type B movement rating, "MR=2"", and the 2" dowel movement.
+  notes: Joint Seal Type B per B6-21 is a bridge-series item, not repeated here.
+- code: p32-crcp-expansion-terminal-joint-system
+  sheet: P32
+  also: [P31A, P10]
+  name: CRCP expansion terminal joint system
+  definition: >-
+    "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - EXPANSION TERMINAL JOINT SYSTEM": two 14'-0" transition
+    slabs on a 24'-0" support slab with geosynthetic bond breaker, a pavement expansion joint between
+    them, and Terminal Joint Type F to the structure approach slab.
+  ifc: [IfcElementAssembly]
+  ifc_reason: >-
+    IfcElementAssembly "represents complex element assemblies aggregated from several elements": support
+    slab, transition slabs, joint and dowels; no predefined type names it.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [40, 52]
+  pay_items:
+    '400050': CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)
+  properties:
+  - code: PavementThickness
+    role: parameter
+    unit: ft
+    definition: '"D = Thickness of CRCP (See Project Plans)".'
+  - code: TransitionSlabLength
+    role: output
+    unit: ft
+    values: [14-0]
+    definition: Transition slab length, 14'-0".
+  - code: SupportSlabLength
+    role: output
+    unit: ft
+    values: [24-0]
+    definition: Support slab length, 24'-0".
+  - code: ExpansionJointOpening
+    role: project
+    unit: in
+    definition: Expansion joint opening "a", per Standard Plan B6-21.
+  notes: >-
+    "Extend support slab 2'-0" beyond the outside edges of CRCP." "No bar splices allowed within 14'-0"
+    of expansion joints." "No bar splices allowed in transition slabs." Support slab reinforcement "#4
+    BARS @ 12" CENTERS" (Detail C). Paid as CRCP (40-2.01A). The slabs are not paid on their own, so they
+    are not classes.
+- code: p50-pavement-structure-drainage-system
+  sheet: P50
+  also: [P51, P52]
+  name: Pavement structure drainage system
+  definition: >-
+    "PAVEMENT STRUCTURE - DRAINAGE SYSTEM DETAILS": a 3" slotted plastic pipe edge drain centered at the
+    bottom of a trench of treated permeable material wrapped in filter fabric along the pavement edge
+    (Types 1 to 6).
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: >-
+    A grouping of the six systems; the element each is modelled around is the edge drain pipe, PVC electric
+    plastic conduit EPC-40/80 (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681104': 4" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681108': 6" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: DrainageSystemType
+    role: parameter
+    values: ['1', '2', '3', '4', '5', '6']
+    definition: The pavement structure drainage system type.
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Edge drain pipe diameter; 3" shown, larger diameters per notes 4 and 5.
+  notes: >-
+    68-4.04: "The payment quantity for edge drain is the length measured along the centerline of the pipe";
+    treated permeable material and filter fabric are part of the edge drain (68-4.02C, D). "For plastic
+    pipe edge drain diameter larger than 3", the minimum trench width shall be equal to the outside diameter
+    of the plastic pipe plus 4"." "For plastic pipe edge drain diameters larger than 3", all details for
+    3" plastic pipe edge drain shall apply." "For pavements thicker than 0.75', the minimum trench depth
+    is 1.0'." Pay items listed are the edge drain sizes 3" and larger.
+- code: p50-pavement-structure-drainage-system-type-1
+  sheet: P50
+  name: Pavement structure drainage system Type 1 (existing highway facility)
+  definition: >-
+    "TYPE 1 PAVEMENT STRUCTURE DRAINAGE SYSTEM - For existing highway facility": a trench at the edge
+    of existing PCC pavement through variable existing AC and aggregate base, filled with treated permeable
+    material around the 3" slotted edge drain, capped with HMA backfill.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: The edge drain pipe, PVC EPC-40/80 (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  parent: p50-pavement-structure-drainage-system
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681104': 4" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681108': 6" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Edge drain pipe diameter.
+  - code: TrenchDepth
+    role: output
+    unit: ft
+    values: ['0.90']
+    definition: >-
+      Trench depth below the existing base, "0.90' SEE NOTE 6" (1.0' Min for pavements thicker than 0.75').
+  - code: HmaBackfillDepth
+    role: output
+    unit: ft
+    values: ['0.70']
+    definition: '"HMA BACKFILL 0.70'' Min, SEE NOTE 4".'
+  notes: '"0.25'' Min" offset printed at the AC edge.'
+- code: p50-pavement-structure-drainage-system-type-2
+  sheet: P50
+  name: Pavement structure drainage system Type 2
+  definition: >-
+    "TYPE 2 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction": concrete pavement on HMA or lean concrete
+    base with HMA shoulders on aggregate base; a 1.0' wide treated permeable material trench at the shoulder
+    edge with filter fabric and the 3" slotted edge drain.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: The edge drain pipe, PVC EPC-40/80 (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  parent: p50-pavement-structure-drainage-system
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681104': 4" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681108': 6" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Edge drain pipe diameter.
+  - code: TrenchWidth
+    role: output
+    unit: ft
+    values: ['1.0']
+    definition: Treated permeable material trench width, 1.0'.
+  notes: >-
+    "At the Contractor's option, on new construction, the vertical jointline (including the filter fabric)
+    between the treated permeable material and the shoulder base/subgrade material may be rotated about
+    its midpoint to a slope not flatter than 1:1." 0.5' Min and 0.17' Min offsets printed.
+- code: p50-pavement-structure-drainage-system-type-3
+  sheet: P50
+  name: Pavement structure drainage system Type 3
+  definition: >-
+    "TYPE 3 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction": concrete pavement and concrete shoulders
+    on HMA or lean concrete base, filter fabric tacked to the slab edge with asphaltic emulsion, and a
+    1.0' wide treated permeable material trench at the edge with the 3" slotted edge drain.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: The edge drain pipe, PVC EPC-40/80 (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  parent: p50-pavement-structure-drainage-system
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681104': 4" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681108': 6" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Edge drain pipe diameter.
+  - code: TrenchWidth
+    role: output
+    unit: ft
+    values: ['1.0']
+    definition: Treated permeable material trench width, 1.0'.
+- code: p50-pavement-structure-drainage-system-type-4
+  sheet: P50
+  name: Pavement structure drainage system Type 4
+  definition: >-
+    "TYPE 4 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction": concrete pavement with HMA shoulders
+    on a treated permeable base over aggregate base, with a 1.0' wide treated permeable material trench
+    below the edge of the base holding the 3" slotted edge drain.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: The edge drain pipe, PVC EPC-40/80 (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  parent: p50-pavement-structure-drainage-system
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681104': 4" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681108': 6" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Edge drain pipe diameter.
+  - code: TrenchWidth
+    role: output
+    unit: ft
+    values: ['1.0']
+    definition: Treated permeable material trench width, 1.0'.
+  - code: TrenchDepth
+    role: output
+    unit: ft
+    values: ['0.5']
+    definition: Trench depth below the treated permeable base, 0.5'.
+- code: p50-pavement-structure-drainage-system-type-5
+  sheet: P50
+  name: Pavement structure drainage system Type 5
+  definition: >-
+    "TYPE 5 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction": HMA traveled way and shoulders on
+    a treated permeable base over aggregate base, with a 1.0' wide treated permeable material trench holding
+    the 3" slotted edge drain.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: The edge drain pipe, PVC EPC-40/80 (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  parent: p50-pavement-structure-drainage-system
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681104': 4" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681108': 6" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Edge drain pipe diameter.
+  - code: TrenchWidth
+    role: output
+    unit: ft
+    values: ['1.0']
+    definition: Treated permeable material trench width, 1.0'.
+  - code: TrenchDepth
+    role: output
+    unit: ft
+    values: ['0.5']
+    definition: Trench depth below the treated permeable base, 0.5'.
+- code: p50-pavement-structure-drainage-system-type-6
+  sheet: P50
+  also: [P52]
+  name: Pavement structure drainage system Type 6
+  definition: >-
+    "TYPE 6 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction": concrete pavement and concrete shoulders
+    on a treated permeable base, filter fabric tacked to the slab edge with asphaltic emulsion, with a
+    1.0' wide treated permeable material trench holding the 3" slotted edge drain.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: The edge drain pipe, PVC EPC-40/80 (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  parent: p50-pavement-structure-drainage-system
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681104': 4" PLASTIC PIPE (EDGE DRAIN) (LF)
+    '681108': 6" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Edge drain pipe diameter.
+  - code: TrenchWidth
+    role: output
+    unit: ft
+    values: ['1.0']
+    definition: Treated permeable material trench width, 1.0'.
+  - code: TrenchDepth
+    role: output
+    unit: ft
+    values: ['0.5']
+    definition: Trench depth below the treated permeable base, 0.5'.
+  notes: >-
+    P52 shows the Type 3 cleanout and Type G vent "for use with concrete shoulders" on this system.
+- code: p51-edge-drain-outlet
+  sheet: P51
+  also: [P52]
+  name: Edge drain outlet, vent and cleanout
+  definition: >-
+    "EDGE DRAIN OUTLET AND VENT DETAILS" and "EDGE DRAIN CLEANOUT AND VENT DETAILS": unslotted 3" plastic
+    pipe from the edge drain to an outlet (Types A to E), a vent (Types F, G) or a cleanout (Types 1 to
+    3), with smooth curves R=30" Min, couplings, Y fittings and a concrete splash pad where shown.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: >-
+    The outlet, vent and cleanout pipes are unslotted PVC EPC-40/80 pipe (68-4.02B), rigid pipe segments.
+  pset: Pset_PipeSegmentTypeCommon
+  part_of: p50-pavement-structure-drainage-system
+  spec_sections: [68]
+  pay_items:
+    '681107': 3" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)
+    '681112': 4" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)
+    '681113': 6" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)
+  properties:
+  - code: OutletType
+    role: parameter
+    values: [A, B, C, D, E, F, G, '1', '2', '3']
+    definition: >-
+      Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet,
+      Type E outlet connection to drainage pipe, Type F vent, Type G vent (concrete shoulders, P52), Type
+      1, 2 and 3 cleanouts (P52).
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Outlet pipe diameter, "(UNSLOTTED) 3" PLASTIC PIPE".
+  notes: >-
+    Paid on its own (68-4.04: "The payment quantity for edge drain outlet is the length measured along
+    the centerline of the pipe"; 68-4.01: edge drain outlets include outlet pipes, vent pipes, cleanouts
+    and Y-fittings). "The maximum length of plastic pipe outlet shall be 50'-0" measured from the longitudinal
+    centerline of the collector trench to the pipe outlet. For pipe lengths greater than 50'-0" use Type
+    B outlets." "See project plans for location and type of outlet and/or vent installations." "Other
+    types of plugs may be substituted with the Engineer's approval." The inventory classes P51 and P52
+    as details.
+- code: p53-cross-drain-interceptor
+  sheet: P53
+  also: [P30, P51, P52]
+  name: Cross drain interceptor
+  definition: >-
+    "CROSS DRAIN INTERCEPTOR DETAILS": a 3" slotted plastic pipe in a treated permeable material trench
+    with filter fabric across the pavement at the end of a treated permeable base, connected to the edge
+    drain.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: >-
+    The interceptor pipe is slotted PVC EPC-40/80 edge drain pipe (68-4.02B), a rigid pipe segment.
+  pset: Pset_PipeSegmentTypeCommon
+  spec_sections: [68, 29, 96]
+  pay_items:
+    '681103': 3" PLASTIC PIPE (EDGE DRAIN) (LF)
+  properties:
+  - code: InterceptorLocation
+    role: parameter
+    values: [intermediate, terminal, at end anchor, at structure approach]
+    definition: >-
+      "INTERMEDIATE CROSS DRAIN INTERCEPTOR" (at 500'-0"+/- where profile grade > 4%), "TERMINAL CROSS
+      DRAIN INTERCEPTOR", "CROSS DRAIN INTERCEPTOR AT END ANCHOR", "CROSS DRAIN INTERCEPTOR AT STRUCTURE
+      APPROACH".
+  - code: DrainDiameter
+    role: parameter
+    unit: in
+    values: ['3']
+    definition: Interceptor pipe diameter.
+  notes: >-
+    "Cross drain interceptors are for use with treated permeable bases." "The cross drain interceptor
+    trench shall slope to drain." "See project plans for location and skew of cross drains." 68-4.01:
+    "Edge drains include cross drain interceptors", so they are paid as edge drain.
+  unread: >-
+    The trench width and depth for each location (2'-0", 1'-0", 6" Min are printed) are not tied to a
+    location by the text.
