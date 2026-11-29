@@ -178,6 +178,11 @@ BeddingMaterial:
   name: Bedding material
   datatype: String
   definition: Bedding alternative.
+BleederSpacing:
+  name: Bleeder spacing
+  datatype: Real
+  units: [ft]
+  definition: '"PIPE 2 Std DRAIN @ 20''-0" Max CENTERS ON LOW SIDE OF DECK".'
 BlockOutSize:
   name: Block out size
   datatype: String
@@ -1024,6 +1029,11 @@ OuterCageSteelArea:
   name: Outer cage steel area
   datatype: String
   definition: Aso, outer cage reinforcement, square inches per LF.
+OutletDiameter:
+  name: Outlet diameter
+  datatype: Real
+  units: [in]
+  definition: '"4" OUTLET, 2" OR 3" IF NOTED".'
 OutletPipeDiameter:
   name: Outlet pipe diameter
   datatype: Real
