@@ -41,11 +41,13 @@ specs:
     route: none
     standard_qto: all
     why:
-      typed: 'X.6: the 13 fills and 5 cuts have no type; courses and railings do'
-      route: 'M.8: the corridor is placed on its own alignment, not a route'
+      typed: 'X.6: the 13 fills and 5 cuts have no type; the courses and
+        guardrails do'
+      route: 'M.8: the corridor is placed on its own alignment, not a
+        route'
   tubular-handrail:
     grid: B11-51 tubular handrail
-    elements: 48
+    elements: 47
     typed: all
     class: all
     dimensions: none
@@ -56,74 +58,85 @@ specs:
       dimensions: 'M.2: not yet written for the handrail'
       formulas: 'M.3: not yet written for the handrail'
       route: 'M.8: the handrail is not placed on a route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcBuildingElementProxy
-        (20), IfcRailing (1)'
+      standard_qto: 'M.17: the 20 pocket mortars are IfcBuildingElementProxy,
+        whose set (Qto_BuildingElementProxyQuantities, net quantities
+        only) M.17 does not write'
   concrete-barrier-732sw:
     grid: Type 732SW barrier
-    elements: 58
-    typed: 52
-    class: 52
+    elements: 56
+    typed: 50
+    class: 50
     dimensions: none
     formulas: none
-    route: 4
+    route: 3
     standard_qto: 33
     why:
-      typed: 'X.6: 3 members and 3 fasteners have no type'
+      typed: 'X.6: the 3 transition tubes (IfcMember) and 3 transition
+        bolt sets (IfcMechanicalFastener) have no type; the barrier, the
+        handrail and the bars, not counted here, do'
       class: 'M.1: the same 6, riding on X.6''s types'
-      dimensions: 'M.2: not yet written for the barriers'
-      formulas: 'M.3: not yet written for the barriers'
-      route: 'M.8: only the barrier walls carry the route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcBuildingElementProxy
-        (20), IfcMechanicalFastener (3), IfcRailing (1), IfcWall (1)'
+      dimensions: 'M.2: not yet written for the barrier or its handrail'
+      formulas: 'M.3: not yet written for the barrier or its handrail'
+      route: 'M.8: only the barrier and its 2 end blocks carry the route'
+      standard_qto: 'M.17: the 20 pocket mortars are IfcBuildingElementProxy,
+        whose set (Qto_BuildingElementProxyQuantities, net quantities
+        only) M.17 does not write; IfcMechanicalFastener (3): buildingSMART
+        has no standard quantity set for it'
   concrete-barrier-842:
     grid: Type 842 barrier
-    elements: 10
-    typed: 4
-    class: 4
+    elements: 9
+    typed: 3
+    class: 3
     dimensions: none
     formulas: none
-    route: 4
+    route: 3
     standard_qto: 6
     why:
-      typed: 'X.6: 3 members and 3 fasteners have no type'
+      typed: 'X.6: the 3 transition tubes (IfcMember) and 3 transition
+        bolt sets (IfcMechanicalFastener) have no type; the barrier walls
+        and the bars, not counted here, do'
       class: 'M.1: the same 6, riding on X.6''s types'
       dimensions: 'M.2: not yet written for the barriers'
       formulas: 'M.3: not yet written for the barriers'
-      route: 'M.8: only the barrier walls carry the route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcMechanicalFastener
-        (3), IfcWall (1)'
+      route: 'M.8: only the barrier and its 2 end blocks carry the route'
+      standard_qto: 'M.17: IfcMechanicalFastener (3): buildingSMART has
+        no standard quantity set for it'
   barrier-842-mod:
-    elements: 10
-    typed: 4
-    class: 4
+    elements: 9
+    typed: 3
+    class: 3
     dimensions: none
     formulas: none
-    route: 4
+    route: 3
     standard_qto: 6
     why:
-      typed: 'X.6: 3 members and 3 fasteners have no type'
+      typed: 'X.6: the 3 transition tubes (IfcMember) and 3 transition
+        bolt sets (IfcMechanicalFastener) have no type; the barrier walls
+        and the bars, not counted here, do'
       class: 'M.1: the same 6, riding on X.6''s types'
       dimensions: 'M.2: not yet written for the barriers'
       formulas: 'M.3: not yet written for the barriers'
-      route: 'M.8: only the barrier walls carry the route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcMechanicalFastener
-        (3), IfcWall (1)'
+      route: 'M.8: only the barrier and its 2 end blocks carry the route'
+      standard_qto: 'M.17: IfcMechanicalFastener (3): buildingSMART has
+        no standard quantity set for it'
   barrier-842-profile:
-    elements: 10
-    typed: 4
-    class: 4
+    elements: 9
+    typed: 3
+    class: 3
     dimensions: none
     formulas: none
-    route: 4
+    route: 3
     standard_qto: 6
     why:
-      typed: 'X.6: 3 members and 3 fasteners have no type'
+      typed: 'X.6: the 3 transition tubes (IfcMember) and 3 transition
+        bolt sets (IfcMechanicalFastener) have no type; the barrier walls
+        and the bars, not counted here, do'
       class: 'M.1: the same 6, riding on X.6''s types'
       dimensions: 'M.2: not yet written for the barriers'
       formulas: 'M.3: not yet written for the barriers'
-      route: 'M.8: only the barrier walls carry the route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcMechanicalFastener
-        (3), IfcWall (1)'
+      route: 'M.8: only the barrier and its 2 end blocks carry the route'
+      standard_qto: 'M.17: IfcMechanicalFastener (3): buildingSMART has
+        no standard quantity set for it'
   bridge-standard:
     grid: Bridge (standard)
     elements: 11
@@ -154,8 +167,9 @@ specs:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcBuildingElementProxy
-        (2)'
+      standard_qto: 'M.17: the 2 barrels are IfcBuildingElementProxy,
+        whose set (Qto_BuildingElementProxyQuantities, net quantities
+        only) M.17 does not write'
   caltrans-culvert-wingwall:
     grid: Culvert wingwall (D84)
     elements: 10
@@ -166,7 +180,8 @@ specs:
     route: none
     standard_qto: all
     why:
-      typed: 'X.6: the family emits no types yet'
+      typed: 'X.6: the stems, footings and stiffening beam have no type;
+        the bars, not counted here, do (all but WW1''s)'
       class: 'M.1: the class reference rides on X.6''s types'
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
@@ -196,7 +211,8 @@ specs:
     route: none
     standard_qto: all
     why:
-      typed: 'X.6: the family emits no types yet'
+      typed: 'X.6: the walls and footings have no type; the bars, not
+        counted here, do'
       class: 'M.1: the class reference rides on X.6''s types'
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
@@ -211,7 +227,7 @@ specs:
     route: none
     standard_qto: all
     why:
-      typed: 'X.6: the family emits no types yet'
+      typed: 'X.6: the slab has no type; the bars, not counted here, do'
       class: 'M.1: the class reference rides on X.6''s types'
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
@@ -241,17 +257,17 @@ specs:
     route: none
     standard_qto: 6
     why:
-      typed: 'X.6: only the railing is typed; the walls, footing and accessory are
-        not'
-      class: 'M.1: rides on X.6''s types'
+      typed: 'X.6: only the guardrail is typed; the walls, footing and
+        trash rack are not'
+      class: 'M.1: the same 6, riding on X.6''s types'
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcDiscreteAccessory
-        (1)'
+      standard_qto: 'M.17: IfcDiscreteAccessory (the trash rack): buildingSMART
+        has no standard quantity set for it'
   pipe-supports:
     grid: Pipe supports *
-    elements: 26
+    elements: 24
     typed: none
     class: none
     dimensions: none
@@ -259,13 +275,16 @@ specs:
     route: none
     standard_qto: 18
     why:
-      typed: 'X.6: the family emits no types yet'
+      typed: 'X.6: the footings, plates, pipes, grout pads and bolts have
+        no type; the bars, not counted here, do'
       class: 'M.1: the class reference rides on X.6''s types'
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
-      standard_qto: 'M.17: no buildingSMART quantity set is written for IfcBuildingElementProxy
-        (2), IfcElementAssembly (2), IfcMechanicalFastener (4)'
+      standard_qto: 'M.17: the 2 grout pads are IfcBuildingElementProxy,
+        whose set (Qto_BuildingElementProxyQuantities, net quantities
+        only) M.17 does not write; IfcMechanicalFastener (4): buildingSMART
+        has no standard quantity set for it'
   demo-box:
     elements: 2
     typed: none
