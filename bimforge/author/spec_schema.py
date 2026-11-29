@@ -1,4 +1,4 @@
-"""The spec's published schema (W.14).
+r"""The spec's published schema (W.14).
 
 A family's parameters are described by its schema file,
 `families/schemas/<family>.yaml`, with up to three sections:
@@ -36,6 +36,12 @@ that rule says so. Anything else the build accepts must pass. One such
 rule is every family's, in check_spec's second pass: inline
 params.tables beside a tables_file or tables_pack is refused, since
 load_spec replaces it with the merged file/pack tables (silently lost).
+
+A pattern compares a string as the build does. Where the build strips it
+(str(v).strip()), the pattern may end `\s*$`; where it does not, it ends
+`(?![\s\S])`, since `$` also matches before a trailing newline. Case is
+spelt with letter classes ([Ll]), not (?i), which ECMA-262 lacks. The
+schema files single-quote their patterns, so a backslash is the regex's.
 """
 from __future__ import annotations
 
@@ -415,6 +421,39 @@ def _path_key(e) -> list:
             for x in e.absolute_path]
 
 
+#: what a bool mapping key is: YAML 1.1 reads a bare on/off/yes/no/y/n as one
+BOOL_KEY_MESSAGE = ("key read as true/false by YAML 1.1 (a bare "
+                    "on/off/yes/no/y/n); quote it, e.g. \"on\":")
+
+
+def _bool_keys(node, at: list) -> list[Problem]:
+    """A Problem for every mapping key that is a bool, at its path (the key
+    written true/false), walking the whole document."""
+    out = []
+    if isinstance(node, dict):
+        for key, val in node.items():
+            here = [*at, str(key).lower() if isinstance(key, bool) else key]
+            if isinstance(key, bool):
+                out.append(Problem(_spec_path(here), BOOL_KEY_MESSAGE))
+            out += _bool_keys(val, here)
+    elif isinstance(node, list):
+        for i, val in enumerate(node):
+            out += _bool_keys(val, [*at, i])
+    return out
+
+
+def _only_bool_extras(e) -> bool:
+    """Whether an additionalProperties error is only about bool keys, which
+    _bool_keys already names."""
+    if e.validator != "additionalProperties" or not isinstance(e.instance,
+                                                               dict):
+        return False
+    props = (e.schema.get("properties") or {}) if isinstance(e.schema,
+                                                             dict) else {}
+    extra = [k for k in e.instance if k not in props]
+    return bool(extra) and all(isinstance(k, bool) for k in extra)
+
+
 def _static(doc: object, family_paths) -> list[Problem]:
     """The spec against the static schema: its problems, a notice for a
     known family with no schema, a failure for an unknown family."""
@@ -423,8 +462,10 @@ def _static(doc: object, family_paths) -> list[Problem]:
     schema = spec_schema([name] if declared else [],
                          {name: declared} if declared else None)
     validator = _validator_class()(schema)
-    out = [Problem(_spec_path(e.absolute_path), _message(e))
-           for e in sorted(validator.iter_errors(doc), key=_path_key)]
+    out = _bool_keys(doc, [])
+    out += [Problem(_spec_path(e.absolute_path), _message(e))
+            for e in sorted(validator.iter_errors(doc), key=_path_key)
+            if not _only_bool_extras(e)]
     if isinstance(name, str) and not declared:
         from bimforge.author.families import registry
         known = registry.available(family_paths)

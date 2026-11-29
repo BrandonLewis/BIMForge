@@ -4,8 +4,9 @@
 # rails, posts in mortar pockets with dowels, end returns and rail caps,
 # splice sleeves at the joints).
 #
-# Not table-driven: the B11-51 section is rail_section's, not the spec's;
-# a run gives only its length, height, post spacing and ends.
+# Not table-driven: the B11-51 section is the code's
+# (rail_section.CONFIG_B11_51); a run gives only its length, height,
+# post spacing and ends. Nothing here is an agency's value.
 #
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
@@ -45,7 +46,7 @@ params:
             description: "the run's location label (NB), the prefix of its
               elements' names"
             not:
-              pattern: "[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]"
+              pattern: '[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]'
           # post_stations: "run length must be positive"
           straight_length_ft: {type: number, exclusiveMinimum: 0,
                                description: "the run's straight length,

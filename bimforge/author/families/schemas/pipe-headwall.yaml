@@ -1,6 +1,15 @@
 # pipe-headwall: D89-type straight and L headwalls (families/pipe_headwall.py).
 # The rows come from a tables pack (caltrans/2025/d89-pipe-headwall) or
 # the project's tables_file; nothing here is an agency's value.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building:
+# every opening inside the stem face with concrete all round
+# (_check_openings: clear of the footing, the top of wall and the wall
+# ends, a comparison of values with the row's dimensions, which a schema
+# cannot say); and the pre-emit gate's geometry and quantity checks.
 family: pipe-headwall
 params:
   type: object

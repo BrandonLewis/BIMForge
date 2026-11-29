@@ -2,7 +2,9 @@
 # (families/standard_plan.py, with alignment.WallSection): each wall run
 # along an alignment, sliced at every grid point, design-H break and
 # footing step, each slice a footing and a stem from the B3 table row its
-# design H picks.
+# design H picks. The rows come from the B3 pack
+# (caltrans/2025/b3-retaining-wall) or the project's tables_file;
+# nothing here is an agency's value.
 #
 # CASE 1 ONLY. The 2025 transcription (caltrans/2025/b3-retaining-wall)
 # and WallSection carry only Case 1, level ground with the variable live

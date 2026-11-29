@@ -8,10 +8,11 @@
 # (straight_length_ft), a local curved `path`, or swept `on` the project's
 # line (params.alignment).
 #
-# Not table-driven: the section is type_842_profile's STANDARD_DIMS, each
-# dimension a run may Mod, or the run's own `profile` ring
-# (barrier_custom), whose end-block nose is plumbed from it unless the run
-# gives a nose_profile.
+# Not table-driven: the section is the code's
+# (type_842_profile.STANDARD_DIMS), each dimension a run may Mod, or the
+# run's own `profile` ring (barrier_custom), whose end-block nose is
+# plumbed from it unless the run gives a nose_profile. Nothing here is
+# an agency's value.
 #
 # The run block (geometry, ends, profile rings, the line) is
 # barrier_template's and barrier_custom's, shared with
@@ -216,7 +217,7 @@ params:
                     delta: {type: number, exclusiveMinimum: 0,
                             description: "the arc's central angle, deg"}
                     # str(turn).upper() in (L, R), not stripped
-                    turn: {type: string, pattern: "^[LlRr](?![\\s\\S])",
+                    turn: {type: string, pattern: '^[LlRr](?![\s\S])',
                            default: R, description: "L or R"}
           # quoted: YAML 1.1 reads a bare on as true, a key the build never
           # reads (a spec must write "on": too; a bare one is refused here)
@@ -242,7 +243,7 @@ params:
               side:
                 type: string
                 default: Rt
-                pattern: "^\\s*([Ll]([Tt]|[Ee][Ff][Tt])?|[Rr]([Tt]|[Ii][Gg][Hh][Tt])?)\\s*(?![\\s\\S])"
+                pattern: '^\s*([Ll]([Tt]|[Ee][Ff][Tt])?|[Rr]([Tt]|[Ii][Gg][Hh][Tt])?)\s*(?![\s\S])'
                 description: "Lt or Rt (L, Left, R, Right, any case)"
               grade: {type: number,
                       description: "the barrier base above the profile,
@@ -305,7 +306,10 @@ params:
           top_slope_x_ft: {type: number, default: 1.1875,
                            description: "x of the top of the traffic slope,
                              ft (1/4\" + 1'-2\")"}
-          base_w_ft: {type: number, default: 1.75,
+          # exception 2: the traffic face's base at or behind the back
+          # plane is physically impossible on every base kind (the build
+          # draws it off a deck)
+          base_w_ft: {type: number, exclusiveMinimum: 0, default: 1.75,
                       description: "x of the base of the traffic face, ft
                         (1'-9\")"}
           # read on every base, drawn on a deck only (off a deck the back

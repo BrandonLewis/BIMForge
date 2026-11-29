@@ -19,9 +19,9 @@
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
 # impossible or silently lost, said at its rule). spec-check is not the
-# whole of the build's checks: not repeated here are the build's own
-# refusals met only on building (BoxCulvertSection's, mirrored by the
-# selector, are repeated) and the pre-emit gate's geometry and quantity
+# whole of the build's checks (BoxCulvertSection's refusals, mirrored by
+# the selector, are repeated). Not repeated here, met only on building: the
+# build's other refusals, and the pre-emit gate's geometry and quantity
 # checks on the model.
 family: box-culvert
 params:
@@ -119,11 +119,11 @@ tables:
                 # the build carries a/b/e and never parses them (only
                 # schedule_lb_per_lf, a transcription check, does), so no
                 # pattern and no bar-size bound here
-                a: &bar
+                a: &bar_mark
                   type: string
                   description: "bar mark, size@spacing in (#5@6)"
-                b: *bar
-                e: *bar
+                b: *bar_mark
+                e: *bar_mark
                 lb_per_lf: {type: number, minimum: 0,
                             description: "tabulated reinforcement, lb/lf"}
                 conc_cf_lf: {type: number, exclusiveMinimum: 0,

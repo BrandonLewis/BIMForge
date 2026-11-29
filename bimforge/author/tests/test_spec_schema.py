@@ -993,3 +993,34 @@ def test_a_missing_contains_item_is_named_by_its_key(tmp_path):
         ("params.assumptions", "no item with key stiffener_x_offset_in "
                                "(the build requires it)")]
 
+
+
+def test_a_bare_on_key_is_named_as_yaml_reads_it(tmp_path):
+    ex = Path(str(files("bimforge.author") / "examples"))
+    for n in ("concrete-barrier-842.spec.yaml",
+              "concrete-barrier-842.paycodes.yaml"):
+        shutil.copy(ex / n, tmp_path / n)
+    path = tmp_path / "concrete-barrier-842.spec.yaml"
+    text = path.read_text("utf-8")
+    params = ("params:\n"
+              "  alignment: {pob: {station: 0.0, northing: 0.0, easting: 0.0},"
+              " run: [{kind: tangent, bearing: N 0-0-0 E, length: 400.0}]}\n"
+              "  runs:\n"
+              "    - name: NB\n"
+              "      on: {from_station: 10.0, to_station: 200.0, offset: 5.0,"
+              " elevation: 0.0}\n")
+    start = text.index("params:")
+    path.write_text(text[:start] + params + text[text.index("paycodes:"):],
+                    "utf-8")
+    assert True in yaml.safe_load(path.read_text("utf-8"))["params"]["runs"][0]
+    probs = ss.check_spec(path)
+    assert [p for p in probs if p.path == "params.runs[0].true"] == [
+        ss.Problem("params.runs[0].true", ss.BOOL_KEY_MESSAGE)]
+    # named once: not again as an unexpected property True
+    assert not [p for p in probs if "Additional properties" in p.message
+                and "True" in p.message], probs
+
+
+def test_bool_keys_are_found_anywhere():
+    assert [p.path for p in ss._bool_keys(
+        {"a": [{"b": {False: 1}}], True: 2}, [])] == ["a[0].b.false", "true"]

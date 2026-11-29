@@ -1,4 +1,14 @@
 # demo-box: N square footings on a line (families/demo_box.py).
+# Not table-driven: every dimension is the spec's; nothing here is an
+# agency's value.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building:
+# nothing beyond the pre-emit gate's own checks (among them the family's:
+# the spacing clears the footing size, and the model's concrete matches
+# stated_cy).
 family: demo-box
 params:
   type: object

@@ -7,8 +7,11 @@
 # (rail_run.build_run). A run is straight (straight_length_ft), a local
 # curved `path`, or swept `on` the project's line (params.alignment).
 #
-# Not table-driven: the section is SECTION_DEFAULTS, each dimension a run
-# may Mod, or the run's own `profile` ring (barrier_custom).
+# Not table-driven: the section is the code's
+# (concrete_barrier_732sw.SECTION_DEFAULTS), each dimension a run may
+# Mod, or the run's own `profile` ring (barrier_custom); the B11-51
+# handrail is rail_section.CONFIG_B11_51. Nothing here is an agency's
+# value.
 #
 # The run block (geometry, ends, profile rings, the line) is
 # barrier_template's and barrier_custom's, shared with concrete-barrier-842;
@@ -204,7 +207,7 @@ params:
               properties:
                 name:
                   not:
-                    pattern: "[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]"
+                    pattern: '[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]'
         properties:
           # the prefix of every element's name; a number is refused
           # (exception 1)
@@ -222,7 +225,7 @@ params:
                        properties: {kind: {const: arc}}}
             description: "a local curved run, tangent-continuous segments
               from station 0 (curved_run.alignment_from_path)"
-            items: &segment
+            items:
               type: object
               required: [kind]
               # alignment_from_path: "path segment kind must be 'straight'
@@ -245,7 +248,7 @@ params:
                     delta: {type: number, exclusiveMinimum: 0,
                             description: "the arc's central angle, deg"}
                     # str(turn).upper() in (L, R), not stripped
-                    turn: {type: string, pattern: "^[LlRr](?![\\s\\S])",
+                    turn: {type: string, pattern: '^[LlRr](?![\s\S])',
                            default: R, description: "L or R"}
           # quoted: YAML 1.1 reads a bare on as true, a key the build never
           # reads (a spec must write "on": too; a bare one is refused here)
@@ -271,7 +274,7 @@ params:
               side:
                 type: string
                 default: Rt
-                pattern: "^\\s*([Ll]([Tt]|[Ee][Ff][Tt])?|[Rr]([Tt]|[Ii][Gg][Hh][Tt])?)\\s*(?![\\s\\S])"
+                pattern: '^\s*([Ll]([Tt]|[Ee][Ff][Tt])?|[Rr]([Tt]|[Ii][Gg][Hh][Tt])?)\s*(?![\s\S])'
                 description: "Lt or Rt (L, Left, R, Right, any case)"
               grade: {type: number,
                       description: "the barrier base above the profile,
