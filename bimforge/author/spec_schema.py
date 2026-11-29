@@ -27,7 +27,10 @@ for the next item that picks it.
 The rule a schema follows: it accepts what the build accepts, with two
 exceptions, each documented. (1) JSON types are stricter than the
 build's float()/int()/str() casts: cells "1", a numeric string, a
-numeric name, extra list items are refused. (2) A schema may refuse
+numeric name, extra list items are refused, and spec-check counts only
+an int as an "integer" (7.0 is refused, as range() refuses it; the
+published spec.schema.json keeps JSON's own integer, a value; see
+_validator_class). (2) A schema may refuse
 input that is physically impossible or silently lost, if a comment at
 that rule says so. Anything else the build accepts must pass. One such
 rule is every family's, in check_spec's second pass: inline
@@ -37,6 +40,7 @@ load_spec replaces it with the merged file/pack tables (silently lost).
 from __future__ import annotations
 
 import copy
+import functools
 import re
 from dataclasses import dataclass
 from importlib.resources import files
@@ -368,6 +372,43 @@ def _require_jsonschema():
     return jsonschema
 
 
+@functools.cache
+def _validator_class():
+    """The validator spec-check uses: Draft 2020-12 with "integer"
+    meaning a Python int (not a bool). JSON's integer is a value, so 7.0
+    is one, but the build counts with range() and int-only arithmetic,
+    which refuse the float: exception 1, stricter types. Only spec-check
+    is stricter; spec_schema()'s output, the published spec.schema.json,
+    keeps standard JSON semantics for any other validator."""
+    jsonschema = _require_jsonschema()
+    base = jsonschema.Draft202012Validator
+    checker = base.TYPE_CHECKER.redefine(
+        "integer",
+        lambda _c, v: isinstance(v, int) and not isinstance(v, bool))
+    return jsonschema.validators.extend(base, type_checker=checker)
+
+
+def _contains_message(e) -> str:
+    """A `contains` failure as the item it lacks ("no item with key
+    saddle_wrap_deg"), from the subschema's consts or required keys,
+    in place of jsonschema's dump of the whole list."""
+    sub = e.validator_value if isinstance(e.validator_value, dict) else {}
+    props = sub.get("properties") or {}
+    consts = [f"{k} {v['const']}" for k, v in props.items()
+              if isinstance(v, dict) and "const" in v]
+    if consts:
+        what = ", ".join(consts)
+    elif sub.get("required"):
+        what = ", ".join(map(str, sub["required"]))
+    else:
+        return e.message
+    return f"no item with {what} (the build requires it)"
+
+
+def _message(e) -> str:
+    return _contains_message(e) if e.validator == "contains" else e.message
+
+
 def _path_key(e) -> list:
     """Sort key for a jsonschema error: its path, list indices numeric."""
     return [(isinstance(x, int), x if isinstance(x, int) else 0, str(x))
@@ -377,13 +418,12 @@ def _path_key(e) -> list:
 def _static(doc: object, family_paths) -> list[Problem]:
     """The spec against the static schema: its problems, a notice for a
     known family with no schema, a failure for an unknown family."""
-    jsonschema = _require_jsonschema()
     name = doc.get("family") if isinstance(doc, dict) else None
     declared = isinstance(name, str) and _schema_doc(name, family_paths)
     schema = spec_schema([name] if declared else [],
                          {name: declared} if declared else None)
-    validator = jsonschema.Draft202012Validator(schema)
-    out = [Problem(_spec_path(e.absolute_path), e.message)
+    validator = _validator_class()(schema)
+    out = [Problem(_spec_path(e.absolute_path), _message(e))
            for e in sorted(validator.iter_errors(doc), key=_path_key)]
     if isinstance(name, str) and not declared:
         from bimforge.author.families import registry
@@ -900,10 +940,9 @@ def _second_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
         return refs     # nothing to hold the tables to
     tables = (spec.get("params") or {}).get("tables") or {}
     if tschema:
-        jsonschema = _require_jsonschema()
-        errors = jsonschema.Draft202012Validator(tschema).iter_errors(tables)
+        errors = _validator_class()(tschema).iter_errors(tables)
         out = [Problem(_spec_path(["params", "tables", *e.absolute_path]),
-                       e.message, "tables")
+                       _message(e), "tables")
                for e in sorted(errors, key=_path_key)]
         if out:
             return refs + out

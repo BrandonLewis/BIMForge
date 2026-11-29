@@ -900,10 +900,9 @@ def test_a_section_may_not_carry_its_own_defs(tmp_path, section):
 
 
 def test_box_covers_keys_are_numbers_in_every_row():
-    import jsonschema
     row = {"wall_t_ft": 1, "top_slab_ft": 1, "bot_slab_ft": 1, "a": "#5@6",
            "b": "#5@6", "e": "#4@9", "lb_per_lf": 100}
-    v = jsonschema.Draft202012Validator(ss.tables_schema("box-culvert"))
+    v = ss._validator_class()(ss.tables_schema("box-culvert"))
     assert not list(v.iter_errors({"single": {"4x4": {"covers": {10: row}}}}))
     errs = list(v.iter_errors({"single": {"4x4": {"covers": {"10": row}}}}))
     assert [list(e.absolute_path) for e in errs] == [
@@ -943,3 +942,54 @@ def test_a_lower_case_c_wing_is_not_type_c(tmp_path):
     path.write_text(path.read_text("utf-8").replace("type: C", "type: c"),
                     "utf-8")
     assert ss.check_spec(path) == []
+
+
+PIPE_SUPPORTS = (Path(str(files("bimforge.bim"))) / "tests"
+                 / "conformance_specs" / "pipe-supports.spec.yaml")
+
+
+def _pipe_supports(tmp_path, edit):
+    """The pipe-supports conformance spec copied to tmp_path, edited."""
+    doc = yaml.safe_load(PIPE_SUPPORTS.read_text("utf-8"))
+    edit(doc["params"])
+    shutil.copy(PIPE_SUPPORTS.parent / doc["paycodes"], tmp_path)
+    path = tmp_path / "x.spec.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path, doc
+
+
+def test_spec_check_counts_only_an_int_as_an_integer(tmp_path):
+    # exception 1: range() refuses 7.0, so spec-check does; the published
+    # schema keeps JSON's integer (a value), which 64.0 is
+    path, doc = _pipe_supports(
+        tmp_path, lambda p: p["validation"].update(arc_segments=64.0))
+    probs = ss.check_spec(path)
+    assert [p.path for p in probs] == ["params.validation.arc_segments"]
+    assert not list(jsonschema.Draft202012Validator(
+        ss.spec_schema(["pipe-supports"])).iter_errors(doc))
+    assert ss.check_spec(_pipe_supports(tmp_path, lambda p: None)[0]) == []
+    v = ss._validator_class()({"type": "integer"})
+    assert v.is_valid(7) and not v.is_valid(7.0) and not v.is_valid(True)
+
+
+def test_an_enum_still_takes_an_integer_written_as_a_float(tmp_path):
+    # enum compares values, not types: box cells 1.0 is cells 1
+    name = "caltrans-box-culvert"
+    doc = yaml.safe_load((EXAMPLES / f"{name}.spec.yaml").read_text("utf-8"))
+    for f in (doc["paycodes"], doc["params"]["tables_file"]):
+        shutil.copy(EXAMPLES / f, tmp_path)
+    doc["params"]["culverts"][0]["cells"] = 1.0
+    path = tmp_path / f"{name}.spec.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    assert ss.failing(ss.check_spec(path)) == []
+
+
+def test_a_missing_contains_item_is_named_by_its_key(tmp_path):
+    def drop(p):
+        p["assumptions"] = [a for a in p["assumptions"]
+                            if a["key"] != "stiffener_x_offset_in"]
+    probs = ss.check_spec(_pipe_supports(tmp_path, drop)[0])
+    assert [(p.path, p.message) for p in probs] == [
+        ("params.assumptions", "no item with key stiffener_x_offset_in "
+                               "(the build requires it)")]
+

@@ -36,10 +36,12 @@
 # two tabs and two nuts; the shaped stiffener's faceting error at
 # arc_segments; the groundwater freeboard; each stated quantity
 # against the model's; and an assumption key given twice (the first is
-# read). And one a schema cannot say: a count written 7.0 is an integer
-# to JSON Schema (an integer is a value, not a spelling), but range()
-# refuses the float (rebar.bars_each_way, validation.arc_segments). And
-# the pre-emit gate's own geometry and quantity checks.
+# read). And the pre-emit gate's own geometry and quantity checks.
+#
+# A count written 7.0 (rebar.bars_each_way, validation.arc_segments) is
+# refused by spec-check, which counts only an int as an integer
+# (exception 1: range() refuses the float); the published
+# spec.schema.json keeps JSON's integer, a value, and accepts it.
 family: pipe-supports
 params:
   type: object
@@ -369,8 +371,8 @@ params:
         # 0.507% at 18 segments and 0.455% at 19. The stiffener's error,
         # which hangs on its geometry, is left to the build
         arc_segments: {type: integer, minimum: 19, default: 64,
-                       description: "segments in a full circle, for the arcs
-                         and rods"}
+                       description: "segments per arc (a band's wrap) and
+                         per rod circle"}
         facet_tolerance: {type: number,
                           description: "recorded; the build does not read
                             it (primitives.FACET_TOLERANCE holds the

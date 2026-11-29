@@ -84,14 +84,14 @@ def _packs():
 @pytest.mark.parametrize("edition, table", _packs(),
                          ids=lambda v: str(v))
 def test_every_packaged_table_fits_its_family_s_rows(edition, table):
-    import jsonschema
     from bimforge import caltrans
     family = caltrans.FAMILIES[table]
     if family in PENDING:
         pytest.skip(f"{family}: its schema is PR 2's")
     schema = ss.tables_schema(family)
     assert schema, f"{family} reads {table} but its schema has no tables:"
-    errors = list(jsonschema.Draft202012Validator(schema).iter_errors(
+    # spec-check's validator: an int is an integer, 7.0 is not
+    errors = list(ss._validator_class()(schema).iter_errors(
         caltrans.load_table(table, edition)))
     assert not errors, [f"{list(e.absolute_path)}: {e.message}"
                         for e in errors[:10]]

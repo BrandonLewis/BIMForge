@@ -50,8 +50,9 @@ params:
     foot_splay_ft: {type: number,
                     description: "the footing's splay each side at its front,
                       ft: front width = headwall width + 2 foot_splay_ft"}
-    # REQUIRED but not read: a wingwall runs the footing's splayed edge, its
-    # length set by foot_len_ft and foot_splay_ft
+    # the family's REQUIRED list forces it though nothing reads it (a
+    # family change, outside W.14): a wingwall runs the footing's splayed
+    # edge, its length set by foot_len_ft and foot_splay_ft
     wing_len_ft: {type: number, exclusiveMinimum: 0,
                   description: "wingwall length, ft: required by the build,
                     but the wingwall's length is the footing edge's"}

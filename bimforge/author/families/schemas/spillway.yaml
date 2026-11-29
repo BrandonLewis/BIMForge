@@ -17,19 +17,22 @@
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
 # impossible or silently lost, said at its rule). spec-check is not the
-# whole of the build's checks. Not repeated here, met only on building:
-# the values compared with each other, which a schema cannot say: a
-# y_axis whose two points coincide (a zero-length +Y); a slab half_outline
-# with no point on y = 0 when an inlet cutoff is asked for; a cutoff
-# shallower than the slab is thick; a top of wall below its base
-# (BatteredWall); a batter that inverts a wall's base; a retaining wall
-# whose from_t_ft equals its to_t_ft; a block row that fits fewer than two
-# pieces in clear_width_ft, or whose end_in does not close the row within
-# 0.02 ft (solve_block_row and the closure check); a placement origin far
-# from project.base (an absent origin is [0, 0] in the project CRS, which
-# the pre-emit gate refuses as survey coordinates baked into the geometry
-# unless the base is near it); and the pre-emit gate's other geometry and
-# quantity checks.
+# whole of the build's checks. Not repeated here, met only on building,
+# the values compared with each other, which a schema cannot say:
+#   - a y_axis whose two points coincide (a zero-length +Y)
+#   - a slab half_outline with no point on y = 0 when an inlet cutoff is
+#     asked for
+#   - a cutoff shallower than the slab is thick
+#   - a top of wall below its base (BatteredWall)
+#   - a batter that inverts a wall's base
+#   - a retaining wall whose from_t_ft equals its to_t_ft
+#   - a block row that fits fewer than two pieces in clear_width_ft, or
+#     whose end_in does not close the row within 0.02 ft (solve_block_row
+#     and the closure check)
+#   - a placement origin far from project.base (an absent origin is [0, 0]
+#     in the project CRS, which the pre-emit gate refuses as survey
+#     coordinates baked into the geometry unless the base is near it)
+#   - the pre-emit gate's other geometry and quantity checks
 family: spillway
 params:
   type: object
