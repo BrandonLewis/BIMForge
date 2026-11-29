@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.135 — 2026-11-29
 
 Quantities in buildingSMART's standard quantity sets (M.17, #139). This release is the overlap: the old generic sets are still written beside the new ones, so readers can move first.
 
