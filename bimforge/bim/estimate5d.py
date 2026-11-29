@@ -11,11 +11,12 @@ none), so every code a bid item takes off lands under ONE pay
 item, and an internal ESTIMATE schedule can pair its parents with these by
 Identification alone. Each child's CostQuantities references the element's
 OWN Qto quantity entity — the same entity instance, not a copy, and only
-the one priced (M.17: one set family per schedule, `_cost_sets`), the child
+the one priced (M.17, `_cost_sets`: every element's new sets when the file
+states them, else each element's own old set where it has one), the child
 control-linking the element — so the priced quantity IS the model quantity,
-counted once. The parent carries no cost
-value; consumers sum a valueless parent's children (children partition the
-quantities, so the sum is honest).
+counted once. The parent carries no cost value; consumers sum a valueless
+parent's children (children partition the quantities, so the sum is
+honest).
 
 Money semantics: with CostQuantities present, an item's total is
 AppliedValue x quantity / UnitBasis. The referenced quantities are the file's
@@ -89,8 +90,7 @@ from bimforge.author.standard_qto import LEGACY_SETS
 from bimforge.bim.ifc_takeoff import (
     DEFAULT_UNIT, MEASURE_DIM, classifications_of, convert, count_quantity,
     QUANTITY_DIM, normalize_map, quantity_entities, quantity_scale,
-    quantity_sets, resolve_measure, states_new_sets, _declared,
-    _unit_scales)
+    new_sets_state, resolve_measure, _declared, _unit_scales)
 
 #: stage -> (IfcCostScheduleTypeEnum, Status)
 STAGES = {"tender": ("TENDER", "PLANNED"),
@@ -150,6 +150,13 @@ class EstimateEmbedReport:
     # {pay item: cost}: costs.json "items" no element carries (mobilization),
     # each written as a top-level total with no CostQuantities
     items_without_elements: dict = field(default_factory=dict)
+    # the quantity sets read (M.17, _cost_sets): "new" when the file states
+    # its quantities in the new sets, else "old" (each element's old set
+    # where it has one), with (GlobalId, class) of the first element whose
+    # old set holds a quantity its other sets lack (None: no element has a
+    # quantity)
+    qto_sets: str = "new"
+    qto_sets_held_by: tuple | None = None
 
 
 def _rate_for(code: str, entry: dict, costs: dict, *, plural: bool,
@@ -374,7 +381,10 @@ def _leaf_money(ci, scales: dict) -> float:
 
 
 def _new_set(name: str) -> bool:
-    return name not in LEGACY_SETS
+    # a body check is no takeoff (ifc_takeoff.set_rank ranks it with the
+    # old sets)
+    return (name not in LEGACY_SETS
+            and name != "Qto_BodyGeometryValidation")
 
 
 def _old_set(name: str) -> bool:
@@ -382,21 +392,29 @@ def _old_set(name: str) -> bool:
 
 
 def _cost_sets(model):
-    """element -> the predicate on a set's name its cost quantities are read
-    through (M.17), one set family per schedule. A file that states its
-    quantities in the new sets (ifc_takeoff.states_new_sets) is read
-    through those alone, on every item, so no cost item points at a
-    quantity of Qto_BaseQuantities, which the next release drops
-    (ProjectCommand apportions a cost item's value through these
-    references). An older file reads each element's old generic set where
-    it has one, else its others."""
-    if states_new_sets(model):
-        return lambda el: _new_set
+    """(element -> the predicate on a set's name its cost quantities are
+    read through, whether the file states the new sets, the element that
+    keeps it on its old sets) (M.17).
+    A file that states its quantities in the new sets
+    (ifc_takeoff.new_sets_state) is read through those alone, on every
+    item, so no cost item points at a quantity of Qto_BaseQuantities,
+    which the next release drops (ProjectCommand apportions a cost item's
+    value through these references). An older file is read per element:
+    its own old generic set where the occurrence has one (a type's old set
+    does not count: the occurrence's own quantities would go unread),
+    else all its sets; an element with an old set of its own never reads
+    a quantity from its new ones."""
+    stated, held_by = new_sets_state(model)
+    if stated:
+        return (lambda el: _new_set), True, None
 
     def per_element(el):
-        return (_old_set if any(q.Name in LEGACY_SETS
-                                for q in quantity_sets(el)) else None)
-    return per_element
+        own = (rel.RelatingPropertyDefinition.Name
+               for rel in getattr(el, "IsDefinedBy", None) or ()
+               if rel.is_a("IfcRelDefinesByProperties")
+               and rel.RelatingPropertyDefinition.is_a("IfcElementQuantity"))
+        return _old_set if any(n in LEGACY_SETS for n in own) else None
+    return per_element, False, held_by
 
 
 def _on_occurrence(el, q) -> bool:
@@ -460,7 +478,7 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
     _remove_named(model, cost_name, legacy_name=f"{name} estimate")
     scales = _unit_scales(model)
     basis_of = _UnitBasis(model)
-    cost_sets = _cost_sets(model)
+    cost_sets, stated, held_by = _cost_sets(model)
 
     cs = add_declared_cost_schedule(model, name=cost_name,
                                     predefined_type=schedule_type,
@@ -469,6 +487,10 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
     classif = _classification(model)
     report = EstimateEmbedReport(schedule_name=cost_name,
                                  schedule_type=schedule_type)
+    if not stated:
+        report.qto_sets = "old"
+        if held_by is not None:
+            report.qto_sets_held_by = (held_by.GlobalId, held_by.is_a())
     parents: dict = {}                      # pay item -> parent IfcCostItem
     unrated: list[tuple[str, str]] = []     # (code, pay item)
 
@@ -505,7 +527,8 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
             elements = elements_by_code.get(code, [])
             eligible = []
             for el in elements:
-                # one set family for the whole schedule (M.17, _cost_sets)
+                # one set family per element, the new sets for all of
+                # them when the file states them (M.17, _cost_sets)
                 ents = quantity_entities(el, sets=cost_sets(el))
                 qtys = {n: float(q[3]) for n, q in ents.items()   # NATIVE
                         if isinstance(q[3], (int, float))

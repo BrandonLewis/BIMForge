@@ -708,6 +708,14 @@ def _run_estimate5d(args) -> int:
           f"{report.parents} pay item(s), {report.children} element "
           f"child(ren), extended ${report.extended_total:,.2f}.")
     print(f"estimate IFC written to {out}")
+    if report.qto_sets == "new":
+        print("  quantities read from the new sets (M.17)")
+    else:
+        held = ("" if report.qto_sets_held_by is None else
+                ": {1} {0} has quantities in its old set alone".format(
+                    *report.qto_sets_held_by))
+        print("  quantities read from each element's old set where it has "
+              f"one (M.17){held}")
     for code, v in sorted(report.by_code.items()):
         if v["variance_pct"] is None:
             print(f"  {code}: extended ${v['extended']:,.0f} "

@@ -368,6 +368,14 @@ def states_new_sets(model) -> bool:
     its own name or an alias (a wall's GrossArea as GrossFootPrintArea).
     False for a file from before M.17, and for one whose standard sets
     hold only part of its quantities (a 0.1.132-0.1.134 road corridor)."""
+    return new_sets_state(model)[0]
+
+
+def new_sets_state(model) -> tuple:
+    """(states_new_sets(model), the element that defeats it): the first
+    element whose old set holds a quantity none of its other sets states
+    (in a file from before M.17, its first element with an old set), or
+    None when the file states the new sets or no element has a quantity."""
     any_new = False
     for el in model.by_type("IfcElement"):
         old, new = set(), set()
@@ -378,8 +386,8 @@ def states_new_sets(model) -> bool:
         any_new = any_new or bool(new)
         present = dict.fromkeys(new, 0.0)
         if any(resolve_measure(present, n) is None for n in old):
-            return False
-    return any_new
+            return False, el
+    return any_new, None
 
 
 def quantities_of(element, scales: dict | None = None) -> dict[str, float]:

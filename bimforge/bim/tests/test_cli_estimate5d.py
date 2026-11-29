@@ -157,3 +157,35 @@ def test_cli_estimate5d_warns_on_a_lump_sum_over_zero_counts(tmp_path, capsys):
     err = capsys.readouterr().err
     assert ("SIG: its elements' Count sums to 0, so a lump sum / count_as "
             "of 1 cannot be priced off them -- extended $0") in err
+
+
+
+def test_cli_estimate5d_says_it_read_the_new_sets(tmp_path, capsys):
+    ifc = tmp_path / "m.ifc"
+    _pile_ifc(ifc)
+    tmap, costs = _write_inputs(tmp_path)
+    rc = cli.main(["estimate5d", "--ifc", str(ifc), "--map", str(tmap),
+                   "--costs", str(costs)])
+    assert rc == 0
+    assert ("quantities read from the new sets (M.17)"
+            in capsys.readouterr().out)
+
+
+def test_cli_estimate5d_names_the_element_keeping_the_old_sets(
+        tmp_path, capsys):
+    ifc = tmp_path / "m.ifc"
+    _pile_ifc(ifc)
+    f = ifcopenshell.open(str(ifc))
+    pile = f.by_type("IfcPile")[0]
+    old = ifcopenshell.api.pset.add_qto(f, product=pile,
+                                        name="Qto_BaseQuantities")
+    ifcopenshell.api.pset.edit_qto(f, qto=old, properties={
+        "Length": 12_500.0, "Count": 1})
+    f.write(str(ifc))
+    tmap, costs = _write_inputs(tmp_path)
+    rc = cli.main(["estimate5d", "--ifc", str(ifc), "--map", str(tmap),
+                   "--costs", str(costs)])
+    assert rc == 0
+    assert ("quantities read from each element's old set where it has one "
+            f"(M.17): IfcPile {pile.GlobalId} has quantities in its old "
+            "set alone") in capsys.readouterr().out
