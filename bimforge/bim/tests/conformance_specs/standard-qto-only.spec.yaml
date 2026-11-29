@@ -1,0 +1,37 @@
+# Conformance spec (CI builds it; no example does): the B3 retaining wall of
+# caltrans-b3-retaining-wall.spec.yaml written without the old generic
+# Qto_BaseQuantities (outputs.ifc_legacy_qto: false), the shape the release
+# after the M.17 overlap writes, so the bsi-rules job holds a file with the
+# standard sets alone to an empty QTY001 baseline entry.
+# Fixture values from that example; not a project or a bid.
+family: standard-plan
+params:
+  tables_file: ./caltrans-b3-tables.example.yaml
+  alignment:
+    pob: {station: 0.0, northing: 1943000.0, easting: 6594000.0}
+    run: [{kind: tangent, bearing: "N 0-0-0 E", length: 64.0}]
+  walls:
+    - name: R1
+      wall_type: 1
+      front_side: Lt
+      beg: {station: 0.0}
+      end: {station: 64.0}
+      grid_ft: 8.0
+      design_h_segments: [{length_ft: 32.0, H_ft: 8}, {length_ft: 32.0, H_ft: 10}]
+      top_of_wall: {start_station: 0.0, grid_ft: 8.0, elevs: [109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0]}
+      footing_bottom: {steps: [{station: 0.0, elev: 100.0}]}
+paycodes: ./caltrans-b3-retaining-wall.paycodes.yaml
+outputs:
+  ifc: out/standard-qto-only.ifc
+  takeoff_map: out/standard-qto-only-takeoff-map.yaml
+  ifc_legacy_qto: false
+project:
+  name: "B3 Retaining Wall, standard sets only (conformance)"
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 100.0]
+  guid_ns: "3b7a5c2e-0000-4000-8000-00000c110017"
+  facility: {kind: road, name: "B3 Retaining Wall"}
+
+# IFC4X3: the road it serves, its roadside part
+spatial_parts:
+  - {match: ".", part: {name: Roadside, predefined_type: ROADSIDE, usage_type: LATERAL}}
