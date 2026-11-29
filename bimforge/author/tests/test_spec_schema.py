@@ -620,12 +620,65 @@ def test_an_alignment_needs_a_ref_or_a_run_with_its_start(tmp_path,
 
 
 @pytest.mark.parametrize("alignment", [
-    None, lambda a: {"ref": "P"},
+    None,
     lambda a: {**_without("pob")(a), "anchor": a["pob"],
                "run_start_station": 0.0},
-], ids=["pob", "ref", "anchor"])
-def test_an_alignment_by_ref_pob_or_anchor_passes(tmp_path, alignment):
+], ids=["pob", "anchor"])
+def test_an_alignment_by_pob_or_anchor_passes(tmp_path, alignment):
     assert ss.check_spec(_approach_slab_spec(tmp_path, alignment)) == []
+
+
+def _with_alignments(path, text):
+    """The spec at `path` naming an alignments file of `text` beside it."""
+    (path.parent / "lines.yaml").write_text(text, "utf-8")
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["project"]["alignments"] = "lines.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+_LINE_P = ("alignments:\n  P:\n"
+           "    pob: {station: 0.0, northing: 1943000.0, easting: 6594000.0}\n"
+           "    run: [{kind: tangent, bearing: N 0-0-0 E, length: 400.0}]\n")
+
+
+def test_an_alignment_ref_with_no_alignments_file_fails(tmp_path):
+    # the build's resolve_refs refuses a ref no project.alignments resolves
+    probs = ss.check_spec(_approach_slab_spec(tmp_path,
+                                              lambda a: {"ref": "P"}))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("schema", "params.alignment")]
+    assert "project.alignments" in probs[0].message
+
+
+def test_an_alignment_ref_the_alignments_file_names_passes(tmp_path):
+    path = _approach_slab_spec(tmp_path, lambda a: {"ref": "P"})
+    assert ss.check_spec(_with_alignments(path, _LINE_P)) == []
+
+
+def test_an_alignment_ref_the_alignments_file_lacks_fails(tmp_path):
+    path = _approach_slab_spec(tmp_path, lambda a: {"ref": "Q"})
+    probs = ss.check_spec(_with_alignments(path, _LINE_P))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("schema", "params.alignment")]
+    assert "'Q'" in probs[0].message
+
+
+def test_an_alignments_file_that_does_not_load_fails(tmp_path):
+    path = _approach_slab_spec(tmp_path, lambda a: {"ref": "P"})
+    probs = ss.check_spec(_with_alignments(path, "alignments: {}\n"))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("schema", "project.alignments")]
+
+
+def test_a_ref_is_resolved_for_a_family_with_no_selectors(tmp_path):
+    # the refs are every family's, not only a table-driven one's
+    path = _demo_spec(tmp_path)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["project"]["alignments"] = "missing.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    probs = ss.check_spec(path)
+    assert [(p.layer, p.path) for p in probs] == [("schema", "(spec)")]
 
 
 def test_a_fault_several_selectors_meet_is_said_once(tmp_path):

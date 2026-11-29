@@ -397,13 +397,14 @@ def _static(doc: object, family_paths) -> list[Problem]:
 
 def check_spec(path, family_paths=()) -> list[Problem]:
     """The spec at `path` against its schema, then (only when that is
-    clean) each selector against the tables the spec resolves."""
+    clean) the second pass: the spec as load_spec resolves it, its
+    alignment refs, and each selector against the tables it resolves."""
     path = Path(path)
     doc = yaml.safe_load(path.read_text("utf-8")) or {}
     problems = _static(doc, family_paths)
     if failing(problems):
         return problems
-    return problems + _selectors_pass(path, doc, family_paths)
+    return problems + _second_pass(path, doc, family_paths)
 
 
 #: how a round_up step's keys read as numbers, and how many params each
@@ -828,14 +829,38 @@ def _tables_file_problem(path: Path, tf) -> Problem | None:
     return None
 
 
-def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
-    """Each selector against the tables load_spec resolves: the error a
-    build would meet at the family, found before it."""
+def _refs_problems(spec: dict) -> list[Problem]:
+    """The spec's {ref: NAME} lines resolved as build_from_spec resolves
+    them (spec_alignments, then placement.resolve_refs), a failure a
+    Problem at the ref's path. spec_params skips resolve_refs when the
+    spec names no alignments file, leaving the ref for the family to
+    fail on (a KeyError deep in it); resolve_refs itself refuses it, so
+    it is called here either way."""
+    from bimforge.author.families.registry import spec_alignments
+    from bimforge.author.placement import resolve_refs
+    try:
+        alignments = spec_alignments(spec)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        msg = str(exc.args[0]) if exc.args else str(exc)
+        return [Problem("project.alignments", msg, "schema")]
+    try:
+        resolve_refs(spec.get("params") or {}, alignments)
+    except (ValueError, KeyError) as exc:
+        # resolve_refs names the ref it fails on: "params.alignment: ..."
+        msg = str(exc.args[0]) if exc.args else str(exc)
+        where = re.match(r"(params\.[a-z_]+):", msg)
+        return [Problem(where.group(1) if where else "params", msg,
+                        "schema")]
+    return []
+
+
+def _second_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
+    """The spec as load_spec resolves it: its refs, then each selector
+    against the tables it resolves: the error a build would meet at the
+    family, found before it."""
     name = doc["family"]
     sels = selectors(name, family_paths)
     tschema = tables_schema(name, family_paths)
-    if not sels and not tschema:
-        return []       # nothing to hold the tables to
     from bimforge.author.families.registry import load_spec
     raw = doc.get("params") or {}
     bad = _tables_file_problem(path, raw.get("tables_file"))
@@ -857,6 +882,9 @@ def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
         if key:
             return [Problem(f"params.{key}", msg, "tables")]
         return [Problem("(spec)", msg, "schema")]
+    refs = _refs_problems(spec)
+    if not sels and not tschema:
+        return refs     # nothing to hold the tables to
     tables = (spec.get("params") or {}).get("tables") or {}
     if tschema:
         jsonschema = _require_jsonschema()
@@ -865,14 +893,14 @@ def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
                        e.message, "tables")
                for e in sorted(errors, key=_path_key)]
         if out:
-            return out
+            return refs + out
     label = spec.get("_tables_standard") or "the spec's tables"
     out = []
     for sel in sels:
         out += _check_selector(sel, raw, tables, label)
     # several selectors may meet one fault (a missing table they all start
     # at): say it once
-    return list(dict.fromkeys(out))
+    return refs + list(dict.fromkeys(out))
 
 
 _TOKEN = re.compile(r"\[\d+\]|[^.\[\]]+")
