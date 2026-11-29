@@ -2,6 +2,19 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+### Fixed
+
+- A wall table's `batter: 0.0` (or any numeric zero) reads as no batter; a
+  bare non-zero number is refused as not `run:rise` (e.g. `0.5:12`).
+- Box culvert tables with quoted cover keys (`"10":`, `"20.5":`) find their row.
+- standard-plan refuses a `top_of_wall.grid_ft` of zero or less instead of
+  looping forever.
+- A spec whose `params` holds a bare `on:`/`off:`/`yes:`/`no:` key (read as
+  true/false by YAML 1.1) is refused with the path to quote; a barrier run
+  with no length names its three forms (`straight_length_ft`, `path`, `on`).
+
 ## 0.1.134 — 2026-11-28
 
 One command to accept a file, `est-bim validate` (#133), with every shipped family and its options held to buildingSMART's normative rules in CI; earthwork as triangle meshes and the terrain carve as a check (#132).
