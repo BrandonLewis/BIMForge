@@ -282,9 +282,11 @@ def test_b3_volumes_are_boxes_over_their_own_quantities(built):
     els = model.by_type("IfcWall") + model.by_type("IfcFooting")
     assert els
     for el in els:
-        qset = next(r.RelatingPropertyDefinition for r in el.IsDefinedBy
-                    if r.RelatingPropertyDefinition.is_a("IfcElementQuantity"))
-        q = {x.Name: x for x in qset.Quantities}
+        # the formula's names span the new sets (M.17)
+        q = {x.Name: x for r in el.IsDefinedBy
+             if r.RelatingPropertyDefinition.is_a("IfcElementQuantity")
+             and r.RelatingPropertyDefinition.Name != "Qto_BaseQuantities"
+             for x in r.RelatingPropertyDefinition.Quantities}
         vol = q["GrossVolume"]
         assert vol.Formula == "Length * Width * Height", el.Name
         got = formula_value(vol.Formula, {n: quantity_value(x) for n, x in q.items()})

@@ -190,11 +190,20 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 
 | Set | Quantities | Applied to | Written by | Schema |
 |---|---|---|---|---|
+| BIMForge_BaseQuantities | Count (IfcQuantityCount), GrossArea (IfcQuantityArea), GrossVolume (IfcQuantityVolume), GrossWeight (IfcQuantityWeight), Height (IfcQuantityLength), Length (IfcQuantityLength), OuterSurfaceArea (IfcQuantityArea), Perimeter (IfcQuantityLength), Width (IfcQuantityLength) | IfcBeam, IfcBuildingElementProxy, IfcColumn, IfcCourse, IfcCovering, IfcDiscreteAccessory, IfcEarthworksCut, IfcEarthworksFill, IfcFooting, IfcMechanicalFastener, IfcMember, IfcPipeSegment, IfcPlate, IfcRailing, IfcSlab, IfcWall | build, dxf2bim | both |
 | Qto_BaseQuantities | Count (IfcQuantityCount), GrossArea (IfcQuantityArea), GrossVolume (IfcQuantityVolume), GrossWeight (IfcQuantityWeight), Height (IfcQuantityLength), Length (IfcQuantityLength), OuterSurfaceArea (IfcQuantityArea), Perimeter (IfcQuantityLength), Width (IfcQuantityLength) | IfcBeam, IfcBuildingElementProxy, IfcColumn, IfcCourse, IfcDiscreteAccessory, IfcEarthworksCut, IfcEarthworksFill, IfcFooting, IfcMechanicalFastener, IfcMember, IfcPipeSegment, IfcPlate, IfcRailing, IfcReinforcingBar, IfcSlab, IfcWall | build | both |
+| Qto_BeamBaseQuantities | GrossVolume (IfcQuantityVolume), Length (IfcQuantityLength) | IfcBeam | build | both |
+| Qto_ColumnBaseQuantities | GrossVolume (IfcQuantityVolume) | IfcColumn | build | both |
 | Qto_CourseBaseQuantities | Length (IfcQuantityLength), Thickness (IfcQuantityLength), Volume (IfcQuantityVolume), Width (IfcQuantityLength) | IfcCourse | build | IFC4X3 |
+| Qto_CoveringBaseQuantities | GrossArea (IfcQuantityArea) | IfcCovering | dxf2bim | both |
 | Qto_EarthworksCutBaseQuantities | Depth (IfcQuantityLength), Length (IfcQuantityLength), LooseVolume (IfcQuantityVolume), UndisturbedVolume (IfcQuantityVolume), Width (IfcQuantityLength) | IfcEarthworksCut | build | IFC4X3 |
 | Qto_EarthworksFillBaseQuantities | CompactedVolume (IfcQuantityVolume), Depth (IfcQuantityLength), Length (IfcQuantityLength), LooseVolume (IfcQuantityVolume), Width (IfcQuantityLength) | IfcEarthworksFill | build | IFC4X3 |
+| Qto_FootingBaseQuantities | GrossVolume (IfcQuantityVolume), Length (IfcQuantityLength) | IfcFooting | build | both |
+| Qto_MemberBaseQuantities | GrossVolume (IfcQuantityVolume), GrossWeight (IfcQuantityWeight) | IfcMember | build | both |
+| Qto_PipeSegmentBaseQuantities | Length (IfcQuantityLength) | IfcPipeSegment | build | both |
+| Qto_PlateBaseQuantities | GrossVolume (IfcQuantityVolume), GrossWeight (IfcQuantityWeight) | IfcPlate | build | both |
 | Qto_RailingBaseQuantities | Length (IfcQuantityLength) | IfcRailing | build | both |
-| Qto_SlabBaseQuantities | GrossArea (IfcQuantityArea), GrossVolume (IfcQuantityVolume), Perimeter (IfcQuantityLength), Width (IfcQuantityLength) | IfcSlab | dxf2bim | both |
+| Qto_ReinforcingElementBaseQuantities | Count (IfcQuantityCount), Length (IfcQuantityLength), Weight (IfcQuantityWeight) | IfcReinforcingBar | build | both |
+| Qto_SlabBaseQuantities | GrossArea (IfcQuantityArea), GrossVolume (IfcQuantityVolume), Perimeter (IfcQuantityLength), Width (IfcQuantityLength) | IfcSlab | build, dxf2bim | both |
 | Qto_TakeoffBaseQuantities | Count (IfcQuantityCount), GrossArea (IfcQuantityArea), GrossVolume (IfcQuantityVolume), Height (IfcQuantityLength), Length (IfcQuantityLength), Perimeter (IfcQuantityLength), Width (IfcQuantityLength) | IfcBuildingElementProxy, IfcColumn, IfcCovering | dxf2bim | both |
-| Qto_WallBaseQuantities | GrossVolume (IfcQuantityVolume), Height (IfcQuantityLength), Length (IfcQuantityLength), Width (IfcQuantityLength) | IfcWall | dxf2bim | both |
+| Qto_WallBaseQuantities | GrossFootPrintArea (IfcQuantityArea), GrossFootprintArea (IfcQuantityArea), GrossVolume (IfcQuantityVolume), Height (IfcQuantityLength), Length (IfcQuantityLength), Width (IfcQuantityLength) | IfcWall | build, dxf2bim | both |

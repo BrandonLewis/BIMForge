@@ -251,6 +251,129 @@
    "dxf2bim"
   ]
  },
+ "applies|qset|BIMForge_BaseQuantities|IfcBeam": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcBuildingElementProxy": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcColumn": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcCourse": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcCovering": {
+  "IFC4": [
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "dxf2bim"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcDiscreteAccessory": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcEarthworksCut": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcEarthworksFill": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcFooting": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcMechanicalFastener": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcMember": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcPipeSegment": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcPlate": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcRailing": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcSlab": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|BIMForge_BaseQuantities|IfcWall": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|qset|Qto_BaseQuantities|IfcBeam": {
   "IFC4": [
    "build"
@@ -370,9 +493,33 @@
    "build"
   ]
  },
+ "applies|qset|Qto_BeamBaseQuantities|IfcBeam": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|Qto_ColumnBaseQuantities|IfcColumn": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|qset|Qto_CourseBaseQuantities|IfcCourse": {
   "IFC4X3": [
    "build"
+  ]
+ },
+ "applies|qset|Qto_CoveringBaseQuantities|IfcCovering": {
+  "IFC4": [
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "dxf2bim"
   ]
  },
  "applies|qset|Qto_EarthworksCutBaseQuantities|IfcEarthworksCut": {
@@ -385,7 +532,47 @@
    "build"
   ]
  },
+ "applies|qset|Qto_FootingBaseQuantities|IfcFooting": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|Qto_MemberBaseQuantities|IfcMember": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|Qto_PipeSegmentBaseQuantities|IfcPipeSegment": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|Qto_PlateBaseQuantities|IfcPlate": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|qset|Qto_RailingBaseQuantities|IfcRailing": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|qset|Qto_ReinforcingElementBaseQuantities|IfcReinforcingBar": {
   "IFC4": [
    "build"
   ],
@@ -395,9 +582,11 @@
  },
  "applies|qset|Qto_SlabBaseQuantities|IfcSlab": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
@@ -427,9 +616,11 @@
  },
  "applies|qset|Qto_WallBaseQuantities|IfcWall": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
@@ -2756,6 +2947,100 @@
    "dxf2bim"
   ]
  },
+ "qset|BIMForge_BaseQuantities": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|Count|IfcQuantityCount": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|GrossArea|IfcQuantityArea": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|GrossVolume|IfcQuantityVolume": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|GrossWeight|IfcQuantityWeight": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|Height|IfcQuantityLength": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|Length|IfcQuantityLength": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|OuterSurfaceArea|IfcQuantityArea": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|Perimeter|IfcQuantityLength": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|Width|IfcQuantityLength": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
  "qset|Qto_BaseQuantities": {
   "IFC4": [
    "build"
@@ -2836,6 +3121,46 @@
    "build"
   ]
  },
+ "qset|Qto_BeamBaseQuantities": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_BeamBaseQuantities|GrossVolume|IfcQuantityVolume": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_BeamBaseQuantities|Length|IfcQuantityLength": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_ColumnBaseQuantities": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_ColumnBaseQuantities|GrossVolume|IfcQuantityVolume": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "qset|Qto_CourseBaseQuantities": {
   "IFC4X3": [
    "build"
@@ -2859,6 +3184,22 @@
  "qset|Qto_CourseBaseQuantities|Width|IfcQuantityLength": {
   "IFC4X3": [
    "build"
+  ]
+ },
+ "qset|Qto_CoveringBaseQuantities": {
+  "IFC4": [
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "dxf2bim"
+  ]
+ },
+ "qset|Qto_CoveringBaseQuantities|GrossArea|IfcQuantityArea": {
+  "IFC4": [
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "dxf2bim"
   ]
  },
  "qset|Qto_EarthworksCutBaseQuantities": {
@@ -2921,6 +3262,94 @@
    "build"
   ]
  },
+ "qset|Qto_FootingBaseQuantities": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_FootingBaseQuantities|GrossVolume|IfcQuantityVolume": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_FootingBaseQuantities|Length|IfcQuantityLength": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_MemberBaseQuantities": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_MemberBaseQuantities|GrossVolume|IfcQuantityVolume": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_MemberBaseQuantities|GrossWeight|IfcQuantityWeight": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_PipeSegmentBaseQuantities": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_PipeSegmentBaseQuantities|Length|IfcQuantityLength": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_PlateBaseQuantities": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_PlateBaseQuantities|GrossVolume|IfcQuantityVolume": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_PlateBaseQuantities|GrossWeight|IfcQuantityWeight": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "qset|Qto_RailingBaseQuantities": {
   "IFC4": [
    "build"
@@ -2937,35 +3366,75 @@
    "build"
   ]
  },
+ "qset|Qto_ReinforcingElementBaseQuantities": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_ReinforcingElementBaseQuantities|Count|IfcQuantityCount": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_ReinforcingElementBaseQuantities|Length|IfcQuantityLength": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_ReinforcingElementBaseQuantities|Weight|IfcQuantityWeight": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "qset|Qto_SlabBaseQuantities": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
  "qset|Qto_SlabBaseQuantities|GrossArea|IfcQuantityArea": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
  "qset|Qto_SlabBaseQuantities|GrossVolume|IfcQuantityVolume": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
  "qset|Qto_SlabBaseQuantities|Perimeter|IfcQuantityLength": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
@@ -3043,17 +3512,31 @@
  },
  "qset|Qto_WallBaseQuantities": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
+  ]
+ },
+ "qset|Qto_WallBaseQuantities|GrossFootPrintArea|IfcQuantityArea": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "qset|Qto_WallBaseQuantities|GrossFootprintArea|IfcQuantityArea": {
+  "IFC4": [
+   "build"
   ]
  },
  "qset|Qto_WallBaseQuantities|GrossVolume|IfcQuantityVolume": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
@@ -3067,9 +3550,11 @@
  },
  "qset|Qto_WallBaseQuantities|Length|IfcQuantityLength": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
