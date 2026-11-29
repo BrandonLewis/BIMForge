@@ -84,7 +84,29 @@
           "PropertyCode": "StripePattern",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Stripe and gap lengths of a broken line as the detail dimensions them (the items name broken 6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns). Tabulated by the sheet for the selected type."
+          "Description": "Gap and stripe lengths of a broken line, gap first as the items write them (the items name broken 6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns). Read off the sheet images: 17-7 (7'-0\" stripe, 17'-0\" gap) in Details 1, 2, 8, 9, 9A, 15, 16, 35 and 35A; 36-12 (12'-0\" stripe, 36'-0\" gap, drawn 18'-0\" + 18'-0\" where a marker sits mid-gap) in Details 5, 6, 11, 12, 12A, 18, 19, 31, 32, 34, 34A and 42; 12-3 (3'-0\" stripe, 12'-0\" gap) in Details 27C, 37 and 37B; 8-4 (4'-0\" stripe, 8'-0\" gap) in Detail 39A over the last 200'-0\" before the intersection; 6-1 (1'-0\" stripe, 6'-0\" gap) in Details 40 and 41. No detail draws 18-12. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "17-7",
+              "Value": "17-7"
+            },
+            {
+              "Code": "36-12",
+              "Value": "36-12"
+            },
+            {
+              "Code": "12-3",
+              "Value": "12-3"
+            },
+            {
+              "Code": "8-4",
+              "Value": "8-4"
+            },
+            {
+              "Code": "6-1",
+              "Value": "6-1"
+            }
+          ]
         },
         {
           "Code": "RecessedInstallation",
@@ -1064,7 +1086,7 @@
       "Code": "a24a-pavement-marking-arrow",
       "Name": "Pavement marking arrow",
       "ClassType": "Class",
-      "Definition": "A pavement marking arrow on a grid: Types I, IV (L), V, VI, VII (L) and VIII (with mirror images for (R)), the right lane drop arrow and the bike lane arrow, each with its painted area A in square feet.",
+      "Definition": "A pavement marking arrow on a grid: Type I (10'-0\", 18'-0\" and 24'-0\" long), Types IV (L), V, VI (the right lane drop arrow), VII (L) and VIII (with mirror images for (R)), and the bike lane arrow, each with its painted area A in square feet.",
       "RelatedIfcEntityNamesList": [
         "IfcSurfaceFeature",
         "IfcSurfaceFeatureSYMBOLMARKING"
@@ -1117,7 +1139,7 @@
           "PropertyCode": "MarkingArea",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"A\" of the marking, square feet, as printed under each figure. Tabulated by the sheet for the selected type.",
+          "Description": "\"A\" of the marking, square feet, as printed under each figure: Type I 10'-0\" 14, Type I 18'-0\" 25, Type I 24'-0\" 31, IV (L) 15, V 33, VI 42, VII (L) 27, VIII 36, bike lane arrow 3.5 (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "3.5",
@@ -1517,7 +1539,7 @@
           "PropertyCode": "MarkingArea",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"A\" of the marking, square feet. Tabulated by the sheet for the selected type.",
+          "Description": "\"A\" of the marking, square feet: II (B) 59, II (L) 45, III (B) 73, III (L) 42 (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "42",
@@ -2424,12 +2446,8 @@
           "PropertyCode": "TriangleBase",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Base of each triangle as dimensioned. Tabulated by the sheet for the selected type.",
+          "Description": "Base of each triangle, \"2'-0\" Typ\" (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
-            {
-              "Code": "1-0",
-              "Value": "1-0"
-            },
             {
               "Code": "2-0",
               "Value": "2-0"
@@ -2441,12 +2459,8 @@
           "PropertyCode": "TriangleHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of each triangle as dimensioned. Tabulated by the sheet for the selected type.",
+          "Description": "Height of each triangle, \"3'-0\" Typ\" (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
-            {
-              "Code": "1-0",
-              "Value": "1-0"
-            },
             {
               "Code": "3-0",
               "Value": "3-0"
@@ -4051,7 +4065,7 @@
       "Code": "a40g-sinusoidal-rumble-strip",
       "Name": "Sinusoidal rumble strip (ground-in indentations)",
       "ClassType": "Class",
-      "Definition": "A continuous ground-in indentation whose depth varies sinusoidally (depths a to e) over a 1'-2\" period, 7\" wide, placed on the shoulder, edge line or centerline.",
+      "Definition": "A continuous ground-in indentation 1'-0\" Typ wide whose depth varies sinusoidally (depths a to e) over a 1'-2\" period, placed on the shoulder, edge line or centerline.",
       "RelatedIfcEntityNamesList": [
         "IfcSurfaceFeature",
         "IfcSurfaceFeatureRUMBLESTRIP"
@@ -4088,15 +4102,15 @@
           ]
         },
         {
-          "Code": "IndentationWidth",
-          "PropertyCode": "IndentationWidth",
+          "Code": "IndentationLength",
+          "PropertyCode": "IndentationLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Width of the indentation across the direction of travel. Tabulated by the sheet for the selected type.",
+          "Description": "Width of the indentation across the direction of travel, \"1'-0\" Typ\" in the placement plans (read off the sheet image; the 7\" printed in Section A-A is the half period from a to e, not a width). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "7",
-              "Value": "7"
+              "Code": "12",
+              "Value": "12"
             }
           ]
         },
@@ -4105,7 +4119,7 @@
           "PropertyCode": "IndentationPeriod",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Wavelength of the sinusoidal indentation. Tabulated by the sheet for the selected type.",
+          "Description": "Wavelength of the sinusoidal indentation, a to a; the low point e is at 7\", and locations a, b, c, d, e are 1 3/4\" apart (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1-2",
@@ -4896,7 +4910,7 @@
       "Code": "a62d-culvert-bedding",
       "Name": "Culvert bedding (sand or soil cement)",
       "ClassType": "Class",
-      "Definition": "The sand bedding or soil cement bedding under a Method 3 concrete pipe, in trench or in embankment, 0.2' to 0.3' thick under the pipe and up to 1/3 OD.",
+      "Definition": "The sand bedding or soil cement bedding under a Method 3 concrete pipe, in trench or in embankment. Sand bedding is 0.3' thick under the pipe; soil cement bedding is 0.3' thick under the pipe and 0.2' clear at the sides, up to 2/3 OD in trench and 1/2 OD in embankment (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcCourse"
       ],
@@ -5834,11 +5848,11 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above FG. Tabulated by the sheet for the selected type. The sheet prints it in in.",
+          "Description": "Height of the panel, \"3'-0\"\" in Sections A-A and B-B, with a 1'-1/2\" top and 2'-0\" base (read off the sheet image; the 32\" printed nearby is the connection pin length). Tabulated by the sheet for the selected type. The sheet prints it in in.",
           "AllowedValues": [
             {
-              "Code": "32",
-              "Value": "32"
+              "Code": "36",
+              "Value": "36"
             }
           ]
         },
@@ -5896,7 +5910,7 @@
       "Code": "a73a-object-marker-type-k-1",
       "Name": "Object marker Type K-1 (CA)",
       "ClassType": "Class",
-      "Definition": "A tubular flexible post object marker with yellow retroreflective sheeting, surface mount or soil embedded.",
+      "Definition": "\"Flexible post with horizonal orientation of sheeting\": a 12\" x 6\" yellow retroreflective sheeting on a flexible post 2 1/4\" Min wide, 18\" high, surface mount or soil embedded 18\" Min (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSign",
         "IfcSignMARKER"
@@ -5968,7 +5982,7 @@
       "Code": "a73a-object-marker-type-k-2",
       "Name": "Object marker Type K-2 (CA)",
       "ClassType": "Class",
-      "Definition": "A flexible post object marker with yellow retroreflective sheeting.",
+      "Definition": "\"Flexible post with vertical orientation of sheeting\": a 6\" x 12\" yellow retroreflective sheeting on a flexible post 6\" Min wide, 21\" high, surface mount or soil embedded 18\" Min (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSign",
         "IfcSignMARKER"
@@ -6040,7 +6054,7 @@
       "Code": "a73a-object-marker-type-l-1",
       "Name": "Object marker Type L-1 (CA)",
       "ClassType": "Class",
-      "Definition": "A flexible post object marker with vertical orientation of yellow retroreflective sheeting.",
+      "Definition": "A white target plate 8\" wide and 24\" high with 6\" x 12\" yellow retroreflective sheeting, on posts 48\" above ground and 24\" embedded; metal post details on A73B (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSign",
         "IfcSignMARKER"
@@ -6068,12 +6082,8 @@
           "PropertyCode": "MountingType",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "How the marker is installed. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "How the marker is installed; the sheet draws only the post embedded 24\" (read off the sheet image). Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
-            {
-              "Code": "SURFACE MOUNT",
-              "Value": "SURFACE MOUNT"
-            },
             {
               "Code": "SOIL EMBEDDED",
               "Value": "SOIL EMBEDDED"
@@ -6112,7 +6122,7 @@
       "Code": "a73a-object-marker-type-l-2",
       "Name": "Object marker Type L-2 (CA)",
       "ClassType": "Class",
-      "Definition": "A flexible post object marker with horizontal orientation of yellow retroreflective sheeting.",
+      "Definition": "A 6\" wide target with 6\" x 12\" yellow retroreflective sheeting on a post 48\" above ground and 24\" embedded; metal post details on A73B (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSign",
         "IfcSignMARKER"
@@ -6140,12 +6150,8 @@
           "PropertyCode": "MountingType",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "How the marker is installed. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "How the marker is installed; the sheet draws only the post embedded 24\" (read off the sheet image). Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
-            {
-              "Code": "SURFACE MOUNT",
-              "Value": "SURFACE MOUNT"
-            },
             {
               "Code": "SOIL EMBEDDED",
               "Value": "SOIL EMBEDDED"
@@ -6184,7 +6190,7 @@
       "Code": "a73a-object-marker-type-q",
       "Name": "Object marker Type Q (CA)",
       "ClassType": "Class",
-      "Definition": "A surface-mount object marker with a white target plate and three 3\" bands of yellow retroreflective sheeting.",
+      "Definition": "\"Tubular flexible post surface mount\": a post 2 1/4\" Dia Min, 24\" above the pavement surface, with \"three 3\" bands yellow retroreflective sheeting\" (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSign",
         "IfcSignMARKER"
@@ -6690,7 +6696,7 @@
           "PropertyCode": "DelineatorType",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Delineator type of Table 1, by front and back sheeting colors. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white front, white back (3\" x 3\" Min, Note 1); F white front, no back; G yellow front, no back; J red front, no back. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "E",
@@ -6703,6 +6709,10 @@
             {
               "Code": "G",
               "Value": "G"
+            },
+            {
+              "Code": "J",
+              "Value": "J"
             }
           ]
         },
@@ -6788,7 +6798,7 @@
           "PropertyCode": "DelineatorType",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Delineator type of Table 1, by front and back sheeting colors. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white front, white back (3\" x 3\" Min, Note 1); F white front, no back; G yellow front, no back; J red front, no back. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "E",
@@ -6801,6 +6811,10 @@
             {
               "Code": "G",
               "Value": "G"
+            },
+            {
+              "Code": "J",
+              "Value": "J"
             }
           ]
         },
@@ -7145,7 +7159,7 @@
       "Code": "a74-survey-monument-type-a",
       "Name": "Survey monument Type A",
       "ClassType": "Class",
-      "Definition": "A cast-in-place concrete monument with a marker disk, square or round (Alternative No. 1 or No. 2), with",
+      "Definition": "A cast-in-place concrete monument with a marker disk, 10\" Min square or 10\" Dia Min round (\"monument may be either square or round\"), 2'-6\" Min deep with four #4 bars 2'-4\" long and a 1\" chamfer (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcBuiltElement"
       ],
@@ -7164,15 +7178,15 @@
           "PropertyCode": "Variant",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Monument alternative as the sheet names it. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Plan shape of the monument, \"10\" Min\" square or \"10\" Dia Min (ALTERNATIVE)\" round (read off the sheet image). Alternative No. 1 and No. 2 on A74 are the two Type D details, not Type A. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
-              "Code": "Alternative No. 1",
-              "Value": "Alternative No. 1"
+              "Code": "SQUARE",
+              "Value": "SQUARE"
             },
             {
-              "Code": "Alternative No. 2",
-              "Value": "Alternative No. 2"
+              "Code": "ROUND",
+              "Value": "ROUND"
             }
           ]
         },
@@ -7254,7 +7268,7 @@
       "Code": "a74-survey-monument-type-d",
       "Name": "Survey monument Type D",
       "ClassType": "Class",
-      "Definition": "A monument with a disk marker on a concrete column in a non-metallic form tube, under a cast iron or cast steel frame and cover with a lifting bolt, in pavement.",
+      "Definition": "A monument with a disk marker on a 6\" Min concrete column, 1'-6\" Min deep with a #4 bar 1'-6\", in a non-metallic form tube, under a cast iron or cast steel frame and cover set in a concrete collar 1'-0\" Min deep over 4\" of granular material, in pavement. Alternative No. 1 has a frame and cover with lifting notches (ID 8\" Min, 10\" Max); Alternative No. 2 has a frame and cover with a recessed lifting bolt (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcBuiltElement"
       ],
@@ -7319,7 +7333,7 @@
           "PropertyCode": "PillarDiameter",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Diameter of the CIDH concrete pillar. Tabulated by the sheet for the selected type.",
+          "Description": "Diameter of the CIDH below existing ground, \"18\" Dia Min CIDH\"; the pillar above ground is 16\" Dia (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "18 Min",
@@ -7411,7 +7425,7 @@
       "Code": "a76a-concrete-barrier-type-60m",
       "Name": "Concrete barrier Type 60M",
       "ClassType": "Class",
-      "Definition": "A 42\" high single slope median concrete barrier with ten continuous",
+      "Definition": "A 42\" high single slope median concrete barrier with ten continuous #5 bars, on well compacted base or PCC pavement, with end anchors and connections on A76AB.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -7493,7 +7507,7 @@
       "Code": "a76a-concrete-barrier-type-60ma",
       "Name": "Concrete barrier Type 60MA",
       "ClassType": "Class",
-      "Definition": "Type 60M details \"except as noted\", abutting an existing wall or PCC pavement; minimum length 60'-0\".",
+      "Definition": "Type 60M details \"except as noted\", on a bridge deck: the barrier sits on the deck with #5 dowels (1'-8\" by 12\") staggered @ 24 into the 5\" deck, 7\" Typ from the face (read off the sheet image); minimum length 60'-0\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -7562,7 +7576,7 @@
       "Code": "a76a-concrete-barrier-type-60mc",
       "Name": "Concrete barrier Type 60MC",
       "ClassType": "Class",
-      "Definition": "Type 60M for offset roadbed surfaces, the upper and lower roadbeds offset more than 1 1/2\" and up to 36\", with added",
+      "Definition": "Type 60M for offset roadbed surfaces, the upper and lower roadbeds offset more than 1 1/2\" and up to 36\", with added #5 bars.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -7631,7 +7645,7 @@
       "Code": "a76a-concrete-barrier-type-60md",
       "Name": "Concrete barrier Type 60MD",
       "ClassType": "Class",
-      "Definition": "Type 60M \"except as noted\", the variant drawn on a bridge deck.",
+      "Definition": "A half Type 60M barrier cast against an existing wall or abutment (\"EXISTING WALL OR Abut\"), 42\" high, 3\" wide at the top with a 6 3/4\" sloped traffic face, with five continuous #5 bars on the traffic side, four on the back side and #4 @ 12; the pavement or PCC slopes away from the barrier when it does not extend to the existing wall (read off the sheet image). See Note 8 for weep holes (B0-3 and B3-5).",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -7825,7 +7839,7 @@
       "Code": "a76bb-concrete-barrier-type-60pr",
       "Name": "Concrete barrier Type 60PR",
       "ClassType": "Class",
-      "Definition": "A 17'-0\" sign post section cast into existing Type 60 barrier between removal lines, with drilled and bonded",
+      "Definition": "A 17'-0\" sign post section cast into existing Type 60 barrier between removal lines, with drilled and bonded #5 bars.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -7894,7 +7908,7 @@
       "Code": "a76bc-concrete-barrier-type-60ap",
       "Name": "Concrete barrier Type 60AP",
       "ClassType": "Class",
-      "Definition": "A 17'-0\" sign post section cast into existing Type 60A barrier on CRCP, with drilled and bonded",
+      "Definition": "A 17'-0\" sign post section cast into existing Type 60A barrier on CRCP, with drilled and bonded #5 dowels.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -8629,7 +8643,7 @@
       "Code": "a76d-concrete-barrier-type-60mga",
       "Name": "Concrete barrier Type 60MGA",
       "ClassType": "Class",
-      "Definition": "Type 60MG \"except as noted\", against an existing wall or PCC pavement.",
+      "Definition": "Type 60MG \"except as noted\", on a bridge deck, with #5 dowels staggered @ 24 into the 5\" deck, 7\" Typ from the face (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -8861,7 +8875,7 @@
       "Code": "a76g-concrete-barrier-type-60ms",
       "Name": "Concrete barrier Type 60MS",
       "ClassType": "Class",
-      "Definition": "A 36\" high single slope concrete barrier with eight continuous",
+      "Definition": "A 36\" high single slope concrete barrier with eight continuous #5 bars, with end anchors, structure connections and crash cushion connection on A76HA and A76HB.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -8930,7 +8944,7 @@
       "Code": "a76g-concrete-barrier-type-60msa",
       "Name": "Concrete barrier Type 60MSA",
       "ClassType": "Class",
-      "Definition": "Type 60MS \"except as noted\", against an existing wall or PCC pavement.",
+      "Definition": "Type 60MS \"except as noted\", on a bridge deck, with #5 dowels staggered @ 24 into the 5\" deck, 7\" Typ from the face (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"
@@ -13187,7 +13201,7 @@
       "Code": "a87a-curb-type-a3",
       "Name": "Curb Type A3",
       "ClassType": "Class",
-      "Definition": "A Type A curb \"superimposed on existing pavement\", doweled with",
+      "Definition": "A Type A curb \"superimposed on existing pavement\", doweled with #4 dowels at 4'-0\" and a #4 longitudinal bar.",
       "RelatedIfcEntityNamesList": [
         "IfcKerb"
       ],
@@ -13641,7 +13655,7 @@
       "Code": "a87a-curb-type-b3",
       "Name": "Curb Type B3",
       "ClassType": "Class",
-      "Definition": "A Type B curb \"superimposed on existing pavement\", doweled with",
+      "Definition": "A Type B curb \"superimposed on existing pavement\", doweled with #4 dowels at 4'-0\" and a #4 longitudinal bar.",
       "RelatedIfcEntityNamesList": [
         "IfcKerb"
       ],
@@ -14902,7 +14916,7 @@
       "Code": "a88b-island-passageway-type-a",
       "Name": "Island passageway Type A",
       "ClassType": "Class",
-      "Definition": "A passageway cut at street level through a raised island between two traveled ways, 5'-0\" Min wide, sloped to drain at 1.5% Max.",
+      "Definition": "A straight passageway cut at street level across a raised island between two traveled ways, 4'-2\" Min clear width, through an island 6'-0\" Min wide, with a detectable warning surface at each end, sloped to drain at 1.5% Max (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSlab",
         "IfcSlabSIDEWALK"
@@ -14957,7 +14971,7 @@
       "Code": "a88b-island-passageway-type-b",
       "Name": "Island passageway Type B",
       "ClassType": "Class",
-      "Definition": "An island passageway with a curb ramp at one end, through a raised island between traveled ways.",
+      "Definition": "A two-leg passageway cut at street level through a triangular raised island between two traveled ways, each leg 4'-2\" Min wide with a detectable warning surface at the island edge, sloped to drain at 1.5% Max; the curb ramps are on the sidewalks across the traveled ways (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSlab",
         "IfcSlabSIDEWALK"
@@ -15012,7 +15026,7 @@
       "Code": "a88b-island-passageway-type-c",
       "Name": "Island passageway Type C",
       "ClassType": "Class",
-      "Definition": "An island passageway with curb ramps up to a raised level across the island, 4'-2\" Min level platform.",
+      "Definition": "A three-leg passageway cut at street level through a triangular raised island, each leg 4'-2\" Min wide with a detectable warning surface at the island edge, sloped to drain at 1.5% Max (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcSlab",
         "IfcSlabSIDEWALK"
@@ -15588,7 +15602,7 @@
           "PropertyCode": "EmbedmentE",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"E\" dimension (anchor bar embedment) for the tension column. Tabulated by the sheet for the selected type.",
+          "Description": "\"E\" dimension (anchor bar embedment) for the tension column: 1'-8\" for 75 kips OR LESS, 2'-8\" for GREATER THAN 75 kips. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1-8",
@@ -16627,7 +16641,7 @@
           "PropertyCode": "SpacingS",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "The value in the table's \"S\" row, as printed. Tabulated by the sheet for the selected type."
+          "Description": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsA",
@@ -17106,7 +17120,7 @@
           "PropertyCode": "SpacingS",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "The value in the table's \"S\" row, as printed. Tabulated by the sheet for the selected type."
+          "Description": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\". Note 5: toe and heel stirrups are spaced \"with alternating transverse reinforcement at 2 x \"S\"\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsA",
@@ -17550,7 +17564,7 @@
           "PropertyCode": "SpacingS",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "The value in the table's \"S\" row, as printed. Tabulated by the sheet for the selected type."
+          "Description": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\". Note 5: toe and heel stirrups are spaced \"with alternating transverse reinforcement at 2 x \"S\"\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsA",
@@ -19383,7 +19397,7 @@
       "Code": "b3-7a-retaining-wall-type-6a-case-1",
       "Name": "Retaining wall Type 6A (Case 1)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the lead's reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe: on TYPE 6A WALL the 8\" dimension runs from the stem's back (retained-side) face to the heel edge, read off the sheet image), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -19654,7 +19668,7 @@
       "Code": "b3-7a-retaining-wall-type-6b-case-1",
       "Name": "Retaining wall Type 6B (Case 1)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the lead's reading of the footing dimensions), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel: on TYPE 6B WALL the 8\" dimension runs from the toe edge to the stem's front (exposed) face, read off the sheet image), Case 1: level FG; \"LIVE LOAD SURCHARGE AT 1'-0\" CLEAR OF GUARD RAILING\", 240 psf, guard railing set back \"4'-0\" Min FOR TYPE 6A WALL / 5'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -19932,7 +19946,7 @@
       "Code": "b3-7b-retaining-wall-type-6a-case-2",
       "Name": "Retaining wall Type 6A (Case 2)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem at the heel, long toe: on TYPE 6A WALL the 8\" dimension runs from the stem's back (retained-side) face to the heel edge, read off the sheet image), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -20224,7 +20238,7 @@
       "Code": "b3-7b-retaining-wall-type-6b-case-2",
       "Name": "Retaining wall Type 6B (Case 2)",
       "ClassType": "Class",
-      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
+      "Definition": "Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem at the toe, long heel: on TYPE 6B WALL the 8\" dimension runs from the toe edge to the stem's front (exposed) face, read off the sheet image), Case 2: 2:1 slope from the top of wall up to a guard railing, 240 psf surcharge 1'-0\" clear of the railing; \"TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0\"\"; railing \"4'-0\" Min FOR TYPE 6A WALL / 6'-0\" Min FOR TYPE 6B WALL\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -21622,7 +21636,7 @@
           "PropertyCode": "Thickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Slab thickness. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "Description": "Slab thickness, 1'-3\" (read off the sheet image, SECTION A-A). Tabulated by the sheet for the selected type. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "1-3",
@@ -21980,7 +21994,7 @@
           "PropertyCode": "Thickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Slab thickness. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "Description": "Slab thickness, 1'-0\" (read off the sheet image, SECTION A-A). Tabulated by the sheet for the selected type. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "1-0",
@@ -22494,7 +22508,7 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type. The sheet prints it in ft."
+          "Description": "Height of the barrier above bridge deck or FG. SECTION A-A (read off the sheet image) prints no single overall height: top of parapet 2'-8\" above the top of curb at the sidewalk edge, then a small \"Var\" step, then the curb face 8\" above the BRIDGE DECK OR FG; the parapet is \"1'-2\"\" over \"Var SEE NOTE 2\" (\"Dimensions will vary with cross slope and if applicable, overlay thickness\"). Tabulated by the sheet for the selected type. The sheet prints it in ft."
         },
         {
           "Code": "SpecificationSection",
@@ -22828,7 +22842,7 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "Description": "Height of the barrier above FG on the wall. Read off B11-82 (RSP): SECTION A-A, drawn on a wingwall with WALL Reinf, prints 3'-6\" from top of barrier to FG; the TYPE 842A section adds no other height, and \"Type 842A and Type 842B are similar to Type 842 except as noted.\" Tabulated by the sheet for the selected type. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "3-6",
@@ -22896,7 +22910,7 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "Description": "Height of the barrier above FG. The TYPE 842B section on B11-82 (RSP) prints no height (it dimensions the trench footing: 1'-11\" wide, 2'-6\" Min deep, 3'-0\" Min to a 2:1 or flatter slope); \"Type 842A and Type 842B are similar to Type 842 except as noted\", so 3'-6\" as Type 842 (read off the sheet image). Tabulated by the sheet for the selected type. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "3-6",
@@ -22971,7 +22985,13 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type. The sheet prints it in ft."
+          "Description": "Height of the concrete barrier above bridge deck or FG, read off the TYPICAL SECTION image: 1'-0\" upper beam + 1'-0\" + 1'-0\"* = 3'-0\" (\"* Dimension must be 1'-0\" above top of Bridge Deck or FG (including overlay). Increase lower beam (curb) height by 2\" Max to match overlay depth.\"); the tubular bicycle railing sits above it. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "3-0",
+              "Value": "3-0"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -23040,7 +23060,13 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type. The sheet prints it in ft."
+          "Description": "Height of the concrete barrier above FG on the wall: the TYPE 85A section on B11-83A prints 3'-0\" from top of barrier to FG (read off the sheet image); FG 6\" Min above the wall joint. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "3-0",
+              "Value": "3-0"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -23109,7 +23135,13 @@
           "PropertyCode": "BarrierHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Height of the barrier above bridge deck or FG. Tabulated by the sheet for the selected type. The sheet prints it in ft."
+          "Description": "Height of the concrete barrier above FG. The TYPE 85B section on B11-83A prints no height (trench footing 2'-6\" Min deep, 3'-0\" Min to a 2:1 or flatter slope); B11-83A Note 2, \"For details not shown, see Standard Plans B11-83 and B11-84\", gives the TYPICAL SECTION's 3'-0\" (read off the sheet image). Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "3-0",
+              "Value": "3-0"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -23661,7 +23693,7 @@
           "PropertyCode": "RailHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Top of rail above top of deck or finish grade, as for the non-sidewalk rail. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "Description": "Top of the pedestrian hand railing (HSS3x2x3/16) above the TOP OF SIDEWALK, 3'-6\" (6\" + 10\" + 10\" + 10\" + 6\"), read off the B11-205 TYPICAL SECTION image. Measured from the sidewalk, not from the deck as on ST-75. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "3-6",
@@ -23736,7 +23768,7 @@
           "PropertyCode": "RailHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Top of rail above top of deck or finish grade, as for the non-sidewalk rail. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "Description": "Top of the pedestrian hand railing (HSS3x2x3/16) above the TOP OF SIDEWALK, 4'-0\" (1'-0\" + 10\" + 10\" + 10\" + 6\"), read off the B11-215 TYPICAL SECTION image. Measured from the sidewalk, not from the deck as on ST-76. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "4-0",
@@ -23810,14 +23842,154 @@
           "PropertyCode": "Span",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Span of the structural steel plate undercrossing, from the LAYOUT DATA table. Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "Span of the structural steel plate undercrossing, the row of the LAYOUT DATA / MAXIMUM HEIGHT OF FILL table (read off the sheet image). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "12-2",
+              "Value": "12-2"
+            },
+            {
+              "Code": "12-11",
+              "Value": "12-11"
+            },
+            {
+              "Code": "13-2",
+              "Value": "13-2"
+            },
+            {
+              "Code": "13-10",
+              "Value": "13-10"
+            },
+            {
+              "Code": "14-1",
+              "Value": "14-1"
+            },
+            {
+              "Code": "14-6",
+              "Value": "14-6"
+            },
+            {
+              "Code": "14-10",
+              "Value": "14-10"
+            },
+            {
+              "Code": "15-6",
+              "Value": "15-6"
+            },
+            {
+              "Code": "15-9",
+              "Value": "15-9"
+            },
+            {
+              "Code": "16-4",
+              "Value": "16-4"
+            },
+            {
+              "Code": "16-5",
+              "Value": "16-5"
+            },
+            {
+              "Code": "16-9",
+              "Value": "16-9"
+            },
+            {
+              "Code": "17-3",
+              "Value": "17-3"
+            },
+            {
+              "Code": "18-4",
+              "Value": "18-4"
+            },
+            {
+              "Code": "19-2",
+              "Value": "19-2"
+            },
+            {
+              "Code": "19-6",
+              "Value": "19-6"
+            },
+            {
+              "Code": "20-4",
+              "Value": "20-4"
+            }
+          ]
         },
         {
           "Code": "Rise",
           "PropertyCode": "Rise",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Rise of the undercrossing, from the LAYOUT DATA table. Tabulated by the sheet for the selected type."
+          "Description": "Rise of the undercrossing, paired with the span on the same table row (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "11-0",
+              "Value": "11-0"
+            },
+            {
+              "Code": "11-3",
+              "Value": "11-3"
+            },
+            {
+              "Code": "11-11",
+              "Value": "11-11"
+            },
+            {
+              "Code": "12-3",
+              "Value": "12-3"
+            },
+            {
+              "Code": "12-10",
+              "Value": "12-10"
+            },
+            {
+              "Code": "13-6",
+              "Value": "13-6"
+            },
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            },
+            {
+              "Code": "14-4",
+              "Value": "14-4"
+            },
+            {
+              "Code": "15-1",
+              "Value": "15-1"
+            },
+            {
+              "Code": "15-5",
+              "Value": "15-5"
+            },
+            {
+              "Code": "16-1",
+              "Value": "16-1"
+            },
+            {
+              "Code": "16-3",
+              "Value": "16-3"
+            },
+            {
+              "Code": "17-0",
+              "Value": "17-0"
+            },
+            {
+              "Code": "16-11",
+              "Value": "16-11"
+            },
+            {
+              "Code": "17-2",
+              "Value": "17-2"
+            },
+            {
+              "Code": "17-7",
+              "Value": "17-7"
+            },
+            {
+              "Code": "17-10",
+              "Value": "17-10"
+            }
+          ]
         },
         {
           "Code": "PlateThickness",
@@ -23864,7 +24036,57 @@
           "PropertyCode": "SoilPressure",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Strength I soil pressure, Table A. Tabulated by the sheet for the selected type."
+          "Description": "Strength I soil pressure, Table A, by gage and span band (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6.0",
+              "Value": "6.0"
+            },
+            {
+              "Code": "10.0",
+              "Value": "10.0"
+            },
+            {
+              "Code": "12.0",
+              "Value": "12.0"
+            },
+            {
+              "Code": "17.0",
+              "Value": "17.0"
+            },
+            {
+              "Code": "20.0",
+              "Value": "20.0"
+            },
+            {
+              "Code": "22.0",
+              "Value": "22.0"
+            },
+            {
+              "Code": "4.9",
+              "Value": "4.9"
+            },
+            {
+              "Code": "8.1",
+              "Value": "8.1"
+            },
+            {
+              "Code": "9.7",
+              "Value": "9.7"
+            },
+            {
+              "Code": "13.7",
+              "Value": "13.7"
+            },
+            {
+              "Code": "16.2",
+              "Value": "16.2"
+            },
+            {
+              "Code": "17.8",
+              "Value": "17.8"
+            }
+          ]
         },
         {
           "Code": "EndTreatment",
@@ -23937,7 +24159,13 @@
           "PropertyCode": "SupportSpacing",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Spacing of conduit cradles, hangers or straps (Table A). Tabulated by the sheet for the selected type."
+          "Description": "Spacing of conduit hangers or straps from TABLE A, 10'-0\" for every conduit size (read off the sheet image); box girder cradles \"@ 10'-0\" CENTERS\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "10-0",
+              "Value": "10-0"
+            }
+          ]
         },
         {
           "Code": "InstallationType",
@@ -24323,7 +24551,7 @@
           "PropertyCode": "FootingThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "F: footing thickness. Tabulated by the sheet for the selected type.",
+          "Description": "F: footing thickness, 1'-0\" in both Case 1 and Case 2 (read off the SPREAD FOOTING SECTION image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1-0",
@@ -24676,7 +24904,7 @@
       "Code": "b15-3-sound-wall-pile-cap",
       "Name": "Sound wall pile cap",
       "ClassType": "Class",
-      "Definition": "The reinforced concrete pile cap under a masonry block sound wall, tied to the CIDH piles with pile reinforcement extensions.",
+      "Definition": "The reinforced concrete pile cap under a masonry block sound wall, tied to the CIDH piles with pile reinforcement extensions; 1'-9\" deep (\"1'-9\" PILE CAP\") by 1'-6\" wide (9\" each side of the pile centreline), read off the PILE CAP SECTION image.",
       "RelatedIfcEntityNamesList": [
         "IfcFooting",
         "IfcFootingPILE_CAP"
@@ -27358,7 +27586,7 @@
           "PropertyCode": "BoxExpanded",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"; then Table 1 governs wall thickness). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"). For the expanded box D72B Table 1 gives T = 12\" for \"L1 OR L2 > 2'-10\"\" (read off the sheet image), with reinforcement from Table C on D72G. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "standard",
@@ -27382,7 +27610,7 @@
           "PropertyCode": "WallThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Wall thickness \"T\" from Table C (CIP: T=6\" for H<=8'-0\", T=11\" for 8'-0\"<H<=20'-0\", unless noted). Tabulated by the sheet for the selected type."
+          "Description": "Wall thickness \"T\" from Table C (CIP: T=6\" for H<=8'-0\", T=11\" for 8'-0\"<H<=20'-0\", unless noted). Expanded box (L1 or L2 > 2'-10\"): T = 12\" from D72B Table 1 (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "WallReinforcement",
@@ -27528,7 +27756,7 @@
           "PropertyCode": "BoxExpanded",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"; then Table 1 governs wall thickness). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"). D73B Table 1 gives T = 12\" for \"L1 OR L2 > 2'-10\"\" (read off the sheet image), with reinforcement from Table C on D73G. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "standard",
@@ -27559,7 +27787,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Horizontal and vertical wall bars from Table C, by height range. Tabulated by the sheet for the selected type."
+          "Description": "Horizontal and vertical wall bars from Table C, by height range. D73G Table C, G2 & G4 rows read off the sheet image (a = larger interior span; horizontal, vertical, *add): H <= 8'-0\" (T=6\" UON): a <= 38\" #4@9, #3@8, #3@8; 38\" < a <= 50\" #4@6, #3@8, #3@8; 50\" < a <= 64\" #4@5, #3@8, #3@8; 64\" < a <= 76\" #5@7 (T=8\"), #3@6, #3@6; 76\" < a <= 90\" #5@5 (T=8\"), #3@6, #3@6. 8'-0\" < H <= 20'-0\" (T=8\" UON): a <= 38\" #4@5 (T=6\"), #3@8, #3@8; 38\"-50\" #4@4 (T=6\"), #3@8, #3@8; 50\"-64\" #5@5, #3@6, #3@6; 64\"-76\" #5@4, #3@6, #5@6; 76\"-90\" #5@3, #3@6, #5@6. \"*See Detail A on Standard Plan D73F for additional vertical bars at the base.\" Tabulated by the sheet for the selected type."
         },
         {
           "Code": "GrossVolume",
@@ -27594,7 +27822,7 @@
           "PropertyCode": "SoilPressure",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Table E soil pressure below base slab, by height range. Tabulated by the sheet for the selected type."
+          "Description": "Table E soil pressure below base slab, by height range. G2 & G4 rows read off the D73G image (H <= 8'-0\" / 8'-0\" < H <= 20'-0\", ksf): a <= 38\" 2.96 / 5.79; 38\"-50\" 2.21 / 4.51; 50\"-64\" 3.19 / 4.89; 64\"-76\" 2.50 / 4.23; 76\"-90\" 2.04 / 3.56. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "CurbTypeInQuantities",
@@ -27608,7 +27836,7 @@
           "PropertyCode": "BaseSlabReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Table F base slab reinforcement, by height range (and, for G2 and G4, by the larger interior span \"a\"). Tabulated by the sheet for the selected type."
+          "Description": "Table F base slab reinforcement (T=8\" UON), by height range and, for G2 and G4, by the larger interior span \"a\". G2 & G4 rows read off the D73G image (H <= 8'-0\" / 8'-0\" < H <= 20'-0\"): a <= 38\" #4@10 (EW) / #4@6 (EW); 38\"-50\" #4@8 / #4@5; 50\"-64\" #4@6 / #4@4; 64\"-76\" #4@5 / #4@3; 76\"-90\" #4@4 / #5@3 (EW = each way). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -28008,7 +28236,7 @@
           "PropertyCode": "BoxExpanded",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"; then Table 1 governs wall thickness). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"). For the expanded box D72B Table 1 gives T = 12\" for \"L1 OR L2 > 2'-10\"\" (read off the sheet image), with reinforcement from Table C on D72G. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "standard",
@@ -28032,7 +28260,7 @@
           "PropertyCode": "WallThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Wall thickness \"T\" from Table C (CIP: T=6\" for H<=8'-0\", T=11\" for 8'-0\"<H<=20'-0\", unless noted). Tabulated by the sheet for the selected type."
+          "Description": "Wall thickness \"T\" from Table C (CIP: T=6\" for H<=8'-0\", T=11\" for 8'-0\"<H<=20'-0\", unless noted). Expanded box (L1 or L2 > 2'-10\"): T = 12\" from D72B Table 1 (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "WallReinforcement",
@@ -28182,7 +28410,7 @@
           "PropertyCode": "BoxExpanded",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"; then Table 1 governs wall thickness). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Standard box or expanded box (L1 or L2 greater than 2'-10\"). D73B Table 1 gives T = 12\" for \"L1 OR L2 > 2'-10\"\" (read off the sheet image), with reinforcement from Table C on D73G. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "standard",
@@ -28213,7 +28441,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Horizontal and vertical wall bars from Table C, by height range. Tabulated by the sheet for the selected type."
+          "Description": "Horizontal and vertical wall bars from Table C, by height range. D73G Table C, G2 & G4 rows read off the sheet image (a = larger interior span; horizontal, vertical, *add): H <= 8'-0\" (T=6\" UON): a <= 38\" #4@9, #3@8, #3@8; 38\" < a <= 50\" #4@6, #3@8, #3@8; 50\" < a <= 64\" #4@5, #3@8, #3@8; 64\" < a <= 76\" #5@7 (T=8\"), #3@6, #3@6; 76\" < a <= 90\" #5@5 (T=8\"), #3@6, #3@6. 8'-0\" < H <= 20'-0\" (T=8\" UON): a <= 38\" #4@5 (T=6\"), #3@8, #3@8; 38\"-50\" #4@4 (T=6\"), #3@8, #3@8; 50\"-64\" #5@5, #3@6, #3@6; 64\"-76\" #5@4, #3@6, #5@6; 76\"-90\" #5@3, #3@6, #5@6. \"*See Detail A on Standard Plan D73F for additional vertical bars at the base.\" Tabulated by the sheet for the selected type."
         },
         {
           "Code": "GrossVolume",
@@ -28248,7 +28476,7 @@
           "PropertyCode": "SoilPressure",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Table E soil pressure below base slab, by height range. Tabulated by the sheet for the selected type."
+          "Description": "Table E soil pressure below base slab, by height range. G2 & G4 rows read off the D73G image (H <= 8'-0\" / 8'-0\" < H <= 20'-0\", ksf): a <= 38\" 2.96 / 5.79; 38\"-50\" 2.21 / 4.51; 50\"-64\" 3.19 / 4.89; 64\"-76\" 2.50 / 4.23; 76\"-90\" 2.04 / 3.56. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "CurbTypeInQuantities",
@@ -28262,7 +28490,7 @@
           "PropertyCode": "BaseSlabReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Table F base slab reinforcement, by height range (and, for G2 and G4, by the larger interior span \"a\"). Tabulated by the sheet for the selected type."
+          "Description": "Table F base slab reinforcement (T=8\" UON), by height range and, for G2 and G4, by the larger interior span \"a\". G2 & G4 rows read off the D73G image (H <= 8'-0\" / 8'-0\" < H <= 20'-0\"): a <= 38\" #4@10 (EW) / #4@6 (EW); 38\"-50\" #4@8 / #4@5; 50\"-64\" #4@6 / #4@4; 64\"-76\" #4@5 / #4@3; 76\"-90\" #4@4 / #5@3 (EW = each way). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -30794,7 +31022,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Read off the sheet image: D75A draws and dimensions only the 3'-0\" nominal ID inlet, with the Type 36R (or 36RX) grate or a cover to suit; no other size is shown. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "36",
@@ -30936,7 +31164,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Read off the sheet image: D75A draws and dimensions only the 3'-0\" nominal ID inlet, with the Type 36R (or 36RX) grate or a cover to suit; no other size is shown. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "36",
@@ -31068,7 +31296,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Read off the sheet image: D75A draws and dimensions only the 3'-0\" nominal ID inlet, with the Type 36R (or 36RX) grate or a cover to suit; no other size is shown. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "36",
@@ -31200,7 +31428,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Read off the sheet image: D75A draws and dimensions only the 3'-0\" nominal ID inlet, with the Type 36R (or 36RX) grate or a cover to suit; no other size is shown. Section D-D calls for \"36\" CSP-0.109\" THICK Min\". Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "36",
@@ -31342,7 +31570,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Read off the sheet image: D75B draws and dimensions only the 3'-0\" nominal ID inlet, with the Type 36R (or 36RX) grate or a cover to suit; no other size is shown. The base is \"Dia PIPE + 1'-4\"\". Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "36",
@@ -31465,7 +31693,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Read off the sheet image: D75B draws and dimensions only the 3'-0\" nominal ID inlet, with the Type 36R (or 36RX) grate or a cover to suit; no other size is shown. Section B-B: \"Dia=3'-6\"+/-\", opening ID+3\". Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "36",
@@ -31582,7 +31810,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal inside diameter of the inlet pipe as drawn (\"3'-0\" NOMINAL ID\"). Read off the sheet image: D75B draws and dimensions only the 3'-0\" nominal ID inlet, with the Type 36R (or 36RX) grate or a cover to suit; no other size is shown. Section B-B: \"Dia=3'-6\"+/-\", opening ID+3\". Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "36",
@@ -31720,7 +31948,7 @@
           "PropertyCode": "Weight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Grate weight as printed, the basis for miscellaneous iron and steel final pay weights. Tabulated by the sheet for the selected type."
+          "Description": "Grate weight as printed, the basis for miscellaneous iron and steel final pay weights. Read off the sheet images: grate alone (D77B detail notes) 18-10 107 LB, 18-8C 130 LB, 18-8S 145 LB, 18-9X 145 LB; pay weight tables (one grate for G4 (Type 18), G5, G6 / two grates for GT1, GT2): 18-9 249 / 498 (D77A), 18-8S 187 / 374, 18-9X 187 / 374, 18-10 149 / 298 (D77B). 18-8C has no pay weight row. D77A Note 6: \"Grate and frame weights are based on welded grates\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -31824,7 +32052,7 @@
           "PropertyCode": "Weight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Grate weight as printed, the basis for miscellaneous iron and steel final pay weights. Tabulated by the sheet for the selected type."
+          "Description": "Grate weight as printed, the basis for miscellaneous iron and steel final pay weights. Read off the sheet images: grate alone (D77B detail notes) 24-13 141 LB, 24-10C 155 LB, 24-10S 182 LB, 24-12X 192 LB. Pay weights, D77A: GDO 24-12 two grates 634; GOL-7 and GOL-10 24-12 326; GO, G1, G2, G3, G4 (Type 24) 24-9 263, 24-12 326; GT3 and GT4 24-12 two grates 652. D77B (GDO two grates / GO, GOL, G1, G2, G3, G4 (Type 24) one grate / GT3, GT4 two grates): 24-10C 391 / 202 / 404; 24-10S 456 / 229 / 458; 24-12X 473 / 239 / 478; 24-13 374 / 188 / 376. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -32150,7 +32378,7 @@
           "PropertyCode": "WallDesignation",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "The wall table the pipe is designed in, each with its f'c (WALL A 5 ksi, WALL B and X 6 ksi; AA and BB 7 ksi on D79; B, X, C, BB, CC on D79A). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "The wall table the pipe is designed in, each with its f'c as printed (read off the sheet images): D79 WALL A 6 ksi, WALL B 5 ksi, WALL X 6 ksi, WALL AA 7 ksi, WALL BB 6 ksi for 24\" to 54\" ID and 7 ksi for 60\" to 96\"; D79A WALL B 6 ksi, WALL C 5 ksi, WALL X 6 ksi, WALL BB 6 ksi for 24\" to 84\" and 7 ksi for 90\" to 120\", WALL CC 6 ksi for 24\" to 42\" and 7 ksi for 48\" to 96\". Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "A",
@@ -32224,7 +32452,7 @@
           "PropertyCode": "MaxEarthCover",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Maximum earth cover column (\"MINIMUM COVER TO 10'-0\" Max COVER\", \"20'-0\" Max COVER\", ...). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Maximum earth cover column (\"MINIMUM COVER TO 10'-0\" Max COVER\", \"20'-0\" Max COVER\", ...). Read off the D79 image: WALL A and WALL B carry 10' (Methods 1, 2, 3A; Asi, Aso, Ase), 20' (Methods 1, 2, 3A; Asi, Aso, Ase), 40' Method 3A and 40' Method 3B (Asi, Aso); WALL X carries 10' and 20' (Methods 3A, 3B; Asi, Aso, Ase) and 30' (Methods 3A, 3B; Asi, Aso); WALL AA carries 40' Method 3B only (84\" to 120\" ID); WALL BB 80' Method 3B only (24\" to 96\" ID). A dash means the size is not covered for that column (for example WALL A 20' Method 1 stops at 30\", 40' Method 3A at 42\", 40' Method 3B at 78\"). Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "10",
@@ -32274,7 +32502,7 @@
           "PropertyCode": "PipeWallThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Pipe barrel wall thickness \"t\". Tabulated by the sheet for the selected type."
+          "Description": "Pipe barrel wall thickness \"t\", fixed per ID in each wall table (read off the D79 image: WALL A 2 1/2\" at 24\" to 10\" at 120\"; WALL B 3\" to 11\"; WALL X 1 7/8\" to 8\"; WALL AA 7\" at 84\" to 11\" at 120\"; WALL BB 5 3/4\" at 24\" to 17 1/4\" at 96\"). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "InnerCageSteelArea",
@@ -32603,7 +32831,7 @@
           "PropertyCode": "DimensionB",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Tabulated DIMENSION \"B\". Tabulated by the sheet for the selected type."
+          "Description": "Tabulated DIMENSION \"B\", ft-inch. Read off the sheet image: on both typical sections \"B\" is drawn in the roof and the invert from the outside face of the exterior wall to the end of the \"a\" bars, i.e. the length the \"a\" bars run into the span. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "IBarCount",
@@ -32917,14 +33145,14 @@
           "PropertyCode": "DimensionBm",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Tabulated DIM \"Bm\". Tabulated by the sheet for the selected type."
+          "Description": "Tabulated DIM \"Bm\", ft-inch. Read off the sheet image: drawn in the roof and invert from the centerline of the RCB (the interior wall) to the end of the short \"f\" bars. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "DimensionB",
           "PropertyCode": "DimensionB",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Tabulated DIMENSION \"B\". Tabulated by the sheet for the selected type."
+          "Description": "Tabulated DIM \"B\", ft-inch. Read off the sheet image: drawn in the roof and invert from the outside face of the exterior wall to the end of the \"a\" bars. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "IBarCount",
@@ -33373,7 +33601,7 @@
       "Code": "d84-wingwall-type-a",
       "Name": "Box culvert wingwall Type A",
       "ClassType": "Class",
-      "Definition": "Box culvert wingwall Type A: straight wingwall on a spread footing, designed as B3 Type 1 retaining wall, loading Cases 1, 2 and 3.",
+      "Definition": "Box culvert wingwall Type A: straight wingwall on a spread footing, designed as B3 Type 1 retaining wall, loading Cases 1, 2 and 3. In PLAN (read off the sheet image) Type A is flared from the culvert end at the \"ANGLE OF FLARE\", length \"M\", ending at the toe of slope at Elev \"a\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -33544,7 +33772,7 @@
       "Code": "d84-wingwall-type-b",
       "Name": "Box culvert wingwall Type B",
       "ClassType": "Class",
-      "Definition": "Box culvert wingwall Type B: straight wingwall on a spread footing, B3 Type 1 design; \"For CASE 1 in Type B wall, concrete barrier can be installed on top of the headwall and wingwall as an option\" (Concrete Barrier Type 836, B11-79/B11-80).",
+      "Definition": "Box culvert wingwall Type B: straight wingwall on a spread footing, B3 Type 1 design; \"For CASE 1 in Type B wall, concrete barrier can be installed on top of the headwall and wingwall as an option\" (Concrete Barrier Type 836, B11-79/B11-80). In PLAN (read off the sheet image) Type B runs straight on along the wall line (WALL LOL) across the culvert end, with a stepped footing; the END ELEVATION shows it in length \"L\" with \"HP 3'-0\" Min\" and a slope \"1 1/2:1 OR FLATTER\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -33715,7 +33943,7 @@
       "Code": "d84-wingwall-type-c",
       "Name": "Box culvert wingwall Type C",
       "ClassType": "Class",
-      "Definition": "Box culvert wingwall Type C: wingwall of Type C, B3 Type 1 design for loading Cases 2 and 3.",
+      "Definition": "Box culvert wingwall Type C: wingwall of Type C, B3 Type 1 design (B3-1A, B3-1B, B3-1C). In PLAN (read off the sheet image) Type C is flared at the \"ANGLE OF FLARE\" for length \"M\" and turns at its end into a return of length \"N\" at Elev \"a\".",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -33751,8 +33979,12 @@
           "PropertyCode": "LoadingCase",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Design loading case: 1 level + varied live load surcharge; 2 a 2:1 slope 40'-0\" max then surcharge; 3 a 1 1/2:1 slope 5'-0\" max then surcharge. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Design loading case: 1 level + varied live load surcharge; 2 a 2:1 slope 40'-0\" max then surcharge; 3 a 1 1/2:1 slope 5'-0\" max then surcharge. D84 Note 1 sends Types A, B and C alike to B3-1A, B3-1B and B3-1C; the sheet image limits Type C to no case. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
+            {
+              "Code": "1",
+              "Value": "1"
+            },
             {
               "Code": "2",
               "Value": "2"
@@ -34195,28 +34427,28 @@
           "PropertyCode": "FrontFaceReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Front face reinforcement as printed. Tabulated by the sheet for the selected type."
+          "Description": "Front face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12, #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12 at every \"H\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "RearFaceReinforcement",
           "PropertyCode": "RearFaceReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Rear face reinforcement as printed. Tabulated by the sheet for the selected type."
+          "Description": "Rear face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12 at every \"H\"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6, #6@7, #6@6, #7@6. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "ThicknessAtCutoffWall",
           "PropertyCode": "ThicknessAtCutoffWall",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"D\" at cutoff wall. Tabulated by the sheet for the selected type."
+          "Description": "\"D\" at cutoff wall. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8\", 8 1/2\", 10\", 11 1/2\" (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "ThicknessAtCulvert",
           "PropertyCode": "ThicknessAtCulvert",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"D\" at culvert. Tabulated by the sheet for the selected type."
+          "Description": "\"D\" at culvert. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8 1/2\", 10\", 11 1/2\", 1'-1 1/2\" (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "WingwallLength",
@@ -34710,28 +34942,28 @@
           "PropertyCode": "FrontFaceReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Front face reinforcement as printed. Tabulated by the sheet for the selected type."
+          "Description": "Front face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12, #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12 at every \"H\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "RearFaceReinforcement",
           "PropertyCode": "RearFaceReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Rear face reinforcement as printed. Tabulated by the sheet for the selected type."
+          "Description": "Rear face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12 at every \"H\"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6, #6@7, #6@6, #7@6. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "ThicknessAtCutoffWall",
           "PropertyCode": "ThicknessAtCutoffWall",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"D\" at cutoff wall. Tabulated by the sheet for the selected type."
+          "Description": "\"D\" at cutoff wall. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8\", 8 1/2\", 10\", 11 1/2\" (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "ThicknessAtCulvert",
           "PropertyCode": "ThicknessAtCulvert",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"D\" at culvert. Tabulated by the sheet for the selected type."
+          "Description": "\"D\" at culvert. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8 1/2\", 10\", 11 1/2\", 1'-1 1/2\" (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "WingwallLength",
@@ -35225,28 +35457,28 @@
           "PropertyCode": "FrontFaceReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Front face reinforcement as printed. Tabulated by the sheet for the selected type."
+          "Description": "Front face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12, #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12 at every \"H\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "RearFaceReinforcement",
           "PropertyCode": "RearFaceReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Rear face reinforcement as printed. Tabulated by the sheet for the selected type."
+          "Description": "Rear face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12 at every \"H\"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6, #6@7, #6@6, #7@6. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "ThicknessAtCutoffWall",
           "PropertyCode": "ThicknessAtCutoffWall",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"D\" at cutoff wall. Tabulated by the sheet for the selected type."
+          "Description": "\"D\" at cutoff wall. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8\", 8 1/2\", 10\", 11 1/2\" (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "ThicknessAtCulvert",
           "PropertyCode": "ThicknessAtCulvert",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"D\" at culvert. Tabulated by the sheet for the selected type."
+          "Description": "\"D\" at culvert. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8 1/2\", 10\", 11 1/2\", 1'-1 1/2\" (read off the sheet image). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "WingwallLength",
@@ -36019,7 +36251,7 @@
           "PropertyCode": "LoadingCase",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Design loading case: I level ground with live load surcharge (D89A); II fill slope 1 1/2:1 or flatter, unlimited; III slope with 5'-0\" max (D89B). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Design loading case, read off the sheet images: I level ground with live load surcharge 1'-0\" min back from the wall (D89A); II a \"2:1 UNLIMITED\" fill slope; III a \"1 1/2:1 SLOPE\", 5'-0\" max, then live load surcharge 1'-0\" min back (D89B). D89B tabulates Cases II and III in one table, the same dimensions and bars with separate bearing rows. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "I",
@@ -36304,7 +36536,7 @@
           "PropertyCode": "LoadingCase",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Design loading case: I level ground with live load surcharge (D89A); II fill slope 1 1/2:1 or flatter, unlimited; III slope with 5'-0\" max (D89B). Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Design loading case, read off the sheet images: I level ground with live load surcharge 1'-0\" min back from the wall (D89A); II a \"2:1 UNLIMITED\" fill slope; III a \"1 1/2:1 SLOPE\", 5'-0\" max, then live load surcharge 1'-0\" min back (D89B). D89B tabulates Cases II and III in one table, the same dimensions and bars with separate bearing rows. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "I",
@@ -36958,7 +37190,7 @@
       "Code": "d90-headwall-type-c",
       "Name": "Pipe culvert headwall Type C",
       "ClassType": "Class",
-      "Definition": "Pipe culvert headwall, endwall and wingwalls Type C: a \"TYPE C WALL\", Retaining Wall Type 1 up to \"DESIGN \"H\" = 21'-0\" Max\" with Concrete Barrier Type 836 (B11-80) on top; details per B3-1B or B3-1C.",
+      "Definition": "Pipe culvert headwall, endwall and wingwalls Type C: the \"TYPE C WALL\" (read off the sheet image) is a wall across the end of a pipe of \"Dia=60\" OR GREATER\", dimensioned \"0.6 Dia\" on its face, with the upper part of the pipe above the wall under slope protection; Section F-F gives \"DESIGN \"H\"= 0.6 Dia + 6\"\", and Note 3 reads \"For details not shown for Type C wall, see Standard Plans B3-1B or B3-1C.\"",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -36987,14 +37219,14 @@
           "PropertyCode": "DesignHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Design \"H\" of the wall, which selects the B3-1A/1B/1C table column. Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "Design \"H\" of the wall, \"DESIGN \"H\"= 0.6 Dia + 6\"\" (Section F-F), which selects the B3-1B/1C table column. Selects or sizes the type, as the sheet tabulates against it."
         },
         {
           "Code": "LoadingCase",
           "PropertyCode": "LoadingCase",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Design loading case 1, 2 or 3 as on B3-1A/1B/1C. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Design loading case 2 or 3, as B3-1B or B3-1C: Note 3 and Section F-F (read off the sheet image) name only those two sheets for Type C. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "2",
@@ -37146,7 +37378,7 @@
           "PropertyCode": "Span",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Span, \"equal to the larger inside width dimension between the side walls\", the table column. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Span, \"equal to the larger inside width dimension between the side walls\", the table column. Read off the D91B image: the CIP JUNCTION STRUCTURE TABLE has spans 4' to 12' in 1' steps, each with 10' and 20' max earth cover columns. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "4",
@@ -37155,10 +37387,6 @@
             {
               "Code": "5",
               "Value": "5"
-            },
-            {
-              "Code": "5-6",
-              "Value": "5-6"
             },
             {
               "Code": "6",
@@ -37212,70 +37440,70 @@
           "PropertyCode": "InteriorHeight",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"Hb is equal to the largest inside height dimension between the top and bottom slabs\", tabulated against span. Tabulated by the sheet for the selected type."
+          "Description": "\"Hb is equal to the largest inside height dimension between the top and bottom slabs\", tabulated against span. Read off the D91B image: HEIGHT Hb is 5'-6\" for spans 4' and 5', and equals the span for spans 6' to 12'. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "TopSlabThickness",
           "PropertyCode": "TopSlabThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Top slab thickness ts. Tabulated by the sheet for the selected type."
+          "Description": "Top slab thickness ts. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): 8/8, 8/8, 8/9, 8/10, 8/11, 9/12, 11/13, 11/14, 12/16 in. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BottomSlabThickness",
           "PropertyCode": "BottomSlabThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Bottom slab thickness bs. Tabulated by the sheet for the selected type."
+          "Description": "Bottom slab thickness bs. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): 8/8, 8/8, 8/9, 8/10, 8/12, 10/13, 11/14, 12/15, 13/17 in. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "WallThickness",
           "PropertyCode": "WallThickness",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Wall thickness t. Tabulated by the sheet for the selected type."
+          "Description": "Wall thickness t. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): 8/8, 8/8, 8/9, 8/10, 8/12, 9/13, 12/14, 13/18, 14/20 in. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsA",
           "PropertyCode": "BarsA",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"a\" bars (slabs, top and bottom). Tabulated by the sheet for the selected type."
+          "Description": "\"a\" bars (slabs, top and bottom). (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): #4@10/#4@6, #4@6/#4@5, #4@5/#5@6, #4@5/#5@5, #5@6/#5@5, #5@5/#5@5, #5@5/#6@6, #5@5/#6@6, #6@6/#7@6. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsB",
           "PropertyCode": "BarsB",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"b\" bars (wall interior). Tabulated by the sheet for the selected type."
+          "Description": "\"b\" bars (wall interior). (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): #4@10/#4@6, #4@6/#4@6, #4@5/#4@6, #4@5/#4@5, #4@6/#4@5, #4@5/#5@5, #4@5/#5@6, #4@5/#6@6, #5@6/#5@6. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "BarsE",
           "PropertyCode": "BarsE",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"e\" bars (wall exterior). Tabulated by the sheet for the selected type."
+          "Description": "\"e\" bars (wall exterior). (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): #4@10/#4@6, #4@6/#4@5, #4@5/#4@6, #4@5/#4@5, #4@6/#4@5, #4@5/#5@5, #5@5/#6@6, #4@5/#6@6, #5@6/#5@6. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "DimensionB",
           "PropertyCode": "DimensionB",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Tabulated DIMENSION \"B\". Tabulated by the sheet for the selected type."
+          "Description": "Tabulated DIMENSION \"B\". (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): 2-4/2-4, 2-7/2-3, 2-7/2-5, 3-0/2-9, 2-11/3-3, 3-6/3-8, 4-0/4-1, 4-4/4-5, 4-10/5-0 ft-in. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SoilPressureService",
           "PropertyCode": "SoilPressureService",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Soil pressure, service. Tabulated by the sheet for the selected type."
+          "Description": "Soil pressure, service. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): 1.5/2.8, 1.5/2.8, 1.5/2.8, 1.5/2.8, 1.6/2.9, 1.6/3.0, 1.7/3.0, 1.7/3.1, 1.8/3.2 ksf. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SoilPressureStrength",
           "PropertyCode": "SoilPressureStrength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Soil pressure, strength. Tabulated by the sheet for the selected type."
+          "Description": "Soil pressure, strength. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the D91B image): 2.2/4.1, 2.2/4.1, 2.2/4.1, 2.2/4.1, 2.3/4.2, 2.3/4.3, 2.4/4.4, 2.5/4.5, 2.5/4.6 ksf. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "InletPipeDiameter",
@@ -38084,7 +38312,7 @@
           "PropertyCode": "AnchorSpacing",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"L Min\", anchor assembly spacing by diameter. Tabulated by the sheet for the selected type."
+          "Description": "Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the \"Min L\" tables on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not tabulated. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -38301,7 +38529,17 @@
           "PropertyCode": "CableDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Cable diameter, by downdrain diameter. Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: \"3/4\" dia cable shown, 1/2\" dia cable is allowable for pipe downdrain diameters of 8\" to 15\". Use 1 1/2\" dimension for 3/4\" cable and 1 1/4\" dimension for 1/2\" cable.\" Cable is \"6 x 19 - IWRC (GALVANIZED)\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3/4",
+              "Value": "3/4"
+            },
+            {
+              "Code": "1/2",
+              "Value": "1/2"
+            }
+          ]
         },
         {
           "Code": "TerminalType",
@@ -38932,7 +39170,7 @@
       "Code": "d93c-pipe-riser-with-debris-rack-cage-type-a",
       "Name": "Pipe riser with debris rack cage Type A",
       "ClassType": "Class",
-      "Definition": "\"PIPE RISER WITH DEBRIS RACK CAGE\" Type A: a slotted 48\" CMP riser (10\" slots at quarter points, 32\" row spacing) at an existing headwall and pipe (or junction box), enclosed by a debris rack cage of posts and top bars, backfilled to 5'-0\" above flowline.",
+      "Definition": "\"PIPE RISER WITH DEBRIS RACK CAGE\" Type A, \"CMP RISER And junction box\" (read off the sheet image): a slotted 48\" CMP riser (10\" slots at quarter points, 32\" row spacing, staggered) bolted with 4-5/8\" x 1'-0\" anchor bolts on a 4'-4 1/2\" bolt circle to a cast-in-place concrete junction box of 3'-6\" ID (4'-2\" outside) built against the existing headwall over the existing pipe (30\" max), enclosed by a debris rack cage.",
       "RelatedIfcEntityNamesList": [
         "IfcPipeSegment",
         "IfcPipeSegmentRIGIDSEGMENT"
@@ -39017,7 +39255,7 @@
       "Code": "d93c-pipe-riser-with-debris-rack-cage-type-b",
       "Name": "Pipe riser with debris rack cage Type B",
       "ClassType": "Class",
-      "Definition": "\"PIPE RISER WITH DEBRIS RACK CAGE\" Type B: a slotted 48\" CMP riser (10\" slots at quarter points, 32\" row spacing) at an existing headwall and pipe (or junction box), enclosed by a debris rack cage of posts and top bars, backfilled to 5'-0\" above flowline.",
+      "Definition": "\"PIPE RISER WITH DEBRIS RACK CAGE\" Type B, \"CMP RISER\" (read off the sheet image): a slotted Std 48\" CMP riser set directly against the existing headwall over the end of the existing pipe (30\" max), the pipe cut or burned and grouted, the gaps closed with braced 2\" x 8\" boards and filled with concrete, with a concrete fillet inside; no junction box. Enclosed by a debris rack cage.",
       "RelatedIfcEntityNamesList": [
         "IfcPipeSegment",
         "IfcPipeSegmentRIGIDSEGMENT"
@@ -39102,7 +39340,7 @@
       "Code": "d94a-flared-end-section-metal",
       "Name": "Metal flared end section",
       "ClassType": "Class",
-      "Definition": "\"CORRUGATED METAL AND PLASTIC PIPE CULVERTS FLARED END SECTION\" in metal: a flared skirt with 1'-0\" stub for circular pipes 12\" to 84\" and pipe-arches 28\" x 20\" to 83\" x 57\", connected by alternative connection Type I, II or III.",
+      "Definition": "\"CORRUGATED METAL AND PLASTIC PIPE CULVERTS FLARED END SECTION\" in metal: a flared skirt with 1'-0\" stub for circular pipes 12\" to 84\" and pipe-arches 21\" x 15\" to 83\" x 57\", connected by alternative connection Type I, II or III.",
       "RelatedIfcEntityNamesList": [
         "IfcPipeFitting",
         "IfcPipeFittingENTRY",
@@ -39200,7 +39438,53 @@
           "PropertyCode": "ArchSize",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Pipe-arch span x rise. Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "Pipe-arch span x rise, the PIPE-ARCHES table row (read off the sheet image). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "21\" x 15\"",
+              "Value": "21\" x 15\""
+            },
+            {
+              "Code": "24\" x 18\"",
+              "Value": "24\" x 18\""
+            },
+            {
+              "Code": "28\" x 20\"",
+              "Value": "28\" x 20\""
+            },
+            {
+              "Code": "35\" x 24\"",
+              "Value": "35\" x 24\""
+            },
+            {
+              "Code": "42\" x 29\"",
+              "Value": "42\" x 29\""
+            },
+            {
+              "Code": "49\" x 33\"",
+              "Value": "49\" x 33\""
+            },
+            {
+              "Code": "57\" x 38\"",
+              "Value": "57\" x 38\""
+            },
+            {
+              "Code": "64\" x 43\"",
+              "Value": "64\" x 43\""
+            },
+            {
+              "Code": "71\" x 47\"",
+              "Value": "71\" x 47\""
+            },
+            {
+              "Code": "77\" x 52\"",
+              "Value": "77\" x 52\""
+            },
+            {
+              "Code": "83\" x 57\"",
+              "Value": "83\" x 57\""
+            }
+          ]
         },
         {
           "Code": "ConnectionType",
@@ -39235,7 +39519,7 @@
           "PropertyCode": "EndSectionDimensions",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "A, B, H, L, W as tabulated. Tabulated by the sheet for the selected type."
+          "Description": "A, B, H, L, W as tabulated. CIRCULAR PIPES, read off the sheet image (Dia: thickness; A 1\"+/-, B max, H 1\"+/-, L 1 1/2\"+/-, W 2\"+/-): 12\": 0.064; 6\", 6\", 6\", 1-9, 2-0. 15\": 0.064; 7\", 8\", 6\", 2-2, 2-6. 18\": 0.064; 8\", 10\", 6\", 2-7, 3-0. 21\": 0.064; 9\", 1-0, 6\", 3-0, 3-6. 24\": 0.064; 10\", 1-1, 6\", 3-5, 4-0. 30\": 0.079; 1-0, 1-4, 8\", 4-3, 5-0. 36\": 0.079; 1-2, 1-7, 9\", 5-0, 6-0. 42\": 0.109; 1-4, 1-10, 11\", 5-9, 7-0. 48\": 0.109; 1-6, 2-3, 1-0, 6-6, 7-6. 54\": 0.109; 1-6, 2-6, 1-0, 7-0, 8-6. 60\": 0.109; 1-6, 2-9, 1-0, 7-3, 9-6. 66\": 0.109; 1-6, 3-0, 1-0, 7-3, 10-0. 72\": 0.109; 1-6, 3-3, 1-0, 7-3, 10-6. 78\": 0.109; 1-6, 3-6, 1-0, 7-3, 11-0. 84\": 0.109; 1-6, 3-9, 1-0, 7-3, 11-6 (ft-in). PIPE-ARCHES, read off the sheet image (span x rise: thickness; A, B, H, L, W): 21x15: 0.064; 7\", 10\", 6\", 1-11, 3-0. 24x18: 0.064; 8\", 1-0, 6\", 2-4, 3-6. 28x20: 0.064; 9\", 1-2, 6\", 2-8, 4-0. 35x24: 0.079; 10\", 1-4, 6\", 3-3, 5-0. 42x29: 0.079; 1-0, 1-6, 8\", 3-10, 6-3. 49x33: 0.109; 1-1, 1-9, 9\", 4-5, 7-1. 57x38: 0.109; 1-6, 2-2, 1-0, 5-3, 7-6. 64x43: 0.109; 1-6, 2-6, 1-0, 5-10, 8-6. 71x47: 0.109; 1-6, 2-9, 1-0, 6-5, 9-6. 77x52: 0.109; 1-6, 3-0, 1-0, 6-5, 10-6. 83x57: 0.109; 1-6, 3-3, 1-0, 6-5, 11-6. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -39394,7 +39678,7 @@
       "Code": "d94a-flared-end-section-plastic",
       "Name": "Plastic flared end section",
       "ClassType": "Class",
-      "Definition": "Plastic flared end section for plastic pipe culverts 12\" to 24\" (sizes marked *), \"Equivalent plastic FES to meet AASHTO M-294 and ASTM D-1248\", with nylon strap or threaded rod connector.",
+      "Definition": "Plastic flared end section for plastic pipe culverts, the circular sizes marked * (12\", 15\", 18\", 24\", 30\", 36\"; read off the sheet image), \"Equivalent plastic FES to meet AASHTO M-294 and ASTM D-1248 Specifications\", connected by Type A (12\" - 24\", 3/8\" nylon threaded rod) or Type B (30\" - 36\", min 1'-0\" stub plastic pipe connector, welded connection).",
       "RelatedIfcEntityNamesList": [
         "IfcPipeFitting",
         "IfcPipeFittingENTRY",
@@ -39423,7 +39707,7 @@
           "PropertyCode": "PipeDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Plastic pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Plastic pipe diameter: the CIRCULAR PIPES rows marked * on the sheet image (21\" is not marked). Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "12",
@@ -39456,7 +39740,7 @@
           "PropertyCode": "EndSectionDimensions",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "A, B, H, L, W as tabulated; \"shall conform to all dimensions shown above except for end section thickness, which may be 0.004\" thinner.\" Tabulated by the sheet for the selected type."
+          "Description": "A, B, H, L, W as tabulated; \"shall conform to all dimensions shown above except for end section thickness, which may be 0.004\" thinner.\" The starred rows of the metal table: CIRCULAR PIPES, read off the sheet image (Dia: thickness; A 1\"+/-, B max, H 1\"+/-, L 1 1/2\"+/-, W 2\"+/-): 12\": 0.064; 6\", 6\", 6\", 1-9, 2-0. 15\": 0.064; 7\", 8\", 6\", 2-2, 2-6. 18\": 0.064; 8\", 10\", 6\", 2-7, 3-0. 21\": 0.064; 9\", 1-0, 6\", 3-0, 3-6. 24\": 0.064; 10\", 1-1, 6\", 3-5, 4-0. 30\": 0.079; 1-0, 1-4, 8\", 4-3, 5-0. 36\": 0.079; 1-2, 1-7, 9\", 5-0, 6-0. 42\": 0.109; 1-4, 1-10, 11\", 5-9, 7-0. 48\": 0.109; 1-6, 2-3, 1-0, 6-6, 7-6. 54\": 0.109; 1-6, 2-6, 1-0, 7-0, 8-6. 60\": 0.109; 1-6, 2-9, 1-0, 7-3, 9-6. 66\": 0.109; 1-6, 3-0, 1-0, 7-3, 10-0. 72\": 0.109; 1-6, 3-3, 1-0, 7-3, 10-6. 78\": 0.109; 1-6, 3-6, 1-0, 7-3, 11-0. 84\": 0.109; 1-6, 3-9, 1-0, 7-3, 11-6 (ft-in). Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -40127,7 +40411,7 @@
           "PropertyCode": "ChannelWidth",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Channel width, \"Var, 1'-4\" TO 6'-7\" Max\"; \"Minimum channel width must be equal or greater than maximum channel width of grated line drain section.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+          "Description": "Channel width. Read off the RSP D98I image, Section C-C: channel \"Var 4\" TO 9\"\" wide at the grate, frame \"Var 5\" TO 12 1/4\"\", \"12 3/4\" Max\" overall; the \"Var, 1'-4\" TO 6'-7\" Max\" string is the length of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. \"Minimum channel width must be equal or greater than maximum channel width of grated line drain section.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
         },
         {
           "Code": "DischargeCapacity",
@@ -40209,7 +40493,7 @@
           "PropertyCode": "GabionSize",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Standard gabion size letter code. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Standard gabion size letter code. STANDARD GABION SIZES, read off the sheet image (length x width x height, diaphragms, CY): A 6'-0\" x 3'-0\" x 3'-0\", 1, 2.0; B 9'-0\" x 3'-0\" x 3'-0\", 2, 3.0; C 12'-0\" x 3'-0\" x 3'-0\", 3, 4.0; D 6'-0\" x 3'-0\" x 1'-6\", 1, 1.0; E 9'-0\" x 3'-0\" x 1'-6\", 2, 1.5; F 12'-0\" x 3'-0\" x 1'-6\", 3, 2.0; G 6'-0\" x 3'-0\" x 1'-0\", 1, 0.66; H 9'-0\" x 3'-0\" x 1'-0\", 2, 1.0; I 12'-0\" x 3'-0\" x 1'-0\", 3, 1.33. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "A",
@@ -40842,11 +41126,11 @@
           "PropertyCode": "ScreenLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Total screen length \"C\" from the D139A design chart. Tabulated by the sheet for the selected type.",
+          "Description": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "3--4",
-              "Value": "3--4"
+              "Code": "3-4",
+              "Value": "3-4"
             }
           ]
         },
@@ -40958,11 +41242,11 @@
           "PropertyCode": "ScreenLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Total screen length \"C\" from the D139A design chart. Tabulated by the sheet for the selected type.",
+          "Description": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "5--0",
-              "Value": "5--0"
+              "Code": "5-0",
+              "Value": "5-0"
             }
           ]
         },
@@ -41074,11 +41358,11 @@
           "PropertyCode": "ScreenLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Total screen length \"C\" from the D139A design chart. Tabulated by the sheet for the selected type.",
+          "Description": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "6--8",
-              "Value": "6--8"
+              "Code": "6-8",
+              "Value": "6-8"
             }
           ]
         },
@@ -41190,11 +41474,11 @@
           "PropertyCode": "ScreenLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Total screen length \"C\" from the D139A design chart. Tabulated by the sheet for the selected type.",
+          "Description": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "8--4",
-              "Value": "8--4"
+              "Code": "8-4",
+              "Value": "8-4"
             }
           ]
         },
@@ -41306,11 +41590,11 @@
           "PropertyCode": "ScreenLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Total screen length \"C\" from the D139A design chart. Tabulated by the sheet for the selected type.",
+          "Description": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "10--0",
-              "Value": "10--0"
+              "Code": "10-0",
+              "Value": "10-0"
             }
           ]
         },
@@ -41422,11 +41706,11 @@
           "PropertyCode": "ScreenLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Total screen length \"C\" from the D139A design chart. Tabulated by the sheet for the selected type.",
+          "Description": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "11--8",
-              "Value": "11--8"
+              "Code": "11-8",
+              "Value": "11-8"
             }
           ]
         },
@@ -41521,7 +41805,7 @@
           "PropertyCode": "WallHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws \"H\" \"4'-0\" Min, 8'-0\" Max\" and the wall table has columns 4'-0\", 6'-0\", 8'-0\" for every type; the note under Section A-A limits only the shear key, not the heights. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "4",
@@ -41582,7 +41866,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C). Tabulated by the sheet for the selected type."
+          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR WALLS (4'-0\" / 6'-0\" / 8'-0\"): a #4@18\" / #5@12\" / #5@8\"; b #4@18\" / #4@18\" / #5@16\"; c #5@14\" / #5@9\" / #5@4\"; d #5@14\" / #5@14\" / #5@12\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -41653,7 +41937,7 @@
           "PropertyCode": "WallHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws \"H\" \"4'-0\" Min, 8'-0\" Max\" and the wall table has columns 4'-0\", 6'-0\", 8'-0\" for every type; the note under Section A-A limits only the shear key, not the heights. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "4",
@@ -41714,7 +41998,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C). Tabulated by the sheet for the selected type."
+          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR WALLS (4'-0\" / 6'-0\" / 8'-0\"): a #4@18\" / #5@12\" / #5@8\"; b #4@18\" / #4@18\" / #5@16\"; c #5@14\" / #5@9\" / #5@4\"; d #5@14\" / #5@14\" / #5@12\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -41785,7 +42069,7 @@
           "PropertyCode": "WallHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws \"H\" \"4'-0\" Min, 8'-0\" Max\" and the wall table has columns 4'-0\", 6'-0\", 8'-0\" for every type; the note under Section A-A limits only the shear key, not the heights. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "4",
@@ -41846,7 +42130,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C). Tabulated by the sheet for the selected type."
+          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR WALLS (4'-0\" / 6'-0\" / 8'-0\"): a #4@18\" / #5@12\" / #5@8\"; b #4@18\" / #4@18\" / #5@16\"; c #5@14\" / #5@9\" / #5@4\"; d #5@14\" / #5@14\" / #5@12\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -41917,7 +42201,7 @@
           "PropertyCode": "WallHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws \"H\" \"4'-0\" Min, 8'-0\" Max\" and the wall table has columns 4'-0\", 6'-0\", 8'-0\" for every type; the note under Section A-A limits only the shear key, not the heights. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "4",
@@ -41978,7 +42262,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C). Tabulated by the sheet for the selected type."
+          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR WALLS (4'-0\" / 6'-0\" / 8'-0\"): a #4@18\" / #5@12\" / #5@8\"; b #4@18\" / #4@18\" / #5@16\"; c #5@14\" / #5@9\" / #5@4\"; d #5@14\" / #5@14\" / #5@12\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -42049,7 +42333,7 @@
           "PropertyCode": "WallHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws \"H\" \"4'-0\" Min, 8'-0\" Max\" and the wall table has columns 4'-0\", 6'-0\", 8'-0\" for every type; the note under Section A-A limits only the shear key, not the heights. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "4",
@@ -42110,7 +42394,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C). Tabulated by the sheet for the selected type."
+          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR WALLS (4'-0\" / 6'-0\" / 8'-0\"): a #4@18\" / #5@12\" / #5@8\"; b #4@18\" / #4@18\" / #5@16\"; c #5@14\" / #5@9\" / #5@4\"; d #5@14\" / #5@14\" / #5@12\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -42181,7 +42465,7 @@
           "PropertyCode": "WallHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Wall height \"H\", the number in parentheses of the designation (e.g. LR-1 (6'-0\")); keys the D140C wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws \"H\" \"4'-0\" Min, 8'-0\" Max\" and the wall table has columns 4'-0\", 6'-0\", 8'-0\" for every type; the note under Section A-A limits only the shear key, not the heights. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "4",
@@ -42242,7 +42526,7 @@
           "PropertyCode": "WallReinforcement",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C). Tabulated by the sheet for the selected type."
+          "Description": "\"a\" to \"d\" bars by design \"H\" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR WALLS (4'-0\" / 6'-0\" / 8'-0\"): a #4@18\" / #5@12\" / #5@8\"; b #4@18\" / #4@18\" / #5@16\"; c #5@14\" / #5@9\" / #5@4\"; d #5@14\" / #5@14\" / #5@12\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -42367,21 +42651,21 @@
           "PropertyCode": "InsideLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "High velocity inside length \"L_HV\" (14'-3 1/2\" to 39'-3 1/2\"). Tabulated by the sheet for the selected type."
+          "Description": "High velocity inside length \"L_HV\", read off the D140A LINEAR RADIAL DESIGN CHART image, column \"HIGH VELOCITY INSIDE LENGTH \"L_HV\" *\": LR-1 14'-3 3/4\", LR-2 19'-3 3/4\", LR-3 24'-3 3/4\", LR-4 29'-3 3/4\", LR-5 34'-3 3/4\", LR-6 39'-3 3/4\" (the standard \"L\" column is 11'-11\" to 36'-11\"). D140A Note 3: \"L_HV\" is shown on Standard Plan D140G, plan view. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "ScreenedPipeLength",
           "PropertyCode": "ScreenedPipeLength",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Total screened pipe length \"T_S\". Tabulated by the sheet for the selected type."
+          "Description": "Total screened pipe length \"T_S\" (D140A chart, read off the image): LR-1 5'-6\", LR-2 10'-6\", LR-3 15'-6\", LR-4 20'-6\", LR-5 25'-6\", LR-6 30'-6\". Tabulated by the sheet for the selected type."
         },
         {
           "Code": "FlowRate",
           "PropertyCode": "FlowRate",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Design flow rate, cfs. Tabulated by the sheet for the selected type."
+          "Description": "Design flow rate, cfs (D140A chart, read off the image): LR-1 3.54, LR-2 7.07, LR-3 10.96, LR-4 14.49, LR-5 18.38, LR-6 21.91. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -42693,7 +42977,13 @@
           "PropertyCode": "AnchorBoltSize",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Anchor bolt size and number as printed (Galv, 18\" long Min, with a 4\"-90° bend, 4 required). Tabulated by the sheet for the selected type."
+          "Description": "Anchor bolt size and number as printed (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "5/8\" Ø Min x 18\" Galv, 4\"-90° bend (4 required)",
+              "Value": "5/8\" Ø Min x 18\" Galv, 4\"-90° bend (4 required)"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -42790,7 +43080,13 @@
           "PropertyCode": "AnchorBoltSize",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Anchor bolt size and number as printed (Galv, 18\" long Min, with a 4\"-90° bend, 4 required). Tabulated by the sheet for the selected type."
+          "Description": "Anchor bolt size and number as printed (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "5/8\" Ø Min x 18\" Galv, 4\"-90° bend (4 required)",
+              "Value": "5/8\" Ø Min x 18\" Galv, 4\"-90° bend (4 required)"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -42887,7 +43183,13 @@
           "PropertyCode": "AnchorBoltSize",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Anchor bolt size and number as printed (Galv, 18\" long Min, with a 4\"-90° bend, 4 required). Tabulated by the sheet for the selected type."
+          "Description": "Anchor bolt size and number as printed (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "5/8\" Ø Min x 18\" Galv, 4\"-90° bend (4 required)",
+              "Value": "5/8\" Ø Min x 18\" Galv, 4\"-90° bend (4 required)"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -42984,7 +43286,13 @@
           "PropertyCode": "AnchorBoltSize",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Anchor bolt size and number as printed (Galv, 18\" long Min, with a 4\"-90° bend, 4 required). Tabulated by the sheet for the selected type."
+          "Description": "Anchor bolt size as printed (read off the sheet image); the count is not printed on ES-2G. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "5/8\" Ø (Min) x 18\" length (Min) x Galv, 4\"-90° bend",
+              "Value": "5/8\" Ø (Min) x 18\" length (Min) x Galv, 4\"-90° bend"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -43660,7 +43968,13 @@
           "PropertyCode": "AnchorBoltSize",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Anchor bolt size and number as printed. Tabulated by the sheet for the selected type."
+          "Description": "Anchor bolt size and number as printed (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "(4) 5/8\" x 1'-6\" x 4\" HS galvanized",
+              "Value": "(4) 5/8\" x 1'-6\" x 4\" HS galvanized"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -43737,7 +44051,13 @@
           "PropertyCode": "AnchorBoltSize",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Anchor bolt size and number as printed. Tabulated by the sheet for the selected type."
+          "Description": "Anchor bolt size and number as printed (read off the sheet image, Detail E). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3/8\" Ø x 1'-6\" with 1\"-90° bend, 4",
+              "Value": "3/8\" Ø x 1'-6\" with 1\"-90° bend, 4"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -47062,7 +47382,7 @@
       "Code": "es-6g-lighting-standard-type-32",
       "Name": "Lighting standard Type 32",
       "ClassType": "Class",
-      "Definition": "Lighting standard Type 32: tapered steel pole 35'-0\" high, mounting height 40'-0\", one luminaire mast arm, on a 3'-0\" diameter CIDH pile foundation 8'-0\" deep.",
+      "Definition": "Lighting standard Type 32: tapered steel pole 35'-0\" high, mounting height 40'-0\", one 30'-0\" round tapered steel luminaire mast arm (6 1/2\" Min OD at the pole end, 0.1793\" thick; a 10'-0\" tangent may be used), on a 3'-0\" diameter CIDH pile foundation 8'-0\" deep.",
       "RelatedIfcEntityNamesList": [
         "IfcElementAssembly",
         "IfcElementAssemblyMAST"
@@ -48828,7 +49148,7 @@
           "PropertyCode": "SignalMastArmLength",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Signal mast arm projected length \"E\" the pole type takes; the boxed value is used \"unless otherwise noted on plans\". Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Signal mast arm projected length \"E\" the pole type takes; the boxed value is used \"unless otherwise noted on plans\". Read off the sheet image: on ES-7C the 15'-0\", 20'-0\" cell is the 16-1-100 row only, and the 25'-0\", 30'-0\" cell spans the 18-1-100, 19-1-100 and 19A-1-100 rows. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "25'-0\"",
@@ -57608,7 +57928,7 @@
       "Code": "es-7k-flashing-beacon-with-type-9-sign",
       "Name": "Flashing beacon with Type 9 sign",
       "ClassType": "Class",
-      "Definition": "Flashing beacon standard with a Type 9 sign: 20'-0\" tapered steel pole (9 5/8\" Min OD at the base, 0.1793\" thick, max taper 0.143\"/ft) with an 18'-0\" tapered steel mast arm (7 5/8\" Min OD at the pole end, 0.1793\"), carrying the sign panel on a C4 x 7.25 and L1 1/2 x 1 1/2 x 1/4 frame and two 12\" flashing beacons MAT mounted on pipe tenons, on a 2'-6\" diameter foundation.",
+      "Definition": "Flashing beacon standard with a Type 9 sign: 20'-0\" tapered steel pole (9 3/8\" Min OD at the base, 0.1793\" thick, max taper 0.143\"/ft) with an 18'-0\" tapered steel mast arm (7 3/8\" Min OD at the pole end, 0.1793\", max taper 0.14\"/ft), carrying the sign panel on an L3 1/2 x 2 1/2 x 3/8 angle frame and two 12\" flashing beacons MAT mounted on pipe tenons, on a 2'-6\" diameter foundation.",
       "RelatedIfcEntityNamesList": [
         "IfcElementAssembly",
         "IfcElementAssemblySIGNALASSEMBLY"
@@ -57662,7 +57982,7 @@
           "PropertyCode": "FoundationDiameter",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Foundation diameter. Tabulated by the sheet for the selected type.",
+          "Description": "Foundation diameter; the foundation is 8'-6\" deep below finished grade (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "2'-6\"",
@@ -57722,7 +58042,7 @@
       "Code": "es-7k-flashing-beacon-with-type-9a-sign",
       "Name": "Flashing beacon with Type 9A sign",
       "ClassType": "Class",
-      "Definition": "Flashing beacon standard with a Type 9A sign: 20'-0\" tapered steel pole (9 5/8\" Min OD at the base, 0.1793\" thick, max taper 0.143\"/ft) with an 18'-0\" tapered steel mast arm (7 5/8\" Min OD at the pole end, 0.1793\"), carrying the sign panel on a C4 x 7.25 and L1 1/2 x 1 1/2 x 1/4 frame and two 12\" flashing beacons MAT mounted on pipe tenons, on a 2'-6\" diameter foundation.",
+      "Definition": "Flashing beacon standard with a Type 9A sign: 20'-0\" tapered steel pole (9 3/8\" Min OD at the base, 0.1793\" thick, max taper 0.143\"/ft) with an 18'-0\" tapered steel mast arm (7 3/8\" Min OD at the pole end, 0.1793\", max taper 0.14\"/ft), carrying the sign panel on a C4 x 7.25 and L1 1/2 x 1 1/2 x 1/4 frame and two 12\" flashing beacons MAT mounted on pipe tenons, on a 2'-6\" diameter foundation.",
       "RelatedIfcEntityNamesList": [
         "IfcElementAssembly",
         "IfcElementAssemblySIGNALASSEMBLY"
@@ -57776,7 +58096,7 @@
           "PropertyCode": "FoundationDiameter",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Foundation diameter. Tabulated by the sheet for the selected type.",
+          "Description": "Foundation diameter; the foundation is 8'-6\" deep below finished grade (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "2'-6\"",
@@ -57836,7 +58156,7 @@
       "Code": "es-7k-flashing-beacon-with-type-9b-sign",
       "Name": "Flashing beacon with Type 9B sign",
       "ClassType": "Class",
-      "Definition": "Flashing beacon standard with a Type 9B sign: 20'-0\" tapered steel pole (9 5/8\" Min OD at the base, 0.1793\" thick, max taper 0.143\"/ft) with an 18'-0\" tapered steel mast arm (7 5/8\" Min OD at the pole end, 0.1793\"), carrying the sign panel on a C4 x 7.25 and L1 1/2 x 1 1/2 x 1/4 frame and two 12\" flashing beacons MAT mounted on pipe tenons, on a 2'-6\" diameter foundation.",
+      "Definition": "Flashing beacon standard with a Type 9B sign: 20'-0\" tapered steel pole (9 3/8\" Min OD at the base, 0.1793\" thick, max taper 0.143\"/ft) with an 18'-0\" tapered steel mast arm (7 3/8\" Min OD at the pole end, 0.1793\", max taper 0.14\"/ft), carrying the sign panel on a C4 x 7.25 and L1 1/2 x 1 1/2 x 1/4 frame and two 12\" flashing beacons MAT mounted on pipe tenons, on a 2'-6\" diameter foundation.",
       "RelatedIfcEntityNamesList": [
         "IfcElementAssembly",
         "IfcElementAssemblySIGNALASSEMBLY"
@@ -57890,7 +58210,7 @@
           "PropertyCode": "FoundationDiameter",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Foundation diameter. Tabulated by the sheet for the selected type.",
+          "Description": "Foundation diameter; the foundation is 8'-6\" deep below finished grade (read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "2'-6\"",
@@ -59758,14 +60078,14 @@
           "PropertyCode": "SignPanelLength",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Length of sign panel, 5'-0\" to 64'-0\" in the table. Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "Length of sign panel, 5'-0\" to 64'-0\" in 1'-0\" steps in the table. Selects or sizes the type, as the sheet tabulates against it."
         },
         {
           "Code": "LuminaireCount",
           "PropertyCode": "LuminaireCount",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Number of overhead sign luminaires, by length of sign panel. Tabulated by the sheet for the selected type.",
+          "Description": "Number of overhead sign luminaires, by length of sign panel (read off the sheet image): 1 for 5'-0\" to 16'-0\", 2 for 17'-0\" to 32'-0\", 3 for 33'-0\" to 48'-0\", 4 for 49'-0\" to 64'-0\". Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "1",
@@ -59790,7 +60110,7 @@
           "PropertyCode": "LuminaireSpacing",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "\"The first number listed is the dimension from the edge of the sign panel to the center of the end-most sign luminaire. The second number listed is the dimension between centers of successive sign luminaire.\" Tabulated by the sheet for the selected type."
+          "Description": "\"The first number listed is the dimension from the edge of the sign panel to the center of the end-most sign luminaire. The second number listed is the dimension between centers of successive sign luminaire.\" Read off the sheet image row by row: every row equals L/(2n) to the end-most luminaire and L/n between luminaires, for panel length L and n luminaires (for example 5'-0\": 2'-6\"; 16'-0\": 8'-0\"; 17'-0\": 4'-3\":8'-6\"; 32'-0\": 8'-0\":16'-0\"; 33'-0\": 5'-6\":11'-0\"; 41'-0\": 6'-10\":13'-8\"; 49'-0\": 6'-1 1/2\":12'-3\"; 59'-0\": 7'-4 1/2\":14'-9\"; 64'-0\": 8'-0\":16'-0\"). The one-luminaire rows print only the edge distance. Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -64019,7 +64339,7 @@
       "Code": "h3-foliage-protector",
       "Name": "Foliage protector",
       "ClassType": "Class",
-      "Definition": "A wire mesh cylinder around a plant, with a wire mesh bottom and jute mesh cover, staked with tree stakes or rebar support stakes (Notes 1 and 2).",
+      "Definition": "A wire mesh cylinder around a plant above finished grade, with a jute mesh cover 4\"+/- deep at the top wrapped with two wraps of twine, tied with tie wire to 3 wood or rebar support stakes driven 1'-0\" Min below FG (Notes 1 and 2; read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcBuildingElementProxy"
       ],
@@ -64079,7 +64399,7 @@
       "Code": "h3-root-protector",
       "Name": "Root protector",
       "ClassType": "Class",
-      "Definition": "A wire mesh cylinder set in the planting hole around the root ball, its top above finished grade.",
+      "Definition": "A \"wire mesh cylinder with bottom\" set in the planting hole around the root ball, the top of the cylinder 3\" above finished grade (read off the sheet image).",
       "RelatedIfcEntityNamesList": [
         "IfcBuildingElementProxy"
       ],
@@ -65959,7 +66279,17 @@
           "PropertyCode": "CoverDepth",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Depth below surface to the sleeve (Note 2). Tabulated by the sheet for the selected type."
+          "Description": "Depth below the surfacing to the sleeve, dimensioned \"SEE NOTE 2\" in the section; Note 2 of RSP H8: \"12\" downstream of RCV, 18\" upstream of RCV\" (read off the sheet image; the same depths as the H9 irrigation trench notes). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "12\" downstream of RCV",
+              "Value": "12\" downstream of RCV"
+            },
+            {
+              "Code": "18\" upstream of RCV",
+              "Value": "18\" upstream of RCV"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -67055,7 +67385,7 @@
           "PropertyCode": "LongitudinalBarSize",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Table No. 1 bar size (#6 for D = 0.75' to 1.00', Tabulated by the sheet for the selected type.",
+          "Description": "Table No. 1 bar size (#6 for D = 0.75' to 1.00', #7 for D = 1.05' and 1.10'; read off the sheet image). Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
               "Code": "#6",
@@ -67598,14 +67928,48 @@
           "PropertyCode": "ReservoirWidth",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Reservoir width W, by sealant or nominal seal width (and, for preformed seals, by construction season). Tabulated by the sheet for the selected type."
+          "Description": "Reservoir width W +/-1/16\", the row key of both tables (read off the sheet image). Minimum reservoir width by construction season (table beside the preformed seal table): winter 1/4\", spring, summer and fall 3/8\"; \"Minimum reservoir width for replace joint seal = existing joint width + 1/8\".\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1/4\"",
+              "Value": "1/4\""
+            },
+            {
+              "Code": "3/8\"",
+              "Value": "3/8\""
+            },
+            {
+              "Code": "1/2\"",
+              "Value": "1/2\""
+            },
+            {
+              "Code": "5/8\"",
+              "Value": "5/8\""
+            },
+            {
+              "Code": "3/4\"",
+              "Value": "3/4\""
+            },
+            {
+              "Code": "7/8\"",
+              "Value": "7/8\""
+            },
+            {
+              "Code": "1\"",
+              "Value": "1\""
+            },
+            {
+              "Code": "1 1/8\"",
+              "Value": "1 1/8\""
+            }
+          ]
         },
         {
           "Code": "ReservoirDepth",
           "PropertyCode": "ReservoirDepth",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Reservoir depth D, by joint seal. Tabulated by the sheet for the selected type."
+          "Description": "Reservoir depth D +/-1/4\" by reservoir width W (read off the sheet image). LIQUID JOINT SEALANT DIMENSIONS, W: backer rod nominal Dia; asphalt rubber D, backer rod b; silicone D, backer rod b, recess r: 1/4\": 3/8\"; 1 3/4\", 7/8\"; 1 3/8\", 1/2\", 1/4\". 3/8\": 1/2\"; 1 7/8\", 7/8\"; 1 1/2\", 1/2\", 1/4\". 1/2\": 3/4\"; 2\", 7/8\"; 1 3/4\", 9/16\", 5/16\". 5/8\": 7/8\"; 2 1/4\", 1\"; 2\", 5/8\", 5/16\". 3/4\": 1\"; 2 3/4\", 1 1/8\"; 2 1/4\", 3/4\", 3/8\". 7/8\": 1 1/4\"; 3\", 1 1/4\"; 2 1/2\", 13/16\", 3/8\". 1\": 1 1/2\"; 3 1/4\", 1 3/8\"; 2 5/8\", 7/8\", 3/8\". 1 1/8\": 1 1/2\"; 3 1/2\", 1 1/2\"; 2 13/16\", 1\", 1/2\". PREFORMED COMPRESSION JOINT SEAL DIMENSIONS, W: nominal seal width s; D: 1/4\": 7/16\"; 1 1/4\". 3/8\": 11/16\"; 1 7/16\". 1/2\": 13/16\"; 1 11/16\". 5/8\": 1\"; 1 7/8\". 3/4\": 1 1/4\"; 2 1/8\". 7/8\": 1 5/8\"; 2 5/8\". 1\": 1 5/8\"; 2 5/8\". 1 1/8\": 2\"; 2 7/8\". Tolerances: b and r +/-1/16\". The 7/8\" and 1\" preformed rows both print s = 1 5/8\" and D = 2 5/8\". \"Larger diameter backer rods may be substituted according to manufacturer recommendations if reservoir depth is increased equivalently.\" Tabulated by the sheet for the selected type."
         },
         {
           "Code": "SpecificationSection",
@@ -67860,7 +68224,13 @@
           "PropertyCode": "SupportSlabWidth",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Support slab width, 14\" + 15\" between the 3\" ends as dimensioned. Tabulated by the sheet for the selected type."
+          "Description": "Support slab width: the 14\" and 15\" dimensions chain across the full \"SUPPORT SLAB\" width (14\" from the CRCP end to the middle bar, 15\" beyond), so 29\" overall; no total is printed. The 3\" at each end is the cover to the outer of the three #5 bars at equal space (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "29",
+              "Value": "29"
+            }
+          ]
         },
         {
           "Code": "SpecificationSection",
@@ -69404,7 +69774,7 @@
       "Code": "AnchorBoltSize",
       "Name": "Anchor bolt size",
       "DataType": "String",
-      "Definition": "Anchor bolt size and number as printed (Galv, 18\" long Min, with a 4\"-90° bend, 4 required)."
+      "Definition": "Anchor bolt size and number as printed (read off the sheet image)."
     },
     {
       "Code": "AnchorPileSpacingA",
@@ -69428,7 +69798,7 @@
       "Code": "AnchorSpacing",
       "Name": "Anchor spacing",
       "DataType": "Real",
-      "Definition": "\"L Min\", anchor assembly spacing by diameter.",
+      "Definition": "Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the \"Min L\" tables on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not tabulated.",
       "Units": [
         "ft"
       ]
@@ -69722,7 +70092,7 @@
       "Code": "BoxExpanded",
       "Name": "Box expanded",
       "DataType": "String",
-      "Definition": "Standard box or expanded box (L1 or L2 greater than 2'-10\"; then Table 1 governs wall thickness)."
+      "Definition": "Standard box or expanded box (L1 or L2 greater than 2'-10\"). For the expanded box D72B Table 1 gives T = 12\" for \"L1 OR L2 > 2'-10\"\" (read off the sheet image), with reinforcement from Table C on D72G."
     },
     {
       "Code": "BoxHeight",
@@ -69763,8 +70133,8 @@
     {
       "Code": "CableDiameter",
       "Name": "Cable diameter",
-      "DataType": "Real",
-      "Definition": "Cable diameter, by downdrain diameter.",
+      "DataType": "String",
+      "Definition": "Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: \"3/4\" dia cable shown, 1/2\" dia cable is allowable for pipe downdrain diameters of 8\" to 15\". Use 1 1/2\" dimension for 3/4\" cable and 1 1/4\" dimension for 1/2\" cable.\" Cable is \"6 x 19 - IWRC (GALVANIZED)\".",
       "Units": [
         "in"
       ]
@@ -69791,7 +70161,7 @@
       "Code": "ChannelWidth",
       "Name": "Channel width",
       "DataType": "Real",
-      "Definition": "Channel width, \"Var, 1'-4\" TO 6'-7\" Max\"; \"Minimum channel width must be equal or greater than maximum channel width of grated line drain section.\"",
+      "Definition": "Channel width. Read off the RSP D98I image, Section C-C: channel \"Var 4\" TO 9\"\" wide at the grate, frame \"Var 5\" TO 12 1/4\"\", \"12 3/4\" Max\" overall; the \"Var, 1'-4\" TO 6'-7\" Max\" string is the length of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. \"Minimum channel width must be equal or greater than maximum channel width of grated line drain section.\"",
       "Units": [
         "ft"
       ]
@@ -69965,7 +70335,7 @@
       "Code": "DelineatorType",
       "Name": "Delineator type",
       "DataType": "String",
-      "Definition": "Delineator type of Table 1, by front and back sheeting colors."
+      "Definition": "Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white front, white back (3\" x 3\" Min, Note 1); F white front, no back; G yellow front, no back; J red front, no back."
     },
     {
       "Code": "DesignCapacity",
@@ -70037,7 +70407,7 @@
       "Code": "DimensionB",
       "Name": "Dimension b",
       "DataType": "Real",
-      "Definition": "Tabulated DIMENSION \"B\".",
+      "Definition": "Tabulated DIMENSION \"B\", ft-inch. Read off the sheet image: on both typical sections \"B\" is drawn in the roof and the invert from the outside face of the exterior wall to the end of the \"a\" bars, i.e. the length the \"a\" bars run into the span.",
       "Units": [
         "ft"
       ]
@@ -70046,7 +70416,7 @@
       "Code": "DimensionBm",
       "Name": "Dimension bm",
       "DataType": "Real",
-      "Definition": "Tabulated DIM \"Bm\".",
+      "Definition": "Tabulated DIM \"Bm\", ft-inch. Read off the sheet image: drawn in the roof and invert from the centerline of the RCB (the interior wall) to the end of the short \"f\" bars.",
       "Units": [
         "ft"
       ]
@@ -70388,13 +70758,13 @@
       "Code": "FrontFaceReinforcement",
       "Name": "Front face reinforcement",
       "DataType": "String",
-      "Definition": "Front face reinforcement as printed."
+      "Definition": "Front face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12, #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12 at every \"H\"."
     },
     {
       "Code": "GabionSize",
       "Name": "Gabion size",
       "DataType": "String",
-      "Definition": "Standard gabion size letter code."
+      "Definition": "Standard gabion size letter code. STANDARD GABION SIZES, read off the sheet image (length x width x height, diaphragms, CY): A 6'-0\" x 3'-0\" x 3'-0\", 1, 2.0; B 9'-0\" x 3'-0\" x 3'-0\", 2, 3.0; C 12'-0\" x 3'-0\" x 3'-0\", 3, 4.0; D 6'-0\" x 3'-0\" x 1'-6\", 1, 1.0; E 9'-0\" x 3'-0\" x 1'-6\", 2, 1.5; F 12'-0\" x 3'-0\" x 1'-6\", 3, 2.0; G 6'-0\" x 3'-0\" x 1'-0\", 1, 0.66; H 9'-0\" x 3'-0\" x 1'-0\", 2, 1.0; I 12'-0\" x 3'-0\" x 1'-0\", 3, 1.33."
     },
     {
       "Code": "GateNominalWidth",
@@ -70617,7 +70987,7 @@
       "Code": "IndentationPeriod",
       "Name": "Indentation period",
       "DataType": "String",
-      "Definition": "Wavelength of the sinusoidal indentation.",
+      "Definition": "Wavelength of the sinusoidal indentation, a to a; the low point e is at 7\", and locations a, b, c, d, e are 1 3/4\" apart (read off the sheet image).",
       "Units": [
         "ft"
       ]
@@ -70746,7 +71116,7 @@
       "Code": "InteriorHeight",
       "Name": "Interior height",
       "DataType": "Real",
-      "Definition": "\"Hb is equal to the largest inside height dimension between the top and bottom slabs\", tabulated against span.",
+      "Definition": "\"Hb is equal to the largest inside height dimension between the top and bottom slabs\", tabulated against span. Read off the D91B image: HEIGHT Hb is 5'-6\" for spans 4' and 5', and equals the span for spans 6' to 12'.",
       "Units": [
         "ft"
       ]
@@ -70857,7 +71227,7 @@
       "Code": "LongitudinalBarSize",
       "Name": "Longitudinal bar size",
       "DataType": "String",
-      "Definition": "Table No. 1 bar size (#6 for D = 0.75' to 1.00',"
+      "Definition": "Table No. 1 bar size (#6 for D = 0.75' to 1.00', #7 for D = 1.05' and 1.10'; read off the sheet image)."
     },
     {
       "Code": "LongitudinalBarSpacing",
@@ -70902,7 +71272,7 @@
       "Code": "LuminaireCount",
       "Name": "Luminaire count",
       "DataType": "Integer",
-      "Definition": "Number of overhead sign luminaires, by length of sign panel.",
+      "Definition": "Number of overhead sign luminaires, by length of sign panel (read off the sheet image): 1 for 5'-0\" to 16'-0\", 2 for 17'-0\" to 32'-0\", 3 for 33'-0\" to 48'-0\", 4 for 49'-0\" to 64'-0\".",
       "Units": [
         "EA"
       ]
@@ -70920,7 +71290,7 @@
       "Code": "LuminaireSpacing",
       "Name": "Luminaire spacing",
       "DataType": "Real",
-      "Definition": "\"The first number listed is the dimension from the edge of the sign panel to the center of the end-most sign luminaire. The second number listed is the dimension between centers of successive sign luminaire.\"",
+      "Definition": "\"The first number listed is the dimension from the edge of the sign panel to the center of the end-most sign luminaire. The second number listed is the dimension between centers of successive sign luminaire.\" Read off the sheet image row by row: every row equals L/(2n) to the end-most luminaire and L/n between luminaires, for panel length L and n luminaires (for example 5'-0\": 2'-6\"; 16'-0\": 8'-0\"; 17'-0\": 4'-3\":8'-6\"; 32'-0\": 8'-0\":16'-0\"; 33'-0\": 5'-6\":11'-0\"; 41'-0\": 6'-10\":13'-8\"; 49'-0\": 6'-1 1/2\":12'-3\"; 59'-0\": 7'-4 1/2\":14'-9\"; 64'-0\": 8'-0\":16'-0\"). The one-luminaire rows print only the edge distance.",
       "Units": [
         "ft"
       ]
@@ -70947,7 +71317,7 @@
       "Code": "MarkingArea",
       "Name": "Marking area",
       "DataType": "Real",
-      "Definition": "\"A\" of the marking, square feet, as printed under each figure.",
+      "Definition": "\"A\" of the marking, square feet, as printed under each figure: Type I 10'-0\" 14, Type I 18'-0\" 25, Type I 24'-0\" 31, IV (L) 15, V 33, VI 42, VII (L) 27, VIII 36, bike lane arrow 3.5 (read off the sheet image).",
       "Units": [
         "SQFT"
       ]
@@ -71325,7 +71695,7 @@
       "Code": "PillarDiameter",
       "Name": "Pillar diameter",
       "DataType": "String",
-      "Definition": "Diameter of the CIDH concrete pillar.",
+      "Definition": "Diameter of the CIDH below existing ground, \"18\" Dia Min CIDH\"; the pillar above ground is 16\" Dia (read off the sheet image).",
       "Units": [
         "in"
       ]
@@ -71528,7 +71898,7 @@
       "Code": "RearFaceReinforcement",
       "Name": "Rear face reinforcement",
       "DataType": "String",
-      "Definition": "Rear face reinforcement as printed."
+      "Definition": "Rear face reinforcement as printed. Read off the sheet image, by \"H\" 8' or less to 20': 1/4:1 #4@12 at every \"H\"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6, #6@7, #6@6, #7@6."
     },
     {
       "Code": "RecessedInstallation",
@@ -71558,7 +71928,7 @@
       "Code": "ReservoirDepth",
       "Name": "Reservoir depth",
       "DataType": "Real",
-      "Definition": "Reservoir depth D, by joint seal.",
+      "Definition": "Reservoir depth D +/-1/4\" by reservoir width W (read off the sheet image). LIQUID JOINT SEALANT DIMENSIONS, W: backer rod nominal Dia; asphalt rubber D, backer rod b; silicone D, backer rod b, recess r: 1/4\": 3/8\"; 1 3/4\", 7/8\"; 1 3/8\", 1/2\", 1/4\". 3/8\": 1/2\"; 1 7/8\", 7/8\"; 1 1/2\", 1/2\", 1/4\". 1/2\": 3/4\"; 2\", 7/8\"; 1 3/4\", 9/16\", 5/16\". 5/8\": 7/8\"; 2 1/4\", 1\"; 2\", 5/8\", 5/16\". 3/4\": 1\"; 2 3/4\", 1 1/8\"; 2 1/4\", 3/4\", 3/8\". 7/8\": 1 1/4\"; 3\", 1 1/4\"; 2 1/2\", 13/16\", 3/8\". 1\": 1 1/2\"; 3 1/4\", 1 3/8\"; 2 5/8\", 7/8\", 3/8\". 1 1/8\": 1 1/2\"; 3 1/2\", 1 1/2\"; 2 13/16\", 1\", 1/2\". PREFORMED COMPRESSION JOINT SEAL DIMENSIONS, W: nominal seal width s; D: 1/4\": 7/16\"; 1 1/4\". 3/8\": 11/16\"; 1 7/16\". 1/2\": 13/16\"; 1 11/16\". 5/8\": 1\"; 1 7/8\". 3/4\": 1 1/4\"; 2 1/8\". 7/8\": 1 5/8\"; 2 5/8\". 1\": 1 5/8\"; 2 5/8\". 1 1/8\": 2\"; 2 7/8\". Tolerances: b and r +/-1/16\". The 7/8\" and 1\" preformed rows both print s = 1 5/8\" and D = 2 5/8\". \"Larger diameter backer rods may be substituted according to manufacturer recommendations if reservoir depth is increased equivalently.\"",
       "Units": [
         "in"
       ]
@@ -71566,8 +71936,8 @@
     {
       "Code": "ReservoirWidth",
       "Name": "Reservoir width",
-      "DataType": "Real",
-      "Definition": "Reservoir width W, by sealant or nominal seal width (and, for preformed seals, by construction season).",
+      "DataType": "String",
+      "Definition": "Reservoir width W +/-1/16\", the row key of both tables (read off the sheet image). Minimum reservoir width by construction season (table beside the preformed seal table): winter 1/4\", spring, summer and fall 3/8\"; \"Minimum reservoir width for replace joint seal = existing joint width + 1/8\".\"",
       "Units": [
         "in"
       ]
@@ -71584,8 +71954,8 @@
     {
       "Code": "Rise",
       "Name": "Rise",
-      "DataType": "Real",
-      "Definition": "Rise of the undercrossing, from the LAYOUT DATA table.",
+      "DataType": "String",
+      "Definition": "Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).",
       "Units": [
         "ft"
       ]
@@ -71657,7 +72027,7 @@
       "Code": "ScreenLength",
       "Name": "Screen length",
       "DataType": "String",
-      "Definition": "Total screen length \"C\" from the D139A design chart.",
+      "Definition": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39.",
       "Units": [
         "ft"
       ]
@@ -71735,7 +72105,7 @@
       "Code": "SignPanelLength",
       "Name": "Sign panel length",
       "DataType": "Real",
-      "Definition": "Length of sign panel, 5'-0\" to 64'-0\" in the table.",
+      "Definition": "Length of sign panel, 5'-0\" to 64'-0\" in 1'-0\" steps in the table.",
       "Units": [
         "ft"
       ]
@@ -71849,7 +72219,7 @@
       "Code": "SpacingS",
       "Name": "Spacing s",
       "DataType": "Real",
-      "Definition": "The value in the table's \"S\" row, as printed.",
+      "Definition": "SPACING \"S\" (read off the sheet image): the spacing marked \"S\" in the ELEVATION between the stem's vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars \"@ \"S\"\".",
       "Units": [
         "in"
       ]
@@ -71905,8 +72275,8 @@
     {
       "Code": "StripePattern",
       "Name": "Stripe pattern",
-      "DataType": "Real",
-      "Definition": "Stripe and gap lengths of a broken line as the detail dimensions them (the items name broken 6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns).",
+      "DataType": "String",
+      "Definition": "Gap and stripe lengths of a broken line, gap first as the items write them (the items name broken 6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns). Read off the sheet images: 17-7 (7'-0\" stripe, 17'-0\" gap) in Details 1, 2, 8, 9, 9A, 15, 16, 35 and 35A; 36-12 (12'-0\" stripe, 36'-0\" gap, drawn 18'-0\" + 18'-0\" where a marker sits mid-gap) in Details 5, 6, 11, 12, 12A, 18, 19, 31, 32, 34, 34A and 42; 12-3 (3'-0\" stripe, 12'-0\" gap) in Details 27C, 37 and 37B; 8-4 (4'-0\" stripe, 8'-0\" gap) in Detail 39A over the last 200'-0\" before the intersection; 6-1 (1'-0\" stripe, 6'-0\" gap) in Details 40 and 41. No detail draws 18-12.",
       "Units": [
         "ft"
       ]
@@ -71942,7 +72312,7 @@
       "Code": "SupportSlabWidth",
       "Name": "Support slab width",
       "DataType": "Real",
-      "Definition": "Support slab width, 14\" + 15\" between the 3\" ends as dimensioned.",
+      "Definition": "Support slab width: the 14\" and 15\" dimensions chain across the full \"SUPPORT SLAB\" width (14\" from the CRCP end to the middle bar, 15\" beyond), so 29\" overall; no total is printed. The 3\" at each end is the cover to the outer of the three #5 bars at equal space (read off the sheet image).",
       "Units": [
         "in"
       ]
@@ -71950,8 +72320,8 @@
     {
       "Code": "SupportSpacing",
       "Name": "Support spacing",
-      "DataType": "Real",
-      "Definition": "Spacing of conduit cradles, hangers or straps (Table A).",
+      "DataType": "String",
+      "Definition": "Spacing of conduit hangers or straps from TABLE A, 10'-0\" for every conduit size (read off the sheet image); box girder cradles \"@ 10'-0\" CENTERS\".",
       "Units": [
         "ft"
       ]
@@ -72024,7 +72394,7 @@
       "Code": "ThicknessAtCulvert",
       "Name": "Thickness at culvert",
       "DataType": "Real",
-      "Definition": "\"D\" at culvert.",
+      "Definition": "\"D\" at culvert. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8 1/2\", 10\", 11 1/2\", 1'-1 1/2\" (read off the sheet image).",
       "Units": [
         "in"
       ]
@@ -72033,7 +72403,7 @@
       "Code": "ThicknessAtCutoffWall",
       "Name": "Thickness at cutoff wall",
       "DataType": "Real",
-      "Definition": "\"D\" at cutoff wall.",
+      "Definition": "\"D\" at cutoff wall. By \"H\" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2\", 6 1/2\", 6 1/2\", 8\", 8 1/2\", 10\", 11 1/2\" (read off the sheet image).",
       "Units": [
         "in"
       ]
@@ -72150,7 +72520,7 @@
       "Code": "TriangleBase",
       "Name": "Triangle base",
       "DataType": "String",
-      "Definition": "Base of each triangle as dimensioned.",
+      "Definition": "Base of each triangle, \"2'-0\" Typ\" (read off the sheet image).",
       "Units": [
         "ft"
       ]
@@ -72159,7 +72529,7 @@
       "Code": "TriangleHeight",
       "Name": "Triangle height",
       "DataType": "String",
-      "Definition": "Height of each triangle as dimensioned.",
+      "Definition": "Height of each triangle, \"3'-0\" Typ\" (read off the sheet image).",
       "Units": [
         "ft"
       ]
@@ -72204,7 +72574,7 @@
       "Code": "WallDesignation",
       "Name": "Wall designation",
       "DataType": "String",
-      "Definition": "The wall table the pipe is designed in, each with its f'c (WALL A 5 ksi, WALL B and X 6 ksi; AA and BB 7 ksi on D79; B, X, C, BB, CC on D79A)."
+      "Definition": "The wall table the pipe is designed in, each with its f'c as printed (read off the sheet images): D79 WALL A 6 ksi, WALL B 5 ksi, WALL X 6 ksi, WALL AA 7 ksi, WALL BB 6 ksi for 24\" to 54\" ID and 7 ksi for 60\" to 96\"; D79A WALL B 6 ksi, WALL C 5 ksi, WALL X 6 ksi, WALL BB 6 ksi for 24\" to 84\" and 7 ksi for 90\" to 120\", WALL CC 6 ksi for 24\" to 42\" and 7 ksi for 48\" to 96\"."
     },
     {
       "Code": "WallHeight",
