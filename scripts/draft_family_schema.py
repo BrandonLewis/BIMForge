@@ -41,6 +41,12 @@ def _specs(family: str):
                 yield p
 
 
+def _in_tables(path: str) -> bool:
+    """A read under params.tables (the row format's, not the params'):
+    tables itself, tables.x or tables[0], not tables_pack."""
+    return path == "tables" or path.startswith(("tables.", "tables["))
+
+
 def _value(params, path):
     node = params
     for tok in path.replace("[", ".[").split("."):
@@ -83,14 +89,14 @@ def main(family: str) -> int:
             continue
         raw = spec_params(loaded, spec_alignments(loaded))
         for path in seen:
-            if path.startswith("tables"):
+            if _in_tables(path):
                 continue
             shape = _shape(path)
             types[shape].add(JSON.get(type(_value(raw, path)),
                                       type(_value(raw, path)).__name__))
             present[shape] += 1
         for path in tried - seen:
-            if not path.startswith("tables"):
+            if not _in_tables(path):
                 absent.add(_shape(path))
         print(f"# read on {spec.name}", file=sys.stderr)
     # a key is `required?` when every parent object that was read carried it

@@ -3292,8 +3292,8 @@ def main(argv=None) -> int:
                           "(caltrans/2025/d89-pipe-headwall); repeatable")
     ssc.add_argument("--family-path", action="append", default=[],
                      dest="family_paths", metavar="DIR",
-                     help="also resolve the family from the modules in DIR; "
-                          "repeatable")
+                     help="with --family: also resolve the family from the "
+                          "modules in DIR; repeatable")
     sck = sub.add_parser("spec-check", help="check a build spec against its "
                          "schema and its tables, before any build (W.14)")
     sck.add_argument("spec", help="build spec YAML")
@@ -3465,6 +3465,11 @@ def _run_spec_schema(args) -> int:
     from bimforge.author import spec_schema as ss
     if args.tables and not args.family:
         print("error: --tables needs --family", file=sys.stderr)
+        return 1
+    if args.family_paths and not args.family:
+        # the whole schema is the shipped families'; a directory family
+        # has its schema printed by name
+        print("error: --family-path needs --family", file=sys.stderr)
         return 1
     try:
         if not args.family:

@@ -96,6 +96,7 @@ SHARED_DEFS = {
         "description": "an alignment: {ref: NAME} into project.alignments, "
                        "or inline {run, pob} or {run, anchor, "
                        "run_start_station} (bimforge.author.alignment)",
+        "properties": {"ref": {"type": "string", "minLength": 1}},
         "anyOf": [
             {"required": ["ref"], "maxProperties": 1},
             {"required": ["run"],
@@ -107,6 +108,8 @@ SHARED_DEFS = {
         "type": "object",
         "description": "a vertical profile: {ref: NAME} into "
                        "project.alignments, or inline {curves: [...]}",
+        "properties": {"ref": {"type": "string", "minLength": 1},
+                       "curves": {"type": "array"}},
         "anyOf": [{"required": ["ref"], "maxProperties": 1},
                   {"required": ["curves"]}]},
 }
@@ -632,7 +635,9 @@ def check_spec(path, family_paths=()) -> list[Problem]:
     clean) the second pass: the spec as load_spec resolves it, its
     alignment refs, and each selector against the tables it resolves."""
     path = Path(path)
-    doc = yaml.safe_load(path.read_text("utf-8")) or {}
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    if doc is None:
+        doc = {}        # an empty file: every required key is missing
     problems = _static(doc, family_paths)
     if failing(problems):
         return problems
@@ -1189,6 +1194,11 @@ def declared(schema: dict, read_path: str) -> bool:
     `headwalls[0].openings[1].dia_ft`) is one the schema declares. An
     object with no `additionalProperties: false` declares everything
     under it."""
+    def shaped(b):
+        # a branch that spells out properties or items, its $ref followed
+        b = _resolve(b, schema)
+        return isinstance(b, dict) and ("properties" in b or "items" in b)
+
     def walk(node, tokens):
         node = _resolve(node, schema)
         if node is False:
@@ -1197,14 +1207,14 @@ def declared(schema: dict, read_path: str) -> bool:
             return True
         if node is True or node == {}:
             return True
-        for key in ("anyOf", "oneOf", "allOf"):
-            if any(walk(b, tokens) for b in node.get(key, [])
-                   if isinstance(b, dict)
-                   and ("properties" in b or "items" in b)):
-                return True
-        if any(walk(node[k], tokens) for k in ("if", "then", "else")
-               if isinstance(node.get(k), dict)
-               and ("properties" in node[k] or "items" in node[k])):
+        types = node.get("type")
+        types = [types] if isinstance(types, str) else types
+        if isinstance(types, list) and not {"object", "array"} & set(types):
+            return False        # a scalar has nothing under it
+        branches = [b for key in ("anyOf", "oneOf", "allOf")
+                    for b in node.get(key, [])]
+        branches += [node[k] for k in ("if", "then", "else") if k in node]
+        if any(walk(b, tokens) for b in branches if shaped(b)):
             return True
         tok, rest = tokens[0], tokens[1:]
         if tok.startswith("["):

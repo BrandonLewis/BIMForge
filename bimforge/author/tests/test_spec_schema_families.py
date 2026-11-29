@@ -24,6 +24,18 @@ SPECS = sorted([*EXAMPLES.glob("*.spec.yaml"),
 PENDING = {"bridge-standard", "road-corridor"}
 
 
+def _in_tables(path: str) -> bool:
+    """Whether a params read is under params.tables (the row format's,
+    not the params schema's): tables itself, tables.x or tables[0]."""
+    return path == "tables" or path.startswith(("tables.", "tables["))
+
+
+def test_only_a_read_under_tables_is_the_tables():
+    assert _in_tables("tables") and _in_tables("tables.d90")
+    assert _in_tables("tables[0]")
+    assert not _in_tables("tables_pack") and not _in_tables("tablesx.a")
+
+
 def _family(path: Path) -> str:
     return yaml.safe_load(path.read_text("utf-8"))["family"]
 
@@ -86,7 +98,7 @@ def test_every_parameter_a_family_reads_is_declared(spec, monkeypatch,
     schema = ss.family_schema(name)
     assert schema, f"{name} declares no schema"
     undeclared = sorted(p for p in _reads(staged / spec.name, monkeypatch)
-                        if not p.startswith("tables")
+                        if not _in_tables(p)
                         and not ss.declared(schema, p))
     assert not undeclared, (f"{name} reads parameters its schema does not "
                             f"declare: {undeclared}")

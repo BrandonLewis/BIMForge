@@ -1628,3 +1628,144 @@ def test_a_barrier_profile_curve_has_every_key_profile_reads(family):
     for station in (-10.0, 50.0, 150.0, 400.0):
         Profile(two).elev(station)
     assert reads == set(curve)
+
+
+# --- the review's smaller items (W.14) -----------------------------------
+
+@pytest.mark.parametrize("text", ["[]\n", "false\n", "0\n"])
+def test_a_spec_that_is_not_a_mapping_is_named_as_one(tmp_path, text):
+    path = tmp_path / "x.spec.yaml"
+    path.write_text(text, "utf-8")
+    probs = ss.check_spec(path)
+    assert [p.path for p in probs] == ["(spec)"], probs
+    assert "is not of type 'object'" in probs[0].message
+
+
+def test_an_empty_spec_is_the_empty_mapping(tmp_path):
+    path = tmp_path / "x.spec.yaml"
+    path.write_text("", "utf-8")
+    assert all("is a required property" in p.message
+               for p in ss.check_spec(path))
+
+
+def test_declared_resolves_a_ref_before_it_reads_a_branch():
+    sch = {"$defs": {"closed": {"type": "object",
+                                "additionalProperties": False,
+                                "properties": {"a": {"type": "number"}}}},
+           "type": "object", "additionalProperties": False,
+           "properties": {"x": {"type": "object",
+                                "additionalProperties": False,
+                                "anyOf": [{"$ref": "#/$defs/closed"}]}}}
+    # x is closed, and declares a only through its referenced branch
+    assert ss.declared(sch, "x.a")
+    assert not ss.declared(sch, "x.b")
+
+
+def test_declared_walks_if_then_else():
+    sch = {"type": "object", "additionalProperties": False,
+           "properties": {"x": {
+               "type": "object", "additionalProperties": False,
+               "if": {"required": ["k"]},
+               "then": {"$ref": "#/$defs/t"},
+               "else": {"properties": {"e": {}},
+                        "additionalProperties": False}}},
+           "$defs": {"t": {"properties": {"t": {}},
+                           "additionalProperties": False}}}
+    assert ss.declared(sch, "x.t") and ss.declared(sch, "x.e")
+    assert not ss.declared(sch, "x.z")
+
+
+def test_declared_does_not_open_a_scalar():
+    sch = {"type": "object", "additionalProperties": False,
+           "properties": {"count": {"type": "integer"},
+                          "either": {"type": ["number", "null"]},
+                          "any": {}}}
+    assert ss.declared(sch, "count")
+    assert not ss.declared(sch, "count.anything")
+    assert not ss.declared(sch, "either[0]")
+    assert ss.declared(sch, "any.anything")
+
+
+def test_the_shared_alignment_and_profile_refs_are_names():
+    from jsonschema import Draft202012Validator
+    for name in ("alignment", "profile"):
+        v = Draft202012Validator(dict(ss.SHARED_DEFS[name],
+                                      **{"$defs": ss.SHARED_DEFS}))
+        assert v.is_valid({"ref": "P"}), name
+        assert not v.is_valid({"ref": ""}), name
+        assert not v.is_valid({"ref": 3}), name
+    v = Draft202012Validator(ss.SHARED_DEFS["profile"])
+    assert v.is_valid({"curves": []})
+    assert not v.is_valid({"curves": {"a": 1}})
+
+
+def _shipped_schema(name: str) -> dict:
+    path = Path(str(files("bimforge.author.families") / "schemas")) / (
+        f"{name}.yaml")
+    return yaml.safe_load(path.read_text("utf-8"))
+
+
+def test_the_b3_type_1_rows_are_written_alike_in_both_schemas():
+    std = _shipped_schema("standard-plan")["tables"]["properties"]
+    chw = _shipped_schema("culvert-headwall")["tables"]["properties"]
+    assert std["type_1_case_1"] == chw["type_1_case_1"]
+
+
+def _v(family, section="params"):
+    return ss._validator_class()(
+        ss._standalone(_shipped_schema(family)[section]))
+
+
+def test_an_opening_without_a_shape_meets_no_branch():
+    item = _shipped_schema("pipe-headwall")["params"]["properties"][
+        "headwalls"]["items"]["properties"]["openings"]["items"]
+    v = ss._validator_class()(item)
+    errs = [e.message for e in v.iter_errors({"center_ft": 1.0})]
+    assert errs == ["'shape' is a required property"], errs
+    assert v.is_valid({"shape": "circular", "center_ft": 1.0, "dia_ft": 2.0,
+                       "center_z_ft": None})
+
+
+def test_a_pipe_supports_row_without_its_key_meets_no_branch():
+    params = _shipped_schema("pipe-supports")["params"]["properties"]
+    v = ss._validator_class()(params["assumptions"]["items"])
+    assert [e.message for e in v.iter_errors(
+        {"value": 1, "reason": "r"})] == ["'key' is a required property"]
+    v = ss._validator_class()(params["quantities"]["items"])
+    assert [e.message for e in v.iter_errors({"qty": 1})] == [
+        "'unit' is a required property"]
+
+
+def test_a_spillway_cutoff_has_a_depth():
+    slab = _shipped_schema("spillway")["params"]
+    node = slab
+    for k in ("principal", "slab", "cutoffs"):
+        node = node["properties"][k]
+    depth = node["items"]["properties"]["depth_ft"]
+    assert depth["exclusiveMinimum"] == 0
+
+
+def test_the_d90_haunch_bars_may_be_null_or_empty():
+    tables = _shipped_schema("culvert-headwall")["tables"]
+    path = [p for p in _paths_to(tables, "haunch")]
+    assert path, "no haunch in culvert-headwall's tables"
+    haunch = path[0]
+    v = ss._validator_class()(haunch)
+    for ok in (None, {}, {"cont": None, "dowels": None},
+               {"cont": {}, "dowels": {}},
+               {"cont": {"size": 5, "count": 2},
+                "dowels": {"size": 4, "spacing_in": 12}}):
+        assert v.is_valid(ok), ok
+    assert not v.is_valid({"dowels": {"size": 4}})
+    assert not v.is_valid({"cont": {"size": 5}})
+
+
+def _paths_to(node, key):
+    if isinstance(node, dict):
+        if key in node.get("properties", {}):
+            yield node["properties"][key]
+        for v in node.values():
+            yield from _paths_to(v, key)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _paths_to(v, key)

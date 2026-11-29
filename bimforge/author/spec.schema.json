@@ -28,6 +28,12 @@
         }
       ],
       "description": "an alignment: {ref: NAME} into project.alignments, or inline {run, pob} or {run, anchor, run_start_station} (bimforge.author.alignment)",
+      "properties": {
+        "ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "doc": {
@@ -2682,7 +2688,10 @@
                           "shape": {
                             "const": "circular"
                           }
-                        }
+                        },
+                        "required": [
+                          "shape"
+                        ]
                       },
                       "then": {
                         "required": [
@@ -2696,7 +2705,10 @@
                           "shape": {
                             "const": "cmp_arch"
                           }
-                        }
+                        },
+                        "required": [
+                          "shape"
+                        ]
                       },
                       "then": {
                         "required": [
@@ -2712,7 +2724,10 @@
                       "type": "number"
                     },
                     "center_z_ft": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "dia_ft": {
                       "exclusiveMinimum": 0,
@@ -2881,7 +2896,10 @@
                     "key": {
                       "const": "saddle_wrap_deg"
                     }
-                  }
+                  },
+                  "required": [
+                    "key"
+                  ]
                 },
                 "then": {
                   "properties": {
@@ -2897,7 +2915,10 @@
                     "key": {
                       "const": "stiffener_half_width_in"
                     }
-                  }
+                  },
+                  "required": [
+                    "key"
+                  ]
                 },
                 "then": {
                   "properties": {
@@ -3008,7 +3029,10 @@
                 "unit": {
                   "const": "LBS"
                 }
-              }
+              },
+              "required": [
+                "unit"
+              ]
             },
             "properties": {
               "item": {
@@ -4173,6 +4197,7 @@
                     "properties": {
                       "depth_ft": {
                         "description": "bottom of the cutoff below the top of slab, ft",
+                        "exclusiveMinimum": 0,
                         "type": "number"
                       },
                       "edge": {
@@ -4645,6 +4670,15 @@
         }
       ],
       "description": "a vertical profile: {ref: NAME} into project.alignments, or inline {curves: [...]}",
+      "properties": {
+        "curves": {
+          "type": "array"
+        },
+        "ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "spatial_part": {

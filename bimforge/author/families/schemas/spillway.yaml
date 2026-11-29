@@ -174,7 +174,9 @@ params:
                 properties:
                   # compared exactly: the build refuses any other value
                   edge: {enum: [inlet, outlet]}
-                  depth_ft: {type: number,
+                  # exception 2: zero or a negative depth is physically
+                  # impossible (the build accepts it)
+                  depth_ft: {type: number, exclusiveMinimum: 0,
                              description: "bottom of the cutoff below the
                                top of slab, ft"}
         chute_wall:

@@ -1,6 +1,7 @@
 """est-bim spec-schema and spec-check (W.14)."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 from importlib.resources import files
@@ -9,9 +10,13 @@ from pathlib import Path
 import pytest
 import yaml
 
-pytest.importorskip("jsonschema")
+from bimforge.bim.cli import main
 
-from bimforge.bim.cli import main  # noqa: E402
+#: spec-check validates with jsonschema; spec-schema, and a spec-check that
+#: fails before it validates, do not need it
+needs_jsonschema = pytest.mark.skipif(
+    importlib.util.find_spec("jsonschema") is None,
+    reason="jsonschema is not installed (bimforge[schema])")
 
 EXAMPLES = Path(str(files("bimforge.author") / "examples"))
 
@@ -59,6 +64,7 @@ def test_spec_schema_with_a_bad_pack(capsys):
     assert capsys.readouterr().err.startswith("error:")
 
 
+@needs_jsonschema
 def test_spec_check_clean_and_with_problems(tmp_path, capsys):
     shutil.copy(EXAMPLES / "demo-box.paycodes.yaml", tmp_path)
     doc = yaml.safe_load((EXAMPLES / "demo-box.spec.yaml")
@@ -76,6 +82,7 @@ def test_spec_check_clean_and_with_problems(tmp_path, capsys):
     assert f"{bad}: 1 problem(s)" in out
 
 
+@needs_jsonschema
 def test_spec_check_a_notice_only_spec_is_clean(capsys):
     # bridge-standard declares no schema yet: a notice, not a failure
     spec = EXAMPLES / "bridge-standard.spec.yaml"
@@ -123,6 +130,7 @@ def test_spec_check_a_family_that_cannot_load(monkeypatch, capsys, exc):
             == "error: a family module failed\n")
 
 
+@needs_jsonschema
 def test_spec_check_with_two_families_of_one_name(tmp_path, capsys):
     shutil.copy(EXAMPLES / "demo-box.paycodes.yaml", tmp_path)
     spec = tmp_path / "demo-box.spec.yaml"
@@ -138,3 +146,8 @@ def test_spec_check_with_two_families_of_one_name(tmp_path, capsys):
     assert main(["spec-check", str(spec), "--family-path", str(fams)]) == 1
     err = capsys.readouterr().err
     assert err.startswith("error:") and "declared in both" in err
+
+
+def test_spec_schema_family_path_needs_a_family(tmp_path, capsys):
+    assert main(["spec-schema", "--family-path", str(tmp_path)]) == 1
+    assert "--family-path needs --family" in capsys.readouterr().err

@@ -94,6 +94,8 @@ jobs:
           PY
           /tmp/smoke/bin/est-bim --help >/dev/null
           /tmp/smoke/bin/est-sheets --help >/dev/null
+          # the family schemas (families/schemas/*.yaml) are in the wheel
+          /tmp/smoke/bin/est-bim spec-schema --family demo-box >/dev/null
           echo "CLIs ok"
 
   bsi-rules:

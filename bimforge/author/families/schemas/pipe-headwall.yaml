@@ -53,11 +53,16 @@ params:
                 span_ft: {type: number, exclusiveMinimum: 0}
                 rise_ft: {type: number, exclusiveMinimum: 0}
                 invert_z_ft: {type: number}
-                center_z_ft: {type: number}
+                # _opening_ring takes a null centre as none given
+                center_z_ft: {type: [number, "null"]}
+              # each if requires shape, so an opening without one (which
+              # required reports) meets no branch
               allOf:
-                - if: {properties: {shape: {const: circular}}}
+                - if: {required: [shape],
+                       properties: {shape: {const: circular}}}
                   then: {required: [dia_ft]}
-                - if: {properties: {shape: {const: cmp_arch}}}
+                - if: {required: [shape],
+                       properties: {shape: {const: cmp_arch}}}
                   then: {required: [span_ft, rise_ft]}
 # Every row of the merged tables is held to this format, not only the rows
 # a spec's headwalls pick: a partial row is a latent error for the next

@@ -319,10 +319,12 @@ params:
         allOf:
           # gate_checks: "the two collar halves wrap {2 x value} deg; two
           # halves at the springline must close 360"
-          - if: {properties: {key: {const: saddle_wrap_deg}}}
+          - if: {required: [key],
+                 properties: {key: {const: saddle_wrap_deg}}}
             then: {properties: {value: {const: 180}}}
           # gate_checks: "stiffener half-width is not positive"
-          - if: {properties: {key: {const: stiffener_half_width_in}}}
+          - if: {required: [key],
+                 properties: {key: {const: stiffener_half_width_in}}}
             then: {properties: {value: {exclusiveMinimum: 0}}}
         properties:
           key: {type: string, minLength: 1}
@@ -341,7 +343,7 @@ params:
         required: [unit, qty]
         additionalProperties: false
         # an LBS row is rebar when its item names rebar, else plate steel
-        if: {properties: {unit: {const: LBS}}}
+        if: {required: [unit], properties: {unit: {const: LBS}}}
         then: {required: [item]}
         properties:
           # compared exactly; exception 2, any other unit is never checked
