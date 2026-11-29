@@ -35,7 +35,7 @@ from bimforge.author.gate import alignment_issues  # noqa: E402
 
 from bimforge.bim.tests._conformance import (  # noqa: E402
     CONFORMANCE_SPECS, EXAMPLES, SCHEMAS, VARIANTS, X3,
-    _schemas_of)
+    schemas_of)
 
 
 def test_no_conformance_spec_shadows_an_example():
@@ -85,9 +85,9 @@ def test_a_spec_names_the_schemas_it_is_built_on(tmp_path):
                                                "utf-8")
     spec = tmp_path / "demo-box.spec.yaml"
     doc = yaml.safe_load(spec.read_text("utf-8"))
-    assert _schemas_of(doc, "demo-box") == SCHEMAS
+    assert schemas_of(doc, "demo-box") == SCHEMAS
     doc["conformance"] = {"schemas": [X3]}
-    assert _schemas_of(doc, "demo-box") == (X3,)
+    assert schemas_of(doc, "demo-box") == (X3,)
     spec.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
     assert build_from_spec(str(spec), check_only=True) == 0
 
@@ -99,7 +99,7 @@ def test_a_spec_names_the_schemas_it_is_built_on(tmp_path):
 def test_a_spec_naming_no_schema_the_suite_builds_is_refused(schemas, match):
     with pytest.raises(ValueError,
                        match=f"demo-box: conformance.schemas {match}"):
-        _schemas_of({"conformance": {"schemas": schemas}}, "demo-box")
+        schemas_of({"conformance": {"schemas": schemas}}, "demo-box")
 
 
 def _clean(f, name):

@@ -23,7 +23,7 @@ X3, IFC4 = "IFC4X3_ADD2", "IFC4"
 SCHEMAS = (X3, IFC4)
 
 
-def _schemas_of(doc: dict, name: str) -> tuple:
+def schemas_of(doc: dict, name: str) -> tuple:
     """The schemas spec `name` is built on: its `conformance: schemas:`
     (read by this suite only; load_spec ignores the key), else every one.
     A list that names nothing, or a schema the suite does not build, is the
@@ -54,14 +54,15 @@ def build_all(tmp_path_factory) -> dict:
         tmp = tmp_path_factory.mktemp(f"conformance-{schema}")
         for entry in (files("bimforge.author") / "examples").iterdir():
             if entry.name.endswith(".yaml"):
-                (tmp / entry.name).write_text(entry.read_text("utf-8"), "utf-8")
+                (tmp / entry.name).write_text(entry.read_text("utf-8"),
+                                              "utf-8")
         for entry in CONFORMANCE_SPECS.iterdir():
             if entry.is_file():
                 (tmp / entry.name).write_bytes(entry.read_bytes())
         for name in EXAMPLES + VARIANTS:
             spec = tmp / f"{name}.spec.yaml"
             doc = yaml.safe_load(spec.read_text("utf-8"))
-            if schema not in _schemas_of(doc, name):
+            if schema not in schemas_of(doc, name):
                 continue
             if doc.get("terrain") and no_terrain:
                 out[name, schema] = (f"{name}: its terrain: block needs "
