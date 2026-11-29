@@ -276,6 +276,16 @@ ConnectionType:
   definition: >-
     Alternative connection for pipe to metal flared end section: circular 12"-24" Type I or III, 30"-84"
     Type II or III; pipe-arches 21"x15" thru 57"x38" Type II or III, 64"x43" thru 83"x57" Type III.
+ControllerCount:
+  name: Controller count
+  datatype: Integer
+  units: [EA]
+  definition: '"See project plans for location and number of irrigation controllers for each cabinet."'
+CoverDepth:
+  name: Cover depth
+  datatype: String
+  units: [in]
+  definition: Depth below surface to the conduit (Note 1).
 CrosswalkPattern:
   name: Crosswalk pattern
   datatype: String
@@ -1175,6 +1185,15 @@ PostWeightPerLength:
   datatype: Real
   units: [LB/LF]
   definition: Weight of the post per foot, Group 1A and Group 1C pipe.
+ProductType:
+  name: Product type
+  datatype: String
+  definition: RECP product, by the pay item the project uses.
+ProtectorSize:
+  name: Protector size
+  datatype: String
+  units: [ft]
+  definition: Plan size of the PCC protector.
 PullPostInterval:
   name: Pull post interval
   datatype: Real
@@ -1245,6 +1264,11 @@ RoadwayPavement:
   name: Roadway pavement
   datatype: String
   definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+RowSpacing:
+  name: Row spacing
+  datatype: Real
+  units: [ft]
+  definition: Spacing of rows down the slope, shown on the project plans.
 RumbleStripLocation:
   name: Rumble strip location
   datatype: String
@@ -1376,6 +1400,10 @@ Span:
   datatype: String
   units: [ft]
   definition: Clear span, as the sheet's table keys it.
+SprinklerType:
+  name: Sprinkler type
+  datatype: String
+  definition: '"See Project Plans for type and quantity of sprinklers."'
 StandardUse:
   name: Standard use
   datatype: String
@@ -1438,6 +1466,10 @@ TerminalType:
   name: Terminal type
   datatype: String
   definition: Cable anchor terminal.
+TerrainCase:
+  name: Terrain case
+  datatype: String
+  definition: Section the basin is drawn for.
 Thickness:
   name: Thickness
   datatype: String

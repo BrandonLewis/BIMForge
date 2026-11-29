@@ -11268,6 +11268,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11315,6 +11333,24 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
         }
       ]
     },
@@ -11364,6 +11400,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11411,6 +11465,24 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
         }
       ]
     },
@@ -11460,6 +11532,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11507,6 +11597,24 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
         }
       ]
     },
@@ -11556,6 +11664,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11603,6 +11729,24 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
         }
       ]
     },
@@ -11652,6 +11796,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11700,6 +11862,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11747,6 +11927,24 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
         }
       ]
     },
@@ -11892,6 +12090,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11940,6 +12156,24 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
+        }
       ]
     },
     {
@@ -11987,6 +12221,24 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-plant-basin-type-iii"
         }
       ]
     },
@@ -12420,6 +12672,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h3-foliage-protector"
+        }
       ]
     },
     {
@@ -12467,6 +12725,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h3-root-protector"
         }
       ]
     },
@@ -12948,6 +13212,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
+        }
       ]
     },
     {
@@ -12995,6 +13265,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
         }
       ]
     },
@@ -13044,6 +13320,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
+        }
       ]
     },
     {
@@ -13091,6 +13373,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
         }
       ]
     },
@@ -13140,6 +13428,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
+        }
       ]
     },
     {
@@ -13187,6 +13481,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
         }
       ]
     },
@@ -13236,6 +13536,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
+        }
       ]
     },
     {
@@ -13283,6 +13589,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
         }
       ]
     },
@@ -13332,6 +13644,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
+        }
       ]
     },
     {
@@ -13379,6 +13697,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-remote-control-valve"
         }
       ]
     },
@@ -13428,6 +13752,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-wye-strainer-assembly"
+        }
       ]
     },
     {
@@ -13475,6 +13805,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-wye-strainer-assembly"
         }
       ]
     },
@@ -13524,6 +13860,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-wye-strainer-assembly"
+        }
       ]
     },
     {
@@ -13571,6 +13913,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-wye-strainer-assembly"
         }
       ]
     },
@@ -13620,6 +13968,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-wye-strainer-assembly"
+        }
       ]
     },
     {
@@ -13668,6 +14022,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-wye-strainer-assembly"
+        }
       ]
     },
     {
@@ -13715,6 +14075,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-wye-strainer-assembly"
         }
       ]
     },
@@ -16013,6 +16379,10 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/es-3h-irrigation-controller-enclosure-cabinet"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h10-irrigation-controller-enclosure-cabinet"
         }
       ]
     },
@@ -16110,6 +16480,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
+        }
       ]
     },
     {
@@ -16157,6 +16533,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
         }
       ]
     },
@@ -16206,6 +16588,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
+        }
       ]
     },
     {
@@ -16253,6 +16641,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
         }
       ]
     },
@@ -16302,6 +16696,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
+        }
       ]
     },
     {
@@ -16349,6 +16749,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
         }
       ]
     },
@@ -16398,6 +16804,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
+        }
       ]
     },
     {
@@ -16445,6 +16857,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
         }
       ]
     },
@@ -16494,6 +16912,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-enclosure"
+        }
       ]
     },
     {
@@ -16541,6 +16965,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-blanket"
         }
       ]
     },
@@ -16590,6 +17020,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-flow-sensor"
+        }
       ]
     },
     {
@@ -16637,6 +17073,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-garden-valve-assembly"
         }
       ]
     },
@@ -16686,6 +17128,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-tree-well-sprinkler-assembly"
+        }
       ]
     },
     {
@@ -16733,6 +17181,40 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-iii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-iv"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-v"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-iii"
         }
       ]
     },
@@ -16782,6 +17264,20 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-iii"
+        }
       ]
     },
     {
@@ -16829,6 +17325,40 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-iii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-iv"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h4-riser-sprinkler-assembly-type-v"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-iii"
         }
       ]
     },
@@ -16878,6 +17408,20 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-i"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-ii"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h5-swing-joint-type-iii"
+        }
       ]
     },
     {
@@ -16926,6 +17470,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h6-drip-valve-assembly"
+        }
       ]
     },
     {
@@ -16973,6 +17523,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-cam-coupler-assembly"
         }
       ]
     },
@@ -18750,6 +19306,12 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-quick-coupling-valve"
+        }
       ]
     },
     {
@@ -18797,6 +19359,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-check-valve"
         }
       ]
     },
@@ -19086,6 +19654,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19133,6 +19707,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). A final pay item: paid on the Bid Item List quantity (section 9-1.02C). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-pvc-pipe-conduit-sleeve"
         }
       ]
     },
@@ -19182,6 +19762,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19229,6 +19815,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19278,6 +19870,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19325,6 +19923,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19374,6 +19978,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19421,6 +20031,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19470,6 +20086,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19517,6 +20139,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19566,6 +20194,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19613,6 +20247,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19662,6 +20302,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19709,6 +20355,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19758,6 +20410,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19805,6 +20463,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19854,6 +20518,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19901,6 +20571,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -19950,6 +20626,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -19998,6 +20680,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
+        }
       ]
     },
     {
@@ -20045,6 +20733,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 20-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h8-irrigation-conduit"
         }
       ]
     },
@@ -20627,6 +21321,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h52-rolled-erosion-control-product"
+        }
       ]
     },
     {
@@ -20667,6 +21367,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h52-rolled-erosion-control-product"
         }
       ]
     },
@@ -20709,6 +21415,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h52-rolled-erosion-control-product"
+        }
       ]
     },
     {
@@ -20749,6 +21461,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h52-rolled-erosion-control-product"
         }
       ]
     },
@@ -20832,6 +21550,16 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h51-fiber-roll-type-1"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h51-fiber-roll-type-2"
+        }
       ]
     },
     {
@@ -20872,6 +21600,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h51-compost-sock-type-1"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h51-compost-sock-type-2"
         }
       ]
     },
