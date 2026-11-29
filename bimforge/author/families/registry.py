@@ -214,6 +214,22 @@ def _merge_tables(into: dict, more: dict) -> None:
             into[key] = value
 
 
+def _refuse_bool_keys(spec_name: str, node, where: str) -> None:
+    """YAML 1.1 reads a bare on/off/yes/no mapping key as True/False, so a
+    run written `on:` silently loses its key; refuse one anywhere below."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if isinstance(key, bool):
+                raise ValueError(
+                    f"{spec_name}: {where}.{str(key).lower()}: key read as "
+                    f"true/false by YAML 1.1 (a bare on/off/yes/no); quote "
+                    f"it, e.g. \"on\":")
+            _refuse_bool_keys(spec_name, value, f"{where}.{key}")
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            _refuse_bool_keys(spec_name, value, f"{where}[{i}]")
+
+
 def load_spec(path: Path | str) -> dict:
     """Parse + validate a build spec; relative paths resolve from the spec."""
     path = Path(path)
@@ -221,6 +237,7 @@ def load_spec(path: Path | str) -> dict:
     missing = [k for k in REQUIRED_SPEC_KEYS if not spec.get(k)]
     if missing:
         raise ValueError(f"{path.name}: missing spec keys {missing}")
+    _refuse_bool_keys(path.name, spec["params"], "params")
     outs = spec["outputs"]
     unknown = set(outs) - set(OUTPUT_KEYS) - {"ifc_allow_local", "ifc_sweeps",
                                               "ifc_instancing"}

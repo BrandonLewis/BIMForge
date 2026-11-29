@@ -53,6 +53,39 @@ def test_load_spec_validation(tmp_path):
         registry.load_spec(spec)
 
 
+@pytest.mark.parametrize("params, where", [
+    ("{runs: [{name: R, on: {from_station: 0, to_station: 10, offset: 0}}]}",
+     "params.runs[0].true"),
+    ("{a: {b: {no: 1}}}", "params.a.b.false"),
+    ("{yes: 1}", "params.true"),
+    ("{a: [[{off: 1}]]}", "params.a[0][0].false"),
+])
+def test_load_spec_refuses_a_key_yaml_read_as_bool(tmp_path, params, where):
+    # YAML 1.1: a bare on/off/yes/no key is True/False, so a barrier run
+    # written `on:` lost its placement silently
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        f"family: demo-box\nparams: {params}\npaycodes: p.yaml\n"
+        "outputs: {ifc: x.ifc}\nproject: {name: x}\n", encoding="utf-8")
+    with pytest.raises(ValueError) as exc:
+        registry.load_spec(spec)
+    msg = str(exc.value)
+    assert msg.startswith(f"s.yaml: {where}: key read as true/false by "
+                          "YAML 1.1 (a bare on/off/yes/no); quote it")
+    assert '"on":' in msg
+
+
+def test_load_spec_keeps_a_quoted_on_key(tmp_path):
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "family: demo-box\nparams: {runs: [{\"on\": {offset: 0}}], "
+        "flag: yes}\npaycodes: p.yaml\n"
+        "outputs: {ifc: x.ifc}\nproject: {name: x}\n", encoding="utf-8")
+    loaded = registry.load_spec(spec)
+    assert loaded["params"]["runs"][0]["on"] == {"offset": 0}
+    assert loaded["params"]["flag"] is True      # a bool VALUE is fine
+
+
 def _stage_example(tmp_path) -> Path:
     for f in ("demo-box.spec.yaml", "demo-box.paycodes.yaml"):
         shutil.copy(EXAMPLES / f, tmp_path / f)
