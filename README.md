@@ -156,6 +156,8 @@ python -m ifctester bimforge/bim/contract/takeoff.ids model.ifc
 ```
 
 A failure there is a pay quantity that would come out wrong or missing.
+That a classified element carries a quantity to measure is not in it, since
+IDS cannot say "in some quantity set": `est-bim validate` checks it.
 `takeoff-coverage.ids` beside it is advisory: it lists measured elements with
 no classification code, which the takeoff only warns about.
 

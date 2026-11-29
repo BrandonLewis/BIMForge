@@ -85,6 +85,7 @@ ProjectCommand and BidSheet.ai were sent the set names and the overlap on 2026-1
 - Quantity values, units and which elements carry them; every takeoff total.
 - `BIMForge_Dimensions` and the road corridor's dimension formulas.
 - `takeoff.ids` and `takeoff-coverage.ids` keep their set pattern, which already matches both new sets. They only gain names: the standard names the takeoff now reads (Depth, Thickness, UndisturbedVolume, CompactedVolume, LooseVolume, GrossFootPrintArea, GrossFootprintArea) join the dimension check, and the footprint areas and the three earthwork volumes join the names a classified element may carry to be measured.
+- The rule that a classified element carries a quantity to measure moves out of `takeoff.ids` into `est-bim validate`'s takeoff section (`validate.measure_issues`, same names): IDS 1.0 cannot say "some set". A property facet holds every set its pattern matches, so an area wall's `BIMForge_BaseQuantities` {Perimeter, Width} failed it although its standard set holds GrossVolume.
 - The build's other property sets, the GlobalIds.
 
 ## Testing

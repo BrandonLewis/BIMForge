@@ -70,6 +70,58 @@ def _lines(check: str, fn, *args) -> list[dict]:
         return [_raised(check, exc)]
 
 
+#: the takeoff section's check that a pay item has something to sum
+MEASURED = "takeoff: classified elements carry a quantity to measure"
+
+
+def _pay_classified(element) -> bool:
+    """Whether a pay classification reaches the element, as takeoff.ids'
+    classification facet read it (ifctester): a reference on the element
+    or its type, or one those references sit under, whose system is named
+    and is not the family dictionary's (M.1)."""
+    import ifcopenshell.util.classification as uc
+
+    from bimforge.bim.ifc_takeoff import FAMILY_CLASSIFICATION
+    refs = set(uc.get_references(element))
+    for ref in list(refs):
+        refs.update(uc.get_inherited_references(ref))
+    return any(c.Name and c.Name != FAMILY_CLASSIFICATION
+               for c in filter(None, map(uc.get_classification, refs)))
+
+
+def measure_issues(f) -> list[dict]:
+    """A finding per classified element none of whose quantity sets holds
+    a quantity the takeoff can sum (takeoff_ids.SUMMABLE, read through the
+    takeoff's aliases). This was takeoff.ids' first specification; IDS 1.0
+    holds every matching set to a property facet and cannot say "some set
+    holds one", and since M.17 an element's standard set and
+    BIMForge_BaseQuantities split its quantities between them."""
+    from bimforge.bim.ifc_takeoff import quantity_sets, resolve_measure
+    from bimforge.bim.takeoff_ids import SUMMABLE
+
+    def sums(qto) -> bool:
+        # a quantity's fourth attribute is its value (LengthValue, ...)
+        present = {q.Name: 0.0 for q in qto.Quantities or ()
+                   if q.is_a("IfcPhysicalSimpleQuantity") and q[3] is not None}
+        return any(resolve_measure(present, n) for n in SUMMABLE)
+
+    out = []
+    try:
+        for el in f.by_type("IfcElement"):
+            if not _pay_classified(el):
+                continue
+            if any(sums(q) for q in quantity_sets(el)
+                   if q.Name != "Qto_BodyGeometryValidation"):
+                continue
+            out.append(_finding(MEASURED, (
+                f"{el.is_a()} {el.GlobalId} {el.Name!r}: none of its quantity "
+                f"sets holds a quantity the takeoff can sum "
+                f"({', '.join(SUMMABLE)})"), el))
+    except Exception as exc:     # noqa: BLE001 - a hostile file fails, not crashes
+        return [_raised(MEASURED, exc)]
+    return out
+
+
 def _section(findings: list[dict], advisory: bool = False) -> dict:
     if advisory:
         return {"status": "advisory", "findings": findings}
@@ -229,7 +281,10 @@ def _validate(path, extra_ids=(), rules: bool = True) -> tuple[dict, Counter]:
                 uncovered + (f"; not run: {skipped}" if skipped else ""))
             sections["coverage"] = _not_run(uncovered)
         else:
-            takeoff = _ids_findings(f, takeoff_doc, "takeoff.ids")
+            # where takeoff.ids' own rule for it ran, and as one of its
+            # findings did (measure_issues)
+            takeoff = (measure_issues(f)
+                       + _ids_findings(f, takeoff_doc, "takeoff.ids"))
             for label, doc in extra:
                 takeoff += _ids_findings(f, doc, label)
             sections["takeoff"] = _section(takeoff)
