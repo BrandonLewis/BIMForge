@@ -24,7 +24,9 @@ AnchorSpacing:
   name: Anchor spacing
   datatype: Real
   units: [ft]
-  definition: '"L Min", anchor assembly spacing by diameter.'
+  definition: >-
+    Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the "Min L" tables
+    on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not tabulated.
 ArchSize:
   name: Arch size
   datatype: String
@@ -151,7 +153,8 @@ BoxExpanded:
   name: Box expanded
   datatype: String
   definition: >-
-    Standard box or expanded box (L1 or L2 greater than 2'-10"; then Table 1 governs wall thickness).
+    Standard box or expanded box (L1 or L2 greater than 2'-10"). For the expanded box D72B Table 1 gives
+    T = 12" for "L1 OR L2 > 2'-10"" (read off the sheet image), with reinforcement from Table C on D72G.
 BoxHeight:
   name: Box height
   datatype: Real
@@ -163,9 +166,12 @@ BridgeType:
   definition: 'Bridge type column of the "a" table: CIP/PS (cast-in-place prestressed) or all others.'
 CableDiameter:
   name: Cable diameter
-  datatype: Real
+  datatype: String
   units: [in]
-  definition: Cable diameter, by downdrain diameter.
+  definition: >-
+    Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: "3/4" dia cable shown, 1/2"
+    dia cable is allowable for pipe downdrain diameters of 8" to 15". Use 1 1/2" dimension for 3/4" cable
+    and 1 1/4" dimension for 1/2" cable." Cable is "6 x 19 - IWRC (GALVANIZED)".
 CellCount:
   name: Cell count
   datatype: String
@@ -185,8 +191,10 @@ ChannelWidth:
   datatype: Real
   units: [ft]
   definition: >-
-    Channel width, "Var, 1'-4" TO 6'-7" Max"; "Minimum channel width must be equal or greater than maximum
-    channel width of grated line drain section."
+    Channel width. Read off the RSP D98I image, Section C-C: channel "Var 4" TO 9"" wide at the grate,
+    frame "Var 5" TO 12 1/4"", "12 3/4" Max" overall; the "Var, 1'-4" TO 6'-7" Max" string is the length
+    of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. "Minimum channel width
+    must be equal or greater than maximum channel width of grated line drain section."
 ConcreteStrength:
   name: Concrete strength
   datatype: String
@@ -255,12 +263,17 @@ DimensionB:
   name: Dimension b
   datatype: Real
   units: [ft]
-  definition: Tabulated DIMENSION "B".
+  definition: >-
+    Tabulated DIMENSION "B", ft-inch. Read off the sheet image: on both typical sections "B" is drawn
+    in the roof and the invert from the outside face of the exterior wall to the end of the "a" bars,
+    i.e. the length the "a" bars run into the span.
 DimensionBm:
   name: Dimension bm
   datatype: Real
   units: [ft]
-  definition: Tabulated DIM "Bm".
+  definition: >-
+    Tabulated DIM "Bm", ft-inch. Read off the sheet image: drawn in the roof and invert from the centerline
+    of the RCB (the interior wall) to the end of the short "f" bars.
 DimensionM:
   name: Dimension m
   datatype: Real
@@ -387,11 +400,19 @@ FootingWidth:
 FrontFaceReinforcement:
   name: Front face reinforcement
   datatype: String
-  definition: Front face reinforcement as printed.
+  definition: >-
+    Front face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12,
+    #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12
+    at every "H".
 GabionSize:
   name: Gabion size
   datatype: String
-  definition: Standard gabion size letter code.
+  definition: >-
+    Standard gabion size letter code. STANDARD GABION SIZES, read off the sheet image (length x width
+    x height, diaphragms, CY): A 6'-0" x 3'-0" x 3'-0", 1, 2.0; B 9'-0" x 3'-0" x 3'-0", 2, 3.0; C 12'-0"
+    x 3'-0" x 3'-0", 3, 4.0; D 6'-0" x 3'-0" x 1'-6", 1, 1.0; E 9'-0" x 3'-0" x 1'-6", 2, 1.5; F 12'-0"
+    x 3'-0" x 1'-6", 3, 2.0; G 6'-0" x 3'-0" x 1'-0", 1, 0.66; H 9'-0" x 3'-0" x 1'-0", 2, 1.0; I 12'-0"
+    x 3'-0" x 1'-0", 3, 1.33.
 GateWidth:
   name: Gate width
   datatype: String
@@ -531,7 +552,8 @@ InteriorHeight:
   units: [ft]
   definition: >-
     "Hb is equal to the largest inside height dimension between the top and bottom slabs", tabulated against
-    span.
+    span. Read off the D91B image: HEIGHT Hb is 5'-6" for spans 4' and 5', and equals the span for spans
+    6' to 12'.
 InteriorSpan:
   name: Interior span
   datatype: Real
@@ -686,7 +708,10 @@ RailHeight:
 RearFaceReinforcement:
   name: Rear face reinforcement
   datatype: String
-  definition: Rear face reinforcement as printed.
+  definition: >-
+    Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
+    at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
+    #6@7, #6@6, #7@6.
 RequiredNominalTensionResistance:
   name: Required nominal tension resistance
   datatype: String
@@ -695,9 +720,10 @@ RequiredNominalTensionResistance:
     the Pile Data Table on the project plans.
 Rise:
   name: Rise
-  datatype: Real
+  datatype: String
   units: [ft]
-  definition: Rise of the undercrossing, from the LAYOUT DATA table.
+  definition: >-
+    Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).
 RiserDiameter:
   name: Riser diameter
   datatype: Real
@@ -720,7 +746,9 @@ ScreenLength:
   name: Screen length
   datatype: String
   units: [ft]
-  definition: Total screen length "C" from the D139A design chart.
+  definition: >-
+    Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+    image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
 ScreenMaterial:
   name: Screen material
   datatype: String
@@ -780,7 +808,10 @@ SpacingS:
   name: Spacing s
   datatype: Real
   units: [in]
-  definition: The value in the table's "S" row, as printed.
+  definition: >-
+    SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+    vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+    "@ "S"".
 Span:
   name: Span
   datatype: String
@@ -801,9 +832,11 @@ StirrupsZone2:
   definition: Zone 2 s bars (stirrups) as tabulated.
 SupportSpacing:
   name: Support spacing
-  datatype: Real
+  datatype: String
   units: [ft]
-  definition: Spacing of conduit cradles, hangers or straps (Table A).
+  definition: >-
+    Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
+    image); box girder cradles "@ 10'-0" CENTERS".
 TaperDimensions:
   name: Taper dimensions
   datatype: Real
@@ -822,12 +855,16 @@ ThicknessAtCulvert:
   name: Thickness at culvert
   datatype: Real
   units: [in]
-  definition: '"D" at culvert.'
+  definition: >-
+    "D" at culvert. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8 1/2", 10",
+    11 1/2", 1'-1 1/2" (read off the sheet image).
 ThicknessAtCutoffWall:
   name: Thickness at cutoff wall
   datatype: Real
   units: [in]
-  definition: '"D" at cutoff wall.'
+  definition: >-
+    "D" at cutoff wall. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8", 8
+    1/2", 10", 11 1/2" (read off the sheet image).
 ToeStirrupCount:
   name: Toe stirrup count
   datatype: Integer
@@ -860,8 +897,10 @@ WallDesignation:
   name: Wall designation
   datatype: String
   definition: >-
-    The wall table the pipe is designed in, each with its f'c (WALL A 5 ksi, WALL B and X 6 ksi; AA and
-    BB 7 ksi on D79; B, X, C, BB, CC on D79A).
+    The wall table the pipe is designed in, each with its f'c as printed (read off the sheet images):
+    D79 WALL A 6 ksi, WALL B 5 ksi, WALL X 6 ksi, WALL AA 7 ksi, WALL BB 6 ksi for 24" to 54" ID and 7
+    ksi for 60" to 96"; D79A WALL B 6 ksi, WALL C 5 ksi, WALL X 6 ksi, WALL BB 6 ksi for 24" to 84" and
+    7 ksi for 90" to 120", WALL CC 6 ksi for 24" to 42" and 7 ksi for 48" to 96".
 WallHeight:
   name: Wall height
   datatype: String
