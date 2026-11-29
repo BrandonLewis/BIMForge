@@ -210,9 +210,15 @@
   - code: StripePattern
     role: output
     unit: ft
+    values: [17-7, 36-12, 12-3, 8-4, 6-1]
     definition: >-
-      Stripe and gap lengths of a broken line as the detail dimensions them (the items name broken 6-1,
-      8-4, 12-3, 17-7, 18-12 and 36-12 patterns).
+      Gap and stripe lengths of a broken line, gap first as the items write them (the items name broken
+      6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns). Read off the sheet images: 17-7 (7'-0" stripe,
+      17'-0" gap) in Details 1, 2, 8, 9, 9A, 15, 16, 35 and 35A; 36-12 (12'-0" stripe, 36'-0" gap, drawn
+      18'-0" + 18'-0" where a marker sits mid-gap) in Details 5, 6, 11, 12, 12A, 18, 19, 31, 32, 34, 34A
+      and 42; 12-3 (3'-0" stripe, 12'-0" gap) in Details 27C, 37 and 37B; 8-4 (4'-0" stripe, 8'-0" gap)
+      in Detail 39A over the last 200'-0" before the intersection; 6-1 (1'-0" stripe, 6'-0" gap) in Details
+      40 and 41. No detail draws 18-12.
   - code: RecessedInstallation
     role: parameter
     values: [surface, recessed]
@@ -221,11 +227,12 @@
     A20E: contrast striping, black on each side of or between the stripe, "Option 1" and "Option 2". A20C:
     "Install a minimum of 1 chevron in the gore area. If at least 1 chevron will not fit into the gore
     area, do not install chevrons." A20D: "See Standard Specifications for recess depth and recess striping
-    material thickness."
+    material thickness." Read off the sheet images: the details that carry markers space them at 24'-0"
+    or 48'-0"; the Detail 37 and 37B lane drop lines are 8" white with a marker every 30'-0"; the gore
+    chevrons (A20C) are 12" white lines at 50'-0" and 45 degrees.
   unread: >-
-    The detail-by-detail stripe widths and patterns are drawn, not tabulated, and the text does not pair
-    each detail with its dimensions (7'-0", 17'-0", 12'-0", 36'-0", 18'-0", 24'-0" appear), so no pattern
-    values are given.
+    Stripe width and color per detail are given by the legends and labels of each sheet and are not listed
+    detail by detail here.
 - code: a20a-pavement-marker
   sheet: A20A
   also: [A20B, A20C, A20D, A20F, A20G]
@@ -254,17 +261,19 @@
     definition: Raised (surface) or recessed installation (A20D recess details).
   notes: >-
     A20D: "The retroreflective pavement markers shown for recessed installations are not to be used for
-    non-recessed installations." "The top of pavement markers installed in recesses shall be 0" to ..."
-    below the pavement surface." Type 1 recess for one-way faces, Type 2 recess for two-way faces. A20G:
-    "The Type R marker body must be white in color." A20B: "On freeways use traffic stripe details with
-    Type RY markers."
-  unread: The maximum recess depth fraction on A20D did not extract from the text.
+    non-recessed installations." "The top of pavement markers installed in recesses shall be 0" to 3/16"
+    below the pavement surface." (fraction read off the sheet image). Type 1 recess for one-way faces,
+    Type 2 recess for two-way faces; the recess is 5 3/16" +/-1/8" wide, 2'-0" Min taper plus 1'-0" Min
+    (Type 1) or 2'-0" Min, 1'-0" Min, 2'-0" Min (Type 2) long (read off the sheet image). A20G: "The Type
+    R marker body must be white in color." A20B: "On freeways use traffic stripe details with Type RY
+    markers."
 - code: a24a-pavement-marking-arrow
   sheet: A24A
   name: Pavement marking arrow
   definition: >-
-    A pavement marking arrow on a grid: Types I, IV (L), V, VI, VII (L) and VIII (with mirror images for
-    (R)), the right lane drop arrow and the bike lane arrow, each with its painted area A in square feet.
+    A pavement marking arrow on a grid: Type I (10'-0", 18'-0" and 24'-0" long), Types IV (L), V, VI (the
+    right lane drop arrow), VII (L) and VIII (with mirror images for (R)), and the bike lane arrow, each
+    with its painted area A in square feet.
   ifc:
   - IfcSurfaceFeature
   - IfcSurfaceFeatureSYMBOLMARKING
@@ -302,12 +311,13 @@
     role: output
     unit: SQFT
     values: ['3.5', '14', '15', '25', '27', '31', '33', '36', '42']
-    definition: '"A" of the marking, square feet, as printed under each figure.'
+    definition: >-
+      "A" of the marking, square feet, as printed under each figure: Type I 10'-0" 14, Type I 18'-0" 25,
+      Type I 24'-0" 31, IV (L) 15, V 33, VI 42, VII (L) 27, VIII 36, bike lane arrow 3.5 (read off the
+      sheet image).
   notes: >-
-    "Minor variations in dimensions may be accepted by the Engineer." "For left lane, use mirror image."
-  unread: >-
-    The Roman numerals are font glyphs in the text, decoded with the mapping confirmed on A62D; which
-    area goes with which arrow type was not paired.
+    "Minor variations in dimensions may be accepted by the Engineer." Type VI: "Right lane drop arrow.
+    For left lane, use mirror image."
 - code: a24h-pavement-marking-arrow
   sheet: A24H
   name: Pavement marking arrow (circular and U-turn)
@@ -397,10 +407,12 @@
     role: output
     unit: SQFT
     values: ['42', '45', '59', '73']
-    definition: '"A" of the marking, square feet.'
-  unread: >-
-    The numerals are font glyphs in the text, decoded with the mapping confirmed on A62D; areas are not
-    paired to types.
+    definition: >-
+      "A" of the marking, square feet: II (B) 59, II (L) 45, III (B) 73, III (L) 42 (read off the sheet
+      image).
+  notes: >-
+    "Minor variations in dimensions may be accepted by the Engineer." "For Type II (R) use mirror image."
+    "For Type III (R) use mirror image."
 - code: a24b-railroad-crossing-symbol
   sheet: A24B
   name: Railroad crossing symbol
@@ -650,14 +662,17 @@
   - code: TriangleBase
     role: output
     unit: ft
-    values: [1-0, 2-0]
-    definition: Base of each triangle as dimensioned.
+    values: [2-0]
+    definition: Base of each triangle, "2'-0" Typ" (read off the sheet image).
   - code: TriangleHeight
     role: output
     unit: ft
-    values: [1-0, 3-0]
-    definition: Height of each triangle as dimensioned.
-  unread: Which base goes with which height (two sizes are drawn) was not resolved from the text.
+    values: [3-0]
+    definition: Height of each triangle, "3'-0" Typ" (read off the sheet image).
+  notes: >-
+    One triangle size is drawn: 2'-0" base by 3'-0" high, with a 1'-0" Typ gap between triangles (read
+    off the sheet image). At exit ramps Type R markers go 2" Typ in front of the triangles when not recessed,
+    or in a row 3'-0" Typ in front when recessed.
 - code: a24j-speed-measurement-marking
   sheet: A24J
   name: Speed measurement marking
@@ -1058,8 +1073,8 @@
   also: [A40E, A40F, A40H, A40K, A40L]
   name: Sinusoidal rumble strip (ground-in indentations)
   definition: >-
-    A continuous ground-in indentation whose depth varies sinusoidally (depths a to e) over a 1'-2" period,
-    7" wide, placed on the shoulder, edge line or centerline.
+    A continuous ground-in indentation 1'-0" Typ wide whose depth varies sinusoidally (depths a to e)
+    over a 1'-2" period, placed on the shoulder, edge line or centerline.
   ifc: [IfcSurfaceFeature, IfcSurfaceFeatureRUMBLESTRIP]
   ifc_reason: RUMBLESTRIP covers rumble strips on the shoulder or centerline.
   pset: null
@@ -1072,17 +1087,21 @@
     role: parameter
     values: [SHOULDER, EDGE LINE, CENTERLINE]
     definition: Where the strip is placed.
-  - code: IndentationWidth
+  - code: IndentationLength
     role: output
     unit: in
-    values: ['7']
-    definition: Width of the indentation across the direction of travel.
+    values: ['12']
+    definition: >-
+      Width of the indentation across the direction of travel, "1'-0" Typ" in the placement plans (read
+      off the sheet image; the 7" printed in Section A-A is the half period from a to e, not a width).
   - code: IndentationPeriod
     role: output
     unit: ft
     values: [1-2]
-    definition: Wavelength of the sinusoidal indentation.
-  unread: The depth table (depths a to e) did not extract; its fractions read as "?".
+    definition: >-
+      Wavelength of the sinusoidal indentation, a to a; the low point e is at 7", and locations a, b,
+      c, d, e are 1 3/4" apart (read off the sheet image).
+  notes: 'SHOULDER DEPTH table (read off the sheet image): a 0", b 1/16", c 5/32", d 9/32", e 5/16".'
 - code: a40j-combined-recessed-stripe-and-rumble-strip
   sheet: A40J
   name: Combined recessed traffic stripe and rumble strip
@@ -1104,9 +1123,10 @@
     values: ['5']
     definition: Width of each indentation along the direction of travel.
   notes: >-
-    "Grind depth as necessary to result in ... deep rumble strip after placing striping." See A20D and
-    A40D.
-  unread: The resulting depth fraction did not extract.
+    "Grind depth as necessary to result in 5/16" deep rumble strip after placing striping." (fraction
+    read off the sheet image). Section A-A: the recess is 6 3/8" to 6 11/16" long with the 5" rumble strip
+    in it; the rumble strip is 1'-0" across, 1'-3" overall with the stripe recess (Section B-B). See A20D
+    and A40D.
 - code: a62b-structure-excavation-retaining-wall
   sheet: A62B
   also: [A62A]
@@ -1194,8 +1214,9 @@
     unit: ft
     definition: '"MAT LENGTH": length of the reinforcement mats, which sets the base width.'
   unread: >-
-    No item names MSE excavation or MSE backfill; the retaining wall structure excavation and backfill
-    items are listed by inference from the sheet's legend. Check against the Section 47 measurement rules.
+    No item names MSE excavation or MSE backfill. The sheet image hatches the MSE zones with the legend's
+    STRUCTURE EXCAVATION and STRUCTURE BACKFILL patterns, but does not say which item pays them; the retaining
+    wall items are an inference. Check against the Section 47 measurement rules.
 - code: a62b-bridge-embankment-surcharge
   sheet: A62B
   name: Bridge embankment surcharge
@@ -1221,7 +1242,9 @@
     values: [75-0 Min]
     definition: Length of the surcharge from the abutment.
   notes: '"Surcharge slopes to be as steep as stability of material permits."'
-  unread: No standard item names the surcharge; it is not paid by a separate item in items.txt.
+  unread: >-
+    No standard item names the surcharge; it is not paid by a separate item in items.txt, and the sheet
+    names none.
 - code: a62c-structure-excavation-bridge
   sheet: A62C
   name: Structure excavation (bridge)
@@ -1343,14 +1366,15 @@
     backfill and bedding selected shall be the same throughout the length of any given culvert." "The
     maximum size for all classes of RCP placed under Method 1 is 6'-6" ID." "Elliptical shaped RCP shall
     be placed under Method 2 only." Method 1 covers 5.9' (Class II 1000D) to 17.0'-20.0' (Class V Special
-    3600D); Method 2 15.9' to 42.0'-50.0'; Method 3 25.9' to 68.0'-80.0'.
-  unread: The class numerals are read from the rendered sheet; the text carries them as font glyphs.
+    3600D); Method 2 15.9' to 42.0'-50.0'; Method 3 25.9' to 68.0'-80.0'. Class numerals and the cover-to-class
+    rows checked against the sheet image.
 - code: a62d-culvert-bedding
   sheet: A62D
   name: Culvert bedding (sand or soil cement)
   definition: >-
-    The sand bedding or soil cement bedding under a Method 3 concrete pipe, in trench or in embankment,
-    0.2' to 0.3' thick under the pipe and up to 1/3 OD.
+    The sand bedding or soil cement bedding under a Method 3 concrete pipe, in trench or in embankment.
+    Sand bedding is 0.3' thick under the pipe; soil cement bedding is 0.3' thick under the pipe and 0.2'
+    clear at the sides, up to 2/3 OD in trench and 1/2 OD in embankment (read off the sheet image).
   ifc: [IfcCourse]
   ifc_reason: >-
     IfcCourse is a layer "usually of a single material laid on site" of "graded sand layers" or "cement
@@ -1365,7 +1389,9 @@
     role: parameter
     values: [SAND BEDDING, SOIL CEMENT BEDDING]
     definition: Bedding alternative.
-  unread: No item names soil cement bedding; only sand bedding (192502) is listed.
+  unread: >-
+    No item names soil cement bedding; only sand bedding (192502) is listed. The sheet does not name a
+    pay item.
 - code: a62da-structure-excavation-culvert-indirect-design
   sheet: A62DA
   name: Structure excavation (culvert), concrete pipe, indirect design method
@@ -1431,10 +1457,15 @@
     168 pcf Types 2 and 3. "Elliptical shaped RCP shall not be used." Bedding depth OD/24 Min, not less
     than 3" for soil foundation; OD/12 Min, not less than 6" for rock foundation. "Slurry cement backfill
     may be substituted for backfill in the outer bedding and haunch areas." Type 1: 90% and SE 30; Type
-    2: 90% and SE 25; Type 3: 85% (90% where fill is less than 4'-0" or 1/2 OD).
-  unread: >-
-    The class numerals are font glyphs in the text, decoded with the glyph-to-numeral mapping confirmed
-    on the rendered A62D; the cover ranges were not paired row by row.
+    2: 90% and SE 25; Type 3: 85% (90% where fill is less than 4'-0" or 1/2 OD). Cover tables, class:
+    60" Dia and smaller / over 60" Dia to 120" Dia Max (read off the sheet image). Type 1: II 1000D 14.9'
+    / 12.9'; III 1350D 15.0'-21.3' / 13.0'-18.9'; III Special 1700D 22.0'-26.8' / 19.0'-24.9'; IV 2000D
+    28.0'-31.5' / 25.0'-29.9'; IV Special 2500D 33.0'-37.8' / 30.0'-38.9'; V 3000D 42.0'-47.5' / 39.0'-46.9';
+    V Special 3600D 50.0'-57.3' / 47.0'-58.0'. Type 2: II 11.9' / 9.9'; III 12.0'-15.9' / 10.0'-14.9';
+    III Special 16.0'-20.5' / 15.0'-19.9'; IV 21.0'-24.3' / 20.0'-23.9'; IV Special 25.0'-30.3' / 24.0'-30.9';
+    V 32.0'-36.3' / 31.0'-37.9'; V Special 38.0'-43.8' / 38.0'-46.0'. Type 3: II 8.9' / 5.9'; III 9.0'-11.9'
+    / 6.0'-10.9'; III Special 12.0'-15.9' / 11.0'-13.9'; IV 16.0'-18.9' / 14.0'-17.9'; IV Special 19.0'-23.3'
+    / 18.0'-22.9'; V 25.0'-28.3' / 23.0'-28.9'; V Special 30.0'-34.3' / 29.0'-35.0'.
 - code: a62e-structure-excavation-culvert-cast-in-place-box-and-arch
   sheet: A62E
   name: Structure excavation (culvert), cast-in-place box and arch culvert
@@ -1513,7 +1544,12 @@
   notes: >-
     "Diagrams do not apply to overside drains." "D is the inside diameter (ID) of the pipe." "Excavation
     below pipe and 80% relative compaction requirements for plastic pipes only." Construction strutting
-    of structural steel plate pipe, arches and vehicular undercrossing per D88A when shown.
+    of structural steel plate pipe, arches and vehicular undercrossing per D88A when shown. Embankment
+    constructed prior to excavation, height above the bottom of the pipe (Notes 1 and 2, read off the
+    sheet image): "PIPES: 30" minimum for diameters up to and including 42" then 2/3 diameter but no more
+    than 60" required. CORRUGATED METAL PIPE ARCHES: 30" maximum." For structural steel plate pipe arches
+    and vehicular undercrossing, "2/3 H up to 60" maximum"; pipes larger than 84", 5'-0". Plastic pipes
+    are excavated 6" below the pipe (Note 8).
 - code: a62f-structure-backfill-culvert-metal-and-plastic
   sheet: A62F
   name: Structure backfill (culvert), metal and plastic
@@ -1540,9 +1576,12 @@
     definition: Relative compaction of the backfill zones.
   notes: >-
     "Backfill shall be placed full width of excavation except as noted." "Dimensions shown are minimum."
-  unread: >-
-    The note giving the minimum width each side for pipes (30" for diameters up to 42", then 1/2 diameter
-    up to 60") is partly garbled in the text.
+    Read off the sheet image: backfill 2'-0" over the top of the pipe and 2'-0" Typ each side; shaped
+    bedding 1/2 D wide under pipes larger than 84" and 0.7 S under pipe arches with S larger than 84";
+    plastic pipe has 80% relative compaction backfill 1/3 D wide under the pipe (Note 8). Under structural
+    steel plate arches the side backfill is 8'-0" Typ high above the footing base. Notes 1 and 2 (30"
+    to 60", 2/3 H) are embankment heights before excavation, not backfill widths; they are on the excavation
+    class.
 - code: a62g-structure-excavation-culvert-precast-box
   sheet: A62G
   name: Structure excavation (culvert), precast box culvert
@@ -1627,8 +1666,10 @@
   - code: BarrierHeight
     role: output
     unit: in
-    values: ['32']
-    definition: Height of the barrier above FG.
+    values: ['36']
+    definition: >-
+      Height of the panel, "3'-0"" in Sections A-A and B-B, with a 1'-1/2" top and 2'-0" base (read off
+      the sheet image; the 32" printed nearby is the connection pin length).
   - code: ConnectionPlateConfiguration
     role: parameter
     values: [TYPE A, TYPE B]
@@ -1636,15 +1677,15 @@
   notes: >-
     A63B: "R" panels "are to be placed at a maximum of 10 panel segment intervals and at connections to
     permanent concrete barrier." "If portable concrete barrier (Type 60K) is to be removed after installation,
-    "R" panels are to be removed first."
-  unread: >-
-    The barrier height is read from the "32"" in Section A-A; it is not labelled as the height.
+    "R" panels are to be removed first." A63A: the panel is 12'-11 1/2" long overall; connection pin 33
+    1/8" x 1 1/4" diameter bar (read off the sheet image).
 - code: a73a-object-marker-type-k-1
   sheet: A73A
   name: Object marker Type K-1 (CA)
   definition: >-
-    A tubular flexible post object marker with yellow retroreflective sheeting, surface mount or soil
-    embedded.
+    "Flexible post with horizonal orientation of sheeting": a 12" x 6" yellow retroreflective sheeting
+    on a flexible post 2 1/4" Min wide, 18" high, surface mount or soil embedded 18" Min (read off the
+    sheet image).
   ifc: [IfcSign, IfcSignMARKER]
   ifc_reason: >-
     MARKER is "a sign type formed of a vertical post (possibly with some lettering or symbols) usually
@@ -1661,7 +1702,10 @@
 - code: a73a-object-marker-type-k-2
   sheet: A73A
   name: Object marker Type K-2 (CA)
-  definition: A flexible post object marker with yellow retroreflective sheeting.
+  definition: >-
+    "Flexible post with vertical orientation of sheeting": a 6" x 12" yellow retroreflective sheeting
+    on a flexible post 6" Min wide, 21" high, surface mount or soil embedded 18" Min (read off the sheet
+    image).
   ifc: [IfcSign, IfcSignMARKER]
   ifc_reason: MARKER is a sign formed of a vertical post marking a location.
   pset: Pset_SignCommon
@@ -1677,7 +1721,8 @@
   sheet: A73A
   name: Object marker Type L-1 (CA)
   definition: >-
-    A flexible post object marker with vertical orientation of yellow retroreflective sheeting.
+    A white target plate 8" wide and 24" high with 6" x 12" yellow retroreflective sheeting, on posts
+    48" above ground and 24" embedded; metal post details on A73B (read off the sheet image).
   ifc: [IfcSign, IfcSignMARKER]
   ifc_reason: MARKER is a sign formed of a vertical post marking a location.
   pset: Pset_SignCommon
@@ -1687,13 +1732,15 @@
   properties:
   - code: MountingType
     role: parameter
-    values: [SURFACE MOUNT, SOIL EMBEDDED]
-    definition: How the marker is installed.
+    values: [SOIL EMBEDDED]
+    definition: >-
+      How the marker is installed; the sheet draws only the post embedded 24" (read off the sheet image).
 - code: a73a-object-marker-type-l-2
   sheet: A73A
   name: Object marker Type L-2 (CA)
   definition: >-
-    A flexible post object marker with horizontal orientation of yellow retroreflective sheeting.
+    A 6" wide target with 6" x 12" yellow retroreflective sheeting on a post 48" above ground and 24"
+    embedded; metal post details on A73B (read off the sheet image).
   ifc: [IfcSign, IfcSignMARKER]
   ifc_reason: MARKER is a sign formed of a vertical post marking a location.
   pset: Pset_SignCommon
@@ -1703,14 +1750,15 @@
   properties:
   - code: MountingType
     role: parameter
-    values: [SURFACE MOUNT, SOIL EMBEDDED]
-    definition: How the marker is installed.
+    values: [SOIL EMBEDDED]
+    definition: >-
+      How the marker is installed; the sheet draws only the post embedded 24" (read off the sheet image).
 - code: a73a-object-marker-type-q
   sheet: A73A
   name: Object marker Type Q (CA)
   definition: >-
-    A surface-mount object marker with a white target plate and three 3" bands of yellow retroreflective
-    sheeting.
+    "Tubular flexible post surface mount": a post 2 1/4" Dia Min, 24" above the pavement surface, with
+    "three 3" bands yellow retroreflective sheeting" (read off the sheet image).
   ifc: [IfcSign, IfcSignMARKER]
   ifc_reason: MARKER is a sign formed of a vertical post marking a location.
   pset: Pset_SignCommon
@@ -1719,8 +1767,8 @@
     '820130': OBJECT MARKER (EA)
   properties: []
   unread: >-
-    No item names Type Q; the general OBJECT MARKER item (820130) is listed. The marker-to-figure pairing
-    of the sheeting notes is not certain from the text.
+    No item names Type Q; the general OBJECT MARKER item (820130) is listed. Not a reading question; the
+    sheet does not name a pay item.
 - code: a73b-object-marker-type-p
   sheet: A73B
   name: Object marker Type P (CA)
@@ -1851,8 +1899,11 @@
   properties:
   - code: DelineatorType
     role: parameter
-    values: [E, F, G]
-    definition: Delineator type of Table 1, by front and back sheeting colors.
+    values: [E, F, G, J]
+    definition: >-
+      Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white
+      front, white back (3" x 3" Min, Note 1); F white front, no back; G yellow front, no back; J red
+      front, no back.
   - code: MountingType
     role: parameter
     values: [SURFACE MOUNT, SOIL EMBEDDED]
@@ -1861,10 +1912,7 @@
     "The type of delineator to be installed will be designated on the plans." "The retroreflective sheeting
     used on the back of delineator shall be a minimum size of 3" x 3"." "Except Class 1 (Flexible Post),
     temporary delineators and temporary channelizers in work zones shall be orange post with white retroreflective
-    sheeting."
-  unread: >-
-    Table 1 lists types E, F, G and a fourth column (possibly J) whose letter did not extract cleanly;
-    the front and back colors per type are not paired with confidence.
+    sheeting." The post is 2 1/4" Min wide, 48" high, embedded 18" Min (read off the sheet image).
 - code: a73c-delineator-class-2
   sheet: A73C
   name: Delineator Class 2 (metal post)
@@ -1880,8 +1928,11 @@
   properties:
   - code: DelineatorType
     role: parameter
-    values: [E, F, G]
-    definition: Delineator type of Table 1, by front and back sheeting colors.
+    values: [E, F, G, J]
+    definition: >-
+      Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white
+      front, white back (3" x 3" Min, Note 1); F white front, no back; G yellow front, no back; J red
+      front, no back.
 - code: a73c-channelizer
   sheet: A73C
   name: Channelizer
@@ -1900,7 +1951,9 @@
     "Unless shown otherwise on the plans, or as directed by the Engineer, the color of the retroreflective
     sheeting for permanent channelizers shall conform to the color of the pavement markings it supplements."
     36" Min "where speeds are 40 mph or less".
-  unread: Only the surface-mounted channelizer item (Section 12) names a channelizer.
+  unread: >-
+    Only the surface-mounted channelizer item (Section 12) names a channelizer; the sheet does not name
+    a pay item.
 - code: a73c-barricade-type-i
   sheet: A73C
   name: Type I barricade
@@ -1929,7 +1982,9 @@
     "Barricades to have a minimum of 270 square inches of retroreflective area facing traffic when used
     on freeways, expressways, and other high speed highways." "All barricade stripes shall be retroreflective
     and sloped downward in the direction of the opened traffic lane."
-  unread: No item names a Type I barricade; only BARRICADE (LEFT IN PLACE) is general.
+  unread: >-
+    No item names a Type I barricade; only BARRICADE (LEFT IN PLACE) is general. The sheet does not name
+    a pay item.
 - code: a73c-barricade-type-ii
   sheet: A73C
   name: Type II barricade
@@ -1978,8 +2033,9 @@
   sheet: A74
   name: Survey monument Type A
   definition: >-
-    A cast-in-place concrete monument with a marker disk, square or round (Alternative No. 1 or No. 2),
-    with
+    A cast-in-place concrete monument with a marker disk, 10" Min square or 10" Dia Min round ("monument
+    may be either square or round"), 2'-6" Min deep with four #4 bars 2'-4" long and a 1" chamfer (read
+    off the sheet image).
   ifc: [IfcBuiltElement]
   ifc_reason: >-
     IfcBuiltElement is the general built element; a survey monument is a physical concrete marker in the
@@ -1992,9 +2048,10 @@
   properties:
   - code: Variant
     role: parameter
-    values: [Alternative No. 1, Alternative No. 2]
-    definition: Monument alternative as the sheet names it.
-  unread: The monument depths of each alternative were not paired with confidence from the text.
+    values: [SQUARE, ROUND]
+    definition: >-
+      Plan shape of the monument, "10" Min" square or "10" Dia Min (ALTERNATIVE)" round (read off the
+      sheet image). Alternative No. 1 and No. 2 on A74 are the two Type D details, not Type A.
 - code: a74-survey-monument-type-b
   sheet: A74
   name: Survey monument Type B
@@ -2012,8 +2069,11 @@
   sheet: A74
   name: Survey monument Type D
   definition: >-
-    A monument with a disk marker on a concrete column in a non-metallic form tube, under a cast iron
-    or cast steel frame and cover with a lifting bolt, in pavement.
+    A monument with a disk marker on a 6" Min concrete column, 1'-6" Min deep with a #4 bar 1'-6", in
+    a non-metallic form tube, under a cast iron or cast steel frame and cover set in a concrete collar
+    1'-0" Min deep over 4" of granular material, in pavement. Alternative No. 1 has a frame and cover
+    with lifting notches (ID 8" Min, 10" Max); Alternative No. 2 has a frame and cover with a recessed
+    lifting bolt (read off the sheet image).
   ifc: [IfcBuiltElement]
   ifc_reason: IfcBuiltElement; a physical monument for which no specific element class fits.
   pset: null
@@ -2042,13 +2102,16 @@
     role: output
     unit: in
     values: [18 Min]
-    definition: Diameter of the CIDH concrete pillar.
+    definition: >-
+      Diameter of the CIDH below existing ground, "18" Dia Min CIDH"; the pillar above ground is 16" Dia
+      (read off the sheet image).
   notes: >-
     "Stainless steel or epoxy coated bar of similar diameter may be substituted in place of fiber-reinforced
-    polymer bar."
-  unread: >-
-    No item names a GNSS station. The embedment depth (3'-6", 5'-0" and 10'-0" appear) is not assigned
-    with confidence.
+    polymer bar." Read off the sheet image: the concrete pillar stands 10'-0" above existing ground on
+    a CIDH 10'-0" Min deep; the #5 bars are 20'-0" Min with 1" Min clear top and bottom, in 8" Dia PVC
+    rings at 21". The 2" stainless steel pipe is 5'-0" long with a 3'-6" embedment depth in the pillar
+    and projects 1'-6" above it, with two 3/8" x 6" crossing bolts.
+  unread: No item names a GNSS station; not a reading question.
 - code: a76a-concrete-barrier-type-60-series
   sheet: A76A
   name: Concrete barrier Type 60 series
@@ -2072,7 +2135,9 @@
   sheet: A76A
   also: [A76AB]
   name: Concrete barrier Type 60M
-  definition: A 42" high single slope median concrete barrier with ten continuous
+  definition: >-
+    A 42" high single slope median concrete barrier with ten continuous #5 bars, on well compacted base
+    or PCC pavement, with end anchors and connections on A76AB.
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles; the existing barrier choice.
   pset: Pset_WallCommon
@@ -2101,7 +2166,9 @@
   also: [A76AB]
   name: Concrete barrier Type 60MA
   definition: >-
-    Type 60M details "except as noted", abutting an existing wall or PCC pavement; minimum length 60'-0".
+    Type 60M details "except as noted", on a bridge deck: the barrier sits on the deck with #5 dowels
+    (1'-8" by 12") staggered @ 24 into the 5" deck, 7" Typ from the face (read off the sheet image); minimum
+    length 60'-0".
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2123,7 +2190,7 @@
   name: Concrete barrier Type 60MC
   definition: >-
     Type 60M for offset roadbed surfaces, the upper and lower roadbeds offset more than 1 1/2" and up
-    to 36", with added
+    to 36", with added #5 bars.
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2146,7 +2213,12 @@
 - code: a76a-concrete-barrier-type-60md
   sheet: A76A
   name: Concrete barrier Type 60MD
-  definition: Type 60M "except as noted", the variant drawn on a bridge deck.
+  definition: >-
+    A half Type 60M barrier cast against an existing wall or abutment ("EXISTING WALL OR Abut"), 42" high,
+    3" wide at the top with a 6 3/4" sloped traffic face, with five continuous #5 bars on the traffic
+    side, four on the back side and #4 @ 12; the pavement or PCC slopes away from the barrier when it
+    does not extend to the existing wall (read off the sheet image). See Note 8 for weep holes (B0-3 and
+    B3-5).
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2155,9 +2227,6 @@
   pay_items:
     '839643': CONCRETE BARRIER (TYPE 60MD) (LF)
   properties: []
-  unread: >-
-    The text does not say in words what distinguishes Type 60MD; "on bridge deck" is read from the labels
-    near its section and should be checked.
 - code: a76ac-concrete-barrier-transition-type-60m-to-type-50
   sheet: A76AC
   name: Concrete barrier transition, Type 60M to existing Type 50
@@ -2205,7 +2274,7 @@
   name: Concrete barrier Type 60PR
   definition: >-
     A 17'-0" sign post section cast into existing Type 60 barrier between removal lines, with drilled
-    and bonded
+    and bonded #5 bars.
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2225,7 +2294,8 @@
   sheet: A76BC
   name: Concrete barrier Type 60AP
   definition: >-
-    A 17'-0" sign post section cast into existing Type 60A barrier on CRCP, with drilled and bonded
+    A 17'-0" sign post section cast into existing Type 60A barrier on CRCP, with drilled and bonded #5
+    dowels.
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2422,7 +2492,9 @@
   sheet: A76D
   also: [A76E]
   name: Concrete barrier Type 60MGA
-  definition: Type 60MG "except as noted", against an existing wall or PCC pavement.
+  definition: >-
+    Type 60MG "except as noted", on a bridge deck, with #5 dowels staggered @ 24 into the 5" deck, 7"
+    Typ from the face (read off the sheet image).
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2480,7 +2552,9 @@
   sheet: A76G
   also: [A76HA, A76HB]
   name: Concrete barrier Type 60MS
-  definition: A 36" high single slope concrete barrier with eight continuous
+  definition: >-
+    A 36" high single slope concrete barrier with eight continuous #5 bars, with end anchors, structure
+    connections and crash cushion connection on A76HA and A76HB.
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2502,7 +2576,9 @@
   sheet: A76G
   also: [A76HA]
   name: Concrete barrier Type 60MSA
-  definition: Type 60MS "except as noted", against an existing wall or PCC pavement.
+  definition: >-
+    Type 60MS "except as noted", on a bridge deck, with #5 dowels staggered @ 24 into the 5" deck, 7"
+    Typ from the face (read off the sheet image).
   ifc: [IfcWall, IfcWallPARAPET]
   ifc_reason: PARAPET is a wall-like barrier to protect vehicles.
   pset: Pset_WallCommon
@@ -2577,9 +2653,13 @@
     unit: ft
     values: ['100']
     definition: '"Wildlife Passageway (Type MS) should be placed a minimum of 100 feet apart."'
+  notes: >-
+    Read off the sheet image: the passageway is a semicircular opening R = 9" at the base of the barrier,
+    1'-6" wide and 9" high, through the full 24" base; the lowest #5 bars are 10" and 1'-1" above the
+    base, clear of the opening. Section A-A shows Concrete Barrier Type 60M.
   unread: >-
-    The item is named WILDLIFE PASSAGE WAY (TYPE S); matching it to Type MS is a reading of the names.
-    The opening's width and height (24", 9" and 10" appear) were not assigned with confidence.
+    The item is named WILDLIFE PASSAGE WAY (TYPE S); matching it to Type MS is a reading of the names,
+    which the sheet does not settle.
 - code: a76k-wildlife-passageway-type-mm
   sheet: A76K
   name: Concrete barrier wildlife passageway (Type MM)
@@ -2603,7 +2683,9 @@
     definition: >-
       "Wildlife passageways should be placed a minimum of 100 feet apart to allow a minimum of 100 feet
       of concrete barrier length between openings."
-  unread: Matching item WILDLIFE PASSAGE WAY (TYPE M) to Type MM is a reading of the names.
+  unread: >-
+    Matching item WILDLIFE PASSAGE WAY (TYPE M) to Type MM is a reading of the names; the sheet does not
+    name a pay item.
 - code: a76l-wildlife-passageway-type-ml
   sheet: A76L
   name: Concrete barrier wildlife passageway (Type ML)
@@ -2628,7 +2710,7 @@
     values: ['100']
     definition: '"Minimum length of barrier between wildlife passageways should be 100''-0"."'
   notes: Barrier ends flared 20:1 or flatter.
-  unread: No item names a Type L or ML wildlife passageway.
+  unread: No item names a Type L or ML wildlife passageway; the sheet does not name a pay item.
 - code: a77l1-midwest-guardrail-system
   sheet: A77L1
   also: [A77L2, A77M1, A77N3, A77N4]
@@ -3061,8 +3143,8 @@
     definition: Single or double thrie beam barrier.
   notes: See A79A3 for the AGT Post T2 and transition block at post No. T2.
   unread: >-
-    The sheet shows no limits of payment; the thrie beam and MGS items are listed on the assumption each
-    side is paid as its own railing.
+    The sheet image confirms no limits of payment are shown; the thrie beam and MGS items are listed on
+    the assumption each side is paid as its own railing, which the sheet does not settle.
 - code: a78p2-thrie-beam-barrier-transition-to-thrie-beam-rail
   sheet: A78P2
   name: Thrie beam barrier (Type M) transition to thrie beam rail
@@ -3216,8 +3298,10 @@
   notes: >-
     "At Double AGT connection where anchor block or bridge rail width is less than 1'-9", a metal box
     spacer with a minimum thickness of 1 1/2" or Type B metal plate washers for less than 1 1/2" should
-    be used." "For Type Double AGT, use Type A washers on the face of both end caps at ... bolted connections."
-  unread: No item names Double AGT separately; the AGT item is listed.
+    be used." "For Type Double AGT, use Type A washers on the face of both end caps at 5/8" bolted connections."
+    (fraction read off the sheet image). The plan of the Type Double AGT carries the label "PAY LIMITS
+    FOR TRANSITION RAILING (TYPE AGT)", so the Double AGT is paid as Transition Railing (Type AGT) (read
+    off the sheet image).
 - code: a79a2-transition-railing-type-agt-to-thrie-beam-barrier
   sheet: A79A2
   also: [A79A3]
@@ -3454,8 +3538,9 @@
     any one project." "Offset to be 2'-0" at monument locations, measured at right angles to R/W lines.
     Taper to achieve offset to be at least 20'-0" long."
   unread: >-
-    The sheet keys fabric types CL-4 and CL-6 and fence heights to 10'-0"; the items for CL-5 and CL-8
-    are listed because those heights are in the table, which is an inference from the item names.
+    The sheet keys fabric types CL-4 and CL-6 only (confirmed on the sheet image) and fence heights to
+    10'-0"; the items for CL-5 and CL-8 are listed because those heights are in the table, which is an
+    inference from the item names.
 - code: a85-chain-link-gate
   sheet: A85
   also: [A85A]
@@ -3563,10 +3648,12 @@
     definition: '"At 1320''-0" maximum intervals for BW fence."'
   notes: >-
     "Offset to be 2'-0" at monument locations." "Post dimensions and weights are minimums. Larger sizes
-    may be used on approval of the Engineer."
+    may be used on approval of the Engineer." Read off the sheet image: the wood post installation shows
+    Type BW with five barbed wire strands at 10" spacing, the lowest 10" above ground, on 7'-0" line posts
+    embedded 2'-6".
   unread: >-
-    The number of barbed wire strands is not stated on the sheet; the 4-strand and 6-strand items are
-    listed as variants of Type BW.
+    The sheet draws five strands but never states a strand count; the 4-strand and 6-strand items are
+    listed as variants of Type BW, which the sheet does not settle.
 - code: a86-fence-type-wm
   sheet: A86
   also: [A86A, A86B, A86C, A86D]
@@ -3652,7 +3739,8 @@
     role: project
     unit: ft
     definition: '"GATEWAY WIDTH".'
-  unread: No item names a gateway; it may be paid with the fence.
+  unread: >-
+    No item names a gateway; it may be paid with the fence. The sheet does not name a pay item.
 - code: a87a-curb-type-a1
   sheet: A87A
   name: Curb Type A1
@@ -3745,7 +3833,9 @@
 - code: a87a-curb-type-a3
   sheet: A87A
   name: Curb Type A3
-  definition: A Type A curb "superimposed on existing pavement", doweled with
+  definition: >-
+    A Type A curb "superimposed on existing pavement", doweled with #4 dowels at 4'-0" and a #4 longitudinal
+    bar.
   ifc: [IfcKerb]
   ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
   pset: null
@@ -3867,7 +3957,9 @@
 - code: a87a-curb-type-b3
   sheet: A87A
   name: Curb Type B3
-  definition: A Type B curb "superimposed on existing pavement", doweled with
+  definition: >-
+    A Type B curb "superimposed on existing pavement", doweled with #4 dowels at 4'-0" and a #4 longitudinal
+    bar.
   ifc: [IfcKerb]
   ifc_reason: IfcKerb is a rigid border at the edge of the carriageway.
   pset: null
@@ -3995,8 +4087,8 @@
     '730020': MINOR CONCRETE (CURB) (CY) (CY)
   properties: []
   unread: >-
-    Type H is not in the CURB QUANTITIES table; its quantity and item on bridges may be structural concrete
-    instead of minor concrete.
+    Type H is not in the CURB QUANTITIES table (confirmed on the sheet image); its quantity and item on
+    bridges may be structural concrete instead of minor concrete, which the sheet does not say.
 - code: a87a-driveway
   sheet: A87A
   name: Driveway
@@ -4242,8 +4334,9 @@
   sheet: A88B
   name: Island passageway Type A
   definition: >-
-    A passageway cut at street level through a raised island between two traveled ways, 5'-0" Min wide,
-    sloped to drain at 1.5% Max.
+    A straight passageway cut at street level across a raised island between two traveled ways, 4'-2"
+    Min clear width, through an island 6'-0" Min wide, with a detectable warning surface at each end,
+    sloped to drain at 1.5% Max (read off the sheet image).
   ifc: [IfcSlab, IfcSlabSIDEWALK]
   ifc_reason: >-
     SIDEWALK is "the slab used to represent a sidewalk"; the passageway is the pedestrian slab through
@@ -4259,16 +4352,21 @@
     definition: Passageway thickness "T".
   notes: >-
     "Where an island passageway length is greater than or equal to 6'-0", but less than 8'-0", each detectable
-    warning surface shall extend the full width and 2'-0" depth of the passageway length. Where ... greater
-    than or equal to 8'-0", ... 3'-0" depth."
-  unread: >-
-    No item names an island passageway; the 5'-0" Min width is read from the plan label and may belong
-    to the crosswalk.
+    warning surface shall extend the full width and 2'-0" depth of the passageway length. Where an island
+    passageway length is greater than or equal to 8'-0", each detectable warning surface shall extend
+    the full width and 3'-0" depth of the passageway length. Detectable warning surfaces shall extend
+    the full width of the island passageway except a maximum gap of 1 inch is allowed on each side of
+    the passageway." (read off the sheet image). Section B-B: 4'-2" Min clear passageway between retaining
+    curbs, 6" Typ to the surface of the raised island. The 5'-0" Min on the sheet is the crosswalk of
+    the Case CM curb ramp, not this passageway.
+  unread: No item names an island passageway; the sheet does not name a pay item.
 - code: a88b-island-passageway-type-b
   sheet: A88B
   name: Island passageway Type B
   definition: >-
-    An island passageway with a curb ramp at one end, through a raised island between traveled ways.
+    A two-leg passageway cut at street level through a triangular raised island between two traveled ways,
+    each leg 4'-2" Min wide with a detectable warning surface at the island edge, sloped to drain at 1.5%
+    Max; the curb ramps are on the sidewalks across the traveled ways (read off the sheet image).
   ifc: [IfcSlab, IfcSlabSIDEWALK]
   ifc_reason: SIDEWALK is the pedestrian slab through the island.
   pset: Pset_SlabCommon
@@ -4280,14 +4378,14 @@
     unit: in
     values: [3 1/2 Min]
     definition: Passageway thickness "T".
-  unread: >-
-    No item names an island passageway; the Type B and Type C configurations (curb ramps at one or both
-    ends) are read from the plan labels and should be checked.
+  unread: No item names an island passageway; the sheet does not name a pay item.
 - code: a88b-island-passageway-type-c
   sheet: A88B
   name: Island passageway Type C
   definition: >-
-    An island passageway with curb ramps up to a raised level across the island, 4'-2" Min level platform.
+    A three-leg passageway cut at street level through a triangular raised island, each leg 4'-2" Min
+    wide with a detectable warning surface at the island edge, sloped to drain at 1.5% Max (read off the
+    sheet image).
   ifc: [IfcSlab, IfcSlabSIDEWALK]
   ifc_reason: SIDEWALK is the pedestrian slab through the island.
   pset: Pset_SlabCommon
@@ -4299,4 +4397,4 @@
     unit: in
     values: [3 1/2 Min]
     definition: Passageway thickness "T".
-  unread: No item names an island passageway.
+  unread: No item names an island passageway; the sheet does not name a pay item.
