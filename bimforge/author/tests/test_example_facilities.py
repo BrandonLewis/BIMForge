@@ -117,7 +117,8 @@ def test_the_facility_is_named_for_the_structure(built):
     assert not set(names.values()) & {
         "standard-plan", "box-culvert", "culvert-wingwall", "culvert-headwall",
         "pipe-headwall", "bridge-standard", "demo-box", "tubular-handrail",
-        "concrete-barrier-732sw", "concrete-barrier-842"}
+        "concrete-barrier-732sw", "concrete-barrier-842", "approach-slab",
+        "spillway", "pipe-supports", "headwall-926"}
 
 
 def _homes(f) -> dict:

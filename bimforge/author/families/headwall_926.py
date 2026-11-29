@@ -2,7 +2,7 @@
 footing + splayed triangular wingwalls + cutoff wall, with optional trash
 rack and guardrail.
 
-Geometry per the Steelridge build_outfall reference: headwall spans E-W at
+Geometry per a reference outfall build: headwall spans E-W at
 the local origin (front face y=0, discharge toward -Y); the footing plan is
 a trapezoid splaying toward the discharge; wingwalls are triangular plates
 along the footing's splayed side edges (full height at the headwall, zero at
@@ -15,8 +15,10 @@ attaches at hw_w/2 rather than the source's trapezoid-interpolated offset —
 about 0.24% less wingwall volume than the reference geometry. Acceptable at
 takeoff precision; revisit if source-exact fidelity is ever required.
 
-Rack/guardrail (OPTIONS; the source drawings carried only note text, so the
-geometry here is deliberately minimal, closed-form new work):
+Rack/guardrail (OPTIONS): the reference drawings carried only note text for
+them; the County of Sacramento's 9-26G (trash rack) and 9-26H sheet 3
+(guardrail) now give them, which the family models only minimally, as
+closed-form new work (see roadmap P.15):
   * rack: a grate of flat bars over the pipe opening — n_bars vertical flat
     bars spanning the opening diameter, weight = n * L * (w*t) * steel;
   * guardrail: posts + one rail tube along the top of the headwall.
