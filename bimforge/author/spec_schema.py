@@ -404,7 +404,65 @@ def _validator_class():
     checker = base.TYPE_CHECKER.redefine(
         "integer",
         lambda _c, v: isinstance(v, int) and not isinstance(v, bool))
-    return jsonschema.validators.extend(base, type_checker=checker)
+    return jsonschema.validators.extend(
+        base, type_checker=checker,
+        validators={"patternProperties": _pattern_properties,
+                    "additionalProperties": _additional_properties})
+
+
+# A YAML mapping key may be a number (a table's rows are keyed by number:
+# box culvert's covers), which jsonschema's own patternProperties and
+# additionalProperties cannot take: they regex-match the key as a string
+# and sort the extras, a TypeError beside a string key. These two are
+# jsonschema's, but match a number key as the JSON string it would be
+# and sort the extras by str. Every other non-string key is taken out
+# before validation (_checkable).
+def _pattern_properties(validator, patterns, instance, schema):
+    if not validator.is_type(instance, "object"):
+        return
+    for pattern, sub in patterns.items():
+        for k, v in instance.items():
+            if re.search(pattern, str(k)):
+                yield from validator.descend(v, sub, path=k,
+                                             schema_path=pattern)
+
+
+def _additional_properties(validator, extra, instance, schema):
+    if not validator.is_type(instance, "object"):
+        return
+    from jsonschema.exceptions import ValidationError
+    props = schema.get("properties", {})
+    patterns = "|".join(schema.get("patternProperties", {}))
+    extras = [k for k in instance if k not in props
+              and not (patterns and re.search(patterns, str(k)))]
+    if validator.is_type(extra, "object"):
+        for k in extras:
+            yield from validator.descend(instance[k], extra, path=k)
+    elif not extra and extras:
+        names = sorted(extras, key=str)
+        joined = ", ".join(map(repr, names))
+        verb = "was" if len(names) == 1 else "were"
+        if patterns:
+            verb = "does" if len(names) == 1 else "do"
+            regexes = ", ".join(map(repr, sorted(
+                schema["patternProperties"])))
+            yield ValidationError(f"{joined} {verb} not match any of the "
+                                  f"regexes: {regexes}")
+        else:
+            yield ValidationError(f"Additional properties are not allowed "
+                                  f"({joined} {verb} unexpected)")
+
+
+def _errors(validator, instance) -> list:
+    """The validator's errors for instance, sorted by path. A TypeError
+    is a key no keyword here can take (unevaluatedProperties meeting a
+    number key beside patternProperties): it is said, not raised."""
+    try:
+        return sorted(validator.iter_errors(instance), key=_path_key)
+    except TypeError as exc:
+        from jsonschema.exceptions import ValidationError
+        return [ValidationError(f"cannot be checked against its schema: "
+                                f"{exc} (a key that is not a string)")]
 
 
 def _contains_message(e) -> str:
@@ -439,32 +497,59 @@ BOOL_KEY_MESSAGE = ("key read as true/false by YAML 1.1 (a bare "
                     "on/off/yes/no/y/n); quote it, e.g. \"on\":")
 
 
-def _bool_keys(node, at: list) -> list[Problem]:
-    """A Problem for every mapping key that is a bool, at its path (the key
-    written true/false), walking the whole document."""
-    out = []
+#: what a null mapping key is: YAML reads a bare ~ or an empty key as one.
+#: Exception 2, silently lost: no lookup the build makes reads a null key
+NULL_KEY_MESSAGE = ("key read as null by YAML (a bare ~ or an empty "
+                    "key); quote it or remove it")
+
+
+def _key_problem(key) -> str | None:
+    """What is wrong with a mapping key no schema can check, or None. A
+    string or a number is a key (a table's rows are keyed by number); a
+    bool (YAML 1.1's on/off), a null or anything else YAML reads (a date)
+    is not."""
+    if isinstance(key, bool):
+        return BOOL_KEY_MESSAGE
+    if key is None:
+        return NULL_KEY_MESSAGE
+    if isinstance(key, (str, int, float)):
+        return None
+    return (f"key {key!r} read as a {type(key).__name__} by YAML; quote "
+            f"it")
+
+
+def _key_part(key) -> str:
+    """A key as it is written in a spec path: true/false, null."""
+    if isinstance(key, bool):
+        return str(key).lower()
+    return "null" if key is None else str(key)
+
+
+def _checkable(node, at: str = "", layer: str = "schema"):
+    """(node as jsonschema may take it, the problems): a copy without the
+    mapping keys _key_problem refuses, each a Problem at its path (the
+    key written true/false/null), walking the whole document."""
     if isinstance(node, dict):
+        out, probs = {}, []
         for key, val in node.items():
-            here = [*at, str(key).lower() if isinstance(key, bool) else key]
-            if isinstance(key, bool):
-                out.append(Problem(_spec_path(here), BOOL_KEY_MESSAGE))
-            out += _bool_keys(val, here)
-    elif isinstance(node, list):
+            part = _key_part(key)
+            here = f"{at}.{part}" if at else part
+            msg = _key_problem(key)
+            if msg:
+                probs.append(Problem(here, msg, layer))
+            sub, more = _checkable(val, here, layer)
+            probs += more
+            if not msg:
+                out[key] = sub
+        return out, probs
+    if isinstance(node, list):
+        out, probs = [], []
         for i, val in enumerate(node):
-            out += _bool_keys(val, [*at, i])
-    return out
-
-
-def _only_bool_extras(e) -> bool:
-    """Whether an additionalProperties error is only about bool keys, which
-    _bool_keys already names."""
-    if e.validator != "additionalProperties" or not isinstance(e.instance,
-                                                               dict):
-        return False
-    props = (e.schema.get("properties") or {}) if isinstance(e.schema,
-                                                             dict) else {}
-    extra = [k for k in e.instance if k not in props]
-    return bool(extra) and all(isinstance(k, bool) for k in extra)
+            sub, more = _checkable(val, f"{at}[{i}]", layer)
+            out.append(sub)
+            probs += more
+        return out, probs
+    return node, []
 
 
 def _static(doc: object, family_paths) -> list[Problem]:
@@ -475,10 +560,9 @@ def _static(doc: object, family_paths) -> list[Problem]:
     schema = spec_schema([name] if declared else [],
                          {name: declared} if declared else None)
     validator = _validator_class()(schema)
-    out = _bool_keys(doc, [])
+    checked, out = _checkable(doc)
     out += [Problem(_spec_path(e.absolute_path), _message(e))
-            for e in sorted(validator.iter_errors(doc), key=_path_key)
-            if not _only_bool_extras(e)]
+            for e in _errors(validator, checked)]
     if isinstance(name, str) and not declared:
         from bimforge.author.families import registry
         known = registry.available(family_paths)
@@ -994,10 +1078,10 @@ def _second_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
         return refs     # nothing to hold the tables to
     tables = (spec.get("params") or {}).get("tables") or {}
     if tschema:
-        errors = _validator_class()(tschema).iter_errors(tables)
-        out = [Problem(_spec_path(["params", "tables", *e.absolute_path]),
-                       _message(e), "tables")
-               for e in sorted(errors, key=_path_key)]
+        checked, out = _checkable(tables, "params.tables", "tables")
+        out += [Problem(_spec_path(["params", "tables", *e.absolute_path]),
+                        _message(e), "tables")
+                for e in _errors(_validator_class()(tschema), checked)]
         if out:
             return refs + out
     label = spec.get("_tables_standard") or "the spec's tables"

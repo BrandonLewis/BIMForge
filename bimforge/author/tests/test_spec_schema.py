@@ -1033,8 +1033,105 @@ def test_a_bare_on_key_is_named_as_yaml_reads_it(tmp_path):
 
 
 def test_bool_keys_are_found_anywhere():
-    assert [p.path for p in ss._bool_keys(
-        {"a": [{"b": {False: 1}}], True: 2}, [])] == ["a[0].b.false", "true"]
+    checked, probs = ss._checkable({"a": [{"b": {False: 1}}], True: 2})
+    assert [p.path for p in probs] == ["a[0].b.false", "true"]
+    assert checked == {"a": [{"b": {}}]}
+
+
+def _demo_with_keys(tmp_path, keys_yaml: str):
+    """The demo-box spec with `keys_yaml` (raw YAML lines) added to its
+    params, so YAML reads the keys as it reads a user's."""
+    path = _demo_spec(tmp_path)
+    text = path.read_text("utf-8")
+    path.write_text(text.replace("params:\n", "params:\n" + keys_yaml, 1),
+                    "utf-8")
+    return path
+
+
+def test_a_bare_on_key_beside_a_misspelt_key_names_each_once(tmp_path):
+    path = _demo_with_keys(tmp_path, "  on: 1\n  foo: 1\n")
+    assert True in yaml.safe_load(path.read_text("utf-8"))["params"]
+    probs = ss.check_spec(path)
+    assert ss.Problem("params.true", ss.BOOL_KEY_MESSAGE) in probs
+    extra = [p for p in probs if "Additional properties" in p.message]
+    assert [p.path for p in extra] == ["params"]
+    # the typo is named; the bool key only once, by its own problem
+    assert "'foo'" in extra[0].message and "True" not in extra[0].message
+
+
+def test_a_null_key_is_named_at_its_path(tmp_path):
+    path = _demo_with_keys(tmp_path, "  ~: 1\n  foo: 1\n")
+    probs = ss.check_spec(path)
+    assert [p.path for p in probs if "null" in p.message] == ["params.null"]
+    assert not [p for p in probs if "None" in p.message], probs
+
+
+def test_an_int_key_beside_a_string_key_in_a_closed_mapping(tmp_path):
+    probs = ss.check_spec(_demo_with_keys(tmp_path, "  3: 1\n  foo: 1\n"))
+    assert [(p.path, p.message) for p in probs] == [
+        ("params", "Additional properties are not allowed (3, 'foo' were "
+                   "unexpected)")]
+
+
+def _patterned(monkeypatch):
+    """A third-party family whose params schema has patternProperties,
+    where jsonschema matches every key as a string."""
+    name = _third_party(monkeypatch)
+    sys.modules["fake_family_mod"].PARAMS_SCHEMA = {"params": {
+        "type": "object", "properties": {"n": {"type": "integer"}},
+        "patternProperties": {"^x_": {"type": "number"}},
+        "additionalProperties": False}}
+    return name
+
+
+def _as_family(path, name):
+    text = path.read_text("utf-8").replace("family: demo-box",
+                                           f"family: {name}")
+    path.write_text(text, "utf-8")
+    return path
+
+
+@pytest.mark.parametrize("keys", ["  on: 1\n  foo: 1\n",
+                                  "  3: 1\n  foo: 1\n"])
+def test_non_string_keys_never_crash_a_patterned_schema(tmp_path,
+                                                        monkeypatch, keys):
+    name = _patterned(monkeypatch)
+    path = _as_family(_demo_with_keys(tmp_path, keys), name)
+    probs = ss.failing(ss.check_spec(path))
+    assert any("'foo'" in p.message for p in probs), probs
+
+
+def test_non_string_keys_never_crash_spec_check_or_the_build(
+        tmp_path, monkeypatch, capsys):
+    from bimforge.author.families.registry import build_from_spec
+    from bimforge.bim.cli import main
+    name = _patterned(monkeypatch)
+    path = _as_family(_demo_with_keys(
+        tmp_path, "  on: 1\n  3: 1\n  ~: 1\n  foo: 1\n"), name)
+    path.write_text(path.read_text("utf-8") + "gate: {schema: error}\n",
+                    "utf-8")
+    assert main(["spec-check", str(path)]) == 1
+    out = capsys.readouterr().out
+    assert "schema: params.true:" in out and "schema: params.null:" in out
+    assert build_from_spec(str(path), check_only=True) == 1
+    assert "spec-check: schema: params:" in capsys.readouterr().err
+
+
+def test_non_string_keys_in_the_tables_never_crash(tmp_path, monkeypatch):
+    name = _third_party(monkeypatch)
+    sys.modules["fake_family_mod"].PARAMS_SCHEMA = {
+        "params": {"type": "object"},
+        "tables": {"type": "object", "additionalProperties": {
+            "type": "object", "patternProperties": {"^r": {}},
+            "additionalProperties": False}}}
+    path = _spec_with(tmp_path, family=name, params={"tables_file": "t.yaml"})
+    (tmp_path / "t.yaml").write_text("a: {r1: 1, 3: 1, on: 1, ~: 1}\n",
+                                     "utf-8")
+    probs = ss.failing(ss.check_spec(path))
+    paths = {p.path for p in probs}
+    assert {"params.tables.a.true", "params.tables.a.null"} <= paths, probs
+    assert any("3" in p.message and p.path == "params.tables.a"
+               for p in probs), probs
 
 
 def test_the_shipped_spec_schema_json_is_current():
