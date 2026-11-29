@@ -95559,6 +95559,26 @@
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-7-deck-drain-type-d-3"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-deck-drain-type-a"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-deck-drain-type-b"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-area-drain"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-pedestrian-structure-drain"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b7-5-deck-bleeder-drain"
         }
       ]
     },
