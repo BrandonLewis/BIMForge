@@ -101,8 +101,10 @@ def test_a_missing_jsonschema_names_the_schema_extra(monkeypatch, capsys):
     from bimforge.author import spec_schema as ss
 
     def no_jsonschema(*_a, **_k):
+        # as spec_schema._require_jsonschema raises it
         raise ImportError("checking a spec needs jsonschema: "
-                          "pip install bimforge[schema]")
+                          "pip install bimforge[schema]", name="jsonschema")
     monkeypatch.setattr(ss, "check_spec", no_jsonschema)
     assert main(["spec-check", "whatever.spec.yaml"]) == 1
-    assert "bimforge[schema]" in capsys.readouterr().err
+    assert ('pip install "bimforge[schema]"  (or "bimforge[all]")'
+            in capsys.readouterr().err)
