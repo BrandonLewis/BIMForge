@@ -34,7 +34,7 @@ import ifcopenshell.guid  # noqa: E402
 from bimforge.author.gate import alignment_issues  # noqa: E402
 
 from bimforge.bim.tests._conformance import (  # noqa: E402
-    CONFORMANCE_SPECS, EXAMPLES, SCHEMAS, VARIANTS, X3,
+    CONFORMANCE_SPECS, EXAMPLES, IFC4, SCHEMAS, VARIANTS, X3,
     schemas_of)
 
 
@@ -399,6 +399,33 @@ def test_the_standard_sets_alone_variant_pays_as_its_example(built, schema):
     variant = rows("standard-qto-only")
     assert variant and all(r[4] for r in variant)
     assert variant == rows("caltrans-b3-retaining-wall")
+
+
+def test_a_facility_part_holds_its_elements_on_ifc4x3(built):
+    """The demo-box-facility-part variant keeps the IfcFacilityPartCommon
+    writer built: its part, under the facility, holds the footings."""
+    import ifcopenshell.util.element as E
+    f = ifcopenshell.open(str(_built_or_skip(built, "demo-box-facility-part",
+                                             X3)))
+    (part,) = f.by_type("IfcFacilityPartCommon")
+    assert (part.Name, part.UsageType) == ("Demo Footings", "REGION")
+    assert part.Decomposes[0].RelatingObject.is_a() == "IfcFacility"
+    footings = f.by_type("IfcFooting")
+    assert len(footings) == 2
+    assert all(E.get_container(el) == part for el in footings)
+
+
+def test_ifc4_writes_the_facility_part_as_a_building_storey(built):
+    """IFC4 has no facility: the same spec writes a building and storey,
+    and the storey holds the footings."""
+    import ifcopenshell.util.element as E
+    f = ifcopenshell.open(str(_built_or_skip(built, "demo-box-facility-part",
+                                             IFC4)))
+    assert f.schema == "IFC4"
+    (storey,) = f.by_type("IfcBuildingStorey")
+    assert storey.Decomposes[0].RelatingObject.is_a() == "IfcBuilding"
+    assert all(E.get_container(el) == storey
+               for el in f.by_type("IfcFooting"))
 
 
 @pytest.mark.parametrize("schema", SCHEMAS)

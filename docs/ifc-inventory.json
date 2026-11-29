@@ -1052,6 +1052,11 @@
    "build"
   ]
  },
+ "entity|IfcFacilityPartCommon": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcFooting": {
   "IFC4": [
    "build"

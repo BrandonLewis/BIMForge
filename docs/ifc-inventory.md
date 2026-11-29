@@ -67,6 +67,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcFaceOuterBound | build | both |
 | IfcFacetedBrep | build | both |
 | IfcFacility | build | IFC4X3 |
+| IfcFacilityPartCommon | build | IFC4X3 |
 | IfcFooting | build | both |
 | IfcFootingType | build | both |
 | IfcGeographicElement | build | both |

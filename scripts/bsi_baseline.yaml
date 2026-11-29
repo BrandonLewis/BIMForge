@@ -48,6 +48,8 @@ accepted:
       - concrete-barrier-842
       - concrete-barrier-842-ifc4
       - demo-box
+      - demo-box-facility-part
+      - demo-box-facility-part-ifc4
       - demo-box-ifc4
       - dxf2bim-sample
       - dxf2bim-sample-ifc4
@@ -105,6 +107,8 @@ accepted:
       - concrete-barrier-842
       - concrete-barrier-842-ifc4
       - demo-box
+      - demo-box-facility-part
+      - demo-box-facility-part-ifc4
       - demo-box-ifc4
       - federated-headwalls
       - federated-headwalls-ifc4

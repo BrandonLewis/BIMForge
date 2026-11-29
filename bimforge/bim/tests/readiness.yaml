@@ -299,6 +299,20 @@ specs:
       dimensions: a demonstration family, not modelled to the standard
       formulas: a demonstration family, not modelled to the standard
       route: a demonstration family, not modelled to the standard
+  demo-box-facility-part:
+    elements: 2
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: all
+    why:
+      typed: a demonstration family, not modelled to the standard
+      class: a demonstration family, not modelled to the standard
+      dimensions: a demonstration family, not modelled to the standard
+      formulas: a demonstration family, not modelled to the standard
+      route: a demonstration family, not modelled to the standard
   standard-qto-only:
     elements: 16
     typed: all
