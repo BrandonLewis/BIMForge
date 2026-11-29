@@ -2,6 +2,178 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+Quantities in buildingSMART's standard quantity sets (M.17, #<PR>). This release is the overlap: the old generic sets are still written beside the new ones, so readers can move first.
+
+**For every reader: `Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` are deprecated.** 0.1.135 writes them as before; 0.1.136 drops them, and buildingSMART's QTY001 leaves `scripts/bsi_baseline.yaml` with them (C.14). Read each element's standard set for its class (`Qto_WallBaseQuantities`, `Qto_FootingBaseQuantities`, ...) and `BIMForge_BaseQuantities` instead. The table at the end of this section, and `bimforge/bim/contract/qto_moves.json` per schema and class, say where each old quantity is now. Until 0.1.136 each quantity is stated twice per element. A reader that reads one named quantity from one set, or set by set, sees no change. A reader that adds up every quantity across all of an element's sets counts each one twice. If a reader reports that, the fallback is to make the old set opt-in (a `--legacy-qto` flag, not built) instead. A `dxf2bim` slab or wall never had an old set, so some of its quantities move now (see Changed).
+
+**For BidSheet.ai and other `est-bim` callers:** `est-bim estimate5d` now prices the road-corridor example, which 0.1.134 refused (see Fixed). The first import of a 0.1.135 file reports every modelled quantity as changed, once, with identical values. `est-bim validate` now checks in its own code that a classified element carries a quantity to measure, where `takeoff.ids` checked it before. The finding keeps its label and section, and its message is new. The takeoff JSON names the measure each element was read under: on a file with the new sets alone, a wall's is `GrossFootPrintArea` where it was `GrossArea`. Totals are unchanged.
+
+**For IFC readers (ProjectCommand among them):** each cost item references the one quantity it priced, in the new sets. `carry_forward` moves a check on an old set's quantity to the set the rebuilt element states it in, and reports each move.
+
+### Added
+
+- **Quantities in buildingSMART's standard sets (M.17).** `build` and
+  `dxf2bim` write every element's quantities in the standard quantity set
+  of the class it is written as (`Qto_WallBaseQuantities`,
+  `Qto_FootingBaseQuantities`, `Qto_SlabBaseQuantities`, and the beam,
+  column, member, pile, plate, pipe-segment, covering, reinforcing,
+  railing, course and earthworks sets). A quantity goes there under the
+  standard name when the standard meaning is what bimforge measured. The
+  rest go in `BIMForge_BaseQuantities`: Count outside a reinforcing set,
+  the footprint's mean Width and the volume-equivalent Height, a slab's
+  Length, a column's and a member's plan Length, OuterSurfaceArea, and
+  every quantity of a class with no standard set (a proxy, a fastener, an
+  accessory, an assembly, pay-item excavation, a bearing, a geographic
+  element, and the IFC4X3-only classes on IFC4). Each quantity is stated
+  once across the two sets, with the value and unit it had. A wall's
+  GrossArea is its `GrossFootPrintArea` (IFC4: `GrossFootprintArea`), and
+  a bar's GrossWeight its `Weight`. One reviewed table,
+  `bimforge/author/standard_qto.py`, decides, and a test holds it to
+  ifcopenshell's quantity templates on IFC4X3 and IFC4. The road
+  corridor's sets go through it too. M.3's formulas keep their text: the
+  box's Length is in the standard set and its Width and Height in
+  `BIMForge_BaseQuantities`, and the gate reads a formula over both. A
+  name the two sets state with different values fails it.
+  `Element.standard_qto` takes `count` and `weight` (lb) measures. The
+  emit now fails on a family value that is not a finite number, on a name
+  its set's template does not define, and on a value the build measured
+  differently (relative 1e-6). No shipped family gives one. The new sets
+  have keyed GlobalIds and are written after the sweep, so no recorded
+  GlobalId moves; the IFC4 golden digests are re-recorded.
+- **`bimforge/bim/contract/qto_moves.json`.** Per schema and class, where
+  each quantity of `Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` is
+  stated from this release, for every quantity bimforge writes
+  (`Qto_BaseQuantities.Height` -> `BIMForge_BaseQuantities.Height` on a
+  wall, never the standard set's Height). It is generated from the table
+  (`python -m bimforge.author.standard_qto`) and held by tests to the
+  table and to what a build writes. It is for a reader that keys records
+  by GlobalId, set and name outside the file.
+- **A spec can leave the old sets out.** `outputs: {ifc_legacy_qto:
+  false}` builds the IFC without `Qto_BaseQuantities` (default `true`).
+  The conformance spec `standard-qto-only` builds the B3 wall that way, on
+  both schemas, and CI holds its outputs to no QTY001.
+
+### Changed
+
+- **Readers take the standard set first.** A name in several of an
+  element's sets is read from the standard set, then
+  `BIMForge_BaseQuantities`, then the old set (`ifc_takeoff`, `ifc2gis`,
+  `model-elements`). The values agree, so every takeoff of a bimforge file
+  is unchanged. The takeoff reads Depth, Thickness, UndisturbedVolume,
+  CompactedVolume and LooseVolume, and never reads
+  `Qto_BodyGeometryValidation`. A map's `GrossArea` reads a wall's
+  `GrossFootPrintArea` (IFC4: `GrossFootprintArea`), so a wall that states
+  only `Qto_WallBaseQuantities` (a Revit or Tekla export, say) is now paid
+  off its footprint, where it was skipped. The takeoff JSON records the
+  name it read: on a file with the new sets alone a wall's element row
+  says `GrossFootPrintArea`, and `takeoff check` follows the alias, so an
+  overlap takeoff and a new-sets takeoff compare clean.
+- **`model-elements` names the set it read.** `source` is the set the
+  value was read from (`Qto_WallBaseQuantities.GrossVolume`,
+  `BIMForge_BaseQuantities.GrossVolume`). `--form-area` takes the new
+  names and follows an old `Qto_BaseQuantities.Name` to its new set.
+- **For BidSheet.ai: the first import after the switch reports every
+  modelled element as changed, once.** BidSheet.ai stores `source` in each
+  modelled quantity's formula text (`IFC <source>`) and matches only its
+  `IFC` prefix, so an import of a 0.1.135 file reports every modelled
+  quantity changed with identical values. Values, units and prices are
+  unchanged, and the workbook fingerprint does not include the formula. A
+  build-to-build compare also reports the added sets, and a count of
+  stated quantities doubles.
+- **`est-bim validate` checks that a classified element has a quantity to
+  measure; `takeoff.ids` no longer does.** IDS cannot say "some quantity
+  set holds one", and an element's quantities are now split between its
+  standard set and `BIMForge_BaseQuantities`. The check reads the same sets
+  the takeoff does. Its finding keeps the label `takeoff.ids: Classified
+  elements carry a quantity to measure`, the takeoff section and its
+  verdict. Its message now names the element and the names the takeoff
+  can sum. A third-party IDS tool running `takeoff.ids` no longer checks
+  this. `takeoff.ids` adds the new names to its dimension check and its
+  summable list (GrossFootPrintArea and GrossFootprintArea,
+  UndisturbedVolume, CompactedVolume, LooseVolume, and Depth and Thickness
+  as lengths), so one of those written as the wrong `IfcQuantity` type now
+  fails.
+- **Cost items reference the new sets only.** `estimate5d` references the
+  one quantity it priced, from the new sets on every item of a schedule
+  when the file states its quantities there, so no cost item points at a
+  quantity 0.1.136 drops. It no longer references every same-named
+  quantity of an element. An older file reads each element's old set. The
+  report says which it read (`qto_sets`), and `est-bim estimate5d` prints
+  `quantities read from the new sets (M.17)`, or the old sets and the
+  first element that kept it on them.
+- **Checks follow their quantity.** `carry_forward` moves a check keyed to
+  `Qto_BaseQuantities.X` or `Qto_TakeoffBaseQuantities.X` onto the set the
+  rebuilt element states it in, by `qto_moves.json`, so it reads current
+  or lapsed, never gone. A wall's GrossArea check becomes
+  `GrossFootPrintArea` (IFC4: `GrossFootprintArea`), retitled. A check
+  already on the destination wins, and a move not made stays on the old
+  set. The carry report lists each move (`moved`, with `skipped` on one not
+  made), and `est-bim schedule --returned` prints them. `est-bim check
+  --what` help and a missing quantity's error name the class's standard
+  set.
+- **`dxf2bim` writes the standard sets.** A column, a covering or a proxy
+  keeps `Qto_TakeoffBaseQuantities` through 0.1.135 and gains its standard
+  set (where its class has one) and `BIMForge_BaseQuantities`. A slab's and
+  a wall's set always had the standard name, so it has no old set to keep,
+  and what is not standard moves now. An area slab's extrusion depth stays
+  its Width (the thickness), and a line-drawn wall keeps Width and Height.
+  A line-drawn slab keeps only GrossVolume; its Length, Width and Height
+  move to `BIMForge_BaseQuantities`. An area-drawn wall's Width and
+  Perimeter move to `BIMForge_BaseQuantities` and its GrossArea becomes
+  `GrossFootPrintArea`. A Count in the new sets is whole; the old set
+  writes it as before.
+
+### Fixed
+
+- **`est-bim estimate5d` prices the road-corridor example.** 0.1.134
+  refused it: a railing's Length was referenced in both
+  `Qto_BaseQuantities` and `Qto_RailingBaseQuantities`, so the schedule
+  read back at more than it priced ("the TENDER schedule reads
+  $155,050.33 but prices $152,455.33: not written" on a test price
+  list). Each cost item now references the one quantity it priced.
+
+### Known limitations
+
+- **`takeoff check` follows the wall alias one way.** A takeoff recorded
+  off a file with the new sets alone (a wall's measure
+  `GrossFootPrintArea`), checked against a file with the old set alone
+  (0.1.134 or older), reports the wall missing.
+- **`carry_forward` orders two old-set checks on one quantity by
+  `TimeOfApproval` as text.** That orders the times `est-bim check` writes;
+  a foreign time with a UTC offset may be misordered.
+
+#### Where the old quantities are now (M.17)
+
+| Class | To its standard set (IFC4X3) | IFC4 |
+|---|---|---|
+| IfcBeam | `Qto_BeamBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight, Length | the same |
+| IfcBearing | none | not in IFC4: written as IfcBuildingElementProxy |
+| IfcBuildingElementProxy | none | the same |
+| IfcColumn | `Qto_ColumnBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight | the same |
+| IfcCourse | `Qto_CourseBaseQuantities`: Length | not in IFC4: written as IfcBuildingElementProxy |
+| IfcCovering | `Qto_CoveringBaseQuantities`: GrossArea | the same |
+| IfcDiscreteAccessory | none | the same |
+| IfcEarthworksCut | `Qto_EarthworksCutBaseQuantities`: Length | not in IFC4: written as IfcBuildingElementProxy |
+| IfcEarthworksElement | none | not in IFC4: written as IfcBuildingElementProxy |
+| IfcEarthworksFill | `Qto_EarthworksFillBaseQuantities`: Length | not in IFC4: written as IfcBuildingElementProxy |
+| IfcElementAssembly | none | the same |
+| IfcFooting | `Qto_FootingBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight, Length | the same |
+| IfcGeographicElement | none | the same |
+| IfcMechanicalFastener | none | the same |
+| IfcMember | `Qto_MemberBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight | the same |
+| IfcPile | `Qto_PileBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight, Length | the same |
+| IfcPipeSegment | `Qto_PipeSegmentBaseQuantities`: GrossWeight, Length | the same |
+| IfcPlate | `Qto_PlateBaseQuantities`: GrossVolume, GrossWeight | the same |
+| IfcRailing | `Qto_RailingBaseQuantities`: Length | the same |
+| IfcReinforcingBar | `Qto_ReinforcingElementBaseQuantities`: Count, GrossWeight as Weight, Length | the same |
+| IfcSlab | `Qto_SlabBaseQuantities`: GrossArea, GrossVolume, GrossWeight, Perimeter | the same |
+| IfcWall | `Qto_WallBaseQuantities`: GrossArea as GrossFootPrintArea, GrossVolume, GrossWeight, Length | `Qto_WallBaseQuantities`: GrossArea as GrossFootprintArea, GrossVolume, GrossWeight, Length |
+| IfcWallStandardCase | `Qto_WallBaseQuantities`: GrossArea as GrossFootPrintArea, GrossVolume, GrossWeight, Length | `Qto_WallBaseQuantities`: GrossArea as GrossFootprintArea, GrossVolume, GrossWeight, Length |
+
+Every other quantity of `Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` goes to `BIMForge_BaseQuantities` under its own name.
+
 ## 0.1.134 — 2026-11-28
 
 One command to accept a file, `est-bim validate` (#133), with every shipped family and its options held to buildingSMART's normative rules in CI; earthwork as triangle meshes and the terrain carve as a check (#132).

@@ -163,6 +163,21 @@ IDS cannot say "in some quantity set": `est-bim validate` checks it.
 `takeoff-coverage.ids` beside it is advisory: it lists measured elements with
 no classification code, which the takeoff only warns about.
 
+Every element's quantities are in buildingSMART's standard quantity set for
+its class (`Qto_WallBaseQuantities`, `Qto_FootingBaseQuantities`, ...) under
+the standard names, where the standard meaning is what bimforge measured,
+and the rest in `BIMForge_BaseQuantities`: Count outside a reinforcing set,
+the footprint's mean Width, the volume-equivalent Height, and every quantity
+of a class with no standard set. One reviewed table,
+`bimforge/author/standard_qto.py`, decides. Through 0.1.135 the old generic
+`Qto_BaseQuantities` (dxf2bim's `Qto_TakeoffBaseQuantities`) is written
+beside them; 0.1.136 drops it. `bimforge/bim/contract/qto_moves.json` says,
+per schema and class, where each of its quantities is now. The takeoff reads
+the standard set first, then `BIMForge_BaseQuantities`, then the old set,
+and a map's `GrossArea` reads a wall's `GrossFootPrintArea` (IFC4:
+`GrossFootprintArea`), so a wall from another tool that states only
+`Qto_WallBaseQuantities` is measured too.
+
 ## Web pages: takeoff and the 4D/5D dashboard
 
 ```bash
