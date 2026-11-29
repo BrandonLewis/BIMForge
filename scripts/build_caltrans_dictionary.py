@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Caltrans 2025 dictionary (bSDD import format) from its sources.
+"""Build the Caltrans 2025 dictionaries (bSDD import format) from their sources.
 
 The classes are written by series, as the sheets were read, in
 `data/caltrans-2025/classes/<series>.yaml`, and the properties they use once,
@@ -7,8 +7,12 @@ in `data/caltrans-2025/classes/properties.yaml`. This script joins them with
 the inventory (sheet titles, specification sections) and writes
 `bimforge/caltrans/dictionary/caltrans-2025.bsdd.json`.
 
-    python scripts/build_caltrans_dictionary.py           # write the dictionary
-    python scripts/build_caltrans_dictionary.py --check   # exit 1 if it is stale
+The pay item dictionary, `caltrans-items-2025.bsdd.json` beside it, has one
+class per standard item code in `data/caltrans-2025/item-codes.yaml`, with its
+unit and measurement rule, related to the types whose `pay_items` name it.
+
+    python scripts/build_caltrans_dictionary.py           # write both dictionaries
+    python scripts/build_caltrans_dictionary.py --check   # exit 1 if either is stale
 
 A class source entry:
 
@@ -41,9 +45,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "caltrans-2025"
 SOURCES = DATA / "classes"
 OUT = ROOT / "bimforge" / "caltrans" / "dictionary" / "caltrans-2025.bsdd.json"
+ITEMS = DATA / "item-codes.yaml"
+ITEMS_OUT = OUT.with_name("caltrans-items-2025.bsdd.json")
 
 ORGANIZATION = "bimforge"
 CODE = "caltrans-2025"
+ITEMS_CODE = "caltrans-items-2025"
 VERSION = "0.1"
 IFC_REFERENCE = "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference"
 
@@ -67,8 +74,32 @@ FIXED = {
 }
 
 
-def class_uri(code: str) -> str:
-    return (f"https://identifier.buildingsmart.org/uri/{ORGANIZATION}/{CODE}/"
+#: the item list's units, as the measurement rule names them
+UNITS = {"LF": "linear foot", "EA": "each", "CY": "cubic yard", "LS": "lump sum",
+         "SQFT": "square foot", "TON": "ton", "SQYD": "square yard", "LB": "pound",
+         "DAY": "day", "STA": "station", "CF": "cubic foot", "ACRE": "acre",
+         "MFBM": "thousand foot board measure", "HR": "hour", "GAL": "gallon",
+         "WDAY": "working day", "MO": "month", "LNMI": "lane mile"}
+PAY_ITEM = "Caltrans_PayItem"
+ITEM_PROPERTIES = {
+    "PayItemUnit": {"Name": "Pay item unit", "DataType": "String",
+                    "Definition": "The unit the item list pays the item by."},
+    "SpecificationSection": FIXED["SpecificationSection"] | {
+        "Definition": "The section of the Caltrans 2025 Standard Specifications the "
+                      "item list names for the item."},
+    "PaymentClause": {"Name": "Payment clause", "DataType": "String",
+                      "Definition": "The PAYMENT clause of the Standard Specifications "
+                                    "that measures the item."},
+    "FinalPayItem": {"Name": "Final pay item", "DataType": "Boolean",
+                     "Definition": "The item list marks it F: paid on the Bid Item List "
+                                   "quantity (section 9-1.02C)."},
+    "MeasurementRule": {"Name": "Measurement rule", "DataType": "String",
+                        "Definition": "How the item's payment quantity is measured."},
+}
+
+
+def class_uri(code: str, dictionary: str = CODE) -> str:
+    return (f"https://identifier.buildingsmart.org/uri/{ORGANIZATION}/{dictionary}/"
             f"{VERSION}/class/{code}")
 
 
@@ -173,6 +204,78 @@ def build() -> dict:
     }
 
 
+def measurement_rule(item: dict) -> str:
+    """The item's measurement rule: its unit, the clause that measures it and,
+    where that clause names the item, its own sentences."""
+    unit = item["unit"]
+    rule = f"Paid by the {UNITS[unit]} ({unit})."
+    if item.get("final"):
+        rule += " A final pay item: paid on the Bid Item List quantity (section 9-1.02C)."
+    if item.get("payment_clause"):
+        rule += f" Measured as section {item['payment_clause']} provides"
+        rule += (": " + " ".join(item["measurement"])) if item.get("measurement") else "."
+    else:
+        rule += " Measured by the Engineer under section 9-1.02."
+    return rule
+
+
+def build_items(types: dict) -> dict:
+    """The pay item dictionary: a class per item code, related to the types
+    (in `types`, the built Caltrans dictionary) whose PayItem names it."""
+    items = yaml.safe_load(ITEMS.read_text(encoding="utf-8"))
+    inventory = yaml.safe_load((DATA / "inventory.yaml").read_text(encoding="utf-8"))
+    sections = {s["section"]: s for s in inventory["specifications"]}
+    pays_for: dict = {}
+    for c in types["Classes"]:
+        for cp in c["ClassProperties"]:
+            if cp["Code"] == "PayItem":
+                for v in cp["AllowedValues"]:
+                    pays_for.setdefault(v["Code"], []).append(c["Code"])
+    missing = sorted(set(pays_for) - {i["code"] for i in items})
+    assert not missing, f"pay items not in {ITEMS.name}: {missing}"
+    out = []
+    for i in items:
+        code, section = i["code"], i["section"]
+        title = sections[section]["title"]
+        rule = measurement_rule(i)
+        cps = [{"Code": "PayItemUnit", "PropertyCode": "PayItemUnit",
+                "PropertySet": PAY_ITEM, "PredefinedValue": i["unit"], "IsRequired": True},
+               {"Code": "SpecificationSection", "PropertyCode": "SpecificationSection",
+                "PropertySet": PAY_ITEM, "PredefinedValue": str(section), "IsRequired": True}]
+        if i.get("payment_clause"):
+            cps.append({"Code": "PaymentClause", "PropertyCode": "PaymentClause",
+                        "PropertySet": PAY_ITEM, "PredefinedValue": i["payment_clause"],
+                        "IsRequired": False})
+        cps += [{"Code": "FinalPayItem", "PropertyCode": "FinalPayItem",
+                 "PropertySet": PAY_ITEM, "PredefinedValue": "true" if i.get("final") else "false",
+                 "IsRequired": True},
+                {"Code": "MeasurementRule", "PropertyCode": "MeasurementRule",
+                 "PropertySet": PAY_ITEM, "PredefinedValue": rule, "IsRequired": True}]
+        entry = {"Code": code, "Name": i["description"], "ClassType": "Class",
+                 "Definition": f"Caltrans standard item {code}, paid by the "
+                               f"{UNITS[i['unit']]} under Section {section} {title}.",
+                 "RelatedIfcEntityNamesList": ["IfcCostItem"], "CountryOfOrigin": "US",
+                 "DocumentReference": "Caltrans standard item codes, 2026-04-20; "
+                                      "Caltrans 2025 Standard Specifications",
+                 "ClassProperties": cps}
+        if code in pays_for:
+            entry["ClassRelations"] = [{"RelationType": "HasReference",
+                                        "RelatedClassUri": class_uri(t)}
+                                       for t in pays_for[code]]
+        out.append(entry)
+    return {
+        "ModelVersion": "2.0", "OrganizationCode": ORGANIZATION, "DictionaryCode": ITEMS_CODE,
+        "DictionaryName": "Caltrans standard item codes (2025 Standard Specifications)",
+        "DictionaryVersion": VERSION,
+        "LanguageIsoCode": "en-US", "LanguageOnly": False, "UseOwnUri": False,
+        "License": "Apache-2.0", "Status": "Preview",
+        "MoreInfoUrl": ("https://dot.ca.gov/programs/design/"
+                        "2025-ccs-standard-plans-and-standard-specifications"),
+        "Classes": out,
+        "Properties": [{"Code": k, **v} for k, v in ITEM_PROPERTIES.items()],
+    }
+
+
 def render(doc: dict) -> str:
     """The file's text, LF as git stores it (.gitattributes keeps it LF)."""
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
@@ -181,21 +284,25 @@ def render(doc: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true",
-                    help="exit 1 if the dictionary differs from its sources")
+                    help="exit 1 if a dictionary differs from its sources")
     args = ap.parse_args(argv)
-    text = render(build())
+    types = build()
+    outputs = {OUT: render(types), ITEMS_OUT: render(build_items(types))}
     if args.check:
         # newlines normalised: a checkout made before .gitattributes, or
         # with autocrlf, may hold CRLF, and that is not staleness
-        current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if current.replace("\r\n", "\n") != text:
-            print(f"{OUT.relative_to(ROOT)} is stale: run "
+        def current(path):
+            return path.read_text(encoding="utf-8").replace("\r\n", "\n") \
+                if path.exists() else ""
+        stale = [path for path, text in outputs.items() if current(path) != text]
+        for path in stale:
+            print(f"{path.relative_to(ROOT)} is stale: run "
                   "python scripts/build_caltrans_dictionary.py", file=sys.stderr)
-            return 1
-        return 0
+        return 1 if stale else 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_bytes(text.encode("utf-8"))
-    print(f"{OUT.relative_to(ROOT)}: {len(json.loads(text)['Classes'])} classes")
+    for path, text in outputs.items():
+        path.write_bytes(text.encode("utf-8"))
+        print(f"{path.relative_to(ROOT)}: {len(json.loads(text)['Classes'])} classes")
     return 0
 
 
