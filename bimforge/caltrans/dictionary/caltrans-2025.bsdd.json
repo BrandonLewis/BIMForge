@@ -11634,7 +11634,7 @@
           "PropertyCode": "FenceHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "\"FENCE HEIGHT (Max)\", the row of the TYPICAL MEMBER DIMENSIONS table. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "\"FENCE HEIGHT (Max)\", the row of the TYPICAL MEMBER DIMENSIONS table. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "5-0",
@@ -11919,7 +11919,7 @@
           "PropertyCode": "FenceHeight",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Fence height, the row of the GATE POST table. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Fence height, the row of the GATE POST table. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "5-0",
@@ -14546,7 +14546,7 @@
           "PropertyCode": "DetectableWarningDepth",
           "PropertySet": "Caltrans_Tabulated",
           "IsRequired": false,
-          "Description": "Depth of the surface in the direction of travel (3'-0\" at ramps; 2'-0\" in island passageways 6'-0\" to 8'-0\" long). Tabulated by the sheet for the selected type.",
+          "Description": "Depth of the surface in the direction of travel (3'-0\" at ramps; 2'-0\" in island passageways 6'-0\" to 8'-0\" long). Tabulated by the sheet for the selected type. The sheet prints it in ft.",
           "AllowedValues": [
             {
               "Code": "3-0",
@@ -72886,6 +72886,4217 @@
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s100-versatile-truss-sign-structure"
         }
       ]
+    },
+    {
+      "Code": "t1-temporary-crash-cushion-module-sand-filled",
+      "Name": "Temporary crash cushion module (sand filled)",
+      "ClassType": "Class",
+      "Definition": "A sand-filled temporary crash cushion module, set on a pallet or the roadway surface, holding a nominal weight of sand (200, 400, 700, 1400 or 2100 LBS) as each array places it.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T1A, T1A1, T1B, T2",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T1A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T1A",
+          "IsRequired": true
+        },
+        {
+          "Code": "ModuleSandWeight",
+          "PropertyCode": "ModuleSandWeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Nominal weight of sand in the module, as the array diagram prints it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "200",
+              "Value": "200"
+            },
+            {
+              "Code": "400",
+              "Value": "400"
+            },
+            {
+              "Code": "700",
+              "Value": "700"
+            },
+            {
+              "Code": "1400",
+              "Value": "1400"
+            },
+            {
+              "Code": "2100",
+              "Value": "2100"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t1a-temporary-crash-cushion-array-tu14m",
+      "Name": "Temporary crash cushion, sand filled (unidirectional), array TU14M",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TU14M'\": 14 sand-filled modules in front of a temporary barrier system or fixed object, Type R marker panel at the nose, for approach speed 45 mph or more.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T1A",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T1A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T1A",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "45 mph or more",
+              "Value": "45 mph or more"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14",
+              "Value": "14"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to MASH criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "MASH",
+              "Value": "MASH"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t1a1-temporary-crash-cushion-array-tu11",
+      "Name": "Temporary crash cushion, sand filled (unidirectional), array TU11",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TU11'\": 11 sand-filled modules (400, 700, 1400 and 2100 LBS) in front of a temporary barrier system or fixed object, Type R marker panel, for approach speed less than 45 mph.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T1A1",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T1A1",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T1A1",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "less than 45 mph",
+              "Value": "less than 45 mph"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "11",
+              "Value": "11"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to NCHRP Report 350 criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NCHRP Report 350",
+              "Value": "NCHRP Report 350"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t1a1-temporary-crash-cushion-array-tu17",
+      "Name": "Temporary crash cushion, sand filled (unidirectional), array TU17",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TU17'\": 17 sand-filled modules, three wide at the back, in front of a temporary barrier system or fixed object up to 6'-0\" wide, Type R marker panel, for approach speed less than 45 mph.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T1A1",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T1A1",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T1A1",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "less than 45 mph",
+              "Value": "less than 45 mph"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "17",
+              "Value": "17"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to NCHRP Report 350 criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NCHRP Report 350",
+              "Value": "NCHRP Report 350"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t1a1-temporary-crash-cushion-array-tu21",
+      "Name": "Temporary crash cushion, sand filled (unidirectional), array TU21",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TU21'\": 21 sand-filled modules, three wide at the back, in front of a fixed object up to 6'-0\" wide, Type R marker panel, for approach speed 45 mph or more.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T1A1",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T1A1",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T1A1",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "45 mph or more",
+              "Value": "45 mph or more"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "21",
+              "Value": "21"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to NCHRP Report 350 criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NCHRP Report 350",
+              "Value": "NCHRP Report 350"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t1b-temporary-crash-cushion-array-tb11",
+      "Name": "Temporary crash cushion, sand filled (bidirectional), array TB11",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TB11'\": 11 sand-filled modules at the end of a temporary barrier system, temporary end of thrie beam barrier or fixed object, or concrete barrier, with traffic both ways, Type P marker panel, for approach speed less than 45 mph.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T1B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T1B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T1B",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "less than 45 mph",
+              "Value": "less than 45 mph"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "11",
+              "Value": "11"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to NCHRP Report 350 criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NCHRP Report 350",
+              "Value": "NCHRP Report 350"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t1b-temporary-crash-cushion-array-tb14",
+      "Name": "Temporary crash cushion, sand filled (bidirectional), array TB14",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TB14'\": 14 sand-filled modules at the end of a temporary barrier system, temporary end of thrie beam barrier or fixed object, or concrete barrier, Type P marker panel, for approach speed 45 mph or more.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T1B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T1B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T1B",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "45 mph or more",
+              "Value": "45 mph or more"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14",
+              "Value": "14"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to NCHRP Report 350 criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NCHRP Report 350",
+              "Value": "NCHRP Report 350"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t2-temporary-crash-cushion-array-ts11",
+      "Name": "Temporary crash cushion, sand filled (shoulder installations), array TS11",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TS11'\": 11 sand-filled modules on a shoulder 8'-0\" to 15'-0\" wide in front of a temporary barrier system or fixed object, Type P marker panel, for approach speed less than 45 mph.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T2",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T2",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T2",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "less than 45 mph",
+              "Value": "less than 45 mph"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "11",
+              "Value": "11"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to NCHRP Report 350 criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NCHRP Report 350",
+              "Value": "NCHRP Report 350"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t2-temporary-crash-cushion-array-ts14",
+      "Name": "Temporary crash cushion, sand filled (shoulder installations), array TS14",
+      "ClassType": "Class",
+      "Definition": "\"ARRAY 'TS14'\": 14 sand-filled modules on a shoulder 8'-0\" to 15'-0\" wide in front of a temporary barrier system or fixed object, Type P marker panel, for approach speed 45 mph or more.",
+      "RelatedIfcEntityNamesList": [
+        "IfcImpactProtectionDevice",
+        "IfcImpactProtectionDeviceCRASHCUSHION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T2",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T2",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T2",
+          "IsRequired": true
+        },
+        {
+          "Code": "ApproachSpeed",
+          "PropertyCode": "ApproachSpeed",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Approach speed the array is for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "45 mph or more",
+              "Value": "45 mph or more"
+            }
+          ]
+        },
+        {
+          "Code": "ModuleCount",
+          "PropertyCode": "ModuleCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of sand-filled modules in the array. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14",
+              "Value": "14"
+            }
+          ]
+        },
+        {
+          "Code": "CrashTestCriteria",
+          "PropertyCode": "CrashTestCriteria",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Approach speeds indicated conform to NCHRP Report 350 criteria.\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NCHRP Report 350",
+              "Value": "NCHRP Report 350"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129100",
+              "Value": "129100",
+              "Description": "TEMPORARY CRASH CUSHION MODULE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t3a-temporary-railing-type-k",
+      "Name": "Temporary railing (Type K)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY RAILING (TYPE K)\": precast concrete panels 19'-10\" long (20'-0\" laying length), 2'-8\" high on a 2'-0\" base, joined by bolt connections through 3\" dia bars, with scuppers, lifting holes and an optional removable panel for openings.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallPARAPET"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T3A, T3B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "T3A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T3A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Laying length of the panel (\"3'-9\" (20'-0\" LAYING LENGTH)\", panel 19'-10\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierHeight",
+          "PropertyCode": "BarrierHeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Height of the panel above pavement or ground line. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "2-8",
+              "Value": "2-8"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierBaseWidth",
+          "PropertyCode": "BarrierBaseWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Width of the barrier at its base. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-0",
+              "Value": "2-0"
+            }
+          ]
+        },
+        {
+          "Code": "PanelWeight",
+          "PropertyCode": "PanelWeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Weight per panel: 3.9 tons\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3.9 tons",
+              "Value": "3.9 tons"
+            }
+          ]
+        },
+        {
+          "Code": "StakingConfiguration",
+          "PropertyCode": "StakingConfiguration",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "How the railing is held: freestanding; T3B capped stakes for two-way traffic or 3\" to 24\" from an excavation; or threaded rods into the deck where the deck edge is less than 2'-0\" away (note 3). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "freestanding",
+              "Value": "freestanding"
+            },
+            {
+              "Code": "staked two-way traffic",
+              "Value": "staked two-way traffic"
+            },
+            {
+              "Code": "staked adjacent to excavation",
+              "Value": "staked adjacent to excavation"
+            },
+            {
+              "Code": "pinned to deck",
+              "Value": "pinned to deck"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129000",
+              "Value": "129000",
+              "Description": "TEMPORARY RAILING (TYPE K) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t3c-temporary-barrier-system-cross-bolt",
+      "Name": "Temporary barrier system (cross bolt)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY BARRIER SYSTEM (CROSS BOLT)\": precast Type F shape concrete barrier segments, 10, 20 or 30 feet long, 32\" high on a 24\" base, joined by upper and lower cross bolt assemblies in leave-outs, with stake holes, screen support holes and lifting holes.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallPARAPET"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T3C, T3D, T3E, T3G, T3G2",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "T3C",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T3C",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Segment length (10-foot on T3D, 20- and 30-foot on T3C). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "10-0",
+              "Value": "10-0"
+            },
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            },
+            {
+              "Code": "30-0",
+              "Value": "30-0"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierHeight",
+          "PropertyCode": "BarrierHeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Segment height, 32\". Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "2-8",
+              "Value": "2-8"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierBaseWidth",
+          "PropertyCode": "BarrierBaseWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Segment base width, 24\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-0",
+              "Value": "2-0"
+            }
+          ]
+        },
+        {
+          "Code": "PanelWeight",
+          "PropertyCode": "PanelWeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Weight per panel\" for the 10-, 20- and 30-foot segments. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "approximately 2 Tons",
+              "Value": "approximately 2 Tons"
+            },
+            {
+              "Code": "approximately 4.5 Tons",
+              "Value": "approximately 4.5 Tons"
+            },
+            {
+              "Code": "approximately 6.5 Tons",
+              "Value": "approximately 6.5 Tons"
+            }
+          ]
+        },
+        {
+          "Code": "StakingConfiguration",
+          "PropertyCode": "StakingConfiguration",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The T3G2 layout of stakes or anchors along the run. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "freestanding traffic one side",
+              "Value": "freestanding traffic one side"
+            },
+            {
+              "Code": "staked or anchored traffic one side",
+              "Value": "staked or anchored traffic one side"
+            },
+            {
+              "Code": "staked or anchored traffic both sides",
+              "Value": "staked or anchored traffic both sides"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "120320",
+              "Value": "120320",
+              "Description": "TEMPORARY BARRIER SYSTEM (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t3f-temporary-barrier-system-cal-f-23",
+      "Name": "Temporary barrier system (Cal F-23)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY BARRIER SYSTEM (CAL F-23)\": precast Type F shape concrete barrier segments, 12 or 20 feet long, 32\" high on a 24\" base, joined by connecting loops (3 per segment end) and a connecting pin at each joint.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallPARAPET"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T3F, T3F2, T3G, T3G2",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "T3F",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T3F",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Segment length. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "12-0",
+              "Value": "12-0"
+            },
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierHeight",
+          "PropertyCode": "BarrierHeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Segment height, 32\". Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "2-8",
+              "Value": "2-8"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierBaseWidth",
+          "PropertyCode": "BarrierBaseWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Segment base width, 24\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-0",
+              "Value": "2-0"
+            }
+          ]
+        },
+        {
+          "Code": "PanelWeight",
+          "PropertyCode": "PanelWeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"Weight per panel\" for the 12- and 20-foot segments. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "approximately 2.9 Tons",
+              "Value": "approximately 2.9 Tons"
+            },
+            {
+              "Code": "approximately 4.8 Tons",
+              "Value": "approximately 4.8 Tons"
+            }
+          ]
+        },
+        {
+          "Code": "StakingConfiguration",
+          "PropertyCode": "StakingConfiguration",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The T3G2 layout of stakes or anchors along the run. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "freestanding traffic one side",
+              "Value": "freestanding traffic one side"
+            },
+            {
+              "Code": "staked or anchored traffic one side",
+              "Value": "staked or anchored traffic one side"
+            },
+            {
+              "Code": "staked or anchored traffic both sides",
+              "Value": "staked or anchored traffic both sides"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "120320",
+              "Value": "120320",
+              "Description": "TEMPORARY BARRIER SYSTEM (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t3g-temporary-barrier-stake",
+      "Name": "Temporary barrier system stake",
+      "ClassType": "Class",
+      "Definition": "\"STAKE DETAILS\": a steel stake with a welded washer (rim) driven through a 1 3/4\" x 2 1/2\" stake hole of a cross bolt or Cal F-23 segment into asphalt concrete over compacted aggregate base.",
+      "RelatedIfcEntityNamesList": [
+        "IfcMechanicalFastener"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T3G, T3G2, T3E",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T3G",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T3G",
+          "IsRequired": true
+        },
+        {
+          "Code": "StakeLength",
+          "PropertyCode": "StakeLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Stake length, 36\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "36",
+              "Value": "36"
+            }
+          ]
+        },
+        {
+          "Code": "StakingConfiguration",
+          "PropertyCode": "StakingConfiguration",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The T3G2 layout, which sets which segments (approach end, transition, intermediate, departure end) are staked. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "freestanding traffic one side",
+              "Value": "freestanding traffic one side"
+            },
+            {
+              "Code": "staked or anchored traffic one side",
+              "Value": "staked or anchored traffic one side"
+            },
+            {
+              "Code": "staked or anchored traffic both sides",
+              "Value": "staked or anchored traffic both sides"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "120320",
+              "Value": "120320",
+              "Description": "TEMPORARY BARRIER SYSTEM (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t3g-temporary-barrier-anchor",
+      "Name": "Temporary barrier system anchor",
+      "ClassType": "Class",
+      "Definition": "\"ANCHOR DETAILS\": an anchor bolt or threaded rod, drilled and bonded through the stake hole with a washer, into concrete pavement or a bridge deck, with or without an asphalt concrete overlay.",
+      "RelatedIfcEntityNamesList": [
+        "IfcMechanicalFastener",
+        "IfcMechanicalFastenerANCHORBOLT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T3G, T3G2, T3E",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "T3G",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T3G",
+          "IsRequired": true
+        },
+        {
+          "Code": "AnchorSubstrate",
+          "PropertyCode": "AnchorSubstrate",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "What the anchor is drilled and bonded into. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "concrete pavement or bridge deck without asphalt concrete overlay",
+              "Value": "concrete pavement or bridge deck without asphalt concrete overlay"
+            },
+            {
+              "Code": "concrete pavement or bridge deck with asphalt concrete overlay",
+              "Value": "concrete pavement or bridge deck with asphalt concrete overlay"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "120320",
+              "Value": "120320",
+              "Description": "TEMPORARY BARRIER SYSTEM (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t4-temporary-traffic-screen",
+      "Name": "Temporary traffic screen",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY TRAFFIC SCREEN\": plywood or 1/2\" oriented strandboard screen panels with 1\" x 6\" DF wales, bolted to 1\" Sch 40 steel pipe supports set in holes in the top of a Type K, cross bolt or Cal F-23 temporary barrier, on the work area side.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPlate"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T4, T4A, T4B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PlateCommon",
+          "PredefinedValue": "T4",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T4",
+          "IsRequired": true
+        },
+        {
+          "Code": "MountingBarrier",
+          "PropertyCode": "MountingBarrier",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The barrier the screen is mounted on (T4, T4A, T4B). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "Temporary Railing (Type K)",
+              "Value": "Temporary Railing (Type K)"
+            },
+            {
+              "Code": "Temporary Barrier System (Cross Bolt)",
+              "Value": "Temporary Barrier System (Cross Bolt)"
+            },
+            {
+              "Code": "Temporary Barrier System (Cal F-23)",
+              "Value": "Temporary Barrier System (Cal F-23)"
+            }
+          ]
+        },
+        {
+          "Code": "ScreenPanelsPerSegment",
+          "PropertyCode": "ScreenPanelsPerSegment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Screen panels per barrier segment: 1 on a 10-foot cross bolt or 12-foot Cal F-23 segment, 2 on a 20-foot segment, 3 on a 30-foot cross bolt segment. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1",
+              "Value": "1"
+            },
+            {
+              "Code": "2",
+              "Value": "2"
+            },
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "ScreenPanelMaterial",
+          "PropertyCode": "ScreenPanelMaterial",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"PLYWOOD OR 1/2\" THICK ORIENTED STRANDBOARD\" (12-3.21B also allows plastic panels on the Authorized Material List). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "plywood",
+              "Value": "plywood"
+            },
+            {
+              "Code": "oriented strandboard",
+              "Value": "oriented strandboard"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129150",
+              "Value": "129150",
+              "Description": "TEMPORARY TRAFFIC SCREEN (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t5-temporary-terminal-section-type-k",
+      "Name": "Temporary terminal section (Type K)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY TERMINAL SECTION (TYPE K)\": a 20'-0\" concrete connector section that joins Type K temporary railing to a permanent concrete barrier (Type 50), bolted to the railing and closed at the barrier with a 1/2\" steel closure plate on expansion anchors.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallPARAPET"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "T5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SectionLength",
+          "PropertyCode": "SectionLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Length of the terminal section. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "129000",
+              "Value": "129000",
+              "Description": "TEMPORARY RAILING (TYPE K) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t33-temporary-pedestrian-access-route-ramp",
+      "Name": "Temporary pedestrian access route ramp",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY PEDESTRIAN ACCESS ROUTES - RAMP\": a ramp with top and bottom landings, hand rail both sides and edge protection rails within 2 inches of the ground.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRamp",
+        "IfcRampSTRAIGHT_RUN_RAMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T33",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RampCommon",
+          "PredefinedValue": "T33",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T33",
+          "IsRequired": true
+        },
+        {
+          "Code": "RampSlope",
+          "PropertyCode": "RampSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Ramp slope A. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "8.3% OR LESS",
+              "Value": "8.3% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampCrossSlope",
+          "PropertyCode": "RampCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Ramp cross slope B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampWidth",
+          "PropertyCode": "RampWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Ramp width C. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "RampLength",
+          "PropertyCode": "RampLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Ramp length D. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "30 FEET OR LESS",
+              "Value": "30 FEET OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "HandrailHeight",
+          "PropertyCode": "HandrailHeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Hand rail height, right side E and left side F. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "34 TO 38 INCHES",
+              "Value": "34 TO 38 INCHES"
+            }
+          ]
+        },
+        {
+          "Code": "EdgeProtectionHeight",
+          "PropertyCode": "EdgeProtectionHeight",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Edge protection rail, right side G and left side H. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "WITHIN 2 INCHES FROM GROUND",
+              "Value": "WITHIN 2 INCHES FROM GROUND"
+            }
+          ]
+        },
+        {
+          "Code": "LandingCrossSlope",
+          "PropertyCode": "LandingCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing I and bottom landing M cross slope. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingSlope",
+          "PropertyCode": "LandingSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing J and bottom landing N slope. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingWidth",
+          "PropertyCode": "LandingWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing K and bottom landing O width. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "LandingDepth",
+          "PropertyCode": "LandingDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing L and bottom landing P depth. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "60 INCHES OR GREATER",
+              "Value": "60 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "124000",
+              "Value": "124000",
+              "Description": "TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t34-temporary-curb-ramp-option-a",
+      "Name": "Temporary curb ramp, Option A (side edge)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY PEDESTRIAN ACCESS ROUTES - CURB RAMP OPTIONS\", \"OPTION A SHOWN WITH SIDE EDGE\": a curb ramp perpendicular to the sidewalk with a top landing on the sidewalk, vertical side edges and a detectable warning surface at its foot.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRamp",
+        "IfcRampSTRAIGHT_RUN_RAMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T34",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RampCommon",
+          "PredefinedValue": "T34",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T34",
+          "IsRequired": true
+        },
+        {
+          "Code": "RampSlope",
+          "PropertyCode": "RampSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp slope A. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "8.3% OR LESS",
+              "Value": "8.3% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampCrossSlope",
+          "PropertyCode": "RampCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp cross slope B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampWidth",
+          "PropertyCode": "RampWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp width C. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "LandingCrossSlope",
+          "PropertyCode": "LandingCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing cross slope D. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingSlope",
+          "PropertyCode": "LandingSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing slope E. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingWidth",
+          "PropertyCode": "LandingWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing width F. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "LandingDepth",
+          "PropertyCode": "LandingDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing depth G. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "60 INCHES OR GREATER",
+              "Value": "60 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "DetectableWarningDepth",
+          "PropertyCode": "DetectableWarningDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Detectable warning surface depth K. Tabulated by the sheet for the selected type. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "MINIMUM 36 INCHES",
+              "Value": "MINIMUM 36 INCHES"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "124000",
+              "Value": "124000",
+              "Description": "TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t34-temporary-curb-ramp-option-b",
+      "Name": "Temporary curb ramp, Option B (side apron)",
+      "ClassType": "Class",
+      "Definition": "\"OPTION B SHOWN WITH SIDE APRON\": a curb ramp perpendicular to the sidewalk with flared side aprons at \"SLOPE 1:10 (10 PERCENT MAXIMUM)\", a top landing and a detectable warning surface.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRamp",
+        "IfcRampSTRAIGHT_RUN_RAMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T34",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RampCommon",
+          "PredefinedValue": "T34",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T34",
+          "IsRequired": true
+        },
+        {
+          "Code": "RampSlope",
+          "PropertyCode": "RampSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp slope A. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "8.3% OR LESS",
+              "Value": "8.3% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampCrossSlope",
+          "PropertyCode": "RampCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp cross slope B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampWidth",
+          "PropertyCode": "RampWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp width C. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "LandingCrossSlope",
+          "PropertyCode": "LandingCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing cross slope D. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingSlope",
+          "PropertyCode": "LandingSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing slope E. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingWidth",
+          "PropertyCode": "LandingWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing width F. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "LandingDepth",
+          "PropertyCode": "LandingDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing depth G. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "60 INCHES OR GREATER",
+              "Value": "60 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "DetectableWarningDepth",
+          "PropertyCode": "DetectableWarningDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Detectable warning surface depth K. Tabulated by the sheet for the selected type. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "MINIMUM 36 INCHES",
+              "Value": "MINIMUM 36 INCHES"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "124000",
+              "Value": "124000",
+              "Description": "TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t34-temporary-curb-ramp-option-c",
+      "Name": "Temporary curb ramp, Option C (parallel ramp)",
+      "ClassType": "Class",
+      "Definition": "\"OPTION C PARALLEL RAMP SHOWN WITH SIDE EDGE\": a curb ramp running parallel to the sidewalk down to a landing, with side edges and a detectable warning surface.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRamp",
+        "IfcRampSTRAIGHT_RUN_RAMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T34",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RampCommon",
+          "PredefinedValue": "T34",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T34",
+          "IsRequired": true
+        },
+        {
+          "Code": "RampSlope",
+          "PropertyCode": "RampSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp slope A. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "8.3% OR LESS",
+              "Value": "8.3% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampCrossSlope",
+          "PropertyCode": "RampCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp cross slope B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "RampWidth",
+          "PropertyCode": "RampWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Curb ramp width C. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "LandingCrossSlope",
+          "PropertyCode": "LandingCrossSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing cross slope D. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingSlope",
+          "PropertyCode": "LandingSlope",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing slope E. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2.0% OR LESS",
+              "Value": "2.0% OR LESS"
+            }
+          ]
+        },
+        {
+          "Code": "LandingWidth",
+          "PropertyCode": "LandingWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing width F. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "48 INCHES OR GREATER",
+              "Value": "48 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "LandingDepth",
+          "PropertyCode": "LandingDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Top landing depth G. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "60 INCHES OR GREATER",
+              "Value": "60 INCHES OR GREATER"
+            }
+          ]
+        },
+        {
+          "Code": "DetectableWarningDepth",
+          "PropertyCode": "DetectableWarningDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Detectable warning surface depth K. Tabulated by the sheet for the selected type. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "MINIMUM 36 INCHES",
+              "Value": "MINIMUM 36 INCHES"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "12",
+              "Value": "12",
+              "Description": "Section 12 TEMPORARY TRAFFIC CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "124000",
+              "Value": "124000",
+              "Description": "TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t51-temporary-silt-fence",
+      "Name": "Temporary silt fence",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY SILT FENCE\": silt fence fabric stapled to wood posts, its bottom buried in a backfilled and tamped trench, set back from the toe of slope, with the downstream end angled up slope.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRailing",
+        "IfcRailingFENCE"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T51",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RailingCommon",
+          "PredefinedValue": "T51",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T51",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Wood post spacing, 8' as drawn. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "8",
+              "Value": "8"
+            }
+          ]
+        },
+        {
+          "Code": "FenceHeight",
+          "PropertyCode": "FenceHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Fabric height above ground as drawn (2'-0\" and 2'-6\" are printed). Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in ft."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130680",
+              "Value": "130680",
+              "Description": "TEMPORARY SILT FENCE (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t52-temporary-straw-bale-barrier",
+      "Name": "Temporary straw bale barrier",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY STRAW BALE BARRIER\": straw bales bound with wire, seated 4\" Max in an excavation, two stakes per bale angled toward the previously placed bale, loose straw wedged between bales, excavated material backfilled and compacted on the upslope side.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T52",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T52",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T52",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130690",
+              "Value": "130690",
+              "Description": "TEMPORARY STRAW BALE BARRIER (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t53-temporary-cover",
+      "Name": "Temporary cover",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY COVER\": temporary cover fabric over a slope or a stockpile, edges embedded in a key trench, overlapped, and secured with anchor restrainers (#4 reinforcing bar and wooden lath) and a linear sediment barrier (gravel-filled bags or earthen berm) at the toe.",
+      "RelatedIfcEntityNamesList": [
+        "IfcCovering"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T53",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_CoveringCommon",
+          "PredefinedValue": "T53",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T53",
+          "IsRequired": true
+        },
+        {
+          "Code": "CoverLocation",
+          "PropertyCode": "CoverLocation",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"TEMPORARY COVER ON SLOPE\" or \"TEMPORARY COVER ON STOCKPILE\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "on slope",
+              "Value": "on slope"
+            },
+            {
+              "Code": "on stockpile",
+              "Value": "on stockpile"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130570",
+              "Value": "130570",
+              "Description": "TEMPORARY COVER (SQYD)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t54-temporary-erosion-control-blanket",
+      "Name": "Temporary erosion control blanket",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY EROSION CONTROL BLANKET\": blanket fabric rolled down a slope (T54) or along a V or trapezoidal ditch or swale (T55), stapled to pattern, with longitudinal and transverse blanket joints and key trenches at top and toe of slope and at conforms.",
+      "RelatedIfcEntityNamesList": [
+        "IfcCovering"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T54, T55",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_CoveringCommon",
+          "PredefinedValue": "T54",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T54",
+          "IsRequired": true
+        },
+        {
+          "Code": "BlanketLocation",
+          "PropertyCode": "BlanketLocation",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Where the blanket is laid (T54 slope, T55 ditches). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "on slope",
+              "Value": "on slope"
+            },
+            {
+              "Code": "in V-ditch or swale",
+              "Value": "in V-ditch or swale"
+            },
+            {
+              "Code": "in trapezoidal ditch or swale",
+              "Value": "in trapezoidal ditch or swale"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130500",
+              "Value": "130500",
+              "Description": "TEMPORARY EROSION CONTROL BLANKET (SQYD)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t56-temporary-fiber-roll-type-1",
+      "Name": "Temporary fiber roll (Type 1)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY FIBER ROLL (TYPE 1)\": fiber rolls laid along the slope contour, held by stakes and rope, spaced equally along the slope, joints staggered 5'-0\" to 10'-0\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T56",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T56",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T56",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130640",
+              "Value": "130640",
+              "Description": "TEMPORARY FIBER ROLL (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t56-temporary-fiber-roll-type-2",
+      "Name": "Temporary fiber roll (Type 2)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY FIBER ROLL (TYPE 2)\": fiber rolls laid along the slope contour with excavated material from a furrow, staked, spaced equally along the slope, joints staggered 5'-0\" to 10'-0\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T56",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T56",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T56",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130640",
+              "Value": "130640",
+              "Description": "TEMPORARY FIBER ROLL (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t57-temporary-check-dam-type-1",
+      "Name": "Temporary check dam (Type 1)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY CHECK DAM (TYPE 1)\": gravel bags stacked across an unlined or lined ditch or swale, with a spillway of depth \"d\" = 6\" Min at the centerline, check dams at 20'-0\" Max apart.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T57",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T57",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T57",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpillwayDepth",
+          "PropertyCode": "SpillwayDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"d\" = 6\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6",
+              "Value": "6"
+            }
+          ]
+        },
+        {
+          "Code": "CheckDamSpacing",
+          "PropertyCode": "CheckDamSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Spacing between check dams, 20'-0\" Max. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130610",
+              "Value": "130610",
+              "Description": "TEMPORARY CHECK DAM (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t57-temporary-check-dam-type-2",
+      "Name": "Temporary check dam (Type 2)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY CHECK DAM (TYPE 2)\": a fiber roll staked and lashed across a ditch or swale, with a spillway of depth \"d\" = 6\" Min at the centerline, check dams at 20'-0\" Max apart.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T57",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T57",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T57",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpillwayDepth",
+          "PropertyCode": "SpillwayDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"d\" = 6\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6",
+              "Value": "6"
+            }
+          ]
+        },
+        {
+          "Code": "CheckDamSpacing",
+          "PropertyCode": "CheckDamSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Spacing between check dams, 20'-0\" Max. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130610",
+              "Value": "130610",
+              "Description": "TEMPORARY CHECK DAM (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t58-temporary-construction-entrance-type-1",
+      "Name": "Temporary construction entrance (Type 1)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY CONSTRUCTION ENTRANCE (TYPE 1)\": rock on temporary entrance fabric over compacted soil, 50'-0\" Min long, with corrugated steel panels, a sediment trapping sump and 20'-0\" radius returns to the existing paved roadway.",
+      "RelatedIfcEntityNamesList": [
+        "IfcCourse",
+        "IfcCoursePAVEMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T58",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T58",
+          "IsRequired": true
+        },
+        {
+          "Code": "EntranceLength",
+          "PropertyCode": "EntranceLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Entrance length, 50'-0\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "50-0",
+              "Value": "50-0"
+            }
+          ]
+        },
+        {
+          "Code": "EntranceWidth",
+          "PropertyCode": "EntranceWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Entrance width as printed (24'-0\" Min). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "24-0",
+              "Value": "24-0"
+            }
+          ]
+        },
+        {
+          "Code": "RockThickness",
+          "PropertyCode": "RockThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Rock thickness, 1'-0\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1-0",
+              "Value": "1-0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130710",
+              "Value": "130710",
+              "Description": "TEMPORARY CONSTRUCTION ENTRANCE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t58-temporary-construction-entrance-type-2",
+      "Name": "Temporary construction entrance (Type 2)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY CONSTRUCTION ENTRANCE (TYPE 2)\": rock on temporary entrance fabric, 50'-0\" Min long, with a sediment trapping sump and 20'-0\" radius returns to the existing paved roadway, conformed to the pavement at 4:1 or flatter.",
+      "RelatedIfcEntityNamesList": [
+        "IfcCourse",
+        "IfcCoursePAVEMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T58",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T58",
+          "IsRequired": true
+        },
+        {
+          "Code": "EntranceLength",
+          "PropertyCode": "EntranceLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Entrance length, 50'-0\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "50-0",
+              "Value": "50-0"
+            }
+          ]
+        },
+        {
+          "Code": "RockThickness",
+          "PropertyCode": "RockThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Rock thickness, 1'-0\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1-0",
+              "Value": "1-0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130710",
+              "Value": "130710",
+              "Description": "TEMPORARY CONSTRUCTION ENTRANCE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t59-temporary-concrete-washout-facility-on-grade",
+      "Name": "Temporary concrete washout facility (on grade)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY CONCRETE WASHOUT FACILITY\", on grade: a plastic liner over a basin formed by straw bales (2 bales high Max, staked, wired) or an earthen berm, 10'-0\" Min wide, with a concrete washout sign.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T59",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T59",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T59",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130900",
+              "Value": "130900",
+              "Description": "TEMPORARY CONCRETE WASHOUT (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t59-temporary-concrete-washout-facility-below-grade",
+      "Name": "Temporary concrete washout facility (below grade)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY CONCRETE WASHOUT FACILITY\", below grade: a pit 14'-9\" Min across, sides 1:1 (3:1 at the entry side), lined with plastic anchored by gravel-filled bags, with an earthen berm and a concrete washout sign.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T59",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T59",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T59",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130900",
+              "Value": "130900",
+              "Description": "TEMPORARY CONCRETE WASHOUT (LS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t60-temporary-reinforced-silt-fence-type-1",
+      "Name": "Temporary reinforced silt fence (Type 1)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY REINFORCED SILT FENCE (TYPE 1)\": silt fence fabric over wire mesh on posts 6'-0\" C-C Max, bottom in an anchor trench, with guy wires (3 strands) to #4 reinforcing bar anchors and high-visibility fabric, 48\" Min high.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRailing",
+        "IfcRailingFENCE"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T60",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RailingCommon",
+          "PredefinedValue": "T60",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T60",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post spacing, \"6'-0\" C-C Max\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6-0",
+              "Value": "6-0"
+            }
+          ]
+        },
+        {
+          "Code": "FenceHeight",
+          "PropertyCode": "FenceHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Fence height, 48\" Min. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "48",
+              "Value": "48"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130670",
+              "Value": "130670",
+              "Description": "TEMPORARY REINFORCED SILT FENCE (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t60-temporary-reinforced-silt-fence-type-2",
+      "Name": "Temporary reinforced silt fence (Type 2)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY REINFORCED SILT FENCE (TYPE 2)\": silt fence fabric over wire mesh on posts 6'-0\" C-C Max, bottom in an anchor trench, 32\" Min high, without guy wires.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRailing",
+        "IfcRailingFENCE"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T60",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RailingCommon",
+          "PredefinedValue": "T60",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T60",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post spacing, \"6'-0\" C-C Max\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6-0",
+              "Value": "6-0"
+            }
+          ]
+        },
+        {
+          "Code": "FenceHeight",
+          "PropertyCode": "FenceHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Fence height, 32\" Min. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "32",
+              "Value": "32"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130670",
+              "Value": "130670",
+              "Description": "TEMPORARY REINFORCED SILT FENCE (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t61-temporary-drainage-inlet-protection",
+      "Name": "Temporary drainage inlet protection",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION\": a sediment barrier, trap, berm or filter around or in a drainage inlet (Types 1, 2, 3A, 3B, 4A, 4B, 5, 6A, 6B on T61 to T64).",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T61, T62, T63, T64",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T61",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T61",
+          "IsRequired": true
+        },
+        {
+          "Code": "InletProtectionType",
+          "PropertyCode": "InletProtectionType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The inlet protection type. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1",
+              "Value": "1"
+            },
+            {
+              "Code": "2",
+              "Value": "2"
+            },
+            {
+              "Code": "3A",
+              "Value": "3A"
+            },
+            {
+              "Code": "3B",
+              "Value": "3B"
+            },
+            {
+              "Code": "4A",
+              "Value": "4A"
+            },
+            {
+              "Code": "4B",
+              "Value": "4B"
+            },
+            {
+              "Code": "5",
+              "Value": "5"
+            },
+            {
+              "Code": "6A",
+              "Value": "6A"
+            },
+            {
+              "Code": "6B",
+              "Value": "6B"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t61-temporary-drainage-inlet-protection-type-1",
+      "Name": "Temporary drainage inlet protection (Type 1)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 1)\": a linear sediment barrier (temporary silt fence shown) around the drainage inlet 3'-0\" Min to 10'-0\" Max from it, with erosion control blanket or geosynthetic fabric secured with staples.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T61",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T61",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T61",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t61-temporary-drainage-inlet-protection-type-2",
+      "Name": "Temporary drainage inlet protection (Type 2, excavated sediment trap)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 2) (EXCAVATED SEDIMENT TRAP)\": a sediment trap excavated at 1:1 around the inlet, 1'-0\" Min to 2'-0\" Max deep, inside a linear sediment barrier, with rocks at concentrated flow.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T61",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T61",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T61",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t62-temporary-drainage-inlet-protection-type-3a",
+      "Name": "Temporary drainage inlet protection (Type 3A, gravel bag berm)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 3A) (GRAVEL BAG BERM)\": gravel bag berms placed across the gutter upstream of the inlet at a spacing set by roadway slope, each with a single-layer spillway.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T62",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T62",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T62",
+          "IsRequired": true
+        },
+        {
+          "Code": "RoadwaySlope",
+          "PropertyCode": "RoadwaySlope",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Slope of roadway (percent), which keys the berm spacing table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1 TO 3.9",
+              "Value": "1 TO 3.9"
+            },
+            {
+              "Code": "4 TO 5.9",
+              "Value": "4 TO 5.9"
+            },
+            {
+              "Code": "6 TO 7.9",
+              "Value": "6 TO 7.9"
+            },
+            {
+              "Code": "8 TO 10",
+              "Value": "8 TO 10"
+            },
+            {
+              "Code": "10+",
+              "Value": "10+"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierInterval",
+          "PropertyCode": "BarrierInterval",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"INTERVAL BETWEEN BERM\" from the Gravel Bag Berm (Type 3A) Spacing Table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "100",
+              "Value": "100"
+            },
+            {
+              "Code": "75",
+              "Value": "75"
+            },
+            {
+              "Code": "50",
+              "Value": "50"
+            },
+            {
+              "Code": "25",
+              "Value": "25"
+            },
+            {
+              "Code": "12",
+              "Value": "12"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t62-temporary-drainage-inlet-protection-type-3b",
+      "Name": "Temporary drainage inlet protection (Type 3B, gravel bag berm at sag)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 3B) (GRAVEL BAG BERM)\", \"CONFIGURATION FOR SAG POINT INLET\": gravel bag berms placed converging around a drainage inlet at a sag or low point, stacked two layers high with a one-layer spillway.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T62",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T62",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T62",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t63-temporary-drainage-inlet-protection-type-4a",
+      "Name": "Temporary drainage inlet protection (Type 4A, flexible sediment barrier)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 4A) FLEXIBLE SEDIMENT BARRIER\": flexible sediment barriers (foam core in geosynthetic fabric cover) adhered to the pavement and nailed, set at an angle from the curb face upstream of the inlet at intervals by roadway slope.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T63",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T63",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T63",
+          "IsRequired": true
+        },
+        {
+          "Code": "RoadwaySlope",
+          "PropertyCode": "RoadwaySlope",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Slope of roadway (percent), which keys the flexible sediment barrier spacing table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "0 TO 0.9",
+              "Value": "0 TO 0.9"
+            },
+            {
+              "Code": "1 TO 1.9",
+              "Value": "1 TO 1.9"
+            },
+            {
+              "Code": "2 TO 2.9",
+              "Value": "2 TO 2.9"
+            },
+            {
+              "Code": "3 TO 4",
+              "Value": "3 TO 4"
+            },
+            {
+              "Code": "5+",
+              "Value": "5+"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierInterval",
+          "PropertyCode": "BarrierInterval",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"INTERVAL BETWEEN BARRIERS\" from the Flexible Sediment Barrier Spacing Table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "50",
+              "Value": "50"
+            },
+            {
+              "Code": "35",
+              "Value": "35"
+            },
+            {
+              "Code": "30",
+              "Value": "30"
+            },
+            {
+              "Code": "25",
+              "Value": "25"
+            },
+            {
+              "Code": "20",
+              "Value": "20"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierAngle",
+          "PropertyCode": "BarrierAngle",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"ANGLE FROM FACE OF CURB\" from the spacing table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "70",
+              "Value": "70"
+            },
+            {
+              "Code": "45",
+              "Value": "45"
+            }
+          ]
+        },
+        {
+          "Code": "BarrierLength",
+          "PropertyCode": "BarrierLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"SUGGESTED BARRIER LENGTH\", 6'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6",
+              "Value": "6"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t63-temporary-drainage-inlet-protection-type-4b",
+      "Name": "Temporary drainage inlet protection (Type 4B)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 4B)\": a linear sediment barrier (fiber roll, gravel bag berm or temporary silt fence shown) around a drainage inlet behind an existing curb or dike, 3'-0\" Min to 10'-0\" Max from it, with mulch or other soil stabilization.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T63",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T63",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T63",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t64-temporary-drainage-inlet-protection-type-5",
+      "Name": "Temporary drainage inlet protection (Type 5, sediment filter bag)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 5) (SEDIMENT FILTER BAG)\": a sediment filter bag with lifting loops, dump straps and expansion restraint hung under the drainage inlet grate, with a linear sediment barrier 10'-0\" Min around.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T64",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T64",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T64",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t64-temporary-drainage-inlet-protection-type-6a",
+      "Name": "Temporary drainage inlet protection (Type 6A, catch basin with grate)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 6A) (CATCH BASIN WITH GRATE)\": a rigid plastic barrier extending beyond the grate of a catch basin, with a gravel-filled bag at each end.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T64",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T64",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T64",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t64-temporary-drainage-inlet-protection-type-6b",
+      "Name": "Temporary drainage inlet protection (Type 6B, curb inlet without grate)",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY DRAINAGE INLET PROTECTION (TYPE 6B) (CURB INLET WITHOUT GRATE)\": a flexible sediment barrier (rigid plastic barrier shown) or linear sediment barrier (fiber roll shown) across the curb inlet opening, with a gravel-filled bag at each end.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T64",
+      "ParentClassCode": "t61-temporary-drainage-inlet-protection",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T64",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T64",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130620",
+              "Value": "130620",
+              "Description": "TEMPORARY DRAINAGE INLET PROTECTION (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t65-temporary-high-visibility-fence",
+      "Name": "Temporary high-visibility fence",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY HIGH-VISIBILITY FENCE\": high-visibility fabric on posts bounding an ESA from construction activities, with \"KEEP OUT Protected Area\" signs, used with a temporary linear sediment barrier where shown.",
+      "RelatedIfcEntityNamesList": [
+        "IfcRailing",
+        "IfcRailingFENCE"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T65",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_RailingCommon",
+          "PredefinedValue": "T65",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T65",
+          "IsRequired": true
+        },
+        {
+          "Code": "FenceHeight",
+          "PropertyCode": "FenceHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Fence height, 4'-0\". Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "4-0",
+              "Value": "4-0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "16",
+              "Value": "16",
+              "Description": "Section 16 TEMPORARY FACILITIES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "160110",
+              "Value": "160110",
+              "Description": "TEMPORARY HIGH-VISIBILITY FENCE (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t66-temporary-large-sediment-barrier",
+      "Name": "Temporary large sediment barrier",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY LARGE SEDIMENT BARRIER\": a large fiber roll seated 4\" Max in an excavation at the toe of slope, set back 3'-0\" Min, staked, with excavated material backfilled and compacted, between the slope and an ESA.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T66",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "T66",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T66",
+          "IsRequired": true
+        },
+        {
+          "Code": "RollDiameter",
+          "PropertyCode": "RollDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "13-10.02 large sediment barrier \"diameter from 18 to 22 inches\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "18 to 22",
+              "Value": "18 to 22"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130660",
+              "Value": "130660",
+              "Description": "TEMPORARY LARGE SEDIMENT BARRIER (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "t67-temporary-construction-roadway",
+      "Name": "Temporary construction roadway",
+      "ClassType": "Class",
+      "Definition": "\"TEMPORARY CONSTRUCTION ROADWAY\": rock 1'-0\" Min thick on temporary roadway fabric over original ground, 20'-0\" Min wide, cross slope 3% or flatter, edges tapered 1:1, conformed to existing pavement at 4:1 or flatter over 4'-0\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcCourse",
+        "IfcCoursePAVEMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans T67",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "T67",
+          "IsRequired": true
+        },
+        {
+          "Code": "RoadwayWidth",
+          "PropertyCode": "RoadwayWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Roadway width, 20'-0\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            }
+          ]
+        },
+        {
+          "Code": "RockThickness",
+          "PropertyCode": "RockThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Rock thickness, 1'-0\" Min. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1-0",
+              "Value": "1-0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "13",
+              "Value": "13",
+              "Description": "Section 13 WATER POLLUTION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "130720",
+              "Value": "130720",
+              "Description": "TEMPORARY CONSTRUCTION ROADWAY (SQYD)"
+            }
+          ]
+        }
+      ]
     }
   ],
   "Properties": [
@@ -72974,6 +77185,12 @@
       ]
     },
     {
+      "Code": "AnchorSubstrate",
+      "Name": "Anchor substrate",
+      "DataType": "String",
+      "Definition": "What the anchor is drilled and bonded into."
+    },
+    {
       "Code": "ApproachSpeed",
       "Name": "Approach speed",
       "DataType": "String",
@@ -73001,6 +77218,24 @@
       "Definition": "Arrow type as the sheet labels it; \"use mirror image\" for (R)."
     },
     {
+      "Code": "BarrierAngle",
+      "Name": "Barrier angle",
+      "DataType": "Real",
+      "Definition": "\"ANGLE FROM FACE OF CURB\" from the spacing table.",
+      "Units": [
+        "deg"
+      ]
+    },
+    {
+      "Code": "BarrierBaseWidth",
+      "Name": "Barrier base width",
+      "DataType": "String",
+      "Definition": "Width of the barrier at its base.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "BarrierDepth",
       "Name": "Barrier depth",
       "DataType": "String",
@@ -73016,6 +77251,24 @@
       "Definition": "Height of the barrier above the deck or finished grade.",
       "Units": [
         "in",
+        "ft"
+      ]
+    },
+    {
+      "Code": "BarrierInterval",
+      "Name": "Barrier interval",
+      "DataType": "Real",
+      "Definition": "\"INTERVAL BETWEEN BERM\" from the Gravel Bag Berm (Type 3A) Spacing Table.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "BarrierLength",
+      "Name": "Barrier length",
+      "DataType": "Real",
+      "Definition": "\"SUGGESTED BARRIER LENGTH\", 6'.",
+      "Units": [
         "ft"
       ]
     },
@@ -73224,6 +77477,12 @@
       "Definition": "Bedding alternative."
     },
     {
+      "Code": "BlanketLocation",
+      "Name": "Blanket location",
+      "DataType": "String",
+      "Definition": "Where the blanket is laid (T54 slope, T55 ditches)."
+    },
+    {
       "Code": "BlockOutSize",
       "Name": "Block out size",
       "DataType": "String",
@@ -73400,6 +77659,15 @@
       ]
     },
     {
+      "Code": "CheckDamSpacing",
+      "Name": "Check dam spacing",
+      "DataType": "String",
+      "Definition": "Spacing between check dams, 20'-0\" Max.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "ChordMember",
       "Name": "Chord member",
       "DataType": "String",
@@ -73465,6 +77733,18 @@
       "Units": [
         "in"
       ]
+    },
+    {
+      "Code": "CoverLocation",
+      "Name": "Cover location",
+      "DataType": "String",
+      "Definition": "\"TEMPORARY COVER ON SLOPE\" or \"TEMPORARY COVER ON STOCKPILE\"."
+    },
+    {
+      "Code": "CrashTestCriteria",
+      "Name": "Crash test criteria",
+      "DataType": "String",
+      "Definition": "\"Approach speeds indicated conform to MASH criteria.\""
     },
     {
       "Code": "CrosswalkPattern",
@@ -73628,7 +77908,8 @@
       "DataType": "String",
       "Definition": "Depth of the detectable warning surface in the direction of travel.",
       "Units": [
-        "ft"
+        "ft",
+        "in"
       ]
     },
     {
@@ -73770,6 +78051,15 @@
       ]
     },
     {
+      "Code": "EdgeProtectionHeight",
+      "Name": "Edge protection height",
+      "DataType": "String",
+      "Definition": "Edge protection rail, right side G and left side H.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "EdgeType",
       "Name": "Edge type",
       "DataType": "String",
@@ -73878,6 +78168,24 @@
       "Definition": "The end bevel alternative."
     },
     {
+      "Code": "EntranceLength",
+      "Name": "Entrance length",
+      "DataType": "String",
+      "Definition": "Entrance length, 50'-0\" Min.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "EntranceWidth",
+      "Name": "Entrance width",
+      "DataType": "String",
+      "Definition": "Entrance width as printed (24'-0\" Min).",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "ExpansionJointOpening",
       "Name": "Expansion joint opening",
       "DataType": "Real",
@@ -73910,7 +78218,8 @@
       "DataType": "String",
       "Definition": "Height of the fence, as the sheet keys or draws it.",
       "Units": [
-        "ft"
+        "ft",
+        "in"
       ]
     },
     {
@@ -74185,6 +78494,15 @@
       "Definition": "Ground at the foundation, which selects the CIDH length and footing size."
     },
     {
+      "Code": "HandrailHeight",
+      "Name": "Handrail height",
+      "DataType": "String",
+      "Definition": "Hand rail height, right side E and left side F.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "HaunchDimension",
       "Name": "Haunch dimension",
       "DataType": "Real",
@@ -74338,6 +78656,12 @@
       ]
     },
     {
+      "Code": "InletProtectionType",
+      "Name": "Inlet protection type",
+      "DataType": "String",
+      "Definition": "The inlet protection type."
+    },
+    {
       "Code": "InnerCageSteelArea",
       "Name": "Inner cage steel area",
       "DataType": "String",
@@ -74470,12 +78794,42 @@
       ]
     },
     {
+      "Code": "LandingCrossSlope",
+      "Name": "Landing cross slope",
+      "DataType": "String",
+      "Definition": "Top landing I and bottom landing M cross slope."
+    },
+    {
+      "Code": "LandingDepth",
+      "Name": "Landing depth",
+      "DataType": "String",
+      "Definition": "Top landing L and bottom landing P depth.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "LandingLength",
       "Name": "Landing length",
       "DataType": "String",
       "Definition": "Length of the landing (platform) at the top of the ramp.",
       "Units": [
         "ft"
+      ]
+    },
+    {
+      "Code": "LandingSlope",
+      "Name": "Landing slope",
+      "DataType": "String",
+      "Definition": "Top landing J and bottom landing N slope."
+    },
+    {
+      "Code": "LandingWidth",
+      "Name": "Landing width",
+      "DataType": "String",
+      "Definition": "Top landing K and bottom landing O width.",
+      "Units": [
+        "in"
       ]
     },
     {
@@ -74788,6 +79142,15 @@
       "Definition": "Array designation."
     },
     {
+      "Code": "ModuleCount",
+      "Name": "Module count",
+      "DataType": "Integer",
+      "Definition": "Number of sand-filled modules in the array.",
+      "Units": [
+        "EA"
+      ]
+    },
+    {
       "Code": "ModuleDiameter",
       "Name": "Module diameter",
       "DataType": "String",
@@ -74795,6 +79158,21 @@
       "Units": [
         "ft"
       ]
+    },
+    {
+      "Code": "ModuleSandWeight",
+      "Name": "Module sand weight",
+      "DataType": "Real",
+      "Definition": "Nominal weight of sand in the module, as the array diagram prints it.",
+      "Units": [
+        "LB"
+      ]
+    },
+    {
+      "Code": "MountingBarrier",
+      "Name": "Mounting barrier",
+      "DataType": "String",
+      "Definition": "The barrier the screen is mounted on (T4, T4A, T4B)."
     },
     {
       "Code": "MountingCondition",
@@ -74951,6 +79329,12 @@
       "Name": "Panel type",
       "DataType": "String",
       "Definition": "Panel type by its end conditions."
+    },
+    {
+      "Code": "PanelWeight",
+      "Name": "Panel weight",
+      "DataType": "String",
+      "Definition": "\"Weight per panel: 3.9 tons\"."
     },
     {
       "Code": "PassagewayGap",
@@ -75351,10 +79735,34 @@
       ]
     },
     {
+      "Code": "RampCrossSlope",
+      "Name": "Ramp cross slope",
+      "DataType": "String",
+      "Definition": "Ramp cross slope B."
+    },
+    {
+      "Code": "RampLength",
+      "Name": "Ramp length",
+      "DataType": "String",
+      "Definition": "Ramp length D.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "RampSlope",
       "Name": "Ramp slope",
       "DataType": "String",
       "Definition": "Running slope of the ramp."
+    },
+    {
+      "Code": "RampWidth",
+      "Name": "Ramp width",
+      "DataType": "String",
+      "Definition": "Ramp width C.",
+      "Units": [
+        "in"
+      ]
     },
     {
       "Code": "RearFaceReinforcement",
@@ -75462,6 +79870,39 @@
       "Definition": "Roadway pavement at the transverse joint, which selects the joint arrangement."
     },
     {
+      "Code": "RoadwaySlope",
+      "Name": "Roadway slope",
+      "DataType": "String",
+      "Definition": "Slope of roadway (percent), which keys the berm spacing table."
+    },
+    {
+      "Code": "RoadwayWidth",
+      "Name": "Roadway width",
+      "DataType": "String",
+      "Definition": "Roadway width, 20'-0\" Min.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "RockThickness",
+      "Name": "Rock thickness",
+      "DataType": "String",
+      "Definition": "Rock thickness, 1'-0\" Min.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "RollDiameter",
+      "Name": "Roll diameter",
+      "DataType": "String",
+      "Definition": "13-10.02 large sediment barrier \"diameter from 18 to 22 inches\".",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "RowSpacing",
       "Name": "Row spacing",
       "DataType": "Real",
@@ -75501,6 +79942,21 @@
       "Definition": "Inclined screen material: wedge-wire (D139F1/F2) or pultruded FRP (D139G1/G2); paid by separate items."
     },
     {
+      "Code": "ScreenPanelMaterial",
+      "Name": "Screen panel material",
+      "DataType": "String",
+      "Definition": "\"PLYWOOD OR 1/2\" THICK ORIENTED STRANDBOARD\" (12-3.21B also allows plastic panels on the Authorized Material List)."
+    },
+    {
+      "Code": "ScreenPanelsPerSegment",
+      "Name": "Screen panels per segment",
+      "DataType": "Integer",
+      "Definition": "Screen panels per barrier segment: 1 on a 10-foot cross bolt or 12-foot Cal F-23 segment, 2 on a 20-foot segment, 3 on a 30-foot cross bolt segment.",
+      "Units": [
+        "EA"
+      ]
+    },
+    {
       "Code": "ScreenedPipeLength",
       "Name": "Screened pipe length",
       "DataType": "Real",
@@ -75514,6 +79970,15 @@
       "Name": "Seal type",
       "DataType": "String",
       "Definition": "The joint seal, which selects the table of reservoir dimensions."
+    },
+    {
+      "Code": "SectionLength",
+      "Name": "Section length",
+      "DataType": "String",
+      "Definition": "Length of the terminal section.",
+      "Units": [
+        "ft"
+      ]
     },
     {
       "Code": "ServiceFrameType",
@@ -75766,6 +80231,15 @@
       ]
     },
     {
+      "Code": "SpillwayDepth",
+      "Name": "Spillway depth",
+      "DataType": "Real",
+      "Definition": "\"d\" = 6\" Min.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "SpiralReinforcement",
       "Name": "Spiral reinforcement",
       "DataType": "String",
@@ -75776,6 +80250,21 @@
       "Name": "Sprinkler type",
       "DataType": "String",
       "Definition": "\"See Project Plans for type and quantity of sprinklers.\""
+    },
+    {
+      "Code": "StakeLength",
+      "Name": "Stake length",
+      "DataType": "Real",
+      "Definition": "Stake length, 36\".",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "StakingConfiguration",
+      "Name": "Staking configuration",
+      "DataType": "String",
+      "Definition": "How the railing is held: freestanding; T3B capped stakes for two-way traffic or 3\" to 24\" from an excavation; or threaded rods into the deck where the deck edge is less than 2'-0\" away (note 3)."
     },
     {
       "Code": "StandardUse",

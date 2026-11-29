@@ -1,0 +1,1438 @@
+# Caltrans 2025 dictionary, T series (temporary works standard plans): one class per type the
+# sheets define, read from the sheets the inventory classes `type` and their details.
+# Built into bimforge/caltrans/dictionary/caltrans-2025.bsdd.json by
+# scripts/build_caltrans_dictionary.py. `ifc_reason`, `notes` and `unread` stay here:
+# `unread` lists what could not be read off the sheet, never guessed.
+
+- code: t1-temporary-crash-cushion-module-sand-filled
+  sheet: T1A
+  also: [T1A1, T1B, T2]
+  name: Temporary crash cushion module (sand filled)
+  definition: >-
+    A sand-filled temporary crash cushion module, set on a pallet or the roadway surface, holding a nominal
+    weight of sand (200, 400, 700, 1400 or 2100 LBS) as each array places it.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle"; each module is one such energy-absorbing unit of the array.
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ModuleSandWeight
+    role: parameter
+    unit: LB
+    values: ['200', '400', '700', '1400', '2100']
+    definition: Nominal weight of sand in the module, as the array diagram prints it.
+  notes: >-
+    Paid on its own (129100 TEMPORARY CRASH CUSHION MODULE, EA), so a class; it is part of every array
+    on T1A, T1A1, T1B and T2, hence no single part_of. "All sand weights are nominal. Sand must contain
+    no more than 7 percent water." "Module spacing is based on the greater diameter of the module." Pallet
+    detail: module spacing 3" Max, pallet edge 3" Max, pallet height 4 1/2" Max. 12-3.22C: "Use the same
+    type of crash cushion module for a single grouping or array."
+- code: t1a-temporary-crash-cushion-array-tu14m
+  sheet: T1A
+  name: Temporary crash cushion, sand filled (unidirectional), array TU14M
+  definition: >-
+    "ARRAY 'TU14M'": 14 sand-filled modules in front of a temporary barrier system or fixed object, Type
+    R marker panel at the nose, for approach speed 45 mph or more.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle", which the array is.
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [45 mph or more]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['14']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [MASH]
+    definition: '"Approach speeds indicated conform to MASH criteria."'
+  notes: 'Paid by the module (129100). Marker panel details: Standard Plan A73B.'
+- code: t1a1-temporary-crash-cushion-array-tu11
+  sheet: T1A1
+  name: Temporary crash cushion, sand filled (unidirectional), array TU11
+  definition: >-
+    "ARRAY 'TU11'": 11 sand-filled modules (400, 700, 1400 and 2100 LBS) in front of a temporary barrier
+    system or fixed object, Type R marker panel, for approach speed less than 45 mph.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [less than 45 mph]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['11']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [NCHRP Report 350]
+    definition: '"Approach speeds indicated conform to NCHRP Report 350 criteria."'
+  notes: >-
+    The inventory classes T1A1 as a detail of T1A, but it defines its own arrays; the class cites T1A1.
+- code: t1a1-temporary-crash-cushion-array-tu17
+  sheet: T1A1
+  name: Temporary crash cushion, sand filled (unidirectional), array TU17
+  definition: >-
+    "ARRAY 'TU17'": 17 sand-filled modules, three wide at the back, in front of a temporary barrier system
+    or fixed object up to 6'-0" wide, Type R marker panel, for approach speed less than 45 mph.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [less than 45 mph]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['17']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [NCHRP Report 350]
+    definition: '"Approach speeds indicated conform to NCHRP Report 350 criteria."'
+  notes: >-
+    Object width "6'-0" Max"; modules 2'-6" Min beyond each side of the object, 1'-0" Max behind.
+- code: t1a1-temporary-crash-cushion-array-tu21
+  sheet: T1A1
+  name: Temporary crash cushion, sand filled (unidirectional), array TU21
+  definition: >-
+    "ARRAY 'TU21'": 21 sand-filled modules, three wide at the back, in front of a fixed object up to 6'-0"
+    wide, Type R marker panel, for approach speed 45 mph or more.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [45 mph or more]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['21']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [NCHRP Report 350]
+    definition: '"Approach speeds indicated conform to NCHRP Report 350 criteria."'
+- code: t1b-temporary-crash-cushion-array-tb11
+  sheet: T1B
+  name: Temporary crash cushion, sand filled (bidirectional), array TB11
+  definition: >-
+    "ARRAY 'TB11'": 11 sand-filled modules at the end of a temporary barrier system, temporary end of
+    thrie beam barrier or fixed object, or concrete barrier, with traffic both ways, Type P marker panel,
+    for approach speed less than 45 mph.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [less than 45 mph]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['11']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [NCHRP Report 350]
+    definition: '"Approach speeds indicated conform to NCHRP Report 350 criteria."'
+- code: t1b-temporary-crash-cushion-array-tb14
+  sheet: T1B
+  name: Temporary crash cushion, sand filled (bidirectional), array TB14
+  definition: >-
+    "ARRAY 'TB14'": 14 sand-filled modules at the end of a temporary barrier system, temporary end of
+    thrie beam barrier or fixed object, or concrete barrier, Type P marker panel, for approach speed 45
+    mph or more.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [45 mph or more]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['14']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [NCHRP Report 350]
+    definition: '"Approach speeds indicated conform to NCHRP Report 350 criteria."'
+- code: t2-temporary-crash-cushion-array-ts11
+  sheet: T2
+  name: Temporary crash cushion, sand filled (shoulder installations), array TS11
+  definition: >-
+    "ARRAY 'TS11'": 11 sand-filled modules on a shoulder 8'-0" to 15'-0" wide in front of a temporary
+    barrier system or fixed object, Type P marker panel, for approach speed less than 45 mph.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [less than 45 mph]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['11']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [NCHRP Report 350]
+    definition: '"Approach speeds indicated conform to NCHRP Report 350 criteria."'
+  notes: >-
+    "The temporary crash cushion arrays shown on this plan shall be used only in locations where there
+    will be traffic on one side of the temporary crash cushion array." "Arrays for median shoulders shall
+    conform to details shown on this plan for outside shoulders." "For shoulder widths less than 8'-0",
+    appropriate approved crash cushion protection, other than sand filled modules, shall be provided".
+- code: t2-temporary-crash-cushion-array-ts14
+  sheet: T2
+  name: Temporary crash cushion, sand filled (shoulder installations), array TS14
+  definition: >-
+    "ARRAY 'TS14'": 14 sand-filled modules on a shoulder 8'-0" to 15'-0" wide in front of a temporary
+    barrier system or fixed object, Type P marker panel, for approach speed 45 mph or more.
+  ifc:
+  - IfcImpactProtectionDevice
+  - IfcImpactProtectionDeviceCRASHCUSHION
+  ifc_reason: >-
+    CRASHCUSHION is an "energy-absorbing device installed in front of a rigid object to reduce the severity
+    of impact of a vehicle".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '129100': TEMPORARY CRASH CUSHION MODULE (EA)
+  properties:
+  - code: ApproachSpeed
+    role: parameter
+    values: [45 mph or more]
+    definition: Approach speed the array is for.
+  - code: ModuleCount
+    role: output
+    unit: EA
+    values: ['14']
+    definition: Number of sand-filled modules in the array.
+  - code: CrashTestCriteria
+    role: output
+    values: [NCHRP Report 350]
+    definition: '"Approach speeds indicated conform to NCHRP Report 350 criteria."'
+  notes: Shoulder-only use and shoulder width limits as TS11.
+- code: t3a-temporary-railing-type-k
+  sheet: T3A
+  also: [T3B]
+  name: Temporary railing (Type K)
+  definition: >-
+    "TEMPORARY RAILING (TYPE K)": precast concrete panels 19'-10" long (20'-0" laying length), 2'-8" high
+    on a 2'-0" base, joined by bolt connections through 3" dia bars, with scuppers, lifting holes and
+    an optional removable panel for openings.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    The existing barrier choice: IfcWall PARAPET for a concrete safety barrier (the B11 barriers use it).
+  pset: Pset_WallCommon
+  spec_sections: [12, 52, 90]
+  pay_items:
+    '129000': TEMPORARY RAILING (TYPE K) (LF)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    values: [20-0]
+    definition: Laying length of the panel ("3'-9" (20'-0" LAYING LENGTH)", panel 19'-10").
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [2-8]
+    definition: Height of the panel above pavement or ground line.
+  - code: BarrierBaseWidth
+    role: output
+    unit: ft
+    values: [2-0]
+    definition: Width of the barrier at its base.
+  - code: PanelWeight
+    role: output
+    values: [3.9 tons]
+    definition: '"Weight per panel: 3.9 tons".'
+  - code: StakingConfiguration
+    role: parameter
+    values: [freestanding, staked two-way traffic, staked adjacent to excavation, pinned to deck]
+    definition: >-
+      How the railing is held: freestanding; T3B capped stakes for two-way traffic or 3" to 24" from an
+      excavation; or threaded rods into the deck where the deck edge is less than 2'-0" away (note 3).
+  notes: >-
+    RSP T3A dated April 20, 2026 supersedes T3A. "All 3 1/2" gaps at removable panels are to be backed
+    at the base with #8 x 10" dowel or 1" dia pin each side of joint." "Where the offset distance from
+    the exposed edge of deck to the closest edge of the temporary railing is less than 2'-0", attach each
+    panel to deck slab with 1" diameter threaded rods (total four per panel)". Openings: "100'-0" Min
+    TO NEXT OPENING IF REQUIRED". T3B: "Where Type K temporary railing is placed as a temporary or long
+    term barrier in two-way traffic on highways with less than 24" from the edge of traveled way, use
+    four capped stakes per every other panel with end panels staked"; "Where Type K temporary railing
+    is placed 3" to 24" from the edge of an excavation on highways, use two capped stakes per panel along
+    the traffic side"; "Staked Type K temporary railing must be supported by at least 4" thick concrete,
+    hot mix asphalt or existing asphalt concrete pavement"; on curves too sharp to bolt, "the railing
+    must be backed continuously with earth fill". The capped stakes and removable panel are not paid on
+    their own. "For end treatment, layout and crash cushions, where needed, see Project Plans or Special
+    Provisions."
+- code: t3c-temporary-barrier-system-cross-bolt
+  sheet: T3C
+  also: [T3D, T3E, T3G, T3G2]
+  name: Temporary barrier system (cross bolt)
+  definition: >-
+    "TEMPORARY BARRIER SYSTEM (CROSS BOLT)": precast Type F shape concrete barrier segments, 10, 20 or
+    30 feet long, 32" high on a 24" base, joined by upper and lower cross bolt assemblies in leave-outs,
+    with stake holes, screen support holes and lifting holes.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: 'The existing barrier choice: IfcWall PARAPET for a concrete safety barrier.'
+  pset: Pset_WallCommon
+  spec_sections: [12, 52, 90]
+  pay_items:
+    '120320': TEMPORARY BARRIER SYSTEM (LF)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    values: [10-0, 20-0, 30-0]
+    definition: Segment length (10-foot on T3D, 20- and 30-foot on T3C).
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [2-8]
+    definition: Segment height, 32".
+  - code: BarrierBaseWidth
+    role: output
+    unit: ft
+    values: [2-0]
+    definition: Segment base width, 24".
+  - code: PanelWeight
+    role: output
+    values: [approximately 2 Tons, approximately 4.5 Tons, approximately 6.5 Tons]
+    definition: '"Weight per panel" for the 10-, 20- and 30-foot segments.'
+  - code: StakingConfiguration
+    role: parameter
+    values:
+    - freestanding traffic one side
+    - staked or anchored traffic one side
+    - staked or anchored traffic both sides
+    definition: The T3G2 layout of stakes or anchors along the run.
+  notes: >-
+    12-3.20D: "The payment quantity for temporary barrier systems is the length measured along the top
+    of the barrier segments." T3D: "Steel reinforcement must have a minimum 1" concrete coverage except,
+    no coverage is required for S5, S6, and S7 at the stake hole." "Distance from the end of the barrier
+    to the first wire must not exceed 3 inches." "S5, S6, and S7 must be galvanized post fabrication."
+    WWR (D20, D31) may replace S1, S2 and S3.
+- code: t3f-temporary-barrier-system-cal-f-23
+  sheet: T3F
+  also: [T3F2, T3G, T3G2]
+  name: Temporary barrier system (Cal F-23)
+  definition: >-
+    "TEMPORARY BARRIER SYSTEM (CAL F-23)": precast Type F shape concrete barrier segments, 12 or 20 feet
+    long, 32" high on a 24" base, joined by connecting loops (3 per segment end) and a connecting pin
+    at each joint.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: 'The existing barrier choice: IfcWall PARAPET for a concrete safety barrier.'
+  pset: Pset_WallCommon
+  spec_sections: [12, 52, 90]
+  pay_items:
+    '120320': TEMPORARY BARRIER SYSTEM (LF)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    values: [12-0, 20-0]
+    definition: Segment length.
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [2-8]
+    definition: Segment height, 32".
+  - code: BarrierBaseWidth
+    role: output
+    unit: ft
+    values: [2-0]
+    definition: Segment base width, 24".
+  - code: PanelWeight
+    role: output
+    values: [approximately 2.9 Tons, approximately 4.8 Tons]
+    definition: '"Weight per panel" for the 12- and 20-foot segments.'
+  - code: StakingConfiguration
+    role: parameter
+    values:
+    - freestanding traffic one side
+    - staked or anchored traffic one side
+    - staked or anchored traffic both sides
+    definition: The T3G2 layout of stakes or anchors along the run.
+  notes: >-
+    "Barrier segment edges must be chamfered 3/4" or tooled radius." "Steel reinforcement must have a
+    minimum 1" concrete coverage except, no coverage is required for S5, S6, and S7 at the stake hole."
+    "A continuous steel reinforcement bar may be used instead of S10 and S11." T3F2: "Reinforcement S5,
+    S6, and S7 must be galvanized post fabrication." Paid by length along the top (12-3.20D).
+- code: t3g-temporary-barrier-stake
+  sheet: T3G
+  also: [T3G2, T3E]
+  name: Temporary barrier system stake
+  definition: >-
+    "STAKE DETAILS": a steel stake with a welded washer (rim) driven through a 1 3/4" x 2 1/2" stake hole
+    of a cross bolt or Cal F-23 segment into asphalt concrete over compacted aggregate base.
+  ifc: [IfcMechanicalFastener]
+  ifc_reason: >-
+    IfcMechanicalFastener connects building elements mechanically; the driven stake fastens the barrier
+    to the pavement. NAIL ("a thin pointed piece of metal") and ANCHORBOLT do not describe a driven stake,
+    so no predefined type.
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '120320': TEMPORARY BARRIER SYSTEM (LF)
+  properties:
+  - code: StakeLength
+    role: output
+    unit: in
+    values: ['36']
+    definition: Stake length, 36".
+  - code: StakingConfiguration
+    role: parameter
+    values:
+    - freestanding traffic one side
+    - staked or anchored traffic one side
+    - staked or anchored traffic both sides
+    definition: >-
+      The T3G2 layout, which sets which segments (approach end, transition, intermediate, departure end)
+      are staked.
+  notes: >-
+    "Staked temporary barrier systems must be supported by a minimum 4" thick asphalt concrete or existing
+    asphalt concrete pavement." Not paid on its own; included in the temporary barrier system. Serves
+    both T3C and T3F barriers, so no single part_of.
+  unread: The stake diameter prints as a fraction the text renders as "?".
+- code: t3g-temporary-barrier-anchor
+  sheet: T3G
+  also: [T3G2, T3E]
+  name: Temporary barrier system anchor
+  definition: >-
+    "ANCHOR DETAILS": an anchor bolt or threaded rod, drilled and bonded through the stake hole with a
+    washer, into concrete pavement or a bridge deck, with or without an asphalt concrete overlay.
+  ifc:
+  - IfcMechanicalFastener
+  - IfcMechanicalFastenerANCHORBOLT
+  ifc_reason: ANCHORBOLT is "a special bolt which is anchored into concrete, stone, or brickwork".
+  pset: Pset_ElementComponentCommon
+  spec_sections: [12]
+  pay_items:
+    '120320': TEMPORARY BARRIER SYSTEM (LF)
+  properties:
+  - code: AnchorSubstrate
+    role: parameter
+    values:
+    - concrete pavement or bridge deck without asphalt concrete overlay
+    - concrete pavement or bridge deck with asphalt concrete overlay
+    definition: What the anchor is drilled and bonded into.
+  notes: >-
+    "Maintain a minimum 1 1/2" clearance from bottom for bridge decks." Not paid on its own; included
+    in the temporary barrier system. Serves both T3C and T3F barriers, so no single part_of.
+  unread: >-
+    The drill and bond lengths (A, B) are printed as dimensions the text does not tie to values.
+- code: t4-temporary-traffic-screen
+  sheet: T4
+  also: [T4A, T4B]
+  name: Temporary traffic screen
+  definition: >-
+    "TEMPORARY TRAFFIC SCREEN": plywood or 1/2" oriented strandboard screen panels with 1" x 6" DF wales,
+    bolted to 1" Sch 40 steel pipe supports set in holes in the top of a Type K, cross bolt or Cal F-23
+    temporary barrier, on the work area side.
+  ifc: [IfcPlate]
+  ifc_reason: >-
+    IfcPlate is "a planar and often flat part with constant thickness"; the screen is a planar panel.
+    SHEET is for thin, usually metal, sheet parts of an assembly, so no predefined type.
+  pset: Pset_PlateCommon
+  spec_sections: [12]
+  pay_items:
+    '129150': TEMPORARY TRAFFIC SCREEN (LF)
+  properties:
+  - code: MountingBarrier
+    role: parameter
+    values:
+    - Temporary Railing (Type K)
+    - Temporary Barrier System (Cross Bolt)
+    - Temporary Barrier System (Cal F-23)
+    definition: The barrier the screen is mounted on (T4, T4A, T4B).
+  - code: ScreenPanelsPerSegment
+    role: output
+    unit: EA
+    values: ['1', '2', '3']
+    definition: >-
+      Screen panels per barrier segment: 1 on a 10-foot cross bolt or 12-foot Cal F-23 segment, 2 on a
+      20-foot segment, 3 on a 30-foot cross bolt segment.
+  - code: ScreenPanelMaterial
+    role: parameter
+    values: [plywood, oriented strandboard]
+    definition: >-
+      "PLYWOOD OR 1/2" THICK ORIENTED STRANDBOARD" (12-3.21B also allows plastic panels on the Authorized
+      Material List).
+  notes: >-
+    "Place screen on work area side of the temporary railing where traffic will only be on one side of
+    the temporary railing." "Clinched 8d box nails may be substituted for screws." "U-bolts may be substituted
+    for 1/4" dia bolts." "Resin capsule-type anchorage devices may be substituted for threaded rods."
+    12-3.21C: "The temporary traffic screen must have 3-foot-long openings spaced at 200-foot intervals."
+    12-3.21D: paid by "length measured along the line of the screen with no deductions for openings".
+  unread: >-
+    The screen height and the plywood minimum thickness print as fractions the text renders as "?".
+- code: t5-temporary-terminal-section-type-k
+  sheet: T5
+  name: Temporary terminal section (Type K)
+  definition: >-
+    "TEMPORARY TERMINAL SECTION (TYPE K)": a 20'-0" concrete connector section that joins Type K temporary
+    railing to a permanent concrete barrier (Type 50), bolted to the railing and closed at the barrier
+    with a 1/2" steel closure plate on expansion anchors.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: 'The existing barrier choice: IfcWall PARAPET for a concrete safety barrier section.'
+  pset: Pset_WallCommon
+  spec_sections: [12, 52, 90]
+  pay_items:
+    '129000': TEMPORARY RAILING (TYPE K) (LF)
+  properties:
+  - code: SectionLength
+    role: output
+    unit: ft
+    values: [20-0]
+    definition: Length of the terminal section.
+  notes: >-
+    RSP T5 dated April 20, 2026 supersedes T5. "If lifting holes are used with the concrete connector,
+    they shall conform to the lifting hole details shown on Revised Standard Plan RSP T3A." No item names
+    the terminal section and 12-3.20B(10) and 12-3.20C(10) "Temporary Terminal Sections" are Reserved;
+    it is listed under Temporary railing (Type K) as the railing it terminates.
+- code: t33-temporary-pedestrian-access-route-ramp
+  sheet: T33
+  name: Temporary pedestrian access route ramp
+  definition: >-
+    "TEMPORARY PEDESTRIAN ACCESS ROUTES - RAMP": a ramp with top and bottom landings, hand rail both sides
+    and edge protection rails within 2 inches of the ground.
+  ifc: [IfcRamp, IfcRampSTRAIGHT_RUN_RAMP]
+  ifc_reason: >-
+    IfcRamp is "a vertical passageway which provides a human or vehicle circulation link between one floor
+    level and another"; the drawn ramp is one straight run between landings.
+  pset: Pset_RampCommon
+  spec_sections: [12]
+  pay_items:
+    '124000': TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)
+  properties:
+  - code: RampSlope
+    role: output
+    values: [8.3% OR LESS]
+    definition: Ramp slope A.
+  - code: RampCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Ramp cross slope B.
+  - code: RampWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Ramp width C.
+  - code: RampLength
+    role: output
+    unit: ft
+    values: [30 FEET OR LESS]
+    definition: Ramp length D.
+  - code: HandrailHeight
+    role: output
+    unit: in
+    values: [34 TO 38 INCHES]
+    definition: Hand rail height, right side E and left side F.
+  - code: EdgeProtectionHeight
+    role: output
+    unit: in
+    values: [WITHIN 2 INCHES FROM GROUND]
+    definition: Edge protection rail, right side G and left side H.
+  - code: LandingCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing I and bottom landing M cross slope.
+  - code: LandingSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing J and bottom landing N slope.
+  - code: LandingWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Top landing K and bottom landing O width.
+  - code: LandingDepth
+    role: output
+    unit: in
+    values: [60 INCHES OR GREATER]
+    definition: Top landing L and bottom landing P depth.
+  notes: >-
+    Paid as part of 124000 TEMPORARY PEDESTRIAN ACCESS ROUTE (LS); "a temporary pedestrian access route
+    includes temporary traffic control devices as shown" (12-4.04A(1)). Landings and rails are not paid
+    on their own.
+- code: t34-temporary-curb-ramp-option-a
+  sheet: T34
+  name: Temporary curb ramp, Option A (side edge)
+  definition: >-
+    "TEMPORARY PEDESTRIAN ACCESS ROUTES - CURB RAMP OPTIONS", "OPTION A SHOWN WITH SIDE EDGE": a curb
+    ramp perpendicular to the sidewalk with a top landing on the sidewalk, vertical side edges and a detectable
+    warning surface at its foot.
+  ifc: [IfcRamp, IfcRampSTRAIGHT_RUN_RAMP]
+  ifc_reason: >-
+    IfcRamp is "a vertical passageway which provides a human ... circulation link" between levels; one
+    straight run.
+  pset: Pset_RampCommon
+  spec_sections: [12]
+  pay_items:
+    '124000': TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)
+  properties:
+  - code: RampSlope
+    role: output
+    values: [8.3% OR LESS]
+    definition: Curb ramp slope A.
+  - code: RampCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Curb ramp cross slope B.
+  - code: RampWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Curb ramp width C.
+  - code: LandingCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing cross slope D.
+  - code: LandingSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing slope E.
+  - code: LandingWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Top landing width F.
+  - code: LandingDepth
+    role: output
+    unit: in
+    values: [60 INCHES OR GREATER]
+    definition: Top landing depth G.
+  - code: DetectableWarningDepth
+    role: output
+    unit: in
+    values: [MINIMUM 36 INCHES]
+    definition: Detectable warning surface depth K.
+  notes: >-
+    "If the above requirements cannot be met, on existing sites with space limitations, the following
+    slopes are allowed: For a maximum rise of 6 inches a slope between 1:12 to 1:10 is allowed. For a
+    maximum rise of 3 inches a slope between 1:10 to 1:8 is allowed." Paid as part of 124000 TEMPORARY
+    PEDESTRIAN ACCESS ROUTE.
+- code: t34-temporary-curb-ramp-option-b
+  sheet: T34
+  name: Temporary curb ramp, Option B (side apron)
+  definition: >-
+    "OPTION B SHOWN WITH SIDE APRON": a curb ramp perpendicular to the sidewalk with flared side aprons
+    at "SLOPE 1:10 (10 PERCENT MAXIMUM)", a top landing and a detectable warning surface.
+  ifc: [IfcRamp, IfcRampSTRAIGHT_RUN_RAMP]
+  ifc_reason: >-
+    IfcRamp is "a vertical passageway which provides a human ... circulation link" between levels; one
+    straight run.
+  pset: Pset_RampCommon
+  spec_sections: [12]
+  pay_items:
+    '124000': TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)
+  properties:
+  - code: RampSlope
+    role: output
+    values: [8.3% OR LESS]
+    definition: Curb ramp slope A.
+  - code: RampCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Curb ramp cross slope B.
+  - code: RampWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Curb ramp width C.
+  - code: LandingCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing cross slope D.
+  - code: LandingSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing slope E.
+  - code: LandingWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Top landing width F.
+  - code: LandingDepth
+    role: output
+    unit: in
+    values: [60 INCHES OR GREATER]
+    definition: Top landing depth G.
+  - code: DetectableWarningDepth
+    role: output
+    unit: in
+    values: [MINIMUM 36 INCHES]
+    definition: Detectable warning surface depth K.
+  notes: >-
+    "If the above requirements cannot be met, on existing sites with space limitations, the following
+    slopes are allowed: For a maximum rise of 6 inches a slope between 1:12 to 1:10 is allowed. For a
+    maximum rise of 3 inches a slope between 1:10 to 1:8 is allowed." Paid as part of 124000 TEMPORARY
+    PEDESTRIAN ACCESS ROUTE.
+- code: t34-temporary-curb-ramp-option-c
+  sheet: T34
+  name: Temporary curb ramp, Option C (parallel ramp)
+  definition: >-
+    "OPTION C PARALLEL RAMP SHOWN WITH SIDE EDGE": a curb ramp running parallel to the sidewalk down to
+    a landing, with side edges and a detectable warning surface.
+  ifc: [IfcRamp, IfcRampSTRAIGHT_RUN_RAMP]
+  ifc_reason: >-
+    IfcRamp is "a vertical passageway which provides a human ... circulation link" between levels; one
+    straight run.
+  pset: Pset_RampCommon
+  spec_sections: [12]
+  pay_items:
+    '124000': TEMPORARY PEDESTRIAN ACCESS ROUTE (LS)
+  properties:
+  - code: RampSlope
+    role: output
+    values: [8.3% OR LESS]
+    definition: Curb ramp slope A.
+  - code: RampCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Curb ramp cross slope B.
+  - code: RampWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Curb ramp width C.
+  - code: LandingCrossSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing cross slope D.
+  - code: LandingSlope
+    role: output
+    values: [2.0% OR LESS]
+    definition: Top landing slope E.
+  - code: LandingWidth
+    role: output
+    unit: in
+    values: [48 INCHES OR GREATER]
+    definition: Top landing width F.
+  - code: LandingDepth
+    role: output
+    unit: in
+    values: [60 INCHES OR GREATER]
+    definition: Top landing depth G.
+  - code: DetectableWarningDepth
+    role: output
+    unit: in
+    values: [MINIMUM 36 INCHES]
+    definition: Detectable warning surface depth K.
+  notes: >-
+    "If the above requirements cannot be met, on existing sites with space limitations, the following
+    slopes are allowed: For a maximum rise of 6 inches a slope between 1:12 to 1:10 is allowed. For a
+    maximum rise of 3 inches a slope between 1:10 to 1:8 is allowed." Paid as part of 124000 TEMPORARY
+    PEDESTRIAN ACCESS ROUTE.
+- code: t51-temporary-silt-fence
+  sheet: T51
+  name: Temporary silt fence
+  definition: >-
+    "TEMPORARY SILT FENCE": silt fence fabric stapled to wood posts, its bottom buried in a backfilled
+    and tamped trench, set back from the toe of slope, with the downstream end angled up slope.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    FENCE: "non-load bearing vertical construction, usually lightweight, which bounds or subdivides an
+    external area"; the fabric on posts bounds the disturbed area.
+  pset: Pset_RailingCommon
+  spec_sections: [13]
+  pay_items:
+    '130680': TEMPORARY SILT FENCE (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: ['8']
+    definition: Wood post spacing, 8' as drawn.
+  - code: FenceHeight
+    role: parameter
+    unit: ft
+    definition: Fabric height above ground as drawn (2'-0" and 2'-6" are printed).
+  notes: >-
+    "The down stream end of the temporary silt fence shall have the last 8' angled up slope." "Setback
+    dimensions may vary to fit field conditions." "Joint sections shall not be placed at sump locations."
+    "Posts shall be driven tightly together to prevent potential flow-through of sediment at the joint.
+    The tops of the posts shall be secured to each other with wire." "Minimum of 4 staples shall be installed
+    per post." Optional maintenance opening 5'-0" Min to 6'-0" Max. 13-6.04: paid by "the length measured
+    along the centerline of the installed material". The wood posts are not paid on their own.
+  unread: >-
+    Which of 2'-0", 2'-6" and 1'-6" is fabric height, post embedment and trench depth is not clear from
+    the text.
+- code: t52-temporary-straw-bale-barrier
+  sheet: T52
+  name: Temporary straw bale barrier
+  definition: >-
+    "TEMPORARY STRAW BALE BARRIER": straw bales bound with wire, seated 4" Max in an excavation, two stakes
+    per bale angled toward the previously placed bale, loose straw wedged between bales, excavated material
+    backfilled and compacted on the upslope side.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A linear sediment barrier of straw bales has no IFC4X3 class (it is neither a course of graded granular
+    material nor an earthworks fill), so the proxy "without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130690': TEMPORARY STRAW BALE BARRIER (LF)
+  properties: []
+  notes: >-
+    Placement with temporary silt fence and temporary high-visibility fence is shown "for reference purposes
+    only". 2'-0" Max and 2'-0" Min offsets to the ESA and construction activities are printed. Paid by
+    length (13-6.04).
+- code: t53-temporary-cover
+  sheet: T53
+  name: Temporary cover
+  definition: >-
+    "TEMPORARY COVER": temporary cover fabric over a slope or a stockpile, edges embedded in a key trench,
+    overlapped, and secured with anchor restrainers (#4 reinforcing bar and wooden lath) and a linear
+    sediment barrier (gravel-filled bags or earthen berm) at the toe.
+  ifc: [IfcCovering]
+  ifc_reason: >-
+    IfcCovering is "an element which covers some part of another element and is fully dependent on that
+    other element"; no predefined type (MEMBRANE, CLADDING...) is for a ground cover.
+  pset: Pset_CoveringCommon
+  spec_sections: [13]
+  pay_items:
+    '130570': TEMPORARY COVER (SQYD)
+  properties:
+  - code: CoverLocation
+    role: parameter
+    values: [on slope, on stockpile]
+    definition: '"TEMPORARY COVER ON SLOPE" or "TEMPORARY COVER ON STOCKPILE".'
+  notes: >-
+    Anchor restrainers at "3' Typ" and "8'" printed; key trench 6" x 6", "18" Min". 13-5.04: area "measured
+    parallel with the ground surface not including the additional quantity used for overlaps".
+- code: t54-temporary-erosion-control-blanket
+  sheet: T54
+  also: [T55]
+  name: Temporary erosion control blanket
+  definition: >-
+    "TEMPORARY EROSION CONTROL BLANKET": blanket fabric rolled down a slope (T54) or along a V or trapezoidal
+    ditch or swale (T55), stapled to pattern, with longitudinal and transverse blanket joints and key
+    trenches at top and toe of slope and at conforms.
+  ifc: [IfcCovering]
+  ifc_reason: >-
+    IfcCovering is "an element which covers some part of another element and is fully dependent on that
+    other element"; no predefined type fits an erosion blanket.
+  pset: Pset_CoveringCommon
+  spec_sections: [13]
+  pay_items:
+    '130500': TEMPORARY EROSION CONTROL BLANKET (SQYD)
+  properties:
+  - code: BlanketLocation
+    role: parameter
+    values: [on slope, in V-ditch or swale, in trapezoidal ditch or swale]
+    definition: Where the blanket is laid (T54 slope, T55 ditches).
+  notes: >-
+    Staple pattern: staples at 1'-0", 2'-0" and 4'-0" Typ; 16 gauge steel wire staples, 8" legs. Overlapping
+    edge to the prevailing wind; 6" overlaps; key trench 6" x 6". Fiber roll on T54 is "for reference
+    purposes only". Paid by area (13-5.04).
+- code: t56-temporary-fiber-roll-type-1
+  sheet: T56
+  name: Temporary fiber roll (Type 1)
+  definition: >-
+    "TEMPORARY FIBER ROLL (TYPE 1)": fiber rolls laid along the slope contour, held by stakes and rope,
+    spaced equally along the slope, joints staggered 5'-0" to 10'-0".
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A linear sediment barrier of rolled fiber has no IFC4X3 class, so the proxy "without having a predefined
+    meaning".
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130640': TEMPORARY FIBER ROLL (LF)
+  properties: []
+  notes: >-
+    "Temporary fiber roll spacing varies depending upon slope inclination." "Installations shown in the
+    perspectives are for slope inclination of 10:1 and steeper." 13-6.04: "The payment quantity for temporary
+    fiber roll does not include the additional quantity used for overlaps."
+  unread: >-
+    How Type 1 and Type 2 differ (stake and rope versus a furrow seat) cannot be told apart reliably from
+    the text.
+- code: t56-temporary-fiber-roll-type-2
+  sheet: T56
+  name: Temporary fiber roll (Type 2)
+  definition: >-
+    "TEMPORARY FIBER ROLL (TYPE 2)": fiber rolls laid along the slope contour with excavated material
+    from a furrow, staked, spaced equally along the slope, joints staggered 5'-0" to 10'-0".
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A linear sediment barrier of rolled fiber has no IFC4X3 class, so the proxy "without having a predefined
+    meaning".
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130640': TEMPORARY FIBER ROLL (LF)
+  properties: []
+  notes: As Type 1 (spacing by slope inclination; overlaps not paid).
+  unread: How Type 1 and Type 2 differ cannot be told apart reliably from the text.
+- code: t57-temporary-check-dam-type-1
+  sheet: T57
+  name: Temporary check dam (Type 1)
+  definition: >-
+    "TEMPORARY CHECK DAM (TYPE 1)": gravel bags stacked across an unlined or lined ditch or swale, with
+    a spillway of depth "d" = 6" Min at the centerline, check dams at 20'-0" Max apart.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A check dam of gravel bags has no IFC4X3 class (not a course laid on a horizontal element, not earthworks),
+    so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130610': TEMPORARY CHECK DAM (LF)
+  properties:
+  - code: SpillwayDepth
+    role: output
+    unit: in
+    values: ['6']
+    definition: '"d" = 6" Min.'
+  - code: CheckDamSpacing
+    role: output
+    unit: ft
+    values: [20-0]
+    definition: Spacing between check dams, 20'-0" Max.
+  notes: >-
+    "Spillway depth "d" shall be maintained to prevent flanking of concentrated flow around the ends of
+    each check dam."
+- code: t57-temporary-check-dam-type-2
+  sheet: T57
+  name: Temporary check dam (Type 2)
+  definition: >-
+    "TEMPORARY CHECK DAM (TYPE 2)": a fiber roll staked and lashed across a ditch or swale, with a spillway
+    of depth "d" = 6" Min at the centerline, check dams at 20'-0" Max apart.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A check dam of fiber roll has no IFC4X3 class, so the proxy "without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130610': TEMPORARY CHECK DAM (LF)
+  properties:
+  - code: SpillwayDepth
+    role: output
+    unit: in
+    values: ['6']
+    definition: '"d" = 6" Min.'
+  - code: CheckDamSpacing
+    role: output
+    unit: ft
+    values: [20-0]
+    definition: Spacing between check dams, 20'-0" Max.
+  notes: >-
+    "Spillway depth "d" shall be maintained to prevent flanking of concentrated flow around the ends of
+    each check dam."
+- code: t58-temporary-construction-entrance-type-1
+  sheet: T58
+  name: Temporary construction entrance (Type 1)
+  definition: >-
+    "TEMPORARY CONSTRUCTION ENTRANCE (TYPE 1)": rock on temporary entrance fabric over compacted soil,
+    50'-0" Min long, with corrugated steel panels, a sediment trapping sump and 20'-0" radius returns
+    to the existing paved roadway.
+  ifc: [IfcCourse, IfcCoursePAVEMENT]
+  ifc_reason: >-
+    IfcCourse is a built element "usually of a single material laid on site", a "graded granular" material;
+    PAVEMENT, "a layer ... that forms a paved area or road", for the rock surface vehicles drive on.
+  pset: null
+  spec_sections: [13]
+  pay_items:
+    '130710': TEMPORARY CONSTRUCTION ENTRANCE (EA)
+  properties:
+  - code: EntranceLength
+    role: output
+    unit: ft
+    values: [50-0]
+    definition: Entrance length, 50'-0" Min.
+  - code: EntranceWidth
+    role: output
+    unit: ft
+    values: [24-0]
+    definition: Entrance width as printed (24'-0" Min).
+  - code: RockThickness
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Rock thickness, 1'-0" Min.
+  notes: >-
+    13-7.03B: "Fabric for a temporary construction entrance must be Class 8 RSP fabric." "Use Type A rock
+    for a Type 1 temporary construction entrance." Cross slope 3% or flatter; edges tapered 1:1. IfcCourse
+    has no Pset_*Common with a Reference property. Corrugated steel panels 10'-0" x 8'-0" Typ are not
+    paid on their own.
+  unread: >-
+    Which widths (24'-0", 16'-0", 23'-0", 20'-0") belong to Type 1 and Type 2 is not certain from the
+    text.
+- code: t58-temporary-construction-entrance-type-2
+  sheet: T58
+  name: Temporary construction entrance (Type 2)
+  definition: >-
+    "TEMPORARY CONSTRUCTION ENTRANCE (TYPE 2)": rock on temporary entrance fabric, 50'-0" Min long, with
+    a sediment trapping sump and 20'-0" radius returns to the existing paved roadway, conformed to the
+    pavement at 4:1 or flatter.
+  ifc: [IfcCourse, IfcCoursePAVEMENT]
+  ifc_reason: >-
+    IfcCourse, "graded granular" material "laid on site"; PAVEMENT, "a layer ... that forms a paved area
+    or road".
+  pset: null
+  spec_sections: [13]
+  pay_items:
+    '130710': TEMPORARY CONSTRUCTION ENTRANCE (EA)
+  properties:
+  - code: EntranceLength
+    role: output
+    unit: ft
+    values: [50-0]
+    definition: Entrance length, 50'-0" Min.
+  - code: RockThickness
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Rock thickness, 1'-0" Min.
+  notes: >-
+    "Use Type B rock for a Type 2 temporary construction entrance" (no. 25 railway ballast). IfcCourse
+    has no Pset_*Common with a Reference property.
+  unread: The Type 2 width (16'-0", 20'-0" or 23'-0" printed) is not tied to a type by the text.
+- code: t59-temporary-concrete-washout-facility-on-grade
+  sheet: T59
+  name: Temporary concrete washout facility (on grade)
+  definition: >-
+    "TEMPORARY CONCRETE WASHOUT FACILITY", on grade: a plastic liner over a basin formed by straw bales
+    (2 bales high Max, staked, wired) or an earthen berm, 10'-0" Min wide, with a concrete washout sign.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A lined washout basin has no IFC4X3 class (it is not a distribution chamber of a piping system), so
+    the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130900': TEMPORARY CONCRETE WASHOUT (LS)
+  properties: []
+  notes: >-
+    "The concrete washout sign shall be installed within 32'-10" of the temporary concrete washout facility."
+    Sign: 4'-0" x 2'-0" plywood painted white, 6" black letters, on a 3 1/2" x 3 1/2" x 8'-0" wood post.
+- code: t59-temporary-concrete-washout-facility-below-grade
+  sheet: T59
+  name: Temporary concrete washout facility (below grade)
+  definition: >-
+    "TEMPORARY CONCRETE WASHOUT FACILITY", below grade: a pit 14'-9" Min across, sides 1:1 (3:1 at the
+    entry side), lined with plastic anchored by gravel-filled bags, with an earthen berm and a concrete
+    washout sign.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A lined washout pit has no IFC4X3 class, so the proxy "without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130900': TEMPORARY CONCRETE WASHOUT (LS)
+  properties: []
+  notes: >-
+    "Plastic liner shall be anchored with gravel-filled bags for below grade concrete washout facility."
+    Sign within 32'-10" as the on-grade facility.
+- code: t60-temporary-reinforced-silt-fence-type-1
+  sheet: T60
+  name: Temporary reinforced silt fence (Type 1)
+  definition: >-
+    "TEMPORARY REINFORCED SILT FENCE (TYPE 1)": silt fence fabric over wire mesh on posts 6'-0" C-C Max,
+    bottom in an anchor trench, with guy wires (3 strands) to #4 reinforcing bar anchors and high-visibility
+    fabric, 48" Min high.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    FENCE: "non-load bearing vertical construction, usually lightweight, which bounds or subdivides an
+    external area".
+  pset: Pset_RailingCommon
+  spec_sections: [13]
+  pay_items:
+    '130670': TEMPORARY REINFORCED SILT FENCE (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-0]
+    definition: Post spacing, "6'-0" C-C Max".
+  - code: FenceHeight
+    role: parameter
+    unit: in
+    values: ['48']
+    definition: Fence height, 48" Min.
+  notes: '13-10.02C: post length "at least ... 6 feet for a Type 1 installation".'
+- code: t60-temporary-reinforced-silt-fence-type-2
+  sheet: T60
+  name: Temporary reinforced silt fence (Type 2)
+  definition: >-
+    "TEMPORARY REINFORCED SILT FENCE (TYPE 2)": silt fence fabric over wire mesh on posts 6'-0" C-C Max,
+    bottom in an anchor trench, 32" Min high, without guy wires.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    FENCE: "non-load bearing vertical construction, usually lightweight, which bounds or subdivides an
+    external area".
+  pset: Pset_RailingCommon
+  spec_sections: [13]
+  pay_items:
+    '130670': TEMPORARY REINFORCED SILT FENCE (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    values: [6-0]
+    definition: Post spacing, "6'-0" C-C Max".
+  - code: FenceHeight
+    role: parameter
+    unit: in
+    values: ['32']
+    definition: Fence height, 32" Min.
+  notes: '13-10.02C: post length "at least ... 5 feet for a Type 2 installation".'
+- code: t61-temporary-drainage-inlet-protection
+  sheet: T61
+  also: [T62, T63, T64]
+  name: Temporary drainage inlet protection
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION": a sediment barrier, trap, berm or filter around or in a drainage
+    inlet (Types 1, 2, 3A, 3B, 4A, 4B, 5, 6A, 6B on T61 to T64).
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A grouping of the inlet protection types; the barriers and filters have no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties:
+  - code: InletProtectionType
+    role: parameter
+    values: ['1', '2', 3A, 3B, 4A, 4B, '5', 6A, 6B]
+    definition: The inlet protection type.
+  notes: >-
+    "Dimensions may vary to fit field conditions." 13-6.04: "The Department does not pay for the relocation
+    of temporary drainage inlet protection during work progress." The inventory classes T62, T63 and T64
+    as details of T61, but each defines its own types; those classes cite them.
+- code: t61-temporary-drainage-inlet-protection-type-1
+  sheet: T61
+  name: Temporary drainage inlet protection (Type 1)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 1)": a linear sediment barrier (temporary silt fence shown)
+    around the drainage inlet 3'-0" Min to 10'-0" Max from it, with erosion control blanket or geosynthetic
+    fabric secured with staples.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A sediment barrier around an inlet has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+  notes: '"See Standard Plan T51 for temporary silt fence."'
+- code: t61-temporary-drainage-inlet-protection-type-2
+  sheet: T61
+  name: Temporary drainage inlet protection (Type 2, excavated sediment trap)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 2) (EXCAVATED SEDIMENT TRAP)": a sediment trap excavated
+    at 1:1 around the inlet, 1'-0" Min to 2'-0" Max deep, inside a linear sediment barrier, with rocks
+    at concentrated flow.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A sediment trap and barrier around an inlet has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+  unread: The 1'-0" Min / 2'-0" Max dimension is read as trap depth; the text does not label it.
+- code: t62-temporary-drainage-inlet-protection-type-3a
+  sheet: T62
+  name: Temporary drainage inlet protection (Type 3A, gravel bag berm)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 3A) (GRAVEL BAG BERM)": gravel bag berms placed across
+    the gutter upstream of the inlet at a spacing set by roadway slope, each with a single-layer spillway.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A gravel bag berm has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties:
+  - code: RoadwaySlope
+    role: parameter
+    values: [1 TO 3.9, 4 TO 5.9, 6 TO 7.9, 8 TO 10, 10+]
+    definition: Slope of roadway (percent), which keys the berm spacing table.
+  - code: BarrierInterval
+    role: output
+    unit: ft
+    values: ['100', '75', '50', '25', '12']
+    definition: '"INTERVAL BETWEEN BERM" from the Gravel Bag Berm (Type 3A) Spacing Table.'
+  notes: >-
+    "For slope of less than 1%, install barriers only if erosion/sediment is prevalent." "Install a minimum
+    of 3 gravel bag berms upstream of each drainage inlet to be protected." "Place safety cones adjacent
+    to drainage inlet protection." Berm 4'-0" Min from edge of traveled way. The inventory classes T62
+    as a detail of T61.
+- code: t62-temporary-drainage-inlet-protection-type-3b
+  sheet: T62
+  name: Temporary drainage inlet protection (Type 3B, gravel bag berm at sag)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 3B) (GRAVEL BAG BERM)", "CONFIGURATION FOR SAG POINT INLET":
+    gravel bag berms placed converging around a drainage inlet at a sag or low point, stacked two layers
+    high with a one-layer spillway.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A gravel bag berm has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+  notes: >-
+    "Position erosion control blanket or geosynthetic fabric at edge of concrete apron and secure in trench."
+    "Erosion control blanket or geosynthetic fabric is not required if the area adjacent to the drainage
+    inlet is vegetated or paved."
+- code: t63-temporary-drainage-inlet-protection-type-4a
+  sheet: T63
+  name: Temporary drainage inlet protection (Type 4A, flexible sediment barrier)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 4A) FLEXIBLE SEDIMENT BARRIER": flexible sediment barriers
+    (foam core in geosynthetic fabric cover) adhered to the pavement and nailed, set at an angle from
+    the curb face upstream of the inlet at intervals by roadway slope.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A flexible sediment barrier has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties:
+  - code: RoadwaySlope
+    role: parameter
+    values: [0 TO 0.9, 1 TO 1.9, 2 TO 2.9, 3 TO 4, 5+]
+    definition: Slope of roadway (percent), which keys the flexible sediment barrier spacing table.
+  - code: BarrierInterval
+    role: output
+    unit: ft
+    values: ['50', '35', '30', '25', '20']
+    definition: '"INTERVAL BETWEEN BARRIERS" from the Flexible Sediment Barrier Spacing Table.'
+  - code: BarrierAngle
+    role: output
+    unit: deg
+    values: ['70', '45']
+    definition: '"ANGLE FROM FACE OF CURB" from the spacing table.'
+  - code: BarrierLength
+    role: output
+    unit: ft
+    values: ['6']
+    definition: '"SUGGESTED BARRIER LENGTH", 6''.'
+  notes: >-
+    "Install a minimum of 3 flexible sediment barriers upstream of each drainage inlet to be protected."
+    "Flexible sediment barrier must be installed flush against curb or dike face, trim dike as necessary."
+  unread: >-
+    The spacing table rows extract out of order; the pairing of each slope row with its interval and angle
+    is not recorded (values listed only).
+- code: t63-temporary-drainage-inlet-protection-type-4b
+  sheet: T63
+  name: Temporary drainage inlet protection (Type 4B)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 4B)": a linear sediment barrier (fiber roll, gravel bag
+    berm or temporary silt fence shown) around a drainage inlet behind an existing curb or dike, 3'-0"
+    Min to 10'-0" Max from it, with mulch or other soil stabilization.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A linear sediment barrier around an inlet has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+  notes: >-
+    Wood stakes for fiber rolls "SPACED 24" ON CENTER". "See Standard Plan T51 for temporary silt fence."
+- code: t64-temporary-drainage-inlet-protection-type-5
+  sheet: T64
+  name: Temporary drainage inlet protection (Type 5, sediment filter bag)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 5) (SEDIMENT FILTER BAG)": a sediment filter bag with lifting
+    loops, dump straps and expansion restraint hung under the drainage inlet grate, with a linear sediment
+    barrier 10'-0" Min around.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    A filter bag in an inlet has no IFC4X3 class (not an IfcFilter of a piping system), so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+- code: t64-temporary-drainage-inlet-protection-type-6a
+  sheet: T64
+  name: Temporary drainage inlet protection (Type 6A, catch basin with grate)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 6A) (CATCH BASIN WITH GRATE)": a rigid plastic barrier
+    extending beyond the grate of a catch basin, with a gravel-filled bag at each end.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A rigid plastic sediment barrier has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+- code: t64-temporary-drainage-inlet-protection-type-6b
+  sheet: T64
+  name: Temporary drainage inlet protection (Type 6B, curb inlet without grate)
+  definition: >-
+    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 6B) (CURB INLET WITHOUT GRATE)": a flexible sediment barrier
+    (rigid plastic barrier shown) or linear sediment barrier (fiber roll shown) across the curb inlet
+    opening, with a gravel-filled bag at each end.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A sediment barrier at a curb inlet has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+- code: t65-temporary-high-visibility-fence
+  sheet: T65
+  name: Temporary high-visibility fence
+  definition: >-
+    "TEMPORARY HIGH-VISIBILITY FENCE": high-visibility fabric on posts bounding an ESA from construction
+    activities, with "KEEP OUT Protected Area" signs, used with a temporary linear sediment barrier where
+    shown.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    FENCE: "non-load bearing vertical construction, usually lightweight, which bounds or subdivides an
+    external area", which is the purpose of the high-visibility fence.
+  pset: Pset_RailingCommon
+  spec_sections: [16]
+  pay_items:
+    '160110': TEMPORARY HIGH-VISIBILITY FENCE (LF)
+  properties:
+  - code: FenceHeight
+    role: parameter
+    unit: ft
+    values: [4-0]
+    definition: Fence height, 4'-0".
+  notes: >-
+    Sign detail: 11" Min to 14" Max by 8 1/2" Min, white with black letters "KEEP OUT Protected Area".
+    Linear sediment barrier placement 2'-0" Max from the fence. 16-2.03A(1): "Constructing a temporary
+    high-visibility fence includes the installation of any signs specified in the special provisions."
+- code: t66-temporary-large-sediment-barrier
+  sheet: T66
+  name: Temporary large sediment barrier
+  definition: >-
+    "TEMPORARY LARGE SEDIMENT BARRIER": a large fiber roll seated 4" Max in an excavation at the toe of
+    slope, set back 3'-0" Min, staked, with excavated material backfilled and compacted, between the slope
+    and an ESA.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A linear sediment barrier of rolled fiber has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [13]
+  pay_items:
+    '130660': TEMPORARY LARGE SEDIMENT BARRIER (LF)
+  properties:
+  - code: RollDiameter
+    role: output
+    unit: in
+    values: [18 to 22]
+    definition: 13-10.02 large sediment barrier "diameter from 18 to 22 inches".
+  notes: >-
+    "Setback dimension may vary according to field conditions or as designated on plans." 13-10.02: at
+    least 8 feet long, at least 6.5 lb/ft; "Steel is not allowed for a post for a temporary large sediment
+    barrier." The high-visibility fence is shown "for reference purposes only".
+- code: t67-temporary-construction-roadway
+  sheet: T67
+  name: Temporary construction roadway
+  definition: >-
+    "TEMPORARY CONSTRUCTION ROADWAY": rock 1'-0" Min thick on temporary roadway fabric over original ground,
+    20'-0" Min wide, cross slope 3% or flatter, edges tapered 1:1, conformed to existing pavement at 4:1
+    or flatter over 4'-0".
+  ifc: [IfcCourse, IfcCoursePAVEMENT]
+  ifc_reason: >-
+    IfcCourse, "graded granular" material "laid on site"; PAVEMENT, "a layer ... that forms a paved area
+    or road", for the rock driving surface.
+  pset: null
+  spec_sections: [13]
+  pay_items:
+    '130720': TEMPORARY CONSTRUCTION ROADWAY (SQYD)
+  properties:
+  - code: RoadwayWidth
+    role: output
+    unit: ft
+    values: [20-0]
+    definition: Roadway width, 20'-0" Min.
+  - code: RockThickness
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Rock thickness, 1'-0" Min.
+  notes: >-
+    13-7.03B: "Fabric for temporary construction roadway must be Class 10 RSP fabric." "Use Type A or
+    Type B rock for a temporary construction roadway." IfcCourse has no Pset_*Common with a Reference
+    property.

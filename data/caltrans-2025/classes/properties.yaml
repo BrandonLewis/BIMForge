@@ -43,6 +43,10 @@ AnchorSpacing:
   datatype: Real
   units: [ft]
   definition: '"L Min", anchor assembly spacing by diameter.'
+AnchorSubstrate:
+  name: Anchor substrate
+  datatype: String
+  definition: What the anchor is drilled and bonded into.
 ApproachSpeed:
   name: Approach speed
   datatype: String
@@ -61,6 +65,16 @@ ArrowType:
   name: Arrow type
   datatype: String
   definition: Arrow type as the sheet labels it; "use mirror image" for (R).
+BarrierAngle:
+  name: Barrier angle
+  datatype: Real
+  units: [deg]
+  definition: '"ANGLE FROM FACE OF CURB" from the spacing table.'
+BarrierBaseWidth:
+  name: Barrier base width
+  datatype: String
+  units: [ft]
+  definition: Width of the barrier at its base.
 BarrierDepth:
   name: Barrier depth
   datatype: String
@@ -71,6 +85,16 @@ BarrierHeight:
   datatype: String
   units: [in, ft]
   definition: Height of the barrier above the deck or finished grade.
+BarrierInterval:
+  name: Barrier interval
+  datatype: Real
+  units: [ft]
+  definition: '"INTERVAL BETWEEN BERM" from the Gravel Bag Berm (Type 3A) Spacing Table.'
+BarrierLength:
+  name: Barrier length
+  datatype: Real
+  units: [ft]
+  definition: '"SUGGESTED BARRIER LENGTH", 6''.'
 BarsA:
   name: Bars a
   datatype: String
@@ -198,6 +222,10 @@ BeddingMaterial:
   name: Bedding material
   datatype: String
   definition: Bedding alternative.
+BlanketLocation:
+  name: Blanket location
+  datatype: String
+  definition: Where the blanket is laid (T54 slope, T55 ditches).
 BlockOutSize:
   name: Block out size
   datatype: String
@@ -307,6 +335,11 @@ ChannelWidth:
   definition: >-
     Channel width, "Var, 1'-4" TO 6'-7" Max"; "Minimum channel width must be equal or greater than maximum
     channel width of grated line drain section."
+CheckDamSpacing:
+  name: Check dam spacing
+  datatype: String
+  units: [ft]
+  definition: Spacing between check dams, 20'-0" Max.
 ChordMember:
   name: Chord member
   datatype: String
@@ -351,6 +384,14 @@ CoverDepth:
   datatype: String
   units: [in]
   definition: Depth below surface to the conduit (Note 1).
+CoverLocation:
+  name: Cover location
+  datatype: String
+  definition: '"TEMPORARY COVER ON SLOPE" or "TEMPORARY COVER ON STOCKPILE".'
+CrashTestCriteria:
+  name: Crash test criteria
+  datatype: String
+  definition: '"Approach speeds indicated conform to MASH criteria."'
 CrosswalkPattern:
   name: Crosswalk pattern
   datatype: String
@@ -446,7 +487,7 @@ DesignWidth:
 DetectableWarningDepth:
   name: Detectable warning depth
   datatype: String
-  units: [ft]
+  units: [ft, in]
   definition: Depth of the detectable warning surface in the direction of travel.
 DiagonalMember:
   name: Diagonal member
@@ -530,6 +571,11 @@ DrivewayWidth:
   datatype: Real
   units: [ft]
   definition: '"W", the driveway width.'
+EdgeProtectionHeight:
+  name: Edge protection height
+  datatype: String
+  units: [in]
+  definition: Edge protection rail, right side G and left side H.
 EdgeType:
   name: Edge type
   datatype: String
@@ -592,6 +638,16 @@ EndTreatment:
   name: End treatment
   datatype: String
   definition: The end bevel alternative.
+EntranceLength:
+  name: Entrance length
+  datatype: String
+  units: [ft]
+  definition: Entrance length, 50'-0" Min.
+EntranceWidth:
+  name: Entrance width
+  datatype: String
+  units: [ft]
+  definition: Entrance width as printed (24'-0" Min).
 ExpansionJointOpening:
   name: Expansion joint opening
   datatype: Real
@@ -610,7 +666,7 @@ FabricHeight:
 FenceHeight:
   name: Fence height
   datatype: String
-  units: [ft]
+  units: [ft, in]
   definition: Height of the fence, as the sheet keys or draws it.
 FenceType:
   name: Fence type
@@ -776,6 +832,11 @@ GroundSlope:
   name: Ground slope
   datatype: String
   definition: Ground at the foundation, which selects the CIDH length and footing size.
+HandrailHeight:
+  name: Handrail height
+  datatype: String
+  units: [in]
+  definition: Hand rail height, right side E and left side F.
 HaunchDimension:
   name: Haunch dimension
   datatype: Real
@@ -870,6 +931,10 @@ InletPipeDiameter:
   datatype: Real
   units: [ft]
   definition: D1, "limited to 12' maximum diameter".
+InletProtectionType:
+  name: Inlet protection type
+  datatype: String
+  definition: The inlet protection type.
 InnerCageSteelArea:
   name: Inner cage steel area
   datatype: String
@@ -958,11 +1023,29 @@ JointOpeningWidth:
   datatype: Real
   units: [in]
   definition: '"a": the joint opening required, from the DIMENSIONS "a" OF JOINT REQUIRED table.'
+LandingCrossSlope:
+  name: Landing cross slope
+  datatype: String
+  definition: Top landing I and bottom landing M cross slope.
+LandingDepth:
+  name: Landing depth
+  datatype: String
+  units: [in]
+  definition: Top landing L and bottom landing P depth.
 LandingLength:
   name: Landing length
   datatype: String
   units: [ft]
   definition: Length of the landing (platform) at the top of the ramp.
+LandingSlope:
+  name: Landing slope
+  datatype: String
+  definition: Top landing J and bottom landing N slope.
+LandingWidth:
+  name: Landing width
+  datatype: String
+  units: [in]
+  definition: Top landing K and bottom landing O width.
 LateralSkew:
   name: Lateral skew
   datatype: Real
@@ -1157,11 +1240,25 @@ ModuleArray:
   name: Module array
   datatype: String
   definition: Array designation.
+ModuleCount:
+  name: Module count
+  datatype: Integer
+  units: [EA]
+  definition: Number of sand-filled modules in the array.
 ModuleDiameter:
   name: Module diameter
   datatype: String
   units: [ft]
   definition: Inside diameter of the module.
+ModuleSandWeight:
+  name: Module sand weight
+  datatype: Real
+  units: [LB]
+  definition: Nominal weight of sand in the module, as the array diagram prints it.
+MountingBarrier:
+  name: Mounting barrier
+  datatype: String
+  definition: The barrier the screen is mounted on (T4, T4A, T4B).
 MountingCondition:
   name: Mounting condition
   datatype: String
@@ -1258,6 +1355,10 @@ PanelType:
   name: Panel type
   datatype: String
   definition: Panel type by its end conditions.
+PanelWeight:
+  name: Panel weight
+  datatype: String
+  definition: '"Weight per panel: 3.9 tons".'
 PassagewayGap:
   name: Passageway gap
   datatype: String
@@ -1493,10 +1594,24 @@ RailHeight:
   datatype: String
   units: [in, ft]
   definition: Height of the top of rail above the walking or deck surface.
+RampCrossSlope:
+  name: Ramp cross slope
+  datatype: String
+  definition: Ramp cross slope B.
+RampLength:
+  name: Ramp length
+  datatype: String
+  units: [ft]
+  definition: Ramp length D.
 RampSlope:
   name: Ramp slope
   datatype: String
   definition: Running slope of the ramp.
+RampWidth:
+  name: Ramp width
+  datatype: String
+  units: [in]
+  definition: Ramp width C.
 RearFaceReinforcement:
   name: Rear face reinforcement
   datatype: String
@@ -1563,6 +1678,25 @@ RoadwayPavement:
   name: Roadway pavement
   datatype: String
   definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+RoadwaySlope:
+  name: Roadway slope
+  datatype: String
+  definition: Slope of roadway (percent), which keys the berm spacing table.
+RoadwayWidth:
+  name: Roadway width
+  datatype: String
+  units: [ft]
+  definition: Roadway width, 20'-0" Min.
+RockThickness:
+  name: Rock thickness
+  datatype: String
+  units: [ft]
+  definition: Rock thickness, 1'-0" Min.
+RollDiameter:
+  name: Roll diameter
+  datatype: String
+  units: [in]
+  definition: 13-10.02 large sediment barrier "diameter from 18 to 22 inches".
 RowSpacing:
   name: Row spacing
   datatype: Real
@@ -1587,6 +1721,19 @@ ScreenMaterial:
   datatype: String
   definition: >-
     Inclined screen material: wedge-wire (D139F1/F2) or pultruded FRP (D139G1/G2); paid by separate items.
+ScreenPanelMaterial:
+  name: Screen panel material
+  datatype: String
+  definition: >-
+    "PLYWOOD OR 1/2" THICK ORIENTED STRANDBOARD" (12-3.21B also allows plastic panels on the Authorized
+    Material List).
+ScreenPanelsPerSegment:
+  name: Screen panels per segment
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    Screen panels per barrier segment: 1 on a 10-foot cross bolt or 12-foot Cal F-23 segment, 2 on a 20-foot
+    segment, 3 on a 30-foot cross bolt segment.
 ScreenedPipeLength:
   name: Screened pipe length
   datatype: Real
@@ -1596,6 +1743,11 @@ SealType:
   name: Seal type
   datatype: String
   definition: The joint seal, which selects the table of reservoir dimensions.
+SectionLength:
+  name: Section length
+  datatype: String
+  units: [ft]
+  definition: Length of the terminal section.
 ServiceFrameType:
   name: Service frame type
   datatype: String
@@ -1750,6 +1902,11 @@ Span:
   datatype: String
   units: [ft]
   definition: Clear span, as the sheet's table keys it.
+SpillwayDepth:
+  name: Spillway depth
+  datatype: Real
+  units: [in]
+  definition: '"d" = 6" Min.'
 SpiralReinforcement:
   name: Spiral reinforcement
   datatype: String
@@ -1758,6 +1915,17 @@ SprinklerType:
   name: Sprinkler type
   datatype: String
   definition: '"See Project Plans for type and quantity of sprinklers."'
+StakeLength:
+  name: Stake length
+  datatype: Real
+  units: [in]
+  definition: Stake length, 36".
+StakingConfiguration:
+  name: Staking configuration
+  datatype: String
+  definition: >-
+    How the railing is held: freestanding; T3B capped stakes for two-way traffic or 3" to 24" from an
+    excavation; or threaded rods into the deck where the deck edge is less than 2'-0" away (note 3).
 StandardUse:
   name: Standard use
   datatype: String
