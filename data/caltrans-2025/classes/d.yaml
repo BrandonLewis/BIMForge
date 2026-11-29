@@ -27,10 +27,9 @@
     - NO DUMPING DRAINS TO WATERWAY
     definition: >-
       The legend and graphic printed on the marker (receiving water body and aquatic creature graphic).
-  notes: Locations "as shown on the plans or as directed by the Engineer".
-  unread: >-
-    The medallion diameter is printed on the sheet but the text extraction does not tie it to a value;
-    not recorded.
+  notes: >-
+    Locations "as shown on the plans or as directed by the Engineer". Read off the sheet image: "DIAMETER
+    3 3/4" Min, 4 1/4" Max"; "LETTERS 1/2"".
 - code: d71-drainage-inlet-marker-stamped-concrete-imprint
   sheet: D71
   name: Drainage inlet marker (stamped concrete imprint)
@@ -58,8 +57,10 @@
     definition: >-
       The legend and graphic printed on the marker (receiving water body and aquatic creature graphic).
   notes: >-
-    Letters are imprinted 1/2" deep ("CONCRETE SURFACE OF LETTERS 1/2""). IfcSurfaceFeature has no Pset_*Common
-    with a Reference property.
+    Read off the sheet image: the stamped imprint marker is 30" +/-1" long by 6" +/-1" high; SECTION A-A,
+    STAMPED CONCRETE IMPRINT DETAIL: the imprint groove is 0.250" wide at the surface of concrete and
+    0.125" wide at the bottom (sides 0.0625" in); the groove depth is not dimensioned. IfcSurfaceFeature
+    has no Pset_*Common with a Reference property.
 - code: d71-drainage-inlet-marker-prefabricated-thermoplastic
   sheet: D71
   name: Drainage inlet marker (prefabricated thermoplastic)
@@ -85,10 +86,10 @@
     - NO DUMPING DRAINS TO WATERWAY
     definition: >-
       The legend and graphic printed on the marker (receiving water body and aquatic creature graphic).
-  notes: IfcSurfaceFeature has no Pset_*Common with a Reference property.
-  unread: >-
-    Marker plan dimensions (29" +/-1", 30" +/-1", 5" +/-1", 6" +/-1") are printed but which marker form
-    each belongs to is not clear from the text.
+  notes: >-
+    IfcSurfaceFeature has no Pset_*Common with a Reference property. Read off the sheet image: the prefabricated
+    thermoplastic marker is 29" +/-1" long by 5" +/-1" high, letters 1/2", wave graphic rows 1 1/2" with
+    1/2" gaps; the 30" +/-1" by 6" +/-1" dimensions belong to the stamped concrete imprint marker.
 - code: d72a-drainage-inlet-type-os
   sheet: D72A
   also: [D72F, D72G, D74, D77A]
@@ -690,7 +691,8 @@
     role: parameter
     values: [standard, expanded]
     definition: >-
-      Standard box or expanded box (L1 or L2 greater than 2'-10"; then Table 1 governs wall thickness).
+      Standard box or expanded box (L1 or L2 greater than 2'-10"). For the expanded box D72B Table 1 gives
+      T = 12" for "L1 OR L2 > 2'-10"" (read off the sheet image), with reinforcement from Table C on D72G.
   - code: InteriorSpan
     role: project
     unit: in
@@ -702,6 +704,7 @@
     unit: in
     definition: >-
       Wall thickness "T" from Table C (CIP: T=6" for H<=8'-0", T=11" for 8'-0"<H<=20'-0", unless noted).
+      Expanded box (L1 or L2 > 2'-10"): T = 12" from D72B Table 1 (read off the sheet image).
   - code: WallReinforcement
     role: output
     definition: Horizontal and vertical wall bars from Table C, by height range.
@@ -733,7 +736,6 @@
   notes: >-
     "Steps - None required where "H" is less than 2'-6"." "Quantities are approximate and for design purposes
     only." No deduction for pipe openings, floor alternatives or curb type.
-  unread: Table 1 (expanded box wall thickness T1/T2 for L1 or L2 > 2'-10") values were not read.
 - code: d73b-drainage-inlet-type-g2
   sheet: D73B
   also: [D73C, D73F, D73G, D74, D77A]
@@ -767,7 +769,8 @@
     role: parameter
     values: [standard, expanded]
     definition: >-
-      Standard box or expanded box (L1 or L2 greater than 2'-10"; then Table 1 governs wall thickness).
+      Standard box or expanded box (L1 or L2 greater than 2'-10"). D73B Table 1 gives T = 12" for "L1
+      OR L2 > 2'-10"" (read off the sheet image), with reinforcement from Table C on D73G.
   - code: InteriorSpan
     role: project
     unit: in
@@ -781,7 +784,14 @@
       Wall thickness "T" from Table C (precast: T=6" for H<=8'-0", T=8" for 8'-0"<H<=20'-0", unless noted).
   - code: WallReinforcement
     role: output
-    definition: Horizontal and vertical wall bars from Table C, by height range.
+    definition: >-
+      Horizontal and vertical wall bars from Table C, by height range. D73G Table C, G2 & G4 rows read
+      off the sheet image (a = larger interior span; horizontal, vertical, *add): H <= 8'-0" (T=6" UON):
+      a <= 38" #4@9, #3@8, #3@8; 38" < a <= 50" #4@6, #3@8, #3@8; 50" < a <= 64" #4@5, #3@8, #3@8; 64"
+      < a <= 76" #5@7 (T=8"), #3@6, #3@6; 76" < a <= 90" #5@5 (T=8"), #3@6, #3@6. 8'-0" < H <= 20'-0"
+      (T=8" UON): a <= 38" #4@5 (T=6"), #3@8, #3@8; 38"-50" #4@4 (T=6"), #3@8, #3@8; 50"-64" #5@5, #3@6,
+      #3@6; 64"-76" #5@4, #3@6, #5@6; 76"-90" #5@3, #3@6, #5@6. "*See Detail A on Standard Plan D73F for
+      additional vertical bars at the base."
   - code: GrossVolume
     role: output
     unit: CY
@@ -803,23 +813,25 @@
   - code: SoilPressure
     role: output
     unit: ksf
-    definition: Table E soil pressure below base slab, by height range.
+    definition: >-
+      Table E soil pressure below base slab, by height range. G2 & G4 rows read off the D73G image (H
+      <= 8'-0" / 8'-0" < H <= 20'-0", ksf): a <= 38" 2.96 / 5.79; 38"-50" 2.21 / 4.51; 50"-64" 3.19 /
+      4.89; 64"-76" 2.50 / 4.23; 76"-90" 2.04 / 3.56.
   - code: CurbTypeInQuantities
     role: output
     definition: 'Table D: the curb type included in the tabulated quantities.'
   - code: BaseSlabReinforcement
     role: output
     definition: >-
-      Table F base slab reinforcement, by height range (and, for G2 and G4, by the larger interior span
-      "a").
+      Table F base slab reinforcement (T=8" UON), by height range and, for G2 and G4, by the larger interior
+      span "a". G2 & G4 rows read off the D73G image (H <= 8'-0" / 8'-0" < H <= 20'-0"): a <= 38" #4@10
+      (EW) / #4@6 (EW); 38"-50" #4@8 / #4@5; 50"-64" #4@6 / #4@4; 64"-76" #4@5 / #4@3; 76"-90" #4@4 /
+      #5@3 (EW = each way).
   notes: >-
     "Steps - None required where "H" is less than 2'-6"." "Quantities are approximate and for design purposes
     only." No deduction for pipe openings, floor alternatives or curb type. Precast inlets have keyed
     joints with butyl rubber sealant and may have separate top sections for grade adjustment; inlet extensions
     may be cast in place (D73F notes).
-  unread: >-
-    The G2/G4 rows of precast Table C and Table F are split by larger interior span "a" (<=38", 38-50",
-    50-64", 64-76", 76-90"); the row-to-value alignment of the extracted text was not verified.
 - code: d72b-drainage-inlet-type-g3
   sheet: D72B
   also: [D72C, D72F, D72G, D74, D77A]
@@ -993,7 +1005,8 @@
     role: parameter
     values: [standard, expanded]
     definition: >-
-      Standard box or expanded box (L1 or L2 greater than 2'-10"; then Table 1 governs wall thickness).
+      Standard box or expanded box (L1 or L2 greater than 2'-10"). For the expanded box D72B Table 1 gives
+      T = 12" for "L1 OR L2 > 2'-10"" (read off the sheet image), with reinforcement from Table C on D72G.
   - code: InteriorSpan
     role: project
     unit: in
@@ -1005,6 +1018,7 @@
     unit: in
     definition: >-
       Wall thickness "T" from Table C (CIP: T=6" for H<=8'-0", T=11" for 8'-0"<H<=20'-0", unless noted).
+      Expanded box (L1 or L2 > 2'-10"): T = 12" from D72B Table 1 (read off the sheet image).
   - code: WallReinforcement
     role: output
     definition: Horizontal and vertical wall bars from Table C, by height range.
@@ -1036,7 +1050,6 @@
   notes: >-
     "Steps - None required where "H" is less than 2'-6"." "Quantities are approximate and for design purposes
     only." No deduction for pipe openings, floor alternatives or curb type.
-  unread: Table 1 (expanded box wall thickness T1/T2 for L1 or L2 > 2'-10") values were not read.
 - code: d73b-drainage-inlet-type-g4
   sheet: D73B
   also: [D73C, D73F, D73G, D74, D77A]
@@ -1071,7 +1084,8 @@
     role: parameter
     values: [standard, expanded]
     definition: >-
-      Standard box or expanded box (L1 or L2 greater than 2'-10"; then Table 1 governs wall thickness).
+      Standard box or expanded box (L1 or L2 greater than 2'-10"). D73B Table 1 gives T = 12" for "L1
+      OR L2 > 2'-10"" (read off the sheet image), with reinforcement from Table C on D73G.
   - code: InteriorSpan
     role: project
     unit: in
@@ -1085,7 +1099,14 @@
       Wall thickness "T" from Table C (precast: T=6" for H<=8'-0", T=8" for 8'-0"<H<=20'-0", unless noted).
   - code: WallReinforcement
     role: output
-    definition: Horizontal and vertical wall bars from Table C, by height range.
+    definition: >-
+      Horizontal and vertical wall bars from Table C, by height range. D73G Table C, G2 & G4 rows read
+      off the sheet image (a = larger interior span; horizontal, vertical, *add): H <= 8'-0" (T=6" UON):
+      a <= 38" #4@9, #3@8, #3@8; 38" < a <= 50" #4@6, #3@8, #3@8; 50" < a <= 64" #4@5, #3@8, #3@8; 64"
+      < a <= 76" #5@7 (T=8"), #3@6, #3@6; 76" < a <= 90" #5@5 (T=8"), #3@6, #3@6. 8'-0" < H <= 20'-0"
+      (T=8" UON): a <= 38" #4@5 (T=6"), #3@8, #3@8; 38"-50" #4@4 (T=6"), #3@8, #3@8; 50"-64" #5@5, #3@6,
+      #3@6; 64"-76" #5@4, #3@6, #5@6; 76"-90" #5@3, #3@6, #5@6. "*See Detail A on Standard Plan D73F for
+      additional vertical bars at the base."
   - code: GrossVolume
     role: output
     unit: CY
@@ -1107,23 +1128,25 @@
   - code: SoilPressure
     role: output
     unit: ksf
-    definition: Table E soil pressure below base slab, by height range.
+    definition: >-
+      Table E soil pressure below base slab, by height range. G2 & G4 rows read off the D73G image (H
+      <= 8'-0" / 8'-0" < H <= 20'-0", ksf): a <= 38" 2.96 / 5.79; 38"-50" 2.21 / 4.51; 50"-64" 3.19 /
+      4.89; 64"-76" 2.50 / 4.23; 76"-90" 2.04 / 3.56.
   - code: CurbTypeInQuantities
     role: output
     definition: 'Table D: the curb type included in the tabulated quantities.'
   - code: BaseSlabReinforcement
     role: output
     definition: >-
-      Table F base slab reinforcement, by height range (and, for G2 and G4, by the larger interior span
-      "a").
+      Table F base slab reinforcement (T=8" UON), by height range and, for G2 and G4, by the larger interior
+      span "a". G2 & G4 rows read off the D73G image (H <= 8'-0" / 8'-0" < H <= 20'-0"): a <= 38" #4@10
+      (EW) / #4@6 (EW); 38"-50" #4@8 / #4@5; 50"-64" #4@6 / #4@4; 64"-76" #4@5 / #4@3; 76"-90" #4@4 /
+      #5@3 (EW = each way).
   notes: >-
     "Steps - None required where "H" is less than 2'-6"." "Quantities are approximate and for design purposes
     only." No deduction for pipe openings, floor alternatives or curb type. Precast inlets have keyed
     joints with butyl rubber sealant and may have separate top sections for grade adjustment; inlet extensions
     may be cast in place (D73F notes).
-  unread: >-
-    The G2/G4 rows of precast Table C and Table F are split by larger interior span "a" (<=38", 38-50",
-    50-64", 64-76", 76-90"); the row-to-value alignment of the extracted text was not verified.
 - code: d72b-drainage-inlet-type-g5
   sheet: D72B
   also: [D72C, D72F, D72G, D74, D77A]
@@ -2298,7 +2321,10 @@
     role: parameter
     unit: in
     values: ['36']
-    definition: Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID").
+    definition: >-
+      Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID"). Read off the sheet image:
+      D75A draws and dimensions only the 3'-0" nominal ID inlet, with the Type 36R (or 36RX) grate or
+      a cover to suit; no other size is shown.
   - code: GrateType
     role: parameter
     values: [36R, 36RX]
@@ -2308,9 +2334,9 @@
     wood trowel finish, except for inlets used as junction boxes. Ladders or steps per D75C where "H"
     is 2'-6" or more.
   unread: >-
-    The sheet draws a 36" nominal pipe; the items list also pays 48" CSP inlets and other sizes. Which
-    sizes the sheet allows beyond 36" was not read, so the listed items are every pipe inlet item of the
-    material.
+    The sheet image shows only the 36" (3'-0" nominal ID) inlet. The pay items still list 700655 and 700656
+    (48" corrugated steel pipe inlet), which the sheet does not draw; pay items are settled and were left
+    as they are, for the item owner to check.
 - code: d75a-pipe-inlet-type-omp
   sheet: D75A
   also: [D75C, D77A, D77B]
@@ -2345,7 +2371,10 @@
     role: parameter
     unit: in
     values: ['36']
-    definition: Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID").
+    definition: >-
+      Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID"). Read off the sheet image:
+      D75A draws and dimensions only the 3'-0" nominal ID inlet, with the Type 36R (or 36RX) grate or
+      a cover to suit; no other size is shown.
   - code: SideOpeningCount
     role: project
     unit: EA
@@ -2356,9 +2385,9 @@
     wood trowel finish, except for inlets used as junction boxes. Ladders or steps per D75C where "H"
     is 2'-6" or more.
   unread: >-
-    The sheet draws a 36" nominal pipe; the items list also pays 48" CSP inlets and other sizes. Which
-    sizes the sheet allows beyond 36" was not read, so the listed items are every pipe inlet item of the
-    material.
+    The sheet image shows only the 36" (3'-0" nominal ID) inlet. The pay items still list 700655 and 700656
+    (48" corrugated steel pipe inlet), which the sheet does not draw; pay items are settled and were left
+    as they are, for the item owner to check.
 - code: d75a-pipe-inlet-type-ompi
   sheet: D75A
   also: [D75C, D77A, D77B]
@@ -2395,7 +2424,10 @@
     role: parameter
     unit: in
     values: ['36']
-    definition: Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID").
+    definition: >-
+      Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID"). Read off the sheet image:
+      D75A draws and dimensions only the 3'-0" nominal ID inlet, with the Type 36R (or 36RX) grate or
+      a cover to suit; no other size is shown.
   - code: SideOpeningCount
     role: project
     unit: EA
@@ -2406,9 +2438,9 @@
     wood trowel finish, except for inlets used as junction boxes. Ladders or steps per D75C where "H"
     is 2'-6" or more.
   unread: >-
-    The sheet draws a 36" nominal pipe; the items list also pays 48" CSP inlets and other sizes. Which
-    sizes the sheet allows beyond 36" was not read, so the listed items are every pipe inlet item of the
-    material.
+    The sheet image shows only the 36" (3'-0" nominal ID) inlet. The pay items still list 700655 and 700656
+    (48" corrugated steel pipe inlet), which the sheet does not draw; pay items are settled and were left
+    as they are, for the item owner to check.
 - code: d75a-pipe-inlet-type-odi
   sheet: D75A
   also: [D75C, D77A, D77B]
@@ -2444,7 +2476,10 @@
     role: parameter
     unit: in
     values: ['36']
-    definition: Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID").
+    definition: >-
+      Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID"). Read off the sheet image:
+      D75A draws and dimensions only the 3'-0" nominal ID inlet, with the Type 36R (or 36RX) grate or
+      a cover to suit; no other size is shown. Section D-D calls for "36" CSP-0.109" THICK Min".
   - code: GrateType
     role: parameter
     values: [36R (Mod), 36RX (Mod)]
@@ -2454,9 +2489,9 @@
     wood trowel finish, except for inlets used as junction boxes. Ladders or steps per D75C where "H"
     is 2'-6" or more.
   unread: >-
-    The sheet draws a 36" nominal pipe; the items list also pays 48" CSP inlets and other sizes. Which
-    sizes the sheet allows beyond 36" was not read, so the listed items are every pipe inlet item of the
-    material.
+    The sheet image shows only the 36" (3'-0" nominal ID) inlet. The pay items still list 700655 and 700656
+    (48" corrugated steel pipe inlet), which the sheet does not draw; pay items are settled and were left
+    as they are, for the item owner to check.
 - code: d75b-pipe-inlet-type-gcp
   sheet: D75B
   also: [D75C, D77A, D77B]
@@ -2487,7 +2522,10 @@
     role: parameter
     unit: in
     values: ['36']
-    definition: Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID").
+    definition: >-
+      Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID"). Read off the sheet image:
+      D75B draws and dimensions only the 3'-0" nominal ID inlet, with the Type 36R (or 36RX) grate or
+      a cover to suit; no other size is shown. The base is "Dia PIPE + 1'-4"".
   - code: GrateType
     role: parameter
     values: [36R]
@@ -2497,9 +2535,9 @@
     wood trowel finish, except for inlets used as junction boxes. Ladders or steps per D75C where "H"
     is 2'-6" or more.
   unread: >-
-    The sheet draws a 36" nominal pipe; the items list also pays 48" CSP inlets and other sizes. Which
-    sizes the sheet allows beyond 36" was not read, so the listed items are every pipe inlet item of the
-    material.
+    The sheet image shows only the 36" (3'-0" nominal ID) inlet. The pay items still list 707102, 707106,
+    707121 and 707125 (12", 18", 42" and 48" precast concrete pipe inlet), which the sheet does not draw;
+    pay items are settled and were left as they are, for the item owner to check.
 - code: d75b-pipe-inlet-type-ocp
   sheet: D75B
   also: [D75C, D77A, D77B]
@@ -2532,7 +2570,10 @@
     role: parameter
     unit: in
     values: ['36']
-    definition: Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID").
+    definition: >-
+      Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID"). Read off the sheet image:
+      D75B draws and dimensions only the 3'-0" nominal ID inlet, with the Type 36R (or 36RX) grate or
+      a cover to suit; no other size is shown. Section B-B: "Dia=3'-6"+/-", opening ID+3".
   - code: SideOpeningCount
     role: project
     unit: EA
@@ -2543,9 +2584,9 @@
     wood trowel finish, except for inlets used as junction boxes. Ladders or steps per D75C where "H"
     is 2'-6" or more. "Redwood covers shall only be placed at locations designated on the plans."
   unread: >-
-    The sheet draws a 36" nominal pipe; the items list also pays 48" CSP inlets and other sizes. Which
-    sizes the sheet allows beyond 36" was not read, so the listed items are every pipe inlet item of the
-    material.
+    The sheet image shows only the 36" (3'-0" nominal ID) inlet. The pay items still list 707102, 707106,
+    707121 and 707125 (12", 18", 42" and 48" precast concrete pipe inlet), which the sheet does not draw;
+    pay items are settled and were left as they are, for the item owner to check.
 - code: d75b-pipe-inlet-type-ocpi
   sheet: D75B
   also: [D75C, D77A, D77B]
@@ -2578,7 +2619,10 @@
     role: parameter
     unit: in
     values: ['36']
-    definition: Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID").
+    definition: >-
+      Nominal inside diameter of the inlet pipe as drawn ("3'-0" NOMINAL ID"). Read off the sheet image:
+      D75B draws and dimensions only the 3'-0" nominal ID inlet, with the Type 36R (or 36RX) grate or
+      a cover to suit; no other size is shown. Section B-B: "Dia=3'-6"+/-", opening ID+3".
   - code: SideOpeningCount
     role: project
     unit: EA
@@ -2589,9 +2633,9 @@
     wood trowel finish, except for inlets used as junction boxes. Ladders or steps per D75C where "H"
     is 2'-6" or more.
   unread: >-
-    The sheet draws a 36" nominal pipe; the items list also pays 48" CSP inlets and other sizes. Which
-    sizes the sheet allows beyond 36" was not read, so the listed items are every pipe inlet item of the
-    material.
+    The sheet image shows only the 36" (3'-0" nominal ID) inlet. The pay items still list 707102, 707106,
+    707121 and 707125 (12", 18", 42" and 48" precast concrete pipe inlet), which the sheet does not draw;
+    pay items are settled and were left as they are, for the item owner to check.
 - code: d77a-grate-type-18
   sheet: D77A
   also: [D77B]
@@ -2620,15 +2664,20 @@
   - code: Weight
     role: output
     unit: LB
-    definition: Grate weight as printed, the basis for miscellaneous iron and steel final pay weights.
+    definition: >-
+      Grate weight as printed, the basis for miscellaneous iron and steel final pay weights. Read off
+      the sheet images: grate alone (D77B detail notes) 18-10 107 LB, 18-8C 130 LB, 18-8S 145 LB, 18-9X
+      145 LB; pay weight tables (one grate for G4 (Type 18), G5, G6 / two grates for GT1, GT2): 18-9 249
+      / 498 (D77A), 18-8S 187 / 374, 18-9X 187 / 374, 18-10 149 / 298 (D77B). 18-8C has no pay weight
+      row. D77A Note 6: "Grate and frame weights are based on welded grates".
   notes: >-
     "Use within the roadbed on highways where bicycles and pedestrians are excluded" applies to the 1
     3/8" clear-spacing grates; 2" clear spacing is for use off the roadbed. Pipe inlets with a grate are
     placed with bars parallel to the principal surface flow. "When chain is required, do not use cast
-    ductile iron grates." Final pay weight is based on the alternative with the lesser weight.
-  unread: >-
-    The per-designation clear spacing and weights were read only in part; D77B prints weights 107, 145,
-    145, 155 LB for Type 18 variants but the pairing to designations was not verified.
+    ductile iron grates." Final pay weight is based on the alternative with the lesser weight. Read off
+    the sheet images: 18-9 has 9 bars at 1 3/8" clear spacing, X 1 1/16" (D77A GRATE BAR SPACING TABLE);
+    D77B pairs the details "TYPE 18-10 AND 24-13", "18-8C AND 24-10C" (cast ductile iron), "18-8S AND
+    24-10S" (welded steel reticuline) and "18-9X AND 24-12X" (welded steel; 9 bars for Type 18).
 - code: d77a-grate-type-24
   sheet: D77A
   also: [D77B]
@@ -2657,14 +2706,20 @@
   - code: Weight
     role: output
     unit: LB
-    definition: Grate weight as printed, the basis for miscellaneous iron and steel final pay weights.
+    definition: >-
+      Grate weight as printed, the basis for miscellaneous iron and steel final pay weights. Read off
+      the sheet images: grate alone (D77B detail notes) 24-13 141 LB, 24-10C 155 LB, 24-10S 182 LB, 24-12X
+      192 LB. Pay weights, D77A: GDO 24-12 two grates 634; GOL-7 and GOL-10 24-12 326; GO, G1, G2, G3,
+      G4 (Type 24) 24-9 263, 24-12 326; GT3 and GT4 24-12 two grates 652. D77B (GDO two grates / GO, GOL,
+      G1, G2, G3, G4 (Type 24) one grate / GT3, GT4 two grates): 24-10C 391 / 202 / 404; 24-10S 456 /
+      229 / 458; 24-12X 473 / 239 / 478; 24-13 374 / 188 / 376.
   notes: >-
     "When Type 24-10S, 24-12X or 24-13 grates are used with GDO Inlets, a 3/4" x 3 1/2" x 3'-4 1/4" steel
     bar shall be welded across the center of inlet frame to separate the individual grates." "When chain
-    is required, do not use cast ductile iron grates."
-  unread: >-
-    Weights per designation (141, 182, 192, 130 LB etc. on D77B) were not paired to designations with
-    confidence.
+    is required, do not use cast ductile iron grates." Read off the sheet images: 24-9 has 9 bars at 2"
+    clear spacing, X 1 9/16"; 24-12 has 12 bars at 1 3/8", X 1 1/4" (D77A GRATE BAR SPACING TABLE). D77B
+    pairs the details "TYPE 18-10 AND 24-13", "18-8C AND 24-10C", "18-8S AND 24-10S" and "18-9X AND 24-12X"
+    (12 bars for Type 24).
 - code: d77a-grate-type-36r
   sheet: D77A
   also: [D77B]
@@ -2694,9 +2749,10 @@
     definition: Grate weight as printed in the D77B pay weight table (196 to 236 LB).
   notes: >-
     Weights as printed: 36RX (Mod) ODI 196; 36RX GMP, GCP, GCPI 215; 36R (Mod) ODI 220; 36R GMP, GCP,
-    GCPI 236 (D77B "BASIS FOR Misc IRON AND STEEL FINAL PAY WEIGHTS").
-  unread: >-
-    The 36R/36RX weights were paired by reading order of the extracted text; not checked against the image.
+    GCPI 236 (D77B "BASIS FOR Misc IRON AND STEEL FINAL PAY WEIGHTS"), checked on the sheet image. D77B
+    GRATE BAR SPACING TABLE (read off the image; bars, clear spacing, X): 36R 13, 2", 2 1/8"; 36RX (steel)
+    15, 2", 9/16"; 36RX (cast) 13, 2", 2 1/8"; 36R Mod 12, 2", 2 1/8"; 36RX Mod (steel) 13, 2", 9/16";
+    36RX Mod (cast) 12, 2", 2 1/8".
 - code: d77a-rectangular-inlet-frame
   sheet: D77A
   also: [D77B]
@@ -2764,8 +2820,10 @@
     role: parameter
     values: [A, B, X, AA, BB, C, CC]
     definition: >-
-      The wall table the pipe is designed in, each with its f'c (WALL A 5 ksi, WALL B and X 6 ksi; AA
-      and BB 7 ksi on D79; B, X, C, BB, CC on D79A).
+      The wall table the pipe is designed in, each with its f'c as printed (read off the sheet images):
+      D79 WALL A 6 ksi, WALL B 5 ksi, WALL X 6 ksi, WALL AA 7 ksi, WALL BB 6 ksi for 24" to 54" ID and
+      7 ksi for 60" to 96"; D79A WALL B 6 ksi, WALL C 5 ksi, WALL X 6 ksi, WALL BB 6 ksi for 24" to 84"
+      and 7 ksi for 90" to 120", WALL CC 6 ksi for 24" to 42" and 7 ksi for 48" to 96".
   - code: InstallationMethod
     role: parameter
     values: [Method 1, Method 2, Method 3A, Method 3B, Type 1, Type 2, Type 3]
@@ -2776,7 +2834,14 @@
     role: parameter
     unit: ft
     values: ['10', '20', '30', '40', '80']
-    definition: Maximum earth cover column ("MINIMUM COVER TO 10'-0" Max COVER", "20'-0" Max COVER", ...).
+    definition: >-
+      Maximum earth cover column ("MINIMUM COVER TO 10'-0" Max COVER", "20'-0" Max COVER", ...). Read
+      off the D79 image: WALL A and WALL B carry 10' (Methods 1, 2, 3A; Asi, Aso, Ase), 20' (Methods 1,
+      2, 3A; Asi, Aso, Ase), 40' Method 3A and 40' Method 3B (Asi, Aso); WALL X carries 10' and 20' (Methods
+      3A, 3B; Asi, Aso, Ase) and 30' (Methods 3A, 3B; Asi, Aso); WALL AA carries 40' Method 3B only (84"
+      to 120" ID); WALL BB 80' Method 3B only (24" to 96" ID). A dash means the size is not covered for
+      that column (for example WALL A 20' Method 1 stops at 30", 40' Method 3A at 42", 40' Method 3B at
+      78").
   - code: ConcreteStrength
     role: parameter
     values: ['5', '6', '7']
@@ -2784,7 +2849,10 @@
   - code: PipeWallThickness
     role: output
     unit: in
-    definition: Pipe barrel wall thickness "t".
+    definition: >-
+      Pipe barrel wall thickness "t", fixed per ID in each wall table (read off the D79 image: WALL A
+      2 1/2" at 24" to 10" at 120"; WALL B 3" to 11"; WALL X 1 7/8" to 8"; WALL AA 7" at 84" to 11" at
+      120"; WALL BB 5 3/4" at 24" to 17 1/4" at 96").
   - code: InnerCageSteelArea
     role: output
     definition: Asi, inner cage (or single circular cage) reinforcement, square inches per LF.
@@ -2801,8 +2869,8 @@
     shall be the same, including the method of excavation, backfill and bedding." "The RCP as shown on
     this sheet is not intended to be used in a corrosive environment." fy = 65 ksi.
   unread: >-
-    Which wall table carries which cover columns, and the 30'-0" column, could not be aligned from the
-    jumbled text; the cell values were not read. The 102" to 120" sizes have no item code in items.txt;
+    The steel area cells (Asi, Aso, Ase) are legible on the D79 and D79A images but were not transcribed
+    into this class; they belong in a table file. The 102" to 120" sizes have no item code in items.txt;
     only the sizes with a "REINFORCED CONCRETE PIPE" item are listed.
 - code: d80-box-culvert
   sheet: D80
@@ -2870,7 +2938,10 @@
   - code: DimensionB
     role: output
     unit: ft
-    definition: Tabulated DIMENSION "B".
+    definition: >-
+      Tabulated DIMENSION "B", ft-inch. Read off the sheet image: on both typical sections "B" is drawn
+      in the roof and the invert from the outside face of the exterior wall to the end of the "a" bars,
+      i.e. the length the "a" bars run into the span.
   - code: IBarCount
     role: output
     unit: EA
@@ -2903,7 +2974,6 @@
     locations." 4'-0" cutoff walls at inlet and/or outlet unless the adjacent channel is lined. No minimum
     earth cover is stated for CIP boxes. "It is permissible to eliminate the 180 degree hooks on every
     other "a" bar." "Stagger rebars for wall thickness less than 8"."
-  unread: '"DIMENSION B" is tabulated but what it measures was not confirmed from the text.'
 - code: d81-double-box-culvert
   sheet: D81
   also: [D82]
@@ -2975,11 +3045,15 @@
   - code: DimensionBm
     role: output
     unit: ft
-    definition: Tabulated DIM "Bm".
+    definition: >-
+      Tabulated DIM "Bm", ft-inch. Read off the sheet image: drawn in the roof and invert from the centerline
+      of the RCB (the interior wall) to the end of the short "f" bars.
   - code: DimensionB
     role: output
     unit: ft
-    definition: Tabulated DIMENSION "B".
+    definition: >-
+      Tabulated DIM "B", ft-inch. Read off the sheet image: drawn in the roof and invert from the outside
+      face of the exterior wall to the end of the "a" bars.
   - code: IBarCount
     role: output
     unit: EA
@@ -3018,10 +3092,9 @@
     culverts in a corrosive environment or where there is a severe abrasive flow condition or in freeze-thaw
     locations." 4'-0" cutoff walls at inlet and/or outlet unless the adjacent channel is lined. No minimum
     earth cover is stated for CIP boxes. D82: special design is "required for multiple cell culverts with
-    unequal spans".
-  unread: >-
-    The interior wall thickness is not found as a tabulated value on the sheet (the table yaml carries
-    interior_wall_t_ft, unverified).
+    unequal spans". Interior wall, read off the sheet image: the typical sections dimension the interior
+    wall from the centerline of the RCB as 3" for spans 4' thru 8' and 4" for spans 10' thru 14', i.e.
+    a 6" and an 8" interior wall; it is not a table row.
 - code: d83a-precast-box-culvert
   sheet: D83A
   also: [D83B]
@@ -3100,7 +3173,8 @@
     be cast-in-place and shall conform to standard plan details for box culvert wingwalls."
   unread: >-
     No item in items.txt names a precast box culvert; the concrete and fabric items that pay for it were
-    not identified, so only the culvert excavation and backfill items are listed.
+    not identified, so only the culvert excavation and backfill items are listed. This is an items question,
+    not one the sheet image settles.
 - code: d84-wingwall
   sheet: D84
   also: [B3-1A, B3-1B, B3-1C, B3-5]
@@ -3132,7 +3206,8 @@
   name: Box culvert wingwall Type A
   definition: >-
     Box culvert wingwall Type A: straight wingwall on a spread footing, designed as B3 Type 1 retaining
-    wall, loading Cases 1, 2 and 3.
+    wall, loading Cases 1, 2 and 3. In PLAN (read off the sheet image) Type A is flared from the culvert
+    end at the "ANGLE OF FLARE", length "M", ending at the toe of slope at Elev "a".
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWallTypeEnum RETAININGWALL is "a supporting wall used to protect against soil layers behind ...
@@ -3207,10 +3282,6 @@
     encountered in the field." "Wall height may be exceeded by 6" before going to next greater "H"." "Eliminate
     cutoff wall if adjacent channel is paved and skew is 20 degrees maximum." "Where design "H" exceeds
     9'-0" or length of wingwall exceeds 1.5 "H", place 1/2" Exp joint filler at junction of box and wall."
-  unread: >-
-    What distinguishes Types A, B and C in plan (straight vs return, footing lines) was read only from
-    labels; the Type C case set (2 and 3) is read from the B3 sheet references printed next to Type C
-    and from the D90 yaml, not confirmed on the image.
 - code: d84-wingwall-type-b
   sheet: D84
   also: [B3-1A, B3-1B, B3-1C, B3-5, D82]
@@ -3218,7 +3289,9 @@
   definition: >-
     Box culvert wingwall Type B: straight wingwall on a spread footing, B3 Type 1 design; "For CASE 1
     in Type B wall, concrete barrier can be installed on top of the headwall and wingwall as an option"
-    (Concrete Barrier Type 836, B11-79/B11-80).
+    (Concrete Barrier Type 836, B11-79/B11-80). In PLAN (read off the sheet image) Type B runs straight
+    on along the wall line (WALL LOL) across the culvert end, with a stepped footing; the END ELEVATION
+    shows it in length "L" with "HP 3'-0" Min" and a slope "1 1/2:1 OR FLATTER".
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWallTypeEnum RETAININGWALL is "a supporting wall used to protect against soil layers behind ...
@@ -3293,16 +3366,14 @@
     encountered in the field." "Wall height may be exceeded by 6" before going to next greater "H"." "Eliminate
     cutoff wall if adjacent channel is paved and skew is 20 degrees maximum." "Where design "H" exceeds
     9'-0" or length of wingwall exceeds 1.5 "H", place 1/2" Exp joint filler at junction of box and wall."
-  unread: >-
-    What distinguishes Types A, B and C in plan (straight vs return, footing lines) was read only from
-    labels; the Type C case set (2 and 3) is read from the B3 sheet references printed next to Type C
-    and from the D90 yaml, not confirmed on the image.
 - code: d84-wingwall-type-c
   sheet: D84
   also: [B3-1A, B3-1B, B3-1C, B3-5, D82]
   name: Box culvert wingwall Type C
   definition: >-
-    Box culvert wingwall Type C: wingwall of Type C, B3 Type 1 design for loading Cases 2 and 3.
+    Box culvert wingwall Type C: wingwall of Type C, B3 Type 1 design (B3-1A, B3-1B, B3-1C). In PLAN (read
+    off the sheet image) Type C is flared at the "ANGLE OF FLARE" for length "M" and turns at its end
+    into a return of length "N" at Elev "a".
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWallTypeEnum RETAININGWALL is "a supporting wall used to protect against soil layers behind ...
@@ -3321,10 +3392,11 @@
     definition: Design "H" of the wall, which selects the B3-1A/1B/1C table column.
   - code: LoadingCase
     role: parameter
-    values: ['2', '3']
+    values: ['1', '2', '3']
     definition: >-
       Design loading case: 1 level + varied live load surcharge; 2 a 2:1 slope 40'-0" max then surcharge;
-      3 a 1 1/2:1 slope 5'-0" max then surcharge.
+      3 a 1 1/2:1 slope 5'-0" max then surcharge. D84 Note 1 sends Types A, B and C alike to B3-1A, B3-1B
+      and B3-1C; the sheet image limits Type C to no case.
   - code: FootingWidth
     role: output
     unit: ft
@@ -3377,10 +3449,6 @@
     encountered in the field." "Wall height may be exceeded by 6" before going to next greater "H"." "Eliminate
     cutoff wall if adjacent channel is paved and skew is 20 degrees maximum." "Where design "H" exceeds
     9'-0" or length of wingwall exceeds 1.5 "H", place 1/2" Exp joint filler at junction of box and wall."
-  unread: >-
-    What distinguishes Types A, B and C in plan (straight vs return, footing lines) was read only from
-    labels; the Type C case set (2 and 3) is read from the B3 sheet references printed next to Type C
-    and from the D90 yaml, not confirmed on the image.
 - code: d85-wingwall-type-d
   sheet: D85
   also: [D82]
@@ -3487,18 +3555,28 @@
     definition: 'The ELEMENT SLOPE row of the WARPED WINGWALLS table: 1/4:1, 3/4:1 or 1 1/4:1 as printed.'
   - code: FrontFaceReinforcement
     role: output
-    definition: Front face reinforcement as printed.
+    definition: >-
+      Front face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12,
+      #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12
+      at every "H".
   - code: RearFaceReinforcement
     role: output
-    definition: Rear face reinforcement as printed.
+    definition: >-
+      Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
+      at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
+      #6@7, #6@6, #7@6.
   - code: ThicknessAtCutoffWall
     role: output
     unit: in
-    definition: '"D" at cutoff wall.'
+    definition: >-
+      "D" at cutoff wall. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8",
+      8 1/2", 10", 11 1/2" (read off the sheet image).
   - code: ThicknessAtCulvert
     role: output
     unit: in
-    definition: '"D" at culvert.'
+    definition: >-
+      "D" at culvert. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8 1/2",
+      10", 11 1/2", 1'-1 1/2" (read off the sheet image).
   - code: WingwallLength
     role: project
     unit: ft
@@ -3534,11 +3612,9 @@
     at cutoff wall to that at culvert, for maximum "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10',
     2'-0" for max "H" > 10'. LS: 2 ft surcharge on level ground surface.
   unread: >-
-    The element slope headings extract as "?:1, ?:1, 1?:1"; the lead's findings read 1/4:1, 3/4:1 and
-    1 1/4:1 while the transcribed table keys 0.5:1, 0.75:1, 1.5:1. The values above follow the transcribed
-    table and are unconfirmed against the image. The WARPED WINGWALLS table keys ELEMENT SLOPE 1/4:1,
-    3/4:1, 1 1/4:1 (read on the sheet image of D86A); bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml
-    keys its warped rows 0.5:1, 0.75:1, 1.5:1, which the table owner should check.
+    The WARPED WINGWALLS table keys ELEMENT SLOPE 1/4:1, 3/4:1, 1 1/4:1 (read on the sheet image of D86A);
+    bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml keys its warped rows 0.5:1, 0.75:1, 1.5:1,
+    which the table owner should check.
 - code: d86a-warped-wingwall-stiffening-beam
   sheet: D86A
   name: Warped wingwall stiffening beam
@@ -3580,9 +3656,18 @@
     role: output
     values: [NO BEAM, TOTAL 6-#6, TOTAL 6-#7, TOTAL 8-#8, TOTAL 8-#9]
     definition: Total longitudinal bars, or "NO BEAM. PLACE 2-#6 IN EACH FACE ALONG TOP OF WALL."
+  notes: >-
+    STIFFENING BEAM DIMENSIONS AND REINFORCING, read off the sheet image. Rows "H" Max 6' to 20', columns
+    "L" Max 12', 14', 16', 18', 20', 25', 30', 35', 40': H 6': 0, 0, 0, 0, 0, 1, 1, 1, 1; H 8': 0, 0,
+    0, 1, 1, 1, 2, 2, 2; H 10': 0, 0, 1, 1, 1, 2, 2, 2, 3; H 12': 0, 1, 1, 1, 1, 2, 2, 3, 3; H 14': 1,
+    1, 1, 2, 2, 2, 3, 3, 3 or 4 (see unread); H 16': 1, 1, 1, 2, 2, 2, 3, 3, 4; H 18': 1, 1, 2, 2, 2,
+    3, 3, 3, 4; H 20': 1, 1, 2, 2, 2, 3, 3, 4, 4. Zone 0 = "NO BEAM. PLACE 2-#6 IN EACH FACE ALONG TOP
+    OF WALL."; 1 = "A" 1'-0", "B" 9", TOTAL 6-#6; 2 = "A" 1'-6", "B" 1'-0", TOTAL 6-#7; 3 = "A" 1'-10",
+    "B" 1'-3", TOTAL 8-#8; 4 = "A" 2'-2", "B" 1'-6", TOTAL 8-#9.
   unread: >-
-    The H x L staircase of the beam table was not read cell by cell (the table yaml says it is a hand-reduced
-    approximation).
+    The cell H 14' / L 40' is not settled on D86A: the top line of the "A"=2'-2" zone in the 40' column
+    is drawn inside the 14' row, not on a row line. D86B and D86C draw it on the 14'/16' line, which would
+    make the cell zone 3.
 - code: d86b-pipe-culvert-headwall
   sheet: D86B
   name: Pipe culvert headwall or endwall
@@ -3613,10 +3698,14 @@
     spacing. Size and length provided by manufacturer." "Walls designed for equivalent fluid pressure
     = 36 pcf." "Vary "D" of warped wall uniformly from that at cutoff wall to that at culvert, for maximum
     "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10', 2'-0" for max "H" > 10'. LS: 2 ft surcharge
-    on level ground surface.
+    on level ground surface. Read off the sheet image: PART LONGITUDINAL SECTION, typical for maximum
+    "H" > 10': headwall top 2'-0" wide, 1'-6" Min deep, with #8 bars and 3-#8 U, 24" lap; typical for
+    maximum "H" <= 10': top 1'-0" wide, 9" Min. DETAIL E key: "Dim IS 1'-0" WHERE "H" <= 10'", "Dim IS
+    2'-0" WHERE "H" > 10'", with 4-#4; 1/2" Exp Jt filler "WHERE "H" Max > 10'".
   unread: >-
-    The headwall/endwall itself has no tabulated dimension apart from the warped wingwall table; details
-    by max "H" (9"/1'-0" thickness, 1'-4"/2'-0") were read from text only.
+    The headwall/endwall has no tabulated dimension. In the "H" > 10' section the 1'-3" and 9" dimensions
+    at the headwall are drawn, but which faces each spans is not clear on the image, so no wall thickness
+    is recorded.
 - code: d86b-pipe-culvert-warped-wingwall
   sheet: D86B
   name: Pipe culvert warped wingwall
@@ -3646,18 +3735,28 @@
     definition: 'The ELEMENT SLOPE row of the WARPED WINGWALLS table: 1/4:1, 3/4:1 or 1 1/4:1 as printed.'
   - code: FrontFaceReinforcement
     role: output
-    definition: Front face reinforcement as printed.
+    definition: >-
+      Front face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12,
+      #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12
+      at every "H".
   - code: RearFaceReinforcement
     role: output
-    definition: Rear face reinforcement as printed.
+    definition: >-
+      Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
+      at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
+      #6@7, #6@6, #7@6.
   - code: ThicknessAtCutoffWall
     role: output
     unit: in
-    definition: '"D" at cutoff wall.'
+    definition: >-
+      "D" at cutoff wall. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8",
+      8 1/2", 10", 11 1/2" (read off the sheet image).
   - code: ThicknessAtCulvert
     role: output
     unit: in
-    definition: '"D" at culvert.'
+    definition: >-
+      "D" at culvert. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8 1/2",
+      10", 11 1/2", 1'-1 1/2" (read off the sheet image).
   - code: WingwallLength
     role: project
     unit: ft
@@ -3693,12 +3792,10 @@
     at cutoff wall to that at culvert, for maximum "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10',
     2'-0" for max "H" > 10'. LS: 2 ft surcharge on level ground surface.
   unread: >-
-    The element slope headings extract as "?:1, ?:1, 1?:1"; the lead's findings read 1/4:1, 3/4:1 and
-    1 1/4:1 while the transcribed table keys 0.5:1, 0.75:1, 1.5:1. The values above follow the transcribed
-    table and are unconfirmed against the image. The lead read the D86B/D86C tables at overview only and
-    found them the same as D86A; not verified cell by cell. The WARPED WINGWALLS table keys ELEMENT SLOPE
-    1/4:1, 3/4:1, 1 1/4:1 (read on the sheet image of D86A); bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml
-    keys its warped rows 0.5:1, 0.75:1, 1.5:1, which the table owner should check.
+    The WARPED WINGWALLS table keys ELEMENT SLOPE 1/4:1, 3/4:1, 1 1/4:1 (read on the sheet image of D86A);
+    bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml keys its warped rows 0.5:1, 0.75:1, 1.5:1,
+    which the table owner should check. The D86B WARPED WINGWALLS table was read cell by cell on the D86B
+    image and matches D86A.
 - code: d86b-warped-wingwall-stiffening-beam
   sheet: D86B
   name: Pipe culvert warped wingwall stiffening beam
@@ -3740,7 +3837,15 @@
     role: output
     values: [NO BEAM, TOTAL 6-#6, TOTAL 6-#7, TOTAL 8-#8, TOTAL 8-#9]
     definition: Total longitudinal bars, or "NO BEAM. PLACE 2-#6 IN EACH FACE ALONG TOP OF WALL."
-  unread: The H x L staircase of the beam table was not read cell by cell.
+  notes: >-
+    STIFFENING BEAM DIMENSIONS AND REINFORCING, read off the sheet image. Rows "H" Max 6' to 20', columns
+    "L" Max 12', 14', 16', 18', 20', 25', 30', 35', 40': H 6': 0, 0, 0, 0, 0, 1, 1, 1, 1; H 8': 0, 0,
+    0, 1, 1, 1, 2, 2, 2; H 10': 0, 0, 1, 1, 1, 2, 2, 2, 3; H 12': 0, 1, 1, 1, 1, 2, 2, 3, 3; H 14': 1,
+    1, 1, 2, 2, 2, 3, 3, 3; H 16': 1, 1, 1, 2, 2, 2, 3, 3, 4; H 18': 1, 1, 2, 2, 2, 3, 3, 3, 4; H 20':
+    1, 1, 2, 2, 2, 3, 3, 4, 4. Zone 0 = "NO BEAM. PLACE 2-#6 IN EACH FACE ALONG TOP OF WALL."; 1 = "A"
+    1'-0", "B" 9", TOTAL 6-#6; 2 = "A" 1'-6", "B" 1'-0", TOTAL 6-#7; 3 = "A" 1'-10", "B" 1'-3", TOTAL
+    8-#8; 4 = "A" 2'-2", "B" 1'-6", TOTAL 8-#9. The staircase matches D86A except that the 40' column's
+    zone 4 starts on the 14'/16' row line.
 - code: d86c-arch-culvert-headwall
   sheet: D86C
   name: Arch culvert headwall or endwall
@@ -3770,10 +3875,13 @@
     Arch footings are doweled to the headwall (4-#8 6'-3" Lg U bars). "Walls designed for equivalent fluid
     pressure = 36 pcf." "Vary "D" of warped wall uniformly from that at cutoff wall to that at culvert,
     for maximum "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10', 2'-0" for max "H" > 10'. LS: 2 ft
-    surcharge on level ground surface.
+    surcharge on level ground surface. Read off the sheet image: PART LONGITUDINAL SECTION, typical for
+    maximum "H" > 10': headwall top 2'-0" wide, 1'-6" Min deep; typical for maximum "H" <= 10': top 1'-0"
+    wide, 1'-0" Min.
   unread: >-
-    The headwall/endwall itself has no tabulated dimension apart from the warped wingwall table; details
-    by max "H" (9"/1'-0" thickness, 1'-4"/2'-0") were read from text only.
+    The headwall/endwall has no tabulated dimension. In the "H" > 10' section the 1'-3" and 9" dimensions
+    at the headwall are drawn, but which faces each spans is not clear on the image, so no wall thickness
+    is recorded.
 - code: d86c-arch-culvert-warped-wingwall
   sheet: D86C
   name: Arch culvert warped wingwall
@@ -3803,18 +3911,28 @@
     definition: 'The ELEMENT SLOPE row of the WARPED WINGWALLS table: 1/4:1, 3/4:1 or 1 1/4:1 as printed.'
   - code: FrontFaceReinforcement
     role: output
-    definition: Front face reinforcement as printed.
+    definition: >-
+      Front face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12,
+      #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12
+      at every "H".
   - code: RearFaceReinforcement
     role: output
-    definition: Rear face reinforcement as printed.
+    definition: >-
+      Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
+      at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
+      #6@7, #6@6, #7@6.
   - code: ThicknessAtCutoffWall
     role: output
     unit: in
-    definition: '"D" at cutoff wall.'
+    definition: >-
+      "D" at cutoff wall. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8",
+      8 1/2", 10", 11 1/2" (read off the sheet image).
   - code: ThicknessAtCulvert
     role: output
     unit: in
-    definition: '"D" at culvert.'
+    definition: >-
+      "D" at culvert. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8 1/2",
+      10", 11 1/2", 1'-1 1/2" (read off the sheet image).
   - code: WingwallLength
     role: project
     unit: ft
@@ -3850,12 +3968,10 @@
     at cutoff wall to that at culvert, for maximum "H" > 12'-0"." Section C-C: 1'-4" for max "H" <= 10',
     2'-0" for max "H" > 10'. LS: 2 ft surcharge on level ground surface.
   unread: >-
-    The element slope headings extract as "?:1, ?:1, 1?:1"; the lead's findings read 1/4:1, 3/4:1 and
-    1 1/4:1 while the transcribed table keys 0.5:1, 0.75:1, 1.5:1. The values above follow the transcribed
-    table and are unconfirmed against the image. The lead read the D86B/D86C tables at overview only and
-    found them the same as D86A; not verified cell by cell. The WARPED WINGWALLS table keys ELEMENT SLOPE
-    1/4:1, 3/4:1, 1 1/4:1 (read on the sheet image of D86A); bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml
-    keys its warped rows 0.5:1, 0.75:1, 1.5:1, which the table owner should check.
+    The WARPED WINGWALLS table keys ELEMENT SLOPE 1/4:1, 3/4:1, 1 1/4:1 (read on the sheet image of D86A);
+    bimforge/caltrans/tables/2025/caltrans-d84-wingwall.yaml keys its warped rows 0.5:1, 0.75:1, 1.5:1,
+    which the table owner should check. The D86C WARPED WINGWALLS table was read cell by cell on the D86C
+    image and matches D86A.
 - code: d86c-warped-wingwall-stiffening-beam
   sheet: D86C
   name: Arch culvert warped wingwall stiffening beam
@@ -3897,7 +4013,15 @@
     role: output
     values: [NO BEAM, TOTAL 6-#6, TOTAL 6-#7, TOTAL 8-#8, TOTAL 8-#9]
     definition: Total longitudinal bars, or "NO BEAM. PLACE 2-#6 IN EACH FACE ALONG TOP OF WALL."
-  unread: The H x L staircase of the beam table was not read cell by cell.
+  notes: >-
+    STIFFENING BEAM DIMENSIONS AND REINFORCING, read off the sheet image. Rows "H" Max 6' to 20', columns
+    "L" Max 12', 14', 16', 18', 20', 25', 30', 35', 40': H 6': 0, 0, 0, 0, 0, 1, 1, 1, 1; H 8': 0, 0,
+    0, 1, 1, 1, 2, 2, 2; H 10': 0, 0, 1, 1, 1, 2, 2, 2, 3; H 12': 0, 1, 1, 1, 1, 2, 2, 3, 3; H 14': 1,
+    1, 1, 2, 2, 2, 3, 3, 3; H 16': 1, 1, 1, 2, 2, 2, 3, 3, 4; H 18': 1, 1, 2, 2, 2, 3, 3, 3, 4; H 20':
+    1, 1, 2, 2, 2, 3, 3, 4, 4. Zone 0 = "NO BEAM. PLACE 2-#6 IN EACH FACE ALONG TOP OF WALL."; 1 = "A"
+    1'-0", "B" 9", TOTAL 6-#6; 2 = "A" 1'-6", "B" 1'-0", TOTAL 6-#7; 3 = "A" 1'-10", "B" 1'-3", TOTAL
+    8-#8; 4 = "A" 2'-2", "B" 1'-6", TOTAL 8-#9. The staircase matches D86A except that the 40' column's
+    zone 4 starts on the 14'/16' row line.
 - code: d89-pipe-headwall
   sheet: D89A
   also: [D89B]
@@ -4022,8 +4146,10 @@
     role: parameter
     values: [I, II, III]
     definition: >-
-      Design loading case: I level ground with live load surcharge (D89A); II fill slope 1 1/2:1 or flatter,
-      unlimited; III slope with 5'-0" max (D89B).
+      Design loading case, read off the sheet images: I level ground with live load surcharge 1'-0" min
+      back from the wall (D89A); II a "2:1 UNLIMITED" fill slope; III a "1 1/2:1 SLOPE", 5'-0" max, then
+      live load surcharge 1'-0" min back (D89B). D89B tabulates Cases II and III in one table, the same
+      dimensions and bars with separate bearing rows.
   - code: DesignHeight
     role: parameter
     unit: ft
@@ -4077,8 +4203,9 @@
     shown on Project Plans" (B11-47). "If precast construction is used, the design standard shall be equal
     to or exceed that shown here." Wings 1.5H min.
   unread: >-
-    The transcribed table holds one set of rows (H 3-11 to 6-11, matching Case I on D89A); the Case II
-    and III table on D89B (H 2-8 to 6-5) is not transcribed.
+    For the table owner: bimforge/caltrans/tables/2025/caltrans-d89-pipe-headwall.yaml holds one set of
+    rows (H 3'-11" to 6'-11", 12" to 48" pipe), which the D89A image confirms is the Case I table; the
+    D89B Case II/III table (H 2'-8" to 6'-5", 12" to 54" pipe, read on the D89B image) is not transcribed.
 - code: d89a-pipe-headwall-l
   sheet: D89A
   also: [D89B]
@@ -4112,8 +4239,10 @@
     role: parameter
     values: [I, II, III]
     definition: >-
-      Design loading case: I level ground with live load surcharge (D89A); II fill slope 1 1/2:1 or flatter,
-      unlimited; III slope with 5'-0" max (D89B).
+      Design loading case, read off the sheet images: I level ground with live load surcharge 1'-0" min
+      back from the wall (D89A); II a "2:1 UNLIMITED" fill slope; III a "1 1/2:1 SLOPE", 5'-0" max, then
+      live load surcharge 1'-0" min back (D89B). D89B tabulates Cases II and III in one table, the same
+      dimensions and bars with separate bearing rows.
   - code: DesignHeight
     role: parameter
     unit: ft
@@ -4167,8 +4296,9 @@
     shown on Project Plans" (B11-47). "If precast construction is used, the design standard shall be equal
     to or exceed that shown here." Wings 1.5H min.
   unread: >-
-    The transcribed table holds one set of rows (H 3-11 to 6-11, matching Case I on D89A); the Case II
-    and III table on D89B (H 2-8 to 6-5) is not transcribed.
+    For the table owner: bimforge/caltrans/tables/2025/caltrans-d89-pipe-headwall.yaml holds one set of
+    rows (H 3'-11" to 6'-11", 12" to 48" pipe), which the D89A image confirms is the Case I table; the
+    D89B Case II/III table (H 2'-8" to 6'-5", 12" to 54" pipe, read on the D89B image) is not transcribed.
 - code: d90-headwall
   sheet: D90
   also: [B3-1A, B3-1B, B3-1C, B3-5]
@@ -4404,8 +4534,10 @@
   also: [B3-1A, B3-1B, B3-1C, B3-5, B11-80]
   name: Pipe culvert headwall Type C
   definition: >-
-    Pipe culvert headwall, endwall and wingwalls Type C: a "TYPE C WALL", Retaining Wall Type 1 up to
-    "DESIGN "H" = 21'-0" Max" with Concrete Barrier Type 836 (B11-80) on top; details per B3-1B or B3-1C.
+    Pipe culvert headwall, endwall and wingwalls Type C: the "TYPE C WALL" (read off the sheet image)
+    is a wall across the end of a pipe of "Dia=60" OR GREATER", dimensioned "0.6 Dia" on its face, with
+    the upper part of the pipe above the wall under slope protection; Section F-F gives "DESIGN "H"= 0.6
+    Dia + 6"", and Note 3 reads "For details not shown for Type C wall, see Standard Plans B3-1B or B3-1C."
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWallTypeEnum RETAININGWALL is "a supporting wall used to protect against soil layers behind ...
@@ -4421,11 +4553,15 @@
   - code: DesignHeight
     role: parameter
     unit: ft
-    definition: Design "H" of the wall, which selects the B3-1A/1B/1C table column.
+    definition: >-
+      Design "H" of the wall, "DESIGN "H"= 0.6 Dia + 6"" (Section F-F), which selects the B3-1B/1C table
+      column.
   - code: LoadingCase
     role: parameter
     values: ['2', '3']
-    definition: Design loading case 1, 2 or 3 as on B3-1A/1B/1C.
+    definition: >-
+      Design loading case 2 or 3, as B3-1B or B3-1C: Note 3 and Section F-F (read off the sheet image)
+      name only those two sheets for Type C.
   - code: PipeDiameter
     role: project
     unit: in
@@ -4474,10 +4610,10 @@
     be varied by The Engineer to suit conditions encountered in the field." "Wall height may be exceeded
     by 6" before going to the next greater "H"." "Adjacent to each side of the pipe opening, place additional
     vertical bars bent into footing equivalent to half of the cutoff main bars by the pipe." For metal
-    pipe use hook bolts @ 1'-7" spacing; for RC pipe #6 bars.
-  unread: >-
-    The Type C case set (2 and 3) follows the D90 table yaml and the B3-1B/B3-1C references printed for
-    Type C; not confirmed on the image.
+    pipe use hook bolts @ 1'-7" spacing; for RC pipe #6 bars. Type C wall (sheet image): hook bolts @
+    1'-7" +/- for metal pipes, "#6 BARS FOR RC PIPES, Tot 2", #4 U @ 12, 2-#4; Section F-F cutoff wall
+    4'-0" "IF REQUIRED AND AS DIRECTED BY THE ENGINEER", with additional #4 bars "IN ADDITION TO REGULAR
+    WALL Reinf".
 - code: d91a-junction-structure
   sheet: D91A
   also: [D91B, D93A]
@@ -4501,9 +4637,11 @@
   - code: Span
     role: parameter
     unit: ft
-    values: ['4', '5', 5-6, '6', '7', '8', '9', '10', '11', '12']
+    values: ['4', '5', '6', '7', '8', '9', '10', '11', '12']
     definition: >-
-      Span, "equal to the larger inside width dimension between the side walls", the table column.
+      Span, "equal to the larger inside width dimension between the side walls", the table column. Read
+      off the D91B image: the CIP JUNCTION STRUCTURE TABLE has spans 4' to 12' in 1' steps, each with
+      10' and 20' max earth cover columns.
   - code: MaxEarthCover
     role: parameter
     unit: ft
@@ -4514,40 +4652,65 @@
     unit: ft
     definition: >-
       "Hb is equal to the largest inside height dimension between the top and bottom slabs", tabulated
-      against span.
+      against span. Read off the D91B image: HEIGHT Hb is 5'-6" for spans 4' and 5', and equals the span
+      for spans 6' to 12'.
   - code: TopSlabThickness
     role: output
     unit: in
-    definition: Top slab thickness ts.
+    definition: >-
+      Top slab thickness ts. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off
+      the D91B image): 8/8, 8/8, 8/9, 8/10, 8/11, 9/12, 11/13, 11/14, 12/16 in.
   - code: BottomSlabThickness
     role: output
     unit: in
-    definition: Bottom slab thickness bs.
+    definition: >-
+      Bottom slab thickness bs. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read
+      off the D91B image): 8/8, 8/8, 8/9, 8/10, 8/12, 10/13, 11/14, 12/15, 13/17 in.
   - code: WallThickness
     role: output
     unit: in
-    definition: Wall thickness t.
+    definition: >-
+      Wall thickness t. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read off the
+      D91B image): 8/8, 8/8, 8/9, 8/10, 8/12, 9/13, 12/14, 13/18, 14/20 in.
   - code: BarsA
     role: output
-    definition: '"a" bars (slabs, top and bottom).'
+    definition: >-
+      "a" bars (slabs, top and bottom). (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover;
+      read off the D91B image): #4@10/#4@6, #4@6/#4@5, #4@5/#5@6, #4@5/#5@5, #5@6/#5@5, #5@5/#5@5, #5@5/#6@6,
+      #5@5/#6@6, #6@6/#7@6.
   - code: BarsB
     role: output
-    definition: '"b" bars (wall interior).'
+    definition: >-
+      "b" bars (wall interior). (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read
+      off the D91B image): #4@10/#4@6, #4@6/#4@6, #4@5/#4@6, #4@5/#4@5, #4@6/#4@5, #4@5/#5@5, #4@5/#5@6,
+      #4@5/#6@6, #5@6/#5@6.
   - code: BarsE
     role: output
-    definition: '"e" bars (wall exterior).'
+    definition: >-
+      "e" bars (wall exterior). (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read
+      off the D91B image): #4@10/#4@6, #4@6/#4@5, #4@5/#4@6, #4@5/#4@5, #4@6/#4@5, #4@5/#5@5, #5@5/#6@6,
+      #4@5/#6@6, #5@6/#5@6.
   - code: DimensionB
     role: output
     unit: ft
-    definition: Tabulated DIMENSION "B".
+    definition: >-
+      Tabulated DIMENSION "B". (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read
+      off the D91B image): 2-4/2-4, 2-7/2-3, 2-7/2-5, 3-0/2-9, 2-11/3-3, 3-6/3-8, 4-0/4-1, 4-4/4-5, 4-10/5-0
+      ft-in.
   - code: SoilPressureService
     role: output
     unit: ksf
-    definition: Soil pressure, service.
+    definition: >-
+      Soil pressure, service. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read
+      off the D91B image): 1.5/2.8, 1.5/2.8, 1.5/2.8, 1.5/2.8, 1.6/2.9, 1.6/3.0, 1.7/3.0, 1.7/3.1, 1.8/3.2
+      ksf.
   - code: SoilPressureStrength
     role: output
     unit: ksf
-    definition: Soil pressure, strength.
+    definition: >-
+      Soil pressure, strength. (span 4', 5', 6', 7', 8', 9', 10', 11', 12'; each 10' / 20' cover; read
+      off the D91B image): 2.2/4.1, 2.2/4.1, 2.2/4.1, 2.2/4.1, 2.3/4.2, 2.3/4.3, 2.4/4.4, 2.5/4.5, 2.5/4.6
+      ksf.
   - code: InletPipeDiameter
     role: project
     unit: ft
@@ -4561,15 +4724,15 @@
     unit: deg
     definition: '"Maximum skew for lateral pipe B is 45 degrees."'
   notes: >-
-    "Maximum fill height = 10.0'" (D91A section note). "Junction structure length shall be 6'-0" minimum."
-    "Minimum thickness around pipe connections shall be 8"." "Side walls shall be flush with the inside
-    of the inlet and outlet pipes when pipe diameters are 3.5' or more." "Each riser shall have a ladder."
+    "Maximum fill height = 10.0'" is printed under SECTION C-C (OPTIONAL) on D91A (read off the sheet
+    image), so it limits the optional lateral connection detail, not the 20' cover columns of the D91B
+    table. "Junction structure length shall be 6'-0" minimum." "Minimum thickness around pipe connections
+    shall be 8"." "Side walls shall be flush with the inside of the inlet and outlet pipes when pipe diameters
+    are 3.5' or more." "Each riser shall have a ladder."
   unread: >-
     No items.txt code names a junction structure (only REMOVE DRAINAGE JUNCTION STRUCTURE); the general
-    STRUCTURAL CONCRETE and BAR REINFORCING STEEL items are listed as a judgment. The span list (4' to
-    12') and the 10'/20' cover columns were read from the jumbled table text and not checked on the image;
-    the "Maximum fill height = 10.0'" note on D91A appears to conflict with the 20' cover column and was
-    not resolved.
+    STRUCTURAL CONCRETE and BAR REINFORCING STEEL items are listed as a judgment. This is an items question
+    the sheet image does not settle.
 - code: d87a-corrugated-metal-pipe-downdrain
   sheet: D87A
   also: [D87C, D97G]
@@ -4617,13 +4780,16 @@
     definition: Downdrain length down the slope, shown on the plans.
   notes: >-
     "Cable, slip joint or anchor assembly to be used when specified." "Slip joint to be omitted when completely
-    buried." Anchor assembly spacing L min by diameter: 8" 10'-0", 12" 15'-0", 15" 25'-0", 18" 30'-0",
-    24" 40'-0" (read in table order). Cable anchorage per D87C; diameter of downdrain 24" maximum for
-    the cable system.
+    buried." Read off the sheet image: the "Min L, M, N" table keys MOUNTABLE DIKE TYPE 1 (L the paved
+    gutter flare length, M its width at the inlet, N the depth in Section A-A) by Dia: 8" 10'-0", 1'-6",
+    8"; 12" 15'-0", 1'-8", 1'-0"; 15" 25'-0", 2'-0", 1'-3"; 18" 30'-0", 2'-6", 1'-4"; 24" 40'-0", 3'-0",
+    1'-6". The "Min L" table for MOUNTABLE DIKE TYPE 2 (flare length L): 8" 15', 12" 20', 15" 30', 18"
+    35', 24" 45'. Slip joint CMP dimensions P/Q: 10"/8", 15"/12", 18"/15", 21"/18", 27"/24". These are
+    not anchor spacings (an earlier reading called the first table that). Cable anchorage per D87C; diameter
+    of downdrain 24" maximum for the cable system.
   unread: >-
-    The L min/M/N rows were paired to diameters by reading order of the extracted text; not checked on
-    the image. The items list also pays 30" to 54" downdrains, which the sheet tables do not cover; only
-    8"-24" items are listed.
+    The items list also pays 30" to 54" downdrains, which the sheet tables do not cover; only 8"-24" items
+    are listed. This is an items question, not one the sheet image settles.
 - code: d87b-plastic-pipe-downdrain
   sheet: D87B
   also: [D87A, D87C, D97I]
@@ -4724,7 +4890,10 @@
     unit: in
     values: ['8', '12', '15', '18', '24']
     definition: Downdrain diameter.
-  unread: Type 2 taper dimensions were not separated from the Type 1 table in the text.
+  notes: >-
+    Read off the sheet image: "Tapered inlet of same construction and dimensions as Type 1 - Alternative
+    A or B except tail pipe length will be 2'-0"", followed by a Std coupler and a Std elbow at 60 degrees;
+    so the A to G dimensions are those of the Type 1 table with the tail pipe 2'-0".
 - code: d87a-tapered-inlet
   sheet: D87A
   also: [D87B]
@@ -4783,10 +4952,17 @@
   - code: AnchorSpacing
     role: output
     unit: ft
-    definition: '"L Min", anchor assembly spacing by diameter.'
+    definition: >-
+      Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the "Min L" tables
+      on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not
+      tabulated.
   notes: >-
     "Alternative A anchor assembly only to be placed in annular corrugation." "Alternative B anchor assembly
     to be fastened to a band coupler used to join sections."
+  unread: >-
+    AnchorSpacing has no value on the sheet image: no anchor assembly spacing is printed on D87A (the
+    "Min L" tables belong to Mountable Dike Types 1 and 2). The property was kept because property codes
+    are settled; the owner may want to drop it.
 - code: d87a-downdrain-slip-joint
   sheet: D87A
   also: [D87B]
@@ -4834,13 +5010,20 @@
   - code: CableDiameter
     role: parameter
     unit: in
-    definition: Cable diameter, by downdrain diameter.
+    values: [3/4, 1/2]
+    definition: >-
+      Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: "3/4" dia cable shown,
+      1/2" dia cable is allowable for pipe downdrain diameters of 8" to 15". Use 1 1/2" dimension for
+      3/4" cable and 1 1/4" dimension for 1/2" cable." Cable is "6 x 19 - IWRC (GALVANIZED)".
   - code: TerminalType
     role: parameter
     values: [concrete, steel pipe pile]
     definition: Cable anchor terminal.
-  notes: '"Diameter of downdrain 24" maximum." "Cable shall not contact soil in finished position."'
-  unread: The cable diameters (fractions) and the pipe size split for them did not extract legibly.
+  notes: >-
+    "Diameter of downdrain 24" maximum." "Cable shall not contact soil in finished position." Read off
+    the sheet image: steel pipe pile anchors are "2 - 6" dia STEEL PIPES" with 3/8" wall thickness and
+    a pipe cap (Detail B), 3'-0" back from HP; 1 1/2" pipe stakes 6'-0" long one each side; 3/8" x 2"
+    steel band with clips at 4 1/2" C-C; cable anchor terminal with cable clamps 4 @ 4 1/2" C-C.
 - code: d87d-flume-downdrain
   sheet: D87D
   name: Flume downdrain
@@ -4925,7 +5108,8 @@
     definition: Length down the slope, shown on the plans.
   unread: >-
     No item names an HMA overside drain; 394090 PLACE HOT MIX ASPHALT (MISCELLANEOUS AREA) is listed as
-    a judgment.
+    a judgment. The sheet carries no pay note (checked on the sheet text and image), so this is an items
+    question the image does not settle.
 - code: d93a-pipe-riser-csp
   sheet: D93A
   also: [D93B, D75C]
@@ -5031,9 +5215,11 @@
   sheet: D93C
   name: Pipe riser with debris rack cage Type A
   definition: >-
-    "PIPE RISER WITH DEBRIS RACK CAGE" Type A: a slotted 48" CMP riser (10" slots at quarter points, 32"
-    row spacing) at an existing headwall and pipe (or junction box), enclosed by a debris rack cage of
-    posts and top bars, backfilled to 5'-0" above flowline.
+    "PIPE RISER WITH DEBRIS RACK CAGE" Type A, "CMP RISER And junction box" (read off the sheet image):
+    a slotted 48" CMP riser (10" slots at quarter points, 32" row spacing, staggered) bolted with 4-5/8"
+    x 1'-0" anchor bolts on a 4'-4 1/2" bolt circle to a cast-in-place concrete junction box of 3'-6"
+    ID (4'-2" outside) built against the existing headwall over the existing pipe (30" max), enclosed
+    by a debris rack cage.
   ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
   ifc_reason: >-
     The riser is a vertical straight length of pipe from the drain to the surface, a "continuous linear
@@ -5054,18 +5240,20 @@
     values: ['48']
     definition: Riser diameter as drawn ("Std 48" CMP").
   notes: >-
-    Posts in 6'-0" or 8'-0" lengths, 2" pipe or 3-#4. Clamp debris rack cage to unperforated section of
-    riser.
-  unread: >-
-    What distinguishes Type A from Type B (riser at headwall vs at junction box, plan shape) was not clear
-    from the text.
+    Debris rack cage, as printed under its FRONT VIEW (read off the sheet image): "H = 22 Posts- 6'-0"
+    or 8'-0" lengths use 2" pipe or L2 x 2 x 3/16 (Galvanized steel or aluminum)"; 7 top bars same as
+    posts; 8" of 48" CMP at the top and an 8" band coupler at the bottom, each post spotwelded 4 places.
+    "Clamp debris rack cage to unperforated section of riser." Backfill to 5'-0" above FL or as directed
+    by the Engineer. Junction box bars: 3-#4 evenly spaced, 5-#4 @ 9, 6-#4 evenly spaced; connecting ring
+    L3 x 3 x 1/4 at 1'-0" max C-C.
 - code: d93c-pipe-riser-with-debris-rack-cage-type-b
   sheet: D93C
   name: Pipe riser with debris rack cage Type B
   definition: >-
-    "PIPE RISER WITH DEBRIS RACK CAGE" Type B: a slotted 48" CMP riser (10" slots at quarter points, 32"
-    row spacing) at an existing headwall and pipe (or junction box), enclosed by a debris rack cage of
-    posts and top bars, backfilled to 5'-0" above flowline.
+    "PIPE RISER WITH DEBRIS RACK CAGE" Type B, "CMP RISER" (read off the sheet image): a slotted Std 48"
+    CMP riser set directly against the existing headwall over the end of the existing pipe (30" max),
+    the pipe cut or burned and grouted, the gaps closed with braced 2" x 8" boards and filled with concrete,
+    with a concrete fillet inside; no junction box. Enclosed by a debris rack cage.
   ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
   ifc_reason: >-
     The riser is a vertical straight length of pipe from the drain to the surface, a "continuous linear
@@ -5086,17 +5274,17 @@
     values: ['48']
     definition: Riser diameter as drawn ("Std 48" CMP").
   notes: >-
-    Posts in 6'-0" or 8'-0" lengths, 2" pipe or 3-#4. Clamp debris rack cage to unperforated section of
-    riser.
-  unread: >-
-    What distinguishes Type A from Type B (riser at headwall vs at junction box, plan shape) was not clear
-    from the text.
+    Debris rack cage, as printed under its FRONT VIEW (read off the sheet image): "H = 22 Posts- 6'-0"
+    or 8'-0" lengths use 2" pipe or L2 x 2 x 3/16 (Galvanized steel or aluminum)"; 7 top bars same as
+    posts; 8" of 48" CMP at the top and an 8" band coupler at the bottom, each post spotwelded 4 places.
+    "Clamp debris rack cage to unperforated section of riser." Backfill to 5'-0" above FL or as directed
+    by the Engineer.
 - code: d94a-flared-end-section-metal
   sheet: D94A
   name: Metal flared end section
   definition: >-
     "CORRUGATED METAL AND PLASTIC PIPE CULVERTS FLARED END SECTION" in metal: a flared skirt with 1'-0"
-    stub for circular pipes 12" to 84" and pipe-arches 28" x 20" to 83" x 57", connected by alternative
+    stub for circular pipes 12" to 84" and pipe-arches 21" x 15" to 83" x 57", connected by alternative
     connection Type I, II or III.
   ifc: [IfcPipeFitting, IfcPipeFittingENTRY, IfcPipeFittingEXIT]
   ifc_reason: >-
@@ -5139,7 +5327,9 @@
     definition: Circular pipe diameter.
   - code: ArchSize
     role: parameter
-    definition: Pipe-arch span x rise.
+    values: [21" x 15", 24" x 18", 28" x 20", 35" x 24", 42" x 29", 49" x 33", 57" x 38", 64" x 43", 71"
+        x 47", 77" x 52", 83" x 57"]
+    definition: Pipe-arch span x rise, the PIPE-ARCHES table row (read off the sheet image).
   - code: ConnectionType
     role: parameter
     values: [I, II, III]
@@ -5153,17 +5343,31 @@
   - code: EndSectionDimensions
     role: output
     unit: ft
-    definition: A, B, H, L, W as tabulated.
+    definition: >-
+      A, B, H, L, W as tabulated. CIRCULAR PIPES, read off the sheet image (Dia: thickness; A 1"+/-, B
+      max, H 1"+/-, L 1 1/2"+/-, W 2"+/-): 12": 0.064; 6", 6", 6", 1-9, 2-0. 15": 0.064; 7", 8", 6", 2-2,
+      2-6. 18": 0.064; 8", 10", 6", 2-7, 3-0. 21": 0.064; 9", 1-0, 6", 3-0, 3-6. 24": 0.064; 10", 1-1,
+      6", 3-5, 4-0. 30": 0.079; 1-0, 1-4, 8", 4-3, 5-0. 36": 0.079; 1-2, 1-7, 9", 5-0, 6-0. 42": 0.109;
+      1-4, 1-10, 11", 5-9, 7-0. 48": 0.109; 1-6, 2-3, 1-0, 6-6, 7-6. 54": 0.109; 1-6, 2-6, 1-0, 7-0, 8-6.
+      60": 0.109; 1-6, 2-9, 1-0, 7-3, 9-6. 66": 0.109; 1-6, 3-0, 1-0, 7-3, 10-0. 72": 0.109; 1-6, 3-3,
+      1-0, 7-3, 10-6. 78": 0.109; 1-6, 3-6, 1-0, 7-3, 11-0. 84": 0.109; 1-6, 3-9, 1-0, 7-3, 11-6 (ft-in).
+      PIPE-ARCHES, read off the sheet image (span x rise: thickness; A, B, H, L, W): 21x15: 0.064; 7",
+      10", 6", 1-11, 3-0. 24x18: 0.064; 8", 1-0, 6", 2-4, 3-6. 28x20: 0.064; 9", 1-2, 6", 2-8, 4-0. 35x24:
+      0.079; 10", 1-4, 6", 3-3, 5-0. 42x29: 0.079; 1-0, 1-6, 8", 3-10, 6-3. 49x33: 0.109; 1-1, 1-9, 9",
+      4-5, 7-1. 57x38: 0.109; 1-6, 2-2, 1-0, 5-3, 7-6. 64x43: 0.109; 1-6, 2-6, 1-0, 5-10, 8-6. 71x47:
+      0.109; 1-6, 2-9, 1-0, 6-5, 9-6. 77x52: 0.109; 1-6, 3-0, 1-0, 6-5, 10-6. 83x57: 0.109; 1-6, 3-3,
+      1-0, 6-5, 11-6.
   notes: >-
     "Toe plate to be available as an accessory when specified." Reinforced edges with stiffener angles
     for 60" thru 84" round and 77"x52", 83"x57" pipe-arch sizes.
-  unread: The arch size list and the A, B, H, L, W columns were not aligned from the jumbled text.
 - code: d94a-flared-end-section-plastic
   sheet: D94A
   name: Plastic flared end section
   definition: >-
-    Plastic flared end section for plastic pipe culverts 12" to 24" (sizes marked *), "Equivalent plastic
-    FES to meet AASHTO M-294 and ASTM D-1248", with nylon strap or threaded rod connector.
+    Plastic flared end section for plastic pipe culverts, the circular sizes marked * (12", 15", 18",
+    24", 30", 36"; read off the sheet image), "Equivalent plastic FES to meet AASHTO M-294 and ASTM D-1248
+    Specifications", connected by Type A (12" - 24", 3/8" nylon threaded rod) or Type B (30" - 36", min
+    1'-0" stub plastic pipe connector, welded connection).
   ifc: [IfcPipeFitting, IfcPipeFittingENTRY, IfcPipeFittingEXIT]
   ifc_reason: >-
     A flared end section terminates the culvert: ENTRY or EXIT fitting, "typically unconnected at one
@@ -5182,16 +5386,24 @@
     role: parameter
     unit: in
     values: ['12', '15', '18', '24', '30', '36']
-    definition: Plastic pipe diameter.
+    definition: >-
+      Plastic pipe diameter: the CIRCULAR PIPES rows marked * on the sheet image (21" is not marked).
   - code: EndSectionDimensions
     role: output
     unit: ft
     definition: >-
       A, B, H, L, W as tabulated; "shall conform to all dimensions shown above except for end section
-      thickness, which may be 0.004" thinner."
+      thickness, which may be 0.004" thinner." The starred rows of the metal table: CIRCULAR PIPES, read
+      off the sheet image (Dia: thickness; A 1"+/-, B max, H 1"+/-, L 1 1/2"+/-, W 2"+/-): 12": 0.064;
+      6", 6", 6", 1-9, 2-0. 15": 0.064; 7", 8", 6", 2-2, 2-6. 18": 0.064; 8", 10", 6", 2-7, 3-0. 21":
+      0.064; 9", 1-0, 6", 3-0, 3-6. 24": 0.064; 10", 1-1, 6", 3-5, 4-0. 30": 0.079; 1-0, 1-4, 8", 4-3,
+      5-0. 36": 0.079; 1-2, 1-7, 9", 5-0, 6-0. 42": 0.109; 1-4, 1-10, 11", 5-9, 7-0. 48": 0.109; 1-6,
+      2-3, 1-0, 6-6, 7-6. 54": 0.109; 1-6, 2-6, 1-0, 7-0, 8-6. 60": 0.109; 1-6, 2-9, 1-0, 7-3, 9-6. 66":
+      0.109; 1-6, 3-0, 1-0, 7-3, 10-0. 72": 0.109; 1-6, 3-3, 1-0, 7-3, 10-6. 78": 0.109; 1-6, 3-6, 1-0,
+      7-3, 11-0. 84": 0.109; 1-6, 3-9, 1-0, 7-3, 11-6 (ft-in).
   unread: >-
-    Which sizes carry the plastic asterisk (12*, 15*, 18*, 24*, 30*, 36* read) is not certain. No item
-    names a plastic FES; only the ALTERNATIVE FLARED END SECTION items are listed.
+    No item names a plastic FES; only the ALTERNATIVE FLARED END SECTION items are listed. This is an
+    items question the sheet image does not settle.
 - code: d94b-concrete-flared-end-section-type-a
   sheet: D94B
   name: Precast concrete flared end section Type A
@@ -5329,9 +5541,13 @@
   notes: >-
     "Slot plastic pipe cross section is a generic shape. Shape shall conform to allowable manufacturer's
     cross sections." "Lateral support, #4 bar, to be placed on both sides of slotted plastic pipe throat."
+    Read off the sheet image: Section B-B concrete backfill 7" min each side and 5" min below the pipe,
+    top of slot matching pavement slope with a 2% slope away from the curb, barrier, island or dike; Section
+    A-A height "VARIES WITH CULVERT SIZE".
   unread: >-
-    The sheet does not tabulate diameters; 12" and 18" are the sizes of the ALTERNATIVE SLOTTED PIPE items,
-    not read from the sheet.
+    Confirmed on the sheet image: D98D does not tabulate or dimension a pipe diameter (Section A-A reads
+    "VARIES WITH CULVERT SIZE"); 12" and 18" are the sizes of the ALTERNATIVE SLOTTED PIPE items, not
+    read from the sheet.
 - code: d98g-grated-line-drain-polymer-concrete-4-inch
   sheet: D98G
   name: Grated line drain, polymer concrete 4" nominal width
@@ -5384,8 +5600,10 @@
     role: project
     unit: ft
     definition: >-
-      Channel width, "Var, 1'-4" TO 6'-7" Max"; "Minimum channel width must be equal or greater than maximum
-      channel width of grated line drain section."
+      Channel width. Read off the RSP D98I image, Section C-C: channel "Var 4" TO 9"" wide at the grate,
+      frame "Var 5" TO 12 1/4"", "12 3/4" Max" overall; the "Var, 1'-4" TO 6'-7" Max" string is the length
+      of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. "Minimum channel width
+      must be equal or greater than maximum channel width of grated line drain section."
   - code: DischargeCapacity
     role: project
     definition: Required discharge capacity, cfs, see quantity sheets.
@@ -5400,8 +5618,10 @@
     "Within designated pedestrian paths of travel, the maximum grate opening in the direction of pedestrian
     traffic must not exceed 1/2"." "Discharge capacity (cfs) at point A must be equivalent to maximum
     channel discharge capacity of grated line drain at point B." "Channel section shape and frame and
-    grate configuration may vary."
-  unread: The RSP D98I text is sparse; the channel width range was read from one dimension string.
+    grate configuration may vary." Read off the sheet image: grate openings "2" Max" (FRAME AND GRATE
+    DETAIL); a vertical "Var 1/16" TO 3/16"" dimension at the top of grate; concrete backfill 6" min below
+    and beside the section; Section F-F adds #4 @ 12" max and 4-#4 equally spaced; Detail A steel anchor
+    3" min.
 - code: d100a-gabion-basket
   sheet: D100A
   also: [D100B]
@@ -5423,7 +5643,12 @@
   - code: GabionSize
     role: parameter
     values: [A, B, C, D, E, F, G, H, I]
-    definition: Standard gabion size letter code.
+    definition: >-
+      Standard gabion size letter code. STANDARD GABION SIZES, read off the sheet image (length x width
+      x height, diaphragms, CY): A 6'-0" x 3'-0" x 3'-0", 1, 2.0; B 9'-0" x 3'-0" x 3'-0", 2, 3.0; C 12'-0"
+      x 3'-0" x 3'-0", 3, 4.0; D 6'-0" x 3'-0" x 1'-6", 1, 1.0; E 9'-0" x 3'-0" x 1'-6", 2, 1.5; F 12'-0"
+      x 3'-0" x 1'-6", 3, 2.0; G 6'-0" x 3'-0" x 1'-0", 1, 0.66; H 9'-0" x 3'-0" x 1'-0", 2, 1.0; I 12'-0"
+      x 3'-0" x 1'-0", 3, 1.33.
   - code: BasketLength
     role: output
     unit: ft
@@ -5448,9 +5673,6 @@
     "Internal connecting wires required on all gabions 3'-0" high." "Place rock in end gabion cell first,
     and then continue by filling interior gabion cells." IfcCourse has no Pset_*Common with a Reference
     property.
-  unread: >-
-    The size letters were paired to length/height in table order (A-C 3' high, D-F 1'-6", G-I 1'-0") from
-    the text; not checked on the image.
 - code: d102-underdrain
   sheet: D102
   name: Underdrain
@@ -5526,6 +5748,8 @@
     710226 ADJUST UNDERDRAIN RISER is work on existing facilities and is not listed).
   unread: >-
     No new-work item pays the riser on its own; it is a part because it is counted and located per riser.
+    The sheet carries no pay note (checked on the sheet text and image), so this is an items question
+    the image does not settle.
 - code: d131-infiltration-trench
   sheet: D131
   name: Infiltration trench
@@ -5578,7 +5802,8 @@
     the plans." "The pull box cover shall be flush with the top of the surface gravel layer."
   unread: >-
     No item pays the observation well separately; it is listed with the infiltration trench item as a
-    judgment that it is included.
+    judgment that it is included. The sheet carries no pay note (checked on the sheet text and image),
+    so this is an items question the image does not settle.
 - code: d139b-gross-solids-removal-device-inclined-screen-type-a
   sheet: D139B
   also: [D139A, D139C, D139D, D139E, D139F1, D139F2, D139G1, D139G2, D118]
@@ -5608,8 +5833,10 @@
   - code: ScreenLength
     role: output
     unit: ft
-    values: [3--4]
-    definition: Total screen length "C" from the D139A design chart.
+    values: [3-4]
+    definition: >-
+      Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+      image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
   - code: FlowRate
     role: output
     values: ['5.83']
@@ -5629,10 +5856,6 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. Railing: cable railing
     per B11-47 on top of walls.
-  unread: >-
-    The design chart rows were paired letter-to-length-to-flow by monotonic order of the extracted text
-    (the text jumbles the length column); consistent with ~1.75 cfs per foot of screen but not checked
-    on the image.
 - code: d139b-gross-solids-removal-device-inclined-screen-type-b
   sheet: D139B
   also: [D139A, D139C, D139D, D139E, D139F1, D139F2, D139G1, D139G2, D118]
@@ -5662,8 +5885,10 @@
   - code: ScreenLength
     role: output
     unit: ft
-    values: [5--0]
-    definition: Total screen length "C" from the D139A design chart.
+    values: [5-0]
+    definition: >-
+      Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+      image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
   - code: FlowRate
     role: output
     values: ['8.74']
@@ -5683,10 +5908,6 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. Railing: cable railing
     per B11-47 on top of walls.
-  unread: >-
-    The design chart rows were paired letter-to-length-to-flow by monotonic order of the extracted text
-    (the text jumbles the length column); consistent with ~1.75 cfs per foot of screen but not checked
-    on the image.
 - code: d139b-gross-solids-removal-device-inclined-screen-type-c
   sheet: D139B
   also: [D139A, D139C, D139D, D139E, D139F1, D139F2, D139G1, D139G2, D118]
@@ -5716,8 +5937,10 @@
   - code: ScreenLength
     role: output
     unit: ft
-    values: [6--8]
-    definition: Total screen length "C" from the D139A design chart.
+    values: [6-8]
+    definition: >-
+      Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+      image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
   - code: FlowRate
     role: output
     values: ['11.65']
@@ -5737,10 +5960,6 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. Railing: cable railing
     per B11-47 on top of walls.
-  unread: >-
-    The design chart rows were paired letter-to-length-to-flow by monotonic order of the extracted text
-    (the text jumbles the length column); consistent with ~1.75 cfs per foot of screen but not checked
-    on the image.
 - code: d139b-gross-solids-removal-device-inclined-screen-type-d
   sheet: D139B
   also: [D139A, D139C, D139D, D139E, D139F1, D139F2, D139G1, D139G2, D118]
@@ -5770,8 +5989,10 @@
   - code: ScreenLength
     role: output
     unit: ft
-    values: [8--4]
-    definition: Total screen length "C" from the D139A design chart.
+    values: [8-4]
+    definition: >-
+      Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+      image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
   - code: FlowRate
     role: output
     values: ['14.57']
@@ -5791,10 +6012,6 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. Railing: cable railing
     per B11-47 on top of walls.
-  unread: >-
-    The design chart rows were paired letter-to-length-to-flow by monotonic order of the extracted text
-    (the text jumbles the length column); consistent with ~1.75 cfs per foot of screen but not checked
-    on the image.
 - code: d139b-gross-solids-removal-device-inclined-screen-type-e
   sheet: D139B
   also: [D139A, D139C, D139D, D139E, D139F1, D139F2, D139G1, D139G2, D118]
@@ -5824,8 +6041,10 @@
   - code: ScreenLength
     role: output
     unit: ft
-    values: [10--0]
-    definition: Total screen length "C" from the D139A design chart.
+    values: [10-0]
+    definition: >-
+      Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+      image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
   - code: FlowRate
     role: output
     values: ['17.48']
@@ -5845,10 +6064,6 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. Railing: cable railing
     per B11-47 on top of walls.
-  unread: >-
-    The design chart rows were paired letter-to-length-to-flow by monotonic order of the extracted text
-    (the text jumbles the length column); consistent with ~1.75 cfs per foot of screen but not checked
-    on the image.
 - code: d139b-gross-solids-removal-device-inclined-screen-type-f
   sheet: D139B
   also: [D139A, D139C, D139D, D139E, D139F1, D139F2, D139G1, D139G2, D118]
@@ -5878,8 +6093,10 @@
   - code: ScreenLength
     role: output
     unit: ft
-    values: [11--8]
-    definition: Total screen length "C" from the D139A design chart.
+    values: [11-8]
+    definition: >-
+      Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+      image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
   - code: FlowRate
     role: output
     values: ['20.39']
@@ -5899,10 +6116,6 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. Railing: cable railing
     per B11-47 on top of walls.
-  unread: >-
-    The design chart rows were paired letter-to-length-to-flow by monotonic order of the extracted text
-    (the text jumbles the length column); consistent with ~1.75 cfs per foot of screen but not checked
-    on the image.
 - code: d140b-gross-solids-removal-device-linear-radial-type-lr-1
   sheet: D140B
   also: [D140A, D140C, D140D, D140E, D140F, D118]
@@ -5931,7 +6144,9 @@
     values: ['4', '6', '8']
     definition: >-
       Wall height "H", the number in parentheses of the designation (e.g. LR-1 (6'-0")); keys the D140C
-      wall reinforcing table and the pay item.
+      wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws "H" "4'-0"
+      Min, 8'-0" Max" and the wall table has columns 4'-0", 6'-0", 8'-0" for every type; the note under
+      Section A-A limits only the shear key, not the heights.
   - code: IntermediateScreenedPipeCount
     role: output
     unit: EA
@@ -5951,7 +6166,10 @@
     definition: Design flow rate, cfs.
   - code: WallReinforcement
     role: output
-    definition: '"a" to "d" bars by design "H" (D140C).'
+    definition: >-
+      "a" to "d" bars by design "H" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR
+      WALLS (4'-0" / 6'-0" / 8'-0"): a #4@18" / #5@12" / #5@8"; b #4@18" / #4@18" / #5@16"; c #5@14" /
+      #5@9" / #5@4"; d #5@14" / #5@14" / #5@12".
   notes: >-
     "Detail Drawings are applicable for velocities up to 20 fps." "No traffic load is allowed over GSRDs.
     As determined by the Engineer, barriers or MBGR shall be provided between GSRDs and traffic lanes."
@@ -5959,11 +6177,9 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. "Example of Linear Radial
     nomenclature is LR-1 (6'-0")". Screened pipe invert 3" min to 3'-4" max above floor; floor slopes
-    1% toward outlet.
-  unread: >-
-    D140C limits which heights apply to which types ("H=4'-0", NO SHEAR KEY REQUIRED FOR LR-1 THROUGH
-    6"; "H=6'-0" ... LR-1 THROUGH 2"); the per-type height limits were not resolved from the text, so
-    all three heights are listed for every type as the item list pays them.
+    1% toward outlet. D140C (read off the sheet image): "NO SHEAR KEY REQUIRED FOR LR-1 THROUGH 6 AND
+    LR(HV) 1-6 H=4'-0", LR-1 THROUGH 2 AND LR(HV) 1-2 H=6'-0""; for LR-1 that is no shear key at H=4'-0"
+    or 6'-0"; a shear key at 8'-0" (the shear key below the bottom slab is drawn dashed).
 - code: d140b-gross-solids-removal-device-linear-radial-type-lr-2
   sheet: D140B
   also: [D140A, D140C, D140D, D140E, D140F, D118]
@@ -5992,7 +6208,9 @@
     values: ['4', '6', '8']
     definition: >-
       Wall height "H", the number in parentheses of the designation (e.g. LR-1 (6'-0")); keys the D140C
-      wall reinforcing table and the pay item.
+      wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws "H" "4'-0"
+      Min, 8'-0" Max" and the wall table has columns 4'-0", 6'-0", 8'-0" for every type; the note under
+      Section A-A limits only the shear key, not the heights.
   - code: IntermediateScreenedPipeCount
     role: output
     unit: EA
@@ -6012,7 +6230,10 @@
     definition: Design flow rate, cfs.
   - code: WallReinforcement
     role: output
-    definition: '"a" to "d" bars by design "H" (D140C).'
+    definition: >-
+      "a" to "d" bars by design "H" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR
+      WALLS (4'-0" / 6'-0" / 8'-0"): a #4@18" / #5@12" / #5@8"; b #4@18" / #4@18" / #5@16"; c #5@14" /
+      #5@9" / #5@4"; d #5@14" / #5@14" / #5@12".
   notes: >-
     "Detail Drawings are applicable for velocities up to 20 fps." "No traffic load is allowed over GSRDs.
     As determined by the Engineer, barriers or MBGR shall be provided between GSRDs and traffic lanes."
@@ -6020,11 +6241,9 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. "Example of Linear Radial
     nomenclature is LR-1 (6'-0")". Screened pipe invert 3" min to 3'-4" max above floor; floor slopes
-    1% toward outlet.
-  unread: >-
-    D140C limits which heights apply to which types ("H=4'-0", NO SHEAR KEY REQUIRED FOR LR-1 THROUGH
-    6"; "H=6'-0" ... LR-1 THROUGH 2"); the per-type height limits were not resolved from the text, so
-    all three heights are listed for every type as the item list pays them.
+    1% toward outlet. D140C (read off the sheet image): "NO SHEAR KEY REQUIRED FOR LR-1 THROUGH 6 AND
+    LR(HV) 1-6 H=4'-0", LR-1 THROUGH 2 AND LR(HV) 1-2 H=6'-0""; for LR-2 that is no shear key at H=4'-0"
+    or 6'-0"; a shear key at 8'-0" (the shear key below the bottom slab is drawn dashed).
 - code: d140b-gross-solids-removal-device-linear-radial-type-lr-3
   sheet: D140B
   also: [D140A, D140C, D140D, D140E, D140F, D118]
@@ -6053,7 +6272,9 @@
     values: ['4', '6', '8']
     definition: >-
       Wall height "H", the number in parentheses of the designation (e.g. LR-1 (6'-0")); keys the D140C
-      wall reinforcing table and the pay item.
+      wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws "H" "4'-0"
+      Min, 8'-0" Max" and the wall table has columns 4'-0", 6'-0", 8'-0" for every type; the note under
+      Section A-A limits only the shear key, not the heights.
   - code: IntermediateScreenedPipeCount
     role: output
     unit: EA
@@ -6073,7 +6294,10 @@
     definition: Design flow rate, cfs.
   - code: WallReinforcement
     role: output
-    definition: '"a" to "d" bars by design "H" (D140C).'
+    definition: >-
+      "a" to "d" bars by design "H" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR
+      WALLS (4'-0" / 6'-0" / 8'-0"): a #4@18" / #5@12" / #5@8"; b #4@18" / #4@18" / #5@16"; c #5@14" /
+      #5@9" / #5@4"; d #5@14" / #5@14" / #5@12".
   notes: >-
     "Detail Drawings are applicable for velocities up to 20 fps." "No traffic load is allowed over GSRDs.
     As determined by the Engineer, barriers or MBGR shall be provided between GSRDs and traffic lanes."
@@ -6081,11 +6305,9 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. "Example of Linear Radial
     nomenclature is LR-1 (6'-0")". Screened pipe invert 3" min to 3'-4" max above floor; floor slopes
-    1% toward outlet.
-  unread: >-
-    D140C limits which heights apply to which types ("H=4'-0", NO SHEAR KEY REQUIRED FOR LR-1 THROUGH
-    6"; "H=6'-0" ... LR-1 THROUGH 2"); the per-type height limits were not resolved from the text, so
-    all three heights are listed for every type as the item list pays them.
+    1% toward outlet. D140C (read off the sheet image): "NO SHEAR KEY REQUIRED FOR LR-1 THROUGH 6 AND
+    LR(HV) 1-6 H=4'-0", LR-1 THROUGH 2 AND LR(HV) 1-2 H=6'-0""; for LR-3 that is no shear key at H=4'-0";
+    a shear key at 6'-0" and 8'-0" (the shear key below the bottom slab is drawn dashed).
 - code: d140b-gross-solids-removal-device-linear-radial-type-lr-4
   sheet: D140B
   also: [D140A, D140C, D140D, D140E, D140F, D118]
@@ -6114,7 +6336,9 @@
     values: ['4', '6', '8']
     definition: >-
       Wall height "H", the number in parentheses of the designation (e.g. LR-1 (6'-0")); keys the D140C
-      wall reinforcing table and the pay item.
+      wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws "H" "4'-0"
+      Min, 8'-0" Max" and the wall table has columns 4'-0", 6'-0", 8'-0" for every type; the note under
+      Section A-A limits only the shear key, not the heights.
   - code: IntermediateScreenedPipeCount
     role: output
     unit: EA
@@ -6134,7 +6358,10 @@
     definition: Design flow rate, cfs.
   - code: WallReinforcement
     role: output
-    definition: '"a" to "d" bars by design "H" (D140C).'
+    definition: >-
+      "a" to "d" bars by design "H" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR
+      WALLS (4'-0" / 6'-0" / 8'-0"): a #4@18" / #5@12" / #5@8"; b #4@18" / #4@18" / #5@16"; c #5@14" /
+      #5@9" / #5@4"; d #5@14" / #5@14" / #5@12".
   notes: >-
     "Detail Drawings are applicable for velocities up to 20 fps." "No traffic load is allowed over GSRDs.
     As determined by the Engineer, barriers or MBGR shall be provided between GSRDs and traffic lanes."
@@ -6142,11 +6369,9 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. "Example of Linear Radial
     nomenclature is LR-1 (6'-0")". Screened pipe invert 3" min to 3'-4" max above floor; floor slopes
-    1% toward outlet.
-  unread: >-
-    D140C limits which heights apply to which types ("H=4'-0", NO SHEAR KEY REQUIRED FOR LR-1 THROUGH
-    6"; "H=6'-0" ... LR-1 THROUGH 2"); the per-type height limits were not resolved from the text, so
-    all three heights are listed for every type as the item list pays them.
+    1% toward outlet. D140C (read off the sheet image): "NO SHEAR KEY REQUIRED FOR LR-1 THROUGH 6 AND
+    LR(HV) 1-6 H=4'-0", LR-1 THROUGH 2 AND LR(HV) 1-2 H=6'-0""; for LR-4 that is no shear key at H=4'-0";
+    a shear key at 6'-0" and 8'-0" (the shear key below the bottom slab is drawn dashed).
 - code: d140b-gross-solids-removal-device-linear-radial-type-lr-5
   sheet: D140B
   also: [D140A, D140C, D140D, D140E, D140F, D118]
@@ -6175,7 +6400,9 @@
     values: ['4', '6', '8']
     definition: >-
       Wall height "H", the number in parentheses of the designation (e.g. LR-1 (6'-0")); keys the D140C
-      wall reinforcing table and the pay item.
+      wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws "H" "4'-0"
+      Min, 8'-0" Max" and the wall table has columns 4'-0", 6'-0", 8'-0" for every type; the note under
+      Section A-A limits only the shear key, not the heights.
   - code: IntermediateScreenedPipeCount
     role: output
     unit: EA
@@ -6195,7 +6422,10 @@
     definition: Design flow rate, cfs.
   - code: WallReinforcement
     role: output
-    definition: '"a" to "d" bars by design "H" (D140C).'
+    definition: >-
+      "a" to "d" bars by design "H" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR
+      WALLS (4'-0" / 6'-0" / 8'-0"): a #4@18" / #5@12" / #5@8"; b #4@18" / #4@18" / #5@16"; c #5@14" /
+      #5@9" / #5@4"; d #5@14" / #5@14" / #5@12".
   notes: >-
     "Detail Drawings are applicable for velocities up to 20 fps." "No traffic load is allowed over GSRDs.
     As determined by the Engineer, barriers or MBGR shall be provided between GSRDs and traffic lanes."
@@ -6203,11 +6433,9 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. "Example of Linear Radial
     nomenclature is LR-1 (6'-0")". Screened pipe invert 3" min to 3'-4" max above floor; floor slopes
-    1% toward outlet.
-  unread: >-
-    D140C limits which heights apply to which types ("H=4'-0", NO SHEAR KEY REQUIRED FOR LR-1 THROUGH
-    6"; "H=6'-0" ... LR-1 THROUGH 2"); the per-type height limits were not resolved from the text, so
-    all three heights are listed for every type as the item list pays them.
+    1% toward outlet. D140C (read off the sheet image): "NO SHEAR KEY REQUIRED FOR LR-1 THROUGH 6 AND
+    LR(HV) 1-6 H=4'-0", LR-1 THROUGH 2 AND LR(HV) 1-2 H=6'-0""; for LR-5 that is no shear key at H=4'-0";
+    a shear key at 6'-0" and 8'-0" (the shear key below the bottom slab is drawn dashed).
 - code: d140b-gross-solids-removal-device-linear-radial-type-lr-6
   sheet: D140B
   also: [D140A, D140C, D140D, D140E, D140F, D118]
@@ -6236,7 +6464,9 @@
     values: ['4', '6', '8']
     definition: >-
       Wall height "H", the number in parentheses of the designation (e.g. LR-1 (6'-0")); keys the D140C
-      wall reinforcing table and the pay item.
+      wall reinforcing table and the pay item. Read off the D140C image: Section A-A draws "H" "4'-0"
+      Min, 8'-0" Max" and the wall table has columns 4'-0", 6'-0", 8'-0" for every type; the note under
+      Section A-A limits only the shear key, not the heights.
   - code: IntermediateScreenedPipeCount
     role: output
     unit: EA
@@ -6256,7 +6486,10 @@
     definition: Design flow rate, cfs.
   - code: WallReinforcement
     role: output
-    definition: '"a" to "d" bars by design "H" (D140C).'
+    definition: >-
+      "a" to "d" bars by design "H" (D140C), read off the sheet image, REINFORCING STEEL AND DATA FOR
+      WALLS (4'-0" / 6'-0" / 8'-0"): a #4@18" / #5@12" / #5@8"; b #4@18" / #4@18" / #5@16"; c #5@14" /
+      #5@9" / #5@4"; d #5@14" / #5@14" / #5@12".
   notes: >-
     "Detail Drawings are applicable for velocities up to 20 fps." "No traffic load is allowed over GSRDs.
     As determined by the Engineer, barriers or MBGR shall be provided between GSRDs and traffic lanes."
@@ -6264,11 +6497,9 @@
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
     in a corrosive environment, severe abrasive flow or freeze-thaw locations. "Example of Linear Radial
     nomenclature is LR-1 (6'-0")". Screened pipe invert 3" min to 3'-4" max above floor; floor slopes
-    1% toward outlet.
-  unread: >-
-    D140C limits which heights apply to which types ("H=4'-0", NO SHEAR KEY REQUIRED FOR LR-1 THROUGH
-    6"; "H=6'-0" ... LR-1 THROUGH 2"); the per-type height limits were not resolved from the text, so
-    all three heights are listed for every type as the item list pays them.
+    1% toward outlet. D140C (read off the sheet image): "NO SHEAR KEY REQUIRED FOR LR-1 THROUGH 6 AND
+    LR(HV) 1-6 H=4'-0", LR-1 THROUGH 2 AND LR(HV) 1-2 H=6'-0""; for LR-6 that is no shear key at H=4'-0";
+    a shear key at 6'-0" and 8'-0" (the shear key below the bottom slab is drawn dashed).
 - code: d140g-gross-solids-removal-device-linear-radial-high-velocity
   sheet: D140G
   also: [D140A, D140C, D140E, D140F, D140H, D118]
@@ -6318,23 +6549,32 @@
   - code: InsideLength
     role: output
     unit: ft
-    definition: High velocity inside length "L_HV" (14'-3 1/2" to 39'-3 1/2").
+    definition: >-
+      High velocity inside length "L_HV", read off the D140A LINEAR RADIAL DESIGN CHART image, column
+      "HIGH VELOCITY INSIDE LENGTH "L_HV" *": LR-1 14'-3 3/4", LR-2 19'-3 3/4", LR-3 24'-3 3/4", LR-4
+      29'-3 3/4", LR-5 34'-3 3/4", LR-6 39'-3 3/4" (the standard "L" column is 11'-11" to 36'-11"). D140A
+      Note 3: "L_HV" is shown on Standard Plan D140G, plan view.
   - code: ScreenedPipeLength
     role: output
     unit: ft
-    definition: Total screened pipe length "T_S".
+    definition: >-
+      Total screened pipe length "T_S" (D140A chart, read off the image): LR-1 5'-6", LR-2 10'-6", LR-3
+      15'-6", LR-4 20'-6", LR-5 25'-6", LR-6 30'-6".
   - code: FlowRate
     role: output
-    definition: Design flow rate, cfs.
+    definition: >-
+      Design flow rate, cfs (D140A chart, read off the image): LR-1 3.54, LR-2 7.07, LR-3 10.96, LR-4
+      14.49, LR-5 18.38, LR-6 21.91.
   notes: >-
     "Detail Drawings are applicable for velocities up to 20 fps." "No traffic load is allowed over GSRDs.
     As determined by the Engineer, barriers or MBGR shall be provided between GSRDs and traffic lanes."
     Special design "required for ground water conditions above bottom of GSRD, surcharge loads exceeding
     HS20 truck load, design bearing pressures or sizes greater than those on this plan." Not to be used
-    in a corrosive environment, severe abrasive flow or freeze-thaw locations.
+    in a corrosive environment, severe abrasive flow or freeze-thaw locations. "* High velocity is achieved
+    when inlet Velocity exceeds 8.2 fps." D140C: no shear key for LR(HV) 1-6 at H=4'-0" and LR(HV) 1-2
+    at H=6'-0".
   unread: >-
     The item list has no separate high velocity items; the LR-1 to LR-6 items are listed as the likely
-    pay items. D140A prints the nomenclature example "LR(HV)-3 (3'-0")", a 3'-0" height that is not among
-    the 4'/6'/8' heights of D140C; not resolved. Which of the two inside-length columns is "L" and which
-    "L_HV" was read by position (11'-11" series as "L", 14'-3 1/2" series as "L_HV", the high velocity
-    vault being longer by its sloped begin section) and is not certain.
+    pay items (an items question). D140A Note 2 prints the nomenclature example "LR(HV)-3 (3'-0")" (confirmed
+    on the image), a 3'-0" height that is not among the 4'/6'/8' heights of D140C; the sheet does not
+    say whether this is a misprint, so it is left as printed.
