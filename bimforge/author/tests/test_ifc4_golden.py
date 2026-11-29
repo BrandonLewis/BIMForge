@@ -22,6 +22,10 @@ checking the diff is ifcopenshell's and not ours.
 Both digests leave out the model's identity set (BIMForge_Model, M.6): it
 carries the bimforge version, so it changes with every release, and it is
 written last, so the file without it is the file as it was before M.6.
+
+The digests were re-recorded for M.17 (0.1.135): every quantified element
+gains its standard set and BIMForge_BaseQuantities, written after the
+GlobalId sweep, keyed; nothing written before them changed.
 """
 from __future__ import annotations
 
@@ -43,13 +47,13 @@ RECORDED_WITH = "0.9.0.post1"
 
 GOLDEN = {
     "ifc4_single":
-        "1b15ff80703e6024e92f6feb7c40adb09b3939951fe678c7f6cbbaece6fd085a",
+        "d64517b5ac5734b84872488b229f2c8fe6dc0292f52fd7491441eaa9a74cdec7",
     "ifc4_combined":
-        "61f67fca8ac10120df13c8bcef1da307db10b5d1ca8bfce9f418e8f2172bb478",
+        "f5b33c4df2c1460c8359685f9d5b081026f63c025f28b4bbce35124c975def9d",
     "ifc4x3_no_facility":
-        "cb73cbaa329e6094eef9634bffb2be9ded01645b1bb64ccc340ce1acab7bfe9b",
+        "8a3b441e10be7b157b3dd553d81ab4aa3c2cd9dcab9aea6097b873f5766ef209",
     "ifc4_federated":
-        "84c4e1c0c96e9b79c0d7b7fcd3b42147e573a039fd0d0f874c406b62844da793",
+        "24c3b6e9c4e350fe733e824180f572ae92fc7a5f87bbc6c57fa70648a8665ae7",
 }
 
 
