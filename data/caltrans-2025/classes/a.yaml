@@ -1243,7 +1243,7 @@
     definition: Length of the surcharge from the abutment.
   notes: '"Surcharge slopes to be as steep as stability of material permits."'
   unread: >-
-    No standard item names the surcharge; it is not paid by a separate item in items.txt, and the sheet
+    No standard item names the surcharge; it is not paid by a separate item in the 2026-04-20 item code list, and the sheet
     names none.
 - code: a62c-structure-excavation-bridge
   sheet: A62C

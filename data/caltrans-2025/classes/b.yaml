@@ -651,7 +651,7 @@
     definition: d bars as tabulated (size @ spacing).
   notes: >-
     No collision load (no Ext II). T and batter reach far beyond Case 1 at large H (T to 3'-7" at H 36
-    per the lead's reading). Bundle d bars for H > 26'. Extend c bars to end of toe for H = 4' to 8'.
+    per the first reading). Bundle d bars for H > 26'. Extend c bars to end of toe for H = 4' to 8'.
     "Design H may be exceeded by 6" before going to the next size. Special footing design is required
     where foundation material is incapable of supporting bearing stress listed in the table." Design:
     AASHTO LRFD 8th Ed. with California Amendments; soil backfill phi = 34 deg, 120 pcf; base friction
@@ -1902,7 +1902,7 @@
   ifc_reason: >-
     IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
     bridges an expansion joint.
-  pset: null
+  pset: Pset_ElementComponentCommon
   spec_sections: [51]
   pay_items:
     '519080': JOINT SEAL (LF)
@@ -1945,7 +1945,7 @@
   ifc_reason: >-
     IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
     bridges an expansion joint.
-  pset: null
+  pset: Pset_ElementComponentCommon
   spec_sections: [51]
   pay_items:
     '519102': JOINT SEAL (TYPE AL) (LF)
@@ -1961,7 +1961,7 @@
   ifc_reason: >-
     IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
     bridges an expansion joint.
-  pset: null
+  pset: Pset_ElementComponentCommon
   spec_sections: [51]
   pay_items:
     '519080': JOINT SEAL (LF)
@@ -1999,7 +1999,7 @@
     e.g. MR 2", all except CIP/PS: 1 1/2" / 1 1/4" / 3/4".
 - code: b7-6-deck-drain-type-d-1
   sheet: B7-6
-  also: [B7-5, B7-8]
+  also: [B7-8]
   name: Deck drain Type D-1
   definition: >-
     A bridge deck drain assembly (frame, grate, lock bar and 0.135" sheet metal pan) set in the deck bay,
@@ -2023,7 +2023,7 @@
     Drain pipe slope 2% Min.
 - code: b7-6-deck-drain-type-d-2
   sheet: B7-6
-  also: [B7-5, B7-8]
+  also: [B7-8]
   name: Deck drain Type D-2
   definition: A bridge deck drain assembly as D-1, set in the deck overhang.
   ifc: [IfcWasteTerminal, IfcWasteTerminalGULLYSUMP]
@@ -2219,7 +2219,7 @@
     (B9-5).
   unread: >-
     Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
-    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item).
 - code: b9-2-structure-approach-type-r-30
   sheet: B9-2
   also: [B9-5]
@@ -2279,7 +2279,7 @@
     (B9-5).
   unread: >-
     Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
-    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item).
 - code: b9-3-structure-approach-type-r-10
   sheet: B9-3
   also: [B9-5]
@@ -2337,7 +2337,7 @@
     to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83 ft (10 ft slab) (B9-5).
   unread: >-
     Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
-    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item).
 - code: b9-4-structure-approach-type-eq-10
   sheet: B9-4
   also: [B9-5]
@@ -2394,7 +2394,7 @@
     ft (10 ft slab) (B9-5).
   unread: >-
     Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
-    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item).
 - code: b11-7-chain-link-railing
   sheet: B11-7
   name: Chain link railing
@@ -3147,8 +3147,7 @@
     12'-2" TO 16'-9" 6.0, 10.0, 12.0, 17.0, 20.0, 22.0; spans 17'-3" TO 20'-4" 4.9, 8.1, 9.7, 13.7, 16.2,
     17.8.
   unread: >-
-    items.txt has no pay item for a structural steel plate vehicular undercrossing; pay_items left empty
-    (not an image question).
+    The 2026-04-20 item code list has no pay item for a structural steel plate vehicular undercrossing; pay_items left empty.
 - code: b14-3-communication-and-sprinkler-control-conduit
   sheet: B14-3
   name: Communication and sprinkler control conduit (bridge)
@@ -3188,8 +3187,8 @@
     2 1/2" OR LESS / 3" / 3 1/2": ROD 3/8" / 1/2" / 5/8" dia; STRAP 0.090" x 1" / 0.090" x 1" / 0.105"
     x 1 1/2"; SUPPORT SPACING 10'-0" / 10'-0" / 10'-0".
   unread: >-
-    No item in items.txt names communication or sprinkler control conduit on a bridge; pay_items left
-    empty (not an image question).
+    No item in the 2026-04-20 item code list names communication or sprinkler control conduit on a bridge; pay_items left
+    empty.
 - code: b14-4-water-supply-line-bridge
   sheet: B14-4
   also: [B14-5]
@@ -3217,7 +3216,7 @@
     unit: in
     values: ['2', 2 1/2, '3']
     definition: >-
-      Nominal pipe size; the sheet covers pipe sizes less than 4". Values are the sizes items.txt pays
+      Nominal pipe size; the sheet covers pipe sizes less than 4". Values are the sizes the 2026-04-20 item code list pays
       on a bridge.
   - code: InstallationType
     role: parameter
@@ -3230,8 +3229,8 @@
     plans." "Openings through diaphragm and bent caps shall be 6" diameter". "Extend pipe 5'-0"+ beyond
     the edge of shoulder". "These details are not designed for seismic and wind loads."
   unread: >-
-    The sheet allows any size below 4"; items.txt has bridge supply line items only for 2", 2 1/2" and
-    3" (and 4" and up, outside the sheet). An item-list question, not settled by the image.
+    The sheet allows any size below 4"; the 2026-04-20 item code list has bridge supply line items only for 2", 2 1/2" and
+    3" (and 4" and up, outside the sheet).
 - code: b15-1-sound-wall-masonry-block-on-footing
   sheet: B15-1
   also: [B15-2, B15-9]
@@ -3424,7 +3423,7 @@
     IfcFooting carries the wall to the piles; PILE_CAP is the footing that caps a row of piles.
   pset: Pset_FootingCommon
   part_of: b15-3-sound-wall-masonry-block-on-pile-cap
-  spec_sections: [51, 52]
+  spec_sections: [19, 51, 52]
   pay_items:
     '510061': STRUCTURAL CONCRETE, SOUND WALL (CY)
     '520105': BAR REINFORCING STEEL (SOUND WALL) (LB)
@@ -3674,12 +3673,11 @@
     values: [3-0]
     definition: Height of the barrier above bridge deck or FG.
   notes: >-
-    One class with a Variant parameter: the sheet draws 836S and 836SV together and items.txt has no separate
+    One class with a Variant parameter: the sheet draws 836S and 836SV together and the 2026-04-20 item code list has no separate
     item for either. "Slope ground at traffic side of barrier to drain. Maximum slope +/-10%." "Barrier
     shall not be used to retain earth" (Case 1).
   unread: >-
-    items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty (not an image
-    question).
+    The 2026-04-20 item code list has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
 - code: b15-10-sound-wall-access-gate-on-footing-or-pile-cap
   sheet: B15-10
   also: [B15-11, B15-14]
@@ -3827,5 +3825,4 @@
     definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
   notes: One class with a Variant parameter, as on B15-6.
   unread: >-
-    items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty (not an image
-    question).
+    The 2026-04-20 item code list has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
