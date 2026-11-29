@@ -12,9 +12,11 @@
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
 # impossible or silently lost, said at its rule). spec-check is not the
-# whole of the build's checks. Not repeated here, met only on building:
-# the alignment itself (its pob and run, and a pob checked against the
-# project's survey, check_pob_survey) and a station on it; and the
+# whole of the build's checks. The alignment's shape is held (a ref, or
+# a run with a pob or an anchor). Not repeated here, met only on building:
+# the run's contents (the alignment module's), a {ref} with no
+# project.alignments to resolve it, a station on the line, a pob checked
+# against the project's survey (check_pob_survey); and the
 # pre-emit gate's checks, among them the family's own: a row's length_ft
 # must equal the length its type key encodes (_check_length_vs_type_key,
 # a key compared with a value, which a schema cannot say) and the slab
@@ -35,7 +37,7 @@ params:
     tables_file: {$ref: "#/$defs/tables_file"}
     tables: {type: object, description: "inline tables, the row format below"}
     alignment:
-      $ref: "#/$defs/line"
+      $ref: "#/$defs/alignment"
       description: "the roadway alignment the slabs are placed on (pob,
         run, name)"
     slabs:
@@ -65,10 +67,12 @@ params:
                      description: "skew of the abutment, deg: shears both
                        transverse edges"}
           # _slab_corners: str(approach).lower() in (ahead, back), not
-          # stripped; letter classes, since ECMA-262 regex has no (?i)
+          # stripped; letter classes, since ECMA-262 regex has no (?i); the
+          # end is (?![\s\S]), not $, which in Python also matches before a
+          # trailing newline ("ahead\n", which the build refuses)
           approach:
             type: string
-            pattern: '^([Aa][Hh][Ee][Aa][Dd]|[Bb][Aa][Cc][Kk])$'
+            pattern: '^([Aa][Hh][Ee][Aa][Dd]|[Bb][Aa][Cc][Kk])(?![\s\S])'
             default: ahead
             description: "ahead or back: which way the slab runs off the
               seat; any case"
@@ -94,10 +98,12 @@ tables:
   type: object
   # approach_slab_section.length_from_type_key: a key ends in
   # _<length_ft>, whole feet; a slab_type is a string, so a number key
-  # could never be picked
+  # could never be picked. Its search is r"_(\d+)$", whose Python $ also
+  # matches before one trailing newline: \n? then (?![\s\S]) says the
+  # same in any regex dialect
   propertyNames:
     type: string
-    pattern: '_[0-9]+$'
+    pattern: '_[0-9]+\n?(?![\s\S])'
   additionalProperties:
     type: object
     required: [length_ft, thickness_ft, bars]

@@ -76,10 +76,28 @@ SHARED_DEFS = {
                  "usage_type": {"type": "string"},
                  "family_class": {"type": "string"},
                  "parent": {"$ref": "#/$defs/spatial_part"}}}]},
-    "line": {
+    # placement.resolve_refs replaces exactly {ref: NAME}; an inline line
+    # is alignment._resolve_pob's: a run and a pob, or an anchor with
+    # run_start_station. Open beyond those keys: the run's contents are the
+    # alignment module's
+    "alignment": {
         "type": "object",
-        "description": "an alignment or profile: inline, or {ref: NAME} "
-                       "into project.alignments (bimforge.author.alignment)"},
+        "description": "an alignment: {ref: NAME} into project.alignments, "
+                       "or inline {run, pob} or {run, anchor, "
+                       "run_start_station} (bimforge.author.alignment)",
+        "anyOf": [
+            {"required": ["ref"], "maxProperties": 1},
+            {"required": ["run"],
+             "anyOf": [{"required": ["pob"]},
+                       {"required": ["anchor", "run_start_station"]}]}]},
+    # resolve_refs replaces exactly {ref: NAME} by {curves: [...]}, the
+    # shape Profile reads (bridge_standard, road_corridor)
+    "profile": {
+        "type": "object",
+        "description": "a vertical profile: {ref: NAME} into "
+                       "project.alignments, or inline {curves: [...]}",
+        "anyOf": [{"required": ["ref"], "maxProperties": 1},
+                  {"required": ["curves"]}]},
 }
 
 
@@ -852,7 +870,9 @@ def _selectors_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
     out = []
     for sel in sels:
         out += _check_selector(sel, raw, tables, label)
-    return out
+    # several selectors may meet one fault (a missing table they all start
+    # at): say it once
+    return list(dict.fromkeys(out))
 
 
 _TOKEN = re.compile(r"\[\d+\]|[^.\[\]]+")

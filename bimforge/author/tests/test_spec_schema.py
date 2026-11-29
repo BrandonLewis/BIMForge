@@ -571,6 +571,9 @@ def test_round_up_on_a_field_names_a_row_without_it():
         ("params.tables.by_l.16.1", "row 1 of by_l.16 has no h_max (T)"),
         ("params.tables.by_l.16.2.h_max",
          "key 'x' does not read as number (T)")]
+
+
+def test_round_up_on_a_field_meeting_a_mapping_is_not_a_list_of_rows():
     probs = _check(_BEAM, {"L": 14, "H": 8}, {"by_l": {16: {"h_max": 12}}})
     assert probs == [("params.tables.by_l.16",
                       "by_l.16 is not a list of rows (T)")]
@@ -583,6 +586,59 @@ def test_a_field_is_one_key_for_one_param():
     with pytest.raises(ValueError, match="field"):
         ss.check_selectors_defined([{"each": "", "steps": [
             {"round_up": ["S", "H"], "keys": "size", "field": "k"}]}])
+
+
+CONFORMANCE = (Path(__file__).resolve().parents[2] / "bim" / "tests"
+               / "conformance_specs")
+
+
+def _approach_slab_spec(tmp_path, alignment):
+    for f in ("approach-slab.spec.yaml", "approach-slab.paycodes.yaml"):
+        shutil.copy(CONFORMANCE / f, tmp_path)
+    path = tmp_path / "approach-slab.spec.yaml"
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    if alignment is not None:
+        doc["params"]["alignment"] = alignment(doc["params"]["alignment"])
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+def _without(*keys):
+    return lambda a: {k: v for k, v in a.items() if k not in keys}
+
+
+@pytest.mark.parametrize("alignment", [
+    _without("run"), _without("pob"), lambda a: {},
+    lambda a: {"ref": "P", "run": a["run"]},
+    lambda a: {**_without("pob")(a), "anchor": a["pob"]},
+], ids=["no run", "no pob", "empty", "ref with more", "anchor alone"])
+def test_an_alignment_needs_a_ref_or_a_run_with_its_start(tmp_path,
+                                                          alignment):
+    probs = ss.check_spec(_approach_slab_spec(tmp_path, alignment))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("schema", "params.alignment")]
+
+
+@pytest.mark.parametrize("alignment", [
+    None, lambda a: {"ref": "P"},
+    lambda a: {**_without("pob")(a), "anchor": a["pob"],
+               "run_start_station": 0.0},
+], ids=["pob", "ref", "anchor"])
+def test_an_alignment_by_ref_pob_or_anchor_passes(tmp_path, alignment):
+    assert ss.check_spec(_approach_slab_spec(tmp_path, alignment)) == []
+
+
+def test_a_fault_several_selectors_meet_is_said_once(tmp_path):
+    for f in ("caltrans-culvert-wingwall.spec.yaml",
+              "caltrans-culvert-wingwall.paycodes.yaml"):
+        shutil.copy(EXAMPLES / f, tmp_path)
+    path = tmp_path / "caltrans-culvert-wingwall.spec.yaml"
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["params"].pop("tables_file")     # stepped and warped need steel
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    probs = ss.check_spec(path)
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables.steel")]
 
 
 def test_a_tables_file_that_is_missing_is_a_tables_problem(tmp_path):

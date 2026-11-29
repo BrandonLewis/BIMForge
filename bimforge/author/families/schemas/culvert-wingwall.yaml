@@ -135,7 +135,9 @@ params:
             type: string
             pattern: '^\s*[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*$'
             description: "a warped wall's element slope, run:rise (1.5:1)"
-          # read only when truthy: {} and null are skipped, as the build does
+          # a warped wall's D86 stiffening beam on top, and its toe cutoff
+          # under the footing, ft: read only when truthy ({} and null are
+          # skipped, as the build does)
           stiffening_beam: &member
             type: [object, "null"]
             additionalProperties: false
@@ -144,13 +146,11 @@ params:
             properties:
               w_ft: {type: number, exclusiveMinimum: 0}
               d_ft: {type: number, exclusiveMinimum: 0}
-            description: "a warped wall's D86 stiffening beam on top, ft"
-          toe_cutoff:
-            <<: *member
-            description: "a warped wall's toe cutoff under the footing, ft"
+          toe_cutoff: *member
 # Every row of the merged tables is held to this format, not only the rows
 # a spec's wingwalls pick. Bar sizes are primitives.BAR_PROPS's, #3 to #11:
 # every callout reaches RebarBuilder, which indexes BAR_PROPS by size.
+# B3 rows a tables_file may carry (type_1_case_1, ...) are not read here.
 tables:
   type: object
   properties:
