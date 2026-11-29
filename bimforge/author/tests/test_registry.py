@@ -77,6 +77,35 @@ def test_check_only_writes_nothing(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
+def test_alignment_notes_once_per_alignment():
+    """An alignment swept under two profiles warns once; two alignments
+    whose notes read the same both warn."""
+    from types import SimpleNamespace
+
+    class Al:
+        def __init__(self):
+            self.calls = 0
+
+        def curve_length_notes(self):
+            self.calls += 1
+            return ["alignment ML: curve 1 is off"]
+
+    a, b = Al(), Al()
+    model = SimpleNamespace(elements=[], ctx=object(),
+                            alignments=[(a, "p1"), (a, "p2"), (b, "p1")])
+    assert registry.alignment_notes(model) == [
+        "alignment ML: curve 1 is off", "alignment ML: curve 1 is off"]
+    assert (a.calls, b.calls) == (1, 1)
+
+
+def test_build_prints_the_alignment_notes(tmp_path, capsys, monkeypatch):
+    spec = _stage_example(tmp_path)
+    monkeypatch.setattr(registry, "alignment_notes",
+                        lambda model: ["alignment ML: curve 1 is off"])
+    assert registry.build_from_spec(spec, check_only=True) == 0
+    assert "warning: alignment ML: curve 1 is off" in capsys.readouterr().err
+
+
 def test_build_happy_path_and_round_trip(tmp_path):
     pytest.importorskip("ifcopenshell")
     spec = _stage_example(tmp_path)

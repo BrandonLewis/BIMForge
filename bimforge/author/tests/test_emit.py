@@ -681,7 +681,7 @@ def test_emit_ifc_mesh_kind_terrain_reference_element(tmp_path):
     whose representation is the mesh's facets, verts scaled by the dict's
     units factor; reference geometry (classifications []) gets NO
     IfcElementQuantity and no classification association, and the
-    provenance dict on the mesh rides as Pset_BimforgeTerrain.
+    provenance dict on the mesh rides as BIMForge_Terrain.
 
     The fixture is an open surface, so it is an IfcTriangulatedFaceSet with
     Closed=False, not a brep: a closed shell's every edge is used by two
@@ -716,8 +716,8 @@ def test_emit_ifc_mesh_kind_terrain_reference_element(tmp_path):
                 if geo[0] in r.RelatedObjects]
     # provenance pset
     psets = ifcopenshell.util.element.get_psets(geo[0])
-    assert psets["Pset_BimforgeTerrain"]["Source"] == "USGS 3DEP DEM"
-    assert psets["Pset_BimforgeTerrain"]["SurveyGrade"] is False
+    assert psets["BIMForge_Terrain"]["Source"] == "USGS 3DEP DEM"
+    assert psets["BIMForge_Terrain"]["SurveyGrade"] is False
 
 
 def _tetra_with_a_sliver(gap_ft):
