@@ -19,6 +19,11 @@ returned file alone (nothing of an earlier carry is read):
   (a measurement check's IfcResourceApprovalRelationship from its approval
   to its objective, M.5), is copied too.
 
+A measurement check keyed to a quantity of the old generic sets
+(Qto_BaseQuantities, Qto_TakeoffBaseQuantities) is moved onto the set the
+rebuilt element states that quantity in, by
+bimforge/bim/contract/qto_moves.json (M.17), and the move is reported.
+
 Nothing is merged field by field. The report says, both ways, what no longer
 lines up: additions whose target is gone (dropped, or the whole relationship
 when nothing is left to relate), our tasks and elements no downstream task
@@ -46,6 +51,9 @@ class CarryReport:
     uncovered_tasks: list[dict] = field(default_factory=list)
     uncovered_elements: list[dict] = field(default_factory=list)
     modified: list[dict] = field(default_factory=list)
+    #: checks moved off the old generic quantity sets (M.17):
+    #: {global_id, class, name, from, to}
+    moved: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -210,6 +218,7 @@ def carry_forward(returned, rebuilt) -> CarryReport:
             report.vanished.append({**_label(rel), "missing": [
                 _label(e) for e in gone]})
     report.links = _resource_links(returned, copier)
+    _move_checks(rebuilt, report)
     for gid, ent in copier.missing.items():
         if not any(gid in [m["global_id"] for m in r["missing"]]
                    for r in report.vanished + report.dropped):
@@ -236,6 +245,134 @@ def _resource_links(returned, copier) -> int:
             copier.entity(rel)
             n += 1
     return n
+
+
+def _states(element, set_name: str, name: str) -> bool:
+    from bimforge.bim.ifc_takeoff import quantity_sets
+    return any(qto.Name == set_name
+               and any(q.Name == name for q in qto.Quantities or ())
+               for qto in quantity_sets(element))
+
+
+def _move_checks(rebuilt, report: CarryReport) -> None:
+    """Move each carried measurement check keyed to a quantity of an old
+    generic set onto where the rebuilt element states it (M.17), by the
+    shipped moves file and never by name: the old volume-equivalent Height
+    goes to BIMForge_BaseQuantities.Height, not to a standard set's Height,
+    which means something else. A check keyed to the class's standard set
+    that the rebuilt element no longer states there moves too
+    (_destination: a 0.1.134 dxf2bim slab's Length, a wall's GrossArea).
+    The approval's Identifier and the metrics' reference paths are
+    rewritten (and, when the name changes, the titles of the objective,
+    the approval and the relationships associating them, whose GlobalIds
+    stay). A rebuilt element that does not state the quantity there (a
+    rebuild of an older file) keeps the check as it was.
+
+    One check per thing: a check already on the destination wins, and of
+    checks moving to one destination (Qto_BaseQuantities.X,
+    Qto_TakeoffBaseQuantities.X, a standard set's X) the later approved
+    moves, Qto_BaseQuantities on a tie. A move not made is reported with
+    `skipped`; its check stays where it was: on an old set, still a check
+    of what the overlap release writes; on a standard set, lapsed, since
+    the rebuild no longer states it there. A move between sets compares
+    the carried value at its destination, so a name whose meaning differs
+    there (an area slab's Width, its thickness, rebuilt as a line slab,
+    whose Width is the ribbon's) reads as disagreeing, never as current."""
+    from bimforge.author.standard_qto import LEGACY_SET
+    from bimforge.bim.checks import LEVEL
+    links: dict[int, list] = {}
+    for link in rebuilt.by_type("IfcResourceApprovalRelationship"):
+        if link.RelatingApproval is not None:
+            links.setdefault(link.RelatingApproval.id(), []).append(link)
+    held: set[str] = set()                  # Identifiers checks are on now
+    wanted: dict[str, list] = {}            # destination -> its candidates
+    seen: set[int] = set()
+    for rel in rebuilt.by_type("IfcRelAssociatesApproval"):
+        a = rel.RelatingApproval
+        if a is None or a.Level != LEVEL:
+            continue
+        held.add(a.Identifier)
+        if not foreign(rel) or a.id() in seen:
+            continue
+        seen.add(a.id())
+        gid, _, rest = (a.Identifier or "").partition("/")
+        set_name, _, name = rest.partition("/")
+        if not name:
+            continue
+        try:
+            element = rebuilt.by_guid(gid)
+        except RuntimeError:
+            continue
+        dest = _destination(rebuilt.schema, element, set_name, name)
+        if dest is None:
+            continue
+        new_set, new_name = dest.split(".", 1)
+        if not _states(element, new_set, new_name):
+            continue
+        wanted.setdefault(f"{gid}/{new_set}/{new_name}", []).append(
+            (a, element, set_name, name, dest))
+    for ident, candidates in wanted.items():
+        candidates.sort(key=lambda c: (c[0].TimeOfApproval or "",
+                                       c[2] == LEGACY_SET), reverse=True)
+        for i, (a, element, set_name, name, dest) in enumerate(candidates):
+            entry = {"global_id": element.GlobalId, "class": element.is_a(),
+                     "name": getattr(element, "Name", None),
+                     "from": f"{set_name}.{name}", "to": dest}
+            if ident in held or i:
+                entry["skipped"] = "a check on the destination exists"
+            else:
+                _move(rebuilt, a, links.get(a.id(), ()), ident, set_name,
+                      name, *dest.split(".", 1))
+            report.moved.append(entry)
+
+
+def _destination(schema: str, element, set_name: str,
+                 name: str) -> str | None:
+    """Where a check on set_name.name goes (M.17), or None: an old generic
+    set's by the moves file; the class's standard set's, when the rebuilt
+    element no longer states the name there (dxf2bim's slab and wall sets
+    always had the standard name, and this release moves some of their
+    quantities), to where the moves file sends the old generic set's
+    same-named quantity if that is the standard set (a wall's GrossArea,
+    its footprint now) or BIMForge_BaseQuantities, else to
+    BIMForge_BaseQuantities under its own name."""
+    from bimforge.author.standard_qto import (BIMFORGE_SET, LEGACY_SET,
+                                              LEGACY_SETS, moved,
+                                              standard_set)
+    cls = element.is_a()
+    if set_name in LEGACY_SETS:
+        return moved(schema, cls, f"{set_name}.{name}")
+    if (set_name != standard_set(schema, cls)
+            or _states(element, set_name, name)):
+        return None
+    dest = moved(schema, cls, f"{LEGACY_SET}.{name}")
+    if dest is not None and dest.split(".", 1)[0] in (set_name, BIMFORGE_SET):
+        return dest
+    return f"{BIMFORGE_SET}.{name}"
+
+
+def _move(rebuilt, a, links, ident: str, set_name: str, name: str,
+          new_set: str, new_name: str) -> None:
+    """Re-key one check onto new_set.new_name, retitling its parts when
+    the name changes."""
+    a.Identifier = ident
+    titled = [a] + [r for r in rebuilt.get_inverse(a)
+                    if r.is_a("IfcRelAssociatesApproval")]
+    for link in links:
+        for obj in link.RelatedResourceObjects or ():
+            for m in getattr(obj, "BenchmarkValues", None) or ():
+                ref = m.ReferencePath
+                if (ref is not None and ref.InstanceName == set_name
+                        and ref.InnerReference is not None
+                        and ref.InnerReference.InstanceName == name):
+                    ref.InstanceName = new_set
+                    ref.InnerReference.InstanceName = new_name
+            titled += [obj] + [r for r in rebuilt.get_inverse(obj)
+                               if r.is_a("IfcRelAssociatesConstraint")]
+    if new_name != name:
+        for ent in titled:
+            if ent.Name == f"Check: {name}":
+                ent.Name = f"Check: {new_name}"
 
 
 def _modified(returned, rebuilt, report: CarryReport) -> None:

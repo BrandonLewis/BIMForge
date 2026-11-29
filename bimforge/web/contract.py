@@ -220,8 +220,8 @@ def _takeoff(model, tmap: dict | None, official: dict | None) -> dict:
 
 
 def _has_quantities(el) -> bool:
-    from bimforge.bim.ifc_takeoff import quantity_sets
-    return bool(quantity_sets(el))
+    from bimforge.bim.ifc_takeoff import takeoff_sets
+    return bool(takeoff_sets(el))
 
 
 def _schedule(model, name: str | None):

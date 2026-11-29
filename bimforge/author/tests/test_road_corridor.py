@@ -498,7 +498,8 @@ def test_the_ifc4_file_passes_the_schema_and_its_bodies_are_solid(tmp_path, mode
     # every product is a proxy here, so no class's standard set applies
     import ifcopenshell.util.element as E
     for prod in f.by_type("IfcBuildingElementProxy"):
-        assert set(E.get_psets(prod, qtos_only=True)) <= {"Qto_BaseQuantities"}, prod.Name
+        assert set(E.get_psets(prod, qtos_only=True)) <= {
+            "Qto_BaseQuantities", "BIMForge_BaseQuantities"}, prod.Name
     with quiet_stdout():
         assert _only_point_contacts(
             _ifc_solid_body_check(model, str(out / "rc.ifc"))) == []

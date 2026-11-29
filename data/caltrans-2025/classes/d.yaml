@@ -5275,7 +5275,7 @@
     GUTTER is "a continuous open-channel segment of pipe"; the drain collects surface water along its
     whole length through a continuous slot or grate.
   pset: Pset_PipeSegmentTypeCommon
-  spec_sections: [66]
+  spec_sections: [61, 66]
   pay_items:
     '665711': 12" SLOTTED CORRUGATED STEEL PIPE (.064" THICK) (LF)
     '665712': 12" SLOTTED CORRUGATED STEEL PIPE (.079" THICK) (LF)
@@ -5316,7 +5316,7 @@
     GUTTER is "a continuous open-channel segment of pipe"; the drain collects surface water along its
     whole length through a continuous slot or grate.
   pset: Pset_PipeSegmentTypeCommon
-  spec_sections: [64]
+  spec_sections: [61, 64]
   pay_items:
     '610200': 12" ALTERNATIVE SLOTTED PIPE (LF)
     '610201': 18" ALTERNATIVE SLOTTED PIPE (LF)
