@@ -25,7 +25,7 @@ A class source entry:
       ifc_reason: ...                 # why, from the IFC4X3 definition (not written out)
       pset: Pset_WallCommon           # where the IFC Reference goes; null if none
       parent: b3-retaining-wall       # a grouping class
-      part_of: null                   # the whole, for a part
+      part_of: null                   # the whole (or a list of them), for a part
       spec_sections: [51, 52]
       pay_items: {'510060': STRUCTURAL CONCRETE, RETAINING WALL}
       properties:
@@ -120,7 +120,6 @@ def build() -> dict:
 
     out_classes, used = [], set()
     for c in classes:
-        sheet = sheets[c["sheet"]]                       # KeyError: not in the inventory
         refs = [c["sheet"]] + list(c.get("also", []))
         for r in refs:
             assert r in sheets, f"{c['code']}: {r} is not in the inventory"
@@ -136,6 +135,14 @@ def build() -> dict:
         for p in c.get("properties", []):
             code, role = p["code"], p["role"]
             assert code in props, f"{c['code']}: property {code} is not in properties.yaml"
+            units = props[code].get("units", [])
+            if p.get("unit") and p["unit"] not in units:
+                raise ValueError(f"{c['code']}: {code} is printed in {p['unit']!r}, "
+                                 f"not one of its units {units}")
+            values = [str(v) for v in p.get("values") or []]
+            if len(set(values)) != len(values):
+                repeated = sorted({v for v in values if values.count(v) > 1})
+                raise ValueError(f"{c['code']}: {code} repeats the values {repeated}")
             used.add(code)
             description = ROLES[role]
             if p.get("definition"):                     # the sheet's own reading
@@ -144,8 +151,8 @@ def build() -> dict:
                 description += f" The sheet prints it in {p['unit']}."
             cp = {"Code": code, "PropertyCode": code, "PropertySet": PSETS[role],
                   "IsRequired": role != "output", "Description": description}
-            if p.get("values"):
-                cp["AllowedValues"] = [{"Code": str(v), "Value": str(v)} for v in p["values"]]
+            if values:
+                cp["AllowedValues"] = [{"Code": v, "Value": v} for v in values]
             cps.append(cp)
         cps.append({"Code": "SpecificationSection", "PropertyCode": "SpecificationSection",
                     "PropertySet": SPECIFICATION, "IsRequired": False,
@@ -167,9 +174,10 @@ def build() -> dict:
         if c.get("parent"):
             entry["ParentClassCode"] = c["parent"]
         entry["ClassProperties"] = cps
-        if c.get("part_of"):
+        if c.get("part_of"):                            # one whole, or a list
+            wholes = c["part_of"] if isinstance(c["part_of"], list) else [c["part_of"]]
             entry["ClassRelations"] = [{"RelationType": "IsPartOf",
-                                        "RelatedClassUri": class_uri(c["part_of"])}]
+                                        "RelatedClassUri": class_uri(w)} for w in wholes]
         out_classes.append(entry)
 
     properties = [{"Code": k, **v} for k, v in FIXED.items()]
@@ -178,7 +186,12 @@ def build() -> dict:
         prop = {"Code": code, "Name": p.get("name", code), "DataType": p["datatype"],
                 "Definition": " ".join(p["definition"].split())}
         if p.get("units"):
-            prop["Units"] = p["units"]
+            if p["datatype"] == "String":
+                # bSDD gives Units to numbers; a String holds the sheet's
+                # printed text (4'-0"), so its unit goes in the definition
+                prop["Definition"] += f" Printed in {' or '.join(p['units'])}."
+            else:
+                prop["Units"] = p["units"]
         properties.append(prop)
     return {
         "ModelVersion": "2.0", "OrganizationCode": ORGANIZATION, "DictionaryCode": CODE,
@@ -234,7 +247,7 @@ def build_items(types: dict) -> dict:
                         "PropertySet": PAY_ITEM, "PredefinedValue": i["payment_clause"],
                         "IsRequired": False})
         cps += [{"Code": "FinalPayItem", "PropertyCode": "FinalPayItem",
-                 "PropertySet": PAY_ITEM, "PredefinedValue": "TRUE" if i.get("final") else "FALSE",
+                 "PropertySet": PAY_ITEM, "PredefinedValue": "true" if i.get("final") else "false",
                  "IsRequired": True},
                 {"Code": "MeasurementRule", "PropertyCode": "MeasurementRule",
                  "PropertySet": PAY_ITEM, "PredefinedValue": rule, "IsRequired": True}]
@@ -264,8 +277,8 @@ def build_items(types: dict) -> dict:
 
 
 def render(doc: dict) -> str:
-    """The file's text, CRLF as the families dictionary is."""
-    return (json.dumps(doc, indent=2, ensure_ascii=False) + "\n").replace("\n", "\r\n")
+    """The file's text, LF as git stores it (.gitattributes keeps it LF)."""
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -276,8 +289,12 @@ def main(argv: list[str] | None = None) -> int:
     types = build()
     outputs = {OUT: render(types), ITEMS_OUT: render(build_items(types))}
     if args.check:
-        stale = [path for path, text in outputs.items()
-                 if (path.read_bytes().decode("utf-8") if path.exists() else "") != text]
+        # newlines normalised: a checkout made before .gitattributes, or
+        # with autocrlf, may hold CRLF, and that is not staleness
+        def current(path):
+            return path.read_text(encoding="utf-8").replace("\r\n", "\n") \
+                if path.exists() else ""
+        stale = [path for path, text in outputs.items() if current(path) != text]
         for path in stale:
             print(f"{path.relative_to(ROOT)} is stale: run "
                   "python scripts/build_caltrans_dictionary.py", file=sys.stderr)

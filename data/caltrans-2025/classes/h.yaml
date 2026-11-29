@@ -453,7 +453,7 @@
     unit: ft
     values: [1'-2" x 1'-2"]
     definition: Plan size of the PCC protector.
-  notes: No item in items.txt pays for a sprinkler protector on its own.
+  notes: No item in the 2026-04-20 item code list pays for a sprinkler protector on its own.
 - code: h5-sprinkler-protector-type-ii
   sheet: H5
   name: Sprinkler protector Type II
@@ -473,7 +473,7 @@
     unit: ft
     values: [1'-8" x 1'-8"]
     definition: Plan size of the PCC protector.
-  notes: No item in items.txt pays for a sprinkler protector on its own.
+  notes: No item in the 2026-04-20 item code list pays for a sprinkler protector on its own.
 - code: h6-wye-strainer-assembly
   sheet: H6
   name: Wye strainer assembly
