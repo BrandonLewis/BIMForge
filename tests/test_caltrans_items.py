@@ -69,7 +69,7 @@ def test_every_class_has_its_unit_section_and_rule(dictionary, items):
         assert c["RelatedIfcEntityNamesList"] == ["IfcCostItem"]
         assert p["PayItemUnit"]["PredefinedValue"] == item["unit"]
         assert p["SpecificationSection"]["PredefinedValue"] in sections, c["Code"]
-        assert p["FinalPayItem"]["PredefinedValue"] == ("TRUE" if item.get("final") else "FALSE")
+        assert p["FinalPayItem"]["PredefinedValue"] == ("true" if item.get("final") else "false")
         rule = p["MeasurementRule"]["PredefinedValue"]
         assert rule.startswith("Paid by the "), c["Code"]
         if item.get("payment_clause"):
@@ -82,17 +82,40 @@ def test_every_class_has_its_unit_section_and_rule(dictionary, items):
             assert sentence in rule and "$" not in sentence, c["Code"]
 
 
+#: what a PDF page break leaves in extracted text: the running header
+#: (SECTION 19 EARTHWORK) and the headings of the sections that follow
+LEAKS = re.compile(r"SECTION \d+|DIVISION [IVX]+|RESERVED")
+
+
+def test_measurement_quotes_hold_no_page_furniture(items):
+    for item in items:
+        for sentence in item.get("measurement", []):
+            leak = LEAKS.search(sentence)
+            assert not leak, (item["code"], leak and leak[0])
+
+
 def test_every_pay_item_of_a_type_is_an_item(types, dictionary):
-    names = {c["Code"]: c["Name"] for c in dictionary["Classes"]}
+    by_code = {c["Code"]: c for c in dictionary["Classes"]}
     for t in types["Classes"]:
         for cp in t["ClassProperties"]:
             if cp["Code"] == "PayItem":
                 for v in cp["AllowedValues"]:
-                    assert v["Code"] in names, (t["Code"], v["Code"])
-                    unit = props(next(c for c in dictionary["Classes"]
-                                      if c["Code"] == v["Code"]))["PayItemUnit"]
-                    assert v["Description"] == \
-                        f"{names[v['Code']]} ({unit['PredefinedValue']})", (t["Code"], v)
+                    assert v["Code"] in by_code, (t["Code"], v["Code"])
+                    item = by_code[v["Code"]]
+                    unit = props(item)["PayItemUnit"]["PredefinedValue"]
+                    assert v["Description"] == f"{item['Name']} ({unit})", (t["Code"], v)
+
+
+def test_a_type_cites_the_sections_of_its_pay_items(types, dictionary):
+    """A type's SpecificationSection covers the section of every item it is
+    paid by: the section that measures and pays for the item governs it too."""
+    section = {c["Code"]: props(c)["SpecificationSection"]["PredefinedValue"]
+               for c in dictionary["Classes"]}
+    for t in types["Classes"]:
+        p = props(t)
+        cited = {v["Code"] for v in p["SpecificationSection"]["AllowedValues"]}
+        paid = {section[v["Code"]] for v in p.get("PayItem", {}).get("AllowedValues", [])}
+        assert paid <= cited, (t["Code"], sorted(paid - cited))
 
 
 def test_relations_are_the_types_that_name_the_item(types, dictionary):
