@@ -109,15 +109,51 @@ def test_parents_are_classes_of_this_dictionary(dictionary):
             assert c["ParentClassCode"] != c["Code"]
 
 
+def ifc_name(schema, name):
+    """`IfcWallRETAININGWALL` -> (entity IfcWall, 'RETAININGWALL'); the
+    predefined type is '' for a bare entity. Raises if either is not IFC4X3."""
+    for i in range(len(name), 3, -1):
+        try:
+            entity = schema.declaration_by_name(name[:i])
+        except RuntimeError:
+            continue
+        predefined = name[i:]
+        if predefined:
+            (attr,) = [a for a in entity.all_attributes() if a.name() == "PredefinedType"]
+            items = attr.type_of_attribute().declared_type().enumeration_items()
+            assert predefined in items, f"{name}: {predefined} is not a {entity.name()} type"
+        return entity, predefined
+    raise AssertionError(f"{name} is not an IFC4X3 entity")
+
+
 def test_the_ifc_reference_is_the_standard_plan(dictionary):
+    wrapper = pytest.importorskip("ifcopenshell.ifcopenshell_wrapper")
+    import ifcopenshell.util.pset as psets
+    schema = wrapper.schema_by_name("IFC4X3_ADD2")
+    templates = psets.PsetQto("IFC4X3")
     for c in dictionary["Classes"]:
-        entities = c["RelatedIfcEntityNamesList"]
-        assert all(e.startswith("Ifc") for e in entities), c["Code"]
+        for name in c["RelatedIfcEntityNamesList"]:
+            entity, _ = ifc_name(schema, name)
+            assert entity.is_abstract() is False, (c["Code"], name)
         for cp in c["ClassProperties"]:
             if cp["Code"] == "Reference":
                 assert cp["PropertyUri"] == IFC_REFERENCE
-                assert cp["PropertySet"].startswith("Pset_")
+                assert templates.get_by_name(cp["PropertySet"]), (c["Code"], cp["PropertySet"])
                 assert cp["PredefinedValue"] == plan(c), c["Code"]
+
+
+def test_allowed_values_are_unique(dictionary):
+    """bSDD: an AllowedValues code is unique within its class property."""
+    for c in dictionary["Classes"]:
+        for cp in c["ClassProperties"]:
+            codes = [v["Code"] for v in cp.get("AllowedValues", [])]
+            assert len(set(codes)) == len(codes), (c["Code"], cp["Code"])
+
+
+def test_only_numbers_carry_units(dictionary):
+    for p in dictionary["Properties"]:
+        if "Units" in p:
+            assert p["DataType"] in ("Real", "Integer"), p["Code"]
 
 
 def test_specification_sections_are_modelled_sections(dictionary, inventory):
