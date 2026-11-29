@@ -439,8 +439,10 @@
   also: [T3G2, T3E]
   name: Temporary barrier system stake
   definition: >-
-    "STAKE DETAILS": a steel stake with a welded washer (rim) driven through a 1 3/4" x 2 1/2" stake hole
-    of a cross bolt or Cal F-23 segment into asphalt concrete over compacted aggregate base.
+    "STAKE DETAILS": a 1 1/2" Dia steel stake, 36" long with a 2" point, with a WELDED WASHER (RIM) 3
+    1/2" x 3 1/2" x 1/2" (1 5/8" hole) 2" below the head (3/8 fillet weld), driven through a 1 3/4" x
+    2 1/2" stake hole of a cross bolt or Cal F-23 segment into asphalt concrete over compacted aggregate
+    base (read off the sheet image).
   ifc: [IfcMechanicalFastener]
   ifc_reason: >-
     IfcMechanicalFastener connects building elements mechanically; the driven stake fastens the barrier
@@ -469,14 +471,15 @@
     "Staked temporary barrier systems must be supported by a minimum 4" thick asphalt concrete or existing
     asphalt concrete pavement." Not paid on its own; included in the temporary barrier system. Serves
     both T3C and T3F barriers, so no single part_of.
-  unread: The stake diameter prints as a fraction the text renders as "?".
 - code: t3g-temporary-barrier-anchor
   sheet: T3G
   also: [T3G2, T3E]
   name: Temporary barrier system anchor
   definition: >-
-    "ANCHOR DETAILS": an anchor bolt or threaded rod, drilled and bonded through the stake hole with a
-    washer, into concrete pavement or a bridge deck, with or without an asphalt concrete overlay.
+    "ANCHOR DETAILS": an anchor bolt (callout (A), headed, for concrete pavement or bridge deck without
+    asphalt concrete overlay) or a threaded rod with nut (callout (B), with overlay), 1 1/8" diameter,
+    drilled and bonded through the stake hole with a 3 1/2" x 3 1/2" x 1/2" washer (1 3/8" hole), embedded
+    6" Min into the concrete (read off the sheet image).
   ifc:
   - IfcMechanicalFastener
   - IfcMechanicalFastenerANCHORBOLT
@@ -494,9 +497,9 @@
     definition: What the anchor is drilled and bonded into.
   notes: >-
     "Maintain a minimum 1 1/2" clearance from bottom for bridge decks." Not paid on its own; included
-    in the temporary barrier system. Serves both T3C and T3F barriers, so no single part_of.
-  unread: >-
-    The drill and bond lengths (A, B) are printed as dimensions the text does not tie to values.
+    in the temporary barrier system. Serves both T3C and T3F barriers, so no single part_of. Read off
+    the sheet image: (A) and (B) are callouts naming the anchor bolt and the threaded rod, not dimensions;
+    the bolt LENGTH is drawn but not given a value.
 - code: t4-temporary-traffic-screen
   sheet: T4
   also: [T4A, T4B]
@@ -540,8 +543,11 @@
     for 1/4" dia bolts." "Resin capsule-type anchorage devices may be substituted for threaded rods."
     12-3.21C: "The temporary traffic screen must have 3-foot-long openings spaced at 200-foot intervals."
     12-3.21D: paid by "length measured along the line of the screen with no deductions for openings".
-  unread: >-
-    The screen height and the plywood minimum thickness print as fractions the text renders as "?".
+    Read off the sheet image: screen "3/8" Min THICKNESS PLYWOOD OR 1/2" THICK ORIENTED STRANDBOARD",
+    "2'-0" MINIMUM" high above the top of the barrier (T4A: "24" Min"); 1" dia (NOMINAL) x 35" steel pipe,
+    Schedule 40 (TOTAL 2 PER PANEL); 1/4" dia bolts with 2" washer and self-locking nut (TOTAL 4 PER PANEL),
+    1/2" Max exposed thread; 1" x 6" DF wales with 1 1/4" long screws at 1'-0" Max centers; tapered hole
+    1 5/8" dia at top to 1 3/8" dia at bottom.
 - code: t5-temporary-terminal-section-type-k
   sheet: T5
   name: Temporary terminal section (Type K)
@@ -818,22 +824,25 @@
   - code: PostSpacing
     role: output
     unit: ft
-    values: ['8']
-    definition: Wood post spacing, 8' as drawn.
+    values: [5-0, 6-0]
+    definition: Wood post spacing, "5'-0" Min, 6'-0" Max" on the PLAN (read off the sheet image).
   - code: FenceHeight
     role: parameter
     unit: ft
-    definition: Fabric height above ground as drawn (2'-0" and 2'-6" are printed).
+    values: [2-0]
+    definition: >-
+      Silt fence fabric height above ground, 2'-0" (SECTION A-A, read off the sheet image); the wood post
+      stands 2'-6" above ground and is driven 1'-6" below it.
   notes: >-
     "The down stream end of the temporary silt fence shall have the last 8' angled up slope." "Setback
     dimensions may vary to fit field conditions." "Joint sections shall not be placed at sump locations."
     "Posts shall be driven tightly together to prevent potential flow-through of sediment at the joint.
     The tops of the posts shall be secured to each other with wire." "Minimum of 4 staples shall be installed
-    per post." Optional maintenance opening 5'-0" Min to 6'-0" Max. 13-6.04: paid by "the length measured
-    along the centerline of the installed material". The wood posts are not paid on their own.
-  unread: >-
-    Which of 2'-0", 2'-6" and 1'-6" is fabric height, post embedment and trench depth is not clear from
-    the text.
+    per post." OPTIONAL MAINTENANCE OPENING DETAIL: overlapping 8' fence legs at 45 deg Typ, 2'-0"+/-
+    apart, end posts at each leg (read off the sheet image). 13-6.04: paid by "the length measured along
+    the centerline of the installed material". The wood posts are not paid on their own. SECTION A-A (read
+    off the sheet image): 3'-0" SETBACK from the toe of slope (Note 2); fabric buried in a 6" x 6" trench
+    backfilled and tamped (TRENCH DETAIL); STAPLE SPACING 8" Max.
 - code: t52-temporary-straw-bale-barrier
   sheet: T52
   name: Temporary straw bale barrier
@@ -906,8 +915,10 @@
   sheet: T56
   name: Temporary fiber roll (Type 1)
   definition: >-
-    "TEMPORARY FIBER ROLL (TYPE 1)": fiber rolls laid along the slope contour, held by stakes and rope,
-    spaced equally along the slope, joints staggered 5'-0" to 10'-0".
+    "TEMPORARY FIBER ROLL (TYPE 1)": a fiber roll seated in a FURROW cut along the slope contour, with
+    the EXCAVATED MATERIAL placed upslope against it, held by a stake driven through the roll 1'-0" Min
+    into the slope; rolls spaced equally along the slope, joints staggered 5'-0" to 10'-0" (read off the
+    sheet image).
   ifc: [IfcBuildingElementProxy]
   ifc_reason: >-
     A linear sediment barrier of rolled fiber has no IFC4X3 class, so the proxy "without having a predefined
@@ -921,15 +932,14 @@
     "Temporary fiber roll spacing varies depending upon slope inclination." "Installations shown in the
     perspectives are for slope inclination of 10:1 and steeper." 13-6.04: "The payment quantity for temporary
     fiber roll does not include the additional quantity used for overlaps."
-  unread: >-
-    How Type 1 and Type 2 differ (stake and rope versus a furrow seat) cannot be told apart reliably from
-    the text.
 - code: t56-temporary-fiber-roll-type-2
   sheet: T56
   name: Temporary fiber roll (Type 2)
   definition: >-
-    "TEMPORARY FIBER ROLL (TYPE 2)": fiber rolls laid along the slope contour with excavated material
-    from a furrow, staked, spaced equally along the slope, joints staggered 5'-0" to 10'-0".
+    "TEMPORARY FIBER ROLL (TYPE 2)": a fiber roll laid on the slope contour, held by notched stakes on
+    both sides (1'-0" Min into the slope, 1/2" x 1/2" NOTCH 4" below the top) with ROPE tied across the
+    roll between them; stakes at 2'-0" alternating sides, rolls overlapped 1'-6" Min at joints with a
+    stake 6" from the roll end; joints staggered 5'-0" to 10'-0" (read off the sheet image).
   ifc: [IfcBuildingElementProxy]
   ifc_reason: >-
     A linear sediment barrier of rolled fiber has no IFC4X3 class, so the proxy "without having a predefined
@@ -940,7 +950,6 @@
     '130640': TEMPORARY FIBER ROLL (LF)
   properties: []
   notes: As Type 1 (spacing by slope inclination; overlaps not paid).
-  unread: How Type 1 and Type 2 differ cannot be told apart reliably from the text.
 - code: t57-temporary-check-dam-type-1
   sheet: T57
   name: Temporary check dam (Type 1)
@@ -1000,9 +1009,9 @@
   sheet: T58
   name: Temporary construction entrance (Type 1)
   definition: >-
-    "TEMPORARY CONSTRUCTION ENTRANCE (TYPE 1)": rock on temporary entrance fabric over compacted soil,
-    50'-0" Min long, with corrugated steel panels, a sediment trapping sump and 20'-0" radius returns
-    to the existing paved roadway.
+    "TEMPORARY CONSTRUCTION ENTRANCE (TYPE 1)": rock on temporary entrance fabric, 50'-0" Min long by
+    16'-0" Min wide, with a BERM 8" HEIGHT BY 3'-0" WIDTH across it, a sediment trapping sump and 20'-0"
+    radius returns to the existing paved roadway; no corrugated steel panels (read off the sheet image).
   ifc: [IfcCourse, IfcCoursePAVEMENT]
   ifc_reason: >-
     IfcCourse is a built element "usually of a single material laid on site", a "graded granular" material;
@@ -1020,8 +1029,8 @@
   - code: EntranceWidth
     role: output
     unit: ft
-    values: [24-0]
-    definition: Entrance width as printed (24'-0" Min).
+    values: [16-0]
+    definition: Entrance width, 16'-0" Min (TYPE 1 perspective, read off the sheet image).
   - code: RockThickness
     role: output
     unit: ft
@@ -1030,18 +1039,17 @@
   notes: >-
     13-7.03B: "Fabric for a temporary construction entrance must be Class 8 RSP fabric." "Use Type A rock
     for a Type 1 temporary construction entrance." Cross slope 3% or flatter; edges tapered 1:1. IfcCourse
-    has no Pset_*Common with a Reference property. Corrugated steel panels 10'-0" x 8'-0" Typ are not
-    paid on their own.
-  unread: >-
-    Which widths (24'-0", 16'-0", 23'-0", 20'-0") belong to Type 1 and Type 2 is not certain from the
-    text.
+    has no Pset_*Common with a Reference property. SECTION A-A (read off the sheet image): rock 1'-0"
+    Min on temporary entrance fabric over original ground, cross slope 3% or flatter, edges tapered 1:1,
+    1'-0" Typ. Conform detail: excavate to conform to pavement at 4:1 or flatter over 4'-0", 2'-0" Typ.
+    Sediment trapping sump 10'-0" Min x 10'-0" Min, 1'-6" deep, 1:1 sides.
 - code: t58-temporary-construction-entrance-type-2
   sheet: T58
   name: Temporary construction entrance (Type 2)
   definition: >-
-    "TEMPORARY CONSTRUCTION ENTRANCE (TYPE 2)": rock on temporary entrance fabric, 50'-0" Min long, with
-    a sediment trapping sump and 20'-0" radius returns to the existing paved roadway, conformed to the
-    pavement at 4:1 or flatter.
+    "TEMPORARY CONSTRUCTION ENTRANCE (TYPE 2)": rock on temporary entrance fabric, 50'-0" Min long by
+    23'-0" Min wide, carrying corrugated steel panels over a 24'-0" Min by 20'-0" Min area, with a sediment
+    trapping sump and 20'-0" radius returns to the existing paved roadway (read off the sheet image).
   ifc: [IfcCourse, IfcCoursePAVEMENT]
   ifc_reason: >-
     IfcCourse, "graded granular" material "laid on site"; PAVEMENT, "a layer ... that forms a paved area
@@ -1063,8 +1071,11 @@
     definition: Rock thickness, 1'-0" Min.
   notes: >-
     "Use Type B rock for a Type 2 temporary construction entrance" (no. 25 railway ballast). IfcCourse
-    has no Pset_*Common with a Reference property.
-  unread: The Type 2 width (16'-0", 20'-0" or 23'-0" printed) is not tied to a type by the text.
+    has no Pset_*Common with a Reference property. Read off the sheet image: SECTION B-B, corrugated steel
+    panels on temporary entrance fabric over compacted soil, rock around them 1'-0" Min, cross slope 3%
+    or flatter, edges tapered 1:1; TYPICAL CORRUGATED STEEL PANEL 10'-0" Typ x 8'-0" Typ; the panels are
+    not paid on their own. No EntranceWidth property is carried: widths 23'-0" Min overall, panels 20'-0"
+    Min x 24'-0" Min. Conform detail and sump as Type 1.
 - code: t59-temporary-concrete-washout-facility-on-grade
   sheet: T59
   name: Temporary concrete washout facility (on grade)
@@ -1208,7 +1219,11 @@
   pay_items:
     '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
   properties: []
-  unread: The 1'-0" Min / 2'-0" Max dimension is read as trap depth; the text does not label it.
+  notes: >-
+    SECTION B-B (read off the sheet image): the sediment trap is 1'-0" Min to 2'-0" Max deep, from the
+    ground at the linear sediment barrier to the trap bottom, with 1:1 Typ sides lined with erosion control
+    blanket or geosynthetic fabric and stapled; the barrier stands 3'-0" Min to 10'-0" Max from the inlet
+    edge.
 - code: t62-temporary-drainage-inlet-protection-type-3a
   sheet: T62
   name: Temporary drainage inlet protection (Type 3A, gravel bag berm)
@@ -1258,11 +1273,31 @@
     inlet is vegetated or paved."
 - code: t63-temporary-drainage-inlet-protection-type-4a
   sheet: T63
-  name: Temporary drainage inlet protection (Type 4A, flexible sediment barrier)
+  name: Temporary drainage inlet protection (Type 4A)
   definition: >-
-    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 4A) FLEXIBLE SEDIMENT BARRIER": flexible sediment barriers
-    (foam core in geosynthetic fabric cover) adhered to the pavement and nailed, set at an angle from
-    the curb face upstream of the inlet at intervals by roadway slope.
+    A linear sediment barrier (fiber roll shown) ringed around a drainage inlet, 3'-0" Min to 10'-0" Max
+    from it, over erosion control blanket or geosynthetic fabric trenched at the concrete apron, with
+    mulch or other soil stabilization outside. On the sheet image this is "TEMPORARY DRAINAGE INLET PROTECTION
+    (TYPE 4A)", not Type 4B (see notes).
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: A linear sediment barrier around an inlet has no IFC4X3 class, so the proxy.
+  pset: Pset_BuildingElementProxyCommon
+  parent: t61-temporary-drainage-inlet-protection
+  spec_sections: [13]
+  pay_items:
+    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
+  properties: []
+  notes: >-
+    Wood stakes for fiber rolls "SPACED 24" ON CENTER". "See Standard Plan T51 for temporary silt fence."
+    Type letter read off the sheet image.
+- code: t63-temporary-drainage-inlet-protection-type-4b
+  sheet: T63
+  name: Temporary drainage inlet protection (Type 4B, flexible sediment barrier)
+  definition: >-
+    Flexible sediment barriers (foam core in geosynthetic fabric cover) adhered to the pavement and nailed,
+    set at an angle from the curb face upstream of the inlet at intervals by roadway slope. On the sheet
+    image these are part of "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 4B) FLEXIBLE SEDIMENT BARRIER",
+    not Type 4A (see notes).
   ifc: [IfcBuildingElementProxy]
   ifc_reason: A flexible sediment barrier has no IFC4X3 class, so the proxy.
   pset: Pset_BuildingElementProxyCommon
@@ -1279,12 +1314,16 @@
     role: output
     unit: ft
     values: ['50', '35', '30', '25', '20']
-    definition: '"INTERVAL BETWEEN BARRIERS" from the Flexible Sediment Barrier Spacing Table.'
+    definition: >-
+      "INTERVAL BETWEEN BARRIERS" from the Flexible Sediment Barrier Spacing Table, paired by slope (read
+      off the sheet image): 0 TO 0.9 50'; 1 TO 1.9 35'; 2 TO 2.9 30'; 3 TO 4 25'; 5+ 20'.
   - code: BarrierAngle
     role: output
     unit: deg
     values: ['70', '45']
-    definition: '"ANGLE FROM FACE OF CURB" from the spacing table.'
+    definition: >-
+      "ANGLE FROM FACE OF CURB" from the spacing table (read off the sheet image): 70 deg for slopes 0
+      TO 0.9, 1 TO 1.9 and 2 TO 2.9; 45 deg for 3 TO 4 and 5+.
   - code: BarrierLength
     role: output
     unit: ft
@@ -1293,26 +1332,8 @@
   notes: >-
     "Install a minimum of 3 flexible sediment barriers upstream of each drainage inlet to be protected."
     "Flexible sediment barrier must be installed flush against curb or dike face, trim dike as necessary."
-  unread: >-
-    The spacing table rows extract out of order; the pairing of each slope row with its interval and angle
-    is not recorded (values listed only).
-- code: t63-temporary-drainage-inlet-protection-type-4b
-  sheet: T63
-  name: Temporary drainage inlet protection (Type 4B)
-  definition: >-
-    "TEMPORARY DRAINAGE INLET PROTECTION (TYPE 4B)": a linear sediment barrier (fiber roll, gravel bag
-    berm or temporary silt fence shown) around a drainage inlet behind an existing curb or dike, 3'-0"
-    Min to 10'-0" Max from it, with mulch or other soil stabilization.
-  ifc: [IfcBuildingElementProxy]
-  ifc_reason: A linear sediment barrier around an inlet has no IFC4X3 class, so the proxy.
-  pset: Pset_BuildingElementProxyCommon
-  parent: t61-temporary-drainage-inlet-protection
-  spec_sections: [13]
-  pay_items:
-    '130620': TEMPORARY DRAINAGE INLET PROTECTION (EA)
-  properties: []
-  notes: >-
-    Wood stakes for fiber rolls "SPACED 24" ON CENTER". "See Standard Plan T51 for temporary silt fence."
+    The Type 4B plan also shows a linear sediment barrier (gravel bag berm shown) along the curb, and
+    the barriers "4'-0" Min FROM EDGE OF TRAVELED WAY". Type letter read off the sheet image.
 - code: t64-temporary-drainage-inlet-protection-type-5
   sheet: T64
   name: Temporary drainage inlet protection (Type 5, sediment filter bag)

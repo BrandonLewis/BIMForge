@@ -72,8 +72,9 @@
     base plate and field splice shall be as scheduled in table. All mast arms are standard pipe." Payment
     is by weight under furnish/install sign structure (tubular).
   unread: >-
-    The individual post type cells of the table (span x D x H) are not transcribed here; the text layer
-    prints them as a glyph font, read only from the rendered sheet.
+    The POST TYPE No. table (19 spans x 8 depths x 5 heights = 760 cells) is legible on the sheet image
+    but is a lookup table, not class values; it belongs in a transcribed table file and was not copied
+    cell by cell here.
 - code: s32-tubular-sign-structure-two-post
   sheet: S32
   also: [S16, S17, S18, S20, S21, S22, S33, S34, S35, S35A, S38]
@@ -136,19 +137,27 @@
   - code: CamberX
     role: output
     unit: in
-    definition: Table C camber "X" at the 1/4 and 3/4 points, by post type and span band.
+    values: [2 1/4", 3 3/4"]
+    definition: >-
+      Table C camber "X" at the 1/4 and 3/4 points (read off the sheet image): 2 1/4" for SPAN LENGTH
+      50'-0" TO 119'-0", 3 3/4" for 120'-0" TO 145'-0", the same for post types II to VI.
   - code: CamberY
     role: output
     unit: in
-    definition: Table C camber "Y" at the 1/2 point, by post type and span band.
+    values: [3 1/2", 5"]
+    definition: >-
+      Table C camber "Y" at the 1/2 point (read off the sheet image): 3 1/2" for SPAN LENGTH 50'-0" TO
+      119'-0", 5" for 120'-0" TO 145'-0", the same for post types II to VI.
   notes: >-
     "Maximum difference between post heights on an individual frame = 5'-0"." "For standard pipe members
     (mast arms) with lengths greater than 78'-9", an optional field splice will be permitted at the centerline
     of span." Span is measured from centerline of CIDH pile (vertical) or as noted for the slanted type.
-    Table C camber bands: 50'-0" to 119'-0" and 120'-0" to 145'-0".
+    Table C camber bands: 50'-0" to 119'-0" and 120'-0" to 145'-0". Table C (read off the sheet image)
+    lists post types II, III, IV, V and VI only, each with the two span bands.
   unread: >-
-    Table A post type cells and the post type column of Table C are printed in a glyph font the text layer
-    does not decode; not transcribed.
+    Table A (10 span bands x 6 depths x 5 heights = 300 POST TYPE cells) is legible on the sheet image
+    but is a lookup table, not class values; it belongs in a transcribed table file and was not copied
+    cell by cell here.
 - code: s36-tubular-sign-structure-square-pedestal-pile-foundation
   sheet: S36
   also: [S35]
@@ -305,7 +314,10 @@
   - code: PostWallThickness
     role: parameter
     unit: in
-    definition: '"t" = post wall thickness, the second key of the table.'
+    values: [9/32", 7/16", 5/16", 1/2", 3/4"]
+    definition: >-
+      "t" = post wall thickness, the second key of the table (read off the RSP S48 image): 6 NPS 9/32"
+      or 7/16"; 8 NPS 5/16" or 1/2"; 10 and 12 NPS 1/2"; 14 NPS 1/2" or 3/4".
   - code: BasePlateSize
     role: output
     unit: in
@@ -319,10 +331,10 @@
     DESIGN: "70 mph (fastest mile)". "On single post signs the post shall be raked out of plumb with the
     use of leveling nuts to make the bottom of the sign panel level." "2 1/2" Ø anchor bolts may be substituted
     for 2 1/4" Ø bolts." S50 (RSP): "CANTILEVER 30'-0" Max", 18'-0" Min roadway clearance, post 14 NPS
-    for the EMS layouts. Payment by weight under furnish/install sign structure (lightweight).
-  unread: >-
-    The "t" wall thickness values of the RSP S48 table are not legible in the text layer (fractions lost);
-    only the 1/2" and 3/4" entries read from the rendered sheet; not listed as values.
+    for the EMS layouts. Payment by weight under furnish/install sign structure (lightweight). Post table
+    rows (read off the sheet image), NPS / t / BASE PLATE / BOLTS: 6 / 9/32" / 2" x 1'-9" x 1'-9" / 8
+    - 2"; 6 / 7/16" / same / 8 - 2"; 8 / 5/16" / same / 8 - 2"; 8 / 1/2" / same / 8 - 2"; 10, 12 and 14
+    / 1/2" / 2" x 2'-4" x 2'-4" / 8 - 2 1/4"; 14 / 3/4" / 2" x 2'-4" x 2'-4" / 8 - 2 1/4".
 - code: s49-lightweight-sign-structure-pile-foundation
   sheet: S49
   name: Lightweight sign structure pile foundation
@@ -689,10 +701,11 @@
     unit: ft
     definition: S93 POST SPACING (centerline spacing) by sign length.
   notes: >-
-    S93: Type A 1 1/2" x 1 1/2" channel 6063-T5; Type B 2" x 1 1/2" channel and Type C 2" x 2" channel
-    6063-T6; "more than one type of framing material used on one sign is unacceptable." "NO FRAME REQUIRED"
-    for the smallest sizes.
-  unread: Wall thicknesses of the S93 channels print as "?" in the text layer; not recorded.
+    S93 (read off the sheet image): Type A 1 1/4" x 1 1/4" x 1/8" channel, aluminum alloy 6063-T5; Type
+    B 2 3/8" x 1 1/4" x 3/16" channel, 6063-T6; Type C 2" x 2" x 1/4" channel, 6063-T6; "1 3/4" x 1 1/2"
+    x 1/8" rectangular tubing aluminum alloy 6063-T6 may be substituted for Types B and C, but more than
+    one type of framing material used on one sign is unacceptable." "NO FRAME REQUIRED" for signs up to
+    4'-7" long.
 - code: s95-roadside-single-sheet-aluminum-sign-diamond
   sheet: S95
   name: Roadside single sheet aluminum sign, diamond shape
@@ -910,7 +923,11 @@
   - code: Camber
     role: output
     unit: in
-    definition: CAMBER AT MAIN SPAN CENTERLINE by frame depth and span band.
+    values: [1", 1 1/4", 1 1/2", 2", 3", 3 1/2", 6 1/4", 8"]
+    definition: >-
+      CAMBER FOR FABRICATION AT MAIN SPAN CENTERLINE by span band and frame depth (read off the sheet
+      image), FRAME DEPTH 60" / 72" / 120": 30'-0" TO 60'-0" 1 1/2" / 1 1/4" / 1"; 61'-0" TO 105'-0" 3
+      1/2" / 3" / 2"; 106'-0" TO 150'-0" 8" / 6 1/4" / 3 1/2".
   - code: FrameDepth
     role: output
     unit: in
@@ -943,9 +960,6 @@
     "Camber of cantilever arm = 1/2" for arms greater than 10'-0"." "Frame widths shown are nominal."
     "No crossties on diagonals." "BOLTED CHORD SPLICE PERMITTED" at 32'-9". Post types 2A-2H have the
     diameters and thicknesses of 1A-1H.
-  unread: >-
-    The S106 camber table cells (1 1/4", 3 1/4", 8", 3", 6 1/2" ... in the text) cannot be tied to their
-    frame depth / span cells from the text layer; not recorded as values.
 - code: s104-versatile-truss-one-post-cidh-pile-foundation
   sheet: S104
   also: [S103]
@@ -1202,12 +1216,13 @@
     values: ['#6 @ 5"', '#6 @ 4"']
     definition: SPIRAL Reinf bar size and pitch.
   notes: >-
-    Sections: 1A-1D and 2A-2D 5'-0" (30 #10, 15 bundles of 2, 5 pipes); 1E and 2E 5'-0" (32 #10); 1F and
-    1G 5'-0" (36 #10, 1F #6 @ 5", 1G #6 @ 4"); 1H 5'-6" (40 #10, 6 pipes); 2F and 2G 6'-0" (36 #10); 2H
-    6'-6" (40 #10, 7 pipes).
-  unread: >-
-    The pairing of pipe counts (5/6/7) and bundle counts to each section is read from the drawing order
-    of the text layer, not from a table; confirm against the sheet before tabulating.
+    Sections (read off the sheet image), post types: CIDH diameter, INSPECTION PIPES, #10 VERTICAL Reinf,
+    SPIRAL Reinf. 1A, 1B, 1C, 1D, 2A, 2B, 2C and 2D: 5'-0", 5 pipes, TOTAL 30 (15 BUNDLES OF 2), #6 @
+    5" pitch. 1E and 2E: 5'-0", 5 pipes, TOTAL 32 (15 BUNDLES OF 2, 2 SINGLES), #6 @ 5". 1F and 1G: 5'-0",
+    5 pipes, TOTAL 36 (16 BUNDLES OF 2, 4 SINGLES), 1F #6 @ 5", 1G #6 @ 4". 1H: 5'-6", 6 pipes, TOTAL
+    40 (18 BUNDLES OF 2, 4 SINGLES), #6 @ 4". 2F and 2G: 6'-0", 6 pipes, TOTAL 36 (18 BUNDLES OF 2), 2F
+    #6 @ 5", 2G #6 @ 4". 2H: 6'-6", 7 pipes, TOTAL 40 (19 BUNDLES OF 2, 2 SINGLES), #6 @ 4". 3" Clr. "For
+    details not shown, see Standard Plans S104, S105, S109 and S110."
 - code: s116-versatile-truss-aluminum-walkway-grating
   sheet: S116
   also: [S115, S117, S118]
