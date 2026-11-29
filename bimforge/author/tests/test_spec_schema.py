@@ -1411,8 +1411,9 @@ def test_a_build_without_jsonschema_notes_it_and_goes_on(tmp_path, capsys,
     from bimforge.author.families.registry import build_from_spec
 
     def no_jsonschema(*_a, **_k):
+        # as spec_schema._require_jsonschema raises it
         raise ImportError("checking a spec needs jsonschema: "
-                          "pip install bimforge[schema]")
+                          "pip install bimforge[schema]", name="jsonschema")
     monkeypatch.setattr(ss, "check_spec", no_jsonschema)
     path = _demo_spec(tmp_path, spacng_ft=20.0)
     assert build_from_spec(str(path), check_only=True) == 0
@@ -1428,3 +1429,202 @@ def test_a_family_without_a_schema_builds_with_no_notice(capsys):
     err = capsys.readouterr().err
     assert "declares no schema" not in err
     assert "notice:" not in err
+
+
+# --- the review's important items (W.14) ---------------------------------
+
+@pytest.mark.parametrize("facility, ok", [
+    ("bridge", True), ("Road", True), (None, True),
+    ({"kind": "bridge", "name": "B1"}, True),
+    ({"kind": "Marine", "predefined_type": "x", "name": None}, True),
+    ("bridges", False), ("bridge\n", False),
+    ({"name": "B1"}, False), ({"kind": "bridge", "nme": "B1"}, False),
+    ({"kind": None}, False)])
+def test_the_facility_takes_what_facility_from_spec_takes(tmp_path,
+                                                          facility, ok):
+    from bimforge.author.spatial import Facility
+    project = {"name": "x",
+               "guid_ns": "00000000-0000-0000-0000-000000000001",
+               "facility": facility}
+    probs = ss.failing(ss.check_spec(_spec_with(tmp_path, project=project)))
+    assert (not probs) is ok, [p.line() for p in probs]
+    try:
+        Facility.from_spec(facility)
+        built = True
+    except ValueError:
+        built = False
+    assert built is ok
+
+
+def test_the_facility_kinds_are_spatial_s():
+    from bimforge.author.spatial import FACILITY_KINDS
+    fac = ss._top_level()["properties"]["project"]["properties"]["facility"]
+    kinds = [b for b in fac["anyOf"] if b.get("type") == "string"]
+    assert kinds and kinds[0]["description"].endswith(
+        ", ".join(FACILITY_KINDS) + ")")
+
+
+def _no_jsonschema(*_a, **_k):
+    raise ImportError("checking a spec needs jsonschema: "
+                      "pip install bimforge[schema]", name="jsonschema")
+
+
+def test_a_build_with_gate_schema_error_fails_without_jsonschema(
+        tmp_path, capsys, monkeypatch):
+    from bimforge.author.families.registry import build_from_spec
+    monkeypatch.setattr(ss, "check_spec", _no_jsonschema)
+    path = _demo_spec(tmp_path)
+    path.write_text(path.read_text("utf-8") + "gate: {schema: error}\n",
+                    "utf-8")
+    assert build_from_spec(str(path), check_only=True) == 1
+    err = capsys.readouterr().err
+    assert "error:" in err and "jsonschema" in err
+
+
+def test_an_unrelated_import_error_in_the_check_is_raised(tmp_path,
+                                                          monkeypatch):
+    from bimforge.author.families.registry import build_from_spec
+
+    def broken(*_a, **_k):
+        raise ImportError("no module named other", name="other")
+    monkeypatch.setattr(ss, "check_spec", broken)
+    with pytest.raises(ImportError, match="other"):
+        build_from_spec(str(_demo_spec(tmp_path)), check_only=True)
+
+
+def test_an_alignments_file_that_is_not_a_mapping_fails(tmp_path):
+    path = _approach_slab_spec(tmp_path, lambda a: {"ref": "P"})
+    probs = ss.check_spec(_with_alignments(path, "- P\n- Q\n"))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("schema", "project.alignments")]
+    assert "mapping" in probs[0].message
+
+
+def test_a_tables_file_that_is_a_directory(tmp_path):
+    path = _pipe_headwall_spec(tmp_path)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["params"]["tables_file"] = "adir"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    (tmp_path / "adir").mkdir()
+    probs = ss.check_spec(path)
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables_file")]
+    assert "directory" in probs[0].message
+
+
+def test_a_tables_file_that_is_not_utf8(tmp_path):
+    path = _pipe_headwall_spec(tmp_path)
+    (tmp_path / "caltrans-pipe-headwall-tables.example.yaml").write_bytes(
+        b"headwall: \xff\xfe\n")
+    probs = ss.check_spec(path)
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables_file")]
+    assert "UTF-8" in probs[0].message
+
+
+@pytest.mark.parametrize("doc, match", [
+    ({"params": {}, "tables": 3}, "tables must be"),
+    ({"params": {}, "tables": []}, "tables must be"),
+    ({"params": {}, "selectors": {}}, "selectors must be"),
+    ({"params": {}, "selectors": "x"}, "selectors must be"),
+    ({}, "params must be")])
+def test_a_params_schema_s_sections_have_their_types(monkeypatch, doc,
+                                                     match):
+    _third_party(monkeypatch)
+    sys.modules["fake_family_mod"].PARAMS_SCHEMA = doc
+    with pytest.raises(ValueError, match=match):
+        ss._schema_doc("third-party", ())
+
+
+def test_a_params_schema_may_leave_tables_and_selectors_null(monkeypatch):
+    _third_party(monkeypatch)
+    sys.modules["fake_family_mod"].PARAMS_SCHEMA = {
+        "params": {"type": "object"}, "tables": None, "selectors": None}
+    assert ss._schema_doc("third-party", ())["params"] == {"type": "object"}
+
+
+def test_a_bool_table_key_does_not_read_as_a_number():
+    with pytest.raises(ValueError):
+        ss._key_value(True, "number")
+    sel = {"each": "", "steps": [
+        {"into": "covers"}, {"round_up": "c", "keys": "number"}]}
+    assert [p for p, _ in _check(sel, {"c": 5}, {"covers": {True: {},
+                                                            10: {}}})] == [
+        "params.tables.covers.true"]
+    sel["steps"][1]["keys_typed"] = True
+    assert [p for p, _ in _check(sel, {"c": 5}, {"covers": {False: {},
+                                                            10: {}}})] == [
+        "params.tables.covers.false"]
+
+
+def test_a_spec_path_writes_a_list_index_in_brackets_and_a_key_with_a_dot():
+    doc = {"covers": {10: {"rows": [{"x": 1}]}}, "on": {True: 1}}
+    assert ss._spec_path(["covers", 10, "rows", 0, "x"], doc) == (
+        "covers.10.rows[0].x")
+    assert ss._spec_path(["on", True], doc) == "on.true"
+    # without the instance, an int is a list index (jsonschema's paths)
+    assert ss._spec_path(["a", 2, False]) == "a[2].false"
+
+
+def _box_spec(tmp_path):
+    for f in ("caltrans-box-culvert.spec.yaml",
+              "caltrans-box-culvert.paycodes.yaml"):
+        shutil.copy(EXAMPLES / f, tmp_path)
+    path = tmp_path / "caltrans-box-culvert.spec.yaml"
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    for k in ("tables_pack", "tables"):
+        doc["params"].pop(k, None)
+    doc["params"]["tables_file"] = "t.yaml"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+def test_a_tables_problem_at_a_number_key_is_written_with_a_dot(tmp_path):
+    path = _box_spec(tmp_path)
+    (tmp_path / "t.yaml").write_text(
+        "single:\n  4x4:\n    covers:\n      10: {wall_t_ft: 1}\n", "utf-8")
+    probs = ss.failing(ss.check_spec(path))
+    assert probs and all(p.path == "params.tables.single.4x4.covers.10"
+                         for p in probs), [p.line() for p in probs]
+
+
+def test_a_negative_earth_cover_is_refused_by_the_static_schema():
+    from jsonschema import Draft202012Validator
+    cover = ss.family_schema("box-culvert")["properties"]["culverts"][
+        "items"]["properties"]["earth_cover_ft"]
+    assert cover["minimum"] == 0
+    published = json.loads(Path(str(files("bimforge.author")
+                                    / "spec.schema.json")).read_text("utf-8"))
+    node = published["$defs"]["params/box-culvert"]["properties"][
+        "culverts"]["items"]["properties"]["earth_cover_ft"]
+    assert node["minimum"] == 0
+    assert not Draft202012Validator(cover).is_valid(-5)
+
+
+@pytest.mark.parametrize("family", ["concrete-barrier-732sw",
+                                    "concrete-barrier-842"])
+def test_a_barrier_profile_curve_has_every_key_profile_reads(family):
+    from jsonschema import Draft202012Validator
+
+    from bimforge.author.alignment import Profile
+    prof = ss.family_schema(family)["properties"]["profile"]
+    v = Draft202012Validator(ss._standalone(prof))
+    curve = {"bvc_station": 0.0, "bvc_elev": 10.0, "evc_station": 100.0,
+             "evc_elev": 11.0, "g_in_pct": 1.0, "g_out_pct": 1.0,
+             "length_ft": 100.0}
+    assert v.is_valid({"curves": [curve]}) and v.is_valid([curve])
+    for k in curve:
+        part = {x: y for x, y in curve.items() if x != k}
+        assert not v.is_valid({"curves": [part]}), k
+        assert not v.is_valid([part]), k
+    # Profile reads every one of them, at some station
+    reads = set()
+
+    class Spy(dict):
+        def __getitem__(self, key):
+            reads.add(key)
+            return dict.__getitem__(self, key)
+    two = [Spy(curve), Spy(curve, bvc_station=200.0, evc_station=300.0)]
+    for station in (-10.0, 50.0, 150.0, 400.0):
+        Profile(two).elev(station)
+    assert reads == set(curve)

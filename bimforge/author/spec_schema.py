@@ -133,6 +133,12 @@ def _check_doc(doc, name: str, where: str,
     if not isinstance(doc.get("params"), dict):
         raise ValueError(f"{where}: family {name!r}: params must be a "
                          f"JSON Schema")
+    if not isinstance(doc.get("tables"), (dict, type(None))):
+        raise ValueError(f"{where}: family {name!r}: tables must be a "
+                         f"JSON Schema or null")
+    if not isinstance(doc.get("selectors"), (list, type(None))):
+        raise ValueError(f"{where}: family {name!r}: selectors must be a "
+                         f"list or null")
     for section in ("params", "tables"):
         if _has_defs(doc.get(section)):
             raise ValueError(f"{where}: family {name!r}: {section} carries "
@@ -179,7 +185,7 @@ def _schema_doc(name: str, family_paths=()) -> dict | None:
         import sys
         doc = getattr(sys.modules.get(builder.__module__), "PARAMS_SCHEMA",
                       None)
-    return _check_doc(doc, name, "PARAMS_SCHEMA") if doc else None
+    return None if doc is None else _check_doc(doc, name, "PARAMS_SCHEMA")
 
 
 def declared_families() -> set[str]:
@@ -226,6 +232,34 @@ SCHEMA_MODES = ("warn", "error", "off")
 
 def _str_or_null() -> dict:
     return {"type": ["string", "null"]}
+
+
+def _letters(word: str) -> str:
+    """A word as a pattern matching it in any case ([Bb][Rr]...)."""
+    return "".join(f"[{c.upper()}{c.lower()}]" if c.isalpha()
+                   else re.escape(c) for c in word)
+
+
+def _facility() -> dict:
+    """project.facility as spatial.Facility.from_spec takes it: null, a
+    kind, or {kind, name?, predefined_type?}. It lowercases the kind
+    (str(kind).lower(), no strip), so a kind matches in any case; a name
+    or predefined_type it skips when empty."""
+    from bimforge.author.spatial import FACILITY_KINDS
+    kind = {"type": "string",
+            "pattern": "^(" + "|".join(map(_letters, FACILITY_KINDS))
+                       + r")(?![\s\S])",
+            "description": f"a facility kind, any case "
+                           f"({', '.join(FACILITY_KINDS)})"}
+    return {"description": "bimforge.author.spatial.Facility.from_spec",
+            "anyOf": [
+                {"type": "null"},
+                kind,
+                {"type": "object", "required": ["kind"],
+                 "additionalProperties": False,
+                 "properties": {"kind": kind,
+                                "name": _str_or_null(),
+                                "predefined_type": _str_or_null()}}]}
 
 
 def _top_level() -> dict:
@@ -277,7 +311,7 @@ def _top_level() -> dict:
                             # the schemas ProjectContext.schema takes
                             # (project.py has no constant for them)
                             "schema": {"enum": ["IFC4X3_ADD2", "IFC4"]},
-                            "facility": {"type": "object"},
+                            "facility": _facility(),
                             "alignments": {"type": "string"},
                             "crs_desc": {"type": "string"},
                             "geodetic_datum": {"type": "string"},
@@ -372,12 +406,28 @@ def failing(problems) -> list[Problem]:
     return [p for p in problems if p.layer != "notice"]
 
 
-def _spec_path(parts) -> str:
-    """jsonschema's absolute_path as a spec path: params.headwalls[2].x"""
-    out = ""
+_NO_INSTANCE = object()
+
+
+def _spec_path(parts, instance=_NO_INSTANCE) -> str:
+    """jsonschema's absolute_path as a spec path: params.headwalls[2].x. A
+    list index is written [2], a mapping key .key (a bool key .true, a
+    number key .10): with the instance the path walks, each part is
+    written as its container takes it; without, an int is an index."""
+    out, node = "", instance
     for part in parts:
-        out += f"[{part}]" if isinstance(part, int) else (
-            f".{part}" if out else str(part))
+        if node is not _NO_INSTANCE:
+            index = isinstance(node, list)
+            try:
+                node = node[part]
+            except (LookupError, TypeError):
+                node = _NO_INSTANCE
+        else:
+            index = isinstance(part, int) and not isinstance(part, bool)
+        if index:
+            out += f"[{part}]"
+        else:
+            out += f".{_key_part(part)}" if out else _key_part(part)
     return out or "(spec)"
 
 
@@ -488,8 +538,9 @@ def _message(e) -> str:
 
 def _path_key(e) -> list:
     """Sort key for a jsonschema error: its path, list indices numeric."""
-    return [(isinstance(x, int), x if isinstance(x, int) else 0, str(x))
-            for x in e.absolute_path]
+    def num(x):
+        return isinstance(x, (int, float)) and not isinstance(x, bool)
+    return [(num(x), x if num(x) else 0, str(x)) for x in e.absolute_path]
 
 
 #: what a bool mapping key is: YAML 1.1 reads a bare on/off/yes/no/y/n as one
@@ -561,7 +612,7 @@ def _static(doc: object, family_paths) -> list[Problem]:
                          {name: declared} if declared else None)
     validator = _validator_class()(schema)
     checked, out = _checkable(doc)
-    out += [Problem(_spec_path(e.absolute_path), _message(e))
+    out += [Problem(_spec_path(e.absolute_path, checked), _message(e))
             for e in _errors(validator, checked)]
     if isinstance(name, str) and not declared:
         from bimforge.author.families import registry
@@ -596,7 +647,10 @@ KEY_KINDS = {"number": 1, "feet_inches": 1, "size": 2}
 def _key_value(key, keys: str):
     """A table key as numbers, parsed as the family's lookup parses it:
     feet_inches '4-8' (headwall_section._parse_h_key), size '8x5', a
-    (span, height) pair (box_section._parse_size_key), number 12."""
+    (span, height) pair (box_section._parse_size_key), number 12. A bool
+    key (YAML 1.1's on/off/yes/no) is no number, though float() takes it."""
+    if isinstance(key, bool):
+        raise ValueError(f"key {key!r} is a bool, not a number")
     if keys == "feet_inches":
         s = str(key).strip()
         if "-" in s:
@@ -641,7 +695,7 @@ def _num(v):
 
 def _tables_path(at) -> str:
     """The spec path of a place in the merged tables: params.tables.a.b"""
-    return _spec_path(["params", "tables", *map(str, at)])
+    return _spec_path(["params", "tables", *map(_key_part, at)])
 
 
 def _covers(kv: tuple, vals: list, grace: float) -> bool:
@@ -864,6 +918,12 @@ def _parsed_keys(level, step: dict, at, label):
     out = []
     entries, bad = _level_keys(level, step, at, label)
     for k, v, where in entries:
+        if step.get("keys_typed") and isinstance(v, bool):
+            bad.append(Problem(_tables_path(where),
+                               f"{name}: key {_key_part(v)} reads as a bool "
+                               f"(YAML 1.1's on/off/yes/no); the build reads "
+                               f"these keys as numbers", "tables"))
+            continue
         if step.get("keys_typed") and isinstance(v, str):
             bad.append(Problem(_tables_path(where),
                                f"{name}: key {v!r} is quoted; the build "
@@ -995,10 +1055,19 @@ def _tables_file_problem(path: Path, tf) -> Problem | None:
     if not isinstance(tf, str):
         return None
     tf_path = path.parent / tf
-    if not tf_path.is_file():
+    if not tf_path.exists():
         return None             # load_spec says it is not found
+    if tf_path.is_dir():
+        return Problem("params.tables_file", f"{tf}: is a directory, not a "
+                                             f"tables file", "tables")
     try:
         data = yaml.safe_load(tf_path.read_text("utf-8"))
+    except UnicodeDecodeError as exc:
+        return Problem("params.tables_file", f"{tf}: is not UTF-8 text "
+                                             f"({exc})", "tables")
+    except OSError as exc:
+        return Problem("params.tables_file", f"{tf}: cannot be read "
+                                             f"({exc})", "tables")
     except yaml.YAMLError as exc:
         return Problem("params.tables_file", f"{tf}: does not parse: {exc}",
                        "tables")
@@ -1023,6 +1092,12 @@ def _refs_problems(spec: dict) -> list[Problem]:
         alignments = spec_alignments(spec)
     except yaml.YAMLError as exc:
         return [Problem("project.alignments", f"does not parse: {exc}",
+                        "schema")]
+    except AttributeError:
+        # load_alignments reads doc.get("alignments") of whatever parsed
+        return [Problem("project.alignments",
+                        f"{(spec.get('project') or {}).get('alignments')}: "
+                        f"must be a mapping with an `alignments:` mapping",
                         "schema")]
     except (ValueError, KeyError, TypeError, OSError) as exc:
         msg = str(exc.args[0]) if exc.args else str(exc)
@@ -1079,7 +1154,8 @@ def _second_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
     tables = (spec.get("params") or {}).get("tables") or {}
     if tschema:
         checked, out = _checkable(tables, "params.tables", "tables")
-        out += [Problem(_spec_path(["params", "tables", *e.absolute_path]),
+        out += [Problem(_spec_path(["params", "tables", *e.absolute_path],
+                                   {"params": {"tables": checked}}),
                         _message(e), "tables")
                 for e in _errors(_validator_class()(tschema), checked)]
         if out:

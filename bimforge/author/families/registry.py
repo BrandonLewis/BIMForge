@@ -449,8 +449,9 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     gate_cfg = spec.get("gate") or {}
     # the spec against its schema and tables (W.14): warn (the default)
     # prints each problem, error also refuses the build, off skips it. A
-    # notice (a family that declares no schema yet) prints nothing here; a
-    # missing jsonschema never fails a build, one notice and it goes on.
+    # notice (a family that declares no schema yet) prints nothing here. A
+    # missing jsonschema is one notice under warn and the build goes on;
+    # under error the check it asks for cannot run, so the build fails.
     from bimforge.author import spec_schema as ss
     # as gate.modified reads it: YAML 1.1 reads an unquoted `off` as
     # false, and an empty `schema:` is the default
@@ -466,6 +467,12 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         try:
             schema_bad = ss.failing(ss.check_spec(spec_path, family_paths))
         except ImportError as exc:
+            if exc.name != "jsonschema":
+                raise
+            if schema_mode == "error":
+                print(f"error: gate.schema is error, but the spec cannot be "
+                      f"checked against its schema ({exc})", file=sys.stderr)
+                return 1
             schema_bad = []
             print(f"notice: the spec is not checked against its schema "
                   f"({exc})", file=sys.stderr)

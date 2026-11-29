@@ -60,13 +60,16 @@ params:
           height_ft: {type: number, exclusiveMinimum: 0,
                       description: "clear height of a cell, ft (see
                         span_ft)"}
-          earth_cover_ft: {type: number,
+          # minimum: 0 refuses a negative cover, which the build accepts:
+          # exception 2, a cover below the top of the box is physically
+          # impossible (the selector's min: 0 says it in check_spec's
+          # second pass too)
+          earth_cover_ft: {type: number, minimum: 0,
                            description: "earth cover over the box, ft: the
                              row is the smallest MAXIMUM EARTH COVER band
                              covering it (10, then over 10 to 20); over 20
                              is a special design (D80/D81). The sheets set
-                             no minimum; a negative cover is refused (the
-                             selector's min: 0)"}
+                             no minimum; a negative cover is refused"}
           barrel_length_ft: {type: number, exclusiveMinimum: 0,
                              description: "barrel length along the
                                culvert, ft"}

@@ -98,6 +98,10 @@ params:
                   items: &curve
                     type: object
                     additionalProperties: false
+                    # Profile.elev indexes each of them (which, depends on
+                    # the station), so a curve without one fails the build
+                    required: [bvc_station, bvc_elev, evc_station, evc_elev,
+                               g_in_pct, g_out_pct, length_ft]
                     description: "a symmetric parabolic vertical curve
                       (alignment.Profile): stations ft, grades percent"
                     properties:

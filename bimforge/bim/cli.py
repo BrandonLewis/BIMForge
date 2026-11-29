@@ -3483,8 +3483,8 @@ def _run_spec_schema(args) -> int:
 
 
 def _run_spec_check(args) -> int:
-    """est-bim spec-check: 0 clean, 1 problems (a notice is not one),
-    2 the spec cannot be read."""
+    """est-bim spec-check: 0 clean, 1 problems (a notice is not one) or a
+    family or schema that cannot be loaded, 2 the spec cannot be read."""
     import yaml
 
     from bimforge.author import spec_schema as ss
@@ -3495,6 +3495,11 @@ def _run_spec_check(args) -> int:
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
         print(f"error: cannot read {args.spec}: {exc}", file=sys.stderr)
         return 2
+    except (KeyError, ValueError) as exc:
+        # a --family-path that does not load, two families of one name, a
+        # third party's PARAMS_SCHEMA or selector that is badly defined
+        print(f"error: {exc.args[0] if exc.args else exc}", file=sys.stderr)
+        return 1
     for p in problems:
         print(p.line())
     bad = ss.failing(problems)

@@ -108,3 +108,33 @@ def test_a_missing_jsonschema_names_the_schema_extra(monkeypatch, capsys):
     assert main(["spec-check", "whatever.spec.yaml"]) == 1
     assert ('pip install "bimforge[schema]"  (or "bimforge[all]")'
             in capsys.readouterr().err)
+
+
+@pytest.mark.parametrize("exc", [ValueError("a family module failed"),
+                                 KeyError("a family module failed")])
+def test_spec_check_a_family_that_cannot_load(monkeypatch, capsys, exc):
+    from bimforge.author import spec_schema as ss
+
+    def fails(*_a, **_k):
+        raise exc
+    monkeypatch.setattr(ss, "check_spec", fails)
+    assert main(["spec-check", "whatever.spec.yaml"]) == 1
+    assert (capsys.readouterr().err
+            == "error: a family module failed\n")
+
+
+def test_spec_check_with_two_families_of_one_name(tmp_path, capsys):
+    shutil.copy(EXAMPLES / "demo-box.paycodes.yaml", tmp_path)
+    spec = tmp_path / "demo-box.spec.yaml"
+    shutil.copy(EXAMPLES / "demo-box.spec.yaml", spec)
+    fams = tmp_path / "fams"
+    fams.mkdir()
+    for n in ("dup_a1", "dup_b1"):
+        (fams / f"{n}.py").write_text("FAMILIES = {'side-box': print}\n",
+                                      "utf-8")
+    text = spec.read_text("utf-8").replace("family: demo-box",
+                                           "family: side-box")
+    spec.write_text(text, "utf-8")
+    assert main(["spec-check", str(spec), "--family-path", str(fams)]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error:") and "declared in both" in err

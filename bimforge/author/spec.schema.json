@@ -184,7 +184,8 @@
                 ]
               },
               "earth_cover_ft": {
-                "description": "earth cover over the box, ft: the row is the smallest MAXIMUM EARTH COVER band covering it (10, then over 10 to 20); over 20 is a special design (D80/D81). The sheets set no minimum; a negative cover is refused (the selector's min: 0)",
+                "description": "earth cover over the box, ft: the row is the smallest MAXIMUM EARTH COVER band covering it (10, then over 10 to 20); over 20 is a special design (D80/D81). The sheets set no minimum; a negative cover is refused",
+                "minimum": 0,
                 "type": "number"
               },
               "height_ft": {
@@ -396,6 +397,15 @@
                             "type": "number"
                           }
                         },
+                        "required": [
+                          "bvc_station",
+                          "bvc_elev",
+                          "evc_station",
+                          "evc_elev",
+                          "g_in_pct",
+                          "g_out_pct",
+                          "length_ft"
+                        ],
                         "type": "object"
                       },
                       "type": "array"
@@ -432,6 +442,15 @@
                     "type": "number"
                   }
                 },
+                "required": [
+                  "bvc_station",
+                  "bvc_elev",
+                  "evc_station",
+                  "evc_elev",
+                  "g_in_pct",
+                  "g_out_pct",
+                  "length_ft"
+                ],
                 "type": "object"
               },
               "type": "array"
@@ -1381,6 +1400,15 @@
                             "type": "number"
                           }
                         },
+                        "required": [
+                          "bvc_station",
+                          "bvc_elev",
+                          "evc_station",
+                          "evc_elev",
+                          "g_in_pct",
+                          "g_out_pct",
+                          "length_ft"
+                        ],
                         "type": "object"
                       },
                       "type": "array"
@@ -1417,6 +1445,15 @@
                     "type": "number"
                   }
                 },
+                "required": [
+                  "bvc_station",
+                  "bvc_elev",
+                  "evc_station",
+                  "evc_elev",
+                  "g_in_pct",
+                  "g_out_pct",
+                  "length_ft"
+                ],
                 "type": "object"
               },
               "type": "array"
@@ -5133,7 +5170,43 @@
           "type": "integer"
         },
         "facility": {
-          "type": "object"
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "description": "a facility kind, any case (bridge, road, railway, marine, facility, site)",
+              "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee])(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "description": "a facility kind, any case (bridge, road, railway, marine, facility, site)",
+                  "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee])(?![\\s\\S])",
+                  "type": "string"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "predefined_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "bimforge.author.spatial.Facility.from_spec"
         },
         "geodetic_datum": {
           "type": "string"
