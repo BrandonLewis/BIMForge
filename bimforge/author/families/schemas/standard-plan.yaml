@@ -32,9 +32,11 @@
 # Design H. The code takes H_ft as the design H that picks the table row;
 # WallSection's docstring calls it the stem height, top of footing to top
 # of wall. The stem it draws runs from the top of footing to top_of_wall,
-# whatever H_ft is. The sheets draw Design H to finished grade (Case 1) or
-# to the gutter / toe-of-slope line (Cases 2, 3), the wall top projecting
-# above it (P.13, to verify against the sheets).
+# whatever H_ft is. The sheets draw Case 1's Design H to finished grade;
+# in the sloping cases (2, 3) they draw it to the gutter / toe-of-slope
+# line, the wall top projecting above that line (P.13, to verify against
+# the sheets). The sheets state no minimum H: the build takes the first
+# row for an H below the smallest tabulated one.
 #
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
@@ -272,7 +274,9 @@ tables:
     type_6a_case_1: &type_6
       type: object
       # B3-7A: stem 7-5/8", footing 1'-0", toe 8", read from the group for
-      # every Type 6 wall; only W is tabulated (the heel is W less the toe)
+      # every Type 6 wall; only W is tabulated (the heel is W less the toe).
+      # The 6A toe/heel may be mirrored against B3-7A, where the 8 in reads
+      # as 6A's heel (P.13)
       required: [table, stem_thickness_ft, footing_thickness_ft, toe_ft]
       properties:
         stem_thickness_ft: {type: number, exclusiveMinimum: 0}

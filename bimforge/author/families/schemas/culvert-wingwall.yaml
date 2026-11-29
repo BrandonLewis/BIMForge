@@ -37,9 +37,10 @@ params:
     tables_file: {$ref: "#/$defs/tables_file"}
     tables: {type: object, description: "inline tables, the row format below"}
     wingwalls:
-      # an empty list builds a model with no elements, which the build
-      # accepts
+      # an empty list builds a model with no elements, which the pre-emit
+      # gate refuses ("no element carries any pay code"): the build fails
       type: array
+      minItems: 1
       items:
         type: object
         additionalProperties: false

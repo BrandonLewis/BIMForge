@@ -671,6 +671,26 @@ def test_an_alignments_file_that_does_not_load_fails(tmp_path):
         ("schema", "project.alignments")]
 
 
+def test_an_alignments_file_that_is_not_yaml_fails(tmp_path):
+    path = _approach_slab_spec(tmp_path, lambda a: {"ref": "P"})
+    probs = ss.check_spec(_with_alignments(path, "alignments: [P\n"))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("schema", "project.alignments")]
+    assert "does not parse" in probs[0].message
+
+
+def test_inline_tables_beside_a_tables_file_are_refused(tmp_path):
+    # load_spec replaces the inline tables with the file's: silently lost
+    path = _pipe_headwall_spec(tmp_path)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["params"]["tables"] = {}
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    probs = ss.check_spec(path)
+    assert [(p.layer, p.path) for p in probs] == [
+        ("schema", "params.tables")]
+    assert "give one or the other" in probs[0].message
+
+
 def test_a_ref_is_resolved_for_a_family_with_no_selectors(tmp_path):
     # the refs are every family's, not only a table-driven one's
     path = _demo_spec(tmp_path)

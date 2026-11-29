@@ -29,7 +29,10 @@ exceptions, each documented. (1) JSON types are stricter than the
 build's float()/int()/str() casts: cells "1", a numeric string, a
 numeric name, extra list items are refused. (2) A schema may refuse
 input that is physically impossible or silently lost, if a comment at
-that rule says so. Anything else the build accepts must pass.
+that rule says so. Anything else the build accepts must pass. One such
+rule is every family's, in check_spec's second pass: inline
+params.tables beside a tables_file or tables_pack is refused, since
+load_spec replaces it with the merged file/pack tables (silently lost).
 """
 from __future__ import annotations
 
@@ -840,6 +843,9 @@ def _refs_problems(spec: dict) -> list[Problem]:
     from bimforge.author.placement import resolve_refs
     try:
         alignments = spec_alignments(spec)
+    except yaml.YAMLError as exc:
+        return [Problem("project.alignments", f"does not parse: {exc}",
+                        "schema")]
     except (ValueError, KeyError, TypeError, OSError) as exc:
         msg = str(exc.args[0]) if exc.args else str(exc)
         return [Problem("project.alignments", msg, "schema")]
@@ -883,6 +889,13 @@ def _second_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
             return [Problem(f"params.{key}", msg, "tables")]
         return [Problem("(spec)", msg, "schema")]
     refs = _refs_problems(spec)
+    if "tables" in raw and ("tables_file" in raw or "tables_pack" in raw):
+        # exception 2, silently lost: load_spec builds params.tables from
+        # the packs and the file alone
+        refs.append(Problem(
+            "params.tables", "load_spec replaces inline tables with the "
+            "merged tables_file/tables_pack tables: give one or the other",
+            "schema"))
     if not sels and not tschema:
         return refs     # nothing to hold the tables to
     tables = (spec.get("params") or {}).get("tables") or {}
