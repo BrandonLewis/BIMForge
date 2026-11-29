@@ -1005,13 +1005,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '192030'
   description: STRUCTURE EXCAVATION (SLOPE PROTECTION)
   unit: CY
@@ -1201,13 +1195,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193003'
   description: STRUCTURE BACKFILL (BRIDGE)
   unit: CY
@@ -1218,13 +1206,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193004'
   description: STRUCTURE BACKFILL (CULVERT)
   unit: CY
@@ -1235,13 +1217,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193006'
   description: STRUCTURE BACKFILL (SLURRY CEMENT)
   unit: CY
@@ -1252,13 +1228,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193009'
   description: STRUCTURE BACKFILL (LAGGING WALL)
   unit: CY
@@ -1269,13 +1239,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193012'
   description: STRUCTURE BACKFILL (CRIB WALL)
   unit: CY
@@ -1286,13 +1250,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193013'
   description: STRUCTURE BACKFILL (RETAINING WALL)
   unit: CY
@@ -1303,13 +1261,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193014'
   description: STRUCTURE BACKFILL (SOUND WALL)
   unit: CY
@@ -1320,13 +1272,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193017'
   description: STRUCTURE BACKFILL (CHANNEL)
   unit: CY
@@ -1337,13 +1283,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193020'
   description: STRUCTURE BACKFILL, RETAINING WALL (SOUND WALL )
   unit: CY
@@ -1361,13 +1301,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193028'
   description: STRUCTURE BACKFILL (SOIL NAIL WALL)
   unit: CY
@@ -1378,13 +1312,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193029'
   description: STRUCTURE BACKFILL (SOLDIER PILE WALL)
   unit: CY
@@ -1395,13 +1323,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193030'
   description: PERVIOUS BACKFILL MATERIAL
   unit: CY
@@ -1426,13 +1348,7 @@
   measurement:
   - >-
     The payment quantity for structure backfill does not include: 1. Volume of pervious backfill material
-    within the limits of the structure backfill 2. Volume occupied by the new structure For culverts:
-    SECTION 19 EARTHWORK 1. Depth of structure excavation is the vertical distance between original ground
-    and the bottom of the culvert trench 2. Increased depth due to unsuitable material or rock or other
-    unyielding material below the planned grade as specified in section 19-3.03H is not considered in
-    determining the depth of structure excavation 3. Structure excavation more than 0.5 foot from the
-    depth shown is a work-character change if you request an adjustment for an increased depth or the
-    Engineer orders an adjustment for a decreased depth
+    within the limits of the structure backfill 2. Volume occupied by the new structure
 - code: '193116'
   description: CONCRETE BACKFILL (SOLDIER PILE WALL)
   unit: CY
@@ -3279,7 +3195,7 @@
   measurement:
   - >-
     The payment quantity for crack and seat is the area measured with no deductions for existing cracked
-    segments. 31–35 RESERVED DIVISION V SURFACINGS AND PAVEMENTS 36 GENERAL
+    segments.
 - code: '360200'
   description: BASE BOND BREAKER
   unit: SQYD
@@ -6623,7 +6539,7 @@
     shown and the length of pipe if the limits of concrete backfill are shown.
   - >-
     If the limits of concrete backfill are not shown, the payment quantity for concrete backfill (pipe
-    trench) is the volume determined as follows: SECTION 61 GENERAL 1. Horizontal limits are determined
+    trench) is the volume determined as follows: 1. Horizontal limits are determined
     from vertical planes 6 inches outside of each side of the pipe for a diameter or span of less than
     42 inches and 12 inches outside of each side of the pipe for a diameter or span of 42 inches or greater.
     2. Upper limit is determined from a horizontal plane 12 inches above the top of the pipe. 3. Lower
@@ -8710,7 +8626,7 @@
   measurement:
   - >-
     The payment quantity for welded steel pipe casing is the length measured along the centerline of the
-    casing. 70-8–70-15 RESERVED 71 EXISTING DRAINAGE FACILITIES
+    casing.
 - code: '703460'
   description: 24" WELDED STEEL PIPE CASING (BRIDGE)
   unit: LF
@@ -8720,7 +8636,7 @@
   measurement:
   - >-
     The payment quantity for welded steel pipe casing is the length measured along the centerline of the
-    casing. 70-8–70-15 RESERVED 71 EXISTING DRAINAGE FACILITIES
+    casing.
 - code: '703502'
   description: 4" WELDED STEEL PIPE (.105" THICK)
   unit: LF

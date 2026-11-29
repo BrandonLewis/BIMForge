@@ -428,7 +428,7 @@
     definition: TOP (total 5), BOTTOM (total 6) and L BAR (total 10) bar sizes.
   notes: >-
     S48: "Footing shall be placed with long dimensions normal to axis of sign." Pedestal 3'-0" Min to
-    5'-0" Max above the footing. No standard item names this footing; items.txt has none for it (Section
+    5'-0" Max above the footing. No standard item names this footing; the 2026-04-20 item code list has none for it (Section
     56-3.01C(2)(a): foundation concrete is minor concrete).
 - code: s81-overhead-laminated-sign-panel-type-a
   sheet: S81
