@@ -987,6 +987,12 @@ MaxEarthCover:
   datatype: Real
   units: [ft]
   definition: The maximum earth cover column of the sheet's table.
+MaxSignArea:
+  name: Max sign area
+  datatype: String
+  definition: >-
+    Max AREA (SQUARE FEET) OF SIGN for the post size and height ("SINGLE POST GROUND SIGNS 100 MPH WIND
+    SPEED").
 MaxWallHeight:
   name: Max wall height
   datatype: String
@@ -1130,6 +1136,11 @@ PaidLength:
   datatype: String
   units: [ft]
   definition: '"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60MP".'
+PanelLength:
+  name: Panel length
+  datatype: Real
+  units: [ft]
+  definition: Length of a sign panel or barrier segment, as the sheet keys it.
 PanelType:
   name: Panel type
   datatype: String
@@ -1241,6 +1252,11 @@ PoleWallThickness:
   datatype: String
   units: [in]
   definition: Pole wall thickness, as tabulated.
+PostEmbedment:
+  name: Post embedment
+  datatype: String
+  units: [ft]
+  definition: Post embedment "E" for the post size.
 PostFootingDepth:
   name: Post footing depth
   datatype: String
@@ -1252,6 +1268,11 @@ PostFootingWidth:
   units: [in]
   definition: >-
     "B": footing width, "not less than 3 times maximum cross section of post with minimum of 8"".
+PostHoleDiameter:
+  name: Post hole diameter
+  datatype: String
+  units: [ft]
+  definition: Minimum diameter of post holes for the post type.
 PostLength:
   name: Post length
   datatype: String
@@ -1261,6 +1282,10 @@ PostMaterial:
   name: Post material
   datatype: String
   definition: Wood post or metal post installation.
+PostSize:
+  name: Post size
+  datatype: String
+  definition: Post size, the row of the sheet's post table.
 PostSpacing:
   name: Post spacing
   datatype: String
@@ -1431,6 +1456,23 @@ SideOpeningCount:
   units: [EA]
   definition: >-
     "More than one side opening may be required. Location and number as ordered by the Engineer."
+SignCenterHeight:
+  name: Sign center height
+  datatype: String
+  units: [ft]
+  definition: >-
+    Height "hL" and "hR" of centerline of sign above ground line at each post, shown on the project plans
+    (Note 1d); keys TABLE 2.
+SignDepth:
+  name: Sign depth
+  datatype: Real
+  units: [ft]
+  definition: Sign depth "D", as the sheet keys it.
+SignOverhang:
+  name: Sign overhang
+  datatype: Real
+  units: [ft]
+  definition: Sign panel overhang "B" beyond the post.
 SignPanelLength:
   name: Sign panel length
   datatype: Real
@@ -1474,6 +1516,15 @@ Slatted:
   name: Slatted
   datatype: String
   definition: Whether the fence is slatted, the second key of the table.
+SleeveEmbedment:
+  name: Sleeve embedment
+  datatype: String
+  units: [ft]
+  definition: Anchor sleeve length in the footing for the post size.
+SleeveSize:
+  name: Sleeve size
+  datatype: String
+  definition: Anchor SLEEVE SIZE for the post size.
 SlopeLength:
   name: Slope length
   datatype: Real
@@ -1645,6 +1696,10 @@ TopSlabThickness:
   datatype: Real
   units: [in]
   definition: Thickness of the top slab (roof).
+TotalSignArea:
+  name: Total sign area
+  datatype: String
+  definition: TOTAL SIGN AREA SQFT, the column of TABLE 2 (square feet).
 TrafficLineDetail:
   name: Traffic line detail
   datatype: String
