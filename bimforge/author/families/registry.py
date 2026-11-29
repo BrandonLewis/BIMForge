@@ -612,11 +612,12 @@ def alignment_notes(model) -> list[str]:
         found = model_alignments([model])
     except Exception:                      # a geometry the scan cannot read
         return []
-    out = []
+    seen, out = set(), []
     for al, _prof, _origin in found:
         notes = getattr(al, "curve_length_notes", None)
-        if notes is not None:
-            out += [n for n in notes() if n not in out]
+        if notes is not None and id(al) not in seen:
+            seen.add(id(al))
+            out += notes()
     return out
 
 

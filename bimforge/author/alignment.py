@@ -66,6 +66,12 @@ def parse_batter(text) -> float:
 CURVE_END_TOL_FT = 0.01 / 304.8
 
 
+def _ft5(x: float) -> str:
+    """A length to 5 decimals, trailing zeros dropped: unlike `:g`, a
+    4-digit length keeps the digits a 0.01 mm gap shows in."""
+    return f"{x:.5f}".rstrip("0").rstrip(".")
+
+
 class Alignment:
     """Tangent/curve traverse with exact station-offset resolution."""
 
@@ -122,8 +128,8 @@ class Alignment:
             if abs(gap) > tol_ft:
                 out.append(
                     f"alignment {self.name}: curve {seg.get('no') or i + 1} at "
-                    f"{sta(seg['s0'])} has length {seg['length']:g} ft, but "
-                    f"R {seg['radius']:g} x delta {seg['delta']:.6g} deg is "
+                    f"{sta(seg['s0'])} has length {_ft5(seg['length'])} ft, but "
+                    f"R {_ft5(seg['radius'])} x delta {seg['delta']:.6g} deg is "
                     f"{exact:.5f} ft: in IFC its end is {abs(gap) * 304.8:.2f} mm "
                     "from where the next segment starts. Give the length to "
                     "5 decimals, or the delta that matches it")

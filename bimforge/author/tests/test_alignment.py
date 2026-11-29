@@ -514,3 +514,18 @@ def test_a_curve_length_rounded_as_plans_print_it_is_named():
 
 def test_a_curve_length_to_five_decimals_is_not():
     assert _one_curve(349.06585).curve_length_notes() == []
+
+
+def test_a_long_curve_length_is_printed_to_its_last_digit():
+    """A 4-digit curve 0.0001 ft long must not print as the exact length:
+    `:g` would show 1000 against 1000.00000."""
+    al = Alignment({"station": 1000.0, "northing": 0.0, "easting": 0.0},
+                   [{"kind": "tangent", "bearing": "N 0-0-0 E", "length": 600.0},
+                    {"kind": "curve", "delta": "57-17-44.8062",
+                     "radius": 1000.0, "turn": "R", "length": 1000.0001},
+                    {"kind": "tangent", "bearing": "N 57-17-44.8062 E",
+                     "length": 600.0}], name="ML")
+    (note,) = al.curve_length_notes()
+    assert "has length 1000.0001 ft" in note
+    assert "is 1000.00000 ft" in note and "0.03 mm" in note
+    assert "R 1000 x" in note
