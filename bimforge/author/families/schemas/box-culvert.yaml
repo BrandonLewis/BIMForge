@@ -1,0 +1,126 @@
+# box-culvert: Caltrans D80 (single) / D81 (double) cast-in-place RC box
+# culverts (families/box_culvert.py, bimforge/author/box_section.py).
+# The rows come from a tables pack (caltrans/2025/d80-box-culvert) or the
+# project's tables_file; nothing here is an agency's value.
+#
+# From the 2025 D80/D81 sheets: 42 sizes each, spans 4 to 14 ft, the
+# largest 14x14, keyed "SxH"; under MAXIMUM EARTH COVER two columns per
+# size, 10 ft and 20 ft, read as bands (up to and including 10, then over
+# 10 to 20). "For boxes with span or height less than any of those shown
+# in table, use next greater size box"; "For boxes with span or height or
+# cover greater than those shown in tables, a special design is
+# required." The sheets set no minimum cover for the cast-in-place box
+# (a paving notch "when top is exposed").
+#
+# Cells: the family builds 1 or 2 (BoxCulvertSection). D82 says more than
+# two cells use the double box with closer f/b bars; the build refuses
+# them, so the schema does too (roadmap P.14).
+family: box-culvert
+params:
+  type: object
+  required: [culverts]
+  anyOf:
+    - required: [tables_pack]
+    - required: [tables_file]
+    - required: [tables]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    tables_pack: {$ref: "#/$defs/tables_pack"}
+    tables_file: {$ref: "#/$defs/tables_file"}
+    tables: {type: object, description: "inline tables, the row format below"}
+    culverts:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required: [name, cells, span_ft, height_ft, earth_cover_ft,
+                   barrel_length_ft]
+        additionalProperties: false
+        properties:
+          name: {type: string, minLength: 1}
+          cells: {enum: [1, 2],
+                  description: "1: single box (D80), 2: double box (D81);
+                    the family builds no more (D82's multi-cell boxes are
+                    not built)"}
+          span_ft: {type: number, exclusiveMinimum: 0,
+                    description: "clear span of a cell, ft: with height_ft,
+                      the row is the smallest tabulated SxH box covering
+                      both (D80/D81: use next greater size box); past
+                      14x14 is a special design"}
+          height_ft: {type: number, exclusiveMinimum: 0,
+                      description: "clear height of a cell, ft (see
+                        span_ft)"}
+          earth_cover_ft: {type: number,
+                           description: "earth cover over the box, ft: the
+                             row is the smallest MAXIMUM EARTH COVER band
+                             covering it (10, then over 10 to 20); over 20
+                             is a special design (D80/D81). The sheets set
+                             no minimum; a negative cover is refused"}
+          barrel_length_ft: {type: number, exclusiveMinimum: 0,
+                             description: "barrel length along the
+                               culvert, ft"}
+# Every row of the merged tables is held to this format, not only the rows
+# a spec's culverts pick: a partial row is a latent error for the next
+# culvert that picks it. Required is what BoxCulvertSection reads on every
+# row it picks; interior_wall_t_ft, haunch_ft and conc_cf_lf it reads with
+# a default.
+tables:
+  type: object
+  minProperties: 1
+  # one format for both groups and every bar mark: YAML anchors, since a
+  # tables section's $defs would be replaced by the shared ones
+  properties:
+    single: &sizes
+      type: object
+      minProperties: 1
+      description: "boxes by size, SxH ft (8x5)"
+      # keys: span x height. No pattern here: the selector reads each key
+      # with the build's own parse (box_section._parse_size_key) and names
+      # one it cannot read.
+      additionalProperties:
+        type: object
+        required: [covers]
+        properties:
+          covers:
+            type: object
+            minProperties: 1
+            description: "rows by MAXIMUM EARTH COVER, ft (10, 20): number
+              keys, unquoted"
+            additionalProperties:
+              type: object
+              required: [wall_t_ft, top_slab_ft, bot_slab_ft, a, b, e,
+                         lb_per_lf]
+              properties:
+                wall_t_ft: {type: number, exclusiveMinimum: 0,
+                            description: "exterior wall, ft (table T2)"}
+                interior_wall_t_ft: {type: number, exclusiveMinimum: 0,
+                                     description: "a double box's shared
+                                       wall, ft (default wall_t_ft)"}
+                top_slab_ft: {type: number, exclusiveMinimum: 0}
+                bot_slab_ft: {type: number, exclusiveMinimum: 0}
+                haunch_ft: {type: number, minimum: 0, default: 0}
+                a: &bar
+                  type: string
+                  # box_section.parse_bar_spec
+                  pattern: '^\s*#\d+\s*@\s*[\d.]+\s*$'
+                  description: "bar mark, size@spacing in (#5@6)"
+                b: *bar
+                e: *bar
+                lb_per_lf: {type: number, minimum: 0,
+                            description: "tabulated reinforcement, lb/lf"}
+                conc_cf_lf: {type: number, exclusiveMinimum: 0,
+                             description: "tabulated concrete, cf/lf"}
+    double: *sizes
+selectors:
+  - each: "culverts[]"
+    steps:
+      - {group: cells, map: {1: single, 2: double}, cast: int}
+      - {round_up: [span_ft, height_ft], keys: size}
+      - into: covers
+      # the 2025 D80/D81 sheets set no minimum cover for the cast-in-place
+      # box ("For boxes with span or height or cover greater than those
+      # shown in tables, a special design is required"); min: 0 refuses a
+      # negative cover, which the build accepts
+      - {round_up: earth_cover_ft, keys: number, keys_typed: true, min: 0}
