@@ -178,8 +178,8 @@ plans:
   title: PAVEMENT MARKINGS - ARROWS
   group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
   page: 26
-  class: detail
-  of: [A24A]
+  class: type
+  reason: circular and U-turn arrow types
 - number: A24J
   title: PAVEMENT MARKINGS - SPEED MEASUREMENT
   group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
@@ -512,8 +512,8 @@ plans:
   title: MIDWEST GUARDRAIL SYSTEM - TYPICAL HEIGHT MEASUREMENT, DIKE POSITIONING, AND DELINEATION DETAILS
   group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
   page: 85
-  class: detail
-  of: [A77L1, A77L2]
+  class: type
+  reason: the guard railing delineator is paid on its own (810190)
 - number: A77N5
   title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
   group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
@@ -1146,8 +1146,8 @@ plans:
   title: JOINT SEALS
   group: PAVEMENTS
   page: 187
-  class: detail
-  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+  class: type
+  reason: the joint seal is paid on its own (section 41)
 - number: P30
   title: CONCRETE PAVEMENT - END PANEL PAVEMENT TRANSITIONS
   group: PAVEMENTS
@@ -1208,14 +1208,14 @@ plans:
   title: EDGE DRAIN OUTLET AND VENT DETAILS
   group: PAVEMENTS
   page: 197
-  class: detail
-  of: [P50]
+  class: type
+  reason: edge drain outlets and vents are paid on their own
 - number: P52
   title: EDGE DRAIN CLEANOUT AND VENT DETAILS
   group: PAVEMENTS
   page: 198
-  class: detail
-  of: [P50]
+  class: type
+  reason: edge drain cleanouts and vents are paid on their own
 - number: P53
   title: CROSS DRAIN INTERCEPTOR DETAILS
   group: PAVEMENTS
@@ -1812,7 +1812,8 @@ plans:
   title: LANDSCAPE DETAILS (SWING JOINT AND PROTECTOR)
   group: LANDSCAPE AND EROSION CONTROL
   page: 300
-  class: type
+  class: detail
+  of: [H4]
 - number: H6
   title: LANDSCAPE DETAILS
   group: LANDSCAPE AND EROSION CONTROL
@@ -1836,7 +1837,7 @@ plans:
   group: LANDSCAPE AND EROSION CONTROL
   page: 304
   class: detail
-  of: [H4, H5, H6, H7, H8]
+  of: [H4, H6, H7, H8]
 - number: H10
   title: IRRIGATION CONTROLLER ENCLOSURE CABINET
   group: LANDSCAPE AND EROSION CONTROL
@@ -1862,8 +1863,8 @@ plans:
   title: TEMPORARY CRASH CUSHION - SAND FILLED (UNIDIRECTIONAL)
   group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
   page: 309
-  class: detail
-  of: [T1A]
+  class: type
+  reason: crash cushion arrays TU11, TU17 and TU21
 - number: T1B
   title: TEMPORARY CRASH CUSHION - SAND FILLED (BIDIRECTIONAL)
   group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
@@ -1943,7 +1944,7 @@ plans:
   group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
   page: 323
   class: detail
-  of: [T3F]
+  of: [T4]
 - number: T5
   title: TEMPORARY TERMINAL SECTION (TYPE K)
   group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
@@ -2204,20 +2205,18 @@ plans:
   title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY DRAINAGE INLET PROTECTION)
   group: TEMPORARY WATER POLLUTION CONTROL
   page: 363
-  class: detail
-  of: [T61]
+  class: type
+  reason: drainage inlet protection types of their own
 - number: T63
   title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY DRAINAGE INLET PROTECTION)
   group: TEMPORARY WATER POLLUTION CONTROL
   page: 364
-  class: detail
-  of: [T61]
+  class: type
 - number: T64
   title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY DRAINAGE INLET PROTECTION)
   group: TEMPORARY WATER POLLUTION CONTROL
   page: 365
-  class: detail
-  of: [T61]
+  class: type
 - number: T65
   title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY HIGH-VISIBILITY FENCE)
   group: TEMPORARY WATER POLLUTION CONTROL
@@ -2388,6 +2387,7 @@ plans:
   group: DECK DRAINS
   page: 396
   class: type
+  reason: deck drain Types A and B, area, pedestrian structure and bleeder drains
 - number: B7-6
   title: DECK DRAINS - TYPES D-1 AND D-2
   group: DECK DRAINS
@@ -2797,44 +2797,44 @@ plans:
   group: OVERHEAD SIGNS (TRUSS)
   page: 468
   class: detail
-  of: [S101, S106]
-  reason: parts of truss sign structures
+  of: [S31, S32, S101, S106]
+  reason: parts of truss sign structures, tubular and versatile
 - number: S17
   title: OVERHEAD SIGNS - WALKWAY DETAILS No. 2
   group: OVERHEAD SIGNS (TRUSS)
   page: 469
   class: detail
-  of: [S101, S106]
+  of: [S31, S32, S101, S106]
 - number: S18
   title: OVERHEAD SIGNS - WALKWAY SAFETY RAILING DETAILS
   group: OVERHEAD SIGNS (TRUSS)
   page: 470
   class: detail
-  of: [S101, S106]
+  of: [S31, S32, S101, S106]
 - number: S19
   title: OVERHEAD SIGNS - TRUSS, SIGN MOUNTING DETAILS - LAMINATED PANEL - TYPE A
   group: OVERHEAD SIGNS (TRUSS)
   page: 471
   class: detail
-  of: [S101, S106]
+  reason: chord angle details of the non-versatile truss, which has no type sheet in this edition
 - number: S20
   title: OVERHEAD SIGNS - STEEL FRAMES - REMOVABLE SIGN PANEL FRAMES
   group: OVERHEAD SIGNS (TRUSS)
   page: 472
   class: detail
-  of: [S101, S106]
+  of: [S31, S32, S101, S106]
 - number: S21
   title: OVERHEAD SIGNS - REMOVABLE SIGN PANEL FRAMES MOUNTING DETAILS
   group: OVERHEAD SIGNS (TRUSS)
   page: 473
   class: detail
-  of: [S101, S106]
+  of: [S31, S32, S92, S101, S106]
 - number: S22
   title: OVERHEAD SIGNS - TRUSS, REMOVABLE SIGN PANEL FRAMES - 110" AND 120" SIGN PANELS
   group: OVERHEAD SIGNS (TRUSS)
   page: 474
   class: detail
-  of: [S101, S106]
+  of: [S31, S32, S101, S106]
 - number: S30
   title: OVERHEAD SIGNS - TUBULAR, INSTRUCTIONS AND EXAMPLES
   group: OVERHEAD SIGNS (TUBULAR)
@@ -3112,8 +3112,8 @@ plans:
   title: OVERHEAD SIGNS - VERSATILE TRUSS, WALKWAY DETAILS No. 2
   group: OVERHEAD SIGNS - VERSATILE TRUSS
   page: 519
-  class: detail
-  of: [S101, S106]
+  class: type
+  reason: the walkway grating is paid on its own (560230)
 - number: S117
   title: OVERHEAD SIGNS - VERSATILE TRUSS, WALKWAY DETAILS No. 3
   group: OVERHEAD SIGNS - VERSATILE TRUSS
@@ -3231,14 +3231,14 @@ plans:
   title: ELECTRICAL SYSTEMS (CONTROLLER CABINET FOUNDATION AND PAD DETAILS)
   group: ELECTRICAL SYSTEMS - CONTROLLER CABINETS
   page: 540
-  class: detail
-  of: [ES-3C]
+  class: type
+  reason: the Model 342LX, 344LX and 346LX cabinet foundation
 - number: ES-3C2
   title: ELECTRICAL SYSTEMS (CONTROLLER CABINET FOUNDATION DETAILS)
   group: ELECTRICAL SYSTEMS - CONTROLLER CABINETS
   page: 541
   class: detail
-  of: [ES-3C]
+  of: [ES-3C1]
 - number: ES-3D
   title: ELECTRICAL SYSTEMS (TELEPHONE DEMARCATION CABINET, TYPE A)
   group: ELECTRICAL SYSTEMS - TELEPHONE DEMARCATION CABINETS
@@ -3276,7 +3276,7 @@ plans:
   group: ELECTRICAL SYSTEMS - SIGNAL HEADS, SIGNAL FACES AND MOUNTINGS
   page: 548
   class: detail
-  of: [ES-4C]
+  of: [ES-4B, ES-4C, ES-7J]
 - number: ES-4B
   title: ELECTRICAL SYSTEMS (PEDESTRIAN SIGNAL HEADS)
   group: ELECTRICAL SYSTEMS - SIGNAL HEADS, SIGNAL FACES AND MOUNTINGS
@@ -3549,8 +3549,9 @@ plans:
   title: ELECTRICAL SYSTEMS (EMS AND FBE WIRING DIAGRAMS)
   group: ELECTRICAL SYSTEMS - EXTINGUISHABLE MESSAGE SIGN
   page: 596
-  class: not modelled
-  reason: wiring diagram
+  class: detail
+  of: [ES-7J, ES-7K]
+  reason: the flashing beacon enclosure that ES-7J and ES-7K mount
 - number: ES-14C
   title: ELECTRICAL SYSTEMS (EXTINGUISHABLE MESSAGE SIGN ON A FULL CANTILEVER)
   group: ELECTRICAL SYSTEMS - EXTINGUISHABLE MESSAGE SIGN
@@ -3618,50 +3619,48 @@ plans:
   title: TEMPORARY WOOD POLES - GUYED - NO SIGNALS ON SPANS
   group: TEMPORARY WOOD POLES
   page: 608
-  class: detail
-  of: [ES-18B]
+  class: type
+  reason: guyed temporary wood pole cases, with their own pole selection table
 - number: ES-18D
   title: TEMPORARY WOOD POLES - GUYED - WITH SIGNAL FACES ON SPANS
   group: TEMPORARY WOOD POLES
   page: 609
-  class: detail
-  of: [ES-18B]
+  class: type
 - number: ES-18E
   title: TEMPORARY WOOD POLES - NON-GUYED - WITH SIGNAL FACES ON SPAN
   group: TEMPORARY WOOD POLES
   page: 610
-  class: detail
-  of: [ES-18B]
+  class: type
 - number: ES-19A
   title: TEMPORARY WOOD POLES - DETAILS No. 1
   group: TEMPORARY WOOD POLES
   page: 611
   class: detail
-  of: [ES-18B]
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
 - number: ES-19B
   title: TEMPORARY WOOD POLES - DETAILS No. 2
   group: TEMPORARY WOOD POLES
   page: 612
   class: detail
-  of: [ES-18B]
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
 - number: ES-19C
   title: TEMPORARY WOOD POLES - DETAILS No. 3
   group: TEMPORARY WOOD POLES
   page: 613
   class: detail
-  of: [ES-18B]
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
 - number: ES-19D
   title: TEMPORARY WOOD POLES - DETAILS No. 4
   group: TEMPORARY WOOD POLES
   page: 614
   class: detail
-  of: [ES-18B]
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
 - number: ES-19E
   title: TEMPORARY WOOD POLES - DETAILS No. 5
   group: TEMPORARY WOOD POLES
   page: 615
   class: detail
-  of: [ES-18B]
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
 specifications:
 - section: 1
   title: GENERAL
