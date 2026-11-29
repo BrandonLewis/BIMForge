@@ -17,6 +17,17 @@ properties; a reader of the old name must read the new one.
   length 349.07 ft, but R 1000 x delta 20 deg is 349.06585 ft: ...` for
   each such curve over 0.01 mm (ALS016's tolerance), and builds on.
   `Alignment.curve_length_notes`.
+- **A readiness test (W.17).** `test_readiness.py` builds every example
+  and conformance spec and holds it to its row of
+  `bimforge/bim/tests/readiness.yaml` both ways: a column lost fails, and
+  a column gained fails until its row is raised. `bimforge.bim.readiness`
+  measures a file by the "Family readiness" columns, and ROADMAP.md's grid
+  must be the file rendered.
+- **Four more shipped examples:** `caltrans-b9-approach-slab`, `spillway`,
+  `pipe-supports`, and `sacramento-county-9-26h-headwall`, the 24 in pipe
+  row of the County of Sacramento's Standard Drawings 9-26H and 9-26G with
+  the trash rack and guardrail. The 9-26H family is simpler than the
+  drawings (P.15).
 
 ### Changed
 
@@ -31,6 +42,16 @@ properties; a reader of the old name must read the new one.
   so each ends in IFC (length / radius) where the next segment starts; the
   road's EC and end move 0.004 ft back, to 19+49.06585 and 25+49.06585,
   its profiles with them. ALS016 and PSE001 leave `scripts/bsi_baseline.yaml`.
+- **Four conformance specs are examples now (W.17).** A reader building
+  `conformance_specs/approach-slab.spec.yaml`,
+  `headwall-926-rack-guardrail.spec.yaml`, `spillway.spec.yaml` or
+  `pipe-supports.spec.yaml` finds them in `bimforge/author/examples` as
+  `caltrans-b9-approach-slab`, `sacramento-county-9-26h-headwall`,
+  `spillway` and `pipe-supports`. A new conformance spec,
+  `demo-box-facility-part`, writes a facility part.
+- The conformance suite builds every spec once a run, in a session fixture
+  (`built`, `bimforge/bim/tests/conftest.py`) that `test_readiness.py`
+  shares.
 
 ### Fixed
 
