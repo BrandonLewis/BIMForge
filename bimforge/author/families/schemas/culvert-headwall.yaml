@@ -1,0 +1,217 @@
+# culvert-headwall: Caltrans D90 pipe-culvert headwalls (inlet) and
+# endwalls (outlet) with Type A/B/C flared wingwalls on one continuous
+# B3 Type-1 footing (families/culvert_headwall.py, with
+# culvert_headwall_section.py, culvert_headwall_wingwall.py and
+# culvert_headwall_rebar.py).
+#
+# D90 fixes very little: its Note 4 has the Engineer vary wingwall
+# elevation, length and flare in the field, and the wall and footing
+# (C, B, F, W, T, batter) come from B3-1A/1B/1C. So the tables are three
+# parts, merged: the B3 Type-1 rows (type_1_case_1, the B3 pack or the
+# project's tables_file), the D90 sheet-fixed rules (the pack
+# caltrans/2025/d90-headwall: d90.wingwall_types, d90.type_c_barrier,
+# d90.pipe, ...), and the project's field-varied d90.wingwalls catalog and
+# d90.schedule. Nothing here is an agency's value.
+family: culvert-headwall
+params:
+  type: object
+  required: [structures]
+  anyOf:
+    - required: [tables_pack]
+    - required: [tables_file]
+    - required: [tables]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    tables_pack: {$ref: "#/$defs/tables_pack"}
+    tables_file: {$ref: "#/$defs/tables_file"}
+    tables: {type: object, description: "inline tables, the row format below"}
+    structures:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required: [name, design_h_ft, length_ft, pipe]
+        additionalProperties: false
+        properties:
+          name: {type: string, minLength: 1}
+          kind: {enum: [headwall, endwall], default: headwall,
+                 description: "headwall: the inlet; endwall: the outlet,
+                   whose flow line may not sit above an inlet's"}
+          design_h_ft: {type: number, exclusiveMinimum: 0,
+                        description: "design H of the headwall panel, ft:
+                          the wall and footing are the B3 Type-1 row of
+                          the smallest tabulated H at or above it, with a
+                          0.5 ft grace (d90.wall_height_tolerance_ft)"}
+          length_ft: {type: number, exclusiveMinimum: 0,
+                      description: "headwall panel length, ft"}
+          skew_deg: {type: number, default: 0,
+                     description: "plan skew of the pipe through the wall,
+                       deg: widens the opening to an ellipse"}
+          fl_elev_ft: {type: number,
+                       description: "flow line (pipe invert) elevation, ft;
+                         without it the structure stays on the local
+                         datum"}
+          bearing_deg: {type: number, default: 0,
+                        description: "plan rotation of the structure, deg"}
+          position_ft:
+            type: array
+            minItems: 2
+            maxItems: 2
+            items: {type: number}
+            default: [0, 0]
+            description: "plan offset of the structure, [x, y] ft"
+          cover_in: {type: number, exclusiveMinimum: 0, default: 2.0,
+                     description: "reinforcement cover, in"}
+          pipe:
+            type: object
+            required: [dia_ft, center_ft]
+            additionalProperties: false
+            properties:
+              dia_ft: {type: number, exclusiveMinimum: 0,
+                       description: "pipe diameter, ft"}
+              center_ft: {type: number,
+                          description: "pipe center along the panel, ft"}
+              center_z_ft: {type: number,
+                            description: "pipe center above the top of
+                              footing, ft (default dia_ft / 2 + 0.5: the
+                              invert 6 in up)"}
+              material: {enum: [rc, rcp, concrete, metal, cmp, steel],
+                         default: rc,
+                         description: "rc/rcp/concrete takes the D90 Note
+                           6 distribution bars (d90.schedule.pipe_dist);
+                           metal/cmp/steel takes hook bolts, no bars. The
+                           build also takes upper case"}
+          wingwalls:
+            type: array
+            maxItems: 2
+            description: "at most one per side"
+            items:
+              type: object
+              required: [type]
+              additionalProperties: false
+              properties:
+                type: {type: string, minLength: 1,
+                       description: "a key of the project's d90.wingwalls
+                         catalog (A, B, C); a Type C wing carries the Type
+                         836 barrier"}
+                side: {enum: [left, right], default: left}
+                footing: {enum: [flat, swept, stepped], default: flat,
+                          description: "the wing's top of footing: level,
+                            one linear descent, or level runs stepped by
+                            the B3-5 rise"}
+                base_drop_ft: {type: number, minimum: 0, default: 0,
+                               description: "total drop of the top of
+                                 footing from the headwall corner to the
+                                 free end, ft (ignored when flat)"}
+# Every row of the merged tables is held to this format, not only the rows
+# a spec's structures pick. Required is what the family reads on every
+# structure; the parts the D90 pack does not carry (type_1_case_1, the
+# project's d90.wingwalls and d90.schedule) are not required here, since
+# the pack alone must fit: the selectors below find them missing.
+tables:
+  type: object
+  properties:
+    type_1_case_1:
+      type: object
+      required: [table]
+      properties:
+        table:
+          type: object
+          minProperties: 1
+          # keys: design H, ft (4, 6, "6"): the selector reads each key
+          # as the build does (float) and names one it cannot read
+          additionalProperties:
+            type: object
+            required: [W_ft, C_ft, B_ft, T_ft, F_ft, batter]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+              C_ft: {type: number, minimum: 0}
+              B_ft: {type: number, exclusiveMinimum: 0}
+              T_ft: {type: number, exclusiveMinimum: 0}
+              F_ft: {type: number, exclusiveMinimum: 0}
+              batter:
+                description: "back-face batter, run:rise (0.5:12) or NONE
+                  (alignment.parse_batter)"
+                anyOf:
+                  - type: string
+                    pattern: '^\s*([Nn][Oo][Nn][Ee]|0|[0-9.]+\s*:\s*[0-9.]+)?\s*$'
+                  - const: 0
+    d90:
+      type: object
+      properties:
+        wall_height_tolerance_ft: {type: number, minimum: 0}
+        wingwalls:
+          type: object
+          description: "the project's field-varied wingwall catalog, by
+            type (D90 Note 4)"
+          additionalProperties:
+            type: object
+            required: [angle_deg, length_ft, h_far_ft]
+            properties:
+              angle_deg: {type: number,
+                          description: "flare from the headwall line, deg"}
+              length_ft: {type: number, exclusiveMinimum: 0}
+              h_far_ft: {type: number, minimum: 0,
+                         description: "wall height at the free end, ft"}
+              barrier: {description: "a Type C wing's own barrier row
+                (d90.type_c_barrier's format), else the shared one"}
+        schedule:
+          type: object
+          description: "the project's bar schedule (D90 takes the B3
+            Type-1 reinforcing)"
+          required: [wall_vert, footing, wing_vert]
+          properties:
+            wall_vert: &spaced
+              type: object
+              required: [size, spacing_in]
+              properties:
+                size: {type: integer, minimum: 3}
+                spacing_in: {type: number, exclusiveMinimum: 0}
+            footing: *spaced
+            wing_vert: *spaced
+            pipe_dist:
+              type: object
+              description: "read for an RC pipe only"
+              required: [size, count]
+              properties:
+                size: {type: integer, minimum: 3}
+                count: {type: integer, minimum: 0}
+        type_c_barrier:
+          type: object
+          description: "the Type 836 section on Type C wings (B11-80):
+            read only when a structure has one"
+          properties:
+            shape: {type: string, minLength: 1}
+            barrier_type: {type: [string, integer]}
+            h_ft: {type: [number, "null"]}
+            height_ft: {type: number}
+            haunch_ft: {type: number, minimum: 0}
+            bars:
+              type: object
+              required: [longitudinal, ties]
+selectors:
+  # the headwall panel's wall and footing: WallSection("1", design_h_ft),
+  # the B3 Type-1 Case 1 table with the build's 6-in grace (the D90 pack's
+  # wall_height_tolerance_ft: 0.5)
+  - each: "structures[]"
+    steps:
+      - into: type_1_case_1
+      - into: table
+      - {round_up: design_h_ft, keys: number, grace: 0.5}
+  # the bar schedule, which the build requires once there is a structure
+  - each: "structures[]"
+    steps:
+      - into: d90
+      - into: schedule
+  # each wingwall's catalog row, by its type
+  - each: "structures[].wingwalls[]"
+    steps:
+      - into: d90
+      - into: wingwalls
+      - group: type
+  # Not expressed: a Type C wing needs a barrier section with a shape (the
+  # wing's own d90.wingwalls.C.barrier, else d90.type_c_barrier). That
+  # lookup turns on the type's value being C, which no step kind can say;
+  # the build still refuses it.
