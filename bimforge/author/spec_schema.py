@@ -720,6 +720,8 @@ def declared(schema: dict, read_path: str) -> bool:
     under it."""
     def walk(node, tokens):
         node = _resolve(node, schema)
+        if node is False:
+            return False
         if not tokens:
             return True
         if node is True or node == {}:
@@ -729,6 +731,10 @@ def declared(schema: dict, read_path: str) -> bool:
                    if isinstance(b, dict)
                    and ("properties" in b or "items" in b)):
                 return True
+        if any(walk(node[k], tokens) for k in ("if", "then", "else")
+               if isinstance(node.get(k), dict)
+               and ("properties" in node[k] or "items" in node[k])):
+            return True
         tok, rest = tokens[0], tokens[1:]
         if tok.startswith("["):
             items = node.get("items")
@@ -740,3 +746,30 @@ def declared(schema: dict, read_path: str) -> bool:
         return extra is not False and walk(
             extra if isinstance(extra, dict) else {}, rest)
     return walk(schema, _TOKEN.findall(read_path))
+
+
+def tracked_reads(spec_path, family_paths=()) -> tuple[set, set]:
+    """(seen, tried): the params paths a family reads, and those it asks
+    for, building `spec_path` as `est-bim build` does up to the gate: the
+    model, the paycodes, then the pre-emit checks (a check may read a
+    param). Nothing is written. A spec with a terrain: block needs its
+    ground fetched for a family that takes it (road-corridor)."""
+    from bimforge.author import gate, paycodes as pc_mod
+    from bimforge.author.families.registry import (
+        get, load_spec, spec_alignments, spec_params)
+    from bimforge.author.params_tracking import ProbingParams
+    from bimforge.author.project import ProjectContext
+    spec = load_spec(spec_path)
+    builder = get(spec["family"], family_paths)
+    ctx = ProjectContext.from_spec(spec["project"])
+    params = spec_params(spec, spec_alignments(spec))
+    terrain = spec.get("_terrain")
+    if terrain is not None and getattr(builder, "takes_terrain", False):
+        params = dict(params)
+        params["terrain"] = terrain
+    tracked = ProbingParams(params)
+    model = builder(tracked, ctx)
+    pc = pc_mod.load(spec["paycodes"])
+    pc_mod.apply(model, pc)
+    gate.run_pre(model, pc)
+    return tracked.seen(), tracked.tried()

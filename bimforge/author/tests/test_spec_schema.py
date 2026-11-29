@@ -597,3 +597,23 @@ def test_declared_walks_objects_arrays_and_open_refs():
     assert not ss.declared(sch, "headwalls[0].colour")
     assert not ss.declared(sch, "skew_deg")
     assert ss.declared(sch, "tables.headwall.3-11.T_ft")   # open object
+
+
+def test_declared_follows_escaped_refs_branches_and_false():
+    root = {"$defs": {"a/b": {"type": "object", "properties": {"x": {}},
+                              "additionalProperties": False}}}
+    sch = {**root, "type": "object", "additionalProperties": False,
+           "properties": {
+               "r": {"$ref": "#/$defs/a~1b"},
+               "u": {"anyOf": [{"type": "null"},
+                               {"properties": {"y": {}}}]},
+               "o": {"oneOf": [{"properties": {"z": {}}}]},
+               "c": {"additionalProperties": False,
+                     "if": {"properties": {"k": {}}},
+                     "then": {"properties": {"t": {}}},
+                     "else": {"properties": {"e": {}}}},
+               "no": False}}
+    assert ss.declared(sch, "r.x") and not ss.declared(sch, "r.q")
+    assert ss.declared(sch, "u.y") and ss.declared(sch, "o.z")
+    assert ss.declared(sch, "c.t") and ss.declared(sch, "c.e")
+    assert not ss.declared(sch, "no") and not ss.declared(sch, "no.a")

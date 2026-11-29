@@ -48,31 +48,27 @@ def test_a_spec_passes_check_spec(spec):
     assert not problems, "\n".join(p.line() for p in problems)
 
 
-def _reads(spec: Path) -> set[str]:
-    """Every params path the family reads building `spec` (its model only:
-    no gate, no emitter)."""
-    from bimforge.author.families.registry import (get, load_spec,
-                                                   spec_alignments,
-                                                   spec_params)
-    from bimforge.author.params_tracking import TrackedParams
-    from bimforge.author.project import ProjectContext
-    loaded = load_spec(spec)
-    if loaded.get("terrain"):
-        pytest.skip("a terrain: block: its reads need the terrain fetch")
-    ctx = ProjectContext.from_spec(loaded["project"])
-    tracked = TrackedParams(spec_params(loaded, spec_alignments(loaded)))
-    get(loaded["family"])(tracked, ctx)
-    return tracked.seen()
+def _reads(spec: Path, monkeypatch) -> set[str]:
+    """Every params path the family reads or asks for building `spec`
+    (ss.tracked_reads: the model, the paycodes and the pre-emit gate)."""
+    from bimforge.author.families.registry import get, load_spec
+    if load_spec(spec).get("_terrain") is not None:
+        from bimforge.terrain.testing import offline
+        offline(monkeypatch)       # the ground answered locally
+        if getattr(get(_family(spec)), "takes_terrain", False):
+            pytest.skip("a terrain-taking family: its reads need the ground")
+    seen, tried = ss.tracked_reads(spec)
+    return seen | tried
 
 
 @pytest.mark.parametrize("spec", SPECS, ids=lambda p: p.stem)
-def test_every_parameter_a_family_reads_is_declared(spec):
+def test_every_parameter_a_family_reads_is_declared(spec, monkeypatch):
     name = _family(spec)
     if name in PENDING:
         pytest.skip(f"{name}: its schema is PR 2's")
     schema = ss.family_schema(name)
     assert schema, f"{name} declares no schema"
-    undeclared = sorted(p for p in _reads(spec)
+    undeclared = sorted(p for p in _reads(spec, monkeypatch)
                         if not p.startswith("tables")
                         and not ss.declared(schema, p))
     assert not undeclared, (f"{name} reads parameters its schema does not "

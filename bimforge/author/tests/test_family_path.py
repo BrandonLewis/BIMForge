@@ -7,7 +7,8 @@ import pytest
 import yaml
 
 from bimforge.author.families import registry
-from bimforge.author.params_tracking import TrackedParams, unread_params
+from bimforge.author.params_tracking import (ProbingParams, TrackedParams,
+                                             unread_params)
 
 EXAMPLES = Path(registry.__file__).resolve().parents[1] / "examples"
 
@@ -167,3 +168,16 @@ def test_a_style_pack_must_be_a_name(tmp_path):
     spec = _spec(tmp_path, family="demo-box", style_pack=["a", "list"])
     with pytest.raises(ValueError, match="style_pack"):
         registry.load_spec(spec)
+
+
+def test_probing_params_records_a_read_of_an_absent_key():
+    t = ProbingParams({"a": 1, "w": [{"cover_in": 2}, {}], "m": {"x": 1}})
+    assert t.get("nope", 5) == 5
+    assert t["w"][1].get("cover_in", 3) == 3
+    assert t["w"][0].get("cover_in") == 2
+    assert t["m"].get("y") is None
+    assert {"nope", "w[1].cover_in", "w[0].cover_in", "m.y"} <= t.tried()
+    assert "nope" not in t.seen() and "w[1].cover_in" not in t.seen()
+    assert "w[0].cover_in" in t.seen()
+    plain = TrackedParams({"a": 1})
+    assert plain.get("zz") is None and "zz" not in plain.seen()
