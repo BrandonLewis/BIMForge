@@ -1,0 +1,3665 @@
+# Caltrans 2025 dictionary, B series (bridge standard plans): one class per type the
+# sheets define, read from the sheets the inventory classes `type` and their details.
+# Built into bimforge/caltrans/dictionary/caltrans-2025.bsdd.json by
+# scripts/build_caltrans_dictionary.py. `ifc_reason`, `notes` and `unread` stay here:
+# `unread` lists what could not be read off the sheet, never guessed.
+
+- code: b2-3-cidh-concrete-pile-16in
+  sheet: B2-3
+  name: 16" cast-in-drilled-hole concrete pile
+  definition: >-
+    A 16" (1'-4") reinforced concrete pile cast in a drilled hole, "CONCRETE TO BE PLACED IN DRY HOLE",
+    for DESIGN CAPACITY 90 kip and 140 kip.
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); BORED
+    is the pile cast in a drilled hole.
+  pset: Pset_PileCommon
+  spec_sections: [49]
+  pay_items:
+    '490601': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (LF)
+  properties:
+  - code: PileDiameter
+    role: parameter
+    unit: in
+    values: ['16']
+    definition: Nominal pile diameter.
+  - code: DesignCapacity
+    role: parameter
+    values: [90 kip, 140 kip]
+    definition: The pile's design capacity class, as the sheet's DESIGN CAPACITY heading prints it.
+  notes: >-
+    Design capacity 90 kip and 140 kip: compression 90 kip / 140 kip (service), tension 56 kip (service),
+    per the DESIGN NOTES. "Reinforcement extending into footing shall be hooked as required to provide
+    clearance to top of footing." "Piles shall be extended only in accordance with details shown on the
+    Project Plans." Anchor and load test pile reinforcement: see B2-10.
+  unread: >-
+    Which of the two bar callouts (#6 TOTAL 6, #8 TOTAL 6) belongs to the 16" pile was not confirmed against
+    the drawing; the bars are left out.
+- code: b2-3-cidh-concrete-pile-24in
+  sheet: B2-3
+  name: 24" cast-in-drilled-hole concrete pile
+  definition: >-
+    A 24" (2'-0") reinforced concrete pile cast in a drilled hole, for DESIGN CAPACITY 200 kip, drawn
+    with and without inspection tubes.
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); BORED
+    is the pile cast in a drilled hole.
+  pset: Pset_PileCommon
+  spec_sections: [49]
+  pay_items:
+    '490603': 24" CAST-IN-DRILLED-HOLE CONCRETE PILING (LF)
+  properties:
+  - code: PileDiameter
+    role: parameter
+    unit: in
+    values: ['24']
+    definition: Nominal pile diameter.
+  - code: DesignCapacity
+    role: parameter
+    values: [200 kip]
+    definition: The pile's design capacity class, as the sheet's DESIGN CAPACITY heading prints it.
+  - code: InspectionTubes
+    role: parameter
+    values: [With inspection tubes, Without inspection tubes]
+    definition: Whether the pile is built with or without inspection tubes.
+  notes: >-
+    Design capacity 200 kip: compression 200 kip (service), tension 80 kip (service). Inspection tubes
+    "(2" ID) TOTAL 2". Pile extension only per the Project Plans.
+  unread: Bar callouts for the 24" pile not confirmed against the drawing; left out.
+- code: b2-5-pile-class-90
+  sheet: B2-5
+  also: [B2-10, B2-11]
+  name: Pile Class 90
+  definition: >-
+    A driven Class 90 pile built as one of four alternatives: "V" steel pipe filled with concrete (PP14),
+    "W" open end unfilled steel pipe (PP14), or "X"/"Y" precast prestressed concrete.
+  ifc: [IfcPile, IfcPileDRIVEN]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); every
+    alternative on the sheet is a driven pile (DRIVE PILE pay item).
+  pset: Pset_PileCommon
+  spec_sections: [49]
+  pay_items:
+    '490736': FURNISH PILING (CLASS 90) (LF)
+    '490737': DRIVE PILE (CLASS 90) (EA)
+  properties:
+  - code: PileAlternative
+    role: parameter
+    values: [V, W, X, Y]
+    definition: The pile alternative the Contractor builds, by the sheet's letter.
+  - code: RequiredNominalTensionResistance
+    role: project
+    values: [60 kips OR LESS, GREATER THAN 60 kips]
+    definition: >-
+      The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
+      the Pile Data Table on the project plans.
+  - code: AnchorBars
+    role: output
+    values: ['#6', '#8']
+    definition: '"A" bars (pile anchor bars) for the tension column.'
+  - code: EmbedmentE
+    role: output
+    unit: ft
+    values: [1-8, 2-8]
+    definition: '"E" dimension (anchor bar embedment) for the tension column.'
+  notes: >-
+    Compression 90 kip, tension 36 kip (service). Steel pipe: "CLASS 90 = PP14 x 0.375", "CLASS 140 =
+    PP14 x 0.438"; "At the Contractor's option, alternative steel pipe with at least the diameter and
+    wall thickness shown on these plans may be used. The diameter shall not exceed 1'-6"." "Maximum cutoff
+    length at the top of the Alternative "X" and Alternative "Y" Piles is 10'-0"." Tension resistance
+    comes from the Pile Data Table on the Project Plans.
+- code: b2-5-pile-class-140
+  sheet: B2-5
+  also: [B2-10, B2-11]
+  name: Pile Class 140
+  definition: >-
+    A driven Class 140 pile built as one of four alternatives: "V" steel pipe filled with concrete (PP14),
+    "W" open end unfilled steel pipe (PP14), or "X"/"Y" precast prestressed concrete.
+  ifc: [IfcPile, IfcPileDRIVEN]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); every
+    alternative on the sheet is a driven pile (DRIVE PILE pay item).
+  pset: Pset_PileCommon
+  spec_sections: [49]
+  pay_items:
+    '490738': FURNISH PILING (CLASS 140) (LF)
+    '490739': DRIVE PILE (CLASS 140) (EA)
+  properties:
+  - code: PileAlternative
+    role: parameter
+    values: [V, W, X, Y]
+    definition: The pile alternative the Contractor builds, by the sheet's letter.
+  - code: RequiredNominalTensionResistance
+    role: project
+    values: [60 kips OR LESS, GREATER THAN 60 kips]
+    definition: >-
+      The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
+      the Pile Data Table on the project plans.
+  - code: AnchorBars
+    role: output
+    values: ['#6', '#8']
+    definition: '"A" bars (pile anchor bars) for the tension column.'
+  - code: EmbedmentE
+    role: output
+    unit: ft
+    values: [1-8, 2-8]
+    definition: '"E" dimension (anchor bar embedment) for the tension column.'
+  notes: >-
+    Compression 140 kip, tension 56 kip (service). Steel pipe: "CLASS 90 = PP14 x 0.375", "CLASS 140 =
+    PP14 x 0.438"; "At the Contractor's option, alternative steel pipe with at least the diameter and
+    wall thickness shown on these plans may be used. The diameter shall not exceed 1'-6"." "Maximum cutoff
+    length at the top of the Alternative "X" and Alternative "Y" Piles is 10'-0"." Tension resistance
+    comes from the Pile Data Table on the Project Plans.
+- code: b2-8-pile-class-200
+  sheet: B2-8
+  also: [B2-10, B2-11]
+  name: Pile Class 200
+  definition: >-
+    A driven Class 200 pile built as alternative "W" steel pipe pile PP 16 x 0.500, or "X"/"Y" precast
+    prestressed concrete.
+  ifc: [IfcPile, IfcPileDRIVEN]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); the alternatives
+    are driven piles (DRIVE PILE (CLASS 200)).
+  pset: Pset_PileCommon
+  spec_sections: [49]
+  pay_items:
+    '490780': FURNISH PILING (CLASS 200) (LF)
+    '490781': DRIVE PILE (CLASS 200) (EA)
+  properties:
+  - code: PileAlternative
+    role: parameter
+    values: [W, X, Y]
+    definition: The pile alternative the Contractor builds, by the sheet's letter.
+  - code: RequiredNominalTensionResistance
+    role: project
+    values: [75 kips OR LESS, GREATER THAN 75 kips]
+    definition: >-
+      The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
+      the Pile Data Table on the project plans.
+  - code: EmbedmentE
+    role: output
+    unit: ft
+    values: [1-8, 2-8]
+    definition: '"E" dimension (anchor bar embedment) for the tension column.'
+  notes: >-
+    Compression 200 kip, tension 80 kip (service); 400 kip / 200 kip nominal axial structural resistance.
+    Steel pipe alternative diameter "shall not exceed 1'-6"". "Maximum cut-off length at the top of the
+    Alternative "X" and Alternative "Y" piles is 10'-0"."
+  unread: >-
+    The "A" bars per tension column on B2-8 were not read cell by cell; AnchorBars is left out.
+- code: b2-9-load-test-pile-group
+  sheet: B2-9
+  also: [B2-10, B2-11]
+  name: Load test pile group
+  definition: >-
+    A load test pile with its anchor piles, set out for a pile load test; "Clear spacing between load
+    test pile and anchor pile shall not be less than five pile diameters or 7'-0", whichever is greater."
+  ifc: [IfcElementAssembly]
+  ifc_reason: >-
+    IfcElementAssembly aggregates several elements into one; no IfcElementAssemblyTypeEnum value names
+    a pile group.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [49]
+  pay_items:
+    '490601': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (LF)
+    '490736': FURNISH PILING (CLASS 90) (LF)
+    '490737': DRIVE PILE (CLASS 90) (EA)
+    '490738': FURNISH PILING (CLASS 140) (LF)
+    '490739': DRIVE PILE (CLASS 140) (EA)
+    '490780': FURNISH PILING (CLASS 200) (LF)
+    '490781': DRIVE PILE (CLASS 200) (EA)
+    '490411': FURNISH STEEL PILING (PP 16 X 0.500) (LF)
+    '490412': DRIVE STEEL PILE (PP 16 X 0.500) (EA)
+    '490503': FURNISH STEEL PILING (HP 10 X 42) (LF)
+    '490504': DRIVE STEEL PILE (HP 10 X 42) (EA)
+    '490508': FURNISH STEEL PILING (HP 10 X 57) (LF)
+    '490509': DRIVE STEEL PILE (HP 10 X 57) (EA)
+    '490528': FURNISH STEEL PILING (HP 14 X 89) (LF)
+    '490529': DRIVE STEEL PILE (HP 14 X 89) (EA)
+  properties:
+  - code: PileType
+    role: parameter
+    values: [16" CIDH, Class 90, Class 140, Class 200, HP 10 x 42, HP 10 x 57, HP 14 x 89]
+    definition: The pile type the load test pile and anchor piles are built as.
+  notes: >-
+    Grouping class for the two group arrangements. Load test and anchor piles are paid as the piling they
+    are built as (each is drawn with a LENGTH FOR PAYMENT); the sheet names no separate load-test item.
+- code: b2-9-load-test-pile-group-five-pile
+  sheet: B2-9
+  also: [B2-10, B2-11]
+  name: Five-pile load test pile group
+  definition: A load test pile with four anchor piles, "FOR COMPRESSION - TENSION PILE LOAD TESTS".
+  ifc: [IfcElementAssembly]
+  ifc_reason: IfcElementAssembly aggregates the five piles; no predefined type names a pile group.
+  pset: Pset_ElementAssemblyCommon
+  parent: b2-9-load-test-pile-group
+  spec_sections: [49]
+  pay_items:
+    '490601': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (LF)
+    '490736': FURNISH PILING (CLASS 90) (LF)
+    '490737': DRIVE PILE (CLASS 90) (EA)
+    '490738': FURNISH PILING (CLASS 140) (LF)
+    '490739': DRIVE PILE (CLASS 140) (EA)
+    '490780': FURNISH PILING (CLASS 200) (LF)
+    '490781': DRIVE PILE (CLASS 200) (EA)
+    '490411': FURNISH STEEL PILING (PP 16 X 0.500) (LF)
+    '490412': DRIVE STEEL PILE (PP 16 X 0.500) (EA)
+    '490503': FURNISH STEEL PILING (HP 10 X 42) (LF)
+    '490504': DRIVE STEEL PILE (HP 10 X 42) (EA)
+    '490508': FURNISH STEEL PILING (HP 10 X 57) (LF)
+    '490509': DRIVE STEEL PILE (HP 10 X 57) (EA)
+    '490528': FURNISH STEEL PILING (HP 14 X 89) (LF)
+    '490529': DRIVE STEEL PILE (HP 14 X 89) (EA)
+  properties:
+  - code: AnchorPileSpacingA
+    role: project
+    unit: ft
+    definition: Dimension "A" between anchor piles in the five-pile group.
+  - code: AnchorPileSpacingB
+    role: project
+    unit: ft
+    definition: Dimension "B" between anchor piles.
+  notes: >-
+    "dimension "A" shall not exceed 10'-6" or be less than 5'-6" and dimension "B" shall not exceed 17'-6"
+    or be less than 7'-6". When possible, maximum spacing is to be used." Spacing is "IN ACCORDANCE WITH
+    PLAN DETAILS".
+- code: b2-9-load-test-pile-group-three-pile
+  sheet: B2-9
+  also: [B2-10, B2-11]
+  name: Three-pile load test pile group
+  definition: A load test pile between two anchor piles, "FOR TENSION PILE LOAD TESTS ONLY".
+  ifc: [IfcElementAssembly]
+  ifc_reason: IfcElementAssembly aggregates the three piles; no predefined type names a pile group.
+  pset: Pset_ElementAssemblyCommon
+  parent: b2-9-load-test-pile-group
+  spec_sections: [49]
+  pay_items:
+    '490601': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (LF)
+    '490736': FURNISH PILING (CLASS 90) (LF)
+    '490737': DRIVE PILE (CLASS 90) (EA)
+    '490738': FURNISH PILING (CLASS 140) (LF)
+    '490739': DRIVE PILE (CLASS 140) (EA)
+    '490780': FURNISH PILING (CLASS 200) (LF)
+    '490781': DRIVE PILE (CLASS 200) (EA)
+    '490411': FURNISH STEEL PILING (PP 16 X 0.500) (LF)
+    '490412': DRIVE STEEL PILE (PP 16 X 0.500) (EA)
+    '490503': FURNISH STEEL PILING (HP 10 X 42) (LF)
+    '490504': DRIVE STEEL PILE (HP 10 X 42) (EA)
+    '490508': FURNISH STEEL PILING (HP 10 X 57) (LF)
+    '490509': DRIVE STEEL PILE (HP 10 X 57) (EA)
+    '490528': FURNISH STEEL PILING (HP 14 X 89) (LF)
+    '490529': DRIVE STEEL PILE (HP 14 X 89) (EA)
+  properties:
+  - code: AnchorPileSpacingB
+    role: project
+    unit: ft
+    definition: Dimension "B" between anchor piles.
+  notes: >-
+    "dimension "B" shall not exceed 17'-6" or be less than 6'-6". When possible, maximum spacing is to
+    be used."
+- code: b2-9-load-test-pile
+  sheet: B2-9
+  also: [B2-10, B2-11]
+  name: Load test pile
+  definition: >-
+    The pile tested in a load test pile group; "CUT OFF PILE AFTER TESTING TO PROVIDE EMBEDMENT IN ACCORDANCE
+    WITH PLAN DETAILS". Carries the extensometer conduit (B2-10).
+  ifc: [IfcPile]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); the test
+    pile may be drilled or driven, so no single predefined type applies.
+  pset: Pset_PileCommon
+  part_of: b2-9-load-test-pile-group
+  spec_sections: [49]
+  pay_items:
+    '490601': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (LF)
+    '490736': FURNISH PILING (CLASS 90) (LF)
+    '490737': DRIVE PILE (CLASS 90) (EA)
+    '490738': FURNISH PILING (CLASS 140) (LF)
+    '490739': DRIVE PILE (CLASS 140) (EA)
+    '490780': FURNISH PILING (CLASS 200) (LF)
+    '490781': DRIVE PILE (CLASS 200) (EA)
+    '490411': FURNISH STEEL PILING (PP 16 X 0.500) (LF)
+    '490412': DRIVE STEEL PILE (PP 16 X 0.500) (EA)
+    '490503': FURNISH STEEL PILING (HP 10 X 42) (LF)
+    '490504': DRIVE STEEL PILE (HP 10 X 42) (EA)
+    '490508': FURNISH STEEL PILING (HP 10 X 57) (LF)
+    '490509': DRIVE STEEL PILE (HP 10 X 57) (EA)
+    '490528': FURNISH STEEL PILING (HP 14 X 89) (LF)
+    '490529': DRIVE STEEL PILE (HP 14 X 89) (EA)
+  properties:
+  - code: PileType
+    role: parameter
+    values: [16" CIDH, Class 90, Class 140, Class 200, HP 10 x 42, HP 10 x 57, HP 14 x 89]
+    definition: The pile type the load test pile and anchor piles are built as.
+  - code: MaximumTensileTestForce
+    role: output
+    definition: Maximum tensile test force per pile, as printed (kips).
+  notes: >-
+    Maximum tensile test force per pile (B2-10, B2-11): 16" CIDH 210 kips; Class 90 (PP 14 x 0.375) 180
+    kips; Class 140 (PP 14 x 0.438) 280 kips; Class 200 (PP 16 x 0.50) 300 kips; HP 10 x 42 180 kips;
+    HP 10 x 57 245 kips; HP 14 x 89 300 kips. Pile top cut off 4'-0" (five-pile) or 3'-3" / 5'-0" (three-pile)
+    above bottom of footing for testing.
+  unread: >-
+    B2-10 also prints 210/300 kips for the precast alternatives; which alternative each value belongs
+    to was not read off the drawing.
+- code: b2-9-anchor-pile
+  sheet: B2-9
+  also: [B2-10, B2-11]
+  name: Anchor pile
+  definition: >-
+    A pile that anchors the reaction for a pile load test, placed beside the load test pile; built as
+    the same pile type.
+  ifc: [IfcPile]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); drilled
+    or driven per the pile type, so no single predefined type applies.
+  pset: Pset_PileCommon
+  part_of: b2-9-load-test-pile-group
+  spec_sections: [49]
+  pay_items:
+    '490601': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (LF)
+    '490736': FURNISH PILING (CLASS 90) (LF)
+    '490737': DRIVE PILE (CLASS 90) (EA)
+    '490738': FURNISH PILING (CLASS 140) (LF)
+    '490739': DRIVE PILE (CLASS 140) (EA)
+    '490780': FURNISH PILING (CLASS 200) (LF)
+    '490781': DRIVE PILE (CLASS 200) (EA)
+    '490411': FURNISH STEEL PILING (PP 16 X 0.500) (LF)
+    '490412': DRIVE STEEL PILE (PP 16 X 0.500) (EA)
+    '490503': FURNISH STEEL PILING (HP 10 X 42) (LF)
+    '490504': DRIVE STEEL PILE (HP 10 X 42) (EA)
+    '490508': FURNISH STEEL PILING (HP 10 X 57) (LF)
+    '490509': DRIVE STEEL PILE (HP 10 X 57) (EA)
+    '490528': FURNISH STEEL PILING (HP 14 X 89) (LF)
+    '490529': DRIVE STEEL PILE (HP 14 X 89) (EA)
+  properties:
+  - code: PileType
+    role: parameter
+    values: [16" CIDH, Class 90, Class 140, Class 200, HP 10 x 42, HP 10 x 57, HP 14 x 89]
+    definition: The pile type the load test pile and anchor piles are built as.
+  notes: >-
+    Four per five-pile group, two per three-pile group. "Details applicable for load test and anchor piles."
+    (B2-10, B2-11).
+- code: b3-retaining-wall
+  sheet: B3-1A
+  also: [B3-5, B3-6, B3-7C]
+  name: Retaining wall (B3)
+  definition: >-
+    Caltrans standard cantilever retaining walls Types 1, 1A, 5 and 6, each tabulated by design H for
+    its loading case on its own sheet.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  spec_sections: [19, 47, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+    '475000': RETAINING WALL STEM (TYPE 6) (SQFT)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  notes: >-
+    Grouping class; its children are the per-type, per-case classes. Name of the transcribed table caltrans-b3-tables.
+    A designer states the type, the case (what is behind and above the wall) and the design H. "Design
+    H may be exceeded by 6" before going to the next size. Special footing design is required where foundation
+    material is incapable of supporting bearing stress listed in the table." Design: AASHTO LRFD 8th Ed.
+    with California Amendments; soil backfill phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic
+    kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A" where H = 8' or less,
+    "B" where H = 10' or more on offset walls, "C" where H = 10' or more on straight walls, "D" where
+    H = 6' or less; "Return wall not required unless shown elsewhere." Footing step 1'-0" for H = 4' to
+    22', 1'-6" for H = 24' to 36'.
+- code: b3-1a-retaining-wall-type-1-case-1
+  sheet: B3-1A
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 1 (Case 1)
+  definition: >-
+    Cantilever retaining wall Type 1, Case 1: level FG at the top of wall with "VARIABLE LIVE LOAD SURCHARGE";
+    a concrete barrier on top is an option (stem haunch detail / no stem haunch alternative). Sized by
+    design H from the sheet's TABLE OF REINFORCING STEEL, DIMENSIONS AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24', '26', '28', '30', '32', '34',
+      '36']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: StemThickness
+    role: output
+    unit: ft
+    definition: 'T: stem thickness at the top of the wall (a constant stem''s thickness throughout).'
+  - code: Batter
+    role: output
+    unit: ratio
+    definition: Batter of the stem's sloped face, printed as horizontal:12 vertical.
+  - code: SpacingS
+    role: output
+    unit: in
+    definition: The value in the table's "S" row, as printed.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  - code: BarsH1
+    role: output
+    definition: h1 bars as tabulated.
+  - code: BarsH2
+    role: output
+    definition: h2 bars as tabulated.
+  - code: BarsH3
+    role: output
+    definition: h3 bars as tabulated.
+  - code: StirrupsZone1
+    role: output
+    definition: Zone 1 s bars (stirrups) as tabulated.
+  - code: StirrupsZone2
+    role: output
+    definition: Zone 2 s bars (stirrups) as tabulated.
+  notes: >-
+    Extreme II includes CT: "54 kip transverse force applied at 32" above FS ... distributed over 10 feet
+    at the top of wall". Note 6: "For no stem haunch alternative, where H <= 18': Increase stem thickness,
+    "T", to constant 1'-9" with no batter." Note 7: where H > 18', "Adjust stem batter to maintain original
+    stem thickness at top of footing". Bundle d bars from H = 22' to 36'. "Design H may be exceeded by
+    6" before going to the next size. Special footing design is required where foundation material is
+    incapable of supporting bearing stress listed in the table." Design: AASHTO LRFD 8th Ed. with California
+    Amendments; soil backfill phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv
+    = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H
+    = 10' or more on offset walls, "C" where H = 10' or more on straight walls, "D" where H = 6' or less;
+    "Return wall not required unless shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for
+    H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+- code: b3-1a-retaining-wall-type-1-case-1-footing
+  sheet: B3-1A
+  also: [B3-5]
+  name: Retaining wall Type 1 (Case 1) footing
+  definition: >-
+    The spread footing of retaining wall Type 1 (Case 1), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-1a-retaining-wall-type-1-case-1
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24', '26', '28', '30', '32', '34',
+      '36']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: ToeWidth
+    role: output
+    unit: ft
+    definition: 'Toe (C): from the footing''s toe edge to the stem''s front face.'
+  - code: HeelWidth
+    role: output
+    unit: ft
+    definition: 'Heel (B): from the stem''s front face to the footing''s heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    definition: 'F: footing thickness.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  - code: EffectiveFootingWidthExtremeII
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state II (Ext II row, collision load CT).
+  - code: GrossBearingStressExtremeII
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state II.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-1b-retaining-wall-type-1-case-2
+  sheet: B3-1B
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 1 (Case 2)
+  definition: >-
+    Cantilever retaining wall Type 1, Case 2: FG rises at 2:1 from the "GUTTER Elev OR TOE OF SLOPE INTERSECTION",
+    "40'-0" Max" rise above that line, then variable live load surcharge. Sized by design H from the sheet's
+    TABLE OF REINFORCING STEEL, DIMENSIONS AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24', '26', '28', '30', '32', '34',
+      '36']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: StemThickness
+    role: output
+    unit: ft
+    definition: 'T: stem thickness at the top of the wall (a constant stem''s thickness throughout).'
+  - code: Batter
+    role: output
+    unit: ratio
+    definition: Batter of the stem's sloped face, printed as horizontal:12 vertical.
+  - code: SpacingS
+    role: output
+    unit: in
+    definition: The value in the table's "S" row, as printed.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  notes: >-
+    No collision load (no Ext II). T and batter reach far beyond Case 1 at large H (T to 3'-7" at H 36
+    per the lead's reading). Bundle d bars for H > 26'. Extend c bars to end of toe for H = 4' to 8'.
+    "Design H may be exceeded by 6" before going to the next size. Special footing design is required
+    where foundation material is incapable of supporting bearing stress listed in the table." Design:
+    AASHTO LRFD 8th Ed. with California Amendments; soil backfill phi = 34 deg, 120 pcf; base friction
+    phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A"
+    where H = 8' or less, "B" where H = 10' or more on offset walls, "C" where H = 10' or more on straight
+    walls, "D" where H = 6' or less; "Return wall not required unless shown elsewhere." Footing step 1'-0"
+    for H = 4' to 22', 1'-6" for H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+- code: b3-1b-retaining-wall-type-1-case-2-footing
+  sheet: B3-1B
+  also: [B3-5]
+  name: Retaining wall Type 1 (Case 2) footing
+  definition: >-
+    The spread footing of retaining wall Type 1 (Case 2), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-1b-retaining-wall-type-1-case-2
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24', '26', '28', '30', '32', '34',
+      '36']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: ToeWidth
+    role: output
+    unit: ft
+    definition: 'Toe (C): from the footing''s toe edge to the stem''s front face.'
+  - code: HeelWidth
+    role: output
+    unit: ft
+    definition: 'Heel (B): from the stem''s front face to the footing''s heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    definition: 'F: footing thickness.'
+  - code: ToeStirrupCount
+    role: output
+    unit: EA
+    definition: '"No. of Toe Stirrups" as tabulated.'
+  - code: HeelStirrupCount
+    role: output
+    unit: EA
+    definition: '"No. of Heel Stirrups" as tabulated.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-1c-retaining-wall-type-1-case-3
+  sheet: B3-1C
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 1 (Case 3)
+  definition: >-
+    Cantilever retaining wall Type 1, Case 3: 1 1/2:1 slope from the gutter / toe of slope line, "5'-0"
+    Max" rise, then variable live load surcharge. Sized by design H from the sheet's TABLE OF REINFORCING
+    STEEL, DIMENSIONS AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24', '26', '28', '30', '32', '34',
+      '36']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: StemThickness
+    role: output
+    unit: ft
+    definition: 'T: stem thickness at the top of the wall (a constant stem''s thickness throughout).'
+  - code: Batter
+    role: output
+    unit: ratio
+    definition: Batter of the stem's sloped face, printed as horizontal:12 vertical.
+  - code: SpacingS
+    role: output
+    unit: in
+    definition: The value in the table's "S" row, as printed.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  notes: >-
+    No collision load (no Ext II). Bundle d bars for H = 36'. "Design H may be exceeded by 6" before going
+    to the next size. Special footing design is required where foundation material is incapable of supporting
+    bearing stress listed in the table." Design: AASHTO LRFD 8th Ed. with California Amendments; soil
+    backfill phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600
+    psi, fy 60,000 psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on
+    offset walls, "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall
+    not required unless shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+- code: b3-1c-retaining-wall-type-1-case-3-footing
+  sheet: B3-1C
+  also: [B3-5]
+  name: Retaining wall Type 1 (Case 3) footing
+  definition: >-
+    The spread footing of retaining wall Type 1 (Case 3), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-1c-retaining-wall-type-1-case-3
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12', '14', '16', '18', '20', '22', '24', '26', '28', '30', '32', '34',
+      '36']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: ToeWidth
+    role: output
+    unit: ft
+    definition: 'Toe (C): from the footing''s toe edge to the stem''s front face.'
+  - code: HeelWidth
+    role: output
+    unit: ft
+    definition: 'Heel (B): from the stem''s front face to the footing''s heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    definition: 'F: footing thickness.'
+  - code: ToeStirrupCount
+    role: output
+    unit: EA
+    definition: '"No. of Toe Stirrups" as tabulated.'
+  - code: HeelStirrupCount
+    role: output
+    unit: EA
+    definition: '"No. of Heel Stirrups" as tabulated.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-3a-retaining-wall-type-1a-case-1
+  sheet: B3-3A
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 1A (Case 1)
+  definition: >-
+    Cantilever retaining wall Type 1A, Case 1: level FG with "VARIABLE LIVE LOAD SURCHARGE"; barrier on
+    top via stem haunch / no stem haunch details. Sized by design H from the sheet's TABLE OF REINFORCING
+    STEEL, DIMENSIONS AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: StemThickness
+    role: output
+    unit: ft
+    definition: 'T: stem thickness at the top of the wall (a constant stem''s thickness throughout).'
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  notes: >-
+    Constant 1'-0" vertical stem and 1'-2" footing are drawn on the section, not tabulated (the table
+    has no F or T row). Extreme II includes the CT collision load. Note 4 adds #6 @ 8" c bars in addition
+    to tabulated for the barrier case. "Design H may be exceeded by 6" before going to the next size.
+    Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." Design: AASHTO LRFD 8th Ed. with California Amendments; soil backfill phi =
+    34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000
+    psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on offset walls,
+    "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall not required unless
+    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding).
+- code: b3-3a-retaining-wall-type-1a-case-1-footing
+  sheet: B3-3A
+  also: [B3-5]
+  name: Retaining wall Type 1A (Case 1) footing
+  definition: >-
+    The spread footing of retaining wall Type 1A (Case 1), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-3a-retaining-wall-type-1a-case-1
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: ToeWidth
+    role: output
+    unit: ft
+    definition: 'Toe (C): from the footing''s toe edge to the stem''s front face.'
+  - code: HeelWidth
+    role: output
+    unit: ft
+    definition: 'Heel (B): from the stem''s front face to the footing''s heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    definition: 'F: footing thickness.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  - code: EffectiveFootingWidthExtremeII
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state II (Ext II row, collision load CT).
+  - code: GrossBearingStressExtremeII
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state II.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-3b-retaining-wall-type-1a-case-2
+  sheet: B3-3B
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 1A (Case 2)
+  definition: >-
+    Cantilever retaining wall Type 1A, Case 2: 2:1 slope from the gutter / toe of slope line, then surcharge;
+    "TOTAL RETAINED SLOPE HT = 35'-0" Max". Sized by design H from the sheet's TABLE OF REINFORCING STEEL,
+    DIMENSIONS AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: StemThickness
+    role: output
+    unit: ft
+    definition: 'T: stem thickness at the top of the wall (a constant stem''s thickness throughout).'
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  notes: >-
+    F is tabulated and varies (1'-4" to 1'-9"). "Design H may be exceeded by 6" before going to the next
+    size. Special footing design is required where foundation material is incapable of supporting bearing
+    stress listed in the table." Design: AASHTO LRFD 8th Ed. with California Amendments; soil backfill
+    phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000
+    psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on offset walls,
+    "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall not required unless
+    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding).
+- code: b3-3b-retaining-wall-type-1a-case-2-footing
+  sheet: B3-3B
+  also: [B3-5]
+  name: Retaining wall Type 1A (Case 2) footing
+  definition: >-
+    The spread footing of retaining wall Type 1A (Case 2), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-3b-retaining-wall-type-1a-case-2
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: ToeWidth
+    role: output
+    unit: ft
+    definition: 'Toe (C): from the footing''s toe edge to the stem''s front face.'
+  - code: HeelWidth
+    role: output
+    unit: ft
+    definition: 'Heel (B): from the stem''s front face to the footing''s heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    definition: 'F: footing thickness.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-4a-retaining-wall-type-5-case-1
+  sheet: B3-4A
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 5 (Case 1)
+  definition: >-
+    Cantilever retaining wall Type 5, Case 1: level FG with "VARIABLE LIVE LOAD SURCHARGE"; barrier on
+    top via stem haunch detail. Sized by design H from the sheet's TABLE OF REINFORCING STEEL, DIMENSIONS
+    AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: Batter
+    role: output
+    unit: ratio
+    definition: Batter of the stem's sloped face, printed as horizontal:12 vertical.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  notes: >-
+    Battered front, vertical back. T = 11 1/2", F = 1'-6" and toe 1'-4" are drawn, not tabulated. Note
+    3: "Constant stem thickness of 1'-9" at all DESIGN H, in No Stem Haunch Alternative." Layout example:
+    segments "4'-6" Max", "6'-6" Max", "8'-6" Max", "Max = H+6"". Extreme II includes CT. "Design H may
+    be exceeded by 6" before going to the next size. Special footing design is required where foundation
+    material is incapable of supporting bearing stress listed in the table." Design: AASHTO LRFD 8th Ed.
+    with California Amendments; soil backfill phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic
+    kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A" where H = 8' or less,
+    "B" where H = 10' or more on offset walls, "C" where H = 10' or more on straight walls, "D" where
+    H = 6' or less; "Return wall not required unless shown elsewhere." Footing step 1'-0" for H = 4' to
+    22', 1'-6" for H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding).
+- code: b3-4a-retaining-wall-type-5-case-1-footing
+  sheet: B3-4A
+  also: [B3-5]
+  name: Retaining wall Type 5 (Case 1) footing
+  definition: >-
+    The spread footing of retaining wall Type 5 (Case 1), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-4a-retaining-wall-type-5-case-1
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  - code: EffectiveFootingWidthExtremeII
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state II (Ext II row, collision load CT).
+  - code: GrossBearingStressExtremeII
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state II.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-4b-retaining-wall-type-5-case-2
+  sheet: B3-4B
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 5 (Case 2)
+  definition: >-
+    Cantilever retaining wall Type 5, Case 2: 2:1 slope from the gutter / toe of slope line, then surcharge;
+    "TOTAL RETAINED SLOPE H = 35'-0"". Sized by design H from the sheet's TABLE OF REINFORCING STEEL,
+    DIMENSIONS AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: Batter
+    role: output
+    unit: ratio
+    definition: Batter of the stem's sloped face, printed as horizontal:12 vertical.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  notes: >-
+    "F SPREAD FOOTING" is tabulated: 1'-4", 1'-4", 1'-6", 1'-6", 1'-10". Batter: NONE, NONE, 3/8, 1/2,
+    5/8 (:12). W and batter differ from Case 1. "Design H may be exceeded by 6" before going to the next
+    size. Special footing design is required where foundation material is incapable of supporting bearing
+    stress listed in the table." Design: AASHTO LRFD 8th Ed. with California Amendments; soil backfill
+    phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000
+    psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on offset walls,
+    "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall not required unless
+    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding).
+- code: b3-4b-retaining-wall-type-5-case-2-footing
+  sheet: B3-4B
+  also: [B3-5]
+  name: Retaining wall Type 5 (Case 2) footing
+  definition: >-
+    The spread footing of retaining wall Type 5 (Case 2), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-4b-retaining-wall-type-5-case-2
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    definition: 'F: footing thickness.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-4c-retaining-wall-type-5-case-3
+  sheet: B3-4C
+  also: [B3-5, B3-6]
+  name: Retaining wall Type 5 (Case 3)
+  definition: >-
+    Cantilever retaining wall Type 5, Case 3: 1 1/2:1 slope from the gutter / toe of slope line, "5'-0"
+    Max" rise, then surcharge. Sized by design H from the sheet's TABLE OF REINFORCING STEEL, DIMENSIONS
+    AND DATA.
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: Batter
+    role: output
+    unit: ratio
+    definition: Batter of the stem's sloped face, printed as horizontal:12 vertical.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  notes: >-
+    "F SPREAD FOOTING" is tabulated: 1'-4", 1'-4", 1'-4", 1'-4", 1'-7". Batter: NONE, 3/8, 3/8, 5/8, 5/8
+    (:12). "Design H may be exceeded by 6" before going to the next size. Special footing design is required
+    where foundation material is incapable of supporting bearing stress listed in the table." Design:
+    AASHTO LRFD 8th Ed. with California Amendments; soil backfill phi = 34 deg, 120 pcf; base friction
+    phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A"
+    where H = 8' or less, "B" where H = 10' or more on offset walls, "C" where H = 10' or more on straight
+    walls, "D" where H = 6' or less; "Return wall not required unless shown elsewhere." Footing step 1'-0"
+    for H = 4' to 22', 1'-6" for H = 24' to 36'.
+  unread: >-
+    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
+    (lead's finding).
+- code: b3-4c-retaining-wall-type-5-case-3-footing
+  sheet: B3-4C
+  also: [B3-5]
+  name: Retaining wall Type 5 (Case 3) footing
+  definition: >-
+    The spread footing of retaining wall Type 5 (Case 3), with its tabulated width and the bearing demand
+    the foundation must carry.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-4c-retaining-wall-type-5-case-3
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: ['4', '6', '8', '10', '12']
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    definition: 'F: footing thickness.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    "Special footing design is required where foundation material is incapable of supporting bearing stress
+    listed in the table." W = C + B where C and B are tabulated. Footing step 1'-0" (H = 4' to 22') or
+    1'-6" (H = 24' to 36') per B3-5.
+- code: b3-7a-retaining-wall-type-6a-case-1
+  sheet: B3-7A
+  also: [B3-7C]
+  name: Retaining wall Type 6A (Case 1)
+  definition: >-
+    Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem
+    at the heel, long toe, per the lead's reading of the footing dimensions), Case 1: level FG; "LIVE
+    LOAD SURCHARGE AT 1'-0" CLEAR OF GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE
+    6A WALL / 5'-0" Min FOR TYPE 6B WALL".
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 47, 51, 52]
+  pay_items:
+    '475000': RETAINING WALL STEM (TYPE 6) (SQFT)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  notes: >-
+    "Type 6 retaining wall shall be limited to use for walls of Design H of 6'-0" or less." No "Design
+    H may be exceeded by 6"" statement on the Type 6 sheets. "Design loading for both Type "6A" and "6B"
+    is as shown at "6B"." Stem: masonry construction (f'm = 1,500 psi, TMS 402/602-16) or reinforced concrete.
+    "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
+    joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Type 6A table: W, Ser/Str/Ext I
+    B', q and a bars; Type 6B table adds e bars.
+  unread: >-
+    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    face to the heel edge); the stance in the definition is that reading, not re-checked here.
+- code: b3-7a-retaining-wall-type-6a-case-1-footing
+  sheet: B3-7A
+  also: [B3-7C]
+  name: Retaining wall Type 6A (Case 1) footing
+  definition: The reinforced concrete footing of retaining wall Type 6A (Case 1).
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-7a-retaining-wall-type-6a-case-1
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
+    key at "W/2 Typ". Only W varies in the table.
+- code: b3-7a-retaining-wall-type-6b-case-1
+  sheet: B3-7A
+  also: [B3-7C]
+  name: Retaining wall Type 6B (Case 1)
+  definition: >-
+    Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem
+    at the toe, long heel, per the lead's reading of the footing dimensions), Case 1: level FG; "LIVE
+    LOAD SURCHARGE AT 1'-0" CLEAR OF GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE
+    6A WALL / 5'-0" Min FOR TYPE 6B WALL".
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 47, 51, 52]
+  pay_items:
+    '475000': RETAINING WALL STEM (TYPE 6) (SQFT)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsE
+    role: output
+    definition: e bars as tabulated (size @ spacing).
+  notes: >-
+    "Type 6 retaining wall shall be limited to use for walls of Design H of 6'-0" or less." No "Design
+    H may be exceeded by 6"" statement on the Type 6 sheets. "Design loading for both Type "6A" and "6B"
+    is as shown at "6B"." Stem: masonry construction (f'm = 1,500 psi, TMS 402/602-16) or reinforced concrete.
+    "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
+    joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Type 6A table: W, Ser/Str/Ext I
+    B', q and a bars; Type 6B table adds e bars.
+  unread: >-
+    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    face to the heel edge); the stance in the definition is that reading, not re-checked here.
+- code: b3-7a-retaining-wall-type-6b-case-1-footing
+  sheet: B3-7A
+  also: [B3-7C]
+  name: Retaining wall Type 6B (Case 1) footing
+  definition: The reinforced concrete footing of retaining wall Type 6B (Case 1).
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-7a-retaining-wall-type-6b-case-1
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
+    key at "W/2 Typ". Only W varies in the table.
+- code: b3-7b-retaining-wall-type-6a-case-2
+  sheet: B3-7B
+  also: [B3-7C]
+  name: Retaining wall Type 6A (Case 2)
+  definition: >-
+    Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem
+    at the heel, long toe, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the
+    top of wall up to a guard railing, 240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED
+    SLOPE HEIGHT = 26'-0""; railing "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 47, 51, 52]
+  pay_items:
+    '475000': RETAINING WALL STEM (TYPE 6) (SQFT)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  notes: >-
+    "Type 6 retaining wall shall be limited to use for walls of Design H of 6'-0" or less." No "Design
+    H may be exceeded by 6"" statement on the Type 6 sheets. "Design loading for both Type "6A" and "6B"
+    is as shown at "6B"." Stem: masonry construction (f'm = 1,500 psi, TMS 402/602-16) or reinforced concrete.
+    "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
+    joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Tables carry W, bearing rows and
+    a, b, c, d bars (6A) or a to e bars (6B). A variant is drawn with "DESIGN H 4'-8" Max".
+  unread: >-
+    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    face to the heel edge); the stance in the definition is that reading, not re-checked here.
+- code: b3-7b-retaining-wall-type-6a-case-2-footing
+  sheet: B3-7B
+  also: [B3-7C]
+  name: Retaining wall Type 6A (Case 2) footing
+  definition: The reinforced concrete footing of retaining wall Type 6A (Case 2).
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-7b-retaining-wall-type-6a-case-2
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
+    key at "W/2 Typ". Only W varies in the table.
+- code: b3-7b-retaining-wall-type-6b-case-2
+  sheet: B3-7B
+  also: [B3-7C]
+  name: Retaining wall Type 6B (Case 2)
+  definition: >-
+    Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem
+    at the toe, long heel, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the
+    top of wall up to a guard railing, 240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED
+    SLOPE HEIGHT = 26'-0""; railing "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
+  ifc: [IfcWall, IfcWallRETAININGWALL]
+  ifc_reason: >-
+    IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
+  pset: Pset_WallCommon
+  parent: b3-retaining-wall
+  spec_sections: [19, 47, 51, 52]
+  pay_items:
+    '475000': RETAINING WALL STEM (TYPE 6) (SQFT)
+    '192037': STRUCTURE EXCAVATION (RETAINING WALL) (CY)
+    '193013': STRUCTURE BACKFILL (RETAINING WALL) (CY)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  - code: BarsE
+    role: output
+    definition: e bars as tabulated (size @ spacing).
+  notes: >-
+    "Type 6 retaining wall shall be limited to use for walls of Design H of 6'-0" or less." No "Design
+    H may be exceeded by 6"" statement on the Type 6 sheets. "Design loading for both Type "6A" and "6B"
+    is as shown at "6B"." Stem: masonry construction (f'm = 1,500 psi, TMS 402/602-16) or reinforced concrete.
+    "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
+    joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Tables carry W, bearing rows and
+    a, b, c, d bars (6A) or a to e bars (6B). A variant is drawn with "DESIGN H 4'-8" Max".
+  unread: >-
+    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
+    face to the heel edge); the stance in the definition is that reading, not re-checked here.
+- code: b3-7b-retaining-wall-type-6b-case-2-footing
+  sheet: B3-7B
+  also: [B3-7C]
+  name: Retaining wall Type 6B (Case 2) footing
+  definition: The reinforced concrete footing of retaining wall Type 6B (Case 2).
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting transfers the wall's load to the ground; STRIP_FOOTING is the continuous footing under
+    a wall (existing family choice).
+  pset: Pset_FootingCommon
+  part_of: b3-7b-retaining-wall-type-6b-case-2
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510060': STRUCTURAL CONCRETE, RETAINING WALL (CY)
+    '520103': BAR REINFORCING STEEL (RETAINING WALL) (LB)
+  properties:
+  - code: DesignHeight
+    role: parameter
+    unit: ft
+    values: [3-4, 4-0, 4-8, 5-4, 6-0]
+    definition: >-
+      Design H: the height the sheet's table is entered with, from top of footing to FG (Case 1) or to
+      the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line (sloping cases); the wall top projects above
+      it, so it is not the stem height.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: EffectiveFootingWidthService
+    role: output
+    unit: ft
+    definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+  - code: NetBearingStressService
+    role: output
+    unit: ksf
+    definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+  - code: EffectiveFootingWidthStrength
+    role: output
+    unit: ft
+    definition: B' at the strength limit state I (Str row).
+  - code: GrossBearingStressStrength
+    role: output
+    unit: ksf
+    definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+  - code: EffectiveFootingWidthExtremeI
+    role: output
+    unit: ft
+    definition: B' at the extreme event limit state I (Ext I row).
+  - code: GrossBearingStressExtremeI
+    role: output
+    unit: ksf
+    definition: qo at the extreme event limit state I.
+  notes: >-
+    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
+    key at "W/2 Typ". Only W varies in the table.
+- code: b6-21-joint-seal-type-a
+  sheet: B6-21
+  name: Joint seal Type A
+  definition: >-
+    A poured silicone seal on a backer rod in a sawcut or formed groove: "Movement range: Silicone = 1"
+    Max".
+  ifc:
+  - IfcDiscreteAccessory
+  - IfcDiscreteAccessoryEXPANSION_JOINT_DEVICE
+  ifc_reason: >-
+    IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
+    bridges an expansion joint.
+  pset: null
+  spec_sections: [51]
+  pay_items:
+    '519080': JOINT SEAL (LF)
+    '519081': JOINT SEAL (MR 1/2") (LF)
+    '519088': JOINT SEAL (MR 1") (LF)
+  properties:
+  - code: MovementRange
+    role: parameter
+    unit: in
+    values: [1/2, '1']
+    definition: MR, movement range of the joint, shown on other plan sheets.
+  - code: BridgeType
+    role: parameter
+    values: [ALL EXCEPT CIP/PS, CIP/PS]
+    definition: 'Bridge type column of the "a" table: CIP/PS (cast-in-place prestressed) or all others.'
+  - code: DeckConcretePlaced
+    role: parameter
+    values: [WINTER, FALL-SPRING, SUMMER]
+    definition: Season the deck concrete is placed, which selects the "a" column.
+  - code: JointOpeningWidth
+    role: output
+    unit: in
+    definition: '"a": the joint opening required, from the DIMENSIONS "a" OF JOINT REQUIRED table.'
+  - code: Skew
+    role: parameter
+    unit: deg
+    values: [<= 20, '> 20']
+    definition: Skew angle of the joint, slab or drain layout.
+  notes: >-
+    "Type A - Depth to be 2" minimum" (sawcut). Silicone seal 2"-3" (MR <= 1"). "Sawcut groove widths
+    shall be as ordered by the Engineer." Bend Type A seals 3" up into curb or barrier rail on only the
+    low end. MR is shown on other plan sheets.
+- code: b6-21-joint-seal-type-al
+  sheet: B6-21
+  name: Joint seal Type AL
+  definition: A 1/2" silicone seal for "Longitudinal joints only".
+  ifc:
+  - IfcDiscreteAccessory
+  - IfcDiscreteAccessoryEXPANSION_JOINT_DEVICE
+  ifc_reason: >-
+    IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
+    bridges an expansion joint.
+  pset: null
+  spec_sections: [51]
+  pay_items:
+    '519102': JOINT SEAL (TYPE AL) (LF)
+  properties: []
+  notes: No movement range table applies to Type AL on the sheet.
+- code: b6-21-joint-seal-type-b
+  sheet: B6-21
+  name: Joint seal Type B
+  definition: 'A preformed elastomeric joint seal compressed into the joint: "Movement range <= 2"".'
+  ifc:
+  - IfcDiscreteAccessory
+  - IfcDiscreteAccessoryEXPANSION_JOINT_DEVICE
+  ifc_reason: >-
+    IfcDiscreteAccessory is an accessory added to elements; EXPANSION_JOINT_DEVICE is the device that
+    bridges an expansion joint.
+  pset: null
+  spec_sections: [51]
+  pay_items:
+    '519080': JOINT SEAL (LF)
+    '519081': JOINT SEAL (MR 1/2") (LF)
+    '519088': JOINT SEAL (MR 1") (LF)
+    '519091': JOINT SEAL (MR 1 1/2") (LF)
+    '519100': JOINT SEAL (MR 2") (LF)
+  properties:
+  - code: MovementRange
+    role: parameter
+    unit: in
+    values: [1/2, '1', 1 1/2, '2']
+    definition: MR, movement range of the joint, shown on other plan sheets.
+  - code: BridgeType
+    role: parameter
+    values: [ALL EXCEPT CIP/PS, CIP/PS]
+    definition: 'Bridge type column of the "a" table: CIP/PS (cast-in-place prestressed) or all others.'
+  - code: DeckConcretePlaced
+    role: parameter
+    values: [WINTER, FALL-SPRING, SUMMER]
+    definition: Season the deck concrete is placed, which selects the "a" column.
+  - code: JointOpeningWidth
+    role: output
+    unit: in
+    definition: '"a": the joint opening required, from the DIMENSIONS "a" OF JOINT REQUIRED table.'
+  - code: Skew
+    role: parameter
+    unit: deg
+    values: [<= 20, '> 20']
+    definition: Skew angle of the joint, slab or drain layout.
+  notes: >-
+    "Type B - Depth to be equal to or greater than the depth of seal measured along the contact surface,
+    when compressed to minimum width position (W2) plus dimensions shown." "Other depths must be approved
+    by the Engineer." "Cover sidewalk joint with expansion joint armor." "a" by MR, bridge type and season:
+    e.g. MR 2", all except CIP/PS: 1 1/2" / 1 1/4" / 3/4".
+- code: b7-6-deck-drain-type-d-1
+  sheet: B7-6
+  also: [B7-5, B7-8]
+  name: Deck drain Type D-1
+  definition: >-
+    A bridge deck drain assembly (frame, grate, lock bar and 0.135" sheet metal pan) set in the deck bay,
+    draining to an NPS 6 welded steel drain pipe.
+  ifc: [IfcWasteTerminal, IfcWasteTerminalGULLYSUMP]
+  ifc_reason: >-
+    IfcWasteTerminal collects water and discharges it to a drainage system; GULLYSUMP is the fitting that
+    receives surface water under a grating, which is what a deck drain's frame, grate and pan do.
+  pset: Pset_WasteTerminalTypeCommon
+  spec_sections: [75]
+  pay_items:
+    '750505': BRIDGE DECK DRAINAGE SYSTEM (LB)
+  properties:
+  - code: SkewArrangement
+    role: parameter
+    values: [NO SKEW, SKEW TO 20, SKEW OVER 20]
+    definition: Plan arrangement of the drain assembly by skew, as the sheet labels it.
+  notes: >-
+    "D-1 IN BAY". "All pipe to be NPS 6 x 0.135" welded steel pipe except as noted and galvanized if not
+    encased in concrete." Hangers @ 10'-0" maximum. "Galvanize deck drain assembly after fabrication."
+    Drain pipe slope 2% Min.
+- code: b7-6-deck-drain-type-d-2
+  sheet: B7-6
+  also: [B7-5, B7-8]
+  name: Deck drain Type D-2
+  definition: A bridge deck drain assembly as D-1, set in the deck overhang.
+  ifc: [IfcWasteTerminal, IfcWasteTerminalGULLYSUMP]
+  ifc_reason: >-
+    IfcWasteTerminal collects water and discharges it to a drainage system; GULLYSUMP is the fitting that
+    receives surface water under a grating, which is what a deck drain's frame, grate and pan do.
+  pset: Pset_WasteTerminalTypeCommon
+  spec_sections: [75]
+  pay_items:
+    '750505': BRIDGE DECK DRAINAGE SYSTEM (LB)
+  properties:
+  - code: SkewArrangement
+    role: parameter
+    values: [NO SKEW, SKEW TO 20, SKEW OVER 20]
+    definition: Plan arrangement of the drain assembly by skew, as the sheet labels it.
+  notes: >-
+    "D-2 IN OVERHANG". "D-2 shown, D-1 similar except for pan depth and pipe not flattened." Pipe 6 x
+    2'-0" flattened to 2 1/2" on drain end (typical for Type D-2).
+- code: b7-7-deck-drain-type-d-3
+  sheet: B7-7
+  also: [B7-6, B7-8]
+  name: Deck drain Type D-3
+  definition: >-
+    A bridge deck drain assembly at the face of barrier, drawn flush with the overhang or with a haunched
+    overhang.
+  ifc: [IfcWasteTerminal, IfcWasteTerminalGULLYSUMP]
+  ifc_reason: >-
+    IfcWasteTerminal collects water and discharges it to a drainage system; GULLYSUMP is the fitting that
+    receives surface water under a grating, which is what a deck drain's frame, grate and pan do.
+  pset: Pset_WasteTerminalTypeCommon
+  spec_sections: [75]
+  pay_items:
+    '750505': BRIDGE DECK DRAINAGE SYSTEM (LB)
+  properties:
+  - code: SkewArrangement
+    role: parameter
+    values: [NO SKEW, SKEW TO 20, SKEW OVER 20]
+    definition: Plan arrangement of the drain assembly by skew, as the sheet labels it.
+  - code: DrainLocation
+    role: parameter
+    values: [DRAIN FLUSH WITH OVERHANG, DRAIN WITH HAUNCHED OVERHANG]
+    definition: Where the drain sits in the deck section, as the sheet labels it.
+  notes: >-
+    "For drain pipe alignment, sleeve connection, drain outlet details and notes, see Standard Plan B7-6."
+- code: b9-1-structure-approach-type-n-30
+  sheet: B9-1
+  also: [B9-5, B9-6]
+  name: Structure approach Type N (30)
+  definition: >-
+    A 30'-0" reinforced concrete approach slab for a new bridge, tied to the abutment backwall, with drainage
+    under it (B9-6).
+  ifc: [IfcSlab, IfcSlabAPPROACH_SLAB]
+  ifc_reason: >-
+    IfcSlab is a horizontal component; APPROACH_SLAB is the slab that carries the road onto the bridge
+    abutment.
+  pset: Pset_SlabCommon
+  spec_sections: [51, 52]
+  pay_items:
+    '510086': STRUCTURAL CONCRETE, APPROACH SLAB (TYPE N) (CY)
+  properties:
+  - code: SlabLength
+    role: project
+    unit: ft
+    definition: >-
+      Approach slab length along the roadway, BB or EB to the transverse joint. The sheet prints "30'-0"
+      Min & varies".
+  - code: Thickness
+    role: output
+    unit: ft
+    values: [1-3]
+    definition: Slab thickness.
+  - code: Skew
+    role: parameter
+    unit: deg
+    values: [<= 20, 20 to 45, '> 45']
+    definition: Skew angle of the joint, slab or drain layout.
+  - code: RoadwayPavement
+    role: parameter
+    values: [HMA, PCC]
+    definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+  - code: AbutmentType
+    role: parameter
+    values: [SEAT, DIAPHRAGM]
+    definition: Abutment the slab ties to, which selects the abutment tie detail.
+  - code: MovementRange
+    role: parameter
+    unit: in
+    values: [<= 1/2, <= 2, '> 2']
+    definition: MR, movement range of the joint, shown on other plan sheets.
+  - code: EdgeType
+    role: parameter
+    values: [E-1, E-2]
+    definition: Approach slab edge detail on B9-5.
+  notes: >-
+    Pay limits for STRUCTURAL CONCRETE, APPROACH SLAB (TYPE N). Drainage: geocomposite drain, filter fabric
+    and 3" slotted plastic pipe (B9-6); Type E-1 edge shown. "All approach slab reinforcement shall be
+    epoxy coated and minimum top mat cover 2 1/2" in Freeze-Thaw Area." "Transverse Joint must be a minimum
+    of 5'-0" from an existing or constructed weakened plane joint in approach PCC roadway pavement." For
+    MR <= 2" adjust reinforcement to clear the sawcut for the sealed joint; for MR > 2" reinforcement
+    normal to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83 ft (10 ft slab)
+    (B9-5).
+  unread: >-
+    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
+    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
+    the slab's epoxy-coated reinforcement is not stated on the sheet.
+- code: b9-2-structure-approach-type-r-30
+  sheet: B9-2
+  also: [B9-5]
+  name: Structure approach Type R (30)
+  definition: >-
+    A 30'-0" reinforced concrete approach slab for an existing bridge, drilled and bonded into the existing
+    abutment backwall or diaphragm.
+  ifc: [IfcSlab, IfcSlabAPPROACH_SLAB]
+  ifc_reason: >-
+    IfcSlab is a horizontal component; APPROACH_SLAB is the slab that carries the road onto the bridge
+    abutment.
+  pset: Pset_SlabCommon
+  spec_sections: [51, 52]
+  pay_items:
+    '510087': STRUCTURAL CONCRETE, APPROACH SLAB (TYPE R) (CY)
+  properties:
+  - code: SlabLength
+    role: project
+    unit: ft
+    definition: >-
+      Approach slab length along the roadway, BB or EB to the transverse joint. The sheet prints "30'-0"
+      Min & varies".
+  - code: Thickness
+    role: output
+    unit: ft
+    values: [1-3]
+    definition: Slab thickness.
+  - code: Skew
+    role: parameter
+    unit: deg
+    values: [<= 20, 20 to 45, '> 45']
+    definition: Skew angle of the joint, slab or drain layout.
+  - code: RoadwayPavement
+    role: parameter
+    values: [HMA, PCC]
+    definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+  - code: AbutmentType
+    role: parameter
+    values: [SEAT, DIAPHRAGM]
+    definition: Abutment the slab ties to, which selects the abutment tie detail.
+  - code: MovementRange
+    role: parameter
+    unit: in
+    values: [<= 1/2, <= 2, '> 2']
+    definition: MR, movement range of the joint, shown on other plan sheets.
+  - code: EdgeType
+    role: parameter
+    values: [E-1, E-2]
+    definition: Approach slab edge detail on B9-5.
+  notes: >-
+    Pay limits for STRUCTURAL CONCRETE, APPROACH SLAB (TYPE R). "Paving notch extension is required if
+    existing diaphragm paving notch is < 6"." Type E-2 edge. "All approach slab reinforcement shall be
+    epoxy coated and minimum top mat cover 2 1/2" in Freeze-Thaw Area." "Transverse Joint must be a minimum
+    of 5'-0" from an existing or constructed weakened plane joint in approach PCC roadway pavement." For
+    MR <= 2" adjust reinforcement to clear the sawcut for the sealed joint; for MR > 2" reinforcement
+    normal to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83 ft (10 ft slab)
+    (B9-5).
+  unread: >-
+    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
+    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
+    the slab's epoxy-coated reinforcement is not stated on the sheet.
+- code: b9-3-structure-approach-type-r-10
+  sheet: B9-3
+  also: [B9-5]
+  name: Structure approach Type R (10)
+  definition: >-
+    A 10'-0" reinforced concrete approach slab for an existing bridge, drilled and bonded into the existing
+    abutment.
+  ifc: [IfcSlab, IfcSlabAPPROACH_SLAB]
+  ifc_reason: >-
+    IfcSlab is a horizontal component; APPROACH_SLAB is the slab that carries the road onto the bridge
+    abutment.
+  pset: Pset_SlabCommon
+  spec_sections: [51, 52]
+  pay_items:
+    '510087': STRUCTURAL CONCRETE, APPROACH SLAB (TYPE R) (CY)
+  properties:
+  - code: SlabLength
+    role: project
+    unit: ft
+    values: [10-0]
+    definition: Approach slab length along the roadway, BB or EB to the transverse joint.
+  - code: Thickness
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Slab thickness.
+  - code: Skew
+    role: parameter
+    unit: deg
+    values: [<= 20, 20 to 45, '> 45']
+    definition: Skew angle of the joint, slab or drain layout.
+  - code: RoadwayPavement
+    role: parameter
+    values: [HMA, PCC]
+    definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+  - code: AbutmentType
+    role: parameter
+    values: [SEAT, DIAPHRAGM]
+    definition: Abutment the slab ties to, which selects the abutment tie detail.
+  - code: MovementRange
+    role: parameter
+    unit: in
+    values: [<= 1/2, <= 2, '> 2']
+    definition: MR, movement range of the joint, shown on other plan sheets.
+  - code: EdgeType
+    role: parameter
+    values: [E-1, E-2]
+    definition: Approach slab edge detail on B9-5.
+  notes: >-
+    Pay limits for STRUCTURAL CONCRETE, APPROACH SLAB (TYPE R). 12" and 9" paving notch details at an
+    existing diaphragm abutment. Type E-2 edge. "All approach slab reinforcement shall be epoxy coated
+    and minimum top mat cover 2 1/2" in Freeze-Thaw Area." "Transverse Joint must be a minimum of 5'-0"
+    from an existing or constructed weakened plane joint in approach PCC roadway pavement." For MR <=
+    2" adjust reinforcement to clear the sawcut for the sealed joint; for MR > 2" reinforcement normal
+    to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83 ft (10 ft slab) (B9-5).
+  unread: >-
+    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
+    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
+    the slab's epoxy-coated reinforcement is not stated on the sheet.
+- code: b9-4-structure-approach-type-eq-10
+  sheet: B9-4
+  also: [B9-5]
+  name: Structure approach Type EQ (10)
+  definition: >-
+    A 10'-0" reinforced concrete approach slab tied to the abutment backwall, against HMA roadway pavement.
+  ifc: [IfcSlab, IfcSlabAPPROACH_SLAB]
+  ifc_reason: >-
+    IfcSlab is a horizontal component; APPROACH_SLAB is the slab that carries the road onto the bridge
+    abutment.
+  pset: Pset_SlabCommon
+  spec_sections: [51, 52]
+  pay_items:
+    '510085': STRUCTURAL CONCRETE, APPROACH SLAB (TYPE EQ) (CY)
+  properties:
+  - code: SlabLength
+    role: project
+    unit: ft
+    values: [10-0]
+    definition: Approach slab length along the roadway, BB or EB to the transverse joint.
+  - code: Thickness
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: Slab thickness.
+  - code: Skew
+    role: parameter
+    unit: deg
+    values: [<= 20, 20 to 45, '> 45']
+    definition: Skew angle of the joint, slab or drain layout.
+  - code: RoadwayPavement
+    role: parameter
+    values: [HMA, PCC]
+    definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+  - code: AbutmentType
+    role: parameter
+    values: [SEAT, DIAPHRAGM]
+    definition: Abutment the slab ties to, which selects the abutment tie detail.
+  - code: MovementRange
+    role: parameter
+    unit: in
+    values: [<= 1/2, <= 2, '> 2']
+    definition: MR, movement range of the joint, shown on other plan sheets.
+  - code: EdgeType
+    role: parameter
+    values: [E-1, E-2]
+    definition: Approach slab edge detail on B9-5.
+  notes: >-
+    Pay limits for STRUCTURAL CONCRETE, APPROACH SLAB (TYPE EQ). Type E-2 edge. "All approach slab reinforcement
+    shall be epoxy coated and minimum top mat cover 2 1/2" in Freeze-Thaw Area." "Transverse Joint must
+    be a minimum of 5'-0" from an existing or constructed weakened plane joint in approach PCC roadway
+    pavement." For MR <= 2" adjust reinforcement to clear the sawcut for the sealed joint; for MR > 2"
+    reinforcement normal to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83
+    ft (10 ft slab) (B9-5).
+  unread: >-
+    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
+    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
+    the slab's epoxy-coated reinforcement is not stated on the sheet.
+- code: b11-7-chain-link-railing
+  sheet: B11-7
+  name: Chain link railing
+  definition: >-
+    Railing of 6'-0" wide chain link fabric (1" mesh) on HSS posts and rails mounted on top of curb or
+    walkway, with pipe handrailing where required.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; FENCE is the railing that
+    is a fabric barrier preventing passage, which chain link fabric on posts is.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '833020': CHAIN LINK RAILING (LF)
+  properties:
+  - code: FabricHeight
+    role: output
+    unit: ft
+    values: [6-0]
+    definition: Width of the chain link fabric as installed.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing, centre to centre; "8'-0" Max".
+  notes: >-
+    "Pipe handrailing required only where slope is 6% or greater, or as indicated elsewhere in the plans."
+    Top and bottom pipes bent if radius is 148'-0" or less; may be on 8'-0" chords if radius is over 148'-0".
+    "Posts shall be vertical." Pipe handrailing 2'-10" to 3'-2" from walking surface.
+- code: b11-7-pipe-handrailing
+  sheet: B11-7
+  name: Pipe handrailing (chain link railing)
+  definition: >-
+    Pipe handrailing on brackets on the chain link railing posts, "required only where slope is 6% or
+    greater, or as indicated elsewhere in the plans".
+  ifc: [IfcRailing, IfcRailingHANDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; HANDRAIL is the rail a person
+    holds (existing family choice).
+  pset: Pset_RailingCommon
+  part_of: b11-7-chain-link-railing
+  spec_sections: [83]
+  pay_items:
+    '833085': PIPE HANDRAILING (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: ft
+    values: [2-10 to 3-2]
+    definition: Height of the handrail "FROM WALKING SURFACE".
+  notes: Drawn with its own LENGTH FOR PAYMENT.
+- code: b11-47-cable-railing
+  sheet: B11-47
+  name: Cable railing
+  definition: >-
+    Two 1/4" galvanized cables on 2" standard pipe posts set in post pockets on top of a retaining wall,
+    with turnbuckles and braced end spans.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL is the railing
+    that guards against falling off an edge.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839521': CABLE RAILING (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing, centre to centre; "6'-6" Max" (4'-0" Max in end spans).
+  notes: >-
+    "Shall not be used for pedestrian walkways." "Maximum distance between turnbuckles shall be 200'-0"+/-."
+    End spans braced in both directions at intervals not to exceed 1000' and at changes in line of 15
+    deg or more. "Posts to be vertical." "Post pockets to be centered in top of wall."
+- code: b11-51-tubular-handrailing
+  sheet: B11-51
+  name: Tubular handrailing
+  definition: >-
+    HSS rail tubes on HSS posts anchored in post pockets on a concrete barrier (Type 732SW), with rail
+    caps, splices and electrolier pedestal details.
+  ifc: [IfcRailing, IfcRailingHANDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; HANDRAIL is the existing
+    family choice for B11-51.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '833088': TUBULAR HANDRAILING (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing; "5'-0" Min - 9'-6" Max".
+  notes: >-
+    "Post shall be normal to railing." "Rail tubes shall be shop bent or fabricated to fit horizontal
+    curve when radius is less than 950'." "Top rail tube shall be continuous over not less than two posts".
+    The existing families dictionary carries its parts (top rail, lower rail, post, end return, rail cap
+    plate, splice sleeve, post pocket mortar); none is paid on its own, so they are not repeated here.
+- code: b11-52-chain-link-railing-type-7
+  sheet: B11-52
+  also: [B11-51]
+  name: Chain link railing Type 7
+  definition: >-
+    6'-0" wide chain link fabric on HSS3x2 posts with a horizontal angle, mounted on the Type 732SW concrete
+    barrier, with tubular handrailing where required.
+  ifc: [IfcRailing, IfcRailingFENCE]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; FENCE for the chain link
+    fabric barrier on posts.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '833032': CHAIN LINK RAILING (TYPE 7) (LF)
+  properties:
+  - code: FabricHeight
+    role: output
+    unit: ft
+    values: [6-0]
+    definition: Width of the chain link fabric as installed.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing; "5'-0" Min - 10'-0" Max".
+  notes: >-
+    "Design valid for bridges with the top of Chain Link Railing Type 7 equal to or less than 150' height
+    above surrounding ground surfaces." Horizontal angle continuous over not less than two intermediate
+    posts. Tubular handrailing (if required) is B11-51 with its own length for payment.
+- code: b11-58-concrete-barrier-type-732sw
+  sheet: B11-58
+  also: [B11-59, B11-59A]
+  name: Concrete barrier Type 732SW
+  definition: >-
+    A concrete barrier with a sidewalk (6'-2" Min except as noted), on deck or on wingwall or retaining
+    wall, carrying tubular handrailing or chain link railing Type 7.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839719': CONCRETE BARRIER (TYPE 732SW) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "This barrier is to be used only for posted speeds of 45 MPH or less. For speeds greater than 45 MPH,
+    pedestrians must be protected by a separation traffic barrier." "A minimum of two - 4" round openings
+    for future utilities and a maximum six - 4" round openings for a 6'-2" sidewalk." "Walls must be backfilled
+    before curb and parapet is placed."
+  unread: Barrier height was not read off the drawing.
+- code: b11-79-concrete-barrier-type-836
+  sheet: B11-79
+  also: [B11-80, B11-80A]
+  name: Concrete barrier Type 836
+  definition: A single-slope reinforced concrete barrier on bridge deck or FG.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839741': CONCRETE BARRIER (TYPE 836) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [3-0]
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
+    between scuppers is 10'-0"." The A and B variants are their own pay items, so each is its own class.
+- code: b11-79-concrete-barrier-type-836a
+  sheet: B11-79
+  also: [B11-80, B11-80A]
+  name: Concrete barrier Type 836A
+  definition: >-
+    A single-slope reinforced concrete barrier on top of a wingwall or retaining wall. "Type 836A and
+    Type 836B are similar to Type 836 except as noted."
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839742': CONCRETE BARRIER (TYPE 836A) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [3-0]
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
+    between scuppers is 10'-0"." "Walls shall be backfilled before barrier is placed." The A and B variants
+    are their own pay items, so each is its own class.
+- code: b11-79-concrete-barrier-type-836b
+  sheet: B11-79
+  also: [B11-80, B11-80A]
+  name: Concrete barrier Type 836B
+  definition: >-
+    A single-slope reinforced concrete barrier on a trench footing poured against undisturbed material.
+    "Type 836A and Type 836B are similar to Type 836 except as noted."
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839743': CONCRETE BARRIER (TYPE 836B) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [3-0]
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
+    between scuppers is 10'-0"." "Minimum length of Concrete Barrier Type 836B is 40'-0"." The A and B
+    variants are their own pay items, so each is its own class.
+- code: b11-81-concrete-barrier-type-842
+  sheet: B11-81
+  also: [B11-82, B11-82A]
+  name: Concrete barrier Type 842
+  definition: A single-slope reinforced concrete barrier on bridge deck or FG.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839746': CONCRETE BARRIER (TYPE 842) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [3-6]
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
+    between scuppers is 10'-0"." The A and B variants are their own pay items, so each is its own class.
+- code: b11-81-concrete-barrier-type-842a
+  sheet: B11-81
+  also: [B11-82, B11-82A]
+  name: Concrete barrier Type 842A
+  definition: >-
+    A single-slope reinforced concrete barrier on top of a wingwall or retaining wall. "Type 842A and
+    Type 842B are similar to Type 842 except as noted."
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839747': CONCRETE BARRIER (TYPE 842A) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [3-6]
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
+    between scuppers is 10'-0"." "Walls shall be backfilled before barrier is placed." The A and B variants
+    are their own pay items, so each is its own class.
+  unread: >-
+    Height for Type 842A assumed equal to Type 842 (Section A-A shows 3'-6"); not checked per variant.
+- code: b11-81-concrete-barrier-type-842b
+  sheet: B11-81
+  also: [B11-82, B11-82A]
+  name: Concrete barrier Type 842B
+  definition: >-
+    A single-slope reinforced concrete barrier on a trench footing poured against undisturbed material.
+    "Type 842A and Type 842B are similar to Type 842 except as noted."
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839748': CONCRETE BARRIER (TYPE 842B) (LF)
+  properties:
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [3-6]
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
+    between scuppers is 10'-0"." "Minimum length of Concrete Barrier Type 842B is 40'-0"." The A and B
+    variants are their own pay items, so each is its own class.
+  unread: >-
+    Height for Type 842B assumed equal to Type 842 (Section A-A shows 3'-6"); not checked per variant.
+- code: b11-83-concrete-barrier-type-85
+  sheet: B11-83
+  also: [B11-83A, B11-84, B11-85, B11-86, B11-87]
+  name: Concrete barrier Type 85
+  definition: >-
+    A concrete post-and-beam barrier (concrete posts, upper beam and lower beam (curb)) on bridge deck
+    or FG, with upper and lower tubular bicycle railing.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839820': CONCRETE BARRIER (TYPE 85) (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: >-
+      Concrete post spacing; "Maximize post spacing, not to exceed 10'-0", while spacing posts equally
+      between bridge joints."
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." Scupper and pull box only at mid-points between concrete posts. Concrete barrier Type 85 and
+    the tubular bicycle railing each have their own length of payment.
+  unread: Barrier height was not read off the drawing.
+- code: b11-83-concrete-barrier-type-85a
+  sheet: B11-83
+  also: [B11-83A, B11-84, B11-85, B11-86, B11-87]
+  name: Concrete barrier Type 85A
+  definition: >-
+    A concrete post-and-beam barrier (concrete posts, upper beam and lower beam (curb)) on top of a wingwall
+    or retaining wall, with upper and lower tubular bicycle railing.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839821': CONCRETE BARRIER (TYPE 85A) (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: >-
+      Concrete post spacing; "Maximize post spacing, not to exceed 10'-0", while spacing posts equally
+      between bridge joints."
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." Scupper and pull box only at mid-points between concrete posts. Concrete barrier Type 85 and
+    the tubular bicycle railing each have their own length of payment.
+  unread: Barrier height was not read off the drawing.
+- code: b11-83-concrete-barrier-type-85b
+  sheet: B11-83
+  also: [B11-83A, B11-84, B11-85, B11-86, B11-87]
+  name: Concrete barrier Type 85B
+  definition: >-
+    A concrete post-and-beam barrier (concrete posts, upper beam and lower beam (curb)) on a trench footing
+    poured against undisturbed material, with upper and lower tubular bicycle railing.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  spec_sections: [83]
+  pay_items:
+    '839822': CONCRETE BARRIER (TYPE 85B) (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: >-
+      Concrete post spacing; "Maximize post spacing, not to exceed 10'-0", while spacing posts equally
+      between bridge joints."
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
+    and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
+    end." Scupper and pull box only at mid-points between concrete posts. "40'-0" minimum length for Type
+    85B." Concrete barrier Type 85 and the tubular bicycle railing each have their own length of payment.
+  unread: Barrier height was not read off the drawing.
+- code: b11-83-tubular-bicycle-railing
+  sheet: B11-83
+  also: [B11-85]
+  name: Tubular bicycle railing (Type 85)
+  definition: >-
+    Upper and lower tubular bicycle railing (HSS rail tubes on HSS2x2 posts) mounted on the Type 85 concrete
+    barrier.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL as the railing
+    that guards bicyclists from going over the barrier.
+  pset: Pset_RailingCommon
+  part_of: b11-83-concrete-barrier-type-85
+  spec_sections: [83]
+  pay_items:
+    '833094': TUBULAR BICYCLE RAILING (LF)
+  properties:
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Railing post spacing; "8'-6" Max".
+  notes: >-
+    Drawn with its own LENGTH OF PAYMENT. Also carried on Types 85A and 85B. "Upper tubular bicycle railing
+    shall be continuous over not less than two posts."
+- code: b11-200-california-bridge-rail-st-75
+  sheet: B11-200
+  also: [B11-201, B11-202, B11-220, B11-221, B11-222]
+  name: California ST-75 bridge rail
+  definition: >-
+    A metal bridge rail (HSS8x4 rail tubes on HSS8x4 posts) on a reinforced concrete curb on the bridge
+    deck, with tubular bicycle railing on top.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL is the railing
+    that keeps vehicles from going off the edge. The post-and-rail frame is the element; the curb is its
+    base and is not paid on its own.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839806': CALIFORNIA BRIDGE RAIL (ST-75) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: ft
+    values: [3-6]
+    definition: Top of rail above the top of deck or finish grade.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing; equal spacing on bridge deck, "10'-0" Max".
+  notes: >-
+    Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete curb; equal post spacing
+    on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details on B11-220, B11-221,
+    B11-222. "For access controlled freeways and expressways where bicycle traffic is prohibited by signage
+    on the on-ramps, the bicycle railing ... may be omitted."
+- code: b11-200-california-bridge-rail-st-75b
+  sheet: B11-200
+  also: [B11-201, B11-202, B11-220, B11-221, B11-222]
+  name: California ST-75B bridge rail
+  definition: >-
+    A metal bridge rail (HSS8x4 rail tubes on HSS8x4 posts) on a reinforced concrete curb on a trench
+    footing (poured against undisturbed material), with tubular bicycle railing on top.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL is the railing
+    that keeps vehicles from going off the edge. The post-and-rail frame is the element; the curb is its
+    base and is not paid on its own.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839807': CALIFORNIA BRIDGE RAIL (ST-75B) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: ft
+    values: [3-6]
+    definition: Top of rail above the top of deck or finish grade.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing; equal spacing on bridge deck, "10'-0" Max".
+  notes: >-
+    Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete curb; equal post spacing
+    on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details on B11-220, B11-221,
+    B11-222. "For access controlled freeways and expressways where bicycle traffic is prohibited by signage
+    on the on-ramps, the bicycle railing ... may be omitted." "Minimum length of ST-75B is 40'-0""; maximum
+    length between joints in ST-75B is 200'-0". ST-75B is drawn on the Details No. 2 sheet.
+- code: b11-200-tubular-bicycle-railing
+  sheet: B11-200
+  also: [B11-220]
+  name: Tubular bicycle railing (ST-75)
+  definition: Tubular bicycle railing (HSS3x2) mounted above the ST-75 bridge rail.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL as the railing
+    that guards bicyclists.
+  pset: Pset_RailingCommon
+  part_of: b11-200-california-bridge-rail-st-75
+  spec_sections: [83]
+  pay_items:
+    '833094': TUBULAR BICYCLE RAILING (LF)
+  properties: []
+  notes: >-
+    Drawn with its own LENGTH OF PAYMENT on the Details No. 2 sheet. Also carried on ST-75B. May be omitted
+    where bicycle traffic is prohibited.
+- code: b11-210-california-bridge-rail-st-76
+  sheet: B11-210
+  also: [B11-211, B11-212, B11-220, B11-221, B11-222]
+  name: California ST-76 bridge rail
+  definition: >-
+    A metal bridge rail (HSS8x4 rail tubes on HSS8x4 posts) on a reinforced concrete curb on the bridge
+    deck, with tubular bicycle railing on top.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL is the railing
+    that keeps vehicles from going off the edge. The post-and-rail frame is the element; the curb is its
+    base and is not paid on its own.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839809': CALIFORNIA BRIDGE RAIL (ST-76) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: ft
+    values: [4-0]
+    definition: Top of rail above the top of deck or finish grade.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing; equal spacing on bridge deck, "10'-0" Max".
+  notes: >-
+    Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete curb; equal post spacing
+    on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details on B11-220, B11-221,
+    B11-222. "For access controlled freeways and expressways where bicycle traffic is prohibited by signage
+    on the on-ramps, the bicycle railing ... may be omitted."
+- code: b11-210-california-bridge-rail-st-76b
+  sheet: B11-210
+  also: [B11-211, B11-212, B11-220, B11-221, B11-222]
+  name: California ST-76B bridge rail
+  definition: >-
+    A metal bridge rail (HSS8x4 rail tubes on HSS8x4 posts) on a reinforced concrete curb on a trench
+    footing (poured against undisturbed material), with tubular bicycle railing on top.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL is the railing
+    that keeps vehicles from going off the edge. The post-and-rail frame is the element; the curb is its
+    base and is not paid on its own.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839810': CALIFORNIA BRIDGE RAIL (ST-76B) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: ft
+    values: [4-0]
+    definition: Top of rail above the top of deck or finish grade.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing; equal spacing on bridge deck, "10'-0" Max".
+  notes: >-
+    Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete curb; equal post spacing
+    on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details on B11-220, B11-221,
+    B11-222. "For access controlled freeways and expressways where bicycle traffic is prohibited by signage
+    on the on-ramps, the bicycle railing ... may be omitted." "Minimum length of ST-76B is 40'-0""; maximum
+    length between joints in ST-76B is 200'-0". ST-76B is drawn on the Details No. 2 sheet.
+- code: b11-210-tubular-bicycle-railing
+  sheet: B11-210
+  also: [B11-220]
+  name: Tubular bicycle railing (ST-76)
+  definition: Tubular bicycle railing (HSS3x2) mounted above the ST-76 bridge rail.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL as the railing
+    that guards bicyclists.
+  pset: Pset_RailingCommon
+  part_of: b11-210-california-bridge-rail-st-76
+  spec_sections: [83]
+  pay_items:
+    '833094': TUBULAR BICYCLE RAILING (LF)
+  properties: []
+  notes: >-
+    Drawn with its own LENGTH OF PAYMENT on the Details No. 2 sheet. Also carried on ST-76B. May be omitted
+    where bicycle traffic is prohibited.
+- code: b11-205-california-bridge-rail-st-75sw
+  sheet: B11-205
+  also: [B11-206, B11-207, B11-220, B11-221, B11-222]
+  name: California ST-75SW bridge rail
+  definition: >-
+    The ST-75 metal bridge rail on a curb behind a sidewalk (6'-2" Min), with pedestrian hand railing
+    (HSS3x2) on top.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL for the post-and-rail
+    vehicle barrier.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839808': CALIFORNIA BRIDGE RAIL (ST-75SW) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: ft
+    values: [3-6]
+    definition: Top of rail above top of deck or finish grade, as for the non-sidewalk rail.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing, centre to centre.
+  notes: >-
+    "This barrier is to be used only for posted speeds of 45 MPH or less. For speeds greater than 45 MPH,
+    pedestrians must be protected by a separation traffic barrier." Two to six 4" round openings for future
+    utilities in the sidewalk. Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete
+    curb; equal post spacing on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details
+    on B11-220, B11-221, B11-222.
+  unread: >-
+    Rail height for the SW rails assumed equal to the base rail (3'-6" / 4'-0"); not read on the SW sheet.
+- code: b11-215-california-bridge-rail-st-76sw
+  sheet: B11-215
+  also: [B11-216, B11-217, B11-220, B11-221, B11-222]
+  name: California ST-76SW bridge rail
+  definition: >-
+    The ST-76 metal bridge rail on a curb behind a sidewalk (6'-2" Min), with pedestrian hand railing
+    (HSS3x2) on top.
+  ifc: [IfcRailing, IfcRailingGUARDRAIL]
+  ifc_reason: >-
+    IfcRailing is a frame assembly adjacent to vehicle or human circulation; GUARDRAIL for the post-and-rail
+    vehicle barrier.
+  pset: Pset_RailingCommon
+  spec_sections: [83]
+  pay_items:
+    '839811': CALIFORNIA BRIDGE RAIL (ST-76SW) (LF)
+  properties:
+  - code: RailHeight
+    role: output
+    unit: ft
+    values: [4-0]
+    definition: Top of rail above top of deck or finish grade, as for the non-sidewalk rail.
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing, centre to centre.
+  notes: >-
+    "This barrier is to be used only for posted speeds of 45 MPH or less. For speeds greater than 45 MPH,
+    pedestrians must be protected by a separation traffic barrier." Two to six 4" round openings for future
+    utilities in the sidewalk. Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete
+    curb; equal post spacing on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details
+    on B11-220, B11-221, B11-222.
+  unread: >-
+    Rail height for the SW rails assumed equal to the base rail (3'-6" / 4'-0"); not read on the SW sheet.
+- code: b14-1-structural-steel-plate-vehicular-undercrossing
+  sheet: B14-1
+  name: Structural steel plate vehicular undercrossing
+  definition: >-
+    A buried structural steel plate (6" x 2" annular corrugations) arch-shaped undercrossing for vehicles
+    under fill, with concrete collars, sized from the LAYOUT DATA table by span, rise and plate thickness.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No IFC class names a buried plate underpass: IfcPipeSegment CULVERT is defined for a watercourse,
+    and IfcBridge for a spanning facility; IfcBuildingElementProxy carries a built element with no predefined
+    meaning.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [67]
+  pay_items: {}
+  properties:
+  - code: Span
+    role: parameter
+    unit: ft
+    definition: Span of the structural steel plate undercrossing, from the LAYOUT DATA table.
+  - code: Rise
+    role: output
+    unit: ft
+    definition: Rise of the undercrossing, from the LAYOUT DATA table.
+  - code: PlateThickness
+    role: parameter
+    unit: in
+    values: ['0.110', '0.140', '0.170', '0.218', '0.249', '0.280']
+    definition: Specified steel plate thickness (includes galvanization).
+  - code: MaximumFillHeight
+    role: output
+    unit: ft
+    definition: MAXIMUM HEIGHT OF FILL for the span and plate thickness.
+  - code: SoilPressure
+    role: output
+    unit: ksf
+    definition: Strength I soil pressure, Table A.
+  - code: EndTreatment
+    role: parameter
+    values: [ALTERNATIVE 1, ALTERNATIVE 2]
+    definition: The end bevel alternative.
+  notes: >-
+    Spans 12'-2" to 20'-4". "Minimum cover from crown to shoulder hinge point = 5'-0"." "Backfill shall
+    be brought up uniformly on both sides of the structure." Minimum cover for construction loading: D88;
+    strutting: D88A. "Skew-bevels not permitted with Alternative 1." "Maximum skew is 35 deg." "Thickness
+    "B" two thicknesses greater than thickness "A" except for 0.249" and 0.280" thicknesses." Soil 140
+    pcf; steel plate f = 33 ksi.
+  unread: >-
+    items.txt has no pay item for a structural steel plate vehicular undercrossing; pay_items left empty.
+    The LAYOUT DATA and MAXIMUM HEIGHT OF FILL tables were not read cell by cell.
+- code: b14-3-communication-and-sprinkler-control-conduit
+  sheet: B14-3
+  name: Communication and sprinkler control conduit (bridge)
+  definition: >-
+    Type 1 conduit less than 4" carried on a bridge, in the bridge railing, the overhang, or on concrete
+    cradles or hangers in the box girder cells, with expansion fittings at deck joints.
+  ifc:
+  - IfcCableCarrierSegment
+  - IfcCableCarrierSegmentCONDUITSEGMENT
+  ifc_reason: IfcCableCarrierSegment carries and supports cabling; CONDUITSEGMENT is a conduit run.
+  pset: Pset_CableCarrierSegmentTypeCommon
+  spec_sections: [20, 87]
+  pay_items: {}
+  properties:
+  - code: ConduitDiameter
+    role: parameter
+    unit: in
+    definition: >-
+      Nominal conduit size; the sheet covers conduit less than 4" (2" Max in railing and overhang, 3"
+      Max in box girder).
+  - code: SupportSpacing
+    role: output
+    unit: ft
+    definition: Spacing of conduit cradles, hangers or straps (Table A).
+  - code: InstallationType
+    role: parameter
+    values: [CONDUIT IN BRIDGE RAILING, CONDUIT IN OVERHANG, BOX GIRDER, OTHER THAN BOX GIRDER]
+    definition: How the line is carried, as the sheet's installation views label it.
+  notes: >-
+    "The maximum conduit sizes shown are for a straight run across the bridge without pull boxes." "In
+    a bridge railing with lighting standards or pull boxes, reduce size of affected conduits as needed."
+    Expansion fittings provide "a minimum movement or 1 1/2" (T + 1/2")". "Cradles to be precast concrete."
+    Supports 2'-0" maximum each side of expansion assemblies.
+  unread: >-
+    No item in items.txt names communication or sprinkler control conduit on a bridge; pay_items left
+    empty. Table A (support spacing by conduit size) was not read.
+- code: b14-4-water-supply-line-bridge
+  sheet: B14-4
+  also: [B14-5]
+  name: Water supply line (bridge)
+  definition: >-
+    A water supply line, pipe sizes less than 4", carried parallel to the bridge soffit or deck on hangers
+    or concrete pipe supports, in a 6" casing through the abutment, with hose assemblies at hinges and
+    abutments and an air release valve at the high point.
+  ifc: [IfcPipeSegment, IfcPipeSegmentRIGIDSEGMENT]
+  ifc_reason: >-
+    IfcPipeSegment is a pipe run in a distribution system; RIGIDSEGMENT is a rigid pipe (the steel supply
+    line; the hose assemblies are separate fittings).
+  pset: Pset_PipeSegmentTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208026': 2" SUPPLY LINE (BRIDGE) (LF)
+    '208027': 2 1/2" SUPPLY LINE (BRIDGE) (LF)
+    '208028': 3" SUPPLY LINE (BRIDGE) (LF)
+    '208042': 2" GALVANIZED STEEL PIPE (SUPPLY LINE ON BRIDGE) (LF)
+    '208043': 2 1/2" GALVANIZED STEEL PIPE (SUPPLY LINE ON BRIDGE) (LF)
+    '208044': 3" GALVANIZED STEEL PIPE (SUPPLY LINE ON BRIDGE) (LF)
+  properties:
+  - code: NominalDiameter
+    role: parameter
+    unit: in
+    values: ['2', 2 1/2, '3']
+    definition: >-
+      Nominal pipe size; the sheet covers pipe sizes less than 4". Values are the sizes items.txt pays
+      on a bridge.
+  - code: InstallationType
+    role: parameter
+    values:
+    - BOX GIRDER INSTALLATION
+    - INSTALLATION FOR OTHER STRUCTURE TYPES
+    definition: How the line is carried, as the sheet's installation views label it.
+  notes: >-
+    "Maximum spacing between pipe hangers or supports shall be 10'-0" unless otherwise detailed on the
+    plans." "Openings through diaphragm and bent caps shall be 6" diameter". "Extend pipe 5'-0"+ beyond
+    the edge of shoulder". "These details are not designed for seismic and wind loads."
+  unread: >-
+    The sheet allows any size below 4"; items.txt has bridge supply line items only for 2", 2 1/2" and
+    3" (and 4" and up, outside the sheet).
+- code: b15-1-sound-wall-masonry-block-on-footing
+  sheet: B15-1
+  also: [B15-2, B15-9]
+  name: Sound wall masonry block on footing
+  definition: >-
+    A reinforced 8" x 8" x 1'-4" concrete block sound wall on a reinforced concrete spread footing or
+    trench footing, sized by wall height H and ground case.
+  ifc: [IfcWall]
+  ifc_reason: >-
+    IfcWall is a vertical construction that may bound or separate spaces; no IfcWallTypeEnum value (nor
+    any other enumeration) names a sound or noise wall, so the entity is listed alone.
+  pset: Pset_WallCommon
+  spec_sections: [58]
+  pay_items:
+    '582001': SOUND WALL (MASONRY BLOCK) (SQFT)
+  properties:
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    values: [6-0, 8-0, 10-0, 12-0, 14-0, 16-0]
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  - code: BarsC
+    role: output
+    definition: c bars as tabulated (size @ spacing).
+  - code: BarsD
+    role: output
+    definition: d bars as tabulated (size @ spacing).
+  notes: >-
+    "For intermediate wall heights that are between the "H's" given, use the tabular information for the
+    next higher "H"." "If wall is placed behind traffic barriers, clear distance from face of barrier
+    to face of wall shall exceed 4'-0". Wall is not designed for impact loading." Ground line to be at
+    the same elevation on both sides (Case 1); "SLOPES SHALL NOT BE STEEPER THAN 2:1"; wall "SHALL NOT
+    BE USED TO RETAIN EARTH". Bond beam at top and at 4'-0" maximum centers below; expansion joints at
+    48'-0" Max centers. Design wind 36.5 psf; seismic 0.57 dead load; f'm = 2,000 psi. End of wall and
+    architectural alternatives on B15-9.
+- code: b15-1-sound-wall-spread-footing
+  sheet: B15-1
+  also: [B15-2]
+  name: Sound wall spread footing
+  definition: >-
+    The reinforced concrete spread footing under a masonry block sound wall; width W from the SPREAD FOOTING
+    table by H and case.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting carries the wall to the ground; STRIP_FOOTING is the continuous footing under a wall.
+  pset: Pset_FootingCommon
+  part_of: b15-1-sound-wall-masonry-block-on-footing
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510061': STRUCTURAL CONCRETE, SOUND WALL (CY)
+    '520105': BAR REINFORCING STEEL (SOUND WALL) (LB)
+    '192038': STRUCTURE EXCAVATION (SOUND WALL) (CY)
+    '193014': STRUCTURE BACKFILL (SOUND WALL) (CY)
+  properties:
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    values: [6-0, 8-0, 10-0, 12-0, 14-0, 16-0]
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: FootingWidth
+    role: output
+    unit: ft
+    definition: 'W: overall footing width, toe edge to heel edge.'
+  - code: FootingThickness
+    role: output
+    unit: ft
+    values: [1-0]
+    definition: 'F: footing thickness.'
+  notes: >-
+    "Ultimate spread footing factored bearing pressure demand, = 1.25 ksf, B' = W/3 Where B' is the effective
+    footing width (ft)." Footing steps per B15-2.
+  unread: >-
+    FootingThickness 1'-0" is read from the sheet text near the footing section; not checked on the drawing.
+- code: b15-1-sound-wall-trench-footing
+  sheet: B15-1
+  also: [B15-2]
+  name: Sound wall trench footing
+  definition: >-
+    The reinforced concrete trench footing poured against undisturbed material under a masonry block sound
+    wall; depth D from the TRENCH FOOTING table by H, case and soil friction angle.
+  ifc: [IfcFooting, IfcFootingSTRIP_FOOTING]
+  ifc_reason: >-
+    IfcFooting carries the wall to the ground; STRIP_FOOTING is the continuous footing under a wall.
+  pset: Pset_FootingCommon
+  part_of: b15-1-sound-wall-masonry-block-on-footing
+  spec_sections: [19, 51, 52]
+  pay_items:
+    '510061': STRUCTURAL CONCRETE, SOUND WALL (CY)
+    '520105': BAR REINFORCING STEEL (SOUND WALL) (LB)
+    '192038': STRUCTURE EXCAVATION (SOUND WALL) (CY)
+    '193014': STRUCTURE BACKFILL (SOUND WALL) (CY)
+  properties:
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    values: [6-0, 8-0, 10-0, 12-0, 14-0, 16-0]
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: SoilFrictionAngle
+    role: parameter
+    unit: deg
+    values: ['25', '30', '35']
+    definition: Soil friction angle (phi) column the footing or pile table is entered with.
+  - code: FootingDepth
+    role: output
+    unit: ft
+    definition: '"D": trench footing depth from the TRENCH FOOTING table.'
+  notes: '"POUR AGAINST UNDISTURBED MATERIAL". Case 2 is tabulated for phi = 30 and 35 only.'
+- code: b15-3-sound-wall-masonry-block-on-pile-cap
+  sheet: B15-3
+  also: [B15-4, B15-5, B15-9]
+  name: Sound wall masonry block on pile cap
+  definition: >-
+    A reinforced concrete block sound wall on a reinforced concrete pile cap carried by 16" CIDH piles,
+    sized by wall height H and ground case.
+  ifc: [IfcWall]
+  ifc_reason: >-
+    IfcWall is a vertical construction that may bound or separate spaces; no IfcWallTypeEnum value (nor
+    any other enumeration) names a sound or noise wall, so the entity is listed alone.
+  pset: Pset_WallCommon
+  spec_sections: [58]
+  pay_items:
+    '582001': SOUND WALL (MASONRY BLOCK) (SQFT)
+  properties:
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    values: [6-0, 8-0, 10-0, 12-0, 14-0, 16-0]
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: BarsA
+    role: output
+    definition: a bars as tabulated (size @ spacing).
+  - code: BarsB
+    role: output
+    definition: b bars as tabulated (size @ spacing).
+  notes: >-
+    "For intermediate wall heights that are between the "H's" given, use the tabular information for the
+    next higher "H"." "If wall is placed behind traffic barriers, clear distance from face of barrier
+    to face of wall shall exceed 4'-0". Wall is not designed for impact loading." Ground line to be at
+    the same elevation on both sides (Case 1); "SLOPES SHALL NOT BE STEEPER THAN 2:1"; wall "SHALL NOT
+    BE USED TO RETAIN EARTH". Bond beam at top and at 4'-0" maximum centers below; expansion joints at
+    48'-0" Max centers. Design wind 36.5 psf; seismic 0.57 dead load; f'm = 2,000 psi. End of wall and
+    architectural alternatives on B15-9. Pile cap drawn with a LENGTH OF PAYMENT "L".
+- code: b15-3-sound-wall-pile-cap
+  sheet: B15-3
+  also: [B15-4, B15-5]
+  name: Sound wall pile cap
+  definition: >-
+    The reinforced concrete pile cap under a masonry block sound wall, tied to the CIDH piles with pile
+    reinforcement extensions.
+  ifc: [IfcFooting, IfcFootingPILE_CAP]
+  ifc_reason: >-
+    IfcFooting carries the wall to the piles; PILE_CAP is the footing that caps a row of piles.
+  pset: Pset_FootingCommon
+  part_of: b15-3-sound-wall-masonry-block-on-pile-cap
+  spec_sections: [51, 52]
+  pay_items:
+    '510061': STRUCTURAL CONCRETE, SOUND WALL (CY)
+    '520105': BAR REINFORCING STEEL (SOUND WALL) (LB)
+    '192038': STRUCTURE EXCAVATION (SOUND WALL) (CY)
+    '193014': STRUCTURE BACKFILL (SOUND WALL) (CY)
+  properties:
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    values: [6-0, 8-0, 10-0, 12-0, 14-0, 16-0]
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  notes: Pile cap step details on B15-5 (1 course Min, 6 course Max).
+  unread: >-
+    Pile cap width and depth (1'-6" Min / 1'-9" / 2'-0" figures on B15-3 and B15-5) were not tied to a
+    dimension with confidence.
+- code: b15-3-sound-wall-cidh-pile
+  sheet: B15-3
+  also: [B15-5]
+  name: Sound wall CIDH pile (16")
+  definition: >-
+    A 16" cast-in-drilled-hole concrete pile supporting the sound wall foundation, "CONCRETE TO BE PLACED
+    IN DRY HOLE".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); BORED
+    is the pile cast in a drilled hole.
+  pset: Pset_PileCommon
+  part_of: b15-3-sound-wall-masonry-block-on-pile-cap
+  spec_sections: [49]
+  pay_items:
+    '498016': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (SOUND WALL) (LF)
+  properties:
+  - code: PileDiameter
+    role: parameter
+    unit: in
+    values: ['16']
+    definition: Nominal pile diameter.
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: SoilFrictionAngle
+    role: parameter
+    unit: deg
+    values: ['25', '30', '35']
+    definition: Soil friction angle (phi) column the footing or pile table is entered with.
+  - code: PileSpacing
+    role: output
+    unit: ft
+    definition: '"S": pile spacing from the pile data table (maximum; may be reduced).'
+  - code: PileLength
+    role: output
+    unit: ft
+    definition: '"L": pile length from the pile data table.'
+  - code: PileReinforcement
+    role: output
+    definition: Pile longitudinal reinforcement from the pile data table.
+  notes: >-
+    Pile data tables on B15-5: Case 1 for phi = 25, 30, 35; Case 2 for phi = 30, 35. W8 spiral.
+- code: b15-6-sound-wall-cidh-pile
+  sheet: B15-6
+  also: [B15-8]
+  name: Sound wall CIDH pile (16")
+  definition: >-
+    A 16" cast-in-drilled-hole concrete pile supporting the sound wall foundation, "CONCRETE TO BE PLACED
+    IN DRY HOLE".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); BORED
+    is the pile cast in a drilled hole.
+  pset: Pset_PileCommon
+  part_of: b15-6-sound-wall-masonry-block-on-type-836s-sv-barrier
+  spec_sections: [49]
+  pay_items:
+    '498016': 16" CAST-IN-DRILLED-HOLE CONCRETE PILING (SOUND WALL) (LF)
+  properties:
+  - code: PileDiameter
+    role: parameter
+    unit: in
+    values: ['16']
+    definition: Nominal pile diameter.
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: SoilFrictionAngle
+    role: parameter
+    unit: deg
+    values: ['25', '30', '35']
+    definition: Soil friction angle (phi) column the footing or pile table is entered with.
+  - code: PileSpacing
+    role: output
+    unit: ft
+    definition: '"S": pile spacing from the pile data table (maximum; may be reduced).'
+  - code: PileLength
+    role: output
+    unit: ft
+    definition: '"L": pile length from the pile data table.'
+  - code: PileReinforcement
+    role: output
+    definition: Pile longitudinal reinforcement from the pile data table.
+  - code: BarrierDepth
+    role: parameter
+    unit: ft
+    definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
+  notes: >-
+    Pile data tables on B15-8 by wall height 8'-4" to 16'-4" and barrier depth He. W14 spiral. "Pile spacing
+    may be varied, but shall not exceed the tabular values."
+- code: b15-15-sound-wall-cidh-pile
+  sheet: B15-15
+  name: Sound wall CIDH pile (24")
+  definition: >-
+    A 24" cast-in-drilled-hole concrete pile supporting the sound wall foundation, "CONCRETE TO BE PLACED
+    IN DRY HOLE".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is a slender element embedded on end in the ground to carry load (deep foundation); BORED
+    is the pile cast in a drilled hole.
+  pset: Pset_PileCommon
+  part_of: b15-15-sound-wall-on-barrier-on-pile-footing-for-spanning-utilities
+  spec_sections: [49]
+  pay_items:
+    '498022': 24" CAST-IN-DRILLED-HOLE CONCRETE PILING (SOUND WALL) (LF)
+  properties:
+  - code: PileDiameter
+    role: parameter
+    unit: in
+    values: ['24']
+    definition: Nominal pile diameter.
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: SoilFrictionAngle
+    role: parameter
+    unit: deg
+    values: ['25', '30', '35']
+    definition: Soil friction angle (phi) column the footing or pile table is entered with.
+  - code: PileSpacing
+    role: output
+    unit: ft
+    definition: '"S": pile spacing from the pile data table (maximum; may be reduced).'
+  - code: PileLength
+    role: output
+    unit: ft
+    definition: '"L": pile length from the pile data table.'
+  - code: PileReinforcement
+    role: output
+    definition: Pile longitudinal reinforcement from the pile data table.
+  - code: BarrierDepth
+    role: parameter
+    unit: ft
+    definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
+  notes: >-
+    Pile data tables on B15-15 by wall height 8'-4" to 16'-4" and He 1'-0" to 4'-0"; pile spacing "S"
+    for spanning utilities. #8 Tot 10, W8 spiral.
+- code: b15-6-sound-wall-masonry-block-on-type-836s-sv-barrier
+  sheet: B15-6
+  also: [B15-7, B15-8, B15-9]
+  name: Sound wall masonry block on Type 836S/SV barrier
+  definition: >-
+    A reinforced concrete block sound wall built on top of a Type 836S or 836SV concrete barrier carried
+    on 16" CIDH piles; lower four blocks high-strength.
+  ifc: [IfcWall]
+  ifc_reason: >-
+    IfcWall is a vertical construction that may bound or separate spaces; no IfcWallTypeEnum value (nor
+    any other enumeration) names a sound or noise wall, so the entity is listed alone.
+  pset: Pset_WallCommon
+  spec_sections: [58]
+  pay_items:
+    '582001': SOUND WALL (MASONRY BLOCK) (SQFT)
+  properties:
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    values: [8-4, 10-4, 12-4, 14-4, 16-4]
+    definition: >-
+      "H": sound wall height the tables are entered with; "Minimum wall height shall be 7'-8"." "Maximum
+      wall height shall be 16'-4"."
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  notes: >-
+    "Details shown are primarily to conform design of sound walls to Type 836S and Type 836SV Concrete
+    Barriers." "For wall heights = 7'-8", the upper wall reinforcement may be omitted." #14 stainless
+    steel dowels at joints. Expansion joints at 96'-0" Max & 24'-0" Min centers in concrete barrier, 48'-0"
+    Max & 24'-0" Min in masonry. Design impact load TL-3; live load surcharge 240 psf; f'm = 2,500 psi
+    for high-strength blocks. MGS anchorage on B15-7.
+- code: b15-6-concrete-barrier-type-836s-sv
+  sheet: B15-6
+  also: [B15-7, B15-8]
+  name: Concrete barrier Type 836S/SV (sound wall)
+  definition: >-
+    The Type 836S (sloped) or 836SV (vertical) reinforced concrete barrier that is the base of a masonry
+    block sound wall, on CIDH piles, with depth He below profile grade.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  part_of: b15-6-sound-wall-masonry-block-on-type-836s-sv-barrier
+  spec_sections: [83]
+  pay_items: {}
+  properties:
+  - code: Variant
+    role: parameter
+    values: [836S, 836SV]
+    definition: Variant of the type, as the sheet names it.
+  - code: BarrierDepth
+    role: parameter
+    unit: ft
+    values: [1-0, 2-0, 3-0, 4-0]
+    definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
+  - code: BarrierHeight
+    role: output
+    unit: ft
+    values: [3-0]
+    definition: Height of the barrier above bridge deck or FG.
+  notes: >-
+    One class with a Variant parameter: the sheet draws 836S and 836SV together and items.txt has no separate
+    item for either. "Slope ground at traffic side of barrier to drain. Maximum slope +/-10%." "Barrier
+    shall not be used to retain earth" (Case 1).
+  unread: items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
+- code: b15-10-sound-wall-access-gate-on-footing-or-pile-cap
+  sheet: B15-10
+  also: [B15-11, B15-14]
+  name: Sound wall 5'-0" access gate (on footing or pile cap)
+  definition: >-
+    A 5'-0" sliding access gate of 2" x 6" T & G Douglas fir larch in a 12 Ga metal frame, running on
+    rollers in 12 Ga steel channels across a 4'-0" opening in a masonry block sound wall on footing or
+    pile cap.
+  ifc: [IfcDoor, IfcDoorGATE]
+  ifc_reason: >-
+    IfcDoor is a built element that closes an opening for passage; GATE is a door in a wall or fence outside
+    a building.
+  pset: Pset_DoorCommon
+  spec_sections: [58]
+  pay_items:
+    '582002': ACCESS GATE (SOUND WALL) (EA)
+  properties:
+  - code: GateWidth
+    role: output
+    unit: ft
+    values: [5-0]
+    definition: Gate width.
+  - code: WallOpening
+    role: output
+    unit: ft
+    values: [4-0]
+    definition: Clear wall opening for the gate.
+  notes: >-
+    "Gate mounted on sloping grade shall be oriented to be in closed position when at lower grade point."
+    "Two masonry cells adjacent to each side of gate to be reinforced and grouted." Opening 6'-8" Max;
+    where the wall above the gate opening exceeds 6'-8", see B15-11. Locking details B15-14.
+- code: b15-12-sound-wall-access-gate-on-barrier
+  sheet: B15-12
+  also: [B15-13, B15-14]
+  name: Sound wall 5'-0" access gate (on barrier)
+  definition: >-
+    A 5'-0" sliding access gate as B15-10, in a masonry block sound wall on a barrier, the bottom of the
+    gate opening at top of barrier, with a ladder and recessed foot holds.
+  ifc: [IfcDoor, IfcDoorGATE]
+  ifc_reason: >-
+    IfcDoor closes an opening for passage; GATE is a door in a wall or fence outside a building.
+  pset: Pset_DoorCommon
+  spec_sections: [58]
+  pay_items:
+    '582002': ACCESS GATE (SOUND WALL) (EA)
+  properties:
+  - code: GateWidth
+    role: output
+    unit: ft
+    values: [5-0]
+    definition: Gate width.
+  - code: WallOpening
+    role: output
+    unit: ft
+    values: [4-0]
+    definition: Clear wall opening for the gate.
+  notes: '"TOP OF BARRIER = BOTTOM OF GATE OPENING". Ladder per B15-13. Locking details B15-14.'
+- code: b15-15-sound-wall-on-barrier-on-pile-footing-for-spanning-utilities
+  sheet: B15-15
+  also: [B15-6]
+  name: Sound wall masonry block on Type 836S/SV barrier on pile footing for spanning utilities
+  definition: >-
+    A masonry block sound wall on a Type 836S/SV barrier whose pile footing spans utilities between 24"
+    CIDH piles.
+  ifc: [IfcWall]
+  ifc_reason: >-
+    IfcWall is a vertical construction that may bound or separate spaces; no IfcWallTypeEnum value (nor
+    any other enumeration) names a sound or noise wall, so the entity is listed alone.
+  pset: Pset_WallCommon
+  spec_sections: [58]
+  pay_items:
+    '582001': SOUND WALL (MASONRY BLOCK) (SQFT)
+  properties:
+  - code: WallHeight
+    role: parameter
+    unit: ft
+    values: [8-4, 10-4, 12-4, 14-4, 16-4]
+    definition: >-
+      "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
+      H.
+  - code: GroundCase
+    role: parameter
+    values: ['1', '2']
+    definition: >-
+      Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+      ground on the opposite side.
+  - code: BarrierDepth
+    role: parameter
+    unit: ft
+    values: [1-0, 2-0, 3-0, 4-0]
+    definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
+  notes: >-
+    "For wall reinforcement details, see Standard Plan B15-6." Design impact load TL-3; live load surcharge
+    240 psf.
+- code: b15-15-sound-wall-pile-footing
+  sheet: B15-15
+  name: Sound wall pile footing (spanning utilities)
+  definition: >-
+    The 2'-0" wide reinforced concrete footing under the Type 836S/SV barrier that spans between 24" CIDH
+    piles over utilities (#6 Tot 18 longitudinal, closed stirrups).
+  ifc: [IfcFooting, IfcFootingFOOTING_BEAM]
+  ifc_reason: >-
+    IfcFooting carries the barrier to the piles; FOOTING_BEAM is a footing that spans between supports
+    like a beam.
+  pset: Pset_FootingCommon
+  part_of: b15-15-sound-wall-on-barrier-on-pile-footing-for-spanning-utilities
+  spec_sections: [51, 52]
+  pay_items:
+    '510061': STRUCTURAL CONCRETE, SOUND WALL (CY)
+    '520105': BAR REINFORCING STEEL (SOUND WALL) (LB)
+  properties:
+  - code: PileSpacing
+    role: output
+    unit: ft
+    definition: '"S": pile spacing from the pile data table (maximum; may be reduced).'
+  notes: >-
+    "4'-0" Max" from the end pile; "PILE SPACING "S" FOR SPANNING UTILITIES" from the pile data tables.
+  unread: >-
+    Whether the footing is paid as STRUCTURAL CONCRETE, SOUND WALL (510061) or with the barrier is not
+    stated on the sheet; 510061 is listed as the sound wall concrete item.
+- code: b15-15-concrete-barrier-type-836s-sv
+  sheet: B15-15
+  name: Concrete barrier Type 836S/SV (spanning utilities)
+  definition: >-
+    The Type 836S or 836SV barrier on the pile footing that spans utilities, base of the masonry block
+    sound wall.
+  ifc: [IfcWall, IfcWallPARAPET]
+  ifc_reason: >-
+    IfcWall is a vertical construction; PARAPET is the low wall at the edge of a deck or road that keeps
+    vehicles on it (existing family choice for barriers).
+  pset: Pset_WallCommon
+  part_of: b15-15-sound-wall-on-barrier-on-pile-footing-for-spanning-utilities
+  spec_sections: [83]
+  pay_items: {}
+  properties:
+  - code: Variant
+    role: parameter
+    values: [836S, 836SV]
+    definition: Variant of the type, as the sheet names it.
+  - code: BarrierDepth
+    role: parameter
+    unit: ft
+    values: [1-0, 2-0, 3-0, 4-0]
+    definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
+  notes: One class with a Variant parameter, as on B15-6.
+  unread: items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
