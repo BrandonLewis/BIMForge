@@ -45,6 +45,29 @@ def test_cover_roundup_picks_next_deeper():
     assert s.cover_key == 20
 
 
+def test_quoted_cover_keys_are_indexed_as_written():
+    # a project tables file may quote its cover keys ("10":, "20.5":);
+    # the row comes back under the key as written, not a float/int of it
+    rows = TABLE["single"]["8x5"]["covers"]
+    quoted = {"single": {"8x5": {"covers": {
+        "10": rows[10], "20.5": rows[20]}}}}
+    s = BoxCulvertSection(1, 8.0, 5.0, 10.0, quoted)
+    assert s.cover_key == "10"
+    assert s.lb_per_lf == 229
+    s2 = BoxCulvertSection(1, 8.0, 5.0, 12.0, quoted)   # 12 <= 20.5
+    assert s2.cover_key == "20.5"
+    assert s2.lb_per_lf == 210
+    with pytest.raises(ValueError, match="exceeds the tabulated covers"):
+        BoxCulvertSection(1, 8.0, 5.0, 21.0, quoted)
+
+
+def test_float_cover_key_is_kept():
+    rows = TABLE["single"]["8x5"]["covers"]
+    tbl = {"single": {"8x5": {"covers": {10.0: rows[10], 20.5: rows[20]}}}}
+    assert BoxCulvertSection(1, 8.0, 5.0, 10.0, tbl).cover_key == 10.0
+    assert BoxCulvertSection(1, 8.0, 5.0, 15.0, tbl).cover_key == 20.5
+
+
 def test_out_of_range_raises():
     with pytest.raises(ValueError):
         BoxCulvertSection(1, 99.0, 99.0, 10.0, TABLE)
