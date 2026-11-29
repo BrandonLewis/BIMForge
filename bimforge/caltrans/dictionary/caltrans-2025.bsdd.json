@@ -68400,7 +68400,7 @@
           "PropertyCode": "SignDepth",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "\"D\" sign depth; selects block spacers and back braces (Note 2). Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "\"D\" sign depth; selects block spacers and back braces (Note 2). Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in ft."
         },
         {
           "Code": "SignOverhang",
@@ -68483,7 +68483,7 @@
           "PropertyCode": "SignDepth",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "\"D\" depth of sign; with \"A\" decides the additional 1/2\" lag screws (Note 3). Selects or sizes the type, as the sheet tabulates against it."
+          "Description": "\"D\" depth of sign; with \"A\" decides the additional 1/2\" lag screws (Note 3). Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in ft."
         },
         {
           "Code": "SignOverhang",
@@ -68879,6 +68879,4013 @@
           ]
         }
       ]
+    },
+    {
+      "Code": "s31-tubular-sign-structure-single-post",
+      "Name": "Overhead sign structure, tubular, single post type",
+      "ClassType": "Class",
+      "Definition": "A tubular overhead sign structure with one standard-pipe post, bent through a 90 degree elbow of radius \"R\" into a cantilevered mast arm carrying the sign panels and walkway brackets, drawn as a \"SLANTED POST CANTILEVER\" and a \"VERTICAL POST CANTILEVER\"; the post stands on a CIDH pile foundation (S36/S37).",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S31, S16, S17, S18, S20, S21, S22, S33, S34, S35, S35A, S38",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "S31",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S31",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostAlignment",
+          "PropertyCode": "PostAlignment",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post form: slanted post cantilever (post raked 10 deg) or vertical post cantilever. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "Slanted",
+              "Value": "Slanted"
+            },
+            {
+              "Code": "Vertical",
+              "Value": "Vertical"
+            }
+          ]
+        },
+        {
+          "Code": "SignDepth",
+          "PropertyCode": "SignDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D\" panel (sign) depth, the row group of the post type table. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "50\"",
+              "Value": "50\""
+            },
+            {
+              "Code": "60\"",
+              "Value": "60\""
+            },
+            {
+              "Code": "70\"",
+              "Value": "70\""
+            },
+            {
+              "Code": "80\"",
+              "Value": "80\""
+            },
+            {
+              "Code": "90\"",
+              "Value": "90\""
+            },
+            {
+              "Code": "100\"",
+              "Value": "100\""
+            },
+            {
+              "Code": "110\"",
+              "Value": "110\""
+            },
+            {
+              "Code": "120\"",
+              "Value": "120\""
+            }
+          ]
+        },
+        {
+          "Code": "PostHeight",
+          "PropertyCode": "PostHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"H\" post height, from bottom of base plate, the row of the post type table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "21'-0\"",
+              "Value": "21'-0\""
+            },
+            {
+              "Code": "23'-0\"",
+              "Value": "23'-0\""
+            },
+            {
+              "Code": "25'-0\"",
+              "Value": "25'-0\""
+            },
+            {
+              "Code": "27'-0\"",
+              "Value": "27'-0\""
+            },
+            {
+              "Code": "29'-0\"",
+              "Value": "29'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "SignStructureSpan",
+          "PropertyCode": "SignStructureSpan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SPAN of the sign structure, the column of the post type table (cantilever span for the single post type; span between foundations for the two post type). Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PostType",
+          "PropertyCode": "PostType",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "POST TYPE No. read from the sheet's post type table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "I",
+              "Value": "I"
+            },
+            {
+              "Code": "II",
+              "Value": "II"
+            },
+            {
+              "Code": "III",
+              "Value": "III"
+            },
+            {
+              "Code": "IV",
+              "Value": "IV"
+            },
+            {
+              "Code": "V",
+              "Value": "V"
+            },
+            {
+              "Code": "VI",
+              "Value": "VI"
+            }
+          ]
+        },
+        {
+          "Code": "PostDiameter",
+          "PropertyCode": "PostDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post pipe size (NPS) or post outside diameter for the post type. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20"
+            },
+            {
+              "Code": "24",
+              "Value": "24"
+            },
+            {
+              "Code": "30",
+              "Value": "30"
+            }
+          ]
+        },
+        {
+          "Code": "PipeWallThickness",
+          "PropertyCode": "PipeWallThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pipe wall THICKNESS for the post type. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1/2\"",
+              "Value": "1/2\""
+            },
+            {
+              "Code": "5/8\"",
+              "Value": "5/8\""
+            },
+            {
+              "Code": "3/4\"",
+              "Value": "3/4\""
+            }
+          ]
+        },
+        {
+          "Code": "ElbowRadius",
+          "PropertyCode": "ElbowRadius",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"R\" radius of the 90 deg elbow for the post type. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "12'-0\"",
+              "Value": "12'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "560208",
+              "Value": "560208",
+              "Description": "FURNISH SIGN STRUCTURE (TUBULAR) (LB)"
+            },
+            {
+              "Code": "560209",
+              "Value": "560209",
+              "Description": "INSTALL SIGN STRUCTURE (TUBULAR) (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s32-tubular-sign-structure-two-post",
+      "Name": "Overhead sign structure, tubular, two post type",
+      "ClassType": "Class",
+      "Definition": "A tubular overhead sign structure with two standard-pipe posts, each bent through a 90 degree elbow into a mast arm spanning between the posts, drawn as \"SLANTED POST\" and \"VERTICAL POST\", with a camber diagram; each post stands on a CIDH pile foundation (S36/S37).",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S32, S16, S17, S18, S20, S21, S22, S33, S34, S35, S35A, S38",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "S32",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S32",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostAlignment",
+          "PropertyCode": "PostAlignment",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post form: slanted post cantilever (post raked 10 deg) or vertical post cantilever. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "Slanted",
+              "Value": "Slanted"
+            },
+            {
+              "Code": "Vertical",
+              "Value": "Vertical"
+            }
+          ]
+        },
+        {
+          "Code": "SignDepth",
+          "PropertyCode": "SignDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D\" panel (sign) depth, the row group of Table A. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "70\"",
+              "Value": "70\""
+            },
+            {
+              "Code": "80\"",
+              "Value": "80\""
+            },
+            {
+              "Code": "90\"",
+              "Value": "90\""
+            },
+            {
+              "Code": "100\"",
+              "Value": "100\""
+            },
+            {
+              "Code": "110\"",
+              "Value": "110\""
+            },
+            {
+              "Code": "120\"",
+              "Value": "120\""
+            }
+          ]
+        },
+        {
+          "Code": "PostHeight",
+          "PropertyCode": "PostHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"H\" post height, the row of Table A. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "21'-0\"",
+              "Value": "21'-0\""
+            },
+            {
+              "Code": "23'-0\"",
+              "Value": "23'-0\""
+            },
+            {
+              "Code": "25'-0\"",
+              "Value": "25'-0\""
+            },
+            {
+              "Code": "27'-0\"",
+              "Value": "27'-0\""
+            },
+            {
+              "Code": "29'-0\"",
+              "Value": "29'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "SignStructureSpan",
+          "PropertyCode": "SignStructureSpan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SPAN of the sign structure, in the 10'-0\" bands of Table A (50'-0\" to 145'-0\"). Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PostType",
+          "PropertyCode": "PostType",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "POST TYPE No. read from Table A. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "I",
+              "Value": "I"
+            },
+            {
+              "Code": "II",
+              "Value": "II"
+            },
+            {
+              "Code": "III",
+              "Value": "III"
+            },
+            {
+              "Code": "IV",
+              "Value": "IV"
+            },
+            {
+              "Code": "V",
+              "Value": "V"
+            },
+            {
+              "Code": "VI",
+              "Value": "VI"
+            }
+          ]
+        },
+        {
+          "Code": "PostDiameter",
+          "PropertyCode": "PostDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post pipe size (NPS), Table B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20"
+            },
+            {
+              "Code": "24",
+              "Value": "24"
+            },
+            {
+              "Code": "30",
+              "Value": "30"
+            }
+          ]
+        },
+        {
+          "Code": "PipeWallThickness",
+          "PropertyCode": "PipeWallThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pipe wall THICKNESS, Table B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1/2\"",
+              "Value": "1/2\""
+            },
+            {
+              "Code": "5/8\"",
+              "Value": "5/8\""
+            },
+            {
+              "Code": "3/4\"",
+              "Value": "3/4\""
+            }
+          ]
+        },
+        {
+          "Code": "ElbowRadius",
+          "PropertyCode": "ElbowRadius",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"R\" radius of 90 deg elbow, Table B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "12'-0\"",
+              "Value": "12'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "CamberX",
+          "PropertyCode": "CamberX",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Table C camber \"X\" at the 1/4 and 3/4 points, by post type and span band. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "CamberY",
+          "PropertyCode": "CamberY",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Table C camber \"Y\" at the 1/2 point, by post type and span band. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "560208",
+              "Value": "560208",
+              "Description": "FURNISH SIGN STRUCTURE (TUBULAR) (LB)"
+            },
+            {
+              "Code": "560209",
+              "Value": "560209",
+              "Description": "INSTALL SIGN STRUCTURE (TUBULAR) (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s36-tubular-sign-structure-square-pedestal-pile-foundation",
+      "Name": "Tubular sign structure square pedestal pile foundation",
+      "ClassType": "Class",
+      "Definition": "A 5'-0\" diameter CIDH concrete pile with a square pile pedestal (PILE PEDESTAL = 8'-3\") carrying the anchor bolts of one post of a single post or two post tubular sign structure; \"LENGTH FOR PAYMENT = FOUNDATION DEPTH\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S36, S35",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S36",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S36",
+          "IsRequired": true
+        },
+        {
+          "Code": "SupportedPostType",
+          "PropertyCode": "SupportedPostType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST TYPE No. of the post the foundation carries, the table row. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "I",
+              "Value": "I"
+            },
+            {
+              "Code": "II",
+              "Value": "II"
+            },
+            {
+              "Code": "III",
+              "Value": "III"
+            },
+            {
+              "Code": "IV",
+              "Value": "IV"
+            },
+            {
+              "Code": "V",
+              "Value": "V"
+            },
+            {
+              "Code": "VI",
+              "Value": "VI"
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH PILE Dia from the foundation table. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "FoundationDepth",
+          "PropertyCode": "FoundationDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "FOUNDATION DEPTH, the length for payment, from the foundation table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "25'-0\"",
+              "Value": "25'-0\""
+            },
+            {
+              "Code": "33'-0\"",
+              "Value": "33'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PedestalSize",
+          "PropertyCode": "PedestalSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pedestal plan dimension (square side or diameter) from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "5'-6\"",
+              "Value": "5'-6\""
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH pile vertical reinforcing. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "28 #11",
+              "Value": "28 #11"
+            }
+          ]
+        },
+        {
+          "Code": "SpiralReinforcement",
+          "PropertyCode": "SpiralReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Spiral or hoop bar size and pitch. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#5 @ 3 1/2\"",
+              "Value": "#5 @ 3 1/2\""
+            }
+          ]
+        },
+        {
+          "Code": "PedestalReinforcement",
+          "PropertyCode": "PedestalReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pedestal vertical reinforcing. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "16 #11",
+              "Value": "16 #11"
+            }
+          ]
+        },
+        {
+          "Code": "AnchorBolts",
+          "PropertyCode": "AnchorBolts",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "BOLT TOTAL AND Dia of the anchor bolts. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-2\"",
+              "Value": "14-2\""
+            },
+            {
+              "Code": "14-2 1/4\"",
+              "Value": "14-2 1/4\""
+            },
+            {
+              "Code": "16-2 1/4\"",
+              "Value": "16-2 1/4\""
+            }
+          ]
+        },
+        {
+          "Code": "BoltCircleDiameter",
+          "PropertyCode": "BoltCircleDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Anchor BOLT CIRCLE Dia. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2'-6\"",
+              "Value": "2'-6\""
+            },
+            {
+              "Code": "2'-10\"",
+              "Value": "2'-10\""
+            },
+            {
+              "Code": "3'-4\"",
+              "Value": "3'-4\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498052",
+              "Value": "498052",
+              "Description": "60\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s37-tubular-sign-structure-round-pedestal-pile-foundation",
+      "Name": "Tubular sign structure round pedestal pile foundation",
+      "ClassType": "Class",
+      "Definition": "A 5'-0\" diameter CIDH concrete pile with a round pile pedestal (PILE PEDESTAL = 8'-3\") carrying the anchor bolts of one post of a single post or two post tubular sign structure; \"LENGTH FOR PAYMENT = FOUNDATION DEPTH\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S37, S35",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S37",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S37",
+          "IsRequired": true
+        },
+        {
+          "Code": "SupportedPostType",
+          "PropertyCode": "SupportedPostType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST TYPE No. of the post the foundation carries, the table row. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "I",
+              "Value": "I"
+            },
+            {
+              "Code": "II",
+              "Value": "II"
+            },
+            {
+              "Code": "III",
+              "Value": "III"
+            },
+            {
+              "Code": "IV",
+              "Value": "IV"
+            },
+            {
+              "Code": "V",
+              "Value": "V"
+            },
+            {
+              "Code": "VI",
+              "Value": "VI"
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH PILE Dia from the foundation table. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "FoundationDepth",
+          "PropertyCode": "FoundationDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "FOUNDATION DEPTH, the length for payment, from the foundation table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "25'-0\"",
+              "Value": "25'-0\""
+            },
+            {
+              "Code": "33'-0\"",
+              "Value": "33'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PedestalSize",
+          "PropertyCode": "PedestalSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pedestal plan dimension (square side or diameter) from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "5'-6\"",
+              "Value": "5'-6\""
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH pile vertical reinforcing. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "28 #11",
+              "Value": "28 #11"
+            }
+          ]
+        },
+        {
+          "Code": "SpiralReinforcement",
+          "PropertyCode": "SpiralReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Spiral or hoop bar size and pitch. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#5 @ 3 1/2\"",
+              "Value": "#5 @ 3 1/2\""
+            }
+          ]
+        },
+        {
+          "Code": "PedestalReinforcement",
+          "PropertyCode": "PedestalReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pedestal vertical reinforcing. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "16 #11",
+              "Value": "16 #11"
+            }
+          ]
+        },
+        {
+          "Code": "AnchorBolts",
+          "PropertyCode": "AnchorBolts",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "BOLT TOTAL AND Dia of the anchor bolts. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-2\"",
+              "Value": "14-2\""
+            },
+            {
+              "Code": "14-2 1/4\"",
+              "Value": "14-2 1/4\""
+            },
+            {
+              "Code": "16-2 1/4\"",
+              "Value": "16-2 1/4\""
+            }
+          ]
+        },
+        {
+          "Code": "BoltCircleDiameter",
+          "PropertyCode": "BoltCircleDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Anchor BOLT CIRCLE Dia. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2'-6\"",
+              "Value": "2'-6\""
+            },
+            {
+              "Code": "2'-10\"",
+              "Value": "2'-10\""
+            },
+            {
+              "Code": "3'-4\"",
+              "Value": "3'-4\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498052",
+              "Value": "498052",
+              "Description": "60\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s48-lightweight-sign-structure",
+      "Name": "Overhead sign structure, lightweight",
+      "ClassType": "Class",
+      "Definition": "A lightweight overhead sign structure: a steel pipe post (6 NPS through 14 NPS) on a gusseted base plate and anchor bolt bars, carrying a cantilevered truss arm with sign panels and, where shown, an extinguishable message sign and flashing beacons (S50); \"For sign structure dimensions, see Project Plans\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S48, S50",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "S48",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S48",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSize",
+          "PropertyCode": "PostSize",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post size, the row of the post / base plate table (NPS for pipe posts). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "6",
+              "Value": "6"
+            },
+            {
+              "Code": "8",
+              "Value": "8"
+            },
+            {
+              "Code": "10",
+              "Value": "10"
+            },
+            {
+              "Code": "12",
+              "Value": "12"
+            },
+            {
+              "Code": "14",
+              "Value": "14"
+            }
+          ]
+        },
+        {
+          "Code": "PostWallThickness",
+          "PropertyCode": "PostWallThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"t\" = post wall thickness, the second key of the table. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "BasePlateSize",
+          "PropertyCode": "BasePlateSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "BASE PLATE thickness x width x length for the post. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2\" x 1'-9\" x 1'-9\"",
+              "Value": "2\" x 1'-9\" x 1'-9\""
+            },
+            {
+              "Code": "2\" x 2'-4\" x 2'-4\"",
+              "Value": "2\" x 2'-4\" x 2'-4\""
+            }
+          ]
+        },
+        {
+          "Code": "AnchorBolts",
+          "PropertyCode": "AnchorBolts",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Anchor BOLT TOTALS AND Dia OF BOLT. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "8 - 2\"",
+              "Value": "8 - 2\""
+            },
+            {
+              "Code": "8 - 2 1/4\"",
+              "Value": "8 - 2 1/4\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "560213",
+              "Value": "560213",
+              "Description": "FURNISH SIGN STRUCTURE (LIGHTWEIGHT) (LB)"
+            },
+            {
+              "Code": "560214",
+              "Value": "560214",
+              "Description": "INSTALL SIGN STRUCTURE (LIGHTWEIGHT) (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s49-lightweight-sign-structure-pile-foundation",
+      "Name": "Lightweight sign structure pile foundation",
+      "ClassType": "Class",
+      "Definition": "A CIDH concrete pile (30\" or 36\" Dia) with a square pile pedestal (PILE PEDESTAL = 6'-6\") carrying the anchor bolts of a lightweight sign post (6 NPS through 14 NPS); \"LENGTH OF PAYMENT = PILE FOUNDATION DEPTH\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S49",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S49",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S49",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSize",
+          "PropertyCode": "PostSize",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post size, the row of the post / base plate table (NPS for pipe posts). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "6",
+              "Value": "6"
+            },
+            {
+              "Code": "8",
+              "Value": "8"
+            },
+            {
+              "Code": "10",
+              "Value": "10"
+            },
+            {
+              "Code": "12",
+              "Value": "12"
+            },
+            {
+              "Code": "14",
+              "Value": "14"
+            }
+          ]
+        },
+        {
+          "Code": "PostWallThickness",
+          "PropertyCode": "PostWallThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"t\" = post wall thickness, the second key of the table. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PedestalSize",
+          "PropertyCode": "PedestalSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "PEDESTAL plan size from the PILE FOUNDATION table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2'-10\" x 2'-10\"",
+              "Value": "2'-10\" x 2'-10\""
+            },
+            {
+              "Code": "3'-4\" x 3'-4\"",
+              "Value": "3'-4\" x 3'-4\""
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "PILE Dia from the PILE FOUNDATION table. Tabulated by the sheet for the selected type. The sheet prints it in in.",
+          "AllowedValues": [
+            {
+              "Code": "30\"",
+              "Value": "30\""
+            },
+            {
+              "Code": "36\"",
+              "Value": "36\""
+            }
+          ]
+        },
+        {
+          "Code": "FoundationDepth",
+          "PropertyCode": "FoundationDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "PILE DEPTH, the length of payment. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "10'-0\"",
+              "Value": "10'-0\""
+            },
+            {
+              "Code": "11'-0\"",
+              "Value": "11'-0\""
+            },
+            {
+              "Code": "13'-0\"",
+              "Value": "13'-0\""
+            },
+            {
+              "Code": "15'-0\"",
+              "Value": "15'-0\""
+            },
+            {
+              "Code": "16'-0\"",
+              "Value": "16'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "VERTICAL Reinf bar size (TOTAL 12). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#6",
+              "Value": "#6"
+            },
+            {
+              "Code": "#7",
+              "Value": "#7"
+            },
+            {
+              "Code": "#8",
+              "Value": "#8"
+            },
+            {
+              "Code": "#10",
+              "Value": "#10"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498042",
+              "Value": "498042",
+              "Description": "30\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            },
+            {
+              "Code": "498044",
+              "Value": "498044",
+              "Description": "36\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s48-lightweight-sign-structure"
+        }
+      ]
+    },
+    {
+      "Code": "s49-lightweight-sign-structure-spread-footing",
+      "Name": "Lightweight sign structure spread footing",
+      "ClassType": "Class",
+      "Definition": "A reinforced concrete spread footing (2'-0\" thick) with a square pedestal carrying the anchor bolts of a lightweight sign post, the alternative to the pile foundation.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingPAD_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S49",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "S49",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S49",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSize",
+          "PropertyCode": "PostSize",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post size, the row of the post / base plate table (NPS for pipe posts). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "6",
+              "Value": "6"
+            },
+            {
+              "Code": "8",
+              "Value": "8"
+            },
+            {
+              "Code": "10",
+              "Value": "10"
+            },
+            {
+              "Code": "12",
+              "Value": "12"
+            },
+            {
+              "Code": "14",
+              "Value": "14"
+            }
+          ]
+        },
+        {
+          "Code": "PostWallThickness",
+          "PropertyCode": "PostWallThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"t\" = post wall thickness, the second key of the table. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PedestalSize",
+          "PropertyCode": "PedestalSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Spread footing PEDESTAL plan size. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2'-6\" x 2'-6\"",
+              "Value": "2'-6\" x 2'-6\""
+            },
+            {
+              "Code": "3'-0\" x 3'-0\"",
+              "Value": "3'-0\" x 3'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "FootingPlanSize",
+          "PropertyCode": "FootingPlanSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "FOOTING WIDTH x LENGTH. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "4'-0\" x 6'-0\"",
+              "Value": "4'-0\" x 6'-0\""
+            },
+            {
+              "Code": "4'-0\" x 7'-0\"",
+              "Value": "4'-0\" x 7'-0\""
+            },
+            {
+              "Code": "5'-0\" x 8'-0\"",
+              "Value": "5'-0\" x 8'-0\""
+            },
+            {
+              "Code": "6'-0\" x 9'-0\"",
+              "Value": "6'-0\" x 9'-0\""
+            },
+            {
+              "Code": "7'-0\" x 10'-0\"",
+              "Value": "7'-0\" x 10'-0\""
+            },
+            {
+              "Code": "7'-0\" x 12'-0\"",
+              "Value": "7'-0\" x 12'-0\""
+            },
+            {
+              "Code": "7'-0\" x 13'-0\"",
+              "Value": "7'-0\" x 13'-0\""
+            },
+            {
+              "Code": "8'-0\" x 14'-0\"",
+              "Value": "8'-0\" x 14'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "FootingThickness",
+          "PropertyCode": "FootingThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Footing thickness. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2'-0\"",
+              "Value": "2'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "FootingReinforcement",
+          "PropertyCode": "FootingReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "TOP (total 5), BOTTOM (total 6) and L BAR (total 10) bar sizes. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s48-lightweight-sign-structure"
+        }
+      ]
+    },
+    {
+      "Code": "s81-overhead-laminated-sign-panel-type-a",
+      "Name": "Overhead laminated sign panel, Type A, 1\" thick",
+      "ClassType": "Class",
+      "Definition": "An overhead laminated aluminum sign, single or multiple panel: honeycomb core between 0.063\" (face) and 0.040\" (back) aluminum base sheets, with modified \"H\" edges, integral bolt tracks for Type A-1 or A-2 mounting hardware, and seam closure extrusions between panels.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S81, S85, S86, S87, S88",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S81",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S81",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel length; \"graduated in increments of 1'-0\"\", 24'-0\" Max. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PanelDepth",
+          "PropertyCode": "PanelDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel depth; \"1'-8\" to 5'-0\", graduated in increments of 10\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "MountingHardwareUnits",
+          "PropertyCode": "MountingHardwareUnits",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Type A-1 (S87) or Type A-2 (S88) hardware units by sign length and depth. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820710",
+              "Value": "820710",
+              "Description": "FURNISH LAMINATED PANEL SIGN (1\"-TYPE A) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s82-roadside-laminated-sign-panel-type-b-1-inch",
+      "Name": "Roadside laminated sign panel, Type B, 1\" thick",
+      "ClassType": "Class",
+      "Definition": "A roadside laminated aluminum sign, single or multiple panel, 1\" thick: honeycomb core between 0.063\" and 0.040\" aluminum base sheets, channel edges, a vertical tube spacer at each post centerline, bolted to wood or laminated wood box posts.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S82, S85, S86",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S82",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S82",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel length, from the sheet table; \"graduated in increments of 6\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PanelDepth",
+          "PropertyCode": "PanelDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel depth, from the sheet table; \"graduated in increments of 6\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post spacing from the S85 STANDARD POST SPACING table, by length of sign. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PostCount",
+          "PropertyCode": "PostCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "NUMBER OF POSTS from the S85 table. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SignOverhang",
+          "PropertyCode": "SignOverhang",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Sign panel OVERHANG beyond the outer posts, S85 table. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820720",
+              "Value": "820720",
+              "Description": "FURNISH LAMINATED PANEL SIGN (1\"-TYPE B) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s83-roadside-laminated-sign-panel-type-b-2-1-2-inch",
+      "Name": "Roadside laminated sign panel, Type B, 2 1/2\" thick",
+      "ClassType": "Class",
+      "Definition": "A roadside laminated aluminum sign, single or multiple panel, 2 1/2\" thick: honeycomb core between 0.063\" and 0.040\" aluminum base sheets, channel edges, a vertical tube spacer at each post centerline, bolted to wood or laminated wood box posts.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S83, S85, S86",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S83",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S83",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel length, from the sheet table; \"graduated in increments of 6\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PanelDepth",
+          "PropertyCode": "PanelDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel depth, from the sheet table; \"graduated in increments of 6\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post spacing from the S85 STANDARD POST SPACING table, by length of sign. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PostCount",
+          "PropertyCode": "PostCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "NUMBER OF POSTS from the S85 table. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SignOverhang",
+          "PropertyCode": "SignOverhang",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Sign panel OVERHANG beyond the outer posts, S85 table. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820730",
+              "Value": "820730",
+              "Description": "FURNISH LAMINATED PANEL SIGN (2 1/2\"-TYPE B) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s84-roadside-laminated-sign-panel-type-h",
+      "Name": "Roadside laminated sign panel, Type H, 2 1/2\" thick",
+      "ClassType": "Class",
+      "Definition": "A roadside laminated aluminum sign, single or multiple panel, 2 1/2\" thick: honeycomb core between 0.063\" and 0.040\" aluminum base sheets, channel edges, a vertical tube spacer at each post centerline, bolted to wood or laminated wood box posts.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S84, S85, S86",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S84",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S84",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel length, from the sheet table; \"graduated in increments of 6\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PanelDepth",
+          "PropertyCode": "PanelDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Panel depth, from the sheet table; \"graduated in increments of 6\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post spacing from the S85 STANDARD POST SPACING table, by length of sign. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PostCount",
+          "PropertyCode": "PostCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "NUMBER OF POSTS from the S85 table. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SignOverhang",
+          "PropertyCode": "SignOverhang",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Sign panel OVERHANG beyond the outer posts, S85 table. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820740",
+              "Value": "820740",
+              "Description": "FURNISH LAMINATED PANEL SIGN (2 1/2\"-TYPE H) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s89-roadside-formed-single-sheet-aluminum-sign-panel",
+      "Name": "Roadside sign, formed single sheet aluminum panel",
+      "ClassType": "Class",
+      "Definition": "A roadside sign of one 0.063\" aluminum base sheet with formed flanges at top and bottom edges, stiffened by 1\" x 1\" channel strut extrusions riveted at 2'-6\" Max spacing and bolted to wood posts at each strut.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S89",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S89",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S89",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SIGN LENGTH, 8'-0\" Max, in 6\" increments. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PanelDepth",
+          "PropertyCode": "PanelDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SIGN DEPTH, 3'-0\" Max, in 6\" increments. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820690",
+              "Value": "820690",
+              "Description": "FURNISH FORMED PANEL SIGN (ROADSIDE) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s92-overhead-formed-sign-panel",
+      "Name": "Overhead sign, formed sign panel",
+      "ClassType": "Class",
+      "Definition": "An overhead sign of formed 0.063\" aluminum panels (2'-0\" or 4'-0\" long) with formed edges, stiffened by riveted channel struts and bolt channel struts, mounted on a removable sign panel frame with Type A-3 hardware; sign depth 4'-2\" to 10'-0\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S92, S90, S91, S21",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S92",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S92",
+          "IsRequired": true
+        },
+        {
+          "Code": "SignDepth",
+          "PropertyCode": "SignDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Sign depth, the row of the S90 channel layout and S91 hardware chart. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "4'-2\"",
+              "Value": "4'-2\""
+            },
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            },
+            {
+              "Code": "5'-10\"",
+              "Value": "5'-10\""
+            },
+            {
+              "Code": "6'-8\"",
+              "Value": "6'-8\""
+            },
+            {
+              "Code": "7'-6\"",
+              "Value": "7'-6\""
+            },
+            {
+              "Code": "8'-4\"",
+              "Value": "8'-4\""
+            },
+            {
+              "Code": "9'-2\"",
+              "Value": "9'-2\""
+            },
+            {
+              "Code": "10'-0\"",
+              "Value": "10'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Formed panel length. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "2'-0\"",
+              "Value": "2'-0\""
+            },
+            {
+              "Code": "4'-0\"",
+              "Value": "4'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "ChannelCount",
+          "PropertyCode": "ChannelCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "S90 TOTAL No. OF CHANNELS PER PANEL, by panel depth. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            },
+            {
+              "Code": "4",
+              "Value": "4"
+            },
+            {
+              "Code": "5",
+              "Value": "5"
+            },
+            {
+              "Code": "6",
+              "Value": "6"
+            }
+          ]
+        },
+        {
+          "Code": "MountingHardwareUnits",
+          "PropertyCode": "MountingHardwareUnits",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "S91 Type A-3 hardware units by sign length and depth. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820700",
+              "Value": "820700",
+              "Description": "FURNISH FORMED PANEL SIGN (OVERHEAD) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s94-roadside-framed-single-sheet-aluminum-sign-rectangular",
+      "Name": "Roadside framed single sheet aluminum sign, rectangular",
+      "ClassType": "Class",
+      "Definition": "A rectangular roadside sign of a single aluminum sheet (0.063\" or 0.080\") welded to an aluminum channel frame (Type A, B or C members, S93), in roadside sign details No. 1 to No. 5 by sign length and depth.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S94, S93",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S94",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S94",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SIGN LENGTH, the row of the S93 framing and post spacing tables. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PanelDepth",
+          "PropertyCode": "PanelDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SIGN DEPTH, the column of the S93 framing table. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SheetThickness",
+          "PropertyCode": "SheetThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "PANEL THICKNESS of the aluminum sheet. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "0.063\"",
+              "Value": "0.063\""
+            },
+            {
+              "Code": "0.080\"",
+              "Value": "0.080\""
+            }
+          ]
+        },
+        {
+          "Code": "FrameMemberType",
+          "PropertyCode": "FrameMemberType",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "S93 horizontal and vertical MEMBER TYPE (channel sizes). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "A",
+              "Value": "A"
+            },
+            {
+              "Code": "B",
+              "Value": "B"
+            },
+            {
+              "Code": "C",
+              "Value": "C"
+            }
+          ]
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "S93 POST SPACING (centerline spacing) by sign length. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820780",
+              "Value": "820780",
+              "Description": "FURNISH SINGLE SHEET ALUMINUM SIGN (0.063\"-FRAMED) (SQFT)"
+            },
+            {
+              "Code": "820790",
+              "Value": "820790",
+              "Description": "FURNISH SINGLE SHEET ALUMINUM SIGN (0.080\"-FRAMED) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s95-roadside-single-sheet-aluminum-sign-diamond",
+      "Name": "Roadside single sheet aluminum sign, diamond shape",
+      "ClassType": "Class",
+      "Definition": "A diamond roadside sign of a single aluminum sheet; 4'-0\" x 4'-0\" needs no frame, 5'-0\", 6'-0\" and 8'-0\" diamonds are framed with welded aluminum channels (roadside sign details No. 6 to No. 8), the larger two spliced from two panels.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSign",
+        "IfcSignPICTORAL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S95",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SignCommon",
+          "PredefinedValue": "S95",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S95",
+          "IsRequired": true
+        },
+        {
+          "Code": "SignSize",
+          "PropertyCode": "SignSize",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SIGN SIZE of the diamond. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "4'-0\" x 4'-0\"",
+              "Value": "4'-0\" x 4'-0\""
+            },
+            {
+              "Code": "5'-0\" x 5'-0\"",
+              "Value": "5'-0\" x 5'-0\""
+            },
+            {
+              "Code": "6'-0\" x 6'-0\"",
+              "Value": "6'-0\" x 6'-0\""
+            },
+            {
+              "Code": "8'-0\" x 8'-0\"",
+              "Value": "8'-0\" x 8'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "SheetThickness",
+          "PropertyCode": "SheetThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "PANEL THICKNESS of the aluminum sheet. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "0.063\"",
+              "Value": "0.063\""
+            },
+            {
+              "Code": "0.080\"",
+              "Value": "0.080\""
+            }
+          ]
+        },
+        {
+          "Code": "FrameDetail",
+          "PropertyCode": "FrameDetail",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "FRAME TYPE: no frame or roadside sign detail No. 6, 7 or 8. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "NO FRAME REQUIRED",
+              "Value": "NO FRAME REQUIRED"
+            },
+            {
+              "Code": "No. 6",
+              "Value": "No. 6"
+            },
+            {
+              "Code": "No. 7",
+              "Value": "No. 7"
+            },
+            {
+              "Code": "No. 8",
+              "Value": "No. 8"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820750",
+              "Value": "820750",
+              "Description": "FURNISH SINGLE SHEET ALUMINUM SIGN (0.063\"-UNFRAMED) (SQFT)"
+            },
+            {
+              "Code": "820760",
+              "Value": "820760",
+              "Description": "FURNISH SINGLE SHEET ALUMINUM SIGN (0.080\"-UNFRAMED) (SQFT)"
+            },
+            {
+              "Code": "820790",
+              "Value": "820790",
+              "Description": "FURNISH SINGLE SHEET ALUMINUM SIGN (0.080\"-FRAMED) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s100-versatile-truss-sign-structure",
+      "Name": "Overhead sign structure, versatile truss",
+      "ClassType": "Class",
+      "Definition": "The versatile truss overhead sign structure family, \"ONE AND TWO POST TYPE\": a four-chord steel angle truss frame on steel pipe posts, carrying sign panels, an exit plaque, a changeable message sign and walkway as the project plans show.",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S100, S102, S107, S111, S112, S113, S115, S116, S117, S118, S119, S120, S121, S122, S123, S123B, S124",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "S100",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S100",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "560260",
+              "Value": "560260",
+              "Description": "FURNISH SIGN STRUCTURE (VERSATILE TRUSS) (LB)"
+            },
+            {
+              "Code": "560261",
+              "Value": "560261",
+              "Description": "INSTALL SIGN STRUCTURE (VERSATILE TRUSS) (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s101-versatile-truss-sign-structure-one-post",
+      "Name": "Overhead sign structure, versatile truss, one post type",
+      "ClassType": "Class",
+      "Definition": "A versatile truss sign structure with one steel pipe post and the truss frame cantilevered on one or both sides (longer arm and shorter arm), connected to the post at upper and lower juncture connections (S113).",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S101, S102, S103, S111, S112, S113, S115, S116, S117, S118, S119, S120, S121, S122, S123, S123B, S124",
+      "ParentClassCode": "s100-versatile-truss-sign-structure",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "S101",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S101",
+          "IsRequired": true
+        },
+        {
+          "Code": "SignDepth",
+          "PropertyCode": "SignDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Sign panel depth \"D\", the row group of the S102 post selection and truss member tables. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in in."
+        },
+        {
+          "Code": "ArmLength",
+          "PropertyCode": "ArmLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "LONGER ARM LENGTH \"L\", the row of the S102 tables (shorter arm members match the longer arm). Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PostClearHeight",
+          "PropertyCode": "PostClearHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post clear height, \"measured to underside of bottom truss chord\", the column of the post selection table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "16",
+              "Value": "16"
+            },
+            {
+              "Code": "20",
+              "Value": "20"
+            },
+            {
+              "Code": "24",
+              "Value": "24"
+            },
+            {
+              "Code": "28",
+              "Value": "28"
+            }
+          ]
+        },
+        {
+          "Code": "PostType",
+          "PropertyCode": "PostType",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "POST TYPE from the S102 POST SELECTION TABLE. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1A",
+              "Value": "1A"
+            },
+            {
+              "Code": "1B",
+              "Value": "1B"
+            },
+            {
+              "Code": "1C",
+              "Value": "1C"
+            },
+            {
+              "Code": "1D",
+              "Value": "1D"
+            },
+            {
+              "Code": "1E",
+              "Value": "1E"
+            },
+            {
+              "Code": "1F",
+              "Value": "1F"
+            },
+            {
+              "Code": "1G",
+              "Value": "1G"
+            },
+            {
+              "Code": "1H",
+              "Value": "1H"
+            }
+          ]
+        },
+        {
+          "Code": "PostDiameter",
+          "PropertyCode": "PostDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post DIAMETER from the S102 POST TYPE TABLE. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "16\"",
+              "Value": "16\""
+            },
+            {
+              "Code": "18\"",
+              "Value": "18\""
+            },
+            {
+              "Code": "20\"",
+              "Value": "20\""
+            },
+            {
+              "Code": "22\"",
+              "Value": "22\""
+            },
+            {
+              "Code": "24\"",
+              "Value": "24\""
+            },
+            {
+              "Code": "30\"",
+              "Value": "30\""
+            },
+            {
+              "Code": "36\"",
+              "Value": "36\""
+            }
+          ]
+        },
+        {
+          "Code": "PipeWallThickness",
+          "PropertyCode": "PipeWallThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post Min NOMINAL THICKNESS from the S102 POST TYPE TABLE. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1.218\"",
+              "Value": "1.218\""
+            },
+            {
+              "Code": "1.156\"",
+              "Value": "1.156\""
+            },
+            {
+              "Code": "1.031\"",
+              "Value": "1.031\""
+            },
+            {
+              "Code": "1.125\"",
+              "Value": "1.125\""
+            },
+            {
+              "Code": "0.969\"",
+              "Value": "0.969\""
+            },
+            {
+              "Code": "0.625\"",
+              "Value": "0.625\""
+            },
+            {
+              "Code": "1\"",
+              "Value": "1\""
+            }
+          ]
+        },
+        {
+          "Code": "FrameDepth",
+          "PropertyCode": "FrameDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Truss FRAME DEPTH from the TRUSS FRAME DEPTH AND VERTICAL ANGLE SPACING TABLE, by maximum sign panel depth. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "60\"",
+              "Value": "60\""
+            },
+            {
+              "Code": "72\"",
+              "Value": "72\""
+            },
+            {
+              "Code": "120\"",
+              "Value": "120\""
+            }
+          ]
+        },
+        {
+          "Code": "VerticalAngleSpacing",
+          "PropertyCode": "VerticalAngleSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "MAXIMUM VERTICAL L SPACING for the frame depth. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "45\"",
+              "Value": "45\""
+            },
+            {
+              "Code": "54\"",
+              "Value": "54\""
+            },
+            {
+              "Code": "90\"",
+              "Value": "90\""
+            }
+          ]
+        },
+        {
+          "Code": "ChordMember",
+          "PropertyCode": "ChordMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CHORD angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "VerticalMember",
+          "PropertyCode": "VerticalMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "VERTICAL angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "DiagonalMember",
+          "PropertyCode": "DiagonalMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "DIAGONAL angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "WindBraceMember",
+          "PropertyCode": "WindBraceMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "WIND BRACE angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "InteriorMember",
+          "PropertyCode": "InteriorMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "INTERIOR angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "560260",
+              "Value": "560260",
+              "Description": "FURNISH SIGN STRUCTURE (VERSATILE TRUSS) (LB)"
+            },
+            {
+              "Code": "560261",
+              "Value": "560261",
+              "Description": "INSTALL SIGN STRUCTURE (VERSATILE TRUSS) (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s106-versatile-truss-sign-structure-two-post",
+      "Name": "Overhead sign structure, versatile truss, two post type",
+      "ClassType": "Class",
+      "Definition": "A versatile truss sign structure with two steel pipe posts, the truss frame spanning the main span between them with an optional cantilever (left or right), cambered for fabrication.",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S106, S107, S108, S111, S112, S113, S115, S116, S117, S118, S119, S120, S121, S122, S123, S123B, S124",
+      "ParentClassCode": "s100-versatile-truss-sign-structure",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "S106",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S106",
+          "IsRequired": true
+        },
+        {
+          "Code": "SignDepth",
+          "PropertyCode": "SignDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Sign panel depth \"D\", the row group of the S107 post selection and truss member tables. Selects or sizes the type, as the sheet tabulates against it. The sheet prints it in in."
+        },
+        {
+          "Code": "SignStructureSpan",
+          "PropertyCode": "SignStructureSpan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "SPAN of the sign structure (MAIN SPAN LENGTH \"L\" for the versatile truss), the row of the S107 tables, 30'-0\" to 150'-0\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "PostClearHeight",
+          "PropertyCode": "PostClearHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post clear height, measured to underside of bottom truss chord. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "16",
+              "Value": "16"
+            },
+            {
+              "Code": "20",
+              "Value": "20"
+            },
+            {
+              "Code": "24",
+              "Value": "24"
+            },
+            {
+              "Code": "28",
+              "Value": "28"
+            }
+          ]
+        },
+        {
+          "Code": "CantileverLength",
+          "PropertyCode": "CantileverLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Cantilever span beyond a post, shown on the project plans; \"maximum cantilever length < main span length/3\". Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "PostType",
+          "PropertyCode": "PostType",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "POST TYPE from the S107 POST SELECTION TABLE. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2A",
+              "Value": "2A"
+            },
+            {
+              "Code": "2B",
+              "Value": "2B"
+            },
+            {
+              "Code": "2C",
+              "Value": "2C"
+            },
+            {
+              "Code": "2D",
+              "Value": "2D"
+            },
+            {
+              "Code": "2E",
+              "Value": "2E"
+            },
+            {
+              "Code": "2F",
+              "Value": "2F"
+            },
+            {
+              "Code": "2G",
+              "Value": "2G"
+            },
+            {
+              "Code": "2H",
+              "Value": "2H"
+            }
+          ]
+        },
+        {
+          "Code": "PostDiameter",
+          "PropertyCode": "PostDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post DIAMETER from the S107 POST TYPE TABLE. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "16\"",
+              "Value": "16\""
+            },
+            {
+              "Code": "18\"",
+              "Value": "18\""
+            },
+            {
+              "Code": "20\"",
+              "Value": "20\""
+            },
+            {
+              "Code": "22\"",
+              "Value": "22\""
+            },
+            {
+              "Code": "24\"",
+              "Value": "24\""
+            },
+            {
+              "Code": "30\"",
+              "Value": "30\""
+            },
+            {
+              "Code": "36\"",
+              "Value": "36\""
+            }
+          ]
+        },
+        {
+          "Code": "PipeWallThickness",
+          "PropertyCode": "PipeWallThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post Min NOMINAL THICKNESS from the S107 POST TYPE TABLE. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1.218\"",
+              "Value": "1.218\""
+            },
+            {
+              "Code": "1.156\"",
+              "Value": "1.156\""
+            },
+            {
+              "Code": "1.031\"",
+              "Value": "1.031\""
+            },
+            {
+              "Code": "1.125\"",
+              "Value": "1.125\""
+            },
+            {
+              "Code": "0.969\"",
+              "Value": "0.969\""
+            },
+            {
+              "Code": "0.625\"",
+              "Value": "0.625\""
+            },
+            {
+              "Code": "1\"",
+              "Value": "1\""
+            }
+          ]
+        },
+        {
+          "Code": "PostSplit",
+          "PropertyCode": "PostSplit",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "S107 SPLIT of the post (N/A for 2A-2E, 12\" for 2F-2H). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "N/A",
+              "Value": "N/A"
+            },
+            {
+              "Code": "12\"",
+              "Value": "12\""
+            }
+          ]
+        },
+        {
+          "Code": "Camber",
+          "PropertyCode": "Camber",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CAMBER AT MAIN SPAN CENTERLINE by frame depth and span band. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "FrameDepth",
+          "PropertyCode": "FrameDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Truss FRAME DEPTH from the TRUSS FRAME DEPTH AND VERTICAL ANGLE SPACING TABLE, by maximum sign panel depth. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "60\"",
+              "Value": "60\""
+            },
+            {
+              "Code": "72\"",
+              "Value": "72\""
+            },
+            {
+              "Code": "120\"",
+              "Value": "120\""
+            }
+          ]
+        },
+        {
+          "Code": "VerticalAngleSpacing",
+          "PropertyCode": "VerticalAngleSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "MAXIMUM VERTICAL L SPACING for the frame depth. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "45\"",
+              "Value": "45\""
+            },
+            {
+              "Code": "54\"",
+              "Value": "54\""
+            },
+            {
+              "Code": "90\"",
+              "Value": "90\""
+            }
+          ]
+        },
+        {
+          "Code": "ChordMember",
+          "PropertyCode": "ChordMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CHORD angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "VerticalMember",
+          "PropertyCode": "VerticalMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "VERTICAL angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "DiagonalMember",
+          "PropertyCode": "DiagonalMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "DIAGONAL angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "WindBraceMember",
+          "PropertyCode": "WindBraceMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "WIND BRACE angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "InteriorMember",
+          "PropertyCode": "InteriorMember",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "INTERIOR angle size from the TRUSS MEMBER TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "560260",
+              "Value": "560260",
+              "Description": "FURNISH SIGN STRUCTURE (VERSATILE TRUSS) (LB)"
+            },
+            {
+              "Code": "560261",
+              "Value": "560261",
+              "Description": "INSTALL SIGN STRUCTURE (VERSATILE TRUSS) (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "s104-versatile-truss-one-post-cidh-pile-foundation",
+      "Name": "Versatile truss sign structure foundation, one post type, CIDH pile foundation",
+      "ClassType": "Class",
+      "Definition": "The foundation of one post of the versatile truss, one post type: a CIDH concrete pile carrying the post base plate and anchor bolts at its top, drawn in cut-slope and fill-slope (2:1 Max); \"LENGTH FOR PAYMENT = CIDH PILE LENGTH\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S104, S103",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S104",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S104",
+          "IsRequired": true
+        },
+        {
+          "Code": "SupportedPostType",
+          "PropertyCode": "SupportedPostType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST TYPE of the post the foundation carries, the table row. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1A",
+              "Value": "1A"
+            },
+            {
+              "Code": "1B",
+              "Value": "1B"
+            },
+            {
+              "Code": "1C",
+              "Value": "1C"
+            },
+            {
+              "Code": "1D",
+              "Value": "1D"
+            },
+            {
+              "Code": "1E",
+              "Value": "1E"
+            },
+            {
+              "Code": "1F",
+              "Value": "1F"
+            },
+            {
+              "Code": "1G",
+              "Value": "1G"
+            },
+            {
+              "Code": "1H",
+              "Value": "1H"
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH pile DIAMETER from the table. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            },
+            {
+              "Code": "5'-6\"",
+              "Value": "5'-6\""
+            }
+          ]
+        },
+        {
+          "Code": "MinimumPileLength",
+          "PropertyCode": "MinimumPileLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "MINIMUM CIDH PILE LENGTH from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "22'-0\"",
+              "Value": "22'-0\""
+            },
+            {
+              "Code": "24'-0\"",
+              "Value": "24'-0\""
+            },
+            {
+              "Code": "27'-0\"",
+              "Value": "27'-0\""
+            },
+            {
+              "Code": "30'-0\"",
+              "Value": "30'-0\""
+            },
+            {
+              "Code": "32'-0\"",
+              "Value": "32'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpiralReinforcement",
+          "PropertyCode": "SpiralReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "SPIRAL BAR SIZE and PITCH (#6 @ 5\" or 4\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498052",
+              "Value": "498052",
+              "Description": "60\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            },
+            {
+              "Code": "498054",
+              "Value": "498054",
+              "Description": "66\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s101-versatile-truss-sign-structure-one-post"
+        }
+      ]
+    },
+    {
+      "Code": "s105-versatile-truss-one-post-concrete-pedestal-cidh-pile-foundation",
+      "Name": "Versatile truss sign structure foundation, one post type, concrete pedestal with CIDH pile foundation",
+      "ClassType": "Class",
+      "Definition": "The foundation of one post of the versatile truss, one post type: a CIDH concrete pile with a square or round reinforced concrete pedestal above it carrying the anchor bolts; \"LENGTH FOR PAYMENT = CIDH PILE LENGTH + PEDESTAL HEIGHT\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S105, S103",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S105",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S105",
+          "IsRequired": true
+        },
+        {
+          "Code": "SupportedPostType",
+          "PropertyCode": "SupportedPostType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST TYPE of the post the foundation carries, the table row. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1A",
+              "Value": "1A"
+            },
+            {
+              "Code": "1B",
+              "Value": "1B"
+            },
+            {
+              "Code": "1C",
+              "Value": "1C"
+            },
+            {
+              "Code": "1D",
+              "Value": "1D"
+            },
+            {
+              "Code": "1E",
+              "Value": "1E"
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH pile DIAMETER from the table. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "MinimumPileLength",
+          "PropertyCode": "MinimumPileLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "MINIMUM CIDH PILE LENGTH from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20'-0\"",
+              "Value": "20'-0\""
+            },
+            {
+              "Code": "22'-0\"",
+              "Value": "22'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpiralReinforcement",
+          "PropertyCode": "SpiralReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "SPIRAL BAR SIZE and PITCH (#6 @ 5\" or 4\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PedestalShape",
+          "PropertyCode": "PedestalShape",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Pedestal shape, square or round, shown on the project plans (S100: \"Pedestal height and shape, if applicable\"). Supplied by the project's plans; the sheet leaves it to the Engineer.",
+          "AllowedValues": [
+            {
+              "Code": "Square",
+              "Value": "Square"
+            },
+            {
+              "Code": "Round",
+              "Value": "Round"
+            }
+          ]
+        },
+        {
+          "Code": "PedestalHeight",
+          "PropertyCode": "PedestalHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "PEDESTAL HEIGHT \"L\", 4'-6\" Min, 9'-0\" Max, shown on the project plans. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "PedestalSize",
+          "PropertyCode": "PedestalSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "SQUARE PEDESTAL SIDES or ROUND PEDESTAL DIAMETER from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3'-6\"",
+              "Value": "3'-6\""
+            },
+            {
+              "Code": "3'-8\"",
+              "Value": "3'-8\""
+            },
+            {
+              "Code": "3'-10\"",
+              "Value": "3'-10\""
+            },
+            {
+              "Code": "4'-0\"",
+              "Value": "4'-0\""
+            },
+            {
+              "Code": "4'-4\"",
+              "Value": "4'-4\""
+            }
+          ]
+        },
+        {
+          "Code": "PedestalReinforcement",
+          "PropertyCode": "PedestalReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pedestal vertical \"a\" bars (number and size, #8/#9), spiral #5 @ 3 1/2\", and Min \"a\" bar embedment (54\" or 72\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498052",
+              "Value": "498052",
+              "Description": "60\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s101-versatile-truss-sign-structure-one-post"
+        }
+      ]
+    },
+    {
+      "Code": "s109-versatile-truss-two-post-cidh-pile-foundation",
+      "Name": "Versatile truss sign structure foundation, two post type, CIDH pile foundation",
+      "ClassType": "Class",
+      "Definition": "The foundation of one post of the versatile truss, two post type: a CIDH concrete pile carrying the post base plate and anchor bolts at its top, drawn in cut-slope and fill-slope (2:1 Max); \"LENGTH FOR PAYMENT = CIDH PILE LENGTH\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S109, S108",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S109",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S109",
+          "IsRequired": true
+        },
+        {
+          "Code": "SupportedPostType",
+          "PropertyCode": "SupportedPostType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST TYPE of the post the foundation carries, the table row. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "2A",
+              "Value": "2A"
+            },
+            {
+              "Code": "2B",
+              "Value": "2B"
+            },
+            {
+              "Code": "2C",
+              "Value": "2C"
+            },
+            {
+              "Code": "2D",
+              "Value": "2D"
+            },
+            {
+              "Code": "2E",
+              "Value": "2E"
+            },
+            {
+              "Code": "2F",
+              "Value": "2F"
+            },
+            {
+              "Code": "2G",
+              "Value": "2G"
+            },
+            {
+              "Code": "2H",
+              "Value": "2H"
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH pile DIAMETER from the table. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            },
+            {
+              "Code": "6'-0\"",
+              "Value": "6'-0\""
+            },
+            {
+              "Code": "6'-6\"",
+              "Value": "6'-6\""
+            }
+          ]
+        },
+        {
+          "Code": "MinimumPileLength",
+          "PropertyCode": "MinimumPileLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "MINIMUM CIDH PILE LENGTH from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "22'-0\"",
+              "Value": "22'-0\""
+            },
+            {
+              "Code": "24'-0\"",
+              "Value": "24'-0\""
+            },
+            {
+              "Code": "25'-0\"",
+              "Value": "25'-0\""
+            },
+            {
+              "Code": "29'-0\"",
+              "Value": "29'-0\""
+            },
+            {
+              "Code": "36'-0\"",
+              "Value": "36'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpiralReinforcement",
+          "PropertyCode": "SpiralReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "SPIRAL BAR SIZE and PITCH (#6 @ 5\" or 4\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498052",
+              "Value": "498052",
+              "Description": "60\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            },
+            {
+              "Code": "498056",
+              "Value": "498056",
+              "Description": "72\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            },
+            {
+              "Code": "498058",
+              "Value": "498058",
+              "Description": "78\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s106-versatile-truss-sign-structure-two-post"
+        }
+      ]
+    },
+    {
+      "Code": "s110-versatile-truss-two-post-concrete-pedestal-cidh-pile-foundation",
+      "Name": "Versatile truss sign structure foundation, two post type, concrete pedestal with CIDH pile foundation",
+      "ClassType": "Class",
+      "Definition": "The foundation of one post of the versatile truss, two post type: a CIDH concrete pile with a square or round reinforced concrete pedestal above it carrying the anchor bolts; \"LENGTH FOR PAYMENT = CIDH PILE LENGTH + PEDESTAL HEIGHT\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S110, S108",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S110",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S110",
+          "IsRequired": true
+        },
+        {
+          "Code": "SupportedPostType",
+          "PropertyCode": "SupportedPostType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST TYPE of the post the foundation carries, the table row. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "2A",
+              "Value": "2A"
+            },
+            {
+              "Code": "2B",
+              "Value": "2B"
+            },
+            {
+              "Code": "2C",
+              "Value": "2C"
+            },
+            {
+              "Code": "2D",
+              "Value": "2D"
+            },
+            {
+              "Code": "2E",
+              "Value": "2E"
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH pile DIAMETER from the table. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "MinimumPileLength",
+          "PropertyCode": "MinimumPileLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "MINIMUM CIDH PILE LENGTH from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20'-0\"",
+              "Value": "20'-0\""
+            },
+            {
+              "Code": "22'-0\"",
+              "Value": "22'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpiralReinforcement",
+          "PropertyCode": "SpiralReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "SPIRAL BAR SIZE and PITCH (#6 @ 5\" or 4\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PedestalShape",
+          "PropertyCode": "PedestalShape",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Pedestal shape, square or round, shown on the project plans (S100: \"Pedestal height and shape, if applicable\"). Supplied by the project's plans; the sheet leaves it to the Engineer.",
+          "AllowedValues": [
+            {
+              "Code": "Square",
+              "Value": "Square"
+            },
+            {
+              "Code": "Round",
+              "Value": "Round"
+            }
+          ]
+        },
+        {
+          "Code": "PedestalHeight",
+          "PropertyCode": "PedestalHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "PEDESTAL HEIGHT \"L\", 4'-6\" Min, 9'-0\" Max, shown on the project plans. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "PedestalSize",
+          "PropertyCode": "PedestalSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "SQUARE PEDESTAL SIDES or ROUND PEDESTAL DIAMETER from the table. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3'-6\"",
+              "Value": "3'-6\""
+            },
+            {
+              "Code": "3'-8\"",
+              "Value": "3'-8\""
+            },
+            {
+              "Code": "3'-10\"",
+              "Value": "3'-10\""
+            },
+            {
+              "Code": "4'-0\"",
+              "Value": "4'-0\""
+            },
+            {
+              "Code": "4'-4\"",
+              "Value": "4'-4\""
+            }
+          ]
+        },
+        {
+          "Code": "PedestalReinforcement",
+          "PropertyCode": "PedestalReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Pedestal vertical \"a\" bars (number and size, #8/#9), spiral #5 @ 3 1/2\", and Min \"a\" bar embedment (54\" or 72\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498052",
+              "Value": "498052",
+              "Description": "60\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s106-versatile-truss-sign-structure-two-post"
+        }
+      ]
+    },
+    {
+      "Code": "s114-versatile-truss-cidh-pile-foundation-with-inspection-pipes",
+      "Name": "Versatile truss sign structure CIDH pile foundation with inspection pipes",
+      "ClassType": "Class",
+      "Definition": "The CIDH pile foundation of a versatile truss post built with inspection pipes (5, 6 or 7) inside the bundled #10 vertical reinforcement, drawn by post type; \"For details not shown, see Standard Plans S104, S105, S109 and S110.\"",
+      "RelatedIfcEntityNamesList": [
+        "IfcPile",
+        "IfcPileBORED"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S114",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PileCommon",
+          "PredefinedValue": "S114",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S114",
+          "IsRequired": true
+        },
+        {
+          "Code": "SupportedPostType",
+          "PropertyCode": "SupportedPostType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST TYPE(S) each section is drawn for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1A",
+              "Value": "1A"
+            },
+            {
+              "Code": "1B",
+              "Value": "1B"
+            },
+            {
+              "Code": "1C",
+              "Value": "1C"
+            },
+            {
+              "Code": "1D",
+              "Value": "1D"
+            },
+            {
+              "Code": "1E",
+              "Value": "1E"
+            },
+            {
+              "Code": "1F",
+              "Value": "1F"
+            },
+            {
+              "Code": "1G",
+              "Value": "1G"
+            },
+            {
+              "Code": "1H",
+              "Value": "1H"
+            },
+            {
+              "Code": "2A",
+              "Value": "2A"
+            },
+            {
+              "Code": "2B",
+              "Value": "2B"
+            },
+            {
+              "Code": "2C",
+              "Value": "2C"
+            },
+            {
+              "Code": "2D",
+              "Value": "2D"
+            },
+            {
+              "Code": "2E",
+              "Value": "2E"
+            },
+            {
+              "Code": "2F",
+              "Value": "2F"
+            },
+            {
+              "Code": "2G",
+              "Value": "2G"
+            },
+            {
+              "Code": "2H",
+              "Value": "2H"
+            }
+          ]
+        },
+        {
+          "Code": "CidhPileDiameter",
+          "PropertyCode": "CidhPileDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "CIDH pile diameter for the post type. Tabulated by the sheet for the selected type. The sheet prints it in ft.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            },
+            {
+              "Code": "5'-6\"",
+              "Value": "5'-6\""
+            },
+            {
+              "Code": "6'-0\"",
+              "Value": "6'-0\""
+            },
+            {
+              "Code": "6'-6\"",
+              "Value": "6'-6\""
+            }
+          ]
+        },
+        {
+          "Code": "InspectionPipeCount",
+          "PropertyCode": "InspectionPipeCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Number of INSPECTION PIPES for the post type. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "5",
+              "Value": "5"
+            },
+            {
+              "Code": "6",
+              "Value": "6"
+            },
+            {
+              "Code": "7",
+              "Value": "7"
+            }
+          ]
+        },
+        {
+          "Code": "PileReinforcement",
+          "PropertyCode": "PileReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "#10 VERTICAL Reinf total and bundling for the post type. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "TOTAL 30",
+              "Value": "TOTAL 30"
+            },
+            {
+              "Code": "TOTAL 32",
+              "Value": "TOTAL 32"
+            },
+            {
+              "Code": "TOTAL 36",
+              "Value": "TOTAL 36"
+            },
+            {
+              "Code": "TOTAL 40",
+              "Value": "TOTAL 40"
+            }
+          ]
+        },
+        {
+          "Code": "SpiralReinforcement",
+          "PropertyCode": "SpiralReinforcement",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "SPIRAL Reinf bar size and pitch. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#6 @ 5\"",
+              "Value": "#6 @ 5\""
+            },
+            {
+              "Code": "#6 @ 4\"",
+              "Value": "#6 @ 4\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "49",
+              "Value": "49",
+              "Description": "Section 49 PILING"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "498052",
+              "Value": "498052",
+              "Description": "60\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            },
+            {
+              "Code": "498054",
+              "Value": "498054",
+              "Description": "66\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            },
+            {
+              "Code": "498056",
+              "Value": "498056",
+              "Description": "72\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            },
+            {
+              "Code": "498058",
+              "Value": "498058",
+              "Description": "78\" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s100-versatile-truss-sign-structure"
+        }
+      ]
+    },
+    {
+      "Code": "s116-versatile-truss-aluminum-walkway-grating",
+      "Name": "Versatile truss aluminum walkway grating",
+      "ClassType": "Class",
+      "Definition": "The aluminum walkway grating of a versatile truss walkway, cross bars at 4\" Max C-C, bolted to W6 x 12 walkway brackets with saddle anchors and a continuous neoprene bearing pad; placed only \"when called out on the project plans\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcPlate"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans S116, S115, S117, S118",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PlateCommon",
+          "PredefinedValue": "S116",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "S116",
+          "IsRequired": true
+        },
+        {
+          "Code": "WalkwayLength",
+          "PropertyCode": "WalkwayLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Walkway length, shown on the project plans for two post signs (continuous for the entire frame on one post signs). Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "56",
+              "Value": "56",
+              "Description": "Section 56 OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "560230",
+              "Value": "560230",
+              "Description": "ALUMINUM WALKWAY GRATING (VERSATILE TRUSS) (SQFT)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s100-versatile-truss-sign-structure"
+        }
+      ]
     }
   ],
   "Properties": [
@@ -68934,6 +72941,12 @@
       "Definition": "Anchor bolt size and number as printed (Galv, 18\" long Min, with a 4\"-90° bend, 4 required)."
     },
     {
+      "Code": "AnchorBolts",
+      "Name": "Anchor bolts",
+      "DataType": "String",
+      "Definition": "BOLT TOTAL AND Dia of the anchor bolts."
+    },
+    {
       "Code": "AnchorPileSpacingA",
       "Name": "Anchor pile spacing a",
       "DataType": "Real",
@@ -68971,6 +72984,15 @@
       "Name": "Arch size",
       "DataType": "String",
       "Definition": "Pipe-arch size, span x rise, as the sheet prints it."
+    },
+    {
+      "Code": "ArmLength",
+      "Name": "Arm length",
+      "DataType": "Real",
+      "Definition": "LONGER ARM LENGTH \"L\", the row of the S102 tables (shorter arm members match the longer arm).",
+      "Units": [
+        "ft"
+      ]
     },
     {
       "Code": "ArrowType",
@@ -69083,6 +73105,15 @@
       "Name": "Base plate diameter",
       "DataType": "String",
       "Definition": "Round base plate diameter.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "BasePlateSize",
+      "Name": "Base plate size",
+      "DataType": "String",
+      "Definition": "BASE PLATE thickness x width x length for the post.",
       "Units": [
         "in"
       ]
@@ -69218,6 +73249,15 @@
       ]
     },
     {
+      "Code": "BoltCircleDiameter",
+      "Name": "Bolt circle diameter",
+      "DataType": "String",
+      "Definition": "Anchor BOLT CIRCLE Dia.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "BottomSlabThickness",
       "Name": "Bottom slab thickness",
       "DataType": "Real",
@@ -69288,10 +73328,55 @@
       ]
     },
     {
+      "Code": "Camber",
+      "Name": "Camber",
+      "DataType": "Real",
+      "Definition": "CAMBER AT MAIN SPAN CENTERLINE by frame depth and span band.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "CamberX",
+      "Name": "Camber x",
+      "DataType": "Real",
+      "Definition": "Table C camber \"X\" at the 1/4 and 3/4 points, by post type and span band.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "CamberY",
+      "Name": "Camber y",
+      "DataType": "Real",
+      "Definition": "Table C camber \"Y\" at the 1/2 point, by post type and span band.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "CantileverLength",
+      "Name": "Cantilever length",
+      "DataType": "Real",
+      "Definition": "Cantilever span beyond a post, shown on the project plans; \"maximum cantilever length < main span length/3\".",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "CellCount",
       "Name": "Cell count",
       "DataType": "String",
       "Definition": "Number of cells. D82: \"For culverts with more than two cells, use dimensions and reinforcement for the standard \"double box culvert\". Reduce spacing of \"f\" bars and \"b\" bars by 1/2\"\".",
+      "Units": [
+        "EA"
+      ]
+    },
+    {
+      "Code": "ChannelCount",
+      "Name": "Channel count",
+      "DataType": "Integer",
+      "Definition": "S90 TOTAL No. OF CHANNELS PER PANEL, by panel depth.",
       "Units": [
         "EA"
       ]
@@ -69312,6 +73397,22 @@
       "Definition": "Channel width, \"Var, 1'-4\" TO 6'-7\" Max\"; \"Minimum channel width must be equal or greater than maximum channel width of grated line drain section.\"",
       "Units": [
         "ft"
+      ]
+    },
+    {
+      "Code": "ChordMember",
+      "Name": "Chord member",
+      "DataType": "String",
+      "Definition": "CHORD angle size from the TRUSS MEMBER TABLE."
+    },
+    {
+      "Code": "CidhPileDiameter",
+      "Name": "Cidh pile diameter",
+      "DataType": "String",
+      "Definition": "CIDH PILE Dia from the foundation table.",
+      "Units": [
+        "ft",
+        "in"
       ]
     },
     {
@@ -69531,6 +73632,12 @@
       ]
     },
     {
+      "Code": "DiagonalMember",
+      "Name": "Diagonal member",
+      "DataType": "String",
+      "Definition": "DIAGONAL angle size from the TRUSS MEMBER TABLE."
+    },
+    {
       "Code": "DiaphragmCount",
       "Name": "Diaphragm count",
       "DataType": "Integer",
@@ -69705,6 +73812,15 @@
       ]
     },
     {
+      "Code": "ElbowRadius",
+      "Name": "Elbow radius",
+      "DataType": "String",
+      "Definition": "\"R\" radius of the 90 deg elbow for the post type.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "ElementSlope",
       "Name": "Element slope",
       "DataType": "String",
@@ -69861,6 +73977,21 @@
       ]
     },
     {
+      "Code": "FootingPlanSize",
+      "Name": "Footing plan size",
+      "DataType": "String",
+      "Definition": "FOOTING WIDTH x LENGTH.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "FootingReinforcement",
+      "Name": "Footing reinforcement",
+      "DataType": "String",
+      "Definition": "TOP (total 5), BOTTOM (total 6) and L BAR (total 10) bar sizes."
+    },
+    {
       "Code": "FootingThickness",
       "Name": "Footing thickness",
       "DataType": "String",
@@ -69895,6 +74026,27 @@
       "Units": [
         "ft"
       ]
+    },
+    {
+      "Code": "FrameDepth",
+      "Name": "Frame depth",
+      "DataType": "String",
+      "Definition": "Truss FRAME DEPTH from the TRUSS FRAME DEPTH AND VERTICAL ANGLE SPACING TABLE, by maximum sign panel depth.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "FrameDetail",
+      "Name": "Frame detail",
+      "DataType": "String",
+      "Definition": "FRAME TYPE: no frame or roadside sign detail No. 6, 7 or 8."
+    },
+    {
+      "Code": "FrameMemberType",
+      "Name": "Frame member type",
+      "DataType": "String",
+      "Definition": "S93 horizontal and vertical MEMBER TYPE (channel sizes)."
     },
     {
       "Code": "FrontFaceReinforcement",
@@ -70219,6 +74371,15 @@
       ]
     },
     {
+      "Code": "InspectionPipeCount",
+      "Name": "Inspection pipe count",
+      "DataType": "Integer",
+      "Definition": "Number of INSPECTION PIPES for the post type.",
+      "Units": [
+        "EA"
+      ]
+    },
+    {
       "Code": "InspectionTubes",
       "Name": "Inspection tubes",
       "DataType": "String",
@@ -70262,6 +74423,12 @@
       "Units": [
         "ft"
       ]
+    },
+    {
+      "Code": "InteriorMember",
+      "Name": "Interior member",
+      "DataType": "String",
+      "Definition": "INTERIOR angle size from the TRUSS MEMBER TABLE."
     },
     {
       "Code": "InteriorSpan",
@@ -70594,6 +74761,15 @@
       ]
     },
     {
+      "Code": "MinimumPileLength",
+      "Name": "Minimum pile length",
+      "DataType": "String",
+      "Definition": "MINIMUM CIDH PILE LENGTH from the table.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "MinimumPipeClass",
       "Name": "Minimum pipe class",
       "DataType": "String",
@@ -70625,6 +74801,15 @@
       "Name": "Mounting condition",
       "DataType": "String",
       "Definition": "Elevation A on a CIDH pile foundation, or Elevation B barrier rail mounted (ES-6B anchorage, B11-80 or B11-82)."
+    },
+    {
+      "Code": "MountingHardwareUnits",
+      "Name": "Mounting hardware units",
+      "DataType": "Integer",
+      "Definition": "Type A-1 (S87) or Type A-2 (S88) hardware units by sign length and depth.",
+      "Units": [
+        "EA"
+      ]
     },
     {
       "Code": "MountingHeight",
@@ -70744,9 +74929,18 @@
       ]
     },
     {
+      "Code": "PanelDepth",
+      "Name": "Panel depth",
+      "DataType": "Real",
+      "Definition": "Panel depth; \"1'-8\" to 5'-0\", graduated in increments of 10\"\".",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "PanelLength",
       "Name": "Panel length",
-      "DataType": "Real",
+      "DataType": "String",
       "Definition": "Length of a sign panel or barrier segment, as the sheet keys it.",
       "Units": [
         "ft"
@@ -70786,10 +74980,40 @@
       ]
     },
     {
+      "Code": "PedestalHeight",
+      "Name": "Pedestal height",
+      "DataType": "Real",
+      "Definition": "PEDESTAL HEIGHT \"L\", 4'-6\" Min, 9'-0\" Max, shown on the project plans.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "PedestalLength",
       "Name": "Pedestal length",
       "DataType": "String",
       "Definition": "Length of the pedestal.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "PedestalReinforcement",
+      "Name": "Pedestal reinforcement",
+      "DataType": "String",
+      "Definition": "Pedestal vertical reinforcing."
+    },
+    {
+      "Code": "PedestalShape",
+      "Name": "Pedestal shape",
+      "DataType": "String",
+      "Definition": "Pedestal shape, square or round, shown on the project plans (S100: \"Pedestal height and shape, if applicable\")."
+    },
+    {
+      "Code": "PedestalSize",
+      "Name": "Pedestal size",
+      "DataType": "String",
+      "Definition": "Pedestal plan dimension (square side or diameter) from the table.",
       "Units": [
         "ft"
       ]
@@ -70878,7 +75102,7 @@
     {
       "Code": "PipeWallThickness",
       "Name": "Pipe wall thickness",
-      "DataType": "Real",
+      "DataType": "String",
       "Definition": "Thickness of the pipe wall.",
       "Units": [
         "in"
@@ -70942,6 +75166,39 @@
       ]
     },
     {
+      "Code": "PostAlignment",
+      "Name": "Post alignment",
+      "DataType": "String",
+      "Definition": "Post form: slanted post cantilever (post raked 10 deg) or vertical post cantilever."
+    },
+    {
+      "Code": "PostClearHeight",
+      "Name": "Post clear height",
+      "DataType": "Real",
+      "Definition": "Post clear height, \"measured to underside of bottom truss chord\", the column of the post selection table.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "PostCount",
+      "Name": "Post count",
+      "DataType": "Integer",
+      "Definition": "NUMBER OF POSTS from the S85 table.",
+      "Units": [
+        "EA"
+      ]
+    },
+    {
+      "Code": "PostDiameter",
+      "Name": "Post diameter",
+      "DataType": "String",
+      "Definition": "Post pipe size (NPS) or post outside diameter for the post type.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "PostEmbedment",
       "Name": "Post embedment",
       "DataType": "String",
@@ -70966,6 +75223,15 @@
       "Definition": "\"B\": footing width, \"not less than 3 times maximum cross section of post with minimum of 8\"\".",
       "Units": [
         "in"
+      ]
+    },
+    {
+      "Code": "PostHeight",
+      "Name": "Post height",
+      "DataType": "String",
+      "Definition": "\"H\" post height, from bottom of base plate, the row of the post type table.",
+      "Units": [
+        "ft"
       ]
     },
     {
@@ -71006,6 +75272,30 @@
       "Definition": "Post spacing, centre to centre, within the sheet's limits.",
       "Units": [
         "ft"
+      ]
+    },
+    {
+      "Code": "PostSplit",
+      "Name": "Post split",
+      "DataType": "String",
+      "Definition": "S107 SPLIT of the post (N/A for 2A-2E, 12\" for 2F-2H).",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "PostType",
+      "Name": "Post type",
+      "DataType": "String",
+      "Definition": "POST TYPE No. read from the sheet's post type table."
+    },
+    {
+      "Code": "PostWallThickness",
+      "Name": "Post wall thickness",
+      "DataType": "Real",
+      "Definition": "\"t\" = post wall thickness, the second key of the table.",
+      "Units": [
+        "in"
       ]
     },
     {
@@ -71250,6 +75540,15 @@
       "Definition": "Service voltage and phase as the sheet's wiring diagram prints it."
     },
     {
+      "Code": "SheetThickness",
+      "Name": "Sheet thickness",
+      "DataType": "String",
+      "Definition": "PANEL THICKNESS of the aluminum sheet.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "ShoulderType",
       "Name": "Shoulder type",
       "DataType": "String",
@@ -71285,10 +75584,11 @@
     {
       "Code": "SignDepth",
       "Name": "Sign depth",
-      "DataType": "Real",
+      "DataType": "String",
       "Definition": "Sign depth \"D\", as the sheet keys it.",
       "Units": [
-        "ft"
+        "ft",
+        "in"
       ]
     },
     {
@@ -71305,6 +75605,24 @@
       "Name": "Sign panel length",
       "DataType": "Real",
       "Definition": "Length of sign panel, 5'-0\" to 64'-0\" in the table.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "SignSize",
+      "Name": "Sign size",
+      "DataType": "String",
+      "Definition": "SIGN SIZE of the diamond.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "SignStructureSpan",
+      "Name": "Sign structure span",
+      "DataType": "Real",
+      "Definition": "SPAN of the sign structure, the column of the post type table (cantilever span for the single post type; span between foundations for the two post type).",
       "Units": [
         "ft"
       ]
@@ -71448,6 +75766,12 @@
       ]
     },
     {
+      "Code": "SpiralReinforcement",
+      "Name": "Spiral reinforcement",
+      "DataType": "String",
+      "Definition": "Spiral or hoop bar size and pitch."
+    },
+    {
       "Code": "SprinklerType",
       "Name": "Sprinkler type",
       "DataType": "String",
@@ -71539,6 +75863,12 @@
       "Units": [
         "ft"
       ]
+    },
+    {
+      "Code": "SupportedPostType",
+      "Name": "Supported post type",
+      "DataType": "String",
+      "Definition": "POST TYPE No. of the post the foundation carries, the table row."
     },
     {
       "Code": "SurchargeHeight",
@@ -71785,10 +76115,34 @@
       ]
     },
     {
+      "Code": "VerticalAngleSpacing",
+      "Name": "Vertical angle spacing",
+      "DataType": "String",
+      "Definition": "MAXIMUM VERTICAL L SPACING for the frame depth.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "VerticalMember",
+      "Name": "Vertical member",
+      "DataType": "String",
+      "Definition": "VERTICAL angle size from the TRUSS MEMBER TABLE."
+    },
+    {
       "Code": "VisorType",
       "Name": "Visor type",
       "DataType": "String",
       "Definition": "Visor form."
+    },
+    {
+      "Code": "WalkwayLength",
+      "Name": "Walkway length",
+      "DataType": "Real",
+      "Definition": "Walkway length, shown on the project plans for two post signs (continuous for the entire frame on one post signs).",
+      "Units": [
+        "ft"
+      ]
     },
     {
       "Code": "WallDesignation",
@@ -71867,6 +76221,12 @@
       "Name": "Welded wire fabric area",
       "DataType": "String",
       "Definition": "Minimum welded wire fabric \"a\" to \"f\", square inches per foot."
+    },
+    {
+      "Code": "WindBraceMember",
+      "Name": "Wind brace member",
+      "DataType": "String",
+      "Definition": "WIND BRACE angle size from the TRUSS MEMBER TABLE."
     },
     {
       "Code": "WindVelocity",

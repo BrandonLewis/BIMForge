@@ -1,0 +1,1239 @@
+# Caltrans 2025 dictionary, S series (sign standard plans): one class per type the
+# sheets define, read from the sheets the inventory classes `type` and their details.
+# Built into bimforge/caltrans/dictionary/caltrans-2025.bsdd.json by
+# scripts/build_caltrans_dictionary.py. `ifc_reason`, `notes` and `unread` stay here:
+# `unread` lists what could not be read off the sheet, never guessed.
+
+- code: s31-tubular-sign-structure-single-post
+  sheet: S31
+  also: [S16, S17, S18, S20, S21, S22, S33, S34, S35, S35A, S38]
+  name: Overhead sign structure, tubular, single post type
+  definition: >-
+    A tubular overhead sign structure with one standard-pipe post, bent through a 90 degree elbow of radius
+    "R" into a cantilevered mast arm carrying the sign panels and walkway brackets, drawn as a "SLANTED
+    POST CANTILEVER" and a "VERTICAL POST CANTILEVER"; the post stands on a CIDH pile foundation (S36/S37).
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [56]
+  pay_items:
+    '560208': FURNISH SIGN STRUCTURE (TUBULAR) (LB)
+    '560209': INSTALL SIGN STRUCTURE (TUBULAR) (LB)
+  properties:
+  - code: PostAlignment
+    role: parameter
+    values: [Slanted, Vertical]
+    definition: 'Post form: slanted post cantilever (post raked 10 deg) or vertical post cantilever.'
+  - code: SignDepth
+    role: parameter
+    unit: in
+    values: [50", 60", 70", 80", 90", 100", 110", 120"]
+    definition: '"D" panel (sign) depth, the row group of the post type table.'
+  - code: PostHeight
+    role: parameter
+    unit: ft
+    values: [21'-0", 23'-0", 25'-0", 27'-0", 29'-0"]
+    definition: '"H" post height, from bottom of base plate, the row of the post type table.'
+  - code: SignStructureSpan
+    role: parameter
+    unit: ft
+    definition: >-
+      SPAN of the sign structure, the column of the post type table (cantilever span for the single post
+      type; span between foundations for the two post type).
+  - code: PostType
+    role: output
+    values: [I, II, III, IV, V, VI]
+    definition: POST TYPE No. read from the sheet's post type table.
+  - code: PostDiameter
+    role: output
+    unit: in
+    values: ['20', '24', '30']
+    definition: Post pipe size (NPS) or post outside diameter for the post type.
+  - code: PipeWallThickness
+    role: output
+    unit: in
+    values: [1/2", 5/8", 3/4"]
+    definition: Pipe wall THICKNESS for the post type.
+  - code: ElbowRadius
+    role: output
+    unit: ft
+    values: [12'-0"]
+    definition: '"R" radius of the 90 deg elbow for the post type.'
+  notes: >-
+    Spans 20'-0" to 38'-0" by 1'-0". Post types: I 20 NPS x 1/2", II 24 x 1/2", III 24 x 5/8", IV 30 x
+    1/2", V 30 x 5/8", VI 30 x 3/4"; R = 12'-0". "The maximum sign panel overlap onto the post elbow shall
+    not exceed 6'-0" from the field splice." Walkway brackets "@ 5'-6" Max INTERVALS". "All posts between
+    base plate and field splice shall be as scheduled in table. All mast arms are standard pipe." Payment
+    is by weight under furnish/install sign structure (tubular).
+  unread: >-
+    The individual post type cells of the table (span x D x H) are not transcribed here; the text layer
+    prints them as a glyph font, read only from the rendered sheet.
+- code: s32-tubular-sign-structure-two-post
+  sheet: S32
+  also: [S16, S17, S18, S20, S21, S22, S33, S34, S35, S35A, S38]
+  name: Overhead sign structure, tubular, two post type
+  definition: >-
+    A tubular overhead sign structure with two standard-pipe posts, each bent through a 90 degree elbow
+    into a mast arm spanning between the posts, drawn as "SLANTED POST" and "VERTICAL POST", with a camber
+    diagram; each post stands on a CIDH pile foundation (S36/S37).
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [56]
+  pay_items:
+    '560208': FURNISH SIGN STRUCTURE (TUBULAR) (LB)
+    '560209': INSTALL SIGN STRUCTURE (TUBULAR) (LB)
+  properties:
+  - code: PostAlignment
+    role: parameter
+    values: [Slanted, Vertical]
+    definition: 'Post form: slanted post cantilever (post raked 10 deg) or vertical post cantilever.'
+  - code: SignDepth
+    role: parameter
+    unit: in
+    values: [70", 80", 90", 100", 110", 120"]
+    definition: '"D" panel (sign) depth, the row group of Table A.'
+  - code: PostHeight
+    role: parameter
+    unit: ft
+    values: [21'-0", 23'-0", 25'-0", 27'-0", 29'-0"]
+    definition: '"H" post height, the row of Table A.'
+  - code: SignStructureSpan
+    role: parameter
+    unit: ft
+    definition: SPAN of the sign structure, in the 10'-0" bands of Table A (50'-0" to 145'-0").
+  - code: PostType
+    role: output
+    values: [I, II, III, IV, V, VI]
+    definition: POST TYPE No. read from Table A.
+  - code: PostDiameter
+    role: output
+    unit: in
+    values: ['20', '24', '30']
+    definition: Post pipe size (NPS), Table B.
+  - code: PipeWallThickness
+    role: output
+    unit: in
+    values: [1/2", 5/8", 3/4"]
+    definition: Pipe wall THICKNESS, Table B.
+  - code: ElbowRadius
+    role: output
+    unit: ft
+    values: [12'-0"]
+    definition: '"R" radius of 90 deg elbow, Table B.'
+  - code: CamberX
+    role: output
+    unit: in
+    definition: Table C camber "X" at the 1/4 and 3/4 points, by post type and span band.
+  - code: CamberY
+    role: output
+    unit: in
+    definition: Table C camber "Y" at the 1/2 point, by post type and span band.
+  notes: >-
+    "Maximum difference between post heights on an individual frame = 5'-0"." "For standard pipe members
+    (mast arms) with lengths greater than 78'-9", an optional field splice will be permitted at the centerline
+    of span." Span is measured from centerline of CIDH pile (vertical) or as noted for the slanted type.
+    Table C camber bands: 50'-0" to 119'-0" and 120'-0" to 145'-0".
+  unread: >-
+    Table A post type cells and the post type column of Table C are printed in a glyph font the text layer
+    does not decode; not transcribed.
+- code: s36-tubular-sign-structure-square-pedestal-pile-foundation
+  sheet: S36
+  also: [S35]
+  name: Tubular sign structure square pedestal pile foundation
+  definition: >-
+    A 5'-0" diameter CIDH concrete pile with a square pile pedestal (PILE PEDESTAL = 8'-3") carrying the
+    anchor bolts of one post of a single post or two post tubular sign structure; "LENGTH FOR PAYMENT
+    = FOUNDATION DEPTH".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498052': 60" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: SupportedPostType
+    role: parameter
+    values: [I, II, III, IV, V, VI]
+    definition: POST TYPE No. of the post the foundation carries, the table row.
+  - code: CidhPileDiameter
+    role: output
+    unit: ft
+    values: [5'-0"]
+    definition: CIDH PILE Dia from the foundation table.
+  - code: FoundationDepth
+    role: output
+    unit: ft
+    values: [25'-0", 33'-0"]
+    definition: FOUNDATION DEPTH, the length for payment, from the foundation table.
+  - code: PedestalSize
+    role: output
+    unit: ft
+    values: [5'-6"]
+    definition: Pedestal plan dimension (square side or diameter) from the table.
+  - code: PileReinforcement
+    role: output
+    values: ['28 #11']
+    definition: CIDH pile vertical reinforcing.
+  - code: SpiralReinforcement
+    role: output
+    values: ['#5 @ 3 1/2"']
+    definition: Spiral or hoop bar size and pitch.
+  - code: PedestalReinforcement
+    role: output
+    values: ['16 #11']
+    definition: Pedestal vertical reinforcing.
+  - code: AnchorBolts
+    role: output
+    values: [14-2", 14-2 1/4", 16-2 1/4"]
+    definition: BOLT TOTAL AND Dia of the anchor bolts.
+  - code: BoltCircleDiameter
+    role: output
+    unit: ft
+    values: [2'-6", 2'-10", 3'-4"]
+    definition: Anchor BOLT CIRCLE Dia.
+  notes: >-
+    Square pile pedestal 5'-6" one side, 16 #11 vertical bars, #5 hoops @ 3 1/2". Foundation depth 25'-0"
+    for types I-III, 33'-0" for IV-VI, "unless otherwise shown on the Project Plans". "Pedestal shall
+    be formed 6" minimum below ground surface." "Before erection of the post, backfill which is equivalent
+    to the surrounding material, shall be in place." "Slope protection required when indicated on the
+    Project Plans." The foundation serves S31 and S32, so part_of is left empty.
+- code: s37-tubular-sign-structure-round-pedestal-pile-foundation
+  sheet: S37
+  also: [S35]
+  name: Tubular sign structure round pedestal pile foundation
+  definition: >-
+    A 5'-0" diameter CIDH concrete pile with a round pile pedestal (PILE PEDESTAL = 8'-3") carrying the
+    anchor bolts of one post of a single post or two post tubular sign structure; "LENGTH FOR PAYMENT
+    = FOUNDATION DEPTH".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498052': 60" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: SupportedPostType
+    role: parameter
+    values: [I, II, III, IV, V, VI]
+    definition: POST TYPE No. of the post the foundation carries, the table row.
+  - code: CidhPileDiameter
+    role: output
+    unit: ft
+    values: [5'-0"]
+    definition: CIDH PILE Dia from the foundation table.
+  - code: FoundationDepth
+    role: output
+    unit: ft
+    values: [25'-0", 33'-0"]
+    definition: FOUNDATION DEPTH, the length for payment, from the foundation table.
+  - code: PedestalSize
+    role: output
+    unit: ft
+    values: [5'-6"]
+    definition: Pedestal plan dimension (square side or diameter) from the table.
+  - code: PileReinforcement
+    role: output
+    values: ['28 #11']
+    definition: CIDH pile vertical reinforcing.
+  - code: SpiralReinforcement
+    role: output
+    values: ['#5 @ 3 1/2"']
+    definition: Spiral or hoop bar size and pitch.
+  - code: PedestalReinforcement
+    role: output
+    values: ['16 #11']
+    definition: Pedestal vertical reinforcing.
+  - code: AnchorBolts
+    role: output
+    values: [14-2", 14-2 1/4", 16-2 1/4"]
+    definition: BOLT TOTAL AND Dia of the anchor bolts.
+  - code: BoltCircleDiameter
+    role: output
+    unit: ft
+    values: [2'-6", 2'-10", 3'-4"]
+    definition: Anchor BOLT CIRCLE Dia.
+  notes: >-
+    Round pile pedestal, 16 #11 vertical bars, #5 spiral @ 3 1/2". Foundation depth 25'-0" for types I-III,
+    33'-0" for IV-VI, "unless otherwise shown on the Project Plans". "Pedestal shall be formed 6" minimum
+    below ground surface." "Before erection of the post, backfill which is equivalent to the surrounding
+    material, shall be in place." "Slope protection required when indicated on the Project Plans." The
+    foundation serves S31 and S32, so part_of is left empty.
+- code: s48-lightweight-sign-structure
+  sheet: S48
+  also: [S50]
+  name: Overhead sign structure, lightweight
+  definition: >-
+    A lightweight overhead sign structure: a steel pipe post (6 NPS through 14 NPS) on a gusseted base
+    plate and anchor bolt bars, carrying a cantilevered truss arm with sign panels and, where shown, an
+    extinguishable message sign and flashing beacons (S50); "For sign structure dimensions, see Project
+    Plans".
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [56]
+  pay_items:
+    '560213': FURNISH SIGN STRUCTURE (LIGHTWEIGHT) (LB)
+    '560214': INSTALL SIGN STRUCTURE (LIGHTWEIGHT) (LB)
+  properties:
+  - code: PostSize
+    role: parameter
+    values: ['6', '8', '10', '12', '14']
+    definition: Post size, the row of the post / base plate table (NPS for pipe posts).
+  - code: PostWallThickness
+    role: parameter
+    unit: in
+    definition: '"t" = post wall thickness, the second key of the table.'
+  - code: BasePlateSize
+    role: output
+    unit: in
+    values: [2" x 1'-9" x 1'-9", 2" x 2'-4" x 2'-4"]
+    definition: BASE PLATE thickness x width x length for the post.
+  - code: AnchorBolts
+    role: output
+    values: [8 - 2", 8 - 2 1/4"]
+    definition: Anchor BOLT TOTALS AND Dia OF BOLT.
+  notes: >-
+    DESIGN: "70 mph (fastest mile)". "On single post signs the post shall be raked out of plumb with the
+    use of leveling nuts to make the bottom of the sign panel level." "2 1/2" Ø anchor bolts may be substituted
+    for 2 1/4" Ø bolts." S50 (RSP): "CANTILEVER 30'-0" Max", 18'-0" Min roadway clearance, post 14 NPS
+    for the EMS layouts. Payment by weight under furnish/install sign structure (lightweight).
+  unread: >-
+    The "t" wall thickness values of the RSP S48 table are not legible in the text layer (fractions lost);
+    only the 1/2" and 3/4" entries read from the rendered sheet; not listed as values.
+- code: s49-lightweight-sign-structure-pile-foundation
+  sheet: S49
+  name: Lightweight sign structure pile foundation
+  definition: >-
+    A CIDH concrete pile (30" or 36" Dia) with a square pile pedestal (PILE PEDESTAL = 6'-6") carrying
+    the anchor bolts of a lightweight sign post (6 NPS through 14 NPS); "LENGTH OF PAYMENT = PILE FOUNDATION
+    DEPTH".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  part_of: s48-lightweight-sign-structure
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498042': 30" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+    '498044': 36" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: PostSize
+    role: parameter
+    values: ['6', '8', '10', '12', '14']
+    definition: Post size, the row of the post / base plate table (NPS for pipe posts).
+  - code: PostWallThickness
+    role: parameter
+    unit: in
+    definition: '"t" = post wall thickness, the second key of the table.'
+  - code: PedestalSize
+    role: output
+    unit: ft
+    values: [2'-10" x 2'-10", 3'-4" x 3'-4"]
+    definition: PEDESTAL plan size from the PILE FOUNDATION table.
+  - code: CidhPileDiameter
+    role: output
+    unit: in
+    values: [30", 36"]
+    definition: PILE Dia from the PILE FOUNDATION table.
+  - code: FoundationDepth
+    role: output
+    unit: ft
+    values: [10'-0", 11'-0", 13'-0", 15'-0", 16'-0"]
+    definition: PILE DEPTH, the length of payment.
+  - code: PileReinforcement
+    role: output
+    values: ['#6', '#7', '#8', '#10']
+    definition: VERTICAL Reinf bar size (TOTAL 12).
+  notes: >-
+    Spiral #5 @ 3" pitch top 10'-0", #5 @ 6" pitch below; pedestal #5 ties @ 6. "Backfill shall be in
+    place before erection of post." "Pile pedestal shall be formed 6" minimum below ground surface."
+- code: s49-lightweight-sign-structure-spread-footing
+  sheet: S49
+  name: Lightweight sign structure spread footing
+  definition: >-
+    A reinforced concrete spread footing (2'-0" thick) with a square pedestal carrying the anchor bolts
+    of a lightweight sign post, the alternative to the pile foundation.
+  ifc: [IfcFooting, IfcFootingPAD_FOOTING]
+  ifc_reason: >-
+    IfcFooting is "a part of the foundation of a structure that spreads and transmits the load to the
+    soil"; PAD_FOOTING is "an element that transfers the load of a single column ... to the ground", here
+    the single post.
+  pset: Pset_FootingCommon
+  part_of: s48-lightweight-sign-structure
+  spec_sections: [52, 56, 90]
+  pay_items: {}
+  properties:
+  - code: PostSize
+    role: parameter
+    values: ['6', '8', '10', '12', '14']
+    definition: Post size, the row of the post / base plate table (NPS for pipe posts).
+  - code: PostWallThickness
+    role: parameter
+    unit: in
+    definition: '"t" = post wall thickness, the second key of the table.'
+  - code: PedestalSize
+    role: output
+    unit: ft
+    values: [2'-6" x 2'-6", 3'-0" x 3'-0"]
+    definition: Spread footing PEDESTAL plan size.
+  - code: FootingPlanSize
+    role: output
+    unit: ft
+    values: [4'-0" x 6'-0", 4'-0" x 7'-0", 5'-0" x 8'-0", 6'-0" x 9'-0", 7'-0" x 10'-0", 7'-0" x 12'-0",
+      7'-0" x 13'-0", 8'-0" x 14'-0"]
+    definition: FOOTING WIDTH x LENGTH.
+  - code: FootingThickness
+    role: output
+    unit: ft
+    values: [2'-0"]
+    definition: Footing thickness.
+  - code: FootingReinforcement
+    role: output
+    definition: TOP (total 5), BOTTOM (total 6) and L BAR (total 10) bar sizes.
+  notes: >-
+    S48: "Footing shall be placed with long dimensions normal to axis of sign." Pedestal 3'-0" Min to
+    5'-0" Max above the footing. No standard item names this footing; items.txt has none for it (Section
+    56-3.01C(2)(a): foundation concrete is minor concrete).
+- code: s81-overhead-laminated-sign-panel-type-a
+  sheet: S81
+  also: [S85, S86, S87, S88]
+  name: Overhead laminated sign panel, Type A, 1" thick
+  definition: >-
+    An overhead laminated aluminum sign, single or multiple panel: honeycomb core between 0.063" (face)
+    and 0.040" (back) aluminum base sheets, with modified "H" edges, integral bolt tracks for Type A-1
+    or A-2 mounting hardware, and seam closure extrusions between panels.
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820710': FURNISH LAMINATED PANEL SIGN (1"-TYPE A) (SQFT)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: Panel length; "graduated in increments of 1'-0"", 24'-0" Max.
+  - code: PanelDepth
+    role: parameter
+    unit: ft
+    definition: Panel depth; "1'-8" to 5'-0", graduated in increments of 10"".
+  - code: MountingHardwareUnits
+    role: output
+    unit: EA
+    definition: Type A-1 (S87) or Type A-2 (S88) hardware units by sign length and depth.
+  notes: >-
+    "All horizontal extrusions shall be continuous." "Place three 3/8" Ø weep holes in bottom of each
+    panel." S87/S88: "Signs 9'-2" and 10'-0" in depth may be fabricated in three panel sections". Paid
+    by area: "the area determined from the dimensions shown" (82-2.04).
+- code: s82-roadside-laminated-sign-panel-type-b-1-inch
+  sheet: S82
+  also: [S85, S86]
+  name: Roadside laminated sign panel, Type B, 1" thick
+  definition: >-
+    A roadside laminated aluminum sign, single or multiple panel, 1" thick: honeycomb core between 0.063"
+    and 0.040" aluminum base sheets, channel edges, a vertical tube spacer at each post centerline, bolted
+    to wood or laminated wood box posts.
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820720': FURNISH LAMINATED PANEL SIGN (1"-TYPE B) (SQFT)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: Panel length, from the sheet table; "graduated in increments of 6"".
+  - code: PanelDepth
+    role: parameter
+    unit: ft
+    definition: Panel depth, from the sheet table; "graduated in increments of 6"".
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing from the S85 STANDARD POST SPACING table, by length of sign.
+  - code: PostCount
+    role: output
+    unit: EA
+    definition: NUMBER OF POSTS from the S85 table.
+  - code: SignOverhang
+    role: output
+    unit: ft
+    definition: Sign panel OVERHANG beyond the outer posts, S85 table.
+  notes: >-
+    TABLE: panel depth 1'-6" to 5'-0", panel length 4'-6" TO 15'-0". "All horizontal extrusions shall
+    be continuous." "For multiple panel signs, see Standard Plan S85 for seam closure extrusion quantities."
+    Panels "3/8" Ø" holes at posts (5/8" Ø at laminated wood box posts).
+- code: s83-roadside-laminated-sign-panel-type-b-2-1-2-inch
+  sheet: S83
+  also: [S85, S86]
+  name: Roadside laminated sign panel, Type B, 2 1/2" thick
+  definition: >-
+    A roadside laminated aluminum sign, single or multiple panel, 2 1/2" thick: honeycomb core between
+    0.063" and 0.040" aluminum base sheets, channel edges, a vertical tube spacer at each post centerline,
+    bolted to wood or laminated wood box posts.
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820730': FURNISH LAMINATED PANEL SIGN (2 1/2"-TYPE B) (SQFT)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: Panel length, from the sheet table; "graduated in increments of 6"".
+  - code: PanelDepth
+    role: parameter
+    unit: ft
+    definition: Panel depth, from the sheet table; "graduated in increments of 6"".
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing from the S85 STANDARD POST SPACING table, by length of sign.
+  - code: PostCount
+    role: output
+    unit: EA
+    definition: NUMBER OF POSTS from the S85 table.
+  - code: SignOverhang
+    role: output
+    unit: ft
+    definition: Sign panel OVERHANG beyond the outer posts, S85 table.
+  notes: >-
+    TABLE: panel length from 15'-6" up to 16'-6" (1'-6" depth) through 24'-0" (3'-6" to 5'-0" depth).
+    "All horizontal extrusions shall be continuous." "For multiple panel signs, see Standard Plan S85
+    for seam closure extrusion quantities." Panels "3/8" Ø" holes at posts (5/8" Ø at laminated wood box
+    posts).
+- code: s84-roadside-laminated-sign-panel-type-h
+  sheet: S84
+  also: [S85, S86]
+  name: Roadside laminated sign panel, Type H, 2 1/2" thick
+  definition: >-
+    A roadside laminated aluminum sign, single or multiple panel, 2 1/2" thick: honeycomb core between
+    0.063" and 0.040" aluminum base sheets, channel edges, a vertical tube spacer at each post centerline,
+    bolted to wood or laminated wood box posts.
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820740': FURNISH LAMINATED PANEL SIGN (2 1/2"-TYPE H) (SQFT)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: Panel length, from the sheet table; "graduated in increments of 6"".
+  - code: PanelDepth
+    role: parameter
+    unit: ft
+    definition: Panel depth, from the sheet table; "graduated in increments of 6"".
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: Post spacing from the S85 STANDARD POST SPACING table, by length of sign.
+  - code: PostCount
+    role: output
+    unit: EA
+    definition: NUMBER OF POSTS from the S85 table.
+  - code: SignOverhang
+    role: output
+    unit: ft
+    definition: Sign panel OVERHANG beyond the outer posts, S85 table.
+  notes: >-
+    TABLE A (large panels): depth 3'-6" to 5'-0", length 17'-0" to 24'-0"; large panels have a centerline
+    panel tube. "All horizontal extrusions shall be continuous." "For multiple panel signs, see Standard
+    Plan S85 for seam closure extrusion quantities." Panels "3/8" Ø" holes at posts (5/8" Ø at laminated
+    wood box posts).
+- code: s89-roadside-formed-single-sheet-aluminum-sign-panel
+  sheet: S89
+  name: Roadside sign, formed single sheet aluminum panel
+  definition: >-
+    A roadside sign of one 0.063" aluminum base sheet with formed flanges at top and bottom edges, stiffened
+    by 1" x 1" channel strut extrusions riveted at 2'-6" Max spacing and bolted to wood posts at each
+    strut.
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820690': FURNISH FORMED PANEL SIGN (ROADSIDE) (SQFT)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: SIGN LENGTH, 8'-0" Max, in 6" increments.
+  - code: PanelDepth
+    role: parameter
+    unit: ft
+    definition: SIGN DEPTH, 3'-0" Max, in 6" increments.
+  notes: >-
+    "Sign size to be graduated in 6" increments, both vertically and horizontally. Area of sign not to
+    exceed 20 square feet." "See Standard Plan RS2 for post spacing and mounting details." Rivet spacing
+    9" Max.
+- code: s92-overhead-formed-sign-panel
+  sheet: S92
+  also: [S90, S91, S21]
+  name: Overhead sign, formed sign panel
+  definition: >-
+    An overhead sign of formed 0.063" aluminum panels (2'-0" or 4'-0" long) with formed edges, stiffened
+    by riveted channel struts and bolt channel struts, mounted on a removable sign panel frame with Type
+    A-3 hardware; sign depth 4'-2" to 10'-0".
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820700': FURNISH FORMED PANEL SIGN (OVERHEAD) (SQFT)
+  properties:
+  - code: SignDepth
+    role: parameter
+    unit: ft
+    values: [4'-2", 5'-0", 5'-10", 6'-8", 7'-6", 8'-4", 9'-2", 10'-0"]
+    definition: Sign depth, the row of the S90 channel layout and S91 hardware chart.
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    values: [2'-0", 4'-0"]
+    definition: Formed panel length.
+  - code: ChannelCount
+    role: output
+    unit: EA
+    values: ['3', '4', '5', '6']
+    definition: S90 TOTAL No. OF CHANNELS PER PANEL, by panel depth.
+  - code: MountingHardwareUnits
+    role: output
+    unit: EA
+    definition: S91 Type A-3 hardware units by sign length and depth.
+  notes: >-
+    S90: 3 channels for 4'-2" and 5'-0" depth, 4 for 5'-10", 5 for 6'-8", 7'-6" and 8'-4", 6 for 9'-2"
+    and 10'-0". "Typical rivet spacing 9 1/2" maximum."
+- code: s94-roadside-framed-single-sheet-aluminum-sign-rectangular
+  sheet: S94
+  also: [S93]
+  name: Roadside framed single sheet aluminum sign, rectangular
+  definition: >-
+    A rectangular roadside sign of a single aluminum sheet (0.063" or 0.080") welded to an aluminum channel
+    frame (Type A, B or C members, S93), in roadside sign details No. 1 to No. 5 by sign length and depth.
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820780': FURNISH SINGLE SHEET ALUMINUM SIGN (0.063"-FRAMED) (SQFT)
+    '820790': FURNISH SINGLE SHEET ALUMINUM SIGN (0.080"-FRAMED) (SQFT)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: SIGN LENGTH, the row of the S93 framing and post spacing tables.
+  - code: PanelDepth
+    role: parameter
+    unit: ft
+    definition: SIGN DEPTH, the column of the S93 framing table.
+  - code: SheetThickness
+    role: parameter
+    unit: in
+    values: [0.063", 0.080"]
+    definition: PANEL THICKNESS of the aluminum sheet.
+  - code: FrameMemberType
+    role: output
+    values: [A, B, C]
+    definition: S93 horizontal and vertical MEMBER TYPE (channel sizes).
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: S93 POST SPACING (centerline spacing) by sign length.
+  notes: >-
+    S93: Type A 1 1/2" x 1 1/2" channel 6063-T5; Type B 2" x 1 1/2" channel and Type C 2" x 2" channel
+    6063-T6; "more than one type of framing material used on one sign is unacceptable." "NO FRAME REQUIRED"
+    for the smallest sizes.
+  unread: Wall thicknesses of the S93 channels print as "?" in the text layer; not recorded.
+- code: s95-roadside-single-sheet-aluminum-sign-diamond
+  sheet: S95
+  name: Roadside single sheet aluminum sign, diamond shape
+  definition: >-
+    A diamond roadside sign of a single aluminum sheet; 4'-0" x 4'-0" needs no frame, 5'-0", 6'-0" and
+    8'-0" diamonds are framed with welded aluminum channels (roadside sign details No. 6 to No. 8), the
+    larger two spliced from two panels.
+  ifc: [IfcSign, IfcSignPICTORAL]
+  ifc_reason: >-
+    IfcSign is "a notice on display that gives information or instructions in a written, symbolic or other
+    form"; PICTORAL is "a sign type formed of a flat plate with some written or symbolic images on it",
+    which a sign panel is.
+  pset: Pset_SignCommon
+  spec_sections: [82]
+  pay_items:
+    '820750': FURNISH SINGLE SHEET ALUMINUM SIGN (0.063"-UNFRAMED) (SQFT)
+    '820760': FURNISH SINGLE SHEET ALUMINUM SIGN (0.080"-UNFRAMED) (SQFT)
+    '820790': FURNISH SINGLE SHEET ALUMINUM SIGN (0.080"-FRAMED) (SQFT)
+  properties:
+  - code: SignSize
+    role: parameter
+    unit: ft
+    values: [4'-0" x 4'-0", 5'-0" x 5'-0", 6'-0" x 6'-0", 8'-0" x 8'-0"]
+    definition: SIGN SIZE of the diamond.
+  - code: SheetThickness
+    role: parameter
+    unit: in
+    values: [0.063", 0.080"]
+    definition: PANEL THICKNESS of the aluminum sheet.
+  - code: FrameDetail
+    role: output
+    values: [NO FRAME REQUIRED, No. 6, No. 7, No. 8]
+    definition: 'FRAME TYPE: no frame or roadside sign detail No. 6, 7 or 8.'
+  notes: >-
+    Table: 4'-0" x 4'-0" at 0.063" and 0.080" no frame; 5x5, 6x6, 8x8 at 0.080" framed. 6'-0" diamond
+    "Made from 2 - 3'-0" x 6'-0" panels"; 8'-0" "Made from 2 - 4'-0" x 8'-0" panels". Unframed 4x4 is
+    paid as unframed single sheet aluminum sign (820750/820760), framed sizes as 0.080" framed (820790).
+- code: s100-versatile-truss-sign-structure
+  sheet: S100
+  also: [S102, S107, S111, S112, S113, S115, S116, S117, S118, S119, S120, S121, S122, S123, S123B, S124]
+  name: Overhead sign structure, versatile truss
+  definition: >-
+    The versatile truss overhead sign structure family, "ONE AND TWO POST TYPE": a four-chord steel angle
+    truss frame on steel pipe posts, carrying sign panels, an exit plaque, a changeable message sign and
+    walkway as the project plans show.
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [56]
+  pay_items:
+    '560260': FURNISH SIGN STRUCTURE (VERSATILE TRUSS) (LB)
+    '560261': INSTALL SIGN STRUCTURE (VERSATILE TRUSS) (LB)
+  properties: []
+  notes: >-
+    Grouping class for S101 (one post) and S106 (two post). RSP S100 design notes: design wind speed 100
+    mph (AASHTO 6th Edition 2013 with 2015 interims); walkway "Dead load plus 500 lb concentrated live
+    load"; CMS load case 1 175" x 60" x 16" 2000 lb, case 2 310" x 90" x 18" 2400 lb; vertical roadway
+    clearance 18'-6". Coverage: cantilever one post 50'-0" Max; two post main span 30'-0" Min to 150'-0"
+    Max, "maximum cantilever length < main span length/3". Project plans show length of frame, panel sizes,
+    walkway length, post type and height, base plate elevation, pedestal height and shape, pile location.
+- code: s101-versatile-truss-sign-structure-one-post
+  sheet: S101
+  also: [S102, S103, S111, S112, S113, S115, S116, S117, S118, S119, S120, S121, S122, S123, S123B, S124]
+  name: Overhead sign structure, versatile truss, one post type
+  definition: >-
+    A versatile truss sign structure with one steel pipe post and the truss frame cantilevered on one
+    or both sides (longer arm and shorter arm), connected to the post at upper and lower juncture connections
+    (S113).
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  parent: s100-versatile-truss-sign-structure
+  spec_sections: [56]
+  pay_items:
+    '560260': FURNISH SIGN STRUCTURE (VERSATILE TRUSS) (LB)
+    '560261': INSTALL SIGN STRUCTURE (VERSATILE TRUSS) (LB)
+  properties:
+  - code: SignDepth
+    role: parameter
+    unit: in
+    definition: Sign panel depth "D", the row group of the S102 post selection and truss member tables.
+  - code: ArmLength
+    role: parameter
+    unit: ft
+    definition: >-
+      LONGER ARM LENGTH "L", the row of the S102 tables (shorter arm members match the longer arm).
+  - code: PostClearHeight
+    role: parameter
+    unit: ft
+    values: ['16', '20', '24', '28']
+    definition: >-
+      Post clear height, "measured to underside of bottom truss chord", the column of the post selection
+      table.
+  - code: PostType
+    role: output
+    values: [1A, 1B, 1C, 1D, 1E, 1F, 1G, 1H]
+    definition: POST TYPE from the S102 POST SELECTION TABLE.
+  - code: PostDiameter
+    role: output
+    unit: in
+    values: [16", 18", 20", 22", 24", 30", 36"]
+    definition: Post DIAMETER from the S102 POST TYPE TABLE.
+  - code: PipeWallThickness
+    role: output
+    unit: in
+    values: [1.218", 1.156", 1.031", 1.125", 0.969", 0.625", 1"]
+    definition: Post Min NOMINAL THICKNESS from the S102 POST TYPE TABLE.
+  - code: FrameDepth
+    role: output
+    unit: in
+    values: [60", 72", 120"]
+    definition: >-
+      Truss FRAME DEPTH from the TRUSS FRAME DEPTH AND VERTICAL ANGLE SPACING TABLE, by maximum sign panel
+      depth.
+  - code: VerticalAngleSpacing
+    role: output
+    unit: in
+    values: [45", 54", 90"]
+    definition: MAXIMUM VERTICAL L SPACING for the frame depth.
+  - code: ChordMember
+    role: output
+    definition: CHORD angle size from the TRUSS MEMBER TABLE.
+  - code: VerticalMember
+    role: output
+    definition: VERTICAL angle size from the TRUSS MEMBER TABLE.
+  - code: DiagonalMember
+    role: output
+    definition: DIAGONAL angle size from the TRUSS MEMBER TABLE.
+  - code: WindBraceMember
+    role: output
+    definition: WIND BRACE angle size from the TRUSS MEMBER TABLE.
+  - code: InteriorMember
+    role: output
+    definition: INTERIOR angle size from the TRUSS MEMBER TABLE.
+  notes: >-
+    Post types: 1A 16" 1.218", 1B 18" 1.156", 1C 20" 1.031", 1D 22" 1.125", 1E 24" 0.969", 1F 30" 0.625",
+    1G 30" 1", 1H 36" 1". Frame depth 60" for sign depth to 80", 72" to 180", 120" to 240"; vertical L
+    spacing 45", 54", 90". "A single exit plaque may be placed above the sign, at any location on the
+    truss. Maximum exit plaque length = 16'-0". Maximum exit plaque depth = 5'-0"." "Equal sign panel
+    overhangs apply to sign panels only."
+- code: s106-versatile-truss-sign-structure-two-post
+  sheet: S106
+  also: [S107, S108, S111, S112, S113, S115, S116, S117, S118, S119, S120, S121, S122, S123, S123B, S124]
+  name: Overhead sign structure, versatile truss, two post type
+  definition: >-
+    A versatile truss sign structure with two steel pipe posts, the truss frame spanning the main span
+    between them with an optional cantilever (left or right), cambered for fabrication.
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  parent: s100-versatile-truss-sign-structure
+  spec_sections: [56]
+  pay_items:
+    '560260': FURNISH SIGN STRUCTURE (VERSATILE TRUSS) (LB)
+    '560261': INSTALL SIGN STRUCTURE (VERSATILE TRUSS) (LB)
+  properties:
+  - code: SignDepth
+    role: parameter
+    unit: in
+    definition: Sign panel depth "D", the row group of the S107 post selection and truss member tables.
+  - code: SignStructureSpan
+    role: parameter
+    unit: ft
+    definition: >-
+      SPAN of the sign structure (MAIN SPAN LENGTH "L" for the versatile truss), the row of the S107 tables,
+      30'-0" to 150'-0".
+  - code: PostClearHeight
+    role: parameter
+    unit: ft
+    values: ['16', '20', '24', '28']
+    definition: Post clear height, measured to underside of bottom truss chord.
+  - code: CantileverLength
+    role: project
+    unit: ft
+    definition: >-
+      Cantilever span beyond a post, shown on the project plans; "maximum cantilever length < main span
+      length/3".
+  - code: PostType
+    role: output
+    values: [2A, 2B, 2C, 2D, 2E, 2F, 2G, 2H]
+    definition: POST TYPE from the S107 POST SELECTION TABLE.
+  - code: PostDiameter
+    role: output
+    unit: in
+    values: [16", 18", 20", 22", 24", 30", 36"]
+    definition: Post DIAMETER from the S107 POST TYPE TABLE.
+  - code: PipeWallThickness
+    role: output
+    unit: in
+    values: [1.218", 1.156", 1.031", 1.125", 0.969", 0.625", 1"]
+    definition: Post Min NOMINAL THICKNESS from the S107 POST TYPE TABLE.
+  - code: PostSplit
+    role: output
+    unit: in
+    values: [N/A, 12"]
+    definition: S107 SPLIT of the post (N/A for 2A-2E, 12" for 2F-2H).
+  - code: Camber
+    role: output
+    unit: in
+    definition: CAMBER AT MAIN SPAN CENTERLINE by frame depth and span band.
+  - code: FrameDepth
+    role: output
+    unit: in
+    values: [60", 72", 120"]
+    definition: >-
+      Truss FRAME DEPTH from the TRUSS FRAME DEPTH AND VERTICAL ANGLE SPACING TABLE, by maximum sign panel
+      depth.
+  - code: VerticalAngleSpacing
+    role: output
+    unit: in
+    values: [45", 54", 90"]
+    definition: MAXIMUM VERTICAL L SPACING for the frame depth.
+  - code: ChordMember
+    role: output
+    definition: CHORD angle size from the TRUSS MEMBER TABLE.
+  - code: VerticalMember
+    role: output
+    definition: VERTICAL angle size from the TRUSS MEMBER TABLE.
+  - code: DiagonalMember
+    role: output
+    definition: DIAGONAL angle size from the TRUSS MEMBER TABLE.
+  - code: WindBraceMember
+    role: output
+    definition: WIND BRACE angle size from the TRUSS MEMBER TABLE.
+  - code: InteriorMember
+    role: output
+    definition: INTERIOR angle size from the TRUSS MEMBER TABLE.
+  notes: >-
+    Camber bands 30'-0" TO 60'-0", 61'-0" TO 105'-0", 106'-0" TO 150'-0". "Camber to approximate parabola."
+    "Camber of cantilever arm = 1/2" for arms greater than 10'-0"." "Frame widths shown are nominal."
+    "No crossties on diagonals." "BOLTED CHORD SPLICE PERMITTED" at 32'-9". Post types 2A-2H have the
+    diameters and thicknesses of 1A-1H.
+  unread: >-
+    The S106 camber table cells (1 1/4", 3 1/4", 8", 3", 6 1/2" ... in the text) cannot be tied to their
+    frame depth / span cells from the text layer; not recorded as values.
+- code: s104-versatile-truss-one-post-cidh-pile-foundation
+  sheet: S104
+  also: [S103]
+  name: Versatile truss sign structure foundation, one post type, CIDH pile foundation
+  definition: >-
+    The foundation of one post of the versatile truss, one post type: a CIDH concrete pile carrying the
+    post base plate and anchor bolts at its top, drawn in cut-slope and fill-slope (2:1 Max); "LENGTH
+    FOR PAYMENT = CIDH PILE LENGTH".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  part_of: s101-versatile-truss-sign-structure-one-post
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498052': 60" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+    '498054': 66" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: SupportedPostType
+    role: parameter
+    values: [1A, 1B, 1C, 1D, 1E, 1F, 1G, 1H]
+    definition: POST TYPE of the post the foundation carries, the table row.
+  - code: CidhPileDiameter
+    role: output
+    unit: ft
+    values: [5'-0", 5'-6"]
+    definition: CIDH pile DIAMETER from the table.
+  - code: MinimumPileLength
+    role: output
+    unit: ft
+    values: [22'-0", 24'-0", 27'-0", 30'-0", 32'-0"]
+    definition: MINIMUM CIDH PILE LENGTH from the table.
+  - code: PileReinforcement
+    role: output
+    definition: NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10).
+  - code: SpiralReinforcement
+    role: output
+    definition: SPIRAL BAR SIZE and PITCH (#6 @ 5" or 4").
+  notes: >-
+    Post clear height h measured to underside of the frame; "18'-6" Min CLEARANCE TO BOTTOM OF FRAME/SIGN/CMS/MOUNTING
+    BEAM/WALKWAY". Section 56-3.01C(2)(b): "Reinforced CIDH concrete pile foundation must comply with
+    section 49-3".
+- code: s105-versatile-truss-one-post-concrete-pedestal-cidh-pile-foundation
+  sheet: S105
+  also: [S103]
+  name: >-
+    Versatile truss sign structure foundation, one post type, concrete pedestal with CIDH pile foundation
+  definition: >-
+    The foundation of one post of the versatile truss, one post type: a CIDH concrete pile with a square
+    or round reinforced concrete pedestal above it carrying the anchor bolts; "LENGTH FOR PAYMENT = CIDH
+    PILE LENGTH + PEDESTAL HEIGHT".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  part_of: s101-versatile-truss-sign-structure-one-post
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498052': 60" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: SupportedPostType
+    role: parameter
+    values: [1A, 1B, 1C, 1D, 1E]
+    definition: POST TYPE of the post the foundation carries, the table row.
+  - code: CidhPileDiameter
+    role: output
+    unit: ft
+    values: [5'-0"]
+    definition: CIDH pile DIAMETER from the table.
+  - code: MinimumPileLength
+    role: output
+    unit: ft
+    values: [20'-0", 22'-0"]
+    definition: MINIMUM CIDH PILE LENGTH from the table.
+  - code: PileReinforcement
+    role: output
+    definition: NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10).
+  - code: SpiralReinforcement
+    role: output
+    definition: SPIRAL BAR SIZE and PITCH (#6 @ 5" or 4").
+  - code: PedestalShape
+    role: project
+    values: [Square, Round]
+    definition: >-
+      Pedestal shape, square or round, shown on the project plans (S100: "Pedestal height and shape, if
+      applicable").
+  - code: PedestalHeight
+    role: project
+    unit: ft
+    definition: PEDESTAL HEIGHT "L", 4'-6" Min, 9'-0" Max, shown on the project plans.
+  - code: PedestalSize
+    role: output
+    unit: ft
+    values: [3'-6", 3'-8", 3'-10", 4'-0", 4'-4"]
+    definition: SQUARE PEDESTAL SIDES or ROUND PEDESTAL DIAMETER from the table.
+  - code: PedestalReinforcement
+    role: output
+    definition: >-
+      Pedestal vertical "a" bars (number and size, #8/#9), spiral #5 @ 3 1/2", and Min "a" bar embedment
+      (54" or 72").
+  notes: >-
+    Post clear height h measured to underside of the frame; "18'-6" Min CLEARANCE TO BOTTOM OF FRAME/SIGN/CMS/MOUNTING
+    BEAM/WALKWAY". Section 56-3.01C(2)(b): "Reinforced CIDH concrete pile foundation must comply with
+    section 49-3". The pedestal is not paid apart from the pile.
+- code: s109-versatile-truss-two-post-cidh-pile-foundation
+  sheet: S109
+  also: [S108]
+  name: Versatile truss sign structure foundation, two post type, CIDH pile foundation
+  definition: >-
+    The foundation of one post of the versatile truss, two post type: a CIDH concrete pile carrying the
+    post base plate and anchor bolts at its top, drawn in cut-slope and fill-slope (2:1 Max); "LENGTH
+    FOR PAYMENT = CIDH PILE LENGTH".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  part_of: s106-versatile-truss-sign-structure-two-post
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498052': 60" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+    '498056': 72" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+    '498058': 78" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: SupportedPostType
+    role: parameter
+    values: [2A, 2B, 2C, 2D, 2E, 2F, 2G, 2H]
+    definition: POST TYPE of the post the foundation carries, the table row.
+  - code: CidhPileDiameter
+    role: output
+    unit: ft
+    values: [5'-0", 6'-0", 6'-6"]
+    definition: CIDH pile DIAMETER from the table.
+  - code: MinimumPileLength
+    role: output
+    unit: ft
+    values: [22'-0", 24'-0", 25'-0", 29'-0", 36'-0"]
+    definition: MINIMUM CIDH PILE LENGTH from the table.
+  - code: PileReinforcement
+    role: output
+    definition: NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10).
+  - code: SpiralReinforcement
+    role: output
+    definition: SPIRAL BAR SIZE and PITCH (#6 @ 5" or 4").
+  notes: >-
+    Post clear height h measured to underside of the frame; "18'-6" Min CLEARANCE TO BOTTOM OF FRAME/SIGN/CMS/MOUNTING
+    BEAM/WALKWAY". Section 56-3.01C(2)(b): "Reinforced CIDH concrete pile foundation must comply with
+    section 49-3".
+- code: s110-versatile-truss-two-post-concrete-pedestal-cidh-pile-foundation
+  sheet: S110
+  also: [S108]
+  name: >-
+    Versatile truss sign structure foundation, two post type, concrete pedestal with CIDH pile foundation
+  definition: >-
+    The foundation of one post of the versatile truss, two post type: a CIDH concrete pile with a square
+    or round reinforced concrete pedestal above it carrying the anchor bolts; "LENGTH FOR PAYMENT = CIDH
+    PILE LENGTH + PEDESTAL HEIGHT".
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  part_of: s106-versatile-truss-sign-structure-two-post
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498052': 60" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: SupportedPostType
+    role: parameter
+    values: [2A, 2B, 2C, 2D, 2E]
+    definition: POST TYPE of the post the foundation carries, the table row.
+  - code: CidhPileDiameter
+    role: output
+    unit: ft
+    values: [5'-0"]
+    definition: CIDH pile DIAMETER from the table.
+  - code: MinimumPileLength
+    role: output
+    unit: ft
+    values: [20'-0", 22'-0"]
+    definition: MINIMUM CIDH PILE LENGTH from the table.
+  - code: PileReinforcement
+    role: output
+    definition: NUMBER OF vertical BARS and VERTICAL BAR SIZE (#10).
+  - code: SpiralReinforcement
+    role: output
+    definition: SPIRAL BAR SIZE and PITCH (#6 @ 5" or 4").
+  - code: PedestalShape
+    role: project
+    values: [Square, Round]
+    definition: >-
+      Pedestal shape, square or round, shown on the project plans (S100: "Pedestal height and shape, if
+      applicable").
+  - code: PedestalHeight
+    role: project
+    unit: ft
+    definition: PEDESTAL HEIGHT "L", 4'-6" Min, 9'-0" Max, shown on the project plans.
+  - code: PedestalSize
+    role: output
+    unit: ft
+    values: [3'-6", 3'-8", 3'-10", 4'-0", 4'-4"]
+    definition: SQUARE PEDESTAL SIDES or ROUND PEDESTAL DIAMETER from the table.
+  - code: PedestalReinforcement
+    role: output
+    definition: >-
+      Pedestal vertical "a" bars (number and size, #8/#9), spiral #5 @ 3 1/2", and Min "a" bar embedment
+      (54" or 72").
+  notes: >-
+    Post clear height h measured to underside of the frame; "18'-6" Min CLEARANCE TO BOTTOM OF FRAME/SIGN/CMS/MOUNTING
+    BEAM/WALKWAY". Section 56-3.01C(2)(b): "Reinforced CIDH concrete pile foundation must comply with
+    section 49-3". The pedestal is not paid apart from the pile.
+- code: s114-versatile-truss-cidh-pile-foundation-with-inspection-pipes
+  sheet: S114
+  name: Versatile truss sign structure CIDH pile foundation with inspection pipes
+  definition: >-
+    The CIDH pile foundation of a versatile truss post built with inspection pipes (5, 6 or 7) inside
+    the bundled #10 vertical reinforcement, drawn by post type; "For details not shown, see Standard Plans
+    S104, S105, S109 and S110."
+  ifc: [IfcPile, IfcPileBORED]
+  ifc_reason: >-
+    IfcPile is "a slender ... concrete ... structural element ... embedded on end in the ground for the
+    purpose of supporting a load" (deep foundation); BORED is the pile cast in a drilled hole (CIDH).
+  pset: Pset_PileCommon
+  part_of: s100-versatile-truss-sign-structure
+  spec_sections: [49, 52, 56]
+  pay_items:
+    '498052': 60" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+    '498054': 66" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+    '498056': 72" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+    '498058': 78" CAST-IN-DRILLED-HOLE CONCRETE PILE (SIGN FOUNDATION) (LF)
+  properties:
+  - code: SupportedPostType
+    role: parameter
+    values: [1A, 1B, 1C, 1D, 1E, 1F, 1G, 1H, 2A, 2B, 2C, 2D, 2E, 2F, 2G, 2H]
+    definition: POST TYPE(S) each section is drawn for.
+  - code: CidhPileDiameter
+    role: output
+    unit: ft
+    values: [5'-0", 5'-6", 6'-0", 6'-6"]
+    definition: CIDH pile diameter for the post type.
+  - code: InspectionPipeCount
+    role: output
+    unit: EA
+    values: ['5', '6', '7']
+    definition: Number of INSPECTION PIPES for the post type.
+  - code: PileReinforcement
+    role: output
+    values: [TOTAL 30, TOTAL 32, TOTAL 36, TOTAL 40]
+    definition: '#10 VERTICAL Reinf total and bundling for the post type.'
+  - code: SpiralReinforcement
+    role: output
+    values: ['#6 @ 5"', '#6 @ 4"']
+    definition: SPIRAL Reinf bar size and pitch.
+  notes: >-
+    Sections: 1A-1D and 2A-2D 5'-0" (30 #10, 15 bundles of 2, 5 pipes); 1E and 2E 5'-0" (32 #10); 1F and
+    1G 5'-0" (36 #10, 1F #6 @ 5", 1G #6 @ 4"); 1H 5'-6" (40 #10, 6 pipes); 2F and 2G 6'-0" (36 #10); 2H
+    6'-6" (40 #10, 7 pipes).
+  unread: >-
+    The pairing of pipe counts (5/6/7) and bundle counts to each section is read from the drawing order
+    of the text layer, not from a table; confirm against the sheet before tabulating.
+- code: s116-versatile-truss-aluminum-walkway-grating
+  sheet: S116
+  also: [S115, S117, S118]
+  name: Versatile truss aluminum walkway grating
+  definition: >-
+    The aluminum walkway grating of a versatile truss walkway, cross bars at 4" Max C-C, bolted to W6
+    x 12 walkway brackets with saddle anchors and a continuous neoprene bearing pad; placed only "when
+    called out on the project plans".
+  ifc: [IfcPlate]
+  ifc_reason: >-
+    IfcPlate is "a planar and often flat part with constant thickness" that "may carry loads between or
+    beyond points of support", which the grating panel spanning walkway brackets is; no predefined type
+    fits.
+  pset: Pset_PlateCommon
+  part_of: s100-versatile-truss-sign-structure
+  spec_sections: [56]
+  pay_items:
+    '560230': ALUMINUM WALKWAY GRATING (VERSATILE TRUSS) (SQFT)
+  properties:
+  - code: WalkwayLength
+    role: project
+    unit: ft
+    definition: >-
+      Walkway length, shown on the project plans for two post signs (continuous for the entire frame on
+      one post signs).
+  notes: >-
+    Paid by area on its own (560230 ALUMINUM WALKWAY GRATING (VERSATILE TRUSS)), so a part class. S100:
+    "Place walkway and safety railing on truss only when called out on the project plans. ... Safety railing
+    to run the entire length of walkway." S100: "40'-0" Max WALKWAY" within main span back side.
