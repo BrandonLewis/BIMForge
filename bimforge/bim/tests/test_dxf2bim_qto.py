@@ -147,3 +147,30 @@ def test_the_standard_measures_are_in_the_files_units(tmp_path):
     assert (wall["Width"], wall["Height"]) == (pytest.approx(0.2),
                                                pytest.approx(3.0))
     assert wall["GrossVolume"] == pytest.approx(20 * ft * 0.2 * 3.0)
+
+
+@pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
+def test_a_wall_standard_case_layers_old_quantities_all_move(tmp_path,
+                                                             schema):
+    """A layer mapped to IfcWallStandardCase (IFC4's, deprecated but
+    declared on IFC4X3) keeps Qto_TakeoffBaseQuantities through the
+    overlap; qto_moves.json says where each of its quantities is now, and
+    the element states it there with its value."""
+    from bimforge.author.standard_qto import moved
+    out = tmp_path / "m.ifc"
+    build_ifc([_feature("IfcWallStandardCase", "linear", WALL, "WSC-L"),
+               _feature("IfcWallStandardCase", "area", SLAB, "WSC-A")],
+              {"project": {"schema": schema,
+                           "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"}},
+              str(out))
+    model = ifcopenshell.open(str(out))
+    got = _sets(model)
+    for name in ("WSC-L", "WSC-A"):
+        old = got[name]["Qto_TakeoffBaseQuantities"]
+        assert old
+        for q, value in old.items():
+            dest = moved(schema, "IfcWallStandardCase",
+                         f"Qto_TakeoffBaseQuantities.{q}")
+            assert dest, (name, q)
+            s, n = dest.split(".", 1)
+            assert got[name][s][n] == pytest.approx(value), (name, q, dest)

@@ -376,6 +376,28 @@
     "Qto_TakeoffBaseQuantities.OuterSurfaceArea": "BIMForge_BaseQuantities.OuterSurfaceArea",
     "Qto_TakeoffBaseQuantities.Perimeter": "BIMForge_BaseQuantities.Perimeter",
     "Qto_TakeoffBaseQuantities.Width": "BIMForge_BaseQuantities.Width"
+   },
+   "IfcWallStandardCase": {
+    "Qto_BaseQuantities.Count": "BIMForge_BaseQuantities.Count",
+    "Qto_BaseQuantities.CrossSectionArea": "BIMForge_BaseQuantities.CrossSectionArea",
+    "Qto_BaseQuantities.GrossArea": "Qto_WallBaseQuantities.GrossFootprintArea",
+    "Qto_BaseQuantities.GrossVolume": "Qto_WallBaseQuantities.GrossVolume",
+    "Qto_BaseQuantities.GrossWeight": "Qto_WallBaseQuantities.GrossWeight",
+    "Qto_BaseQuantities.Height": "BIMForge_BaseQuantities.Height",
+    "Qto_BaseQuantities.Length": "Qto_WallBaseQuantities.Length",
+    "Qto_BaseQuantities.OuterSurfaceArea": "BIMForge_BaseQuantities.OuterSurfaceArea",
+    "Qto_BaseQuantities.Perimeter": "BIMForge_BaseQuantities.Perimeter",
+    "Qto_BaseQuantities.Width": "BIMForge_BaseQuantities.Width",
+    "Qto_TakeoffBaseQuantities.Count": "BIMForge_BaseQuantities.Count",
+    "Qto_TakeoffBaseQuantities.CrossSectionArea": "BIMForge_BaseQuantities.CrossSectionArea",
+    "Qto_TakeoffBaseQuantities.GrossArea": "Qto_WallBaseQuantities.GrossFootprintArea",
+    "Qto_TakeoffBaseQuantities.GrossVolume": "Qto_WallBaseQuantities.GrossVolume",
+    "Qto_TakeoffBaseQuantities.GrossWeight": "Qto_WallBaseQuantities.GrossWeight",
+    "Qto_TakeoffBaseQuantities.Height": "BIMForge_BaseQuantities.Height",
+    "Qto_TakeoffBaseQuantities.Length": "Qto_WallBaseQuantities.Length",
+    "Qto_TakeoffBaseQuantities.OuterSurfaceArea": "BIMForge_BaseQuantities.OuterSurfaceArea",
+    "Qto_TakeoffBaseQuantities.Perimeter": "BIMForge_BaseQuantities.Perimeter",
+    "Qto_TakeoffBaseQuantities.Width": "BIMForge_BaseQuantities.Width"
    }
   },
   "IFC4X3": {
@@ -842,6 +864,28 @@
     "Qto_TakeoffBaseQuantities.Width": "BIMForge_BaseQuantities.Width"
    },
    "IfcWall": {
+    "Qto_BaseQuantities.Count": "BIMForge_BaseQuantities.Count",
+    "Qto_BaseQuantities.CrossSectionArea": "BIMForge_BaseQuantities.CrossSectionArea",
+    "Qto_BaseQuantities.GrossArea": "Qto_WallBaseQuantities.GrossFootPrintArea",
+    "Qto_BaseQuantities.GrossVolume": "Qto_WallBaseQuantities.GrossVolume",
+    "Qto_BaseQuantities.GrossWeight": "Qto_WallBaseQuantities.GrossWeight",
+    "Qto_BaseQuantities.Height": "BIMForge_BaseQuantities.Height",
+    "Qto_BaseQuantities.Length": "Qto_WallBaseQuantities.Length",
+    "Qto_BaseQuantities.OuterSurfaceArea": "BIMForge_BaseQuantities.OuterSurfaceArea",
+    "Qto_BaseQuantities.Perimeter": "BIMForge_BaseQuantities.Perimeter",
+    "Qto_BaseQuantities.Width": "BIMForge_BaseQuantities.Width",
+    "Qto_TakeoffBaseQuantities.Count": "BIMForge_BaseQuantities.Count",
+    "Qto_TakeoffBaseQuantities.CrossSectionArea": "BIMForge_BaseQuantities.CrossSectionArea",
+    "Qto_TakeoffBaseQuantities.GrossArea": "Qto_WallBaseQuantities.GrossFootPrintArea",
+    "Qto_TakeoffBaseQuantities.GrossVolume": "Qto_WallBaseQuantities.GrossVolume",
+    "Qto_TakeoffBaseQuantities.GrossWeight": "Qto_WallBaseQuantities.GrossWeight",
+    "Qto_TakeoffBaseQuantities.Height": "BIMForge_BaseQuantities.Height",
+    "Qto_TakeoffBaseQuantities.Length": "Qto_WallBaseQuantities.Length",
+    "Qto_TakeoffBaseQuantities.OuterSurfaceArea": "BIMForge_BaseQuantities.OuterSurfaceArea",
+    "Qto_TakeoffBaseQuantities.Perimeter": "BIMForge_BaseQuantities.Perimeter",
+    "Qto_TakeoffBaseQuantities.Width": "BIMForge_BaseQuantities.Width"
+   },
+   "IfcWallStandardCase": {
     "Qto_BaseQuantities.Count": "BIMForge_BaseQuantities.Count",
     "Qto_BaseQuantities.CrossSectionArea": "BIMForge_BaseQuantities.CrossSectionArea",
     "Qto_BaseQuantities.GrossArea": "Qto_WallBaseQuantities.GrossFootPrintArea",

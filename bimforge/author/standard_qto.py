@@ -105,14 +105,15 @@ BIMFORGE_NAMES = {
 }
 
 #: every class build and dxf2bim write quantities on; test_conformance
-#: fails on an output element of a class not here
+#: fails on an output element of a class not here. IfcWallStandardCase is
+#: a dxf2bim layer's class (IFC4's; IFC4X3 declares it deprecated).
 WRITTEN_CLASSES = (
     "IfcBeam", "IfcBearing", "IfcBuildingElementProxy", "IfcColumn",
     "IfcCourse", "IfcCovering", "IfcDiscreteAccessory", "IfcEarthworksCut",
     "IfcEarthworksElement", "IfcEarthworksFill", "IfcElementAssembly",
     "IfcFooting", "IfcGeographicElement", "IfcMechanicalFastener",
     "IfcMember", "IfcPile", "IfcPipeSegment", "IfcPlate", "IfcRailing",
-    "IfcReinforcingBar", "IfcSlab", "IfcWall",
+    "IfcReinforcingBar", "IfcSlab", "IfcWall", "IfcWallStandardCase",
 )
 
 #: Element.standard_qto measure -> its IfcQuantity entity

@@ -332,6 +332,15 @@ def test_moved_reads_the_shipped_file():
         is None
 
 
+def test_a_wall_standard_case_moves_as_a_wall():
+    """dxf2bim writes a layer's IfcWallStandardCase as is: its old
+    quantities move where an IfcWall's do, on both schemas."""
+    for schema in sq.SCHEMAS:
+        for name in sq.BIMFORGE_NAMES:
+            old = f"Qto_TakeoffBaseQuantities.{name}"
+            assert sq.moved(schema, "IfcWallStandardCase", old) ==                 sq.moved(schema, "IfcWall", old) is not None, (schema, name)
+
+
 def test_the_release_notes_table_lists_every_class():
     table = sq.moves_table()
     for cls in sq.WRITTEN_CLASSES:
