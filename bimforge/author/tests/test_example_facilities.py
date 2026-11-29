@@ -30,6 +30,7 @@ FACILITIES = {
     "caltrans-d90-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "caltrans-pipe-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "concrete-barrier-732sw": ("IfcRoad", None, {"ROADSIDE"}),
+    "sacramento-county-9-26h-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "concrete-barrier-842": ("IfcBridge", None, {"SURFACESTRUCTURE"}),
     "tubular-handrail": ("IfcBridge", None, {"SURFACESTRUCTURE"}),
     "demo-box": ("IfcFacility", None, set()),

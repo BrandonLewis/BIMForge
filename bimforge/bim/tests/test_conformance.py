@@ -416,15 +416,14 @@ def test_every_spec_builds_conformant(built, name, schema):
 
 
 @pytest.mark.parametrize("schema", SCHEMAS)
-@pytest.mark.parametrize("name", ["headwall-926-rack-guardrail",
+@pytest.mark.parametrize("name", ["sacramento-county-9-26h-headwall",
                                   "pipe-supports"])
-def test_the_variants_options_are_inside_the_takeoff_contract(built, name,
-                                                              schema):
-    """The options these specs add (the 926 rack and guardrail, the pipe
-    supports' steel) are classified, so the failing takeoff section holds
-    their quantities: the advisory coverage section names nothing but the
-    pipe supports' casing, reference geometry the family leaves unpaid on
-    purpose (named so no pay rule matches it)."""
+def test_the_options_are_inside_the_takeoff_contract(built, name, schema):
+    """The options these specs carry (the 9-26H headwall's rack and
+    guardrail, the pipe supports' steel) are classified, so the failing
+    takeoff section holds their quantities: the advisory coverage section
+    names nothing but the pipe supports' casing, reference geometry the
+    family leaves unpaid on purpose (named so no pay rule matches it)."""
     if (name, schema) not in built:
         pytest.skip(f"{name} names the schemas it is built on")
     if isinstance(built[name, schema], str):

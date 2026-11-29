@@ -53,12 +53,12 @@ accepted:
       - dxf2bim-sample-ifc4
       - federated-headwalls
       - federated-headwalls-ifc4
-      - headwall-926-rack-guardrail
-      - headwall-926-rack-guardrail-ifc4
       - pipe-supports
       - pipe-supports-ifc4
       - road-corridor
       - road-corridor-ifc4
+      - sacramento-county-9-26h-headwall
+      - sacramento-county-9-26h-headwall-ifc4
       - spillway
       - spillway-ifc4
       - tubular-handrail
@@ -108,12 +108,12 @@ accepted:
       - demo-box-ifc4
       - federated-headwalls
       - federated-headwalls-ifc4
-      - headwall-926-rack-guardrail
-      - headwall-926-rack-guardrail-ifc4
       - pipe-supports
       - pipe-supports-ifc4
       - road-corridor
       - road-corridor-ifc4
+      - sacramento-county-9-26h-headwall
+      - sacramento-county-9-26h-headwall-ifc4
       - spillway
       - spillway-ifc4
       - standard-qto-only
