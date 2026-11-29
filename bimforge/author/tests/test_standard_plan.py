@@ -59,6 +59,17 @@ def test_segment_sum_check_fires():
     assert any("segments sum" in f for f in rep.failures)
 
 
+@pytest.mark.parametrize("grid", [0.0, -8.0])
+def test_top_of_wall_grid_of_zero_or_less_is_refused(grid):
+    # x never advanced past a grid_ft <= 0: the slicing looped forever
+    import copy
+    bad = copy.deepcopy(PARAMS)
+    bad["walls"][0]["top_of_wall"]["grid_ft"] = grid
+    with pytest.raises(ValueError,
+                       match=rf"R1: top_of_wall.grid_ft {grid:g} must be > 0"):
+        build(bad, CTX)
+
+
 def test_missing_params():
     with pytest.raises(ValueError, match="missing"):
         build({"tables": {}}, CTX)
