@@ -1230,3 +1230,70 @@ def test_a_specialised_bound_agrees_with_check_spec_to_the_last_float():
                 assert v.is_valid(x) is ok, (name, x)
     # every bounded selector shipped today
     assert seen == set(_BOUND_PACKS)
+
+
+def test_build_warns_on_a_schema_problem_and_builds(tmp_path, capsys):
+    from bimforge.author.families.registry import build_from_spec
+    path = _demo_spec(tmp_path, spacng_ft=20.0)
+    assert build_from_spec(str(path), check_only=True) == 0
+    assert "schema: params:" in capsys.readouterr().err
+
+
+def test_build_refuses_with_gate_schema_error(tmp_path, capsys):
+    from bimforge.author.families.registry import build_from_spec
+    path = _demo_spec(tmp_path, spacng_ft=20.0)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["gate"] = {"schema": "error"}
+    path.write_text(yaml.safe_dump(doc), "utf-8")
+    assert build_from_spec(str(path), check_only=True) == 1
+    assert "schema: params:" in capsys.readouterr().err
+
+
+def test_build_with_gate_schema_off_says_nothing(tmp_path, capsys):
+    from bimforge.author.families.registry import build_from_spec
+    path = _demo_spec(tmp_path, spacng_ft=20.0)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["gate"] = {"schema": "off"}
+    path.write_text(yaml.safe_dump(doc), "utf-8")
+    assert build_from_spec(str(path), check_only=True) == 0
+    assert "schema:" not in capsys.readouterr().err
+
+
+def test_build_with_an_unknown_gate_schema_mode(tmp_path):
+    from bimforge.author.families.registry import build_from_spec
+    path = _demo_spec(tmp_path)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    doc["gate"] = {"schema": "loud"}
+    path.write_text(yaml.safe_dump(doc), "utf-8")
+    with pytest.raises(ValueError, match="gate.schema"):
+        build_from_spec(str(path), check_only=True)
+
+
+def test_a_clean_example_builds_with_no_schema_line(tmp_path, capsys):
+    from bimforge.author.families.registry import build_from_spec
+    assert build_from_spec(str(_demo_spec(tmp_path)), check_only=True) == 0
+    assert "schema:" not in capsys.readouterr().err
+
+
+def test_a_build_without_jsonschema_notes_it_and_goes_on(tmp_path, capsys,
+                                                          monkeypatch):
+    from bimforge.author.families.registry import build_from_spec
+
+    def no_jsonschema(*_a, **_k):
+        raise ImportError("checking a spec needs jsonschema: "
+                          "pip install bimforge[schema]")
+    monkeypatch.setattr(ss, "check_spec", no_jsonschema)
+    path = _demo_spec(tmp_path, spacng_ft=20.0)
+    assert build_from_spec(str(path), check_only=True) == 0
+    err = capsys.readouterr().err
+    assert "not checked against its schema" in err
+    assert err.count("notice:") == 1
+
+
+def test_a_family_without_a_schema_builds_with_no_notice(capsys):
+    from bimforge.author.families.registry import build_from_spec
+    spec = EXAMPLES / "bridge-standard.spec.yaml"
+    assert build_from_spec(str(spec), check_only=True) == 0
+    err = capsys.readouterr().err
+    assert "declares no schema" not in err
+    assert "notice:" not in err
