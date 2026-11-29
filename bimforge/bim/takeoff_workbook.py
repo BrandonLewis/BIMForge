@@ -12,7 +12,8 @@ H, the forming flags) and watch the sheet re-total. A Summary sheet SUMIFS
 the pay quantities by cost code against the official bid-item quantities.
 
 Inputs are the same the `takeoff` verb reads (docs/ifc-takeoff-contract.md):
-`Qto_BaseQuantities` in the file's declared units (scaled to SI by
+the element's quantity sets (its class's standard set and
+`BIMForge_BaseQuantities`, M.17) in the file's declared units (scaled to SI by
 `bimforge.bim.ifc_takeoff`), classification references keyed by pay code,
 and the takeoff map for the pay basis per code. Surfaces come from
 `bimforge.bim.ifc_mesh` — the geometry iterator's tessellation classified by
@@ -594,7 +595,7 @@ def build_workbook(ifc_paths: Iterable[str], tmap: dict, out: str, *,
         "Blue cells are inputs you may edit (Qty, L, W, H, Form sides, Form "
         "soffit, Official qty); black cells are formulas or model values.",
         "CF (L×W×H×Qty) is the hand check; CF (model) is the analytic volume "
-        "of the emitted solid (Qto_BaseQuantities GrossVolume). Δ box vs "
+        "of the emitted solid (its GrossVolume). Δ box vs "
         "model shows when the solid is not a box (battered, skewed, voided).",
         "#_surfaces is the number of distinct planar faces of the element's "
         "tessellation. Top / Soffit / Side SF come from bimforge's SFCA face "

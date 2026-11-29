@@ -92,7 +92,21 @@ def _target(element, set_name: str, name: str):
                     f"{nv.is_a() if nv is not None else 'empty'}: a check "
                     f"is of a length, area or volume")
             return dim, float(nv.wrappedValue), False
-    raise ValueError(f"element {element.GlobalId} has no {set_name}.{name}")
+    from bimforge.author.standard_qto import (BIMFORGE_SET, LEGACY_SET,
+                                              moved, standard_set)
+    hint = ""
+    if set_name.startswith("Qto_") or set_name == BIMFORGE_SET:
+        # M.17: where a quantity of this class is stated now, and where the
+        # name asked is, when the moves file says exactly
+        cls, schema = element.is_a(), element.file.schema
+        std = standard_set(schema, cls)
+        hint = (f"; an {cls}'s quantities are in "
+                + (f"{std} and {BIMFORGE_SET}" if std else BIMFORGE_SET))
+        now = moved(schema, cls, f"{LEGACY_SET}.{name}")
+        if now is not None and now != f"{set_name}.{name}":
+            hint += f"; {name} is {now}"
+    raise ValueError(f"element {element.GlobalId} has no {set_name}.{name}"
+                     f"{hint}")
 
 
 def to_project_units(model, value: float, unit: str, dim: str) -> float:
