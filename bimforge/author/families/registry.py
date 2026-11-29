@@ -520,6 +520,8 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     if modified == "warn":
         for line in mod.modified_lines(model):
             print(f"modified: {line}", file=sys.stderr)
+    for line in alignment_notes(model):
+        print(f"warning: {line}", file=sys.stderr)
     if not rep.passed:
         return 1
     if check_only:
@@ -600,6 +602,23 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     post = gate.run_post(model, written, pc, extra_checks=extra_post)
     print(post.format("post"), file=sys.stderr)
     return 0 if post.passed else 1
+
+
+def alignment_notes(model) -> list[str]:
+    """Each line the model's alignments warn of (a curve whose length is not
+    radius x delta: `Alignment.curve_length_notes`), once per alignment."""
+    from bimforge.author.emit_alignment import model_alignments
+    try:
+        found = model_alignments([model])
+    except Exception:                      # a geometry the scan cannot read
+        return []
+    seen, out = set(), []
+    for al, _prof, _origin in found:
+        notes = getattr(al, "curve_length_notes", None)
+        if notes is not None and id(al) not in seen:
+            seen.add(id(al))
+            out += notes()
+    return out
 
 
 def terrain_from_spec(spec_path: Path | str, refresh: bool = False,
