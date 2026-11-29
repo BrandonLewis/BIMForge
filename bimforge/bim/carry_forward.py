@@ -259,19 +259,22 @@ def _move_checks(rebuilt, report: CarryReport) -> None:
     generic set onto where the rebuilt element states it (M.17), by the
     shipped moves file and never by name: the old volume-equivalent Height
     goes to BIMForge_BaseQuantities.Height, not to a standard set's Height,
-    which means something else. The approval's Identifier and the metrics'
-    reference paths are rewritten (and, when the name changes, the titles
-    of the objective, the approval and the relationships associating
-    them, whose GlobalIds stay). A rebuilt element that does not state the
-    quantity there (a rebuild of an older file) keeps the check as it was.
+    which means something else. A check keyed to the class's standard set
+    that the rebuilt element no longer states there moves too
+    (_destination: a 0.1.134 dxf2bim slab's Length, a wall's GrossArea).
+    The approval's Identifier and the metrics' reference paths are
+    rewritten (and, when the name changes, the titles of the objective,
+    the approval and the relationships associating them, whose GlobalIds
+    stay). A rebuilt element that does not state the quantity there (a
+    rebuild of an older file) keeps the check as it was.
 
     One check per thing: a check already on the destination wins, and of
-    old-set checks on one destination (Qto_BaseQuantities.X and
-    Qto_TakeoffBaseQuantities.X) the later approved moves,
-    Qto_BaseQuantities on a tie. A move not made is reported with
-    `skipped`; its check stays on the old set, where it is still a check
+    checks moving to one destination (Qto_BaseQuantities.X,
+    Qto_TakeoffBaseQuantities.X, a standard set's X) the later approved
+    moves, Qto_BaseQuantities on a tie. A move not made is reported with
+    `skipped`; its check stays where it was, on an old set still a check
     of what the overlap release writes."""
-    from bimforge.author.standard_qto import LEGACY_SET, LEGACY_SETS, moved
+    from bimforge.author.standard_qto import LEGACY_SET
     from bimforge.bim.checks import LEVEL
     links: dict[int, list] = {}
     for link in rebuilt.by_type("IfcResourceApprovalRelationship"):
@@ -290,13 +293,13 @@ def _move_checks(rebuilt, report: CarryReport) -> None:
         seen.add(a.id())
         gid, _, rest = (a.Identifier or "").partition("/")
         set_name, _, name = rest.partition("/")
-        if set_name not in LEGACY_SETS or not name:
+        if not name:
             continue
         try:
             element = rebuilt.by_guid(gid)
         except RuntimeError:
             continue
-        dest = moved(rebuilt.schema, element.is_a(), f"{set_name}.{name}")
+        dest = _destination(rebuilt.schema, element, set_name, name)
         if dest is None:
             continue
         new_set, new_name = dest.split(".", 1)
@@ -317,6 +320,31 @@ def _move_checks(rebuilt, report: CarryReport) -> None:
                 _move(rebuilt, a, links.get(a.id(), ()), ident, set_name,
                       name, *dest.split(".", 1))
             report.moved.append(entry)
+
+
+def _destination(schema: str, element, set_name: str,
+                 name: str) -> str | None:
+    """Where a check on set_name.name goes (M.17), or None: an old generic
+    set's by the moves file; the class's standard set's, when the rebuilt
+    element no longer states the name there (dxf2bim's slab and wall sets
+    always had the standard name, and this release moves some of their
+    quantities), to where the moves file sends the old generic set's
+    same-named quantity if that is the standard set (a wall's GrossArea,
+    its footprint now) or BIMForge_BaseQuantities, else to
+    BIMForge_BaseQuantities under its own name."""
+    from bimforge.author.standard_qto import (BIMFORGE_SET, LEGACY_SET,
+                                              LEGACY_SETS, moved,
+                                              standard_set)
+    cls = element.is_a()
+    if set_name in LEGACY_SETS:
+        return moved(schema, cls, f"{set_name}.{name}")
+    if (set_name != standard_set(schema, cls)
+            or _states(element, set_name, name)):
+        return None
+    dest = moved(schema, cls, f"{LEGACY_SET}.{name}")
+    if dest is not None and dest.split(".", 1)[0] in (set_name, BIMFORGE_SET):
+        return dest
+    return f"{BIMFORGE_SET}.{name}"
 
 
 def _move(rebuilt, a, links, ident: str, set_name: str, name: str,

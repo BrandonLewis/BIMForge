@@ -126,7 +126,7 @@ import ifcopenshell
 from bimforge.author.standard_qto import LEGACY_SETS, moved
 from bimforge.bim.ifc_takeoff import (
     QUANTITY_DIM, classifications_of, family_class_of, quantity_scale,
-    quantity_sets, set_rank, _unit_scales)
+    quantity_sets, set_rank, takeoff_sets, _unit_scales)
 
 CY_M3 = 0.764554857984         # one cubic yard in m3
 SF_M2 = 0.09290304             # one square foot in m2
@@ -222,7 +222,7 @@ def _qto_values(element, scales: dict):
     SI value, dim), and the "Set.Name"s whose value is NaN or infinite."""
     found: dict[tuple[str, str], tuple[float, str]] = {}
     bad = []
-    for qto in quantity_sets(element):
+    for qto in takeoff_sets(element):
         for q in qto.Quantities or []:
             dim = QUANTITY_DIM.get(q.is_a())
             if dim not in ("volume", "area", "length"):

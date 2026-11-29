@@ -100,8 +100,7 @@ def _target(element, set_name: str, name: str):
         # name asked is, when the moves file says exactly
         cls, schema = element.is_a(), element.file.schema
         std = standard_set(schema, cls)
-        article = "an" if cls[:1] in "AEIOU" else "a"
-        hint = (f"; {article} {cls}'s quantities are in "
+        hint = (f"; an {cls}'s quantities are in "
                 + (f"{std} and {BIMFORGE_SET}" if std else BIMFORGE_SET))
         now = moved(schema, cls, f"{LEGACY_SET}.{name}")
         if now is not None and now != f"{set_name}.{name}":

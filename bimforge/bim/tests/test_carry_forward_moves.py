@@ -194,6 +194,83 @@ def test_a_wall_rebuilt_as_a_proxy_moves_to_bimforge_base_quantities():
     assert _titles(rebuilt) == {"Check: GrossArea"}
 
 
+def test_a_line_drawn_slabs_standard_set_checks_move_to_bimforge():
+    """dxf2bim's slab set always had the standard name; a 0.1.134 line
+    slab's Length, Width and Height were in it, and this release states
+    them in BIMForge_BaseQuantities. Its checks follow."""
+    returned = _wall(ifc_class="IfcSlab", sets={"Qto_SlabBaseQuantities": {
+        "Length": 10.0, "Width": 1.2, "Height": 0.3}})
+    for n in ("Length", "Width", "Height"):
+        _check(returned, "Qto_SlabBaseQuantities", n, "IfcLengthMeasure",
+               {"Length": 10.0, "Width": 1.2, "Height": 0.3}[n])
+    rebuilt = _wall(ifc_class="IfcSlab", sets={
+        "Qto_SlabBaseQuantities": {"GrossVolume": 3.6},
+        "BIMForge_BaseQuantities": {"Length": 10.0, "Width": 1.2,
+                                    "Height": 0.3}})
+    report = carry_forward(returned, rebuilt)
+    assert sorted((m["from"], m["to"]) for m in report.moved) == [
+        (f"Qto_SlabBaseQuantities.{n}", f"BIMForge_BaseQuantities.{n}")
+        for n in ("Height", "Length", "Width")]
+    assert not any("skipped" in m for m in report.moved)
+    assert _identifiers(rebuilt) == {
+        f"{WALL}/BIMForge_BaseQuantities/{n}"
+        for n in ("Length", "Width", "Height")}
+    slab = rebuilt.by_guid(WALL)
+    assert all(standing(slab, c)[0] == "agrees" for c in read_checks(rebuilt))
+    assert _titles(rebuilt) == {f"Check: {n}"
+                                for n in ("Length", "Width", "Height")}
+
+
+@pytest.mark.parametrize("schema, footprint", [
+    ("IFC4X3_ADD2", "GrossFootPrintArea"), ("IFC4", "GrossFootprintArea")])
+def test_an_area_drawn_walls_standard_set_checks_move(schema, footprint):
+    """A 0.1.134 area wall: Qto_WallBaseQuantities held GrossArea, Width
+    and Perimeter; now GrossArea is its footprint and the other two are in
+    BIMForge_BaseQuantities. Each check moves, GrossArea's retitled."""
+    old = {"GrossArea": 3.0, "Width": 0.3, "Perimeter": 20.6}
+    measure = {"GrossArea": "IfcAreaMeasure", "Width": "IfcLengthMeasure",
+               "Perimeter": "IfcLengthMeasure"}
+    returned = _wall(schema=schema, sets={"Qto_WallBaseQuantities": old})
+    for n, v in old.items():
+        _check(returned, "Qto_WallBaseQuantities", n, measure[n], v)
+    rebuilt = _wall(schema=schema, sets={
+        "Qto_WallBaseQuantities": {footprint: 3.0},
+        "BIMForge_BaseQuantities": {"Width": 0.3, "Perimeter": 20.6}})
+    report = carry_forward(returned, rebuilt)
+    assert sorted((m["from"], m["to"]) for m in report.moved) == [
+        ("Qto_WallBaseQuantities.GrossArea",
+         f"Qto_WallBaseQuantities.{footprint}"),
+        ("Qto_WallBaseQuantities.Perimeter",
+         "BIMForge_BaseQuantities.Perimeter"),
+        ("Qto_WallBaseQuantities.Width", "BIMForge_BaseQuantities.Width")]
+    assert _identifiers(rebuilt) == {
+        f"{WALL}/Qto_WallBaseQuantities/{footprint}",
+        f"{WALL}/BIMForge_BaseQuantities/Width",
+        f"{WALL}/BIMForge_BaseQuantities/Perimeter"}
+    wall = rebuilt.by_guid(WALL)
+    assert all(standing(wall, c)[0] == "agrees" for c in read_checks(rebuilt))
+    assert _titles(rebuilt) == {f"Check: {footprint}", "Check: Width",
+                                "Check: Perimeter"}
+
+
+def test_a_standard_set_check_stays_where_the_rebuild_still_states_it():
+    """An area slab's Width is the standard thickness: stated in the
+    standard set still, its check is not moved; nor is one whose name the
+    rebuild states nowhere (refinement 7)."""
+    returned = _wall(ifc_class="IfcSlab", sets={"Qto_SlabBaseQuantities": {
+        "Width": 0.3, "Length": 10.0}})
+    _check(returned, "Qto_SlabBaseQuantities", "Width", "IfcLengthMeasure",
+           0.3)
+    _check(returned, "Qto_SlabBaseQuantities", "Length", "IfcLengthMeasure",
+           10.0)
+    rebuilt = _wall(ifc_class="IfcSlab", sets={
+        "Qto_SlabBaseQuantities": {"Width": 0.3}})
+    assert carry_forward(returned, rebuilt).moved == []
+    assert _identifiers(rebuilt) == {
+        f"{WALL}/Qto_SlabBaseQuantities/Width",
+        f"{WALL}/Qto_SlabBaseQuantities/Length"}
+
+
 def test_a_check_already_on_a_new_set_is_left_alone():
     returned = _wall(new_sets=True)
     _check(returned, "Qto_WallBaseQuantities", "GrossVolume",

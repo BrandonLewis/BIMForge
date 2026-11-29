@@ -642,17 +642,17 @@ def _formula_names(formula: str) -> set[str]:
 
 def _new_set_values(product, tol: float) -> tuple[dict, dict]:
     """({name: value}, {name: its two statements}) over `product`'s
-    quantity sets but the old generic two (M.17: its standard set and
-    BIMForge_BaseQuantities): every quantity they state, and the names two
-    of them state with values more than `tol` apart."""
-    from bimforge.author.standard_qto import LEGACY_SETS
+    quantity sets but the old generic two and the body check (M.17: its
+    standard set and BIMForge_BaseQuantities): every quantity they state,
+    and the names two of them state with values more than `tol` apart."""
+    from bimforge.author.standard_qto import BODY_SET, LEGACY_SETS
     values: dict = {}
     where: dict = {}
     clash: dict = {}
     for rel in getattr(product, "IsDefinedBy", None) or ():
         qset = getattr(rel, "RelatingPropertyDefinition", None)
         if (qset is None or not qset.is_a("IfcElementQuantity")
-                or qset.Name in LEGACY_SETS):
+                or qset.Name in LEGACY_SETS or qset.Name == BODY_SET):
             continue
         for q in qset.Quantities or ():
             if not q.is_a("IfcPhysicalSimpleQuantity"):

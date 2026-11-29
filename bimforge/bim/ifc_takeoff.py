@@ -41,7 +41,7 @@ import ifcopenshell
 import ifcopenshell.util.element as ue
 import ifcopenshell.util.unit as unit_util
 
-from bimforge.author.standard_qto import BIMFORGE_SET, LEGACY_SETS
+from bimforge.author.standard_qto import BIMFORGE_SET, BODY_SET, LEGACY_SETS
 
 # ----------------------------------------------------------------------------
 # Measure -> physical dimension, and SI -> pay-unit conversion
@@ -345,10 +345,6 @@ def set_rank(name: str | None) -> int:
     if name != BIMFORGE_SET and (name or "").startswith("Qto_"):
         return 2
     return 1
-
-
-#: the template set every class is offered: a check on the body, no takeoff
-BODY_SET = "Qto_BodyGeometryValidation"
 
 
 def takeoff_sets(element) -> list:

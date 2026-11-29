@@ -361,8 +361,7 @@ def volume_formula(el, family=None) -> str | None:
         written = ({name for _ent, name, _v in base_quantities(el, 1.0)}
                    | {name for values in (family or {}).values()
                       for name in values})
-        missing = [n.strip() for n in formula.split("*")
-                   if n.strip() not in written]
+        missing = sorted(formula_reads(formula) - written)
         if missing:
             raise ValueError(f"{el.name}: a {grade} formula needs "
                              f"{', '.join(missing)}, which its quantities "

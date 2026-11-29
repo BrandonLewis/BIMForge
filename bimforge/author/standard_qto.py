@@ -33,15 +33,17 @@ quantities is stated now ships as bimforge/bim/contract/qto_moves.json,
 generated from this table:
 
     python -m bimforge.author.standard_qto          # write it
-    python -m bimforge.author.standard_qto --table  # the release notes'
+    python -m bimforge.author.standard_qto --table  # the release notes' table
 """
 from __future__ import annotations
 
 import json
 import math
 import sys
+from collections.abc import Mapping
 from functools import lru_cache
 from pathlib import Path
+from types import MappingProxyType
 
 #: BIMForge's own set: every quantity the class's standard set does not take
 BIMFORGE_SET = "BIMForge_BaseQuantities"
@@ -49,8 +51,8 @@ BIMFORGE_SET = "BIMForge_BaseQuantities"
 LEGACY_SET = "Qto_BaseQuantities"
 LEGACY_TAKEOFF_SET = "Qto_TakeoffBaseQuantities"
 LEGACY_SETS = (LEGACY_SET, LEGACY_TAKEOFF_SET)
-#: the template set every class is offered, which is no takeoff
-_NOT_A_TAKEOFF = "Qto_BodyGeometryValidation"
+#: the template set every class is offered: a check on the body, no takeoff
+BODY_SET = "Qto_BodyGeometryValidation"
 #: the template schemas, by ifcopenshell.util.pset's names
 SCHEMAS = ("IFC4X3", "IFC4")
 _WRAPPER = {"IFC4X3": "IFC4X3_ADD2", "IFC4": "IFC4"}
@@ -138,6 +140,8 @@ _TEMPLATE_ENTITY = {"Q_LENGTH": "IfcQuantityLength", "Q_AREA": "IfcQuantityArea"
 AGREE = 1e-6
 AGREE_FLOOR = 1e-12
 
+#: the shipped moves file; main() writes it into the source tree, for
+#: development (an installed package reads it, never writes it)
 MOVES_PATH = Path(__file__).resolve().parents[1] / "bim" / "contract" / "qto_moves.json"
 MOVES_FORMAT = "bimforge-qto-moves/1"
 
@@ -170,17 +174,18 @@ def schema_has(schema: str, ifc_class: str) -> bool:
 
 
 @lru_cache(maxsize=None)
-def template_quantities(schema: str, set_name: str) -> dict | None:
+def template_quantities(schema: str, set_name: str) -> Mapping | None:
     """{quantity name: IfcQuantity entity} the set's template defines on
-    the schema, in the template's order; None when it has no such set."""
+    the schema, in the template's order, read-only (it is cached); None
+    when it has no such set."""
     key = schema_key(schema)
     if key is None:
         return None
     d = _template(key).get_by_name(set_name)
     if d is None:
         return None
-    return {p.Name: _TEMPLATE_ENTITY.get(p.TemplateType)
-            for p in d.HasPropertyTemplates or ()}
+    return MappingProxyType({p.Name: _TEMPLATE_ENTITY.get(p.TemplateType)
+                             for p in d.HasPropertyTemplates or ()})
 
 
 @lru_cache(maxsize=None)
@@ -192,7 +197,7 @@ def standard_set(schema: str, ifc_class: str) -> str | None:
     if key is None or not schema_has(key, ifc_class):
         return None
     names = _template(key).get_applicable_names(ifc_class, qto_only=True)
-    ours = sorted(n for n in names if n in ROWS and n != _NOT_A_TAKEOFF)
+    ours = sorted(n for n in names if n in ROWS and n != BODY_SET)
     if len(ours) > 1:
         raise RuntimeError(f"{ifc_class} on {key}: the table has rows for "
                            f"{ours}; one class takes one standard set")
@@ -253,9 +258,9 @@ def place(schema: str, ifc_class: str, computed, family=None, *,
     A family set the class does not take, a name its template does not
     define, a measure of the wrong kind, a malformed entry, a value (family
     or computed) that is not a finite number, or a value the build measured
-    differently (beyond AGREE) raises ValueError, naming `label`. Where the family and the
-    build give one standard name, the build's value is written with its
-    formula, else the family's."""
+    differently (beyond AGREE) raises ValueError, naming `label`. Where the
+    family and the build give one standard name, the build's value is
+    written with its formula, else the family's."""
     key = schema_key(schema)
     std = standard_set(schema, ifc_class)
     tpl = template_quantities(schema, std) if std else {}
@@ -417,6 +422,7 @@ def moves_table() -> str:
 
 
 def main(argv=None) -> int:
+    """Write the moves file (MOVES_PATH), or print its table (--table)."""
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv == ["--table"]:
         print(moves_table())

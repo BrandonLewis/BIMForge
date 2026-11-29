@@ -1206,6 +1206,53 @@ def test_two_elements_each_read_by_the_rule():
                        "P-2": ["Qto_PileBaseQuantities"]}
 
 
+def test_an_old_set_element_reads_a_name_only_its_standard_set_has(tmp_path):
+    """A file that is not new-sets (a federated 0.1.134 pile beside a
+    0.1.135 fill): the fill's old set has no LooseVolume, its standard set
+    does. The old set ranks first, name by name, so the fill is priced off
+    its standard set's quantity, once, as the takeoff pays it."""
+    from bimforge.bim.ifc_takeoff import build_takeoff
+    f = _pile_ifc(schema="IFC4X3_ADD2")
+    pile = f.by_type("IfcPile")[0]
+    qto = ifcopenshell.api.pset.add_qto(f, product=pile,
+                                        name="Qto_BaseQuantities")
+    ifcopenshell.api.pset.edit_qto(f, qto=qto, properties={
+        "Length": 12_500.0, "Count": 1})
+    fill = ifcopenshell.api.root.create_entity(
+        f, ifc_class="IfcEarthworksFill", name="F-1")
+    ifcopenshell.api.spatial.assign_container(
+        f, products=[fill], relating_structure=f.by_type("IfcSite")[0])
+    for name, values in (
+            ("Qto_BaseQuantities", {"Count": 1}),
+            ("Qto_EarthworksFillBaseQuantities", {"LooseVolume": 2.0})):
+        qto = ifcopenshell.api.pset.add_qto(f, product=fill, name=name)
+        ifcopenshell.api.pset.edit_qto(f, qto=qto, properties=values)
+    ifcopenshell.api.classification.add_reference(
+        f, products=[fill], identification="FILL", name="FILL",
+        classification=f.by_type("IfcClassification")[0])
+    tmap = {"project_ref": "B9", "codes": {
+        **PILE_MAP["codes"],
+        "FILL": {"measure": "LooseVolume", "unit": "M3",
+                 "item_number": "0060"}}}
+    costs = {**PILE_COSTS, "FILL": {"cost": 20.0, "labor_hours": None,
+                                    "unit_price": 10.0, "unit": "M3"}}
+    path = tmp_path / "mixed.ifc"
+    f.write(str(path))
+    report = estimate5d.embed_estimate(f, tmap, costs)
+    assert report.qto_sets == "old"
+    assert report.elements_missing_measure == []
+    by_name = {ci.Name: s for ci, s in zip(
+        [c for c in f.by_type("IfcCostItem") if c.CostQuantities],
+        _cost_sets(f))}
+    assert by_name == {"P-1": ["Qto_BaseQuantities"],
+                       "F-1": ["Qto_EarthworksFillBaseQuantities"]}
+    takeoff, _ = build_takeoff(str(path), tmap)
+    row = next(r for r in takeoff["rows"] if r["cost_code"] == "FILL")
+    assert report.by_code["FILL"]["extended"] == pytest.approx(
+        10.0 * row["quantity"])
+    assert row["quantity"] == pytest.approx(2.0)
+
+
 _EXAMPLES = Path(__file__).resolve().parents[2] / "author" / "examples"
 
 
