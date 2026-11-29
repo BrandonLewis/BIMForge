@@ -421,3 +421,186 @@ def test_every_rule_evaluated_says_so(sample_ifc):
     r = validate(sample_ifc)
     assert r["sections"]["rules"]["unevaluated"] == 0
     assert r["verdict"] == "clean"
+
+
+# -- a classified element carries a quantity to measure (M.17) ---------------
+# The rule was takeoff.ids' first specification; IDS 1.0 cannot say "some
+# set holds one", so validate checks it on the takeoff's own readers.
+AREA = {"GrossArea": 2.0, "Perimeter": 6.0, "Width": 0.3, "GrossVolume": 0.6}
+LINEAR = {"Length": 2.0, "Width": 0.2, "Height": 3.0, "GrossVolume": 1.2}
+PAY = {"system": "MasterFormat", "code": "03 30 00", "name": "concrete"}
+
+
+def _dxf2bim(tmp_path, schema, features, name="m.ifc", pay=PAY):
+    from shapely.geometry import Polygon
+
+    from bimforge.bim.dxf2bim import Feature, build_ifc
+    out = tmp_path / name
+    build_ifc([Feature(layer="L", ifc_class=cls, predefined_type=None,
+                       kind=kind,
+                       polygon=Polygon([(0, 0), (2, 0), (2, 1), (0, 1)]),
+                       height=0.3, base_elevation=0.0, measures=dict(m),
+                       classification=pay, properties={}, name=n)
+               for cls, kind, m, n in features],
+              {"project": {"schema": schema,
+                           "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"}},
+              str(out))
+    return out
+
+
+@pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
+def test_a_measure_in_any_one_set_passes(tmp_path, schema):
+    # an area wall's BIMForge_BaseQuantities is {Perimeter, Width}, a linear
+    # footing's, beam's or pile's {Width, Height}: their standard sets hold
+    # what the takeoff sums
+    pytest.importorskip("ifctester.ids")
+    path = _dxf2bim(tmp_path, schema, [
+        ("IfcWall", "area", AREA, "WALL-A"),
+        ("IfcFooting", "linear", LINEAR, "FTG-L"),
+        ("IfcBeam", "linear", LINEAR, "BM-L"),
+        ("IfcPile", "linear", LINEAR, "PILE-L"),
+        ("IfcBuildingElementProxy", "area", AREA, "PRX")])
+    r = validate(path)
+    assert r["sections"]["takeoff"] == {"status": "pass", "findings": []}
+
+
+@pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
+def test_an_element_with_nothing_to_sum_fails_takeoff(tmp_path, schema):
+    # a count-drawn slab whose only measures dimension it: no old set, and
+    # BIMForge_BaseQuantities {Width, Height}
+    pytest.importorskip("ifctester.ids")
+    path = _dxf2bim(tmp_path, schema, [
+        ("IfcSlab", "count", {"Width": 0.2, "Height": 3.0}, "SLAB-W"),
+        ("IfcWall", "linear", LINEAR, "WALL-L")])
+    f = ifcopenshell.open(str(path))
+    (slab,) = f.by_type("IfcSlab")
+    r = validate(path)
+    assert r["verdict"] == "issues"
+    assert r["sections"]["takeoff"]["status"] == "fail"
+    (x,) = r["sections"]["takeoff"]["findings"]
+    # the label the IDS specification's findings had: callers filter on it
+    assert x["check"] == ("takeoff.ids: Classified elements carry a quantity "
+                          "to measure")
+    assert x["instance"] == f"#{slab.id()} IfcSlab 'SLAB-W'"
+    assert x["message"].startswith(
+        f"IfcSlab {slab.GlobalId} 'SLAB-W': none of its quantity sets holds "
+        f"a quantity the takeoff can sum")
+
+
+def test_an_old_set_only_file_passes(tmp_path):
+    pytest.importorskip("ifctester.ids")
+    path = _dxf2bim(tmp_path, "IFC4X3_ADD2", [
+        ("IfcBuildingElementProxy", "area", AREA, "PRX")], "new.ifc")
+    f = ifcopenshell.open(str(path))
+    for rel in list(f.by_type("IfcRelDefinesByProperties")):
+        qto = rel.RelatingPropertyDefinition
+        if qto.is_a("IfcElementQuantity") and qto.Name != "Qto_TakeoffBaseQuantities":
+            for q in qto.Quantities:
+                f.remove(q)
+            f.remove(rel)
+            f.remove(qto)
+    (proxy,) = f.by_type("IfcBuildingElementProxy")
+    assert [q.Name for q in proxy.IsDefinedBy[0].RelatingPropertyDefinition
+            .Quantities] == list(AREA)
+    assert len([r for r in proxy.IsDefinedBy
+                if r.RelatingPropertyDefinition.is_a("IfcElementQuantity")]) == 1
+    r = validate(_write(f, tmp_path, "old.ifc"))
+    assert r["sections"]["takeoff"] == {"status": "pass", "findings": []}
+
+
+def test_an_unclassified_element_with_nothing_to_sum_is_not_a_takeoff_finding(
+        tmp_path):
+    # the rule applies to classified elements only, as takeoff.ids' did
+    pytest.importorskip("ifctester.ids")
+    path = _dxf2bim(tmp_path, "IFC4X3_ADD2", [
+        ("IfcSlab", "count", {"Width": 0.2, "Height": 3.0}, "SLAB-W")])
+    f = ifcopenshell.open(str(path))
+    for rel in list(f.by_type("IfcRelAssociatesClassification")):
+        f.remove(rel)
+    r = validate(_write(f, tmp_path, "uncls.ifc"))
+    assert r["sections"]["takeoff"] == {"status": "pass", "findings": []}
+
+
+def _nothing_to_sum(tmp_path, system="MasterFormat"):
+    """A classified count-drawn slab whose only set is
+    BIMForge_BaseQuantities {Width, Height}, opened (path, file, slab)."""
+    path = _dxf2bim(tmp_path, "IFC4X3_ADD2", [
+        ("IfcSlab", "count", {"Width": 0.2, "Height": 3.0}, "SLAB-W")],
+        pay=dict(PAY, system=system))
+    f = ifcopenshell.open(str(path))
+    (slab,) = f.by_type("IfcSlab")
+    return f, slab
+
+
+def _measured(f, tmp_path, name):
+    r = validate(_write(f, tmp_path, name))
+    return [x["instance"] for x in r["sections"]["takeoff"]["findings"]]
+
+
+def test_a_family_class_reference_is_no_pay_classification(tmp_path):
+    pytest.importorskip("ifctester.ids")
+    from bimforge.bim.ifc_takeoff import FAMILY_CLASSIFICATION
+    f, slab = _nothing_to_sum(tmp_path, FAMILY_CLASSIFICATION)
+    assert _measured(f, tmp_path, "family.ifc") == []
+
+
+def test_a_classification_on_the_type_applies(tmp_path):
+    pytest.importorskip("ifctester.ids")
+    import ifcopenshell.api.type
+    f, slab = _nothing_to_sum(tmp_path)
+    slab_type = ifcopenshell.api.root.create_entity(
+        f, ifc_class="IfcSlabType", name="T")
+    ifcopenshell.api.type.assign_type(f, related_objects=[slab],
+                                      relating_type=slab_type)
+    (rel,) = slab.HasAssociations
+    rel.RelatedObjects = [slab_type]
+    assert not slab.HasAssociations
+    assert _measured(f, tmp_path, "type.ifc") == [f"#{slab.id()} IfcSlab 'SLAB-W'"]
+
+
+def test_a_reference_under_a_parent_reference_applies(tmp_path):
+    pytest.importorskip("ifctester.ids")
+    f, slab = _nothing_to_sum(tmp_path)
+    (ref,) = f.by_type("IfcClassificationReference")
+    parent = f.create_entity("IfcClassificationReference",
+                             Identification="03", Name="concrete",
+                             ReferencedSource=ref.ReferencedSource)
+    ref.ReferencedSource = parent
+    assert _measured(f, tmp_path, "nested.ifc") == [f"#{slab.id()} IfcSlab 'SLAB-W'"]
+
+
+def test_a_quantity_on_the_type_is_measured(tmp_path):
+    # the takeoff reads a type's quantity sets (quantity_sets), so a
+    # summable quantity there passes
+    pytest.importorskip("ifctester.ids")
+    import ifcopenshell.api.pset
+    import ifcopenshell.api.type
+
+    from bimforge.bim.ifc_takeoff import quantities_of
+    f, slab = _nothing_to_sum(tmp_path)
+    slab_type = ifcopenshell.api.root.create_entity(
+        f, ifc_class="IfcSlabType", name="T")
+    ifcopenshell.api.type.assign_type(f, related_objects=[slab],
+                                      relating_type=slab_type)
+    qto = ifcopenshell.api.pset.add_qto(f, product=slab_type,
+                                        name="Qto_SlabBaseQuantities")
+    qto.Quantities = [f.create_entity("IfcQuantityVolume", "GrossVolume",
+                                      None, None, 0.6)]
+    assert quantities_of(slab)["GrossVolume"] == 0.6
+    assert _measured(f, tmp_path, "type-qto.ifc") == []
+
+
+def test_a_body_check_holds_nothing_to_measure(tmp_path):
+    # the takeoff skips Qto_BodyGeometryValidation (ifc_takeoff.takeoff_sets),
+    # and so does validate: they never disagree on what a file can sum
+    pytest.importorskip("ifctester.ids")
+    import ifcopenshell.api.pset
+
+    from bimforge.bim.ifc_takeoff import quantities_of
+    f, slab = _nothing_to_sum(tmp_path)
+    qto = ifcopenshell.api.pset.add_qto(f, product=slab,
+                                        name="Qto_BodyGeometryValidation")
+    qto.Quantities = [f.create_entity("IfcQuantityVolume", "GrossVolume",
+                                      None, None, 0.6)]
+    assert "GrossVolume" not in quantities_of(slab)
+    assert _measured(f, tmp_path, "body.ifc") == [f"#{slab.id()} IfcSlab 'SLAB-W'"]

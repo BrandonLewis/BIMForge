@@ -1461,8 +1461,7 @@ plans:
   title: CABLE ANCHORAGE SYSTEM
   group: PIPE DOWNDRAINS, ANCHORAGE SYSTEMS AND OVERSIDE DRAINS
   page: 243
-  class: detail
-  of: [D87A, D87B]
+  class: type
 - number: D87D
   title: OVERSIDE DRAINS
   group: PIPE DOWNDRAINS, ANCHORAGE SYSTEMS AND OVERSIDE DRAINS
@@ -3993,8 +3992,8 @@ specifications:
   title: GENERAL
   division: VII DRAINAGE FACILITIES
   page: 989
-  class: not modelled
-  reason: division general provisions
+  class: type
+  reason: division general provisions, but it owns the alternative pipe culvert and alternative slotted pipe items
 - section: 62
   title: STORMWATER TREATMENT
   division: VII DRAINAGE FACILITIES

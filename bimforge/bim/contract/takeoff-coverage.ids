@@ -191,6 +191,11 @@
               <xs:enumeration value="GrossWeight" />
               <xs:enumeration value="NetWeight" />
               <xs:enumeration value="Weight" />
+              <xs:enumeration value="GrossFootPrintArea" />
+              <xs:enumeration value="GrossFootprintArea" />
+              <xs:enumeration value="UndisturbedVolume" />
+              <xs:enumeration value="CompactedVolume" />
+              <xs:enumeration value="LooseVolume" />
             </xs:restriction>
           </ids:baseName>
         </ids:property>
