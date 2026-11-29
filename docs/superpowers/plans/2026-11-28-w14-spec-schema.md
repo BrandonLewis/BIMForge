@@ -14,7 +14,7 @@
 
 ## Ground rules for this repo
 
-- Worktree: `C:\Users\brand\PycharmProjects\BIMForge\.claude\worktrees\w14-spec-schema`, branch `feat/w14-spec-schema`. Run every command from it.
+- Worktree: the W.14 worktree, branch `feat/w14-spec-schema`. Run every command from it.
 - **Do not edit** (another session, M.17, holds them until its PR merges): `bimforge/author/emit_ifc.py`, `bimforge/author/gate.py`, `bimforge/author/standard_qto.py`, `bimforge/bim/ifc_takeoff.py`, `bimforge/bim/ifc2gis.py`, `bimforge/bim/model_elements.py`, `bimforge/bim/checks.py`, `bimforge/bim/carry_forward.py`, `bimforge/bim/estimate5d.py`, `bimforge/bim/dxf2bim.py`, `bimforge/bim/tests/test_conformance.py`, `scripts/bsi_baseline.yaml`, `docs/ifc-inventory.*`, `CHANGELOG.md`, `ROADMAP.md`, `README.md`.
 - `pyproject.toml` is shared with M.17's version bump: Task 1 sends an Outrider note first.
 - No family module (`bimforge/author/families/*.py`) changes. The schemas describe the families as they are.
