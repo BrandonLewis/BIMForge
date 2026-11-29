@@ -622,7 +622,7 @@ def test_declared_follows_escaped_refs_branches_and_false():
 # --- where: a selector for some items only; into_any: either location ---
 
 _RC = {"each": "s[]", "where": {"pipe.material": {
-    "in": ["rc", "rcp", "concrete"], "default": "rc"}},
+    "in": ["rc", "rcp", "concrete"], "default": "rc", "norm": "lower"}},
     "steps": [{"into": "schedule"}, {"into": "pipe_dist"}]}
 
 
@@ -630,8 +630,8 @@ def test_a_where_selects_the_items_a_selector_applies_to():
     params = {"s": [{"pipe": {"material": "metal"}},
                     {"pipe": {"material": " RCP "}},
                     {"pipe": {}}]}
-    # metal is not selected; " RCP " normalises as the build does; a
-    # missing material takes the default, rc
+    # metal is not selected; " RCP " normalises (norm: lower) as the
+    # build does; a missing material takes the default, rc
     assert _check(_RC, params, {"schedule": {}}) == [
         ("params.tables.schedule.pipe_dist", "no pipe_dist in schedule (T)")]
     assert _check(_RC, {"s": [{"pipe": {"material": "steel"}}]},
@@ -644,8 +644,26 @@ def test_a_where_list_without_a_default_skips_a_missing_value():
     sel = {"each": "s[]", "where": {"type": ["C"]},
            "steps": [{"into": "barrier"}]}
     assert _check(sel, {"s": [{}, {"type": "A"}]}, {}) == []
-    assert [p for p, _ in _check(sel, {"s": [{"type": "c"}]}, {})] == [
+    assert [p for p, _ in _check(sel, {"s": [{"type": "C"}]}, {})] == [
         "params.tables.barrier"]
+
+
+def test_a_where_compares_exactly_unless_it_says_norm_lower():
+    # exact by default, as culvert_headwall tests typ == "C"
+    exact = {"each": "s[]", "where": {"t": ["C"]},
+             "steps": [{"into": "x"}]}
+    for v in ("c", " C", "C "):
+        assert _check(exact, {"s": [{"t": v}]}, {}) == []
+    assert len(_check(exact, {"s": [{"t": "C"}]}, {})) == 1
+    # norm: lower is str(v).strip().lower() on both sides
+    low = {"each": "s[]", "where": {"t": {"in": ["C"], "norm": "lower"}},
+           "steps": [{"into": "x"}]}
+    for v in ("c", " C", "C "):
+        assert len(_check(low, {"s": [{"t": v}]}, {})) == 1
+    assert _check(low, {"s": [{"t": "D"}]}, {}) == []
+    # a number compares as str(v): 1 is "1"
+    assert len(_check({"each": "s[]", "where": {"t": ["1"]},
+                       "steps": [{"into": "x"}]}, {"s": [{"t": 1}]}, {})) == 1
 
 
 def test_into_any_takes_the_first_location_having_the_key():
@@ -679,6 +697,8 @@ def test_into_any_takes_the_first_location_having_the_key():
       "steps": [{"into": "y"}]}, "where entry 'x'"),
     ({"each": "", "where": {"x": {"default": "a"}},
       "steps": [{"into": "y"}]}, "where entry 'x'"),
+    ({"each": "", "where": {"x": {"in": ["a"], "norm": "upper"}},
+      "steps": [{"into": "y"}]}, "where entry 'x'"),
     ({"each": "", "steps": [{"into_any": []}]}, "into_any takes"),
     ({"each": "", "steps": [{"into_any": "a"}]}, "into_any takes"),
     ({"each": "", "steps": [{"into_any": ["a"], "having": 1}]},
@@ -708,3 +728,38 @@ def test_box_covers_keys_are_numbers_in_every_row():
     errs = list(v.iter_errors({"single": {"4x4": {"covers": {"10": row}}}}))
     assert [list(e.absolute_path) for e in errs] == [
         ["single", "4x4", "covers"]]
+
+
+def _d90_spec(tmp_path, tables_edit):
+    """The D90 example copied to tmp_path, its tables file edited."""
+    src = Path(str(files("bimforge.author") / "examples"))
+    for f in src.glob("caltrans-d90-headwall*"):
+        shutil.copy(f, tmp_path)
+    tf = tmp_path / "caltrans-d90-headwall-tables.example.yaml"
+    tables = yaml.safe_load(tf.read_text("utf-8"))
+    tables_edit(tables)
+    tf.write_text(yaml.safe_dump(tables, sort_keys=False), "utf-8")
+    return tmp_path / "caltrans-d90-headwall.spec.yaml"
+
+
+def test_a_type_c_barrier_needs_its_bars(tmp_path):
+    # barrier_rebar reads row["bars"] once there is a Type C wing
+    def no_bars(t):
+        del t["d90"]["type_c_barrier"]["bars"]
+    probs = ss.check_spec(_d90_spec(tmp_path, no_bars))
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables.d90.type_c_barrier")]
+    assert "'bars' is a required property" in probs[0].message
+
+
+def test_a_lower_case_c_wing_is_not_type_c(tmp_path):
+    # the build's Type C test is exact (typ == "C"): a catalog key c and
+    # type c wings carry no barrier, so none is asked for
+    def lower_c(t):
+        d90 = t["d90"]
+        d90["wingwalls"]["c"] = d90["wingwalls"].pop("C")
+        del d90["type_c_barrier"]
+    path = _d90_spec(tmp_path, lower_c)
+    path.write_text(path.read_text("utf-8").replace("type: C", "type: c"),
+                    "utf-8")
+    assert ss.check_spec(path) == []

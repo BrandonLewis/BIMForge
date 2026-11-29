@@ -453,7 +453,9 @@ def _covers(kv: tuple, vals: list, grace: float) -> bool:
     return all(k + 1e-9 >= v for v, k in zip(vals, kv))
 
 
-#: the steps a selector takes, and the options each one takes
+#: the steps a selector takes, and the options each one takes (an
+#: into_any candidate is a dotted path, so it cannot name a key that
+#: itself contains a dot)
 STEP_OPTIONS = {"into": (), "into_any": ("having",),
                 "group": ("map", "format", "cast"),
                 "round_up": ("keys", "grace", "min", "keys_typed")}
@@ -523,38 +525,44 @@ def check_selectors_defined(sels) -> None:
                                  f" must be the last step, alone")
 
 
-def _check_where_defined(where_, at) -> None:
+def _check_where_defined(filters, at) -> None:
     """Raise ValueError for a where that is badly defined: a mapping of
-    dotted path -> a list of values, or {in: [values], default: value}."""
-    if where_ is None:
+    dotted path -> a list of values, or {in: [values], default: value,
+    norm: lower}."""
+    if filters is None:
         return
-    if not isinstance(where_, dict) or not where_:
+    if not isinstance(filters, dict) or not filters:
         raise ValueError(f"{at}: where is a mapping of path -> values, "
-                         f"not {where_!r}")
-    for path, ent in where_.items():
+                         f"not {filters!r}")
+    for path, ent in filters.items():
         ok = (isinstance(ent, list) and ent) or (
             isinstance(ent, dict) and "in" in ent
-            and set(ent) <= {"in", "default"}
-            and isinstance(ent["in"], list) and ent["in"])
+            and set(ent) <= {"in", "default", "norm"}
+            and isinstance(ent["in"], list) and ent["in"]
+            and ent.get("norm", "lower") in WHERE_NORMS)
         if not isinstance(path, str) or not path or not ok:
             raise ValueError(f"{at}: where entry {path!r} is a list of "
-                             f"values or {{in: [values], default: value}},"
-                             f" not {ent!r}")
+                             f"values or {{in: [values], default: value, "
+                             f"norm: lower}}, not {ent!r}")
 
 
-def _norm(v) -> str:
-    """A value as the builds compare one: str(v).strip().lower()."""
-    return str(v).strip().lower()
+#: how a where entry may normalise both sides before comparing: lower is
+#: str(v).strip().lower(), as culvert_headwall_rebar reads pipe.material;
+#: without norm the comparison is exact, str(v) == str(k), as
+#: culvert_headwall tests a wing's typ == "C"
+WHERE_NORMS = {"lower": lambda v: str(v).strip().lower()}
 
 
-def _selected(where_, item: dict) -> bool:
+def _selected(filters, item: dict) -> bool:
     """Whether a selector's where takes this item: every entry's value
     (a dotted path in the item; missing, its default) is one listed,
-    compared as culvert_headwall_rebar normalises pipe.material."""
-    for path, ent in (where_ or {}).items():
-        allowed, has_default = ent, False
+    compared exactly, or normalised on both sides with `norm`."""
+    for path, ent in (filters or {}).items():
+        allowed, has_default, norm = ent, False, str
         if isinstance(ent, dict):
             allowed, has_default = ent["in"], "default" in ent
+            if "norm" in ent:
+                norm = WHERE_NORMS[ent["norm"]]
         node, found = item, True
         for part in path.split("."):
             if isinstance(node, dict) and part in node:
@@ -566,7 +574,7 @@ def _selected(where_, item: dict) -> bool:
             if not has_default:
                 return False
             node = ent["default"]
-        if _norm(node) not in {_norm(a) for a in allowed}:
+        if norm(node) not in {norm(a) for a in allowed}:
             return False
     return True
 
@@ -575,7 +583,9 @@ def _into_any(step: dict, level: dict, at: list, label: str):
     """An into_any step: (the path parts it descends, or None; problems).
     It takes the first listed location that exists, or with `having`,
     the first that is a mapping with that key set (as culvert_headwall
-    takes a Type C wing's own barrier row only when it has a shape)."""
+    takes a Type C wing's own barrier row only when it has a shape).
+    When none qualifies, the problem is reported at the last candidate,
+    the fallback the build reads last."""
     having = step.get("having")
     for path in step["into_any"]:
         node, parts = level, path.split(".")

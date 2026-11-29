@@ -94,7 +94,8 @@ params:
                               footing, ft (default dia_ft / 2 + 0.5: the
                               invert 6 in up)"}
               # culvert_headwall_rebar's RC and METAL sets, matched as it
-              # normalises (str(v).strip().lower())
+              # normalises (str(v).strip().lower()); letter classes, since
+              # ECMA-262 regex has no (?i)
               material:
                 type: string
                 pattern: '^\s*([Rr][Cc][Pp]?|[Cc][Oo][Nn][Cc][Rr][Ee][Tt][Ee]|[Mm][Ee][Tt][Aa][Ll]|[Cc][Mm][Pp]|[Ss][Tt][Ee][Ee][Ll])\s*$'
@@ -159,7 +160,10 @@ tables:
               # (str(0.0) is "0.0", which it splits on ":" and fails), and
               # the two are one number once in JSON; no pack or example
               # uses one. float()'s other forms (inf, nan, 1_0) are
-              # refused: exception 1, a numeric string.
+              # refused: exception 1, a numeric string. 1:1e-400 passes
+              # though its denominator rounds to 0 (the build divides by
+              # zero): a regex cannot see float underflow.
+              # The pattern: NONE | 0 | empty, or num:den with den != 0.
               batter:
                 type: string
                 pattern: '^\s*(([Nn][Oo][Nn][Ee]|0)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
@@ -174,6 +178,9 @@ tables:
           type: object
           description: "the Type 836 section on Type C wings (B11-80):
             read only when a structure has one"
+          # barrier_rebar.barrier_bars reads row["bars"] unconditionally
+          # once a Type C wing takes this row
+          required: [bars]
           properties:
             shape: {type: string, minLength: 1}
             barrier_type: {type: [string, integer]}
@@ -260,7 +267,9 @@ selectors:
   # an RC pipe's distribution bars (culvert_headwall_rebar; material
   # defaults to rc)
   - each: "structures[]"
-    where: {"pipe.material": {in: [rc, rcp, concrete], default: rc}}
+    # norm: lower, as culvert_headwall_rebar normalises the material
+    where: {"pipe.material": {in: [rc, rcp, concrete], default: rc,
+                              norm: lower}}
     steps:
       - into: d90
       - into: schedule
@@ -271,7 +280,8 @@ selectors:
       - into: d90
       - into: wingwalls
       - group: type
-  # a Type C wing's barrier (culvert_headwall.build): the wing's own
+  # a Type C wing's barrier (culvert_headwall.build): the where is exact,
+  # as the build tests typ == "C" (a wing typed c carries none); the own
   # d90.wingwalls.C.barrier when it is a mapping with a shape, else the
   # shared d90.type_c_barrier, which then needs one
   - each: "structures[].wingwalls[]"
