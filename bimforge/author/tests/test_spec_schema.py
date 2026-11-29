@@ -617,3 +617,94 @@ def test_declared_follows_escaped_refs_branches_and_false():
     assert ss.declared(sch, "u.y") and ss.declared(sch, "o.z")
     assert ss.declared(sch, "c.t") and ss.declared(sch, "c.e")
     assert not ss.declared(sch, "no") and not ss.declared(sch, "no.a")
+
+
+# --- where: a selector for some items only; into_any: either location ---
+
+_RC = {"each": "s[]", "where": {"pipe.material": {
+    "in": ["rc", "rcp", "concrete"], "default": "rc"}},
+    "steps": [{"into": "schedule"}, {"into": "pipe_dist"}]}
+
+
+def test_a_where_selects_the_items_a_selector_applies_to():
+    params = {"s": [{"pipe": {"material": "metal"}},
+                    {"pipe": {"material": " RCP "}},
+                    {"pipe": {}}]}
+    # metal is not selected; " RCP " normalises as the build does; a
+    # missing material takes the default, rc
+    assert _check(_RC, params, {"schedule": {}}) == [
+        ("params.tables.schedule.pipe_dist", "no pipe_dist in schedule (T)")]
+    assert _check(_RC, {"s": [{"pipe": {"material": "steel"}}]},
+                  {"schedule": {}}) == []
+    assert _check(_RC, {"s": [{"pipe": {}}]},
+                  {"schedule": {"pipe_dist": {}}}) == []
+
+
+def test_a_where_list_without_a_default_skips_a_missing_value():
+    sel = {"each": "s[]", "where": {"type": ["C"]},
+           "steps": [{"into": "barrier"}]}
+    assert _check(sel, {"s": [{}, {"type": "A"}]}, {}) == []
+    assert [p for p, _ in _check(sel, {"s": [{"type": "c"}]}, {})] == [
+        "params.tables.barrier"]
+
+
+def test_into_any_takes_the_first_location_having_the_key():
+    sel = {"each": "", "steps": [
+        {"into": "d90"},
+        {"into_any": ["wingwalls.C.barrier", "type_c_barrier"],
+         "having": "shape"}]}
+    own = {"d90": {"wingwalls": {"C": {"barrier": {"shape": "s"}}}}}
+    shared = {"d90": {"wingwalls": {"C": {"barrier": {"h_ft": 3}}},
+                      "type_c_barrier": {"shape": "s"}}}
+    assert _check(sel, {}, own) == [] and _check(sel, {}, shared) == []
+    none = {"d90": {"wingwalls": {"C": {"barrier": "required"}},
+                    "type_c_barrier": {"shape": ""}}}
+    assert _check(sel, {}, none) == [(
+        "params.tables.d90.type_c_barrier",
+        "no shape in d90.wingwalls.C.barrier or d90.type_c_barrier (T)")]
+    # without having, the first location that exists
+    del sel["steps"][1]["having"]
+    assert _check(sel, {}, {"d90": {"type_c_barrier": {}}}) == []
+    assert _check(sel, {}, {"d90": {}}) == [(
+        "params.tables.d90.type_c_barrier",
+        "no d90.wingwalls.C.barrier or d90.type_c_barrier (T)")]
+
+
+@pytest.mark.parametrize("bad, match", [
+    ({"each": "", "where": ["x"], "steps": [{"into": "y"}]},
+     "where is a mapping"),
+    ({"each": "", "where": {"x": "rc"}, "steps": [{"into": "y"}]},
+     "where entry 'x'"),
+    ({"each": "", "where": {"x": {"in": ["a"], "or": 1}},
+      "steps": [{"into": "y"}]}, "where entry 'x'"),
+    ({"each": "", "where": {"x": {"default": "a"}},
+      "steps": [{"into": "y"}]}, "where entry 'x'"),
+    ({"each": "", "steps": [{"into_any": []}]}, "into_any takes"),
+    ({"each": "", "steps": [{"into_any": "a"}]}, "into_any takes"),
+    ({"each": "", "steps": [{"into_any": ["a"], "having": 1}]},
+     "having takes"),
+])
+def test_a_badly_defined_where_or_into_any_is_refused(bad, match):
+    with pytest.raises(ValueError, match=match):
+        ss.check_selectors_defined([bad])
+
+
+@pytest.mark.parametrize("section", ["params", "tables"])
+def test_a_section_may_not_carry_its_own_defs(tmp_path, section):
+    bad = tmp_path / "demo-box.yaml"
+    body = "{type: object, properties: {a: {$defs: {x: {}}}}}"
+    other = "params: {type: object}\n" if section == "tables" else ""
+    bad.write_text(f"family: demo-box\n{other}{section}: {body}\n", "utf-8")
+    with pytest.raises(ValueError, match=r"\$defs"):
+        ss._read_schema_file(bad)
+
+
+def test_box_covers_keys_are_numbers_in_every_row():
+    import jsonschema
+    row = {"wall_t_ft": 1, "top_slab_ft": 1, "bot_slab_ft": 1, "a": "#5@6",
+           "b": "#5@6", "e": "#4@9", "lb_per_lf": 100}
+    v = jsonschema.Draft202012Validator(ss.tables_schema("box-culvert"))
+    assert not list(v.iter_errors({"single": {"4x4": {"covers": {10: row}}}}))
+    errs = list(v.iter_errors({"single": {"4x4": {"covers": {"10": row}}}}))
+    assert [list(e.absolute_path) for e in errs] == [
+        ["single", "4x4", "covers"]]

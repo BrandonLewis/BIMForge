@@ -23,6 +23,13 @@ holds each selector to the rows (`specialise` puts them in a schema for
 an agent that wants them). The row format holds every row of the merged
 tables, not only the rows a spec picks: a partial row is a latent error
 for the next item that picks it.
+
+The rule a schema follows: it accepts what the build accepts, with two
+exceptions, each documented. (1) JSON types are stricter than the
+build's float()/int()/str() casts: cells "1", a numeric string, a
+numeric name, extra list items are refused. (2) A schema may refuse
+input that is physically impossible or silently lost, if a comment at
+that rule says so. Anything else the build accepts must pass.
 """
 from __future__ import annotations
 
@@ -97,7 +104,22 @@ def _check_doc(doc, name: str, where: str,
     if not isinstance(doc.get("params"), dict):
         raise ValueError(f"{where}: family {name!r}: params must be a "
                          f"JSON Schema")
+    for section in ("params", "tables"):
+        if _has_defs(doc.get(section)):
+            raise ValueError(f"{where}: family {name!r}: {section} carries "
+                             f"$defs, which the shared definitions replace "
+                             f"(refer to #/$defs/<shared name>, or repeat "
+                             f"a part with a YAML anchor)")
     return dict(doc, family=name)
+
+
+def _has_defs(node) -> bool:
+    """Whether a schema section carries $defs anywhere."""
+    if isinstance(node, dict):
+        return "$defs" in node or any(map(_has_defs, node.values()))
+    if isinstance(node, list):
+        return any(map(_has_defs, node))
+    return False
 
 
 def _read_schema_file(path: Path) -> dict:
@@ -432,7 +454,8 @@ def _covers(kv: tuple, vals: list, grace: float) -> bool:
 
 
 #: the steps a selector takes, and the options each one takes
-STEP_OPTIONS = {"into": (), "group": ("map", "format", "cast"),
+STEP_OPTIONS = {"into": (), "into_any": ("having",),
+                "group": ("map", "format", "cast"),
                 "round_up": ("keys", "grace", "min", "keys_typed")}
 #: a group step's casts: the build's own (BoxCulvertSection: int(cells))
 GROUP_CASTS = {"int": int}
@@ -449,13 +472,15 @@ def check_selectors_defined(sels) -> None:
     step or option, keys the params cannot fill, a list param not last):
     a schema file's bug, found by its own test, not by a user's spec."""
     for n, sel in enumerate(sels or []):
-        if (not isinstance(sel, dict) or set(sel) - {"each", "steps"}
+        if (not isinstance(sel, dict)
+                or set(sel) - {"each", "steps", "where"}
                 or not isinstance(sel.get("each", ""), str)
                 or not isinstance(sel.get("steps"), list)
                 or not sel["steps"]):
             raise ValueError(f"selector {n}: a selector is "
                              f"{{each: PATH, steps: [...]}}, not {sel!r}")
         where = f"selector {n} ({sel.get('each', '')!r})"
+        _check_where_defined(sel.get("where"), where)
         steps = sel["steps"]
         for i, step in enumerate(steps):
             at = f"{where}, step {i}"
@@ -470,6 +495,17 @@ def check_selectors_defined(sels) -> None:
                 raise ValueError(f"{at}: unknown {sorted(extra)} on "
                                  f"{kind} (it takes "
                                  f"{list(STEP_OPTIONS[kind]) or 'none'})")
+            if kind == "into_any" and (
+                    not isinstance(step["into_any"], list)
+                    or not step["into_any"]
+                    or not all(isinstance(p, str) and p
+                               for p in step["into_any"])):
+                raise ValueError(f"{at}: into_any takes a list of dotted "
+                                 f"paths, not {step['into_any']!r}")
+            if kind == "into_any" and "having" in step \
+                    and not isinstance(step["having"], str):
+                raise ValueError(f"{at}: having takes a key, not "
+                                 f"{step['having']!r}")
             if kind == "group" and "cast" in step \
                     and step["cast"] not in GROUP_CASTS:
                 raise ValueError(f"{at}: cast {step['cast']!r} (only "
@@ -485,6 +521,78 @@ def check_selectors_defined(sels) -> None:
                     len(names) > 1 or i != len(steps) - 1):
                 raise ValueError(f"{at}: a list param ({', '.join(names)})"
                                  f" must be the last step, alone")
+
+
+def _check_where_defined(where_, at) -> None:
+    """Raise ValueError for a where that is badly defined: a mapping of
+    dotted path -> a list of values, or {in: [values], default: value}."""
+    if where_ is None:
+        return
+    if not isinstance(where_, dict) or not where_:
+        raise ValueError(f"{at}: where is a mapping of path -> values, "
+                         f"not {where_!r}")
+    for path, ent in where_.items():
+        ok = (isinstance(ent, list) and ent) or (
+            isinstance(ent, dict) and "in" in ent
+            and set(ent) <= {"in", "default"}
+            and isinstance(ent["in"], list) and ent["in"])
+        if not isinstance(path, str) or not path or not ok:
+            raise ValueError(f"{at}: where entry {path!r} is a list of "
+                             f"values or {{in: [values], default: value}},"
+                             f" not {ent!r}")
+
+
+def _norm(v) -> str:
+    """A value as the builds compare one: str(v).strip().lower()."""
+    return str(v).strip().lower()
+
+
+def _selected(where_, item: dict) -> bool:
+    """Whether a selector's where takes this item: every entry's value
+    (a dotted path in the item; missing, its default) is one listed,
+    compared as culvert_headwall_rebar normalises pipe.material."""
+    for path, ent in (where_ or {}).items():
+        allowed, has_default = ent, False
+        if isinstance(ent, dict):
+            allowed, has_default = ent["in"], "default" in ent
+        node, found = item, True
+        for part in path.split("."):
+            if isinstance(node, dict) and part in node:
+                node = node[part]
+            else:
+                found = False
+                break
+        if not found:
+            if not has_default:
+                return False
+            node = ent["default"]
+        if _norm(node) not in {_norm(a) for a in allowed}:
+            return False
+    return True
+
+
+def _into_any(step: dict, level: dict, at: list, label: str):
+    """An into_any step: (the path parts it descends, or None; problems).
+    It takes the first listed location that exists, or with `having`,
+    the first that is a mapping with that key set (as culvert_headwall
+    takes a Type C wing's own barrier row only when it has a shape)."""
+    having = step.get("having")
+    for path in step["into_any"]:
+        node, parts = level, path.split(".")
+        for part in parts:
+            if not isinstance(node, dict) or part not in node:
+                break
+            node = node[part]
+        else:
+            if having is None or (isinstance(node, dict)
+                                  and node.get(having)):
+                return parts, []
+    full = " or ".join(".".join(map(str, [*at, p]))
+                       for p in step["into_any"])
+    what = f"{having} in {full}" if having else full
+    last = step["into_any"][-1].split(".")
+    return None, [Problem(_tables_path([*at, *last]),
+                          f"no {what} ({label})", "tables")]
 
 
 def _group_key(step: dict, value, level: dict):
@@ -600,6 +708,14 @@ def _chain(steps, item: dict, where: str, tables, label: str):
             if key not in level:
                 return [Problem(_tables_path([*at, key]),
                                 f"no {key} in {name} ({label})", "tables")]
+        elif "into_any" in step:
+            parts, out = _into_any(step, level, at, label)
+            if out:
+                return out
+            for part in parts:
+                level = level[part]
+                at.append(part)
+            continue
         elif "group" in step:
             param = step["group"]
             if param not in item:
@@ -625,7 +741,7 @@ def _check_selector(sel: dict, params: dict, tables: dict, label: str):
     check_selectors_defined([sel])
     out = []
     for where, item in _walk(params, sel.get("each", ""), "params"):
-        if isinstance(item, dict):
+        if isinstance(item, dict) and _selected(sel.get("where"), item):
             out += _chain(sel["steps"], item, where, tables, label)
     # a fault in the tables (a key the build cannot read) is met by every
     # item that reaches it: say it once
