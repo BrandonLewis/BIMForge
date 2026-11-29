@@ -157,19 +157,18 @@ tables:
               B_ft: {type: number, exclusiveMinimum: 0}
               T_ft: {type: number, exclusiveMinimum: 0}
               F_ft: {type: number, exclusiveMinimum: 0}
-              # alignment.parse_batter: NONE, 0 or "" (no batter), else
-              # num:den with a nonzero den. Strings only: a numeric batter
-              # is refused because parse_batter reads int 0 but not 0.0
-              # (str(0.0) is "0.0", which it splits on ":" and fails), and
-              # the two are one number once in JSON; no pack or example
-              # uses one. float()'s other forms (inf, nan, 1_0) are
-              # refused: exception 1, a numeric string. 1:1e-400 passes
-              # though its denominator rounds to 0 (the build divides by
-              # zero): a regex cannot see float underflow.
-              # The pattern: NONE | 0 | empty, or num:den with den != 0.
+              # alignment.parse_batter: NONE, "" or any numeric zero (0,
+              # 0.0, "0.00": no batter), else num:den with a nonzero den; a
+              # bare non-zero number it refuses. float()'s other forms (inf,
+              # nan, 1_0) are refused: exception 1, a numeric string.
+              # 1:1e-400 passes though its denominator rounds to 0 (the
+              # build divides by zero): a regex cannot see float underflow.
+              # The pattern: NONE | a zero | empty, or num:den with den != 0.
               batter:
-                type: string
-                pattern: '^\s*(([Nn][Oo][Nn][Ee]|0)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
+                anyOf:
+                  - {type: number, const: 0}
+                  - type: string
+                    pattern: '^\s*(([Nn][Oo][Nn][Ee]|[+-]?(0+\.?0*|\.0+)([eE][+-]?[0-9]+)?)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
                 description: "batter, run:rise (0.5:12) or NONE"
     d90:
       type: object

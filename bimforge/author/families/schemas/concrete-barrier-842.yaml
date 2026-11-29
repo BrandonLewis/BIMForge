@@ -124,7 +124,7 @@ params:
         type: object
         additionalProperties: false
         # build_barrier: an on run, else a path run, else a straight run
-        # ("straight_length_ft is required"); a path with a
+        # ("a run needs straight_length_ft, path or on"); a path with a
         # straight_length_ft is refused ("give either ... not both"); an on
         # run's path or straight_length_ft is never read (exception 2)
         oneOf:

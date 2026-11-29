@@ -307,7 +307,7 @@ _BOX = {"each": "culverts[]", "steps": [
     {"group": "cells", "map": {1: "single", 2: "double"}, "cast": "int"},
     {"round_up": ["span_ft", "height_ft"], "keys": "size"},
     {"into": "covers"},
-    {"round_up": "earth_cover_ft", "keys": "number", "keys_typed": True,
+    {"round_up": "earth_cover_ft", "keys": "number", "keys_unique": True,
      "min": 0}]}
 
 _B3 = {"each": "walls[]", "steps": [
@@ -527,22 +527,27 @@ def test_a_cast_other_than_int_is_refused():
             {"group": "n", "cast": "float"}]}])
 
 
-def test_typed_keys_refuse_a_quoted_key():
+def test_unique_keys_refuse_one_value_tabulated_twice():
     sel = {"each": "", "steps": [
         {"into": "covers"},
-        {"round_up": "c", "keys": "number", "keys_typed": True}]}
-    assert _check(sel, {"c": 5}, {"covers": {10: {}, 20.5: {}}}) == []
-    probs = _check(sel, {"c": 5}, {"covers": {"10": {}, 20: {},
-                                              "20.5": {}}})
+        {"round_up": "c", "keys": "number", "keys_unique": True}]}
+    # a quoted key is a key (BoxCulvertSection._cover_row, #138)
+    assert _check(sel, {"c": 5}, {"covers": {"10": {}, 20.5: {}}}) == []
+    probs = _check(sel, {"c": 5}, {"covers": {10: {}, "10": {}, 20: {}}})
     assert probs == [("params.tables.covers.10",
-                      "covers: key '10' is quoted; the build reads these "
-                      "keys as numbers (quote-free YAML: 10:)"),
-                     ("params.tables.covers.20.5",
-                      "covers: key '20.5' is quoted; the build reads these "
-                      "keys as numbers (quote-free YAML: 20.5:)")]
-    # untyped, a quoted key reads as a number
-    sel["steps"][1].pop("keys_typed")
-    assert _check(sel, {"c": 5}, {"covers": {"10": {}, 20: {}}}) == []
+                      "covers: keys 10 and '10' are one row; the build "
+                      "refuses a value tabulated twice (keep one)")]
+    # without keys_unique, the two read as one value and pass
+    sel["steps"][1].pop("keys_unique")
+    assert _check(sel, {"c": 5}, {"covers": {10: {}, "10": {}}}) == []
+
+
+def test_the_box_build_refuses_what_keys_unique_refuses():
+    from bimforge.author.box_section import BoxCulvertSection
+    assert BoxCulvertSection._cover_row({"10": "r", 20: "s"}, 9.0) == (
+        "10", "r")
+    with pytest.raises(ValueError, match="tabulated twice"):
+        BoxCulvertSection._cover_row({10: "r", "10": "s"}, 9.0)
 
 
 # culvert-wingwall's stiffening-beam lookup: a by_l column (rounded up on
@@ -910,14 +915,37 @@ def test_a_section_may_not_carry_its_own_defs(tmp_path, section):
         ss._read_schema_file(bad)
 
 
-def test_box_covers_keys_are_numbers_in_every_row():
-    row = {"wall_t_ft": 1, "top_slab_ft": 1, "bot_slab_ft": 1, "a": "#5@6",
-           "b": "#5@6", "e": "#4@9", "lb_per_lf": 100}
-    v = ss._validator_class()(ss.tables_schema("box-culvert"))
-    assert not list(v.iter_errors({"single": {"4x4": {"covers": {10: row}}}}))
-    errs = list(v.iter_errors({"single": {"4x4": {"covers": {"10": row}}}}))
-    assert [list(e.absolute_path) for e in errs] == [
-        ["single", "4x4", "covers"]]
+def test_a_quoted_box_cover_key_passes_check_spec_and_builds(tmp_path):
+    """#138: the build takes a cover row under its key as written, so a
+    quoted "10" is a key; 10 beside "10" is one cover twice, refused."""
+    from bimforge.author.families.registry import build_from_spec
+    for f in ("caltrans-box-culvert.spec.yaml",
+              "caltrans-box-culvert.paycodes.yaml",
+              "caltrans-box-culvert-tables.example.yaml"):
+        shutil.copy(EXAMPLES / f, tmp_path)
+    tf = tmp_path / "caltrans-box-culvert-tables.example.yaml"
+    tables = yaml.safe_load(tf.read_text("utf-8"))
+    n = 0
+    for group in ("single", "double"):
+        for size in (tables.get(group) or {}).values():
+            size["covers"] = {str(k): v for k, v in size["covers"].items()}
+            n += len(size["covers"])
+    assert n, "no cover keys to quote"
+    tf.write_text(yaml.safe_dump(tables), "utf-8")
+    assert "'10':" in tf.read_text("utf-8")
+    spec = tmp_path / "caltrans-box-culvert.spec.yaml"
+    assert ss.failing(ss.check_spec(spec)) == []
+    assert build_from_spec(str(spec), check_only=True) == 0
+    # one cover twice in every size: check_spec names it, the build refuses
+    for group in ("single", "double"):
+        for size in (tables.get(group) or {}).values():
+            first = next(iter(size["covers"]))
+            size["covers"][float(first)] = size["covers"][first]
+    tf.write_text(yaml.safe_dump(tables), "utf-8")
+    probs = ss.failing(ss.check_spec(spec))
+    assert probs and "tabulated twice" in probs[0].message, probs
+    with pytest.raises(ValueError, match="tabulated twice"):
+        build_from_spec(str(spec), check_only=True)
 
 
 def _d90_spec(tmp_path, tables_edit):
@@ -1113,6 +1141,16 @@ def test_non_string_keys_never_crash_spec_check_or_the_build(
     assert main(["spec-check", str(path)]) == 1
     out = capsys.readouterr().out
     assert "schema: params.true:" in out and "schema: params.null:" in out
+    # load_spec refuses the bool key itself (#138), before the schema gate:
+    # a clean ValueError, an error: line from est-bim build
+    with pytest.raises(ValueError, match="params.true: key read as"):
+        build_from_spec(str(path), check_only=True)
+    assert main(["build", str(path), "--check-only"]) == 1
+    assert "params.true: key read as" in capsys.readouterr().err
+    # without the bool key the gate runs, and the patterned schema with a
+    # number and a null key beside a string one does not crash it
+    path.write_text(path.read_text("utf-8").replace("  on: 1\n", ""),
+                    "utf-8")
     assert build_from_spec(str(path), check_only=True) == 1
     assert "spec-check: schema: params:" in capsys.readouterr().err
 
@@ -1125,13 +1163,38 @@ def test_non_string_keys_in_the_tables_never_crash(tmp_path, monkeypatch):
             "type": "object", "patternProperties": {"^r": {}},
             "additionalProperties": False}}}
     path = _spec_with(tmp_path, family=name, params={"tables_file": "t.yaml"})
+    # a bool or null key in a tables_file is named at its merged path,
+    # before load_spec (which raises for the bool key, #138) is reached
     (tmp_path / "t.yaml").write_text("a: {r1: 1, 3: 1, on: 1, ~: 1}\n",
                                      "utf-8")
     probs = ss.failing(ss.check_spec(path))
-    paths = {p.path for p in probs}
-    assert {"params.tables.a.true", "params.tables.a.null"} <= paths, probs
-    assert any("3" in p.message and p.path == "params.tables.a"
-               for p in probs), probs
+    assert [(p.layer, p.path) for p in probs] == [
+        ("tables", "params.tables.a.true"),
+        ("tables", "params.tables.a.null")], probs
+    # a number key beside a string one meets the row format, no crash
+    (tmp_path / "t.yaml").write_text("a: {r1: 1, 3: 1}\n", "utf-8")
+    probs = ss.failing(ss.check_spec(path))
+    assert [p.path for p in probs] == ["params.tables.a"], probs
+    assert "3" in probs[0].message
+
+
+def test_a_bool_key_is_the_static_pass_s_not_load_spec_s(tmp_path):
+    """load_spec refuses a bool key under params itself (#138); check_spec
+    reports it from the static pass and never reaches load_spec."""
+    from bimforge.author.families.registry import load_spec
+    path = _demo_with_keys(tmp_path, "  on: 1\n")
+    with pytest.raises(ValueError, match="params.true: key read as"):
+        load_spec(path)
+    assert ss.check_spec(path) == [ss.Problem("params.true",
+                                              ss.BOOL_KEY_MESSAGE)]
+
+
+def test_spec_check_and_load_spec_say_a_bool_key_alike(tmp_path):
+    from bimforge.author.families.registry import load_spec
+    path = _demo_with_keys(tmp_path, "  on: 1\n")
+    with pytest.raises(ValueError) as exc:
+        load_spec(path)
+    assert str(exc.value).endswith(ss.BOOL_KEY_MESSAGE)
 
 
 def test_the_shipped_spec_schema_json_is_current():
@@ -1551,7 +1614,7 @@ def test_a_bool_table_key_does_not_read_as_a_number():
     assert [p for p, _ in _check(sel, {"c": 5}, {"covers": {True: {},
                                                             10: {}}})] == [
         "params.tables.covers.true"]
-    sel["steps"][1]["keys_typed"] = True
+    sel["steps"][1]["keys_unique"] = True
     assert [p for p, _ in _check(sel, {"c": 5}, {"covers": {False: {},
                                                             10: {}}})] == [
         "params.tables.covers.false"]
@@ -1769,3 +1832,21 @@ def _paths_to(node, key):
     elif isinstance(node, list):
         for v in node:
             yield from _paths_to(v, key)
+
+
+@pytest.mark.parametrize("family", ["standard-plan", "culvert-headwall"])
+def test_a_batter_is_what_parse_batter_reads(family):
+    """#138: parse_batter reads any numeric zero (0, 0.0, "0.00") as no
+    batter and refuses a bare non-zero number."""
+    from bimforge.author.alignment import parse_batter
+    row = _shipped_schema(family)["tables"]["properties"]["type_1_case_1"][
+        "properties"]["table"]["additionalProperties"]["properties"]["batter"]
+    v = ss._validator_class()(row)
+    for ok in (0, 0.0, -0.0, "0", "0.0", "0.00", " 0 ", ".0", "0e3", "NONE",
+               "none", "", "0.5:12", "1 : 12"):
+        assert v.is_valid(ok), ok
+        parse_batter(ok)
+    for bad in (1, 0.5, "1", "0.5", "1:0", "x", "1:2:3", True, False):
+        assert not v.is_valid(bad), bad
+        with pytest.raises((ValueError, ZeroDivisionError)):
+            parse_batter(bad)

@@ -98,14 +98,12 @@ tables:
           covers:
             type: object
             minProperties: 1
-            description: "rows by MAXIMUM EARTH COVER, ft (10, 20): number
-              keys, unquoted"
-            # the build floats each key and indexes covers[int(c)] or
-            # covers[c], so a quoted "10" crashes it; python jsonschema
-            # sees the raw YAML key, so every row is held to this, not only
-            # the rows a culvert picks (the selector's keys_typed says it
-            # for a picked row too)
-            propertyNames: {type: number}
+            description: "rows by MAXIMUM EARTH COVER, ft (10, 20, or a
+              quoted \"10\"): one row per cover"
+            # BoxCulvertSection._cover_row floats each key and takes the
+            # row under the key as written, so a quoted "10" is a key; one
+            # it cannot float, or two keys for one cover (10 and "10"), the
+            # selector's step names (keys_unique)
             additionalProperties:
               type: object
               required: [wall_t_ft, top_slab_ft, bot_slab_ft, a, b, e,
@@ -144,4 +142,4 @@ selectors:
       # shown in tables, a special design is required"); min: 0 refuses a
       # negative cover, which the build accepts: exception 2, a cover below
       # the top of the box is physically impossible
-      - {round_up: earth_cover_ft, keys: number, keys_typed: true, min: 0}
+      - {round_up: earth_cover_ft, keys: number, keys_unique: true, min: 0}

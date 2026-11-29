@@ -546,9 +546,10 @@ def _path_key(e) -> list:
     return [(num(x), x if num(x) else 0, str(x)) for x in e.absolute_path]
 
 
-#: what a bool mapping key is: YAML 1.1 reads a bare on/off/yes/no/y/n as one
+#: what a bool mapping key is: YAML 1.1 (PyYAML) reads a bare on/off/yes/no
+#: as one (not y/n); worded as load_spec words it (_refuse_bool_keys)
 BOOL_KEY_MESSAGE = ("key read as true/false by YAML 1.1 (a bare "
-                    "on/off/yes/no/y/n); quote it, e.g. \"on\":")
+                    "on/off/yes/no); quote it, e.g. \"on\":")
 
 
 #: what a null mapping key is: YAML reads a bare ~ or an empty key as one.
@@ -719,7 +720,7 @@ def _covers(kv: tuple, vals: list, grace: float) -> bool:
 #: regions of a by_l column for the first whose h_max covers H)
 STEP_OPTIONS = {"into": (), "into_any": ("having",),
                 "group": ("map", "format", "cast"),
-                "round_up": ("keys", "grace", "min", "keys_typed", "field")}
+                "round_up": ("keys", "grace", "min", "keys_unique", "field")}
 #: a group step's casts: the build's own (BoxCulvertSection: int(cells))
 GROUP_CASTS = {"int": int}
 
@@ -914,27 +915,18 @@ def _level_keys(level, step: dict, at, label):
 
 def _parsed_keys(level, step: dict, at, label):
     """([(key, value tuple, shown)], [Problem]) for a level's keys: a
-    Problem for every key the build would not read, one its parse refuses
-    or (with keys_typed) a quoted key where the build indexes by number.
-    Every such key is reported, a key the lookup never reaches too: the
-    same policy as the row format's (every row, not only those picked)."""
+    Problem for every key the build would not read: one its parse refuses,
+    or (with keys_unique) a key that reads as the same value as an earlier
+    one (10 and "10"), which BoxCulvertSection._cover_row refuses since one
+    row would shadow the other. Every such key is reported, a key the
+    lookup never reaches too: the same policy as the row format's (every
+    row, not only those picked)."""
     keys = step.get("keys", "number")
     name = ".".join(map(str, at)) or "the tables"
     out = []
     entries, bad = _level_keys(level, step, at, label)
+    seen: dict = {}
     for k, v, where in entries:
-        if step.get("keys_typed") and isinstance(v, bool):
-            bad.append(Problem(_tables_path(where),
-                               f"{name}: key {_key_part(v)} reads as a bool "
-                               f"(YAML 1.1's on/off/yes/no); the build reads "
-                               f"these keys as numbers", "tables"))
-            continue
-        if step.get("keys_typed") and isinstance(v, str):
-            bad.append(Problem(_tables_path(where),
-                               f"{name}: key {v!r} is quoted; the build "
-                               f"reads these keys as numbers (quote-free "
-                               f"YAML: {v}:)", "tables"))
-            continue
         try:
             kv = _key_value(v, keys)
         except (TypeError, ValueError):
@@ -942,7 +934,15 @@ def _parsed_keys(level, step: dict, at, label):
                                f"key {v!r} does not read as {keys} "
                                f"({label})", "tables"))
             continue
-        out.append((k, kv if isinstance(kv, tuple) else (kv,), v))
+        kv = kv if isinstance(kv, tuple) else (kv,)
+        if step.get("keys_unique") and kv in seen:
+            bad.append(Problem(_tables_path(where),
+                               f"{name}: keys {seen[kv]!r} and {v!r} are "
+                               f"one row; the build refuses a value "
+                               f"tabulated twice (keep one)", "tables"))
+            continue
+        seen[kv] = v
+        out.append((k, kv, v))
     return out, bad
 
 
@@ -1054,34 +1054,36 @@ def _check_selector(sel: dict, params: dict, tables: dict, label: str):
     return list(dict.fromkeys(out))
 
 
-def _tables_file_problem(path: Path, tf) -> Problem | None:
+def _tables_file_problems(path: Path, tf) -> list[Problem]:
     """A tables_file that does not parse to a mapping, which load_spec
-    would let through as a YAMLError or an AttributeError in its merge."""
+    would let through as a YAMLError or an AttributeError in its merge;
+    or its keys that are no keys (a bool, which load_spec refuses with a
+    ValueError, a null), each a Problem at its merged path."""
     if not isinstance(tf, str):
-        return None
+        return []
     tf_path = path.parent / tf
     if not tf_path.exists():
-        return None             # load_spec says it is not found
+        return []               # load_spec says it is not found
     if tf_path.is_dir():
-        return Problem("params.tables_file", f"{tf}: is a directory, not a "
-                                             f"tables file", "tables")
+        return [Problem("params.tables_file", f"{tf}: is a directory, not a "
+                                              f"tables file", "tables")]
     try:
         data = yaml.safe_load(tf_path.read_text("utf-8"))
     except UnicodeDecodeError as exc:
-        return Problem("params.tables_file", f"{tf}: is not UTF-8 text "
-                                             f"({exc})", "tables")
+        return [Problem("params.tables_file", f"{tf}: is not UTF-8 text "
+                                              f"({exc})", "tables")]
     except OSError as exc:
-        return Problem("params.tables_file", f"{tf}: cannot be read "
-                                             f"({exc})", "tables")
+        return [Problem("params.tables_file", f"{tf}: cannot be read "
+                                              f"({exc})", "tables")]
     except yaml.YAMLError as exc:
-        return Problem("params.tables_file", f"{tf}: does not parse: {exc}",
-                       "tables")
+        return [Problem("params.tables_file", f"{tf}: does not parse: {exc}",
+                        "tables")]
     if data is not None and not isinstance(data, dict):
-        return Problem("params.tables_file", f"{tf}: must be a mapping of "
-                                             f"tables, not a "
-                                             f"{type(data).__name__}",
-                       "tables")
-    return None
+        return [Problem("params.tables_file", f"{tf}: must be a mapping of "
+                                              f"tables, not a "
+                                              f"{type(data).__name__}",
+                        "tables")]
+    return _checkable(data, "params.tables", "tables")[1]
 
 
 def _refs_problems(spec: dict) -> list[Problem]:
@@ -1127,9 +1129,9 @@ def _second_pass(path: Path, doc: dict, family_paths) -> list[Problem]:
     tschema = tables_schema(name, family_paths)
     from bimforge.author.families.registry import load_spec
     raw = doc.get("params") or {}
-    bad = _tables_file_problem(path, raw.get("tables_file"))
+    bad = _tables_file_problems(path, raw.get("tables_file"))
     if bad:
-        return [bad]
+        return bad
     try:
         spec = load_spec(path)
     except yaml.YAMLError as exc:
