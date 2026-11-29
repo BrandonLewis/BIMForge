@@ -70,8 +70,9 @@ def _lines(check: str, fn, *args) -> list[dict]:
         return [_raised(check, exc)]
 
 
-#: the takeoff section's check that a pay item has something to sum
-MEASURED = "takeoff: classified elements carry a quantity to measure"
+#: the takeoff section's check that a pay item has something to sum: the
+#: label takeoff.ids' specification gave it, which callers filter on
+MEASURED = "takeoff.ids: Classified elements carry a quantity to measure"
 
 
 def _pay_classified(element) -> bool:
@@ -90,19 +91,22 @@ def _pay_classified(element) -> bool:
 
 
 def measure_issues(f) -> list[dict]:
-    """A finding per classified element none of whose quantity sets holds
-    a quantity the takeoff can sum (takeoff_ids.SUMMABLE, read through the
-    takeoff's aliases). This was takeoff.ids' first specification; IDS 1.0
+    """A finding per classified element none of whose quantity sets
+    (ifc_takeoff.takeoff_sets) holds a quantity the takeoff can sum
+    (takeoff_ids.SUMMABLE, read through the takeoff's aliases, with a value
+    ifc_takeoff.summable_value takes). This was takeoff.ids' first specification; IDS 1.0
     holds every matching set to a property facet and cannot say "some set
     holds one", and since M.17 an element's standard set and
     BIMForge_BaseQuantities split its quantities between them."""
-    from bimforge.bim.ifc_takeoff import quantity_sets, resolve_measure
+    from bimforge.bim.ifc_takeoff import (resolve_measure, summable_value,
+                                          takeoff_sets)
     from bimforge.bim.takeoff_ids import SUMMABLE
 
     def sums(qto) -> bool:
         # a quantity's fourth attribute is its value (LengthValue, ...)
         present = {q.Name: 0.0 for q in qto.Quantities or ()
-                   if q.is_a("IfcPhysicalSimpleQuantity") and q[3] is not None}
+                   if q.is_a("IfcPhysicalSimpleQuantity")
+                   and summable_value(q[3])}
         return any(resolve_measure(present, n) for n in SUMMABLE)
 
     out = []
@@ -110,8 +114,7 @@ def measure_issues(f) -> list[dict]:
         for el in f.by_type("IfcElement"):
             if not _pay_classified(el):
                 continue
-            if any(sums(q) for q in quantity_sets(el)
-                   if q.Name != "Qto_BodyGeometryValidation"):
+            if any(sums(q) for q in takeoff_sets(el)):
                 continue
             out.append(_finding(MEASURED, (
                 f"{el.is_a()} {el.GlobalId} {el.Name!r}: none of its quantity "

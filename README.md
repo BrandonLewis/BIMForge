@@ -122,8 +122,10 @@ runs every check that ships with bimforge on any IFC and gives one verdict:
 the schema and its where and global rules, buildingSMART's alignment checks,
 the structure checks the build gate makes on a written file (the spatial
 tree and facility parts, quantity formulas, representation types, an
-unhosted cut), and the takeoff contract (`takeoff.ids` and each `--ids`
-document; `takeoff-coverage.ids` is advisory). It prints one line per
+unhosted cut), and the takeoff contract (`takeoff.ids`, each `--ids`
+document, and validate's own check that a classified element carries a
+quantity to measure in some quantity set, which IDS cannot state;
+`takeoff-coverage.ids` is advisory). It prints one line per
 section, the element counts per class, the verdict, and a line naming the
 buildingSMART rule set it did not run (`--json -` prints the JSON result
 instead):

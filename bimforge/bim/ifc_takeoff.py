@@ -340,19 +340,35 @@ def set_rank(name: str | None) -> int:
     Qto_TakeoffBaseQuantities, and Qto_BodyGeometryValidation, a check on
     the body rather than a takeoff (0). Through the overlap release the
     values agree; the order says which set `source` names."""
-    if name in LEGACY_SETS or name == "Qto_BodyGeometryValidation":
+    if name in LEGACY_SETS or name == BODY_SET:
         return 0
     if name != BIMFORGE_SET and (name or "").startswith("Qto_"):
         return 2
     return 1
 
 
+#: the template set every class is offered: a check on the body, no takeoff
+BODY_SET = "Qto_BodyGeometryValidation"
+
+
+def takeoff_sets(element) -> list:
+    """The quantity sets the takeoff reads: quantity_sets but the body
+    check (BODY_SET). validate.measure_issues reads the same ones."""
+    return [q for q in quantity_sets(element) if q.Name != BODY_SET]
+
+
+def summable_value(value) -> bool:
+    """Whether a quantity's value is one the takeoff sums: an int or a
+    float, not a bool and not None."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def quantity_entities(element, sets=None) -> dict:
-    """{quantity name: IfcPhysicalSimpleQuantity} across all Qto sets,
-    later sets winning (the flattening `quantities_of` returns). `sets`, a
-    predicate on a set's name, limits which are read."""
+    """{quantity name: IfcPhysicalSimpleQuantity} across the takeoff's sets
+    (takeoff_sets), later sets winning (the flattening `quantities_of`
+    returns). `sets`, a predicate on a set's name, limits which are read."""
     out = {}
-    for qto in quantity_sets(element):
+    for qto in takeoff_sets(element):
         if sets is not None and not sets(qto.Name):
             continue
         for q in qto.Quantities or []:
@@ -379,9 +395,7 @@ def new_sets_state(model) -> tuple:
     any_new = False
     for el in model.by_type("IfcElement"):
         old, new = set(), set()
-        for qto in quantity_sets(el):
-            if qto.Name == "Qto_BodyGeometryValidation":
-                continue        # a check on the body, no takeoff (set_rank)
+        for qto in takeoff_sets(el):
             names = {q.Name for q in qto.Quantities or ()
                      if q.is_a("IfcPhysicalSimpleQuantity")}
             (old if qto.Name in LEGACY_SETS else new).update(names)
@@ -405,7 +419,7 @@ def quantities_of(element, scales: dict | None = None) -> dict[str, float]:
     flat: dict[str, float] = {}
     for name, q in quantity_entities(element).items():
         v = q[3]                       # the simple quantity's value slot
-        if isinstance(v, bool) or not isinstance(v, (int, float)):
+        if not summable_value(v):
             continue
         if scales is None:
             flat[name] = float(v)
