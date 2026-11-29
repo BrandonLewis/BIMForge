@@ -29,13 +29,15 @@
     values: [90 kip, 140 kip]
     definition: The pile's design capacity class, as the sheet's DESIGN CAPACITY heading prints it.
   notes: >-
-    Design capacity 90 kip and 140 kip: compression 90 kip / 140 kip (service), tension 56 kip (service),
-    per the DESIGN NOTES. "Reinforcement extending into footing shall be hooked as required to provide
-    clearance to top of footing." "Piles shall be extended only in accordance with details shown on the
-    Project Plans." Anchor and load test pile reinforcement: see B2-10.
-  unread: >-
-    Which of the two bar callouts (#6 TOTAL 6, #8 TOTAL 6) belongs to the 16" pile was not confirmed against
-    the drawing; the bars are left out.
+    DESIGN CAPACITY, 90 kip and 140 kip PILE (read off the sheet image): compression 140 kip (Service
+    state), 280 kip (Nominal axial structural resistance); tension 56 kip (Service state), 140 kip (Nominal
+    axial structural resistance). SECTION A-A (read off the sheet image): 1'-4" diameter, #6 TOTAL 6 longitudinal,
+    W6.5 WIRE spiral, 2" CLEAR; spiral pitch @ 2" over the top 3'-0", @ 3" over the next 9'-0" ("* @ 2"
+    at option of Contractor"), then @ 6"; "** Extend at 2" pitch to top of anchor piles and load test
+    piles." 1'-8" dimensioned above the CUTOFF LINE; pile top 3" Min above the bottom of footing. "Reinforcement
+    extending into footing shall be hooked as required to provide clearance to top of footing." "Piles
+    shall be extended only in accordance with details shown on the Project Plans." f'c = 4,000 psi, fy
+    = 60,000 psi. Anchor and load test pile reinforcement: see B2-10.
 - code: b2-3-cidh-concrete-pile-24in
   sheet: B2-3
   name: 24" cast-in-drilled-hole concrete pile
@@ -65,9 +67,12 @@
     values: [With inspection tubes, Without inspection tubes]
     definition: Whether the pile is built with or without inspection tubes.
   notes: >-
-    Design capacity 200 kip: compression 200 kip (service), tension 80 kip (service). Inspection tubes
-    "(2" ID) TOTAL 2". Pile extension only per the Project Plans.
-  unread: Bar callouts for the 24" pile not confirmed against the drawing; left out.
+    Design capacity 200 kip PILE: compression 200 kip (Service state), 400 kip (Nominal axial structural
+    resistance); tension 80 kip (Service state), 200 kip (Nominal axial structural resistance). SECTION
+    B-B (read off the sheet image): 2'-0" diameter, #8 TOTAL 6 longitudinal, #4 spiral @ 6", 3" CLEAR,
+    with or without INSPECTION TUBES "(2" ID) TOTAL 2" ("8 1/2" CLEAR SPACING AT LOCATIONS OF INSPECTION
+    TUBES (Typ)"). 2'-8" dimensioned above the CUTOFF LINE; pile top 3" Min above the bottom of footing.
+    Pile extension only per the Project Plans.
 - code: b2-5-pile-class-90
   sheet: B2-5
   also: [B2-10, B2-11]
@@ -183,13 +188,18 @@
     role: output
     unit: ft
     values: [1-8, 2-8]
-    definition: '"E" dimension (anchor bar embedment) for the tension column.'
+    definition: >-
+      "E" dimension (anchor bar embedment) for the tension column: 1'-8" for 75 kips OR LESS, 2'-8" for
+      GREATER THAN 75 kips.
   notes: >-
     Compression 200 kip, tension 80 kip (service); 400 kip / 200 kip nominal axial structural resistance.
     Steel pipe alternative diameter "shall not exceed 1'-6"". "Maximum cut-off length at the top of the
-    Alternative "X" and Alternative "Y" piles is 10'-0"."
-  unread: >-
-    The "A" bars per tension column on B2-8 were not read cell by cell; AnchorBars is left out.
+    Alternative "X" and Alternative "Y" piles is 10'-0"." "A" BARS by REQUIRED NOMINAL RESISTANCE (TENSION)
+    (read off the sheet image): #6 for 75 kips OR LESS, #8 for GREATER THAN 75 kips; "* See Pile Data
+    Table on the Project Plans for Nominal Resistance (Tension) Requirements." Alternative "W": "A" bars
+    TOTAL 6 (epoxy coated), placed radially; Alternatives "X" and "Y": "A" BARS x 23'-0" TOTAL 5 (alternative
+    pile anchor for prestressed pile: "A" BARS x 20'-0" TOTAL 5 with #10 TOTAL 3 bundled, grouted into
+    a 4" hole). No AnchorBars property is carried; the bar size is recorded here.
 - code: b2-9-load-test-pile-group
   sheet: B2-9
   also: [B2-10, B2-11]
@@ -339,13 +349,12 @@
     role: output
     definition: Maximum tensile test force per pile, as printed (kips).
   notes: >-
-    Maximum tensile test force per pile (B2-10, B2-11): 16" CIDH 210 kips; Class 90 (PP 14 x 0.375) 180
-    kips; Class 140 (PP 14 x 0.438) 280 kips; Class 200 (PP 16 x 0.50) 300 kips; HP 10 x 42 180 kips;
-    HP 10 x 57 245 kips; HP 14 x 89 300 kips. Pile top cut off 4'-0" (five-pile) or 3'-3" / 5'-0" (three-pile)
-    above bottom of footing for testing.
-  unread: >-
-    B2-10 also prints 210/300 kips for the precast alternatives; which alternative each value belongs
-    to was not read off the drawing.
+    Maximum tensile test force per pile, B2-10 table (read off the sheet image): CLASS 90 AND 140 Alt
+    "V","Y" ("D" 7") 210 kips; CLASS 90 AND 140 Alt "X" ("D" 6") 210 kips; CLASS 200 Alt "X","Y" ("D"
+    6 3/4") 300 kips; CIDH ("D" 8") 300 kips. B2-11 (steel): Class 90 (PP 14 x 0.375) 180 kips; Class
+    140 (PP 14 x 0.438) 280 kips; Class 200 (PP 16 x 0.50) 300 kips; HP 10 x 42 180 kips; HP 10 x 57 245
+    kips; HP 14 x 89 300 kips. Pile top cut off 4'-0" (five-pile) or 3'-3" / 5'-0" (three-pile) above
+    bottom of footing for testing.
 - code: b2-9-anchor-pile
   sheet: B2-9
   also: [B2-10, B2-11]
@@ -460,7 +469,10 @@
   - code: SpacingS
     role: output
     unit: in
-    definition: The value in the table's "S" row, as printed.
+    definition: >-
+      SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+      vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+      "@ "S"".
   - code: BarsA
     role: output
     definition: a bars as tabulated (size @ spacing).
@@ -499,10 +511,8 @@
     = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H
     = 10' or more on offset walls, "C" where H = 10' or more on straight walls, "D" where H = 6' or less;
     "Return wall not required unless shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for
-    H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+    H = 24' to 36'. Top of wall (read off the sheet image): the "1'-0"" dimension runs from the top of
+    wall down to FG; Design H runs from the top of footing up to FG, so the stem is Design H + 1'-0" high.
 - code: b3-1a-retaining-wall-type-1-case-1-footing
   sheet: B3-1A
   also: [B3-5]
@@ -622,7 +632,11 @@
   - code: SpacingS
     role: output
     unit: in
-    definition: The value in the table's "S" row, as printed.
+    definition: >-
+      SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+      vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+      "@ "S"". Note 5: toe and heel stirrups are spaced "with alternating transverse reinforcement at
+      2 x "S"".
   - code: BarsA
     role: output
     definition: a bars as tabulated (size @ spacing).
@@ -644,10 +658,10 @@
     phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A"
     where H = 8' or less, "B" where H = 10' or more on offset walls, "C" where H = 10' or more on straight
     walls, "D" where H = 6' or less; "Return wall not required unless shown elsewhere." Footing step 1'-0"
-    for H = 4' to 22', 1'-6" for H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+    for H = 4' to 22', 1'-6" for H = 24' to 36'. Top of wall (read off the sheet image): the "1'-0"" dimension
+    runs from the top of wall down to the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line; Design H runs
+    from the top of footing up to the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line, so the stem is
+    Design H + 1'-0" high.
 - code: b3-1b-retaining-wall-type-1-case-2-footing
   sheet: B3-1B
   also: [B3-5]
@@ -767,7 +781,11 @@
   - code: SpacingS
     role: output
     unit: in
-    definition: The value in the table's "S" row, as printed.
+    definition: >-
+      SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+      vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+      "@ "S"". Note 5: toe and heel stirrups are spaced "with alternating transverse reinforcement at
+      2 x "S"".
   - code: BarsA
     role: output
     definition: a bars as tabulated (size @ spacing).
@@ -788,9 +806,9 @@
     psi, fy 60,000 psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on
     offset walls, "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall
     not required unless shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding). The meaning of the "S" row was not read; SpacingS carries it as printed.
+    Top of wall (read off the sheet image): the "1'-0"" dimension runs from the top of wall down to the
+    "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line; Design H runs from the top of footing up to the "GUTTER
+    Elev OR TOE OF SLOPE INTERSECTION" line, so the stem is Design H + 1'-0" high.
 - code: b3-1c-retaining-wall-type-1-case-3-footing
   sheet: B3-1C
   also: [B3-5]
@@ -917,10 +935,10 @@
     34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000
     psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on offset walls,
     "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall not required unless
-    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'. Top of wall (read
+    off the DESIGN SECTION image): "1'-0" Min" runs from the top of wall down to FG, and "6"" runs from
+    the top of wall down to the top end of the waterstop (the dashed line, "PLACE WATERSTOP AS SHOWN WHEN
+    REQUIRED"); Design H runs from the top of footing up to FG.
 - code: b3-3a-retaining-wall-type-1a-case-1-footing
   sheet: B3-3A
   also: [B3-5]
@@ -1044,10 +1062,11 @@
     phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000
     psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on offset walls,
     "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall not required unless
-    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'. Top of wall (read
+    off the DESIGN SECTION image): "1'-0" Min" runs from the top of wall down to the "GUTTER Elev OR TOE
+    OF SLOPE INTERSECTION" line, and "6"" runs from the top of wall down to the top end of the waterstop
+    (the dashed line, "PLACE WATERSTOP AS SHOWN WHEN REQUIRED"); Design H runs from the top of footing
+    up to the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line.
 - code: b3-3b-retaining-wall-type-1a-case-2-footing
   sheet: B3-3B
   also: [B3-5]
@@ -1166,10 +1185,10 @@
     kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A" where H = 8' or less,
     "B" where H = 10' or more on offset walls, "C" where H = 10' or more on straight walls, "D" where
     H = 6' or less; "Return wall not required unless shown elsewhere." Footing step 1'-0" for H = 4' to
-    22', 1'-6" for H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    22', 1'-6" for H = 24' to 36'. Top of wall (read off the DESIGN SECTION image): "1'-0" Min" runs from
+    the top of wall down to FG, and "6" Min" runs from the top of wall down to the top end of the waterstop
+    (the dashed line, "PLACE WATERSTOP AS SHOWN WHEN REQUIRED"); Design H runs from the top of footing
+    up to FG.
 - code: b3-4a-retaining-wall-type-5-case-1-footing
   sheet: B3-4A
   also: [B3-5]
@@ -1282,10 +1301,11 @@
     phi = 34 deg, 120 pcf; base friction phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000
     psi. B3-5 return walls: Type "A" where H = 8' or less, "B" where H = 10' or more on offset walls,
     "C" where H = 10' or more on straight walls, "D" where H = 6' or less; "Return wall not required unless
-    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    shown elsewhere." Footing step 1'-0" for H = 4' to 22', 1'-6" for H = 24' to 36'. Top of wall (read
+    off the DESIGN SECTION image): "1'-0" Min" runs from the top of wall down to the "GUTTER Elev OR TOE
+    OF SLOPE INTERSECTION" line, and "6" Min" runs from the top of wall down to the top end of the waterstop
+    (the dashed line, "PLACE WATERSTOP AS SHOWN WHEN REQUIRED"); Design H runs from the top of footing
+    up to the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line.
 - code: b3-4b-retaining-wall-type-5-case-2-footing
   sheet: B3-4B
   also: [B3-5]
@@ -1394,10 +1414,11 @@
     phi = 32 deg; seismic kh = 0.2, kv = 0.0; f'c 3,600 psi, fy 60,000 psi. B3-5 return walls: Type "A"
     where H = 8' or less, "B" where H = 10' or more on offset walls, "C" where H = 10' or more on straight
     walls, "D" where H = 6' or less; "Return wall not required unless shown elsewhere." Footing step 1'-0"
-    for H = 4' to 22', 1'-6" for H = 24' to 36'.
-  unread: >-
-    Which two points the top-of-wall projection dimensions ("1'-0"" / "6"") span was not read with confidence
-    (lead's finding).
+    for H = 4' to 22', 1'-6" for H = 24' to 36'. Top of wall (read off the DESIGN SECTION image): "1'-0"
+    Min" runs from the top of wall down to the "GUTTER Elev OR TOE OF SLOPE INTERSECTION" line, and "6"
+    Min" runs from the top of wall down to the top end of the waterstop (the dashed line, "PLACE WATERSTOP
+    AS SHOWN WHEN REQUIRED"); Design H runs from the top of footing up to the "GUTTER Elev OR TOE OF SLOPE
+    INTERSECTION" line.
 - code: b3-4c-retaining-wall-type-5-case-3-footing
   sheet: B3-4C
   also: [B3-5]
@@ -1466,9 +1487,10 @@
   name: Retaining wall Type 6A (Case 1)
   definition: >-
     Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the heel, long toe, per the lead's reading of the footing dimensions), Case 1: level FG; "LIVE
-    LOAD SURCHARGE AT 1'-0" CLEAR OF GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE
-    6A WALL / 5'-0" Min FOR TYPE 6B WALL".
+    at the heel, long toe: on TYPE 6A WALL the 8" dimension runs from the stem's back (retained-side)
+    face to the heel edge, read off the sheet image), Case 1: level FG; "LIVE LOAD SURCHARGE AT 1'-0"
+    CLEAR OF GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE 6A WALL / 5'-0" Min FOR
+    TYPE 6B WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
@@ -1497,10 +1519,10 @@
     is as shown at "6B"." Stem: masonry construction (f'm = 1,500 psi, TMS 402/602-16) or reinforced concrete.
     "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Type 6A table: W, Ser/Str/Ext I
-    B', q and a bars; Type 6B table adds e bars.
-  unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
-    face to the heel edge); the stance in the definition is that reading, not re-checked here.
+    B', q and a bars; Type 6B table adds e bars. Read off the sheet image: masonry stem 7 5/8" with a
+    2" cement mortar cap; reinforced concrete stem alternative 8" with #4 @ 16 horizontal (Note 8); the
+    Design H dimension on the masonry stem is drawn from the stem's base, 1 1/2" below the top of footing,
+    to FG; FINISHED GRADE on the exposed side 1'-0" Min above the top of footing.
 - code: b3-7a-retaining-wall-type-6a-case-1-footing
   sheet: B3-7A
   also: [B3-7C]
@@ -1554,17 +1576,19 @@
     unit: ksf
     definition: qo at the extreme event limit state I.
   notes: >-
-    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
-    key at "W/2 Typ". Only W varies in the table.
+    Read off the sheet image: footing 1'-0" thick; heel 8" from the stem's back face (6A); optional key
+    6" Typ wide by 6" Typ deep, centred W/2 Typ from the heel edge; #5 @ 16 top and bottom, #5 X 2'-0"
+    @ 16. Only W varies in the table.
 - code: b3-7a-retaining-wall-type-6b-case-1
   sheet: B3-7A
   also: [B3-7C]
   name: Retaining wall Type 6B (Case 1)
   definition: >-
     Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the toe, long heel, per the lead's reading of the footing dimensions), Case 1: level FG; "LIVE
-    LOAD SURCHARGE AT 1'-0" CLEAR OF GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE
-    6A WALL / 5'-0" Min FOR TYPE 6B WALL".
+    at the toe, long heel: on TYPE 6B WALL the 8" dimension runs from the toe edge to the stem's front
+    (exposed) face, read off the sheet image), Case 1: level FG; "LIVE LOAD SURCHARGE AT 1'-0" CLEAR OF
+    GUARD RAILING", 240 psf, guard railing set back "4'-0" Min FOR TYPE 6A WALL / 5'-0" Min FOR TYPE 6B
+    WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
@@ -1597,9 +1621,6 @@
     "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Type 6A table: W, Ser/Str/Ext I
     B', q and a bars; Type 6B table adds e bars.
-  unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
-    face to the heel edge); the stance in the definition is that reading, not re-checked here.
 - code: b3-7a-retaining-wall-type-6b-case-1-footing
   sheet: B3-7A
   also: [B3-7C]
@@ -1653,17 +1674,19 @@
     unit: ksf
     definition: qo at the extreme event limit state I.
   notes: >-
-    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
-    key at "W/2 Typ". Only W varies in the table.
+    Read off the sheet image: toe 8" from the stem's front face (6B); #5 @ 16 top and bottom; key drawn.
+    The 6B section prints no footing thickness; Note 1 ("For details not shown at "6B", see "6A"") gives
+    the 6A footing, 1'-0" thick. Only W varies in the table.
 - code: b3-7b-retaining-wall-type-6a-case-2
   sheet: B3-7B
   also: [B3-7C]
   name: Retaining wall Type 6A (Case 2)
   definition: >-
     Short retaining wall Type 6A with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the heel, long toe, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the
-    top of wall up to a guard railing, 240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED
-    SLOPE HEIGHT = 26'-0""; railing "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
+    at the heel, long toe: on TYPE 6A WALL the 8" dimension runs from the stem's back (retained-side)
+    face to the heel edge, read off the sheet image), Case 2: 2:1 slope from the top of wall up to a guard
+    railing, 240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0"";
+    railing "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
@@ -1701,10 +1724,10 @@
     is as shown at "6B"." Stem: masonry construction (f'm = 1,500 psi, TMS 402/602-16) or reinforced concrete.
     "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Tables carry W, bearing rows and
-    a, b, c, d bars (6A) or a to e bars (6B). A variant is drawn with "DESIGN H 4'-8" Max".
-  unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
-    face to the heel edge); the stance in the definition is that reading, not re-checked here.
+    a, b, c, d bars (6A) or a to e bars (6B). A variant is drawn with "DESIGN H 4'-8" Max". Read off the
+    sheet image: masonry stem 7 5/8", thickened to 11 5/8" over a lower "3'-4" Min" (#5 TOTAL 2, b bars);
+    Design H drawn from the stem's base, 1 1/2" below the top of footing, to the TOE OF SLOPE INTERSECTION;
+    FINISHED GRADE 1'-0" Min above the top of footing on the exposed side.
 - code: b3-7b-retaining-wall-type-6a-case-2-footing
   sheet: B3-7B
   also: [B3-7C]
@@ -1758,17 +1781,19 @@
     unit: ksf
     definition: qo at the extreme event limit state I.
   notes: >-
-    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
-    key at "W/2 Typ". Only W varies in the table.
+    Read off the sheet image: footing 1'-3" thick (not 1'-0" as in Case 1); heel 8" from the stem's back
+    face (6A); optional key 1'-0" Typ wide by 8" Typ deep at W/2 Typ; #5 @ 16, #5 X 2'-0" @ 16. Only W
+    varies in the table.
 - code: b3-7b-retaining-wall-type-6b-case-2
   sheet: B3-7B
   also: [B3-7C]
   name: Retaining wall Type 6B (Case 2)
   definition: >-
     Short retaining wall Type 6B with a reinforced masonry or reinforced concrete stem on a footing (stem
-    at the toe, long heel, per the lead's reading of the footing dimensions), Case 2: 2:1 slope from the
-    top of wall up to a guard railing, 240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED
-    SLOPE HEIGHT = 26'-0""; railing "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
+    at the toe, long heel: on TYPE 6B WALL the 8" dimension runs from the toe edge to the stem's front
+    (exposed) face, read off the sheet image), Case 2: 2:1 slope from the top of wall up to a guard railing,
+    240 psf surcharge 1'-0" clear of the railing; "TOTAL MAXIMUM RETAINED SLOPE HEIGHT = 26'-0""; railing
+    "4'-0" Min FOR TYPE 6A WALL / 6'-0" Min FOR TYPE 6B WALL".
   ifc: [IfcWall, IfcWallRETAININGWALL]
   ifc_reason: >-
     IfcWall is a vertical construction; RETAININGWALL is the wall that retains soil (existing family choice).
@@ -1810,9 +1835,6 @@
     "No splices are allowed on a bars." Pervious backfill not required except continuous. B3-7C: expansion
     joint at 96'-0" C-C Max; footing steps at H = 6'-0", 4'-8", 3'-4". Tables carry W, bearing rows and
     a, b, c, d bars (6A) or a to e bars (6B). A variant is drawn with "DESIGN H 4'-8" Max".
-  unread: >-
-    The lead found the 8" toe dimension mirrored between 6A and 6B (6A's 8" runs from the stem's back
-    face to the heel edge); the stance in the definition is that reading, not re-checked here.
 - code: b3-7b-retaining-wall-type-6b-case-2-footing
   sheet: B3-7B
   also: [B3-7C]
@@ -1866,8 +1888,8 @@
     unit: ksf
     definition: qo at the extreme event limit state I.
   notes: >-
-    Footing 1'-0" thick with 7 5/8" stem (8" nominal masonry) per the existing transcription; optional
-    key at "W/2 Typ". Only W varies in the table.
+    Read off the sheet image: footing 1'-3" thick (dimensioned on the 6B reinforced concrete stem section);
+    toe 8" from the stem's front face (6B); #5 @ 16 top and bottom. Only W varies in the table.
 - code: b6-21-joint-seal-type-a
   sheet: B6-21
   name: Joint seal Type A
@@ -2196,9 +2218,8 @@
     normal to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83 ft (10 ft slab)
     (B9-5).
   unread: >-
-    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
-    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
-    the slab's epoxy-coated reinforcement is not stated on the sheet.
+    Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
 - code: b9-2-structure-approach-type-r-30
   sheet: B9-2
   also: [B9-5]
@@ -2225,7 +2246,7 @@
     role: output
     unit: ft
     values: [1-3]
-    definition: Slab thickness.
+    definition: Slab thickness, 1'-3" (read off the sheet image, SECTION A-A).
   - code: Skew
     role: parameter
     unit: deg
@@ -2257,9 +2278,8 @@
     normal to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83 ft (10 ft slab)
     (B9-5).
   unread: >-
-    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
-    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
-    the slab's epoxy-coated reinforcement is not stated on the sheet.
+    Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
 - code: b9-3-structure-approach-type-r-10
   sheet: B9-3
   also: [B9-5]
@@ -2316,9 +2336,8 @@
     2" adjust reinforcement to clear the sawcut for the sealed joint; for MR > 2" reinforcement normal
     to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83 ft (10 ft slab) (B9-5).
   unread: >-
-    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
-    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
-    the slab's epoxy-coated reinforcement is not stated on the sheet.
+    Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
 - code: b9-4-structure-approach-type-eq-10
   sheet: B9-4
   also: [B9-5]
@@ -2343,7 +2362,7 @@
     role: output
     unit: ft
     values: [1-0]
-    definition: Slab thickness.
+    definition: Slab thickness, 1'-0" (read off the sheet image, SECTION A-A).
   - code: Skew
     role: parameter
     unit: deg
@@ -2374,9 +2393,8 @@
     reinforcement normal to BB or EB. Live load HL93 and permit; slab span 24.5 ft (30 ft slab) or 7.83
     ft (10 ft slab) (B9-5).
   unread: >-
-    Thickness for R (30) and EQ (10) was taken from the sheet text (1'-3" / 1'-0") and not checked on
-    the drawing; N (30) 1'-3" and R (10) 1'-0" were read on the drawing. Which bar reinforcing item pays
-    the slab's epoxy-coated reinforcement is not stated on the sheet.
+    Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
+    pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item); not an image question.
 - code: b11-7-chain-link-railing
   sheet: B11-7
   name: Chain link railing
@@ -2522,13 +2540,19 @@
   - code: BarrierHeight
     role: output
     unit: ft
-    definition: Height of the barrier above bridge deck or FG.
+    definition: >-
+      Height of the barrier above bridge deck or FG. SECTION A-A (read off the sheet image) prints no
+      single overall height: top of parapet 2'-8" above the top of curb at the sidewalk edge, then a small
+      "Var" step, then the curb face 8" above the BRIDGE DECK OR FG; the parapet is "1'-2"" over "Var
+      SEE NOTE 2" ("Dimensions will vary with cross slope and if applicable, overlay thickness").
   notes: >-
     "This barrier is to be used only for posted speeds of 45 MPH or less. For speeds greater than 45 MPH,
     pedestrians must be protected by a separation traffic barrier." "A minimum of two - 4" round openings
     for future utilities and a maximum six - 4" round openings for a 6'-2" sidewalk." "Walls must be backfilled
     before curb and parapet is placed."
-  unread: Barrier height was not read off the drawing.
+  unread: >-
+    The overall barrier height above deck is not printed as one value (it varies with cross slope and
+    overlay, Note 2); no value recorded.
 - code: b11-79-concrete-barrier-type-836
   sheet: B11-79
   also: [B11-80, B11-80A]
@@ -2651,15 +2675,16 @@
     role: output
     unit: ft
     values: [3-6]
-    definition: Height of the barrier above bridge deck or FG.
+    definition: >-
+      Height of the barrier above FG on the wall. Read off B11-82 (RSP): SECTION A-A, drawn on a wingwall
+      with WALL Reinf, prints 3'-6" from top of barrier to FG; the TYPE 842A section adds no other height,
+      and "Type 842A and Type 842B are similar to Type 842 except as noted."
   notes: >-
     "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
     and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
     end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
     between scuppers is 10'-0"." "Walls shall be backfilled before barrier is placed." The A and B variants
     are their own pay items, so each is its own class.
-  unread: >-
-    Height for Type 842A assumed equal to Type 842 (Section A-A shows 3'-6"); not checked per variant.
 - code: b11-81-concrete-barrier-type-842b
   sheet: B11-81
   also: [B11-82, B11-82A]
@@ -2680,15 +2705,17 @@
     role: output
     unit: ft
     values: [3-6]
-    definition: Height of the barrier above bridge deck or FG.
+    definition: >-
+      Height of the barrier above FG. The TYPE 842B section on B11-82 (RSP) prints no height (it dimensions
+      the trench footing: 1'-11" wide, 2'-6" Min deep, 3'-0" Min to a 2:1 or flatter slope); "Type 842A
+      and Type 842B are similar to Type 842 except as noted", so 3'-6" as Type 842 (read off the sheet
+      image).
   notes: >-
     "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
     and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
     end." "Minimum clear spacing between scupper and deck or wall joint is 7'-0". Minimum clear spacing
     between scuppers is 10'-0"." "Minimum length of Concrete Barrier Type 842B is 40'-0"." The A and B
     variants are their own pay items, so each is its own class.
-  unread: >-
-    Height for Type 842B assumed equal to Type 842 (Section A-A shows 3'-6"); not checked per variant.
 - code: b11-83-concrete-barrier-type-85
   sheet: B11-83
   also: [B11-83A, B11-84, B11-85, B11-86, B11-87]
@@ -2714,13 +2741,17 @@
   - code: BarrierHeight
     role: output
     unit: ft
-    definition: Height of the barrier above bridge deck or FG.
+    values: [3-0]
+    definition: >-
+      Height of the concrete barrier above bridge deck or FG, read off the TYPICAL SECTION image: 1'-0"
+      upper beam + 1'-0" + 1'-0"* = 3'-0" ("* Dimension must be 1'-0" above top of Bridge Deck or FG (including
+      overlay). Increase lower beam (curb) height by 2" Max to match overlay depth."); the tubular bicycle
+      railing sits above it.
   notes: >-
     "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
     and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
     end." Scupper and pull box only at mid-points between concrete posts. Concrete barrier Type 85 and
     the tubular bicycle railing each have their own length of payment.
-  unread: Barrier height was not read off the drawing.
 - code: b11-83-concrete-barrier-type-85a
   sheet: B11-83
   also: [B11-83A, B11-84, B11-85, B11-86, B11-87]
@@ -2746,13 +2777,15 @@
   - code: BarrierHeight
     role: output
     unit: ft
-    definition: Height of the barrier above bridge deck or FG.
+    values: [3-0]
+    definition: >-
+      Height of the concrete barrier above FG on the wall: the TYPE 85A section on B11-83A prints 3'-0"
+      from top of barrier to FG (read off the sheet image); FG 6" Min above the wall joint.
   notes: >-
     "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
     and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
     end." Scupper and pull box only at mid-points between concrete posts. Concrete barrier Type 85 and
     the tubular bicycle railing each have their own length of payment.
-  unread: Barrier height was not read off the drawing.
 - code: b11-83-concrete-barrier-type-85b
   sheet: B11-83
   also: [B11-83A, B11-84, B11-85, B11-86, B11-87]
@@ -2778,13 +2811,16 @@
   - code: BarrierHeight
     role: output
     unit: ft
-    definition: Height of the barrier above bridge deck or FG.
+    values: [3-0]
+    definition: >-
+      Height of the concrete barrier above FG. The TYPE 85B section on B11-83A prints no height (trench
+      footing 2'-6" Min deep, 3'-0" Min to a 2:1 or flatter slope); B11-83A Note 2, "For details not shown,
+      see Standard Plans B11-83 and B11-84", gives the TYPICAL SECTION's 3'-0" (read off the sheet image).
   notes: >-
     "If departure end block is within the Clear Recovery Zone (CRZ, 30 feet for expressways and freeways
     and 20 feet for conventional highways) of opposing traffic, then use the approach end block at departure
     end." Scupper and pull box only at mid-points between concrete posts. "40'-0" minimum length for Type
     85B." Concrete barrier Type 85 and the tubular bicycle railing each have their own length of payment.
-  unread: Barrier height was not read off the drawing.
 - code: b11-83-tubular-bicycle-railing
   sheet: B11-83
   also: [B11-85]
@@ -2991,7 +3027,10 @@
     role: output
     unit: ft
     values: [3-6]
-    definition: Top of rail above top of deck or finish grade, as for the non-sidewalk rail.
+    definition: >-
+      Top of the pedestrian hand railing (HSS3x2x3/16) above the TOP OF SIDEWALK, 3'-6" (6" + 10" + 10"
+      + 10" + 6"), read off the B11-205 TYPICAL SECTION image. Measured from the sidewalk, not from the
+      deck as on ST-75.
   - code: PostSpacing
     role: output
     unit: ft
@@ -3002,8 +3041,6 @@
     utilities in the sidewalk. Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete
     curb; equal post spacing on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details
     on B11-220, B11-221, B11-222.
-  unread: >-
-    Rail height for the SW rails assumed equal to the base rail (3'-6" / 4'-0"); not read on the SW sheet.
 - code: b11-215-california-bridge-rail-st-76sw
   sheet: B11-215
   also: [B11-216, B11-217, B11-220, B11-221, B11-222]
@@ -3024,7 +3061,10 @@
     role: output
     unit: ft
     values: [4-0]
-    definition: Top of rail above top of deck or finish grade, as for the non-sidewalk rail.
+    definition: >-
+      Top of the pedestrian hand railing (HSS3x2x3/16) above the TOP OF SIDEWALK, 4'-0" (1'-0" + 10" +
+      10" + 10" + 6"), read off the B11-215 TYPICAL SECTION image. Measured from the sidewalk, not from
+      the deck as on ST-76.
   - code: PostSpacing
     role: output
     unit: ft
@@ -3035,8 +3075,6 @@
     utilities in the sidewalk. Posts HSS8x4 on base plates with 1 1/4" headed anchor bolts in a concrete
     curb; equal post spacing on bridge deck, 10'-0" Max. Post and rail, rail splice and parapet shoe details
     on B11-220, B11-221, B11-222.
-  unread: >-
-    Rail height for the SW rails assumed equal to the base rail (3'-6" / 4'-0"); not read on the SW sheet.
 - code: b14-1-structural-steel-plate-vehicular-undercrossing
   sheet: B14-1
   name: Structural steel plate vehicular undercrossing
@@ -3055,11 +3093,18 @@
   - code: Span
     role: parameter
     unit: ft
-    definition: Span of the structural steel plate undercrossing, from the LAYOUT DATA table.
+    values: [12-2, 12-11, 13-2, 13-10, 14-1, 14-6, 14-10, 15-6, 15-9, 16-4, 16-5, 16-9, 17-3, 18-4, 19-2,
+      19-6, 20-4]
+    definition: >-
+      Span of the structural steel plate undercrossing, the row of the LAYOUT DATA / MAXIMUM HEIGHT OF
+      FILL table (read off the sheet image).
   - code: Rise
     role: output
     unit: ft
-    definition: Rise of the undercrossing, from the LAYOUT DATA table.
+    values: [11-0, 11-3, 11-11, 12-3, 12-10, 13-6, 14-0, 14-4, 15-1, 15-5, 16-1, 16-3, 17-0, 16-11, 17-2,
+      17-7, 17-10]
+    definition: >-
+      Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).
   - code: PlateThickness
     role: parameter
     unit: in
@@ -3072,7 +3117,8 @@
   - code: SoilPressure
     role: output
     unit: ksf
-    definition: Strength I soil pressure, Table A.
+    values: ['6.0', '10.0', '12.0', '17.0', '20.0', '22.0', '4.9', '8.1', '9.7', '13.7', '16.2', '17.8']
+    definition: Strength I soil pressure, Table A, by gage and span band (read off the sheet image).
   - code: EndTreatment
     role: parameter
     values: [ALTERNATIVE 1, ALTERNATIVE 2]
@@ -3082,10 +3128,27 @@
     be brought up uniformly on both sides of the structure." Minimum cover for construction loading: D88;
     strutting: D88A. "Skew-bevels not permitted with Alternative 1." "Maximum skew is 35 deg." "Thickness
     "B" two thicknesses greater than thickness "A" except for 0.249" and 0.280" thicknesses." Soil 140
-    pcf; steel plate f = 33 ksi.
+    pcf; steel plate f = 33 ksi. MAXIMUM HEIGHT OF FILL (ft) and LAYOUT DATA (RT RS RC RB), read off the
+    sheet image, as span/rise: fill for gage 12 (0.110") and 10 (0.140") at SOIL PRESSURE 6.0 ksf, then
+    gage 12, 10, 8, 5, 3, 1 (0.110" to 0.280") "FOR SOIL PRESSURES SEE TABLE A" | RT RS RC RB. 12-2/11-0:
+    14.0 14.0 14.0 25.0 31.0 44.0 53.0 58.0 | 5-8 7-9 3-2 11-2; 12-11/11-3: 13.0 13.0 13.0 24.0 29.0 42.0
+    49.0 55.0 | 6-1 7-11 3-2 12-0; 13-2/11-11: 13.0 13.0 13.0 23.0 28.0 41.0 48.0 54.0 | 6-1 8-7 3-2 13-3;
+    13-10/12-3: 12.0 12.0 12.0 22.0 27.0 39.0 46.0 51.0 | 6-5 9-0 3-2 13-8; 14-1/12-10: 12.0 12.0 12.0
+    21.0 26.0 38.0 45.0 50.0 | 6-5 9-7 3-2 15-2; 14-6/13-6: 11.0 11.0 11.0 20.0 25.0 37.0 44.0 48.0 |
+    6-6 10-11 3-2 14-6; 14-10/14-0: 11.0 11.0 11.0 20.0 24.0 36.0 42.0 47.0 | 6-7 11-4 3-2 16-0; 15-6/14-4:
+    10.0 10.0 10.0 19.0 23.0 34.0 40.0 45.0 | 7-0 11-6 3-2 16-9; 15-9/15-1: 10.0 10.0 10.0 18.0 22.0 33.0
+    40.0 44.0 | 6-11 12-6 3-2 17-8; 16-4/15-5: 9.0 9.0 9.0 18.0 22.0 32.0 38.0 42.0 | 7-2 13-1 3-2 17-11;
+    16-5/16-1: 8.0 8.0 8.0 17.0 21.0 31.0 37.0 41.0 | 7-4 13-2 3-2 22-7; 16-9/16-3: 8.0 8.0 9.0 17.0 20.0
+    30.0 36.0 40.0 | 7-5 13-11 3-2 20-7; 17-3/17-0: 11.0 11.0 8.0 16.0 20.0 29.0 36.0 39.0 | 7-6 14-6
+    3-11 17-11; 18-4/16-11: 10.0 10.0 6.0 15.0 19.0 28.0 33.0 37.0 | 8-3 13-1 3-11 20-9; 19-2/17-2: *
+    9.0 * 14.0 18.0 26.0 32.0 35.0 | 8-9 13-0 3-11 22-0; 19-6/17-7: * 9.0 * 14.0 17.0 25.0 31.0 34.0 |
+    8-11 13-2 3-11 24-9; 20-4/17-10: * 9.0 * 13.0 16.0 24.0 29.0 32.0 | 9-5 13-0 3-11 26-2. "* - Strutting
+    required. See Note 1." Table A, STRENGTH I SOIL PRESSURE (ksf) for gage 12, 10, 8, 5, 3, 1: spans
+    12'-2" TO 16'-9" 6.0, 10.0, 12.0, 17.0, 20.0, 22.0; spans 17'-3" TO 20'-4" 4.9, 8.1, 9.7, 13.7, 16.2,
+    17.8.
   unread: >-
-    items.txt has no pay item for a structural steel plate vehicular undercrossing; pay_items left empty.
-    The LAYOUT DATA and MAXIMUM HEIGHT OF FILL tables were not read cell by cell.
+    items.txt has no pay item for a structural steel plate vehicular undercrossing; pay_items left empty
+    (not an image question).
 - code: b14-3-communication-and-sprinkler-control-conduit
   sheet: B14-3
   name: Communication and sprinkler control conduit (bridge)
@@ -3109,7 +3172,10 @@
   - code: SupportSpacing
     role: output
     unit: ft
-    definition: Spacing of conduit cradles, hangers or straps (Table A).
+    values: [10-0]
+    definition: >-
+      Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
+      image); box girder cradles "@ 10'-0" CENTERS".
   - code: InstallationType
     role: parameter
     values: [CONDUIT IN BRIDGE RAILING, CONDUIT IN OVERHANG, BOX GIRDER, OTHER THAN BOX GIRDER]
@@ -3118,10 +3184,12 @@
     "The maximum conduit sizes shown are for a straight run across the bridge without pull boxes." "In
     a bridge railing with lighting standards or pull boxes, reduce size of affected conduits as needed."
     Expansion fittings provide "a minimum movement or 1 1/2" (T + 1/2")". "Cradles to be precast concrete."
-    Supports 2'-0" maximum each side of expansion assemblies.
+    Supports 2'-0" maximum each side of expansion assemblies. TABLE A (read off the sheet image), CONDUIT
+    2 1/2" OR LESS / 3" / 3 1/2": ROD 3/8" / 1/2" / 5/8" dia; STRAP 0.090" x 1" / 0.090" x 1" / 0.105"
+    x 1 1/2"; SUPPORT SPACING 10'-0" / 10'-0" / 10'-0".
   unread: >-
     No item in items.txt names communication or sprinkler control conduit on a bridge; pay_items left
-    empty. Table A (support spacing by conduit size) was not read.
+    empty (not an image question).
 - code: b14-4-water-supply-line-bridge
   sheet: B14-4
   also: [B14-5]
@@ -3163,7 +3231,7 @@
     the edge of shoulder". "These details are not designed for seismic and wind loads."
   unread: >-
     The sheet allows any size below 4"; items.txt has bridge supply line items only for 2", 2 1/2" and
-    3" (and 4" and up, outside the sheet).
+    3" (and 4" and up, outside the sheet). An item-list question, not settled by the image.
 - code: b15-1-sound-wall-masonry-block-on-footing
   sheet: B15-1
   also: [B15-2, B15-9]
@@ -3253,12 +3321,11 @@
     role: output
     unit: ft
     values: [1-0]
-    definition: 'F: footing thickness.'
+    definition: >-
+      F: footing thickness, 1'-0" in both Case 1 and Case 2 (read off the SPREAD FOOTING SECTION image).
   notes: >-
     "Ultimate spread footing factored bearing pressure demand, = 1.25 ksf, B' = W/3 Where B' is the effective
     footing width (ft)." Footing steps per B15-2.
-  unread: >-
-    FootingThickness 1'-0" is read from the sheet text near the footing section; not checked on the drawing.
 - code: b15-1-sound-wall-trench-footing
   sheet: B15-1
   also: [B15-2]
@@ -3350,7 +3417,8 @@
   name: Sound wall pile cap
   definition: >-
     The reinforced concrete pile cap under a masonry block sound wall, tied to the CIDH piles with pile
-    reinforcement extensions.
+    reinforcement extensions; 1'-9" deep ("1'-9" PILE CAP") by 1'-6" wide (9" each side of the pile centreline),
+    read off the PILE CAP SECTION image.
   ifc: [IfcFooting, IfcFootingPILE_CAP]
   ifc_reason: >-
     IfcFooting carries the wall to the piles; PILE_CAP is the footing that caps a row of piles.
@@ -3370,10 +3438,11 @@
     definition: >-
       "H": sound wall height the sheet's tables are entered with; intermediate heights take the next higher
       H.
-  notes: Pile cap step details on B15-5 (1 course Min, 6 course Max).
-  unread: >-
-    Pile cap width and depth (1'-6" Min / 1'-9" / 2'-0" figures on B15-3 and B15-5) were not tied to a
-    dimension with confidence.
+  notes: >-
+    Read off the sheet image: top of pile cap 6" Min below the ground line; #5 TOTAL 9 longitudinal, #4
+    stirrups and #4 alternate-tail bars, 2" Clr Typ; "PILE Reinf EXTENSION INTO PILE CAP, Typ" 1'-2" Min;
+    end pile 1'-6" Min to 5'-0" Max from the expansion joint, then "S" PILE SPACING. B15-5 PILE CAP STEP
+    DETAIL: steps of 1 course Min, 6 course Max, #4 @ 12 Max vertically at each face.
 - code: b15-3-sound-wall-cidh-pile
   sheet: B15-3
   also: [B15-5]
@@ -3608,7 +3677,9 @@
     One class with a Variant parameter: the sheet draws 836S and 836SV together and items.txt has no separate
     item for either. "Slope ground at traffic side of barrier to drain. Maximum slope +/-10%." "Barrier
     shall not be used to retain earth" (Case 1).
-  unread: items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
+  unread: >-
+    items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty (not an image
+    question).
 - code: b15-10-sound-wall-access-gate-on-footing-or-pile-cap
   sheet: B15-10
   also: [B15-11, B15-14]
@@ -3728,7 +3799,8 @@
     "4'-0" Max" from the end pile; "PILE SPACING "S" FOR SPANNING UTILITIES" from the pile data tables.
   unread: >-
     Whether the footing is paid as STRUCTURAL CONCRETE, SOUND WALL (510061) or with the barrier is not
-    stated on the sheet; 510061 is listed as the sound wall concrete item.
+    stated on the sheet (its only LENGTH FOR PAYMENT is the pile's); 510061 is listed as the sound wall
+    concrete item.
 - code: b15-15-concrete-barrier-type-836s-sv
   sheet: B15-15
   name: Concrete barrier Type 836S/SV (spanning utilities)
@@ -3754,4 +3826,6 @@
     values: [1-0, 2-0, 3-0, 4-0]
     definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
   notes: One class with a Variant parameter, as on B15-6.
-  unread: items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty.
+  unread: >-
+    items.txt has no item for Concrete Barrier Type 836S or 836SV; pay_items left empty (not an image
+    question).

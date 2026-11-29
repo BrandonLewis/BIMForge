@@ -82,10 +82,11 @@
   notes: >-
     Longitudinal joint at the HMA shoulder: "NO TIE BARS"; the transverse joint across the widened part
     beside an HMA shoulder carries "NO DOWEL BARS". "For limits of rumble strips, see Projects Plans."
-    Transverse joint spacing as P1 (10' to 14').
-  unread: >-
-    The widening dimensions (2'-0", 1'-0", 4", 6" are printed in Details A and B) could not be tied to
-    the widened slab width and the rumble strip offsets from the text; not recorded.
+    Transverse joint spacing as P1 (10' to 14'). Read off the sheet image: on the right (outside) shoulder
+    side, Detail A, the JPCP lane extends 2'-0" beyond the ETW and the rumble strip is in the widened
+    slab, ending 6" short of the longitudinal joint with the shoulder; on the left (inside) shoulder side,
+    Detail B, the JPCP lane extends 1'-0" beyond the ETW and the rumble strip is in the shoulder, starting
+    4" beyond the joint.
 - code: p3a-jointed-plain-concrete-pavement-lane-and-shoulder-addition
   sheet: P3A
   also: [P10, P12, P15, P17, P18, P20, P30]
@@ -212,10 +213,13 @@
     definition: Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C".
   notes: >-
     Issued by RSP P3C dated April 20, 2026, which "SUPPLEMENTS THE STANDARD PLANS BOOK DATED 2025". Transverse
-    joints "WITH DOWEL BARS, SEE STANDARD PLAN P10". Dowel bars also shown at "Typ 1'-0" C-C".
-  unread: >-
-    Which existing-pavement case (existing JPCP vs existing nondowel JPCP) takes the isolation joint and
-    which takes tie bars is not clear from the text order.
+    joints "WITH DOWEL BARS, SEE STANDARD PLAN P10". Dowel bars also shown at "Typ 1'-0" C-C". Read off
+    the sheet image: the two cases pair as drawn. "MEDIAN ADDITION TO LANE WITH SKEW JOINTS" is against
+    "Exist NONDOWEL JPCP" (existing transverse joints skewed 6:1), joined by a "LONGITUDINAL ISOLATION
+    Jt, NO TIE BARS" (P18), Section A-A. "MEDIAN ADDITION TO LANE WITH STRAIGHT JOINTS" is against "Exist
+    JPCP", joined by a "LONGITUDINAL Jt WITH TIE BARS" (P15) at 2'-4" C-C, the end tie bars 1'-3" Typ
+    each side of a transverse joint, Section B-B. The new median's transverse joints line up with the
+    existing joints, dowel bars 1'-0" C-C and 6" Typ from the slab edge.
 - code: p4-continuously-reinforced-concrete-pavement
   sheet: P4
   also: [P10, P12, P13, P14, P15, P16, P17, P18, P20, P30]
@@ -241,7 +245,9 @@
   - code: LongitudinalBarSize
     role: output
     values: ['#6', '#7']
-    definition: Table No. 1 bar size (#6 for D = 0.75' to 1.00',
+    definition: >-
+      Table No. 1 bar size (#6 for D = 0.75' to 1.00', #7 for D = 1.05' and 1.10'; read off the sheet
+      image).
   - code: LongitudinalBarFirstSpacing
     role: output
     unit: in
@@ -413,21 +419,32 @@
   - code: ReservoirWidth
     role: output
     unit: in
+    values: [1/4", 3/8", 1/2", 5/8", 3/4", 7/8", 1", 1 1/8"]
     definition: >-
-      Reservoir width W, by sealant or nominal seal width (and, for preformed seals, by construction season).
+      Reservoir width W +/-1/16", the row key of both tables (read off the sheet image). Minimum reservoir
+      width by construction season (table beside the preformed seal table): winter 1/4", spring, summer
+      and fall 3/8"; "Minimum reservoir width for replace joint seal = existing joint width + 1/8"."
   - code: ReservoirDepth
     role: output
     unit: in
-    definition: Reservoir depth D, by joint seal.
+    definition: >-
+      Reservoir depth D +/-1/4" by reservoir width W (read off the sheet image). LIQUID JOINT SEALANT
+      DIMENSIONS, W: backer rod nominal Dia; asphalt rubber D, backer rod b; silicone D, backer rod b,
+      recess r: 1/4": 3/8"; 1 3/4", 7/8"; 1 3/8", 1/2", 1/4". 3/8": 1/2"; 1 7/8", 7/8"; 1 1/2", 1/2",
+      1/4". 1/2": 3/4"; 2", 7/8"; 1 3/4", 9/16", 5/16". 5/8": 7/8"; 2 1/4", 1"; 2", 5/8", 5/16". 3/4":
+      1"; 2 3/4", 1 1/8"; 2 1/4", 3/4", 3/8". 7/8": 1 1/4"; 3", 1 1/4"; 2 1/2", 13/16", 3/8". 1": 1 1/2";
+      3 1/4", 1 3/8"; 2 5/8", 7/8", 3/8". 1 1/8": 1 1/2"; 3 1/2", 1 1/2"; 2 13/16", 1", 1/2". PREFORMED
+      COMPRESSION JOINT SEAL DIMENSIONS, W: nominal seal width s; D: 1/4": 7/16"; 1 1/4". 3/8": 11/16";
+      1 7/16". 1/2": 13/16"; 1 11/16". 5/8": 1"; 1 7/8". 3/4": 1 1/4"; 2 1/8". 7/8": 1 5/8"; 2 5/8". 1":
+      1 5/8"; 2 5/8". 1 1/8": 2"; 2 7/8". Tolerances: b and r +/-1/16". The 7/8" and 1" preformed rows
+      both print s = 1 5/8" and D = 2 5/8". "Larger diameter backer rods may be substituted according
+      to manufacturer recommendations if reservoir depth is increased equivalently."
   notes: >-
     Paid on its own (section 41-5: "Pavement joints include isolation joints"), so a class; it serves
     every concrete pavement type (P1 to P5B), hence no single part_of. "Details do not apply to isolation
     joints and longitudinal construction joints." "Depths are measured from the final concrete pavement
     surface elevation after any grinding." "Asphalt rubber sealant recess depth "r" varies from 1/4" to
-    3/8"."
-  unread: >-
-    The reservoir and seal dimension tables print fractions the text extraction renders as "?"; their
-    values are not recorded. The inventory classes P20 as a detail, so the class cites a detail sheet.
+    3/8"." The inventory classes P20 as a detail, so the class cites a detail sheet.
 - code: p31a-crcp-terminal-joint
   sheet: P31A
   also: [P10, P32]
@@ -498,13 +515,15 @@
   - code: SupportSlabWidth
     role: output
     unit: in
-    definition: Support slab width, 14" + 15" between the 3" ends as dimensioned.
+    values: ['29']
+    definition: >-
+      Support slab width: the 14" and 15" dimensions chain across the full "SUPPORT SLAB" width (14" from
+      the CRCP end to the middle bar, 15" beyond), so 29" overall; no total is printed. The 3" at each
+      end is the cover to the outer of the three #5 bars at equal space (read off the sheet image).
   notes: >-
     Bar A: #5 at 12" C-C, 5" + 23" legs with a D leg; bar B: #5 at 12" C-C, 12" + 12" legs at 45 deg with
     a D+3" rise. "PERMISSIBLE CONSTRUCTION JOINT AND UPPER LIMIT OF SUPPORT SLAB" shown. The support slab
     is not paid on its own, so it is not a class.
-  unread: >-
-    The overall support slab width is printed as parts (3", 14", 15", 3"); no total is printed.
 - code: p31a-crcp-terminal-joint-type-c
   sheet: P31A
   name: CRCP terminal joint Type C (for HMA pavement)
@@ -958,7 +977,10 @@
   notes: >-
     "Cross drain interceptors are for use with treated permeable bases." "The cross drain interceptor
     trench shall slope to drain." "See project plans for location and skew of cross drains." 68-4.01:
-    "Edge drains include cross drain interceptors", so they are paid as edge drain.
-  unread: >-
-    The trench width and depth for each location (2'-0", 1'-0", 6" Min are printed) are not tied to a
-    location by the text.
+    "Edge drains include cross drain interceptors", so they are paid as edge drain. Read off the sheet
+    image: the terminal interceptor, the interceptor at end anchor and the interceptor at structure approach
+    are a rectangular trench 2'-0" wide and 6" deep below the bottom of the TPB at the end of the TPB,
+    filled with TPM and lined with filter fabric that laps 6" under the TPB, with the 3" slotted plastic
+    pipe edge drain in the bottom; the pavement over the trench runs 6" Min beyond it. The intermediate
+    interceptor (at 500'-0"+/- where profile grade > 4%) is a V trench 1'-0" wide and 6" deep with 45
+    degree sides under the TPB, lined with filter fabric lapped 6", and the section shows no pipe in it.

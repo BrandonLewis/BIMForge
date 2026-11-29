@@ -22,8 +22,7 @@ AnchorBars:
 AnchorBoltSize:
   name: Anchor bolt size
   datatype: String
-  definition: >-
-    Anchor bolt size and number as printed (Galv, 18" long Min, with a 4"-90° bend, 4 required).
+  definition: Anchor bolt size and number as printed (read off the sheet image).
 AnchorPileSpacingA:
   name: Anchor pile spacing a
   datatype: Real
@@ -38,7 +37,9 @@ AnchorSpacing:
   name: Anchor spacing
   datatype: Real
   units: [ft]
-  definition: '"L Min", anchor assembly spacing by diameter.'
+  definition: >-
+    Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the "Min L" tables
+    on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not tabulated.
 ApproachSpeed:
   name: Approach speed
   datatype: String
@@ -216,7 +217,8 @@ BoxExpanded:
   name: Box expanded
   datatype: String
   definition: >-
-    Standard box or expanded box (L1 or L2 greater than 2'-10"; then Table 1 governs wall thickness).
+    Standard box or expanded box (L1 or L2 greater than 2'-10"). For the expanded box D72B Table 1 gives
+    T = 12" for "L1 OR L2 > 2'-10"" (read off the sheet image), with reinforcement from Table C on D72G.
 BoxHeight:
   name: Box height
   datatype: Real
@@ -241,9 +243,12 @@ CabinetModel:
   definition: Controller cabinet model the foundation is built for.
 CableDiameter:
   name: Cable diameter
-  datatype: Real
+  datatype: String
   units: [in]
-  definition: Cable diameter, by downdrain diameter.
+  definition: >-
+    Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: "3/4" dia cable shown, 1/2"
+    dia cable is allowable for pipe downdrain diameters of 8" to 15". Use 1 1/2" dimension for 3/4" cable
+    and 1 1/4" dimension for 1/2" cable." Cable is "6 x 19 - IWRC (GALVANIZED)".
 CellCount:
   name: Cell count
   datatype: String
@@ -263,8 +268,10 @@ ChannelWidth:
   datatype: Real
   units: [ft]
   definition: >-
-    Channel width, "Var, 1'-4" TO 6'-7" Max"; "Minimum channel width must be equal or greater than maximum
-    channel width of grated line drain section."
+    Channel width. Read off the RSP D98I image, Section C-C: channel "Var 4" TO 9"" wide at the grate,
+    frame "Var 5" TO 12 1/4"", "12 3/4" Max" overall; the "Var, 1'-4" TO 6'-7" Max" string is the length
+    of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. "Minimum channel width
+    must be equal or greater than maximum channel width of grated line drain section."
 CleanoutType:
   name: Cleanout type
   datatype: String
@@ -373,7 +380,10 @@ DeckConcretePlaced:
 DelineatorType:
   name: Delineator type
   datatype: String
-  definition: Delineator type of Table 1, by front and back sheeting colors.
+  definition: >-
+    Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white
+    front, white back (3" x 3" Min, Note 1); F white front, no back; G yellow front, no back; J red front,
+    no back.
 DesignCapacity:
   name: Design capacity
   datatype: String
@@ -416,12 +426,17 @@ DimensionB:
   name: Dimension b
   datatype: Real
   units: [ft]
-  definition: Tabulated DIMENSION "B".
+  definition: >-
+    Tabulated DIMENSION "B", ft-inch. Read off the sheet image: on both typical sections "B" is drawn
+    in the roof and the invert from the outside face of the exterior wall to the end of the "a" bars,
+    i.e. the length the "a" bars run into the span.
 DimensionBm:
   name: Dimension bm
   datatype: Real
   units: [ft]
-  definition: Tabulated DIM "Bm".
+  definition: >-
+    Tabulated DIM "Bm", ft-inch. Read off the sheet image: drawn in the roof and invert from the centerline
+    of the RCB (the interior wall) to the end of the short "f" bars.
 DimensionM:
   name: Dimension m
   datatype: Real
@@ -620,11 +635,19 @@ FoundationDiameter:
 FrontFaceReinforcement:
   name: Front face reinforcement
   datatype: String
-  definition: Front face reinforcement as printed.
+  definition: >-
+    Front face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12,
+    #4@7, #5@7, #5@5, #6@6, #7@7, #7@6; 3/4:1 #4@12, #4@12, #4@8, #4@8, #4@8, #4@6, #4@6; 1 1/4:1 #4@12
+    at every "H".
 GabionSize:
   name: Gabion size
   datatype: String
-  definition: Standard gabion size letter code.
+  definition: >-
+    Standard gabion size letter code. STANDARD GABION SIZES, read off the sheet image (length x width
+    x height, diaphragms, CY): A 6'-0" x 3'-0" x 3'-0", 1, 2.0; B 9'-0" x 3'-0" x 3'-0", 2, 3.0; C 12'-0"
+    x 3'-0" x 3'-0", 3, 4.0; D 6'-0" x 3'-0" x 1'-6", 1, 1.0; E 9'-0" x 3'-0" x 1'-6", 2, 1.5; F 12'-0"
+    x 3'-0" x 1'-6", 3, 2.0; G 6'-0" x 3'-0" x 1'-0", 1, 0.66; H 9'-0" x 3'-0" x 1'-0", 2, 1.0; I 12'-0"
+    x 3'-0" x 1'-0", 3, 1.33.
 GateNominalWidth:
   name: Gate nominal width
   datatype: String
@@ -758,7 +781,9 @@ IndentationPeriod:
   name: Indentation period
   datatype: String
   units: [ft]
-  definition: Wavelength of the sinusoidal indentation.
+  definition: >-
+    Wavelength of the sinusoidal indentation, a to a; the low point e is at 7", and locations a, b, c,
+    d, e are 1 3/4" apart (read off the sheet image).
 IndentationSpacing:
   name: Indentation spacing
   datatype: Real
@@ -843,7 +868,8 @@ InteriorHeight:
   units: [ft]
   definition: >-
     "Hb is equal to the largest inside height dimension between the top and bottom slabs", tabulated against
-    span.
+    span. Read off the D91B image: HEIGHT Hb is 5'-6" for spans 4' and 5', and equals the span for spans
+    6' to 12'.
 InteriorSpan:
   name: Interior span
   datatype: Real
@@ -911,7 +937,8 @@ LongitudinalBarFirstSpacing:
 LongitudinalBarSize:
   name: Longitudinal bar size
   datatype: String
-  definition: Table No. 1 bar size (#6 for D = 0.75' to 1.00',
+  definition: >-
+    Table No. 1 bar size (#6 for D = 0.75' to 1.00', #7 for D = 1.05' and 1.10'; read off the sheet image).
 LongitudinalBarSpacing:
   name: Longitudinal bar spacing
   datatype: String
@@ -943,7 +970,9 @@ LuminaireCount:
   name: Luminaire count
   datatype: Integer
   units: [EA]
-  definition: Number of overhead sign luminaires, by length of sign panel.
+  definition: >-
+    Number of overhead sign luminaires, by length of sign panel (read off the sheet image): 1 for 5'-0"
+    to 16'-0", 2 for 17'-0" to 32'-0", 3 for 33'-0" to 48'-0", 4 for 49'-0" to 64'-0".
 LuminaireMastArmLength:
   name: Luminaire mast arm length
   datatype: String
@@ -956,6 +985,10 @@ LuminaireSpacing:
   definition: >-
     "The first number listed is the dimension from the edge of the sign panel to the center of the end-most
     sign luminaire. The second number listed is the dimension between centers of successive sign luminaire."
+    Read off the sheet image row by row: every row equals L/(2n) to the end-most luminaire and L/n between
+    luminaires, for panel length L and n luminaires (for example 5'-0": 2'-6"; 16'-0": 8'-0"; 17'-0":
+    4'-3":8'-6"; 32'-0": 8'-0":16'-0"; 33'-0": 5'-6":11'-0"; 41'-0": 6'-10":13'-8"; 49'-0": 6'-1 1/2":12'-3";
+    59'-0": 7'-4 1/2":14'-9"; 64'-0": 8'-0":16'-0"). The one-luminaire rows print only the edge distance.
 MarkerLegend:
   name: Marker legend
   datatype: String
@@ -974,7 +1007,10 @@ MarkingArea:
   name: Marking area
   datatype: Real
   units: [SQFT]
-  definition: '"A" of the marking, square feet, as printed under each figure.'
+  definition: >-
+    "A" of the marking, square feet, as printed under each figure: Type I 10'-0" 14, Type I 18'-0" 25,
+    Type I 24'-0" 31, IV (L) 15, V 33, VI 42, VII (L) 27, VIII 36, bike lane arrow 3.5 (read off the sheet
+    image).
 MarkingSpacing:
   name: Marking spacing
   datatype: String
@@ -1211,7 +1247,9 @@ PillarDiameter:
   name: Pillar diameter
   datatype: String
   units: [in]
-  definition: Diameter of the CIDH concrete pillar.
+  definition: >-
+    Diameter of the CIDH below existing ground, "18" Dia Min CIDH"; the pillar above ground is 16" Dia
+    (read off the sheet image).
 PinToPinLength:
   name: Pin to pin length
   datatype: String
@@ -1342,7 +1380,10 @@ RampSlope:
 RearFaceReinforcement:
   name: Rear face reinforcement
   datatype: String
-  definition: Rear face reinforcement as printed.
+  definition: >-
+    Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
+    at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
+    #6@7, #6@6, #7@6.
 RecessedInstallation:
   name: Recessed installation
   datatype: String
@@ -1365,13 +1406,26 @@ ReservoirDepth:
   name: Reservoir depth
   datatype: Real
   units: [in]
-  definition: Reservoir depth D, by joint seal.
+  definition: >-
+    Reservoir depth D +/-1/4" by reservoir width W (read off the sheet image). LIQUID JOINT SEALANT DIMENSIONS,
+    W: backer rod nominal Dia; asphalt rubber D, backer rod b; silicone D, backer rod b, recess r: 1/4":
+    3/8"; 1 3/4", 7/8"; 1 3/8", 1/2", 1/4". 3/8": 1/2"; 1 7/8", 7/8"; 1 1/2", 1/2", 1/4". 1/2": 3/4";
+    2", 7/8"; 1 3/4", 9/16", 5/16". 5/8": 7/8"; 2 1/4", 1"; 2", 5/8", 5/16". 3/4": 1"; 2 3/4", 1 1/8";
+    2 1/4", 3/4", 3/8". 7/8": 1 1/4"; 3", 1 1/4"; 2 1/2", 13/16", 3/8". 1": 1 1/2"; 3 1/4", 1 3/8"; 2
+    5/8", 7/8", 3/8". 1 1/8": 1 1/2"; 3 1/2", 1 1/2"; 2 13/16", 1", 1/2". PREFORMED COMPRESSION JOINT
+    SEAL DIMENSIONS, W: nominal seal width s; D: 1/4": 7/16"; 1 1/4". 3/8": 11/16"; 1 7/16". 1/2": 13/16";
+    1 11/16". 5/8": 1"; 1 7/8". 3/4": 1 1/4"; 2 1/8". 7/8": 1 5/8"; 2 5/8". 1": 1 5/8"; 2 5/8". 1 1/8":
+    2"; 2 7/8". Tolerances: b and r +/-1/16". The 7/8" and 1" preformed rows both print s = 1 5/8" and
+    D = 2 5/8". "Larger diameter backer rods may be substituted according to manufacturer recommendations
+    if reservoir depth is increased equivalently."
 ReservoirWidth:
   name: Reservoir width
-  datatype: Real
+  datatype: String
   units: [in]
   definition: >-
-    Reservoir width W, by sealant or nominal seal width (and, for preformed seals, by construction season).
+    Reservoir width W +/-1/16", the row key of both tables (read off the sheet image). Minimum reservoir
+    width by construction season (table beside the preformed seal table): winter 1/4", spring, summer
+    and fall 3/8"; "Minimum reservoir width for replace joint seal = existing joint width + 1/8"."
 RetroreflectiveRailFaces:
   name: Retroreflective rail faces
   datatype: Integer
@@ -1379,9 +1433,10 @@ RetroreflectiveRailFaces:
   definition: '"NUMBER OF RETROREFLECTIVE RAIL FACES" of Table 2.'
 Rise:
   name: Rise
-  datatype: Real
+  datatype: String
   units: [ft]
-  definition: Rise of the undercrossing, from the LAYOUT DATA table.
+  definition: >-
+    Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).
 RiserDiameter:
   name: Riser diameter
   datatype: Real
@@ -1423,7 +1478,9 @@ ScreenLength:
   name: Screen length
   datatype: String
   units: [ft]
-  definition: Total screen length "C" from the D139A design chart.
+  definition: >-
+    Total screen length "C" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART
+    image: A 3'-4" 5.83 cfs, B 5'-0" 8.74, C 6'-8" 11.65, D 8'-4" 14.57, E 10'-0" 17.48, F 11'-8" 20.39.
 ScreenMaterial:
   name: Screen material
   datatype: String
@@ -1492,7 +1549,7 @@ SignPanelLength:
   name: Sign panel length
   datatype: Real
   units: [ft]
-  definition: Length of sign panel, 5'-0" to 64'-0" in the table.
+  definition: Length of sign panel, 5'-0" to 64'-0" in 1'-0" steps in the table.
 SignalFace:
   name: Signal face
   datatype: String
@@ -1569,7 +1626,10 @@ SpacingS:
   name: Spacing s
   datatype: Real
   units: [in]
-  definition: The value in the table's "S" row, as printed.
+  definition: >-
+    SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+    vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+    "@ "S"".
 Span:
   name: Span
   datatype: String
@@ -1602,11 +1662,16 @@ StripeColor:
   definition: Color of the stripe.
 StripePattern:
   name: Stripe pattern
-  datatype: Real
+  datatype: String
   units: [ft]
   definition: >-
-    Stripe and gap lengths of a broken line as the detail dimensions them (the items name broken 6-1,
-    8-4, 12-3, 17-7, 18-12 and 36-12 patterns).
+    Gap and stripe lengths of a broken line, gap first as the items write them (the items name broken
+    6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns). Read off the sheet images: 17-7 (7'-0" stripe, 17'-0"
+    gap) in Details 1, 2, 8, 9, 9A, 15, 16, 35 and 35A; 36-12 (12'-0" stripe, 36'-0" gap, drawn 18'-0"
+    + 18'-0" where a marker sits mid-gap) in Details 5, 6, 11, 12, 12A, 18, 19, 31, 32, 34, 34A and 42;
+    12-3 (3'-0" stripe, 12'-0" gap) in Details 27C, 37 and 37B; 8-4 (4'-0" stripe, 8'-0" gap) in Detail
+    39A over the last 200'-0" before the intersection; 6-1 (1'-0" stripe, 6'-0" gap) in Details 40 and
+    41. No detail draws 18-12.
 StripeWidth:
   name: Stripe width
   datatype: Real
@@ -1626,12 +1691,17 @@ SupportSlabWidth:
   name: Support slab width
   datatype: Real
   units: [in]
-  definition: Support slab width, 14" + 15" between the 3" ends as dimensioned.
+  definition: >-
+    Support slab width: the 14" and 15" dimensions chain across the full "SUPPORT SLAB" width (14" from
+    the CRCP end to the middle bar, 15" beyond), so 29" overall; no total is printed. The 3" at each end
+    is the cover to the outer of the three #5 bars at equal space (read off the sheet image).
 SupportSpacing:
   name: Support spacing
-  datatype: Real
+  datatype: String
   units: [ft]
-  definition: Spacing of conduit cradles, hangers or straps (Table A).
+  definition: >-
+    Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
+    image); box girder cradles "@ 10'-0" CENTERS".
 SurchargeHeight:
   name: Surcharge height
   datatype: Real
@@ -1673,12 +1743,16 @@ ThicknessAtCulvert:
   name: Thickness at culvert
   datatype: Real
   units: [in]
-  definition: '"D" at culvert.'
+  definition: >-
+    "D" at culvert. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8 1/2", 10",
+    11 1/2", 1'-1 1/2" (read off the sheet image).
 ThicknessAtCutoffWall:
   name: Thickness at cutoff wall
   datatype: Real
   units: [in]
-  definition: '"D" at cutoff wall.'
+  definition: >-
+    "D" at cutoff wall. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8", 8
+    1/2", 10", 11 1/2" (read off the sheet image).
 TieBarSpacing:
   name: Tie bar spacing
   datatype: String
@@ -1755,12 +1829,12 @@ TriangleBase:
   name: Triangle base
   datatype: String
   units: [ft]
-  definition: Base of each triangle as dimensioned.
+  definition: Base of each triangle, "2'-0" Typ" (read off the sheet image).
 TriangleHeight:
   name: Triangle height
   datatype: String
   units: [ft]
-  definition: Height of each triangle as dimensioned.
+  definition: Height of each triangle, "3'-0" Typ" (read off the sheet image).
 TurnCount:
   name: Turn count
   datatype: Integer
@@ -1788,8 +1862,10 @@ WallDesignation:
   name: Wall designation
   datatype: String
   definition: >-
-    The wall table the pipe is designed in, each with its f'c (WALL A 5 ksi, WALL B and X 6 ksi; AA and
-    BB 7 ksi on D79; B, X, C, BB, CC on D79A).
+    The wall table the pipe is designed in, each with its f'c as printed (read off the sheet images):
+    D79 WALL A 6 ksi, WALL B 5 ksi, WALL X 6 ksi, WALL AA 7 ksi, WALL BB 6 ksi for 24" to 54" ID and 7
+    ksi for 60" to 96"; D79A WALL B 6 ksi, WALL C 5 ksi, WALL X 6 ksi, WALL BB 6 ksi for 24" to 84" and
+    7 ksi for 90" to 120", WALL CC 6 ksi for 24" to 42" and 7 ksi for 48" to 96".
 WallHeight:
   name: Wall height
   datatype: String

@@ -164,8 +164,9 @@
   sheet: H3
   name: Foliage protector
   definition: >-
-    A wire mesh cylinder around a plant, with a wire mesh bottom and jute mesh cover, staked with tree
-    stakes or rebar support stakes (Notes 1 and 2).
+    A wire mesh cylinder around a plant above finished grade, with a jute mesh cover 4"+/- deep at the
+    top wrapped with two wraps of twine, tied with tie wire to 3 wood or rebar support stakes driven 1'-0"
+    Min below FG (Notes 1 and 2; read off the sheet image).
   ifc: [IfcBuildingElementProxy]
   ifc_reason: >-
     No specific IFC4X3 class fits; IfcBuildingElementProxy "provides the same functionality as subtypes
@@ -178,13 +179,15 @@
   properties: []
   notes: >-
     Paid on its own (205051 FOLIAGE PROTECTOR, EA). "For wood support stakes: a. Fasten wood screws 2"
-    from top of stake and 1" above FG. b. Secure wire mesh to stake with screws and tie wire." 1'-6" Min,
-    3" below FG.
+    from top of stake and 1" above FG. b. Secure wire mesh to stake with screws and tie wire." "For rebar
+    support stakes, secure wire mesh to stake with tie wire." The 1'-6" Min on H3 is the tree stake embedment
+    of the tree staking detail, not the foliage protector (read off the sheet image).
 - code: h3-root-protector
   sheet: H3
   name: Root protector
   definition: >-
-    A wire mesh cylinder set in the planting hole around the root ball, its top above finished grade.
+    A "wire mesh cylinder with bottom" set in the planting hole around the root ball, the top of the cylinder
+    3" above finished grade (read off the sheet image).
   ifc: [IfcBuildingElementProxy]
   ifc_reason: >-
     No specific IFC4X3 class fits; IfcBuildingElementProxy "provides the same functionality as subtypes
@@ -196,10 +199,9 @@
     '205061': ROOT PROTECTOR (EA)
   properties: []
   notes: >-
-    Paid on its own (205061 ROOT PROTECTOR, EA). Shown with the tree staking section (1'-0" Min, 4").
-  unread: >-
-    The root protector dimensions on the tree staking section (4", 1'-0" Min) cannot be tied to the protector
-    versus the stake from the text layer.
+    Paid on its own (205061 ROOT PROTECTOR, EA). The root protector has its own section on H3; the 4"
+    and 1'-6" Min belong to the tree staking detail and the 1'-0" Min to the foliage protector stakes
+    (read off the sheet image).
 - code: h4-riser-sprinkler-assembly-type-i
   sheet: H4
   also: [H9]
@@ -536,9 +538,9 @@
     The valve box carries an identification label: "FOR CONTROLLER AND STATION NUMBER SEE PROJECT PLANS";
     "RECYCLED WATER WARNING SIGN WHEN REQUIRED". H9: 12" downstream of RCV, 18" upstream of RCV.
   unread: >-
-    The H6 detail is labelled only "VALVE"; reading it as the remote control valve (the valve the sheet's
-    valve box identification and drip valve assembly name) is a judgment. Gate and ball valve items are
-    not listed.
+    The H6 detail is labelled only "VALVE" on the sheet image too; reading it as the remote control valve
+    (the valve the sheet's valve box identification and drip valve assembly name) is a judgment. Gate
+    and ball valve items are not listed.
 - code: h6-valve-box
   sheet: H6
   name: Valve box
@@ -778,7 +780,8 @@
     "CNC IN CONDUIT (ADD PULL WIRE IF NO CNC ARE BEING INSTALLED)." "CAP THE END." Pay items: the irrigation
     pipe conduit items by material and size; which applies is set by the project.
   unread: >-
-    The sheet does not name the conduit material; listing all section 20 pipe conduit items is a judgment.
+    The sheet does not name the conduit material (confirmed on the sheet image, which labels it only "IRRIGATION
+    CONDUIT"); listing all section 20 pipe conduit items is a judgment.
 - code: h8-pvc-pipe-conduit-sleeve
   sheet: H8
   name: PVC pipe conduit (sleeve)
@@ -798,10 +801,11 @@
   - code: CoverDepth
     role: output
     unit: in
-    definition: Depth below surface to the sleeve (Note 2).
-  unread: >-
-    Note 2 of RSP H8 reads "12" downstream of RCV, 18" upstream of RCV", which does not read as a sleeve
-    depth; the depth is left without a value.
+    values: [12" downstream of RCV, 18" upstream of RCV]
+    definition: >-
+      Depth below the surfacing to the sleeve, dimensioned "SEE NOTE 2" in the section; Note 2 of RSP
+      H8: "12" downstream of RCV, 18" upstream of RCV" (read off the sheet image; the same depths as the
+      H9 irrigation trench notes).
 - code: h10-irrigation-controller-enclosure-cabinet
   sheet: H10
   name: Irrigation controller enclosure cabinet
@@ -949,6 +953,10 @@
     definition: RECP product, by the pay item the project uses.
   notes: >-
     IfcCourse has no Pset_*Common with Reference. Paid by area "measured parallel to the ground surface
-    except overlaps, embedment, and key trenches" (21-2.04).
-  unread: >-
-    The key trench and joint detail dimensions (Details A to F) are not in the text layer; not recorded.
+    except overlaps, embedment, and key trenches" (21-2.04). Read off the sheet image: Detail A longitudinal
+    joint, 1'-0" overlap, the overlapping edge over the covered edge, fastened; Detail B transverse joint,
+    1'-0" overlap beside a 6" by 6" key trench; Detail C key trench at top of slope, 6" by 6", 2'-0" Min
+    back from the hinge point; Detail D key trench at toe of slope, 6" by 6"; Details E and F key trenches
+    at the upper and lower conform, 6" deep, with a fiber roll or compost sock shown for reference only.
+    Each key trench is backfilled and tamped with a fastener in it. "If transverse rolled erosion control
+    product joints are required on slopes, see Detail B."
