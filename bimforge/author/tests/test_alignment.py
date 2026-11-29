@@ -28,6 +28,21 @@ def test_parse_batter():
     assert parse_batter("NONE") == 0.0
 
 
+@pytest.mark.parametrize("zero", [0, 0.0, "0", "0.0", "0.00", " 0.0 ", ""])
+def test_parse_batter_reads_a_numeric_zero(zero):
+    # YAML reads `batter: 0.0` as a float; str() of it is "0.0", which
+    # used to fall through to the "run:rise" split and raise
+    assert parse_batter(zero) == 0.0
+
+
+def test_parse_batter_keeps_the_ratio_and_its_errors():
+    assert parse_batter("1 : 12") == pytest.approx(1 / 12)
+    with pytest.raises(ZeroDivisionError):
+        parse_batter("1:0")
+    with pytest.raises(ValueError, match=r"run:rise.*0\.5:12"):
+        parse_batter(0.5)
+
+
 NORTH_TANGENT = {"kind": "tangent", "bearing": "N 0-0-0 E", "length": 100.0}
 POB = {"station": 0.0, "northing": 0.0, "easting": 0.0}
 

@@ -87,3 +87,11 @@ def test_too_short_fails_loud():
     with pytest.raises(ValueError, match="too short"):
         build_barrier(_tmpl(), {"runs": [{"name": "R",
                       "straight_length_ft": 5.0}]}, _ctx())
+
+
+def test_a_run_without_a_length_names_the_three_ways():
+    import pytest
+    with pytest.raises(ValueError, match=r"R: a run needs straight_length_ft, "
+                       r"path or on") as exc:
+        build_barrier(_tmpl(), {"runs": [{"name": "R"}]}, _ctx())
+    assert "follow-on" not in str(exc.value)

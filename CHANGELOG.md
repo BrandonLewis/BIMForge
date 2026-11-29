@@ -32,6 +32,19 @@ properties; a reader of the old name must read the new one.
   road's EC and end move 0.004 ft back, to 19+49.06585 and 25+49.06585,
   its profiles with them. ALS016 and PSE001 leave `scripts/bsi_baseline.yaml`.
 
+### Fixed
+
+- A wall table's `batter: 0.0` (or any numeric zero) reads as no batter; a
+  bare non-zero number is refused as not `run:rise` (e.g. `0.5:12`).
+- Box culvert tables with quoted cover keys (`"10":`, `"20.5":`) find their row;
+  a project `tables_file` row keyed `"10":` replaces a pack's `10:` row instead
+  of being shadowed by it, and one cover tabulated twice is refused.
+- standard-plan refuses a `top_of_wall.grid_ft` that is not a finite number
+  greater than zero (zero or less looped forever; true, inf, null, "8").
+- A spec (any section, and its `tables_file`) that holds a bare `on:`/`off:`/`yes:`/`no:` key (read as
+  true/false by YAML 1.1) is refused with the path to quote; a barrier run
+  with no length names its three forms (`straight_length_ft`, `path`, `on`).
+
 ## 0.1.135 — 2026-11-29
 
 Quantities in buildingSMART's standard quantity sets (M.17, #139). This release is the overlap: the old generic sets are still written beside the new ones, so readers can move first.
