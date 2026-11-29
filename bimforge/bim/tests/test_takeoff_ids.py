@@ -87,13 +87,18 @@ def test_family_output_conforms(tmp_path):
         assert failed and not any(failed.values()), failed
 
 
-def test_a_classified_element_without_quantities_fails(model):
+def test_a_classified_element_without_quantities_is_left_to_validate(model):
+    # IDS 1.0 cannot say "some quantity set holds one": a property facet
+    # holds every matching set to it, and an element's standard set and
+    # BIMForge_BaseQuantities split its quantities (M.17). est-bim validate
+    # checks it (test_validate); takeoff.ids no longer states it.
     wall = model.by_type("IfcWall")[0]
     for qto in quantity_sets(wall):
         qto.Quantities = [model.create_entity(
             "IfcQuantityLength", Name="Thickness", LengthValue=0.2)]
     failed = _check(model, "takeoff.ids")
-    assert failed["Classified elements carry a quantity to measure"] == [wall]
+    assert "Classified elements carry a quantity to measure" not in failed
+    assert not any(failed.values()), failed
 
 
 def test_a_quantity_of_the_wrong_dimension_fails(model):

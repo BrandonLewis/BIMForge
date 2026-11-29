@@ -550,3 +550,32 @@ def test_takeoff_check_cli_exits_1_when_the_sum_no_longer_holds(tmp_path,
     checked = json.loads(out.read_text(encoding="utf-8"))
     assert checked["check"]["result"] == "fail"
     assert "Check: fail" in capsys.readouterr().out
+
+
+
+# ----------------------------------------------------------------------------
+# Qto_BodyGeometryValidation checks the body; it is no takeoff (M.17), and
+# validate.measure_issues reads the same sets (test_validate)
+# ----------------------------------------------------------------------------
+def test_the_body_check_set_is_no_takeoff():
+    from bimforge.bim.ifc_takeoff import (quantities_of, quantity_entities,
+                                          takeoff_sets)
+    f = ifcopenshell.file(schema="IFC4X3_ADD2")
+    ifcopenshell.api.root.create_entity(f, ifc_class="IfcProject", name="p")
+    slab = ifcopenshell.api.root.create_entity(f, ifc_class="IfcSlab", name="S")
+    for set_name, name, value in (("Qto_BodyGeometryValidation", "GrossVolume", 9.0),
+                                  ("Qto_SlabBaseQuantities", "GrossArea", 2.0)):
+        qto = ifcopenshell.api.pset.add_qto(f, product=slab, name=set_name)
+        qto.Quantities = [f.create_entity(
+            "IfcQuantityVolume" if name == "GrossVolume" else "IfcQuantityArea",
+            name, None, None, value)]
+    assert [q.Name for q in takeoff_sets(slab)] == ["Qto_SlabBaseQuantities"]
+    assert set(quantity_entities(slab)) == {"GrossArea"}
+    assert quantities_of(slab) == {"GrossArea": 2.0}
+
+
+def test_a_summable_value_is_a_number():
+    from bimforge.bim.ifc_takeoff import summable_value
+    assert summable_value(0) and summable_value(2.5)
+    for v in (None, True, False, "3"):
+        assert not summable_value(v), v
