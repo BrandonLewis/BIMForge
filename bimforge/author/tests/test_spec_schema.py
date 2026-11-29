@@ -534,6 +534,57 @@ def test_typed_keys_refuse_a_quoted_key():
     assert _check(sel, {"c": 5}, {"covers": {"10": {}, 20: {}}}) == []
 
 
+# culvert-wingwall's stiffening-beam lookup: a by_l column (rounded up on
+# L) is a list of regions, the first whose h_max covers H taken
+_BEAM = {"each": "", "steps": [
+    {"into": "by_l"},
+    {"round_up": "L", "keys": "number"},
+    {"round_up": "H", "keys": "number", "field": "h_max"}]}
+
+
+def test_round_up_on_a_field_scans_a_list_of_rows():
+    tables = {"by_l": {16: [{"h_max": 12}, {"h_max": 20}],
+                       20: [{"h_max": 20}]}}
+    assert _check(_BEAM, {"L": 14, "H": 18}, tables) == []
+    assert _check(_BEAM, {"L": 14, "H": 20}, tables) == []
+    probs = _check(_BEAM, {"L": 14, "H": 20.5}, tables)
+    assert probs == [("params.H", "20.5 is past the last row of by_l.16 "
+                                  "(20) in T")]
+
+
+def test_round_up_on_a_field_takes_the_first_row_that_covers():
+    # the first covering row, in list order, as beam_region takes it
+    sel = {"each": "", "steps": [
+        {"round_up": "H", "keys": "number", "field": "h_max"},
+        {"into": "x"}]}
+    rows = [{"h_max": 20}, {"h_max": 12, "x": {}}]
+    probs = _check(sel, {"H": 10}, rows)
+    assert probs == [("params.tables.0.x", "no x in 0 (T)")]
+    assert _check(sel, {"H": 10}, [{"h_max": 20, "x": {}}, {"h_max": 12}])         == []
+
+
+def test_round_up_on_a_field_names_a_row_without_it():
+    tables = {"by_l": {16: [{"h_max": 12}, {"total": "6-#7"},
+                            {"h_max": "x"}]}}
+    probs = _check(_BEAM, {"L": 14, "H": 8}, tables)
+    assert probs == [
+        ("params.tables.by_l.16.1", "row 1 of by_l.16 has no h_max (T)"),
+        ("params.tables.by_l.16.2.h_max",
+         "key 'x' does not read as number (T)")]
+    probs = _check(_BEAM, {"L": 14, "H": 8}, {"by_l": {16: {"h_max": 12}}})
+    assert probs == [("params.tables.by_l.16",
+                      "by_l.16 is not a list of rows (T)")]
+
+
+def test_a_field_is_one_key_for_one_param():
+    with pytest.raises(ValueError, match="field"):
+        ss.check_selectors_defined([{"each": "", "steps": [
+            {"round_up": "H", "field": ""}]}])
+    with pytest.raises(ValueError, match="field"):
+        ss.check_selectors_defined([{"each": "", "steps": [
+            {"round_up": ["S", "H"], "keys": "size", "field": "k"}]}])
+
+
 def test_a_tables_file_that_is_missing_is_a_tables_problem(tmp_path):
     path = _pipe_headwall_spec(tmp_path)
     (tmp_path / "caltrans-pipe-headwall-tables.example.yaml").unlink()

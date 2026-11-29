@@ -455,10 +455,12 @@ def _covers(kv: tuple, vals: list, grace: float) -> bool:
 
 #: the steps a selector takes, and the options each one takes (an
 #: into_any candidate is a dotted path, so it cannot name a key that
-#: itself contains a dot)
+#: itself contains a dot; a round_up with `field` reads a list of rows,
+#: each keyed by its own FIELD, as WingwallSteel.beam_region scans the
+#: regions of a by_l column for the first whose h_max covers H)
 STEP_OPTIONS = {"into": (), "into_any": ("having",),
                 "group": ("map", "format", "cast"),
-                "round_up": ("keys", "grace", "min", "keys_typed")}
+                "round_up": ("keys", "grace", "min", "keys_typed", "field")}
 #: a group step's casts: the build's own (BoxCulvertSection: int(cells))
 GROUP_CASTS = {"int": int}
 
@@ -516,6 +518,11 @@ def check_selectors_defined(sels) -> None:
                 continue
             names = _round_up_names(step)
             keys = step.get("keys", "number")
+            if "field" in step and (not isinstance(step["field"], str)
+                                    or not step["field"]
+                                    or len(names) != 1):
+                raise ValueError(f"{at}: field takes a key, for one param, "
+                                 f"not {step['field']!r} with {names}")
             if keys not in KEY_KINDS or len(names) != KEY_KINDS[keys]:
                 raise ValueError(f"{at}: keys {keys!r} with params "
                                  f"{names} ({KEY_KINDS})")
@@ -628,30 +635,49 @@ def _group_key(step: dict, value, level: dict):
     return next((k for k in level if str(k) == want), None), valid
 
 
-def _parsed_keys(level: dict, step: dict, at, label):
-    """([(key, value tuple)], [Problem]) for a level's keys: a Problem
-    for every key the build would not read, one its parse refuses or
-    (with keys_typed) a quoted key where the build indexes by number.
+def _level_keys(level, step: dict, at, label):
+    """[(key, the value read as the key, its tables path)] for a level: a
+    mapping's own keys, or with `field`, a list's rows, each keyed by its
+    FIELD (a row that is no mapping or has no FIELD is a Problem)."""
+    field = step.get("field")
+    if field is None:
+        return [(k, k, [*at, k]) for k in level], []
+    out, bad = [], []
+    for i, row in enumerate(level):
+        if isinstance(row, dict) and field in row:
+            out.append((i, row[field], [*at, i, field]))
+        else:
+            bad.append(Problem(_tables_path([*at, i]),
+                               f"row {i} of {'.'.join(map(str, at))} has "
+                               f"no {field} ({label})", "tables"))
+    return out, bad
+
+
+def _parsed_keys(level, step: dict, at, label):
+    """([(key, value tuple, shown)], [Problem]) for a level's keys: a
+    Problem for every key the build would not read, one its parse refuses
+    or (with keys_typed) a quoted key where the build indexes by number.
     Every such key is reported, a key the lookup never reaches too: the
     same policy as the row format's (every row, not only those picked)."""
     keys = step.get("keys", "number")
     name = ".".join(map(str, at)) or "the tables"
-    out, bad = [], []
-    for k in level:
-        if step.get("keys_typed") and isinstance(k, str):
-            bad.append(Problem(_tables_path([*at, k]),
-                               f"{name}: key {k!r} is quoted; the build "
+    out = []
+    entries, bad = _level_keys(level, step, at, label)
+    for k, v, where in entries:
+        if step.get("keys_typed") and isinstance(v, str):
+            bad.append(Problem(_tables_path(where),
+                               f"{name}: key {v!r} is quoted; the build "
                                f"reads these keys as numbers (quote-free "
-                               f"YAML: {k}:)", "tables"))
+                               f"YAML: {v}:)", "tables"))
             continue
         try:
-            kv = _key_value(k, keys)
-        except ValueError:
-            bad.append(Problem(_tables_path([*at, k]),
-                               f"key {k!r} does not read as {keys} "
+            kv = _key_value(v, keys)
+        except (TypeError, ValueError):
+            bad.append(Problem(_tables_path(where),
+                               f"key {v!r} does not read as {keys} "
                                f"({label})", "tables"))
             continue
-        out.append((k, kv if isinstance(kv, tuple) else (kv,)))
+        out.append((k, kv if isinstance(kv, tuple) else (kv,), v))
     return out, bad
 
 
@@ -682,14 +708,17 @@ def _round_up(step, item, where, level, at, label):
             out += [Problem(p, f"{v} is below the minimum {low:g}",
                             "tables")
                     for (p, v), x in zip(group, vals) if x < low]
-        fits = [(kv, k) for k, kv in parsed if _covers(kv, vals, grace)]
+        fits = [(kv, k) for k, kv, _ in parsed if _covers(kv, vals, grace)]
         if fits:
-            pick = min(fits, key=lambda t: t[0])[1]
+            # a list's rows are taken in order, the first that covers (as
+            # beam_region scans them); a mapping's key, the smallest
+            pick = (fits[0] if "field" in step
+                    else min(fits, key=lambda t: t[0]))[1]
             continue
         # name the param no key covers on its own, else the first
         alone = [i for i in range(len(vals))
                  if not any(_covers(kv[i:i + 1], vals[i:i + 1], grace)
-                            for _, kv in parsed)]
+                            for _, kv, _ in parsed)]
         path = group[alone[0] if alone else 0][0]
         if len(vals) > 1:
             # a pairwise bound has no last row: say what it covers
@@ -697,7 +726,7 @@ def _round_up(step, item, where, level, at, label):
             msg = (f"no tabulated size in {name} covers {shown} "
                    f"({', '.join(p for p, _ in group)}) in {label}")
         else:
-            top = max(parsed, key=lambda t: t[1])[0]
+            top = max(parsed, key=lambda t: t[1])[2]
             msg = (f"{group[0][1]} is past the last row of {name} "
                    f"({top}) in {label}")
         out.append(Problem(path, msg, "tables"))
@@ -710,8 +739,10 @@ def _chain(steps, item: dict, where: str, tables, label: str):
     level, at = tables, []
     for step in steps:
         name = ".".join(map(str, at)) or "the tables"
-        if not isinstance(level, dict):
-            return [Problem(_tables_path(at), f"{name} is not a table "
+        rows = "round_up" in step and "field" in step
+        if not isinstance(level, list if rows else dict):
+            what = "a list of rows" if rows else "a table"
+            return [Problem(_tables_path(at), f"{name} is not {what} "
                                               f"({label})", "tables")]
         if "into" in step:
             key = step["into"]
