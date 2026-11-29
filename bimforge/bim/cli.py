@@ -474,6 +474,14 @@ def _report_carry(carried, out: str, path: str | None) -> None:
     apps = ", ".join(carried.applications) or "no other application"
     print(f"Carried {carried.carried} addition(s) from {apps} "
           f"({carried.already_present} already present); report {path}")
+    for m in carried.moved:
+        on = " ".join(x for x in (m["class"], m.get("name"), m["global_id"])
+                      if x)
+        if m.get("skipped"):
+            print(f"  kept check {m['from']} on {on}: {m['skipped']} "
+                  f"({m['to']}) (M.17)")
+        else:
+            print(f"  moved check {m['from']} -> {m['to']} on {on} (M.17)")
     for label, rows in (
             ("addition(s) dropped: nothing left to relate", carried.dropped),
             ("addition(s) lost a target", carried.vanished),
@@ -700,6 +708,14 @@ def _run_estimate5d(args) -> int:
           f"{report.parents} pay item(s), {report.children} element "
           f"child(ren), extended ${report.extended_total:,.2f}.")
     print(f"estimate IFC written to {out}")
+    if report.qto_sets == "new":
+        print("  quantities read from the new sets (M.17)")
+    else:
+        held = ("" if report.qto_sets_held_by is None else
+                ": {1} {0} has quantities in its old set alone".format(
+                    *report.qto_sets_held_by))
+        print("  quantities read from each element's old set where it has "
+              f"one (M.17){held}")
     for code, v in sorted(report.by_code.items()):
         if v["variance_pct"] is None:
             print(f"  {code}: extended ${v['extended']:,.0f} "
@@ -2639,8 +2655,11 @@ def main(argv=None) -> int:
     ck.add_argument("--list", action="store_true",
                     help="list the measurement checks the model carries")
     ck.add_argument("--element", help="the element's GlobalId")
-    ck.add_argument("--what", help="SET.NAME measured: a quantity "
-                                   "(Qto_BaseQuantities.GrossVolume) or a "
+    ck.add_argument("--what", help="SET.NAME measured: a quantity in the "
+                                   "element's standard set "
+                                   "(Qto_WallBaseQuantities.GrossVolume on a "
+                                   "wall) or in BIMForge_BaseQuantities "
+                                   "(BIMForge_BaseQuantities.Height), or a "
                                    "property (BIMForge_Dimensions.DesignHeight)")
     ck.add_argument("--sheet", help="the plan sheet, e.g. S-3")
     ck.add_argument("--revision", help="the plan set's revision or addendum")
@@ -2824,7 +2843,9 @@ def main(argv=None) -> int:
                     help="JSON {classification code: structure id}")
     me.add_argument("--form-area", dest="form_area",
                     help="the Qto quantity holding the formed area "
-                         "(Qto_Set.Name, or a bare name) -> form_contact_sf; "
+                         "(Qto_Set.Name, or a bare name; an old "
+                         "Qto_BaseQuantities.Name is followed to the set the "
+                         "element states it in now) -> form_contact_sf; "
                          "never inferred")
     me.add_argument("--schedule",
                     help="match --items only against this schedule label "

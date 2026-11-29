@@ -1,4 +1,6 @@
 """estimate5d: the bid as a quantity-backed TENDER cost schedule."""
+from pathlib import Path
+
 import ifcopenshell
 import ifcopenshell.api.aggregate
 import ifcopenshell.api.classification
@@ -1050,3 +1052,269 @@ def test_a_credit_snaps_to_its_cost():
     report = estimate5d.embed_estimate(model, PILE_MAP, costs)
     assert "PILE-200W-FRN" in report.snapped_to_cost
     assert report.by_code["PILE-200W-FRN"]["extended"] ==         pytest.approx(-615.16, abs=1e-9)
+
+
+def _pile_with_sets(sets):
+    """_pile_ifc's pile with its quantity sets replaced by {set: values}."""
+    f = _pile_ifc()
+    pile = f.by_type("IfcPile")[0]
+    for rel in list(pile.IsDefinedBy or ()):
+        if rel.RelatingPropertyDefinition.is_a("IfcElementQuantity"):
+            ifcopenshell.api.pset.remove_pset(
+                f, product=pile, pset=rel.RelatingPropertyDefinition)
+    for name, values in sets.items():
+        qto = ifcopenshell.api.pset.add_qto(f, product=pile, name=name)
+        ifcopenshell.api.pset.edit_qto(f, qto=qto, properties=values)
+    return f
+
+
+def _cost_sets(f):
+    """[[the set of each CostQuantities entry] per cost item that has one]."""
+    out = []
+    for ci in f.by_type("IfcCostItem"):
+        if ci.CostQuantities:
+            out.append([next(e.Name for e in f.get_inverse(q)
+                             if e.is_a("IfcElementQuantity"))
+                        for q in ci.CostQuantities])
+    return out
+
+
+def test_cost_items_reference_the_new_sets_only():
+    """M.17: through the overlap the pile's Length is in the old set and its
+    standard set; the cost item references the standard set's alone."""
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Length": 12_500.0},
+        "BIMForge_BaseQuantities": {"Count": 1}})
+    estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert _cost_sets(f) == [["Qto_PileBaseQuantities"]]
+
+
+def test_a_file_from_before_references_its_old_set_once():
+    f = _pile_with_sets({"Qto_BaseQuantities": {"Length": 12_500.0,
+                                                "Count": 1}})
+    estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert _cost_sets(f) == [["Qto_BaseQuantities"]]
+
+
+def test_a_file_whose_standard_set_holds_part_never_mixes():
+    # a 0.1.132-0.1.134 road corridor: a standard set beside the old one,
+    # which alone has the element's Count
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Length": 12_500.0}})
+    estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert _cost_sets(f) == [["Qto_BaseQuantities"]]
+
+
+def test_the_report_names_the_new_sets():
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Length": 12_500.0},
+        "BIMForge_BaseQuantities": {"Count": 1}})
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert (report.qto_sets, report.qto_sets_held_by) == ("new", None)
+
+
+def test_the_report_names_the_element_that_keeps_the_old_sets():
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Length": 12_500.0}})
+    pile = f.by_type("IfcPile")[0]
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert report.qto_sets == "old"
+    assert report.qto_sets_held_by == (pile.GlobalId, "IfcPile")
+
+
+def test_a_file_from_before_reads_old_naming_its_first_element():
+    f = _pile_with_sets({"Qto_BaseQuantities": {"Length": 12_500.0,
+                                                "Count": 1}})
+    pile = f.by_type("IfcPile")[0]
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert report.qto_sets == "old"
+    assert report.qto_sets_held_by == (pile.GlobalId, "IfcPile")
+
+
+def test_a_type_level_old_set_does_not_hide_the_occurrence_quantity():
+    # an older foreign file: the type carries Qto_BaseQuantities, which
+    # alone has Count, and the occurrence states its own Length
+    import ifcopenshell.api.type
+    f = _pile_with_sets({"Qto_PileBaseQuantities": {"Length": 12_500.0}})
+    pile = f.by_type("IfcPile")[0]
+    ptype = ifcopenshell.api.root.create_entity(f, ifc_class="IfcPileType",
+                                                name="PT")
+    ifcopenshell.api.type.assign_type(f, related_objects=[pile],
+                                      relating_type=ptype)
+    qto = ifcopenshell.api.pset.add_qto(f, product=ptype,
+                                        name="Qto_BaseQuantities")
+    ifcopenshell.api.pset.edit_qto(f, qto=qto, properties={
+        "Length": 12_500.0, "Count": 1})
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert report.qto_sets == "old"
+    assert report.elements_missing_measure == []
+    assert _cost_sets(f) == [["Qto_PileBaseQuantities"]]
+
+
+def test_body_geometry_validation_is_never_a_cost_set():
+    f = _pile_with_sets({
+        "Qto_PileBaseQuantities": {"Count": 1},
+        "Qto_BodyGeometryValidation": {"Length": 12_500.0}})
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert report.children == 0
+    assert report.elements_missing_measure == [
+        ("P-1", "PILE-200W-FRN", "Length")]
+
+
+def test_a_body_check_does_not_state_an_old_quantity():
+    # the old set's Length is elsewhere only in Qto_BodyGeometryValidation,
+    # which is no takeoff: the file is not new-sets, the old set is read
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Count": 1},
+        "Qto_BodyGeometryValidation": {"Length": 12_500.0}})
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert report.qto_sets == "old"
+    assert report.elements_missing_measure == []
+    assert _cost_sets(f) == [["Qto_BaseQuantities"]]
+
+
+def test_two_elements_each_read_by_the_rule():
+    """A file that is not new-sets: the element with an old set reads it
+    alone; the element without one reads its own new sets."""
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Length": 12_500.0}})
+    site = f.by_type("IfcSite")[0]
+    p2 = ifcopenshell.api.root.create_entity(f, ifc_class="IfcPile",
+                                             name="P-2")
+    ifcopenshell.api.spatial.assign_container(f, products=[p2],
+                                              relating_structure=site)
+    qto = ifcopenshell.api.pset.add_qto(f, product=p2,
+                                        name="Qto_PileBaseQuantities")
+    ifcopenshell.api.pset.edit_qto(f, qto=qto, properties={
+        "Length": 12_500.0, "Count": 1})
+    ifcopenshell.api.classification.add_reference(
+        f, products=[p2], identification="PILE-200W-FRN",
+        name="PILE-200W-FRN",
+        classification=f.by_type("IfcClassification")[0])
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert report.qto_sets == "old"
+    by_name = {ci.Name: s for ci, s in zip(
+        [c for c in f.by_type("IfcCostItem") if c.CostQuantities],
+        _cost_sets(f))}
+    assert by_name == {"P-1": ["Qto_BaseQuantities"],
+                       "P-2": ["Qto_PileBaseQuantities"]}
+
+
+def test_an_old_set_element_reads_a_name_only_its_standard_set_has(tmp_path):
+    """A file that is not new-sets (a federated 0.1.134 pile beside a
+    0.1.135 fill): the fill's old set has no LooseVolume, its standard set
+    does. The old set ranks first, name by name, so the fill is priced off
+    its standard set's quantity, once, as the takeoff pays it."""
+    from bimforge.bim.ifc_takeoff import build_takeoff
+    f = _pile_ifc(schema="IFC4X3_ADD2")
+    pile = f.by_type("IfcPile")[0]
+    qto = ifcopenshell.api.pset.add_qto(f, product=pile,
+                                        name="Qto_BaseQuantities")
+    ifcopenshell.api.pset.edit_qto(f, qto=qto, properties={
+        "Length": 12_500.0, "Count": 1})
+    fill = ifcopenshell.api.root.create_entity(
+        f, ifc_class="IfcEarthworksFill", name="F-1")
+    ifcopenshell.api.spatial.assign_container(
+        f, products=[fill], relating_structure=f.by_type("IfcSite")[0])
+    for name, values in (
+            ("Qto_BaseQuantities", {"Count": 1}),
+            ("Qto_EarthworksFillBaseQuantities", {"LooseVolume": 2.0})):
+        qto = ifcopenshell.api.pset.add_qto(f, product=fill, name=name)
+        ifcopenshell.api.pset.edit_qto(f, qto=qto, properties=values)
+    ifcopenshell.api.classification.add_reference(
+        f, products=[fill], identification="FILL", name="FILL",
+        classification=f.by_type("IfcClassification")[0])
+    tmap = {"project_ref": "B9", "codes": {
+        **PILE_MAP["codes"],
+        "FILL": {"measure": "LooseVolume", "unit": "M3",
+                 "item_number": "0060"}}}
+    costs = {**PILE_COSTS, "FILL": {"cost": 20.0, "labor_hours": None,
+                                    "unit_price": 10.0, "unit": "M3"}}
+    path = tmp_path / "mixed.ifc"
+    f.write(str(path))
+    report = estimate5d.embed_estimate(f, tmap, costs)
+    assert report.qto_sets == "old"
+    assert report.elements_missing_measure == []
+    by_name = {ci.Name: s for ci, s in zip(
+        [c for c in f.by_type("IfcCostItem") if c.CostQuantities],
+        _cost_sets(f))}
+    assert by_name == {"P-1": ["Qto_BaseQuantities"],
+                       "F-1": ["Qto_EarthworksFillBaseQuantities"]}
+    takeoff, _ = build_takeoff(str(path), tmap)
+    row = next(r for r in takeoff["rows"] if r["cost_code"] == "FILL")
+    assert report.by_code["FILL"]["extended"] == pytest.approx(
+        10.0 * row["quantity"])
+    assert row["quantity"] == pytest.approx(2.0)
+
+
+_EXAMPLES = Path(__file__).resolve().parents[2] / "author" / "examples"
+
+
+@pytest.fixture(scope="module")
+def built_estimates(tmp_path_factory):
+    """{(spec, schema, legacy_qto): (estimated file, report)} for two
+    shipped specs built through the registry, with and without the old
+    sets (M.17)."""
+    import copy
+
+    from bimforge.author import paycodes as pc_mod
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.families import registry as reg
+    from bimforge.author.project import ProjectContext
+    from bimforge.bim.ifc_takeoff import normalize_map
+
+    out = tmp_path_factory.mktemp("overlap")
+    built = {}
+    for name in ("demo-box", "caltrans-b3-retaining-wall"):
+        spec0 = reg.load_spec(_EXAMPLES / f"{name}.spec.yaml")
+        for schema in ("IFC4X3_ADD2", "IFC4"):
+            for legacy in (True, False):
+                spec = copy.deepcopy(spec0)
+                spec["project"]["schema"] = schema
+                if schema == "IFC4":
+                    spec["project"].pop("facility", None)
+                ctx = ProjectContext.from_spec(spec["project"])
+                pc = pc_mod.load(spec["paycodes"])
+                al = reg.spec_alignments(spec)
+                model = reg.get(spec["family"])(reg.spec_params(spec, al),
+                                                ctx)
+                reg.place_from_spec(model, spec, al)
+                pc_mod.apply(model, pc)
+                path = out / f"{name}-{schema}-{legacy}.ifc"
+                emit_ifc(model, str(path), pc, legacy_qto=legacy,
+                         sweeps=spec["outputs"].get("ifc_sweeps"))
+                tmap = pc.takeoff_map(model.codes_used())
+                costs = {code: {"cost": 1000.0, "labor_hours": None,
+                                "unit_price": 3.0}
+                         for code in normalize_map(tmap)[0]}
+                f = ifcopenshell.open(str(path))
+                built[(name, schema, legacy)] = (
+                    f, estimate5d.embed_estimate(f, tmap, costs))
+    return built
+
+
+@pytest.mark.parametrize("name", ["demo-box", "caltrans-b3-retaining-wall"])
+@pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
+def test_a_built_model_is_priced_once_from_the_new_sets(built_estimates,
+                                                        name, schema):
+    from bimforge.author.standard_qto import LEGACY_SETS
+    from bimforge.bim.ifc_takeoff import states_new_sets
+
+    totals = {}
+    for legacy in (True, False):
+        f, report = built_estimates[(name, schema, legacy)]
+        assert states_new_sets(f)
+        assert report.qto_sets == "new"
+        assert report.children > 0
+        assert report.elements_missing_measure == []
+        for sets in _cost_sets(f):
+            assert len(sets) == 1
+            assert not set(sets) & set(LEGACY_SETS)
+        totals[legacy] = (report.extended_total, report.children)
+    assert totals[True] == pytest.approx(totals[False])

@@ -143,7 +143,8 @@ def main(argv: list[str] | None = None) -> int:
              "scope": "B-series (excl. b15 masonry soundwalls) + D80-D86,D89-D91B",
              "count": len(manifest), **documents, "files": manifest},
             indent=2,
-        )
+        ) + "\n",
+        encoding="utf-8",
     )
     print(f"\nDownloaded={downloaded} skipped={skipped} failed={failed}")
     print(f"Manifest: {manifest_path}")
