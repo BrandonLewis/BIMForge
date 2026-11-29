@@ -1166,3 +1166,67 @@ def test_specialise_bounds_a_param_by_every_into_only_selector():
     h = ss._specialised(doc, {"t": {4: {}, 8: {}}}, "pack/t")[
         "properties"]["items"]["items"]["properties"]["h"]
     assert h["maximum"] == 100 and "pack/t" in h["description"]
+
+
+def test_specialise_refuses_no_pack_for_a_family_with_selectors():
+    with pytest.raises(ValueError, match="name a tables pack"):
+        ss.specialise("pipe-headwall", [])
+    # a family without selectors may still take none
+    assert ss.specialise("demo-box", []) == ss.family_schema("demo-box")
+
+
+def test_specialise_names_the_tables_a_group_picks_among():
+    sch = ss.specialise("standard-plan", ["caltrans/2025/b3-retaining-wall"])
+    wall_type = sch["properties"]["walls"]["items"]["properties"][
+        "wall_type"]
+    assert ("wall_type picks one of: type_1_case_1, type_1a_case_1, "
+            "type_5_case_1, type_6a_case_1, type_6b_case_1"
+            in wall_type["description"])
+
+
+#: the packs each bounded family is specialised against in the test below
+_BOUND_PACKS = {
+    "pipe-headwall": ["caltrans/2025/d89-pipe-headwall"],
+    "culvert-headwall": ["caltrans/2025/b3-retaining-wall",
+                         "caltrans/2025/d90-headwall"],
+}
+
+
+def _nest(each: str, item: dict) -> dict:
+    """params holding `item` as the one item at `each` (`a[].b[]`)."""
+    node = item
+    for part in reversed([p for p in each.split(".") if p]):
+        node = {part[:-2]: [node]} if part.endswith("[]") else {part: node}
+    return node
+
+
+def test_a_specialised_bound_agrees_with_check_spec_to_the_last_float():
+    from bimforge.author.families.registry import (_load_tables_pack,
+                                                   _merge_tables)
+    import math
+    seen = set()
+    for name in sorted(ss.declared_families()):
+        for sel in ss.selectors(name):
+            refs = _BOUND_PACKS.get(name)
+            if not refs:
+                continue
+            tables: dict = {}
+            for ref in refs:
+                _merge_tables(tables, _load_tables_pack(name, ref))
+            if ss._bound(sel, tables, "t") is None:
+                continue
+            seen.add(name)
+            param = ss._round_up_names(sel["steps"][-1])[0]
+            sch = ss.specialise(name, refs)
+            node = ss._param_node(ss._param_node(sch, sel["each"]), param)
+            top = node["maximum"]
+            v = jsonschema.Draft202012Validator(node)
+            for x, ok in ((math.nextafter(top, -math.inf), True),
+                          (top, True),
+                          (math.nextafter(top, math.inf), False)):
+                params = _nest(sel["each"], {param: x})
+                passes = not ss._check_selector(sel, params, tables, "t")
+                assert passes is ok, (name, x)
+                assert v.is_valid(x) is ok, (name, x)
+    # every bounded selector shipped today
+    assert seen == set(_BOUND_PACKS)

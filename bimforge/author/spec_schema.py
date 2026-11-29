@@ -1113,10 +1113,15 @@ def _describe(sel: dict, tables: dict, label: str) -> str:
             level = None
         elif "group" in step:
             m = step.get("map")
-            targets = [str(t) for t in (m.values() if m is not None else [])
-                       if not isinstance(level, dict) or t in level]
-            parts.append(f"the table {step['group']} names"
-                         + (f" ({', '.join(targets)})" if targets else ""))
+            if m is not None:
+                targets = [str(t) for t in m.values()
+                           if not isinstance(level, dict) or t in level]
+            else:
+                targets = ([str(k) for k in level]
+                           if isinstance(level, dict) else [])
+            parts.append(f"{step['group']} picks one of: "
+                         f"{', '.join(targets)}" if targets
+                         else f"{step['group']} picks a table")
             level = None
         else:
             names = " x ".join(_round_up_names(step))
@@ -1150,7 +1155,8 @@ def _only_into(steps) -> bool:
 
 
 def _bound(sel: dict, tables: dict, label: str):
-    """(maximum, minimum or None, the last key) for a selector whose steps
+    """(maximum, minimum or None, the last key, the key's value plus any
+    grace, for the description) for a selector whose steps
     are all into plus one final single-param round_up, over every item
     (no where): the one bound a static schema can carry honestly. None
     for any other selector, or tables that do not parse (check_spec
@@ -1167,7 +1173,12 @@ def _bound(sel: dict, tables: dict, label: str):
         return None
     _, kv, shown = max(parsed, key=lambda t: t[1])
     low = float(last["min"]) if "min" in last else None
-    return kv[0] + float(last.get("grace", 0.0)), low, shown
+    grace = float(last.get("grace", 0.0))
+    # exactly what _covers accepts: v <= k + grace with a grace, else
+    # k + 1e-9 >= v (the lookups' tolerance), so the schema and check_spec
+    # agree to the last float
+    top = kv[0] + grace if grace else kv[0] + 1e-9
+    return top, low, shown, kv[0] + grace
 
 
 def _group_enum(sel: dict, param: str, node: dict, tables: dict):
@@ -1217,11 +1228,11 @@ def _specialised(doc: dict, tables: dict, label: str) -> dict:
                 continue
             said = line
             if bound and param in _round_up_names(sel["steps"][-1]):
-                top, low, shown = bound
+                top, low, shown, value = bound
                 node["maximum"] = min(node.get("maximum", top), top)
                 if low is not None:
                     node["minimum"] = max(node.get("minimum", low), low)
-                said = f"at most {top:g} (the last row, {shown}): {line}"
+                said = f"at most {value:g} (the last row, {shown}): {line}"
             enum = _group_enum(sel, param, node, tables)
             if enum is not None:
                 node["enum"] = enum
@@ -1237,7 +1248,8 @@ def specialise(name: str, refs, family_paths=()) -> dict:
     written into it, for an agent writing a spec against one agency's
     tables; the shipped schema stays agency-neutral. A selector whose
     steps are all into plus one final single-param round_up gives that
-    param a maximum, the last row's value plus any grace; a group step
+    param a maximum, the last row's value plus its grace (or, with none,
+    plus the lookups' 1e-9 tolerance, as _covers compares); a group step
     may keep its param's enum to the values that have a table. Any other
     bound (pairwise, as box culvert's span x height; or grouped, as B3's
     H per wall type) cannot be put in a static schema honestly: the
@@ -1246,7 +1258,8 @@ def specialise(name: str, refs, family_paths=()) -> dict:
     selectors comes back as family_schema gives it.
 
     Raises KeyError for a family that declares no schema, ValueError for
-    a ref that names no packaged table."""
+    a ref that names no packaged table, or for no refs at all when the
+    family has selectors (a family without may take [])."""
     from bimforge.author.families.registry import (_load_tables_pack,
                                                    _merge_tables,
                                                    _pack_label)
@@ -1254,6 +1267,8 @@ def specialise(name: str, refs, family_paths=()) -> dict:
     if doc is None:
         raise KeyError(f"{name!r} declares no schema")
     refs = [refs] if isinstance(refs, str) else list(refs)
+    if not refs and doc.get("selectors"):
+        raise ValueError(f"{name}: name a tables pack to specialise against")
     tables: dict = {}
     for ref in refs:
         # a copy: a later pack's merge must not reach a cached table
