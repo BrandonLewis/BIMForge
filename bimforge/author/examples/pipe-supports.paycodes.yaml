@@ -1,0 +1,60 @@
+# Pipe supports under a casing span, one group per bid item: the footings'
+# concrete (CY) and reinforcing (LB), the saddles' plate steel (LB), the
+# anchor and collar bolts (LB) and the grout pads (CF). Item numbers are
+# illustrative -- the estimator replaces them per bid. The casing is
+# reference geometry: named "(REFERENCE)", no rule matches it.
+rules:
+  - match: "(?i)grout pad$"
+    group: ps_grout
+  - match: "(?i)bolt$"
+    ifc_class: IfcMechanicalFastener
+    group: ps_bolt
+  - match: "(?i)plate$|strap$"
+    ifc_class: IfcPlate
+    group: ps_plate
+  - match: "(?i)footing rebar"
+    ifc_class: IfcReinforcingBar
+    group: ps_steel
+  - match: "(?i)pipe support footing$"
+    ifc_class: IfcFooting
+    group: ps_concrete
+groups:
+  ps_concrete: {measure: GrossVolume}
+  ps_steel: {measure: Weight}
+  ps_plate: {measure: Weight}
+  ps_bolt: {measure: Weight}
+  ps_grout: {measure: GrossVolume}
+codes:
+  CONC-PIPE-SUPPORT:
+    group: ps_concrete
+    measure: GrossVolume
+    unit: CY
+    item_number: "10"
+    description: "Structural concrete, pipe support footings"
+  BAR-STEEL-PIPE-SUPPORT:
+    group: ps_steel
+    measure: Weight
+    unit: LB
+    item_number: "20"
+    description: "Bar reinforcing steel, pipe support footings"
+    elements_carry_weight: true
+  STEEL-PLATE-PIPE-SUPPORT:
+    group: ps_plate
+    measure: Weight
+    unit: LB
+    item_number: "30"
+    description: "Structural steel plate, pipe support saddles"
+    elements_carry_weight: true
+  BOLTS-PIPE-SUPPORT:
+    group: ps_bolt
+    measure: Weight
+    unit: LB
+    item_number: "40"
+    description: "Anchor bolts and collar strap bolts, pipe supports"
+    elements_carry_weight: true
+  GROUT-PIPE-SUPPORT:
+    group: ps_grout
+    measure: GrossVolume
+    unit: CF
+    item_number: "50"
+    description: "Non-shrink grout pads, pipe supports"
