@@ -1,0 +1,377 @@
+# The properties the Caltrans 2025 classes use, once each: a code means one thing
+# in every class. `units` are the units the sheets print it in; a class's
+# own `unit` says which its sheet uses.
+
+AbutmentType:
+  name: Abutment type
+  datatype: String
+  definition: Abutment the slab ties to, which selects the abutment tie detail.
+AnchorBars:
+  name: Anchor bars
+  datatype: String
+  definition: '"A" bars (pile anchor bars) for the tension column.'
+AnchorPileSpacingA:
+  name: Anchor pile spacing a
+  datatype: Real
+  units: [ft]
+  definition: Dimension "A" between anchor piles in the five-pile group.
+AnchorPileSpacingB:
+  name: Anchor pile spacing b
+  datatype: Real
+  units: [ft]
+  definition: Dimension "B" between anchor piles.
+BarrierDepth:
+  name: Barrier depth
+  datatype: String
+  units: [ft]
+  definition: '"He": depth of the barrier below profile grade, 1''-0" Min to 4''-0" Max.'
+BarrierHeight:
+  name: Barrier height
+  datatype: String
+  units: [ft]
+  definition: Height of the barrier above the deck or finished grade.
+BarsA:
+  name: Bars a
+  datatype: String
+  definition: 'The "a" bars of the sheet''s table: size and spacing as printed.'
+BarsB:
+  name: Bars b
+  datatype: String
+  definition: 'The "b" bars of the sheet''s table: size and spacing as printed.'
+BarsC:
+  name: Bars c
+  datatype: String
+  definition: 'The "c" bars of the sheet''s table: size and spacing as printed.'
+BarsD:
+  name: Bars d
+  datatype: String
+  definition: 'The "d" bars of the sheet''s table: size and spacing as printed.'
+BarsE:
+  name: Bars e
+  datatype: String
+  definition: 'The "e" bars of the sheet''s table: size and spacing as printed.'
+BarsH1:
+  name: Bars h1
+  datatype: String
+  definition: h1 bars as tabulated.
+BarsH2:
+  name: Bars h2
+  datatype: String
+  definition: h2 bars as tabulated.
+BarsH3:
+  name: Bars h3
+  datatype: String
+  definition: h3 bars as tabulated.
+Batter:
+  name: Batter
+  datatype: Real
+  units: [ratio]
+  definition: Batter of the stem's sloped face, horizontal per 12 vertical as printed.
+BleederSpacing:
+  name: Bleeder spacing
+  datatype: Real
+  units: [ft]
+  definition: '"PIPE 2 Std DRAIN @ 20''-0" Max CENTERS ON LOW SIDE OF DECK".'
+BridgeType:
+  name: Bridge type
+  datatype: String
+  definition: 'Bridge type column of the "a" table: CIP/PS (cast-in-place prestressed) or all others.'
+ConduitDiameter:
+  name: Conduit diameter
+  datatype: Real
+  units: [in]
+  definition: >-
+    Nominal conduit size; the sheet covers conduit less than 4" (2" Max in railing and overhang, 3" Max
+    in box girder).
+DeckConcretePlaced:
+  name: Deck concrete placed
+  datatype: String
+  definition: Season the deck concrete is placed, which selects the "a" column.
+DesignCapacity:
+  name: Design capacity
+  datatype: String
+  definition: The pile's design capacity class, as the sheet's DESIGN CAPACITY heading prints it.
+DesignHeight:
+  name: Design height
+  datatype: String
+  units: [ft]
+  definition: 'Design "H": the height the sheet''s table is entered with.'
+DrainLocation:
+  name: Drain location
+  datatype: String
+  definition: Where the drain sits in the deck section, as the sheet labels it.
+EdgeType:
+  name: Edge type
+  datatype: String
+  definition: Approach slab edge detail on B9-5.
+EffectiveFootingWidthExtremeI:
+  name: Effective footing width extreme i
+  datatype: Real
+  units: [ft]
+  definition: B' at the extreme event limit state I (Ext I row).
+EffectiveFootingWidthExtremeII:
+  name: Effective footing width extreme ii
+  datatype: Real
+  units: [ft]
+  definition: B' at the extreme event limit state II (Ext II row, collision load CT).
+EffectiveFootingWidthService:
+  name: Effective footing width service
+  datatype: Real
+  units: [ft]
+  definition: 'B'' at the service limit state I (Ser row): effective footing width.'
+EffectiveFootingWidthStrength:
+  name: Effective footing width strength
+  datatype: Real
+  units: [ft]
+  definition: B' at the strength limit state I (Str row).
+EmbedmentE:
+  name: Embedment e
+  datatype: String
+  units: [ft]
+  definition: '"E" dimension (anchor bar embedment) for the tension column.'
+EndTreatment:
+  name: End treatment
+  datatype: String
+  definition: The end bevel alternative.
+FabricHeight:
+  name: Fabric height
+  datatype: String
+  units: [ft]
+  definition: Width of the chain link fabric as installed.
+FootingDepth:
+  name: Footing depth
+  datatype: Real
+  units: [ft]
+  definition: '"D": trench footing depth from the TRENCH FOOTING table.'
+FootingThickness:
+  name: Footing thickness
+  datatype: String
+  units: [ft]
+  definition: 'F: footing thickness.'
+FootingWidth:
+  name: Footing width
+  datatype: Real
+  units: [ft]
+  definition: 'W: overall footing width, toe edge to heel edge.'
+GateWidth:
+  name: Gate width
+  datatype: String
+  units: [ft]
+  definition: Gate width.
+GrossBearingStressExtremeI:
+  name: Gross bearing stress extreme i
+  datatype: Real
+  units: [ksf]
+  definition: qo at the extreme event limit state I.
+GrossBearingStressExtremeII:
+  name: Gross bearing stress extreme ii
+  datatype: Real
+  units: [ksf]
+  definition: qo at the extreme event limit state II.
+GrossBearingStressStrength:
+  name: Gross bearing stress strength
+  datatype: Real
+  units: [ksf]
+  definition: 'qo at the strength limit state I: gross uniform bearing stress.'
+GroundCase:
+  name: Ground case
+  datatype: String
+  definition: >-
+    Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
+    ground on the opposite side.
+HeelStirrupCount:
+  name: Heel stirrup count
+  datatype: Integer
+  units: [EA]
+  definition: '"No. of Heel Stirrups" as tabulated.'
+HeelWidth:
+  name: Heel width
+  datatype: Real
+  units: [ft]
+  definition: 'B: heel width, from the stem''s front face to the footing''s heel edge.'
+InspectionTubes:
+  name: Inspection tubes
+  datatype: String
+  definition: Whether the pile is built with or without inspection tubes.
+InstallationType:
+  name: Installation type
+  datatype: String
+  definition: How the line is carried, as the sheet's installation views label it.
+JointOpeningWidth:
+  name: Joint opening width
+  datatype: Real
+  units: [in]
+  definition: '"a": the joint opening required, from the DIMENSIONS "a" OF JOINT REQUIRED table.'
+MaximumFillHeight:
+  name: Maximum fill height
+  datatype: Real
+  units: [ft]
+  definition: MAXIMUM HEIGHT OF FILL for the span and plate thickness.
+MaximumTensileTestForce:
+  name: Maximum tensile test force
+  datatype: String
+  definition: Maximum tensile test force per pile, as printed (kips).
+MovementRange:
+  name: Movement range
+  datatype: String
+  units: [in]
+  definition: MR, movement range of the joint, shown on other plan sheets.
+NetBearingStressService:
+  name: Net bearing stress service
+  datatype: Real
+  units: [ksf]
+  definition: 'q''o at the service limit state I: net bearing stress, OG assumed to be FG at toe.'
+NominalDiameter:
+  name: Nominal diameter
+  datatype: String
+  units: [in]
+  definition: Nominal diameter of the pipe.
+OutletDiameter:
+  name: Outlet diameter
+  datatype: Real
+  units: [in]
+  definition: '"4" OUTLET, 2" OR 3" IF NOTED".'
+PileAlternative:
+  name: Pile alternative
+  datatype: String
+  definition: The pile alternative the Contractor builds, by the sheet's letter.
+PileDiameter:
+  name: Pile diameter
+  datatype: Real
+  units: [in]
+  definition: Nominal pile diameter.
+PileLength:
+  name: Pile length
+  datatype: Real
+  units: [ft]
+  definition: '"L": pile length from the pile data table.'
+PileReinforcement:
+  name: Pile reinforcement
+  datatype: String
+  definition: Pile longitudinal reinforcement from the pile data table.
+PileSpacing:
+  name: Pile spacing
+  datatype: Real
+  units: [ft]
+  definition: '"S": pile spacing from the pile data table (maximum; may be reduced).'
+PileType:
+  name: Pile type
+  datatype: String
+  definition: The pile type the load test pile and anchor piles are built as.
+PlateThickness:
+  name: Plate thickness
+  datatype: Real
+  units: [in]
+  definition: Specified steel plate thickness (includes galvanization).
+PostSpacing:
+  name: Post spacing
+  datatype: Real
+  units: [ft]
+  definition: Post spacing, centre to centre, within the sheet's limits.
+RailHeight:
+  name: Rail height
+  datatype: String
+  units: [ft]
+  definition: Height of the top of rail above the walking or deck surface.
+RequiredNominalTensionResistance:
+  name: Required nominal tension resistance
+  datatype: String
+  definition: >-
+    The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
+    the Pile Data Table on the project plans.
+Rise:
+  name: Rise
+  datatype: String
+  units: [ft]
+  definition: >-
+    Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).
+RoadwayPavement:
+  name: Roadway pavement
+  datatype: String
+  definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+Skew:
+  name: Skew
+  datatype: String
+  units: [deg]
+  definition: Skew angle of the joint, slab or drain layout.
+SkewArrangement:
+  name: Skew arrangement
+  datatype: String
+  definition: Plan arrangement of the drain assembly by skew, as the sheet labels it.
+SlabLength:
+  name: Slab length
+  datatype: String
+  units: [ft]
+  definition: Approach slab length along the roadway, to the transverse joint.
+SoilFrictionAngle:
+  name: Soil friction angle
+  datatype: Real
+  units: [deg]
+  definition: Soil friction angle (phi) column the footing or pile table is entered with.
+SoilPressure:
+  name: Soil pressure
+  datatype: Real
+  units: [ksf]
+  definition: Soil pressure under the structure, as tabulated, ksf.
+SpacingS:
+  name: Spacing s
+  datatype: Real
+  units: [in]
+  definition: >-
+    SPACING "S" (read off the sheet image): the spacing marked "S" in the ELEVATION between the stem's
+    vertical bar groups; the typical section calls out the d bars and the footing transverse #4/#5 bars
+    "@ "S"".
+Span:
+  name: Span
+  datatype: String
+  units: [ft]
+  definition: Clear span, as the sheet's table keys it.
+StemThickness:
+  name: Stem thickness
+  datatype: Real
+  units: [ft]
+  definition: 'T: stem or wall thickness.'
+StirrupsZone1:
+  name: Stirrups zone1
+  datatype: String
+  definition: Zone 1 s bars (stirrups) as tabulated.
+StirrupsZone2:
+  name: Stirrups zone2
+  datatype: String
+  definition: Zone 2 s bars (stirrups) as tabulated.
+SupportSpacing:
+  name: Support spacing
+  datatype: String
+  units: [ft]
+  definition: >-
+    Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
+    image); box girder cradles "@ 10'-0" CENTERS".
+Thickness:
+  name: Thickness
+  datatype: String
+  units: [ft]
+  definition: Thickness of the slab or layer, as the sheet gives it.
+ToeStirrupCount:
+  name: Toe stirrup count
+  datatype: Integer
+  units: [EA]
+  definition: '"No. of Toe Stirrups" as tabulated.'
+ToeWidth:
+  name: Toe width
+  datatype: Real
+  units: [ft]
+  definition: 'C: toe width, from the footing''s toe edge to the stem''s front face.'
+Variant:
+  name: Variant
+  datatype: String
+  definition: Variant of the type, as the sheet names it.
+WallHeight:
+  name: Wall height
+  datatype: String
+  units: [ft]
+  definition: Wall height "H" the sheet's tables are entered with.
+WallOpening:
+  name: Wall opening
+  datatype: String
+  units: [ft]
+  definition: Clear wall opening for the gate.

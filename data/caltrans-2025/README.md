@@ -17,6 +17,16 @@ and every section of the specifications, each classed *type*, *detail* or *not
 modelled* as `docs/agency-packs.md` defines. A *type* sheet is one the Caltrans
 dictionary must hold a class for. `tests/test_caltrans_inventory.py` checks it.
 
+`classes/` holds the dictionary's sources, one file per series of sheets
+(`b.yaml`, `d.yaml`) and the properties they share (`properties.yaml`): each
+class cites its sheet, its IFC class and why, the specification sections and
+standard item codes that govern and pay for it, and what the sheet tabulates.
+`notes` quote the sheet's limits; `unread` lists what could not be read off
+the sheet, never guessed. `scripts/build_caltrans_dictionary.py` builds them
+into `bimforge/caltrans/dictionary/caltrans-2025.bsdd.json` (bSDD import
+format), and `tests/test_caltrans_dictionary.py` holds the two in step and
+against the inventory.
+
 The tables are package data now: `bimforge/caltrans/tables/2025/`, read with
 `bimforge.caltrans.load_table` or a spec's `params.tables_pack`. They are
 hand-transcribed dimension, quantity and reinforcement tables from the
