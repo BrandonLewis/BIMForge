@@ -272,8 +272,12 @@ def _move_checks(rebuilt, report: CarryReport) -> None:
     checks moving to one destination (Qto_BaseQuantities.X,
     Qto_TakeoffBaseQuantities.X, a standard set's X) the later approved
     moves, Qto_BaseQuantities on a tie. A move not made is reported with
-    `skipped`; its check stays where it was, on an old set still a check
-    of what the overlap release writes."""
+    `skipped`; its check stays where it was: on an old set, still a check
+    of what the overlap release writes; on a standard set, lapsed, since
+    the rebuild no longer states it there. A move between sets compares
+    the carried value at its destination, so a name whose meaning differs
+    there (an area slab's Width, its thickness, rebuilt as a line slab,
+    whose Width is the ribbon's) reads as disagreeing, never as current."""
     from bimforge.author.standard_qto import LEGACY_SET
     from bimforge.bim.checks import LEVEL
     links: dict[int, list] = {}

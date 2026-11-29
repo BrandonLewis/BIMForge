@@ -10,7 +10,7 @@ Quantities in buildingSMART's standard quantity sets (M.17, #<PR>). This release
 
 **For BidSheet.ai and other `est-bim` callers:** `est-bim estimate5d` now prices the road-corridor example, which 0.1.134 refused (see Fixed). The first import of a 0.1.135 file reports every modelled quantity as changed, once, with identical values. `est-bim validate` now checks in its own code that a classified element carries a quantity to measure, where `takeoff.ids` checked it before. The finding keeps its label and section, and its message is new. The takeoff JSON names the measure each element was read under. On a 0.1.135 file, which keeps the old sets, a wall's GrossArea still reads from the old set (measure `GrossArea`), and so does a rebar's `GrossWeight`. From 0.1.136, when the old sets are gone, the per-element measure for them becomes `GrossFootPrintArea` (IFC4: `GrossFootprintArea`) and `Weight`, as it already is on a file with the new sets alone. `ifc2gis` attributes change the same way: the `GrossArea` and `GrossWeight` attributes go and `GrossFootPrintArea` and `Weight` stay. Totals are unchanged.
 
-**For IFC readers (ProjectCommand among them):** each cost item references the one quantity it priced, in the new sets. `carry_forward` moves a check on an old set's quantity to the set the rebuilt element states it in, and reports each move.
+**For IFC readers (ProjectCommand among them):** each cost item references the one quantity it priced, in the new sets. `carry_forward` moves a check on an old set's quantity, or on a standard-set quantity the rebuilt element no longer states there, to the set the rebuilt element states it in, and reports each move.
 
 ### Added
 
@@ -116,8 +116,10 @@ Quantities in buildingSMART's standard quantity sets (M.17, #<PR>). This release
   or lapsed, never gone. A wall's GrossArea check becomes
   `GrossFootPrintArea` (IFC4: `GrossFootprintArea`), retitled. A check
   already on the destination wins, and a move not made stays on the old
-  set. A check on a `dxf2bim` slab's or wall's standard set follows the
-  quantities this release moves (see `dxf2bim` below): a line-drawn slab's
+  set. A check on a class's standard set that the rebuilt element no
+  longer states there follows the quantity, which is how a `dxf2bim`
+  slab's or wall's checks follow what this release moves (see `dxf2bim`
+  below): a line-drawn slab's
   `Qto_SlabBaseQuantities` Length, Width and Height, and an area-drawn
   wall's `Qto_WallBaseQuantities` Width and Perimeter, go to
   `BIMForge_BaseQuantities`, and the wall's GrossArea to its
