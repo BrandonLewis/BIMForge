@@ -5480,6 +5480,14 @@
       "DocumentReference": "Caltrans 2025 Standard Plans B6-21",
       "ClassProperties": [
         {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "B6-21",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
           "Code": "StandardPlan",
           "PropertyCode": "StandardPlan",
           "PropertySet": "Caltrans_StandardPlan",
@@ -5616,6 +5624,14 @@
       "DocumentReference": "Caltrans 2025 Standard Plans B6-21",
       "ClassProperties": [
         {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "B6-21",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
           "Code": "StandardPlan",
           "PropertyCode": "StandardPlan",
           "PropertySet": "Caltrans_StandardPlan",
@@ -5662,6 +5678,14 @@
       "CountryOfOrigin": "US",
       "DocumentReference": "Caltrans 2025 Standard Plans B6-21",
       "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "B6-21",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
         {
           "Code": "StandardPlan",
           "PropertyCode": "StandardPlan",
@@ -5814,7 +5838,7 @@
         "IfcWasteTerminalGULLYSUMP"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-5, B7-8",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-8",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -5890,7 +5914,7 @@
         "IfcWasteTerminalGULLYSUMP"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-5, B7-8",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-6, B7-8",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -9178,7 +9202,7 @@
           "PropertyCode": "NominalDiameter",
           "PropertySet": "Caltrans_StandardPlan",
           "IsRequired": true,
-          "Description": "Nominal pipe size; the sheet covers pipe sizes less than 4\". Values are the sizes items.txt pays on a bridge. Selects or sizes the type, as the sheet tabulates against it.",
+          "Description": "Nominal pipe size; the sheet covers pipe sizes less than 4\". Values are the sizes the 2026-04-20 item code list pays on a bridge. Selects or sizes the type, as the sheet tabulates against it.",
           "AllowedValues": [
             {
               "Code": "2",
@@ -9900,6 +9924,11 @@
           "PropertySet": "Caltrans_Specification",
           "IsRequired": false,
           "AllowedValues": [
+            {
+              "Code": "19",
+              "Value": "19",
+              "Description": "Section 19 EARTHWORK"
+            },
             {
               "Code": "51",
               "Value": "51",
@@ -23523,6 +23552,10 @@
         {
           "RelationType": "IsPartOf",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/d87a-corrugated-metal-pipe-downdrain"
+        },
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/d87b-plastic-pipe-downdrain"
         }
       ]
     },
@@ -25538,30 +25571,6 @@
           "Description": "Basket volume as tabulated. Tabulated by the sheet for the selected type.",
           "AllowedValues": [
             {
-              "Code": "2.0",
-              "Value": "2.0"
-            },
-            {
-              "Code": "3.0",
-              "Value": "3.0"
-            },
-            {
-              "Code": "4.0",
-              "Value": "4.0"
-            },
-            {
-              "Code": "1.0",
-              "Value": "1.0"
-            },
-            {
-              "Code": "1.5",
-              "Value": "1.5"
-            },
-            {
-              "Code": "2.0",
-              "Value": "2.0"
-            },
-            {
               "Code": "0.66",
               "Value": "0.66"
             },
@@ -25572,6 +25581,22 @@
             {
               "Code": "1.33",
               "Value": "1.33"
+            },
+            {
+              "Code": "1.5",
+              "Value": "1.5"
+            },
+            {
+              "Code": "2.0",
+              "Value": "2.0"
+            },
+            {
+              "Code": "3.0",
+              "Value": "3.0"
+            },
+            {
+              "Code": "4.0",
+              "Value": "4.0"
             }
           ]
         },
@@ -27783,19 +27808,13 @@
       "Code": "BarrierDepth",
       "Name": "Barrier depth",
       "DataType": "String",
-      "Definition": "\"He\": depth of the barrier below profile grade, 1'-0\" Min to 4'-0\" Max.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "\"He\": depth of the barrier below profile grade, 1'-0\" Min to 4'-0\" Max. Printed in ft."
     },
     {
       "Code": "BarrierHeight",
       "Name": "Barrier height",
       "DataType": "String",
-      "Definition": "Height of the barrier above the deck or finished grade.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Height of the barrier above the deck or finished grade. Printed in ft."
     },
     {
       "Code": "BarsA",
@@ -27921,19 +27940,13 @@
       "Code": "BeamDepth",
       "Name": "Beam depth",
       "DataType": "String",
-      "Definition": "\"B\" dimension of the stiffening beam.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "\"B\" dimension of the stiffening beam. Printed in ft."
     },
     {
       "Code": "BeamWidth",
       "Name": "Beam width",
       "DataType": "String",
-      "Definition": "\"A\" dimension of the stiffening beam.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "\"A\" dimension of the stiffening beam. Printed in ft."
     },
     {
       "Code": "BearingService",
@@ -27996,19 +28009,13 @@
       "Code": "CableDiameter",
       "Name": "Cable diameter",
       "DataType": "String",
-      "Definition": "Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: \"3/4\" dia cable shown, 1/2\" dia cable is allowable for pipe downdrain diameters of 8\" to 15\". Use 1 1/2\" dimension for 3/4\" cable and 1 1/4\" dimension for 1/2\" cable.\" Cable is \"6 x 19 - IWRC (GALVANIZED)\".",
-      "Units": [
-        "in"
-      ]
+      "Definition": "Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: \"3/4\" dia cable shown, 1/2\" dia cable is allowable for pipe downdrain diameters of 8\" to 15\". Use 1 1/2\" dimension for 3/4\" cable and 1 1/4\" dimension for 1/2\" cable.\" Cable is \"6 x 19 - IWRC (GALVANIZED)\". Printed in in."
     },
     {
       "Code": "CellCount",
       "Name": "Cell count",
       "DataType": "String",
-      "Definition": "Number of cells. D82: \"For culverts with more than two cells, use dimensions and reinforcement for the standard \"double box culvert\". Reduce spacing of \"f\" bars and \"b\" bars by 1/2\"\".",
-      "Units": [
-        "EA"
-      ]
+      "Definition": "Number of cells. D82: \"For culverts with more than two cells, use dimensions and reinforcement for the standard \"double box culvert\". Reduce spacing of \"f\" bars and \"b\" bars by 1/2\"\". Printed in EA."
     },
     {
       "Code": "ChannelDepth",
@@ -28098,10 +28105,7 @@
       "Code": "DesignHeight",
       "Name": "Design height",
       "DataType": "String",
-      "Definition": "Design \"H\": the height the sheet's table is entered with.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Design \"H\": the height the sheet's table is entered with. Printed in ft."
     },
     {
       "Code": "DesignWallHeight",
@@ -28248,10 +28252,7 @@
       "Code": "ElementSlope",
       "Name": "Element slope",
       "DataType": "String",
-      "Definition": "The ELEMENT SLOPE row of the WARPED WINGWALLS table: 1/4:1, 3/4:1 or 1 1/4:1 as printed.",
-      "Units": [
-        "ratio"
-      ]
+      "Definition": "The ELEMENT SLOPE row of the WARPED WINGWALLS table: 1/4:1, 3/4:1 or 1 1/4:1 as printed. Printed in ratio."
     },
     {
       "Code": "EllipticalCageSteelArea",
@@ -28263,10 +28264,7 @@
       "Code": "EmbedmentE",
       "Name": "Embedment e",
       "DataType": "String",
-      "Definition": "\"E\" dimension (anchor bar embedment) for the tension column.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "\"E\" dimension (anchor bar embedment) for the tension column. Printed in ft."
     },
     {
       "Code": "EndSectionDimensions",
@@ -28305,10 +28303,7 @@
       "Code": "FabricHeight",
       "Name": "Fabric height",
       "DataType": "String",
-      "Definition": "Width of the chain link fabric as installed.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Width of the chain link fabric as installed. Printed in ft."
     },
     {
       "Code": "FillSlope",
@@ -28347,10 +28342,7 @@
       "Code": "FootingThickness",
       "Name": "Footing thickness",
       "DataType": "String",
-      "Definition": "F: footing thickness.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "F: footing thickness. Printed in ft."
     },
     {
       "Code": "FootingWidth",
@@ -28377,10 +28369,7 @@
       "Code": "GateWidth",
       "Name": "Gate width",
       "DataType": "String",
-      "Definition": "Gate width.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Gate width. Printed in ft."
     },
     {
       "Code": "GrateCount",
@@ -28401,10 +28390,7 @@
       "Code": "GrateSlotHeight",
       "Name": "Grate slot height",
       "DataType": "String",
-      "Definition": "Grate slot height (2 1/2\" or 6\" grate).",
-      "Units": [
-        "in"
-      ]
+      "Definition": "Grate slot height (2 1/2\" or 6\" grate). Printed in in."
     },
     {
       "Code": "GrateType",
@@ -28672,10 +28658,7 @@
       "Code": "MaxWallHeight",
       "Name": "Max wall height",
       "DataType": "String",
-      "Definition": "Maximum wall height \"H\", the row of the sheet's table.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Maximum wall height \"H\", the row of the sheet's table. Printed in ft."
     },
     {
       "Code": "MaxWingwallLength",
@@ -28705,10 +28688,7 @@
       "Code": "MovementRange",
       "Name": "Movement range",
       "DataType": "String",
-      "Definition": "MR, movement range of the joint, shown on other plan sheets.",
-      "Units": [
-        "in"
-      ]
+      "Definition": "MR, movement range of the joint, shown on other plan sheets. Printed in in."
     },
     {
       "Code": "NetBearingStressService",
@@ -28723,10 +28703,7 @@
       "Code": "NominalDiameter",
       "Name": "Nominal diameter",
       "DataType": "String",
-      "Definition": "Nominal diameter of the pipe.",
-      "Units": [
-        "in"
-      ]
+      "Definition": "Nominal diameter of the pipe. Printed in in."
     },
     {
       "Code": "OuterCageSteelArea",
@@ -28846,10 +28823,7 @@
       "Code": "RailHeight",
       "Name": "Rail height",
       "DataType": "String",
-      "Definition": "Height of the top of rail above the walking or deck surface.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Height of the top of rail above the walking or deck surface. Printed in ft."
     },
     {
       "Code": "RearFaceReinforcement",
@@ -28867,10 +28841,7 @@
       "Code": "Rise",
       "Name": "Rise",
       "DataType": "String",
-      "Definition": "Rise of the undercrossing, paired with the span on the same table row (read off the sheet image).",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Rise of the undercrossing, paired with the span on the same table row (read off the sheet image). Printed in ft."
     },
     {
       "Code": "RiserDiameter",
@@ -28906,10 +28877,7 @@
       "Code": "ScreenLength",
       "Name": "Screen length",
       "DataType": "String",
-      "Definition": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Total screen length \"C\" from the D139A design chart. Read off the D139A INCLINED SCREEN DESIGN CHART image: A 3'-4\" 5.83 cfs, B 5'-0\" 8.74, C 6'-8\" 11.65, D 8'-4\" 14.57, E 10'-0\" 17.48, F 11'-8\" 20.39. Printed in ft."
     },
     {
       "Code": "ScreenMaterial",
@@ -28939,10 +28907,7 @@
       "Code": "Skew",
       "Name": "Skew",
       "DataType": "String",
-      "Definition": "Skew angle of the joint, slab or drain layout.",
-      "Units": [
-        "deg"
-      ]
+      "Definition": "Skew angle of the joint, slab or drain layout. Printed in deg."
     },
     {
       "Code": "SkewArrangement",
@@ -28954,10 +28919,7 @@
       "Code": "SlabLength",
       "Name": "Slab length",
       "DataType": "String",
-      "Definition": "Approach slab length along the roadway, to the transverse joint.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Approach slab length along the roadway, to the transverse joint. Printed in ft."
     },
     {
       "Code": "SlopeLength",
@@ -29017,10 +28979,7 @@
       "Code": "Span",
       "Name": "Span",
       "DataType": "String",
-      "Definition": "Clear span, as the sheet's table keys it.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Clear span, as the sheet's table keys it. Printed in ft."
     },
     {
       "Code": "StemThickness",
@@ -29047,10 +29006,7 @@
       "Code": "SupportSpacing",
       "Name": "Support spacing",
       "DataType": "String",
-      "Definition": "Spacing of conduit hangers or straps from TABLE A, 10'-0\" for every conduit size (read off the sheet image); box girder cradles \"@ 10'-0\" CENTERS\".",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Spacing of conduit hangers or straps from TABLE A, 10'-0\" for every conduit size (read off the sheet image); box girder cradles \"@ 10'-0\" CENTERS\". Printed in ft."
     },
     {
       "Code": "TaperDimensions",
@@ -29071,10 +29027,7 @@
       "Code": "Thickness",
       "Name": "Thickness",
       "DataType": "String",
-      "Definition": "Thickness of the slab or layer, as the sheet gives it.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Thickness of the slab or layer, as the sheet gives it. Printed in ft."
     },
     {
       "Code": "ThicknessAtCulvert",
@@ -29152,19 +29105,13 @@
       "Code": "WallHeight",
       "Name": "Wall height",
       "DataType": "String",
-      "Definition": "Wall height \"H\" the sheet's tables are entered with.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Wall height \"H\" the sheet's tables are entered with. Printed in ft."
     },
     {
       "Code": "WallOpening",
       "Name": "Wall opening",
       "DataType": "String",
-      "Definition": "Clear wall opening for the gate.",
-      "Units": [
-        "ft"
-      ]
+      "Definition": "Clear wall opening for the gate. Printed in ft."
     },
     {
       "Code": "WallReinforcement",
