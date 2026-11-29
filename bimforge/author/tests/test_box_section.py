@@ -61,6 +61,15 @@ def test_quoted_cover_keys_are_indexed_as_written():
         BoxCulvertSection(1, 8.0, 5.0, 21.0, quoted)
 
 
+def test_one_cover_tabulated_twice_is_refused():
+    # {10: row, "10": row} would let one row silently shadow the other
+    rows = TABLE["single"]["8x5"]["covers"]
+    tbl = {"single": {"8x5": {"covers": {10: rows[10], "10": rows[20]}}}}
+    with pytest.raises(ValueError, match=r"earth cover 10 is tabulated twice "
+                                         r"\(10 and '10'\)"):
+        BoxCulvertSection(1, 8.0, 5.0, 10.0, tbl)
+
+
 def test_float_cover_key_is_kept():
     rows = TABLE["single"]["8x5"]["covers"]
     tbl = {"single": {"8x5": {"covers": {10.0: rows[10], 20.5: rows[20]}}}}

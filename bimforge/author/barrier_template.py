@@ -185,7 +185,7 @@ def build_barrier(tmpl: BarrierTemplate, params: dict, ctx) -> StructureModel:
             raise ValueError(
                 f"{name}: a run needs straight_length_ft, path or on "
                 f"(a straight length; a path of straight and arc segments; "
-                f"or on: {{from_station, to_station, offset}} along the "
+                f"or \"on\": {{from_station, to_station, offset}} along the "
                 f"project's alignment)")
         length = float(run["straight_length_ft"])
         start_kind, end_kind = end_kinds(run)

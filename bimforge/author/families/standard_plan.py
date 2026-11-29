@@ -65,9 +65,11 @@ def _cuts(w):
     s0, s1 = w["beg"]["station"], w["end"]["station"]
     cuts = {s0, s1}
     t = w["top_of_wall"]
-    if not t["grid_ft"] > 0:
-        raise ValueError(f"{w['name']}: top_of_wall.grid_ft {t['grid_ft']:g} "
-                         f"must be > 0 (the spacing of its elevs)")
+    g = t.get("grid_ft")
+    if (isinstance(g, bool) or not isinstance(g, (int, float))
+            or not (g > 0 and math.isfinite(g))):
+        raise ValueError(f"{w['name']}: top_of_wall.grid_ft {g!r} must be a "
+                         f"finite number > 0 (the spacing of its elevs)")
     x = t["start_station"]
     while x < s1:
         if s0 < x < s1:
