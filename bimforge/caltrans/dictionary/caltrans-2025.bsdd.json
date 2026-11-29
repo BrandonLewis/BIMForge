@@ -1070,7 +1070,7 @@
         "IfcSurfaceFeatureSYMBOLMARKING"
       ],
       "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans 2025 Standard Plans A24A, A24H",
+      "DocumentReference": "Caltrans 2025 Standard Plans A24A",
       "ClassProperties": [
         {
           "Code": "StandardPlan",
@@ -1154,6 +1154,204 @@
             {
               "Code": "42",
               "Value": "42"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "84",
+              "Value": "84",
+              "Description": "Section 84 MARKINGS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "840515",
+              "Value": "840515",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840516",
+              "Value": "840516",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)"
+            },
+            {
+              "Code": "840517",
+              "Value": "840517",
+              "Description": "PREFORMED THERMOPLASTIC PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840519",
+              "Value": "840519",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840596",
+              "Value": "840596",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "840597",
+              "Value": "840597",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "840625",
+              "Value": "840625",
+              "Description": "TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840637",
+              "Value": "840637",
+              "Description": "TWO-COMPONENT PAINT PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "840665",
+              "Value": "840665",
+              "Description": "PAINT PAVEMENT MARKING (1-COAT) (SQFT)"
+            },
+            {
+              "Code": "840666",
+              "Value": "840666",
+              "Description": "PAINT PAVEMENT MARKING (2-COAT) (SQFT)"
+            },
+            {
+              "Code": "846012",
+              "Value": "846012",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (SQFT)"
+            },
+            {
+              "Code": "847080",
+              "Value": "847080",
+              "Description": "CROSSWALK AND PAVEMENT MARKING TAPE (SQFT)"
+            },
+            {
+              "Code": "847102",
+              "Value": "847102",
+              "Description": "CROSSWALK AND PAVEMENT MARKING TAPE WITH CONTRAST (SQFT)"
+            },
+            {
+              "Code": "847124",
+              "Value": "847124",
+              "Description": "THERMOPLASTIC PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "847126",
+              "Value": "847126",
+              "Description": "THERMOPLASTIC CROSSWALK AND PAVEMENT MARKING (ENHANCED WET NIGHT VISIBILITY) (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "847148",
+              "Value": "847148",
+              "Description": "METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (SQFT)"
+            },
+            {
+              "Code": "847170",
+              "Value": "847170",
+              "Description": "METHYL METHACRYLATE PAINT TRAFFIC STRIPE CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)"
+            },
+            {
+              "Code": "847192",
+              "Value": "847192",
+              "Description": "TWO-COMPONENT PAINT CROSSWALK AND PAVEMENT MARKING (RECESSED) (SQFT)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "a24h-pavement-marking-arrow",
+      "Name": "Pavement marking arrow (circular and U-turn)",
+      "ClassType": "Class",
+      "Definition": "A pavement marking arrow on a 1'-0\" grid: Type IX (U-turn) and Types FH I to FH V, the optional and mandatory lane use circular arrows, each with its painted area A in square feet.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSurfaceFeature",
+        "IfcSurfaceFeatureSYMBOLMARKING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans A24H",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "A24H",
+          "IsRequired": true
+        },
+        {
+          "Code": "ArrowType",
+          "PropertyCode": "ArrowType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Arrow type as the sheet labels it: IX U-turn; FH III optional lane use circular; FH V mandatory lane use circular. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "IX",
+              "Value": "IX"
+            },
+            {
+              "Code": "FH I",
+              "Value": "FH I"
+            },
+            {
+              "Code": "FH II",
+              "Value": "FH II"
+            },
+            {
+              "Code": "FH III",
+              "Value": "FH III"
+            },
+            {
+              "Code": "FH IV",
+              "Value": "FH IV"
+            },
+            {
+              "Code": "FH V",
+              "Value": "FH V"
+            }
+          ]
+        },
+        {
+          "Code": "MarkingArea",
+          "PropertyCode": "MarkingArea",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"A\" of the marking, square feet, as printed under each figure: IX 26, FH I 50, FH II 38, FH III 35, FH IV 28, FH V 23 (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "26",
+              "Value": "26"
+            },
+            {
+              "Code": "50",
+              "Value": "50"
+            },
+            {
+              "Code": "38",
+              "Value": "38"
+            },
+            {
+              "Code": "35",
+              "Value": "35"
+            },
+            {
+              "Code": "28",
+              "Value": "28"
+            },
+            {
+              "Code": "23",
+              "Value": "23"
             }
           ]
         },
@@ -20872,6 +21070,315 @@
             {
               "Code": "DRAIN WITH HAUNCHED OVERHANG",
               "Value": "DRAIN WITH HAUNCHED OVERHANG"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-drain-type-a",
+      "Name": "Deck drain Type A",
+      "ClassType": "Class",
+      "Definition": "DRAIN - TYPE \"A\" DETAIL 7-1: a PIPE 6 Std (Galv) drain through the deck under bars 3/4\" dia x 1'-3\", its top set 1/2\" below the deck roadway surface, in a 1'-3\" sloped-concrete basin.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-drain-type-b",
+      "Name": "Deck drain Type B",
+      "ClassType": "Class",
+      "Definition": "DRAIN - TYPE \"B\" DETAIL 7-3, \"For Type 25 barrier railing\": a PIPE 6 Std (Galv) drain at the barrier, 1'-6\" wide recess, 4'-0\" Min from an expansion joint in the rail, an electrolier or a pull box.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-area-drain",
+      "Name": "Area drain",
+      "ClassType": "Class",
+      "Definition": "AREA DRAIN DETAIL 7-4: a 9\" dia cast iron galvanized unit with a grate held by 1/4\" dia x 3/4\" long brass machine screws, 5\" deep, with a 4\" outlet (\"2\" OR 3\" IF NOTED\").",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "OutletDiameter",
+          "PropertyCode": "OutletDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"4\" OUTLET, 2\" OR 3\" IF NOTED\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "2",
+              "Value": "2"
+            },
+            {
+              "Code": "3",
+              "Value": "3"
+            },
+            {
+              "Code": "4",
+              "Value": "4"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-pedestrian-structure-drain",
+      "Name": "Pedestrian structure drain",
+      "ClassType": "Class",
+      "Definition": "PEDESTRIAN STRUCTURE DRAIN DETAIL 7-5: a PIPE 4 Std x 6\" drain, male threads if required, under bars 1/2\" dia x 9\" and 3/4\" dia x 8\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcWasteTerminal",
+        "IfcWasteTerminalGULLYSUMP"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WasteTerminalTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "75",
+              "Value": "75",
+              "Description": "Section 75 MISCELLANEOUS METAL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "750505",
+              "Value": "750505",
+              "Description": "BRIDGE DECK DRAINAGE SYSTEM (LB)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "b7-5-deck-bleeder-drain",
+      "Name": "Deck bleeder drain",
+      "ClassType": "Class",
+      "Definition": "DECK BLEEDER DRAIN DETAIL 7-6: PIPE 2 Std drains through the deck at the deck seal under HMA, at 20'-0\" Max centers on the low side of the deck, with galv wire mesh 6\" square between the deck seal and the HMA.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B7-5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B7-5",
+          "IsRequired": true
+        },
+        {
+          "Code": "BleederSpacing",
+          "PropertyCode": "BleederSpacing",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"PIPE 2 Std DRAIN @ 20'-0\" Max CENTERS ON LOW SIDE OF DECK\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20"
             }
           ]
         },
@@ -42244,6 +42751,15 @@
       "Definition": "Bedding alternative."
     },
     {
+      "Code": "BleederSpacing",
+      "Name": "Bleeder spacing",
+      "DataType": "Real",
+      "Definition": "\"PIPE 2 Std DRAIN @ 20'-0\" Max CENTERS ON LOW SIDE OF DECK\".",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "BlockOutSize",
       "Name": "Block out size",
       "DataType": "String",
@@ -43410,6 +43926,15 @@
       "Name": "Outer cage steel area",
       "DataType": "String",
       "Definition": "Aso, outer cage reinforcement, square inches per LF."
+    },
+    {
+      "Code": "OutletDiameter",
+      "Name": "Outlet diameter",
+      "DataType": "Real",
+      "Definition": "\"4\" OUTLET, 2\" OR 3\" IF NOTED\".",
+      "Units": [
+        "in"
+      ]
     },
     {
       "Code": "OutletPipeDiameter",
