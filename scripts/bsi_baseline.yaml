@@ -8,10 +8,12 @@
 accepted:
   QTY001:
     why: >-
-      Every element carries one generic quantity set, Qto_BaseQuantities
-      (dxf2bim's Qto_TakeoffBaseQuantities); the standard names are per
-      class (Qto_WallBaseQuantities, Qto_FootingBaseQuantities, ...). Audit
-      phase 3 / C.6 writes the standard sets.
+      M.17 writes every element's quantities in its class's standard set
+      and BIMForge_BaseQuantities, and keeps the old generic
+      Qto_BaseQuantities (dxf2bim's Qto_TakeoffBaseQuantities) beside them
+      through the overlap release, 0.1.135, for readers to move first. The
+      finding is that set; it and this entry go in 0.1.136. The
+      standard-qto-only output, built without it, is held to no QTY001.
     outputs:
       - approach-slab
       - approach-slab-ifc4
@@ -114,6 +116,8 @@ accepted:
       - road-corridor-ifc4
       - spillway
       - spillway-ifc4
+      - standard-qto-only
+      - standard-qto-only-ifc4
       - tubular-handrail
       - tubular-handrail-ifc4
   ALS016:

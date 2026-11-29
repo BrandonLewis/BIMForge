@@ -41,6 +41,8 @@ import ifcopenshell
 import ifcopenshell.util.element as ue
 import ifcopenshell.util.unit as unit_util
 
+from bimforge.author.standard_qto import BIMFORGE_SET, BODY_SET, LEGACY_SETS
+
 # ----------------------------------------------------------------------------
 # Measure -> physical dimension, and SI -> pay-unit conversion
 # ----------------------------------------------------------------------------
@@ -49,6 +51,13 @@ MEASURE_DIM = {
     "GrossVolume": "volume", "NetVolume": "volume",
     "Length": "length", "Perimeter": "length", "Width": "length", "Height": "length",
     "Count": "count",
+    # standard-set names (M.17) the takeoff could not read before: a
+    # course's Thickness, an earthwork's Depth and its in-place, compacted
+    # and loose volumes, and a wall's footprint (BIMForge's GrossArea)
+    "Depth": "length", "Thickness": "length",
+    "UndisturbedVolume": "volume", "CompactedVolume": "volume",
+    "LooseVolume": "volume",
+    "GrossFootPrintArea": "area", "GrossFootprintArea": "area",
     # weight-paid metal (issue #108): rebar and fabricated steel pay by
     # LB/CWT/TON off IfcQuantityWeight. Deliberately NOT in pick_measure's
     # natural-preference order — weight is opt-in via a declared measure.
@@ -61,6 +70,9 @@ MEASURE_DIM = {
 # lacks the one named (#363): emit_ifc writes GrossWeight, the reinforcing
 # Qto set names it plain Weight, and a map may say either.
 MEASURE_ALIASES = {
+    # a wall states BIMForge's GrossArea as its standard footprint (M.17);
+    # IFC4X3 and IFC4 spell it differently
+    "GrossArea": ("GrossFootPrintArea", "GrossFootprintArea"),
     "Weight": ("GrossWeight", "NetWeight"),
     "GrossWeight": ("Weight",),
     "NetWeight": ("Weight",),
@@ -315,22 +327,79 @@ def quantity_sets(element) -> list:
     for rel in getattr(element, "IsDefinedBy", None) or []:
         if rel.is_a("IfcRelDefinesByProperties") and                 rel.RelatingPropertyDefinition.is_a("IfcElementQuantity"):
             own.append(rel.RelatingPropertyDefinition)
-    # The element's own sets stay after its type's; among them
-    # Qto_BaseQuantities goes last, so it wins a repeated name over a
-    # class's standard set (Element.standard_qto) until M.17 moves
-    # consumers over.
-    return sets + sorted(own, key=lambda q: q.Name == "Qto_BaseQuantities")
+    # The element's own sets stay after its type's; among them the higher
+    # set_rank goes later and so wins a repeated name (M.17): the standard
+    # set over BIMForge_BaseQuantities over the old generic sets.
+    return sets + sorted(own, key=lambda q: set_rank(q.Name))
 
 
-def quantity_entities(element) -> dict:
-    """{quantity name: IfcPhysicalSimpleQuantity} across all Qto sets,
-    later sets winning (the flattening `quantities_of` returns)."""
+def set_rank(name: str | None) -> int:
+    """Which of an element's quantity sets a repeated name is read from
+    (M.17), higher wins: a standard set (2), BIMForge_BaseQuantities or
+    any other set (1), the old generic Qto_BaseQuantities and
+    Qto_TakeoffBaseQuantities, and Qto_BodyGeometryValidation, a check on
+    the body rather than a takeoff (0). Through the overlap release the
+    values agree; the order says which set `source` names."""
+    if name in LEGACY_SETS or name == BODY_SET:
+        return 0
+    if name != BIMFORGE_SET and (name or "").startswith("Qto_"):
+        return 2
+    return 1
+
+
+def takeoff_sets(element) -> list:
+    """The quantity sets the takeoff reads: quantity_sets but the body
+    check (BODY_SET). validate.measure_issues reads the same ones."""
+    return [q for q in quantity_sets(element) if q.Name != BODY_SET]
+
+
+def summable_value(value) -> bool:
+    """Whether a quantity's value is one the takeoff sums: an int or a
+    float, not a bool and not None."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def quantity_entities(element, sets=None) -> dict:
+    """{quantity name: IfcPhysicalSimpleQuantity} across the takeoff's sets
+    (takeoff_sets), later sets winning (the flattening `quantities_of`
+    returns). `sets`, a predicate on a set's name, limits which are read."""
     out = {}
-    for qto in quantity_sets(element):
+    for qto in takeoff_sets(element):
+        if sets is not None and not sets(qto.Name):
+            continue
         for q in qto.Quantities or []:
             if q.is_a("IfcPhysicalSimpleQuantity"):
                 out[q.Name] = q
     return out
+
+
+def states_new_sets(model) -> bool:
+    """Whether the file states its quantities in the new sets (M.17): some
+    element carries a set other than the old generic two, and every
+    quantity of every element's old set is also in its other sets, under
+    its own name or an alias (a wall's GrossArea as GrossFootPrintArea).
+    False for a file from before M.17, and for one whose standard sets
+    hold only part of its quantities (a 0.1.132-0.1.134 road corridor)."""
+    return new_sets_state(model)[0]
+
+
+def new_sets_state(model) -> tuple:
+    """(states_new_sets(model), the element that defeats it): the first
+    element whose old set holds a quantity none of its other sets states
+    (in a file from before M.17, its first element with an old set), or
+    None when the file states the new sets or no element has a quantity."""
+    any_new = False
+    for el in model.by_type("IfcElement"):
+        old, new = set(), set()
+        for qto in takeoff_sets(el):
+            names = {q.Name for q in qto.Quantities or ()
+                     if q.is_a("IfcPhysicalSimpleQuantity")}
+            (old if qto.Name in LEGACY_SETS else new).update(names)
+        any_new = any_new or bool(new)
+        present = dict.fromkeys(new, 0.0)
+        if any(resolve_measure(present, n) is None for n in old):
+            return False, el
+    return any_new, None
 
 
 def quantities_of(element, scales: dict | None = None) -> dict[str, float]:
@@ -346,7 +415,7 @@ def quantities_of(element, scales: dict | None = None) -> dict[str, float]:
     flat: dict[str, float] = {}
     for name, q in quantity_entities(element).items():
         v = q[3]                       # the simple quantity's value slot
-        if isinstance(v, bool) or not isinstance(v, (int, float)):
+        if not summable_value(v):
             continue
         if scales is None:
             flat[name] = float(v)
