@@ -28,7 +28,8 @@ from __future__ import annotations
 import math
 
 from bimforge.bim.ifc_takeoff import (
-    MEASURE_DIM, _unit_scales, classifications_of, convert, quantities_of)
+    MEASURE_DIM, _unit_scales, classifications_of, convert, quantities_of,
+    resolve_measure)
 
 #: how far a row's quantity may be from its elements' sum: the takeoff
 #: rounds both to 4 places, so the last place may differ by summing order
@@ -97,6 +98,10 @@ def check_takeoff(model, takeoff: dict, bases: list[str] | None = None
                 missing.append(gid)
                 ok = False
                 continue
+            # the name the model states it under now: a wall's GrossArea,
+            # recorded off an overlap file, is its GrossFootPrintArea in a
+            # file with the new sets alone (M.17)
+            measure = resolve_measure(q, measure) or measure
             value = q.get(measure)
             recorded = e.get("value_si")
             if value is None or recorded is None or not math.isclose(
