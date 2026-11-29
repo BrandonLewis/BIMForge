@@ -57,7 +57,11 @@ DIM_DATATYPE = {"length": "IFCLENGTHMEASURE", "area": "IFCAREAMEASURE",
 # The names a row can sum: pick_measure's natural order, then the weights a
 # map may declare. Width, Height and Perimeter only dimension an element.
 SUMMABLE = ("Count", "GrossVolume", "NetVolume", "GrossArea", "NetArea",
-            "Length", "GrossWeight", "NetWeight", "Weight")
+            "Length", "GrossWeight", "NetWeight", "Weight",
+            # a wall's GrossArea as its standard footprint, and an
+            # earthwork's volumes, as the standard sets name them (M.17)
+            "GrossFootPrintArea", "GrossFootprintArea",
+            "UndisturbedVolume", "CompactedVolume", "LooseVolume")
 
 CONTRACT_DIR = Path(__file__).parent / "contract"
 DOCUMENTS = ("takeoff.ids", "takeoff-coverage.ids")

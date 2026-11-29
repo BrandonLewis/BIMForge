@@ -84,7 +84,7 @@ ProjectCommand and BidSheet.ai were sent the set names and the overlap on 2026-1
 
 - Quantity values, units and which elements carry them; every takeoff total.
 - `BIMForge_Dimensions` and the road corridor's dimension formulas.
-- `takeoff.ids` and `takeoff-coverage.ids`: their set pattern already matches both new sets.
+- `takeoff.ids` and `takeoff-coverage.ids` keep their set pattern, which already matches both new sets. They only gain names: the standard names the takeoff now reads (Depth, Thickness, UndisturbedVolume, CompactedVolume, LooseVolume, GrossFootPrintArea, GrossFootprintArea) join the dimension check, and the footprint areas and the three earthwork volumes join the names a classified element may carry to be measured.
 - The build's other property sets, the GlobalIds.
 
 ## Testing

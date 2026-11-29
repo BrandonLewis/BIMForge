@@ -6,7 +6,7 @@
     <ids:purpose>Quantity takeoff</ids:purpose>
   </ids:info>
   <ids:specifications>
-    <ids:specification name="Classified elements carry a quantity to measure" ifcVersion="IFC4 IFC4X3_ADD2" description="An element with a classification code is a pay item. The takeoff sums one of its quantities; with none of these it is skipped and the pay item comes up short." instructions="Give the element a quantity set named Qto_* or *BaseQuantities holding at least one of: Count, GrossVolume, NetVolume, GrossArea, NetArea, Length, GrossWeight, NetWeight, Weight.">
+    <ids:specification name="Classified elements carry a quantity to measure" ifcVersion="IFC4 IFC4X3_ADD2" description="An element with a classification code is a pay item. The takeoff sums one of its quantities; with none of these it is skipped and the pay item comes up short." instructions="Give the element a quantity set named Qto_* or *BaseQuantities holding at least one of: Count, GrossVolume, NetVolume, GrossArea, NetArea, Length, GrossWeight, NetWeight, Weight, GrossFootPrintArea, GrossFootprintArea, UndisturbedVolume, CompactedVolume, LooseVolume.">
       <ids:applicability minOccurs="0" maxOccurs="unbounded">
         <ids:entity>
           <ids:name>
@@ -200,6 +200,11 @@
               <xs:enumeration value="GrossWeight" />
               <xs:enumeration value="NetWeight" />
               <xs:enumeration value="Weight" />
+              <xs:enumeration value="GrossFootPrintArea" />
+              <xs:enumeration value="GrossFootprintArea" />
+              <xs:enumeration value="UndisturbedVolume" />
+              <xs:enumeration value="CompactedVolume" />
+              <xs:enumeration value="LooseVolume" />
             </xs:restriction>
           </ids:baseName>
         </ids:property>

@@ -52,20 +52,34 @@ def _without(path, drop):
     return f
 
 
-def _rows(f):
+def _takeoff(f):
     from bimforge.bim.ifc_takeoff import _build_takeoff
     takeoff, _ = _build_takeoff(f, TMAP)
+    return takeoff
+
+
+def _rows(f):
     return {r["cost_code"]: (r["quantity"], r["unit"],
-                             [(e["global_id"], e["value_si"])
+                             [(e["global_id"], e["value_si"], e["measure"])
                               for e in r["elements"]])
-            for r in takeoff["rows"]}
+            for r in _takeoff(f)["rows"]}
+
+
+def _named(rows, code, measure):
+    """`rows` with the elements of `code` recording `measure`."""
+    q, unit, els = rows[code]
+    return {**rows, code: (q, unit, [(g, v, measure) for g, v, _ in els])}
 
 
 def test_the_takeoff_is_the_same_from_all_three_sets_and_the_new_alone(
         tmp_path):
     path = _built(tmp_path)
     every = _rows(ifcopenshell.open(str(path)))
-    assert _rows(_without(path, lambda n: n in LEGACY_SETS)) == every
+    assert every["W"][2][0][2] == "GrossArea"
+    # an element entry records the name it was read under, as for the other
+    # aliases (a declared Weight read as GrossWeight): a wall with the new
+    # sets alone states its GrossArea as the standard GrossFootPrintArea
+    assert _rows(_without(path, lambda n: n in LEGACY_SETS)) ==         _named(every, "W", "GrossFootPrintArea")
     assert _rows(_without(path, lambda n: n not in LEGACY_SETS)) == every
     # a wall's GrossArea is its standard GrossFootPrintArea
     assert every["W"][0] == pytest.approx(20.0, rel=1e-4)
@@ -128,7 +142,28 @@ def test_the_standard_set_wins_a_repeated_name():
     assert [set_rank(n) for n in ("Qto_BaseQuantities",
                                   "Qto_TakeoffBaseQuantities",
                                   "BIMForge_BaseQuantities",
-                                  "Qto_WallBaseQuantities")] == [0, 0, 1, 2]
+                                  "Qto_WallBaseQuantities",
+                                  "Qto_BodyGeometryValidation")] ==         [0, 0, 1, 2, 0]
+
+
+def test_a_body_check_set_does_not_tie_with_the_standard_set():
+    from bimforge.bim.ifc_takeoff import quantities_of
+    f, wall = _three_lengths()
+    qto = ifcopenshell.api.pset.add_qto(f, product=wall,
+                                        name="Qto_BodyGeometryValidation")
+    ifcopenshell.api.pset.edit_qto(f, qto=qto, properties={"Length": 9.0})
+    assert quantities_of(wall)["Length"] == 2.0
+
+
+def test_a_takeoff_of_the_overlap_file_checks_against_the_new_sets_alone(
+        tmp_path):
+    from bimforge.bim.takeoff_check import check_takeoff
+    path = _built(tmp_path)
+    takeoff = _takeoff(ifcopenshell.open(str(path)))
+    new_only = _without(path, lambda n: n in LEGACY_SETS)
+    record = check_takeoff(new_only, takeoff)
+    assert record["changed"] == []
+    assert all(r["agrees"] for r in record["rows"])
 
 
 def test_the_takeoff_reads_the_standard_names_it_could_not_before():
