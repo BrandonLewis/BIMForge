@@ -30,7 +30,12 @@ against the inventory.
 `item-codes.yaml` is every standard item code of the 2026-04-20 list, with its
 unit, its specification section, whether it is a final pay item, and the
 PAYMENT clause that measures it, quoting that clause's sentences where they
-define the item's payment quantity by name. The same script builds it into
+define the item's payment quantity by name. Where it is given, `subsection`
+is the specification subsection that describes the item's work (`13-4` Job
+Site Management); its PAYMENT clause may be that subsection's own
+(`19-3.04`) or the section's general one (`13-1.04`), and some items have a
+subsection but no clause that names them. It is a reading aid for finding
+the item in the book: the dictionary does not carry it. The same script builds it into
 the pay item dictionary, `caltrans-items-2025.bsdd.json`: a class per code,
 related to the Caltrans types whose `pay_items` name it.
 `tests/test_caltrans_items.py` checks it.

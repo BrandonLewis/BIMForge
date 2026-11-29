@@ -2870,7 +2870,7 @@
     this sheet is not intended to be used in a corrosive environment." fy = 65 ksi.
   unread: >-
     The steel area cells (Asi, Aso, Ase) are legible on the D79 and D79A images but were not transcribed
-    into this class; they belong in a table file. The 102" to 120" sizes have no item code in items.txt;
+    into this class; they belong in a table file. The 102" to 120" sizes have no item code in the 2026-04-20 item code list;
     only the sizes with a "REINFORCED CONCRETE PIPE" item are listed.
 - code: d80-box-culvert
   sheet: D80
@@ -3172,7 +3172,7 @@
     the Table shall have an additional 1" and quantities shall be revised accordingly." "Wingwalls shall
     be cast-in-place and shall conform to standard plan details for box culvert wingwalls."
   unread: >-
-    No item in items.txt names a precast box culvert; the concrete and fabric items that pay for it were
+    No item in the 2026-04-20 item code list names a precast box culvert; the concrete and fabric items that pay for it were
     not identified, so only the culvert excavation and backfill items are listed. This is an items question,
     not one the sheet image settles.
 - code: d84-wingwall
@@ -4730,7 +4730,7 @@
     shall be 8"." "Side walls shall be flush with the inside of the inlet and outlet pipes when pipe diameters
     are 3.5' or more." "Each riser shall have a ladder."
   unread: >-
-    No items.txt code names a junction structure (only REMOVE DRAINAGE JUNCTION STRUCTURE); the general
+    No code in the 2026-04-20 item code list names a junction structure (only REMOVE DRAINAGE JUNCTION STRUCTURE); the general
     STRUCTURAL CONCRETE and BAR REINFORCING STEEL items are listed as a judgment. This is an items question
     the sheet image does not settle.
 - code: d87a-corrugated-metal-pipe-downdrain
@@ -4789,7 +4789,7 @@
     of downdrain 24" maximum for the cable system.
   unread: >-
     The items list also pays 30" to 54" downdrains, which the sheet tables do not cover; only 8"-24" items
-    are listed. This is an items question, not one the sheet image settles.
+    are listed.
 - code: d87b-plastic-pipe-downdrain
   sheet: D87B
   also: [D87A, D87C, D97I]
@@ -5002,7 +5002,7 @@
     A set of cables, clamps and a terminal anchor holding the downdrain; an accessory of the downdrain
     with no fitting IfcDiscreteAccessoryTypeEnum value.
   pset: Pset_ElementComponentCommon
-  part_of: d87a-corrugated-metal-pipe-downdrain
+  part_of: [d87a-corrugated-metal-pipe-downdrain, d87b-plastic-pipe-downdrain]
   spec_sections: [69]
   pay_items:
     '692381': CONCRETE ANCHOR AND CABLE ASSEMBLY (EA)
@@ -5667,7 +5667,7 @@
   - code: GrossVolume
     role: output
     unit: CY
-    values: ['2.0', '3.0', '4.0', '1.0', '1.5', '2.0', '0.66', '1.0', '1.33']
+    values: ['0.66', '1.0', '1.33', '1.5', '2.0', '3.0', '4.0']
     definition: Basket volume as tabulated.
   notes: >-
     "Internal connecting wires required on all gabions 3'-0" high." "Place rock in end gabion cell first,
