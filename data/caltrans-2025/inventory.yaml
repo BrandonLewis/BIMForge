@@ -1,0 +1,4199 @@
+# Caltrans 2025 Standard Plans and Standard Specifications: the inventory.
+#
+# Every standard plan sheet in the 2025 book, every sheet the Revised Standard
+# Plans (RSP) add, and every section of the 2025 Standard Specifications, each
+# classed as docs/agency-packs.md defines:
+#   type          defines something a model contains as an element or a type
+#   detail        a note or a detail of another type (`of` names the type sheets)
+#   not modelled  nothing to model (`reason` says why)
+# Specification sections use the same words: a `type` section governs types,
+# a `detail` section governs their materials or workmanship, and `reserved`
+# marks a number the edition leaves empty.
+#
+# Sources are the `documents` in manifest.json, by id. A plan's `page` is the
+# page printed in the book's table of contents (the PDF page is 23 more). A
+# `revised` sheet is superseded by its RSP, at that page of the errata.
+
+edition: Caltrans 2025
+sources:
+  plans: standard-plans-2025
+  revised: standard-plans-2025-errata-1
+  specifications: standard-specifications-2025
+plans:
+- number: A3A
+  title: ABBREVIATIONS (SHEET 1 OF 3)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 1
+  class: not modelled
+  reason: legend, abbreviations or symbols
+  revised:
+    date: '2026-04-20'
+    errata_page: 2
+- number: A3B
+  title: ABBREVIATIONS (SHEET 2 OF 3)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 2
+  class: not modelled
+  reason: legend, abbreviations or symbols
+  revised:
+    date: '2026-04-20'
+    errata_page: 3
+- number: A3C
+  title: ABBREVIATIONS (SHEET 3 OF 3)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 3
+  class: not modelled
+  reason: legend, abbreviations or symbols
+  revised:
+    date: '2026-04-20'
+    errata_page: 4
+- number: A10A
+  title: LEGEND - LINES AND SYMBOLS (SHEET 1 OF 5)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 4
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A10B
+  title: LEGEND - LINES AND SYMBOLS (SHEET 2 OF 5)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 5
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A10C
+  title: LEGEND - LINES AND SYMBOLS (SHEET 3 OF 5)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 6
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A10D
+  title: LEGEND - LINES AND SYMBOLS (SHEET 4 OF 5)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 7
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A10E
+  title: LEGEND - LINES AND SYMBOLS (SHEET 5 OF 5)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 8
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A10F
+  title: LEGEND - SOIL (SHEET 1 OF 2)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 9
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A10G
+  title: LEGEND - SOIL (SHEET 2 OF 2)
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 10
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A10H
+  title: LEGEND - ROCK
+  group: ABBREVIATIONS, LINES, SYMBOLS, AND LEGEND
+  page: 11
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: A20A
+  title: PAVEMENT MARKERS AND TRAFFIC LINES - TYPICAL DETAILS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 12
+  class: type
+  reason: traffic line and pavement marker patterns (the numbered Details); a marking type
+- number: A20B
+  title: PAVEMENT MARKERS AND TRAFFIC LINES - TYPICAL DETAILS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 13
+  class: detail
+  of: [A20A]
+- number: A20C
+  title: PAVEMENT MARKERS AND TRAFFIC LINES - TYPICAL DETAILS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 14
+  class: detail
+  of: [A20A]
+- number: A20D
+  title: PAVEMENT MARKERS AND TRAFFIC LINES - TYPICAL DETAILS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 15
+  class: detail
+  of: [A20A]
+- number: A20E
+  title: TRAFFIC LINES - TYPICAL DETAILS FOR CONTRAST STRIPING
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 16
+  class: detail
+  of: [A20A]
+- number: A20F
+  title: PAVEMENT MARKERS AND TRAFFIC LINES - TYPICAL DETAILS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 17
+  class: detail
+  of: [A20A]
+- number: A20G
+  title: EXIT RAMP WITH ENHANCED PAVEMENT MARKERS FOR WRONG WAY DETAILS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 18
+  class: detail
+  of: [A20A]
+- number: A24A
+  title: PAVEMENT MARKINGS - ARROWS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 19
+  class: type
+  reason: pavement marking symbols are marking types
+- number: A24B
+  title: PAVEMENT MARKINGS - ARROWS AND SYMBOLS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 20
+  class: type
+- number: A24C
+  title: PAVEMENT MARKINGS - SYMBOLS AND NUMERALS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 21
+  class: type
+- number: A24D
+  title: PAVEMENT MARKINGS - WORDS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 22
+  class: type
+- number: A24E
+  title: PAVEMENT MARKINGS - WORDS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 23
+  class: detail
+  of: [A24D]
+- number: A24F
+  title: PAVEMENT MARKINGS - CROSSWALKS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 24
+  class: type
+- number: A24G
+  title: PAVEMENT MARKINGS - YIELD LINES, LIMIT LINES, AND WRONG WAY DETAILS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 25
+  class: type
+- number: A24H
+  title: PAVEMENT MARKINGS - ARROWS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 26
+  class: type
+  reason: circular and U-turn arrow types
+- number: A24J
+  title: PAVEMENT MARKINGS - SPEED MEASUREMENT
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 27
+  class: type
+- number: A24K
+  title: PAVEMENT MARKINGS - BICYCLE OBSTRUCTION MARKINGS
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 28
+  class: type
+- number: A24L
+  title: PAVEMENT MARKINGS - SPEED REDUCTION
+  group: PAVEMENT MARKERS, TRAFFIC LINES, AND PAVEMENT MARKINGS
+  page: 29
+  class: type
+- number: A40B
+  title: SHOULDER RUMBLE STRIP DETAILS - GROUND-IN INDENTATIONS
+  group: RUMBLE STRIP
+  page: 30
+  class: type
+  reason: a ground-in rumble strip is a surface feature of the pavement
+- number: A40C
+  title: EDGE LINE RUMBLE STRIP DETAILS - GROUND-IN INDENTATIONS
+  group: RUMBLE STRIP
+  page: 31
+  class: type
+- number: A40D
+  title: CENTER LINE RUMBLE STRIP DETAILS - GROUND-IN INDENTATIONS
+  group: RUMBLE STRIP
+  page: 32
+  class: type
+- number: A40E
+  title: RUMBLE STRIP PLACEMENT AT FREEWAY EXIT RAMPS, FREEWAY ENTRANCE RAMPS, AND INTERSECTIONS
+  group: RUMBLE STRIP
+  page: 33
+  class: detail
+  of: [A40B, A40C, A40D, A40G]
+  reason: placement rules for the rumble strip types
+- number: A40F
+  title: RUMBLE STRIP PLACEMENT AT INTERSECTIONS WITH LEFT TURN POCKETS, RAILROAD CROSSINGS, PRIVATE ROADS,
+    AND MAJOR DRIVEWAYS
+  group: RUMBLE STRIP
+  page: 34
+  class: detail
+  of: [A40B, A40C, A40D, A40G]
+- number: A40G
+  title: SINUSOIDAL RUMBLE STRIP DETAILS - GROUND-IN INDENTATIONS
+  group: RUMBLE STRIP
+  page: 35
+  class: type
+- number: A40H
+  title: RUMBLE STRIP PLACEMENT WITH GAPS FOR BICYCLES
+  group: RUMBLE STRIP
+  page: 36
+  class: detail
+  of: [A40B, A40C, A40D, A40G]
+- number: A40J
+  title: COMBINED RECESSED TRAFFIC STRIPE AND RUMBLE STRIP DETAILS
+  group: RUMBLE STRIP
+  page: 37
+  class: type
+- number: A40K
+  title: RUMBLE STRIP PLACEMENT FOR PAVED MEDIANS
+  group: RUMBLE STRIP
+  page: 38
+  class: detail
+  of: [A40B, A40C, A40D, A40G]
+- number: A40L
+  title: RUMBLE STRIP PLACEMENT FOR CLASS 2 BICYCLE LANE AND CLASS 4 BIKEWAY
+  group: RUMBLE STRIP
+  page: 39
+  class: detail
+  of: [A40B, A40C, A40D, A40G]
+- number: A62A
+  title: EXCAVATION AND BACKFILL - MISCELLANEOUS DETAILS
+  group: EXCAVATION AND BACKFILL
+  page: 40
+  class: detail
+  of: [A62B, A62C, A62D, A62DA, A62E, A62F, A62G]
+- number: A62B
+  title: LIMITS OF PAYMENT FOR EXCAVATION AND BACKFILL - BRIDGE SURCHARGE AND WALL
+  group: EXCAVATION AND BACKFILL
+  page: 41
+  class: type
+  reason: defines the structure excavation and backfill zones a model carries as earthwork elements
+- number: A62C
+  title: LIMITS OF PAYMENT FOR EXCAVATION AND BACKFILL - BRIDGE
+  group: EXCAVATION AND BACKFILL
+  page: 42
+  class: type
+- number: A62D
+  title: EXCAVATION AND BACKFILL - CONCRETE PIPE CULVERTS
+  group: EXCAVATION AND BACKFILL
+  page: 43
+  class: type
+  reason: defines the culvert excavation, bedding and backfill zones as earthwork elements
+- number: A62DA
+  title: EXCAVATION AND BACKFILL - CONCRETE PIPE CULVERTS INDIRECT DESIGN METHOD
+  group: EXCAVATION AND BACKFILL
+  page: 44
+  class: type
+- number: A62E
+  title: EXCAVATION AND BACKFILL - CAST-IN-PLACE REINFORCED CONCRETE BOX AND ARCH CULVERTS
+  group: EXCAVATION AND BACKFILL
+  page: 45
+  class: type
+- number: A62F
+  title: EXCAVATION AND BACKFILL - METAL AND PLASTIC CULVERTS
+  group: EXCAVATION AND BACKFILL
+  page: 46
+  class: type
+- number: A62G
+  title: EXCAVATION AND BACKFILL - PRECAST REINFORCED CONCRETE BOX CULVERT
+  group: EXCAVATION AND BACKFILL
+  page: 47
+  class: type
+- number: A63A
+  title: PORTABLE CONCRETE BARRIER (TYPE 60K)
+  group: PORTABLE CONCRETE BARRIER
+  page: 48
+  class: type
+- number: A63B
+  title: PORTABLE CONCRETE BARRIER (TYPE 60K)
+  group: PORTABLE CONCRETE BARRIER
+  page: 49
+  class: detail
+  of: [A63A]
+- number: A73A
+  title: OBJECT MARKERS
+  group: OBJECT MARKERS, DELINEATORS, CHANNELIZERS, AND BARRICADES
+  page: 50
+  class: type
+- number: A73B
+  title: MARKERS
+  group: OBJECT MARKERS, DELINEATORS, CHANNELIZERS, AND BARRICADES
+  page: 51
+  class: type
+- number: A73C
+  title: DELINEATORS, CHANNELIZERS AND BARRICADES
+  group: OBJECT MARKERS, DELINEATORS, CHANNELIZERS, AND BARRICADES
+  page: 52
+  class: type
+- number: A74
+  title: SURVEY MONUMENTS
+  group: SURVEYS
+  page: 53
+  class: type
+- number: A74A
+  title: GLOBAL NAVIGATION SATELLITE SYSTEM STATION DETAILS
+  group: SURVEYS
+  page: 54
+  class: type
+- number: A76A
+  title: CONCRETE BARRIER TYPE 60M
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 55
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 5
+- number: A76AB
+  title: CONCRETE BARRIER TYPE 60M DETAILS
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 56
+  class: detail
+  of: [A76A]
+  revised:
+    date: '2026-04-20'
+    errata_page: 6
+- number: A76AC
+  title: CONCRETE BARRIER TYPE 60M TRANSITION TO CONCRETE BARRIER TYPE 50
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 57
+  class: type
+- number: A76BA
+  title: CONCRETE BARRIER TYPE 60MP
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 58
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 7
+- number: A76BB
+  title: CONCRETE BARRIER TYPE 60PR
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 59
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 8
+- number: A76BC
+  title: CONCRETE BARRIER TYPE 60AP
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 60
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 9
+- number: A76BM
+  title: CONCRETE BARRIER TYPE 60M WITH SMALL POLE
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 61
+  class: type
+- number: A76BN
+  title: CONCRETE BARRIER TYPE 60MS WITH SMALL POLE
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 62
+  class: type
+- number: A76BO
+  title: CONCRETE BARRIER TYPES 60M AND 60MS WITH SMALL POLE TRANSITION DETAILS
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 63
+  class: detail
+  of: [A76BM, A76BN]
+- number: A76BP
+  title: CONCRETE BARRIER TYPE 60MC WITH SMALL POLE
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 64
+  class: type
+- number: A76BQ
+  title: CONCRETE BARRIER TYPE 60MSC WITH SMALL POLE
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 65
+  class: type
+- number: A76BR
+  title: CONCRETE BARRIER TYPES 60MC AND 60MSC WITH SMALL POLE TRANSITION DETAILS
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 66
+  class: detail
+  of: [A76BP, A76BQ]
+- number: A76C
+  title: CONCRETE BARRIER TYPE 60MF
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 67
+  class: type
+- number: A76D
+  title: CONCRETE BARRIER TYPE 60MG
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 68
+  class: type
+- number: A76E
+  title: CONCRETE BARRIER TYPE 60MG
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 69
+  class: detail
+  of: [A76D]
+- number: A76F
+  title: CONCRETE BARRIER TYPE 60MGF
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 70
+  class: type
+- number: A76G
+  title: CONCRETE BARRIER TYPE 60MS
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 71
+  class: type
+- number: A76HA
+  title: CONCRETE BARRIER TYPE 60MS CONNECTION TO CRASH CUSHION
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 72
+  class: detail
+  of: [A76G]
+- number: A76HB
+  title: CONCRETE BARRIER TYPE 60MS TO TRANSITION RAILING (TYPE AGT)
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 73
+  class: detail
+  of: [A76G]
+- number: A76I
+  title: CONCRETE BARRIER TYPE 60MSF
+  group: CONCRETE BARRIER TYPE 60 SERIES
+  page: 74
+  class: type
+- number: A76J
+  title: CONCRETE BARRIER - WILDLIFE PASSAGEWAY (TYPE MS)
+  group: CONCRETE BARRIER WILDLIFE PASSAGEWAY
+  page: 75
+  class: type
+- number: A76K
+  title: CONCRETE BARRIER - WILDLIFE PASSAGEWAY (TYPE MM)
+  group: CONCRETE BARRIER WILDLIFE PASSAGEWAY
+  page: 76
+  class: type
+- number: A76L
+  title: CONCRETE BARRIER - WILDLIFE PASSAGEWAY (TYPE ML)
+  group: CONCRETE BARRIER WILDLIFE PASSAGEWAY
+  page: 77
+  class: type
+- number: A77L1
+  title: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTION (WOOD POST WITH WOOD BLOCK)
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 78
+  class: type
+- number: A77L2
+  title: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTION (STEEL POST WITH NOTCHED WOOD OR NOTCHED
+    RECYCLED PLASTIC BLOCK)
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 79
+  class: type
+- number: A77L4
+  title: MIDWEST GUARDRAIL SYSTEM - TRANSITION TO METAL BEAM GUARDRAIL
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 80
+  class: type
+- number: A77M1
+  title: MIDWEST GUARDRAIL SYSTEM - STANDARD HARDWARE
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 81
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77N1
+  title: MIDWEST GUARDRAIL SYSTEM - WOOD POST AND WOOD BLOCK DETAILS
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 82
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77N2
+  title: MIDWEST GUARDRAIL SYSTEM - STEEL POST AND BLOCK DETAILS
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 83
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77N3
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LINE POST EMBEDMENT AND HINGE POINT OFFSET DETAILS
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 84
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77N4
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL HEIGHT MEASUREMENT, DIKE POSITIONING, AND DELINEATION DETAILS
+  group: MIDWEST GUARDRAIL SYSTEM - STANDARD RAILING SECTIONS AND TRANSITION TO METAL BEAM GUARDRAIL
+  page: 85
+  class: type
+  reason: the guard railing delineator is paid on its own (810190)
+- number: A77N5
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 86
+  class: type
+  reason: minor concrete under the railing is paid and modelled on its own
+- number: A77N5A
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM NARROW VEGETATION CONTROL INSTALLATION
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 87
+  class: detail
+  of: [A77N5]
+- number: A77N6
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM FOR TERMINAL SYSTEM END TREATMENTS
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 88
+  class: detail
+  of: [A77N5]
+- number: A77N7
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM AT STRUCTURE APPROACH
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 89
+  class: detail
+  of: [A77N5]
+- number: A77N8
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM AT FIXED OBJECT
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 90
+  class: detail
+  of: [A77N5]
+- number: A77N9
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM AT FIXED OBJECT
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 91
+  class: detail
+  of: [A77N5]
+- number: A77N10
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM AT FIXED OBJECT
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 92
+  class: detail
+  of: [A77N5]
+- number: A77N11
+  title: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM MISCELLANEOUS DETAILS
+  group: MINOR CONCRETE VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 93
+  class: detail
+  of: [A77N5]
+- number: A77N12
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 94
+  class: type
+- number: A77N13
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM NARROW VEGETATION CONTROL INSTALLATION
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 95
+  class: detail
+  of: [A77N12]
+- number: A77N14
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM FOR TERMINAL SYSTEM END TREATMENTS
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 96
+  class: detail
+  of: [A77N12]
+- number: A77N15
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM AT STRUCTURE APPROACH
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 97
+  class: detail
+  of: [A77N12]
+- number: A77N16
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM AT FIXED OBJECT
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 98
+  class: detail
+  of: [A77N12]
+- number: A77N17
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM AT FIXED OBJECT
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 99
+  class: detail
+  of: [A77N12]
+- number: A77N18
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM AT FIXED OBJECT
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - GUARDRAIL SYSTEM
+  page: 100
+  class: detail
+  of: [A77N12]
+- number: A77P1
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  page: 101
+  class: detail
+  of: [A77L1, A77L2]
+  reason: 'typical layout: where and how long the railing type is placed'
+- number: A77P2
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  page: 102
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77P3
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  page: 103
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77P4
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  page: 104
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77P5
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  page: 105
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77P6
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR EMBANKMENTS
+  page: 106
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77Q1
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURE APPROACH
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURES
+  page: 107
+  class: detail
+  of: [A77L1, A77L2]
+  revised:
+    date: '2026-04-20'
+    errata_page: 10
+- number: A77Q2
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURE APPROACH AND BETWEEN STRUCTURES
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURES
+  page: 108
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77Q3
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURE APPROACH
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURES
+  page: 109
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77Q4
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURE DEPARTURE
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURES
+  page: 110
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77Q5
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURE DEPARTURE
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR STRUCTURES
+  page: 111
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R1
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS BETWEEN SEPARATE ROADBEDS (TWO-WAY
+    TRAFFIC)
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 112
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R2
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS BETWEEN SEPARATE ROADBEDS (ONE-WAY
+    TRAFFIC)
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 113
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R3
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR ROADSIDE FIXED OBJECTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 114
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R4
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR ROADSIDE FIXED OBJECTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 115
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R5
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR ROADSIDE FIXED OBJECTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 116
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R6
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR ROADSIDE FIXED OBJECTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 117
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R7
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR ROADSIDE FIXED OBJECTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 118
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77R8
+  title: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR ROADSIDE FIXED OBJECTS
+  group: MIDWEST GUARDRAIL SYSTEM - TYPICAL LAYOUTS FOR FIXED OBJECTS
+  page: 119
+  class: detail
+  of: [A77L1, A77L2]
+- number: A77S1
+  title: MIDWEST GUARDRAIL SYSTEM - END ANCHOR ASSEMBLY (TYPE SFT-M)
+  group: MIDWEST GUARDRAIL SYSTEM - END ANCHORAGE AND RAIL TENSIONING ASSEMBLY
+  page: 120
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 11
+- number: A77S2
+  title: MIDWEST GUARDRAIL SYSTEM - RAIL TENSIONING ASSEMBLY
+  group: MIDWEST GUARDRAIL SYSTEM - END ANCHORAGE AND RAIL TENSIONING ASSEMBLY
+  page: 121
+  class: detail
+  of: [A77S1]
+- number: A77S3
+  title: METAL RAILING ANCHOR CABLE AND ANCHOR PLATE DETAILS
+  group: MIDWEST GUARDRAIL SYSTEM - END ANCHORAGE AND RAIL TENSIONING ASSEMBLY
+  page: 122
+  class: detail
+  of: [A77S1]
+- number: A77T1
+  title: METAL RAILING END ANCHOR ASSEMBLY (TYPE CA)
+  group: MIDWEST GUARDRAIL SYSTEM - END ANCHORAGE AND RAIL TENSIONING ASSEMBLY
+  page: 123
+  class: type
+- number: A77T2
+  title: MIDWEST GUARDRAIL SYSTEM - BURIED POST END ANCHOR (TYPE B-F)
+  group: MIDWEST GUARDRAIL SYSTEM - END ANCHORAGE AND RAIL TENSIONING ASSEMBLY
+  page: 124
+  class: type
+- number: A77T3
+  title: MIDWEST GUARDRAIL SYSTEM - BURIED POST END ANCHOR (TYPE B-S)
+  group: MIDWEST GUARDRAIL SYSTEM - END ANCHORAGE AND RAIL TENSIONING ASSEMBLY
+  page: 125
+  class: type
+- number: A78C3
+  title: MINOR CONCRETE VEGETATION CONTROL - SINGLE THRIE BEAM BARRIER
+  group: MINOR CONCRETE VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 126
+  class: type
+- number: A78C4
+  title: MINOR CONCRETE VEGETATION CONTROL - DOUBLE THRIE BEAM BARRIER
+  group: MINOR CONCRETE VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 127
+  class: detail
+  of: [A78C3]
+- number: A78C5
+  title: MINOR CONCRETE VEGETATION CONTROL - THRIE BEAM BARRIER AT FIXED OBJECTS IN MEDIAN
+  group: MINOR CONCRETE VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 128
+  class: detail
+  of: [A78C3]
+- number: A78C6
+  title: MINOR CONCRETE VEGETATION CONTROL - THRIE BEAM BARRIER AT STRUCTURE APPROACH
+  group: MINOR CONCRETE VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 129
+  class: detail
+  of: [A78C3]
+- number: A78C7
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - SINGLE THRIE BEAM BARRIER
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 130
+  class: type
+- number: A78C8
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - DOUBLE THRIE BEAM BARRIER
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 131
+  class: detail
+  of: [A78C7]
+- number: A78C9
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - THRIE BEAM BARRIER AT FIXED OBJECTS IN MEDIAN
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 132
+  class: detail
+  of: [A78C7]
+- number: A78C10
+  title: FIBER OR RUBBER MAT VEGETATION CONTROL - THRIE BEAM BARRIER AT STRUCTURE APPROACH
+  group: FIBER OR RUBBER MAT VEGETATION CONTROL - THRIE BEAM BARRIER
+  page: 133
+  class: detail
+  of: [A78C7]
+- number: A78M1
+  title: THRIE BEAM BARRIER (TYPE M) - STANDARD BARRIER RAILING SECTION
+  group: THRIE BEAM BARRIER (TYPE M) - STANDARD RAILING SECTIONS
+  page: 134
+  class: type
+- number: A78M2
+  title: THRIE BEAM BARRIER (TYPE M) - STANDARD HARDWARE DETAILS
+  group: THRIE BEAM BARRIER (TYPE M) - STANDARD RAILING SECTIONS
+  page: 135
+  class: detail
+  of: [A78M1]
+- number: A78M3
+  title: THRIE BEAM BARRIER (TYPE M) - POST AND BLOCK DETAILS
+  group: THRIE BEAM BARRIER (TYPE M) - STANDARD RAILING SECTIONS
+  page: 136
+  class: detail
+  of: [A78M1]
+- number: A78P1
+  title: SINGLE AND DOUBLE THRIE BEAM BARRIER (TYPE M) - TRANSITION TO MIDWEST GUARDRAIL SYSTEM
+  group: THRIE BEAM BARRIER (TYPE M) - TRANSITIONS
+  page: 137
+  class: type
+- number: A78P2
+  title: THRIE BEAM BARRIER (TYPE M) - TRANSITION TO THRIE BEAM RAIL
+  group: THRIE BEAM BARRIER (TYPE M) - TRANSITIONS
+  page: 138
+  class: type
+- number: A78Q1
+  title: THRIE BEAM BARRIER (TYPE M) - END ANCHORS
+  group: THRIE BEAM BARRIER (TYPE M) - END ANCHORS, EMERGENCY PASSAGEWAYS, AND AT FIXED OBJECTS IN MEDIAN
+  page: 139
+  class: type
+- number: A78Q2
+  title: DOUBLE THRIE BEAM BARRIER (TYPE M) - EMERGENCY PASSAGEWAY DETAILS
+  group: THRIE BEAM BARRIER (TYPE M) - END ANCHORS, EMERGENCY PASSAGEWAYS, AND AT FIXED OBJECTS IN MEDIAN
+  page: 140
+  class: detail
+  of: [A78M1]
+- number: A78Q3
+  title: THRIE BEAM BARRIER (TYPE M) - AT FIXED OBJECTS IN MEDIAN
+  group: THRIE BEAM BARRIER (TYPE M) - END ANCHORS, EMERGENCY PASSAGEWAYS, AND AT FIXED OBJECTS IN MEDIAN
+  page: 141
+  class: detail
+  of: [A78M1]
+- number: A78R
+  title: THRIE BEAM BARRIER (TYPE M) - TYPICAL LAYOUT FOR CONNECTION TO BRIDGE RAILING
+  group: THRIE BEAM BARRIER (TYPE M) - TYPICAL LAYOUT FOR CONNECTION TO BRIDGE RAILING
+  page: 142
+  class: detail
+  of: [A78M1]
+- number: A79A1
+  title: TRANSITION RAILING (TYPE AGT)
+  group: APPROACH GUARDRAIL TRANSITION (TYPE AGT) AND DEPARTING CONNECTIONS - MIDWEST GUARDRAIL SYSTEM
+    AND THRIE BEAM BARRIER (TYPE M) CONNECTION DETAILS TO BRIDGE RAILINGS, ABUTMENTS, AND WALLS
+  page: 143
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 12
+- number: A79A2
+  title: TRANSITION RAILING (TYPE AGT) TO THRIE BEAM BARRIER (TYPE M)
+  group: APPROACH GUARDRAIL TRANSITION (TYPE AGT) AND DEPARTING CONNECTIONS - MIDWEST GUARDRAIL SYSTEM
+    AND THRIE BEAM BARRIER (TYPE M) CONNECTION DETAILS TO BRIDGE RAILINGS, ABUTMENTS, AND WALLS
+  page: 144
+  class: type
+- number: A79A3
+  title: TRANSITION RAILING (TYPE AGT) DETAILS
+  group: APPROACH GUARDRAIL TRANSITION (TYPE AGT) AND DEPARTING CONNECTIONS - MIDWEST GUARDRAIL SYSTEM
+    AND THRIE BEAM BARRIER (TYPE M) CONNECTION DETAILS TO BRIDGE RAILINGS, ABUTMENTS, AND WALLS
+  page: 145
+  class: detail
+  of: [A79A1]
+- number: A79B1
+  title: TRANSITION RAILING (TYPE AGT) TO BRIDGE RAILINGS WITHOUT SIDEWALKS
+  group: APPROACH GUARDRAIL TRANSITION (TYPE AGT) AND DEPARTING CONNECTIONS - MIDWEST GUARDRAIL SYSTEM
+    AND THRIE BEAM BARRIER (TYPE M) CONNECTION DETAILS TO BRIDGE RAILINGS, ABUTMENTS, AND WALLS
+  page: 146
+  class: detail
+  of: [A79A1]
+- number: A79B2
+  title: TRANSITION RAILING (TYPE AGT) TO BRIDGE RAILINGS WITH SIDEWALKS
+  group: APPROACH GUARDRAIL TRANSITION (TYPE AGT) AND DEPARTING CONNECTIONS - MIDWEST GUARDRAIL SYSTEM
+    AND THRIE BEAM BARRIER (TYPE M) CONNECTION DETAILS TO BRIDGE RAILINGS, ABUTMENTS, AND WALLS
+  page: 147
+  class: detail
+  of: [A79A1]
+- number: A79C1
+  title: TRANSITION RAILING (TYPE AGT) CONNECTIONS TO ABUTMENTS AND WALLS
+  group: APPROACH GUARDRAIL TRANSITION (TYPE AGT) AND DEPARTING CONNECTIONS - MIDWEST GUARDRAIL SYSTEM
+    AND THRIE BEAM BARRIER (TYPE M) CONNECTION DETAILS TO BRIDGE RAILINGS, ABUTMENTS, AND WALLS
+  page: 148
+  class: detail
+  of: [A79A1]
+- number: A79C2
+  title: DEPARTING TRANSITION CONNECTIONS TO ABUTMENTS AND WALLS
+  group: APPROACH GUARDRAIL TRANSITION (TYPE AGT) AND DEPARTING CONNECTIONS - MIDWEST GUARDRAIL SYSTEM
+    AND THRIE BEAM BARRIER (TYPE M) CONNECTION DETAILS TO BRIDGE RAILINGS, ABUTMENTS, AND WALLS
+  page: 149
+  class: detail
+  of: [A79A1]
+- number: A81A
+  title: CRASH CUSHION - SAND FILLED (UNIDIRECTIONAL)
+  group: CRASH CUSHIONS
+  page: 150
+  class: type
+- number: A81B
+  title: CRASH CUSHION - SAND FILLED (UNIDIRECTIONAL)
+  group: CRASH CUSHIONS
+  page: 151
+  class: detail
+  of: [A81A]
+- number: A81C
+  title: CRASH CUSHION - SAND FILLED (BIDIRECTIONAL)
+  group: CRASH CUSHIONS
+  page: 152
+  class: type
+- number: A84A
+  title: TEMPORARY DESERT TORTOISE FENCE
+  group: FENCES
+  page: 153
+  class: type
+- number: A84B
+  title: DESERT TORTOISE FENCE
+  group: FENCES
+  page: 154
+  class: type
+- number: A85
+  title: CHAIN LINK FENCE
+  group: FENCES
+  page: 155
+  class: type
+- number: A85A
+  title: CHAIN LINK FENCE DETAILS
+  group: FENCES
+  page: 156
+  class: detail
+  of: [A85]
+- number: A85B
+  title: CHAIN LINK FENCE DETAILS
+  group: FENCES
+  page: 157
+  class: detail
+  of: [A85]
+- number: A86
+  title: BARBED WIRE AND WIRE MESH FENCES
+  group: FENCES
+  page: 158
+  class: type
+- number: A86A
+  title: BARBED WIRE AND WIRE MESH FENCE DETAIL ON SHARP BREAK IN GRADE
+  group: FENCES
+  page: 159
+  class: detail
+  of: [A86]
+- number: A86B
+  title: BARBED WIRE AND WIRE MESH FENCE DETAILS
+  group: FENCES
+  page: 160
+  class: detail
+  of: [A86]
+- number: A86C
+  title: BARBED WIRE AND WIRE MESH FENCE DETAILS AT DITCH CROSSING
+  group: FENCES
+  page: 161
+  class: detail
+  of: [A86]
+- number: A86D
+  title: BARBED WIRE AND WIRE MESH FENCE - MISCELLANEOUS DETAILS
+  group: FENCES
+  page: 162
+  class: detail
+  of: [A86]
+- number: A87A
+  title: CURBS AND DRIVEWAYS
+  group: CURBS, DRIVEWAYS, DIKES, CURB RAMPS AND ACCESSIBLE PARKING
+  page: 163
+  class: type
+- number: A87B
+  title: HOT MIX ASPHALT DIKES
+  group: CURBS, DRIVEWAYS, DIKES, CURB RAMPS AND ACCESSIBLE PARKING
+  page: 164
+  class: type
+- number: A88A
+  title: CURB RAMP DETAILS
+  group: CURBS, DRIVEWAYS, DIKES, CURB RAMPS AND ACCESSIBLE PARKING
+  page: 165
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 13
+- number: A88B
+  title: CURB RAMP AND ISLAND PASSAGEWAY DETAILS
+  group: CURBS, DRIVEWAYS, DIKES, CURB RAMPS AND ACCESSIBLE PARKING
+  page: 166
+  class: type
+  reason: island passageway is its own constructed element
+- number: A90A
+  title: ACCESSIBLE PARKING OFF-STREET
+  group: CURBS, DRIVEWAYS, DIKES, CURB RAMPS AND ACCESSIBLE PARKING
+  page: 167
+  class: not modelled
+  reason: layout of accessible parking; its markings, signs and curb ramps are their own types
+- number: A90B
+  title: ACCESSIBLE PARKING ON-STREET
+  group: CURBS, DRIVEWAYS, DIKES, CURB RAMPS AND ACCESSIBLE PARKING
+  page: 168
+  class: not modelled
+  reason: layout of accessible parking; its markings, signs and curb ramps are their own types
+- number: P1
+  title: JOINTED PLAIN CONCRETE PAVEMENT - NEW CONSTRUCTION
+  group: PAVEMENTS
+  page: 169
+  class: type
+- number: P2
+  title: JOINTED PLAIN CONCRETE PAVEMENT (WIDENED LANE) - NEW CONSTRUCTION
+  group: PAVEMENTS
+  page: 170
+  class: type
+- number: P3A
+  title: JOINTED PLAIN CONCRETE PAVEMENT - LANE AND SHOULDER ADDITION OR REPLACEMENT
+  group: PAVEMENTS
+  page: 171
+  class: type
+- number: P3B
+  title: JOINTED PLAIN CONCRETE PAVEMENT (WIDENED LANE) - LANE AND SHOULDER ADDITION OR REPLACEMENT
+  group: PAVEMENTS
+  page: 172
+  class: type
+- number: P3C
+  title: JOINTED PLAIN CONCRETE PAVEMENT - MEDIAN ADDITION/RECONSTRUCTION
+  group: PAVEMENTS
+  class: type
+  reason: issued by RSP only (2026-04-20); median addition or reconstruction of jointed plain concrete
+    pavement
+  revised:
+    date: '2026-04-20'
+    errata_page: 27
+- number: P4
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT
+  group: PAVEMENTS
+  page: 173
+  class: type
+- number: P5A
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (WIDENED LANE)
+  group: PAVEMENTS
+  page: 174
+  class: type
+- number: P5B
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (WIDENED LANE) - LANE AND SHOULDER ADDITION OR REPLACEMENT
+  group: PAVEMENTS
+  page: 175
+  class: type
+- number: P6
+  title: SPALL REPAIR
+  group: PAVEMENTS
+  page: 176
+  class: not modelled
+  reason: repair of existing pavement, paid by quantity; no new element
+- number: P7
+  title: DOWEL BAR RETROFIT
+  group: PAVEMENTS
+  page: 177
+  class: not modelled
+  reason: retrofit of existing pavement, paid by quantity; no new element
+- number: P8
+  title: INDIVIDUAL SLAB REPLACEMENT WITH RAPID STRENGTH CONCRETE
+  group: PAVEMENTS
+  page: 178
+  class: not modelled
+  reason: cancelled 2026-04-20; replaced by RSP P8A and P8B
+  cancelled:
+    date: '2026-04-20'
+    errata_page: 1
+- number: P8A
+  title: INDIVIDUAL SLAB REPLACEMENT WITH RAPID STRENGTH CONCRETE
+  group: PAVEMENTS
+  class: type
+  reason: issued by RSP only (2026-04-20); replaces cancelled P8
+  revised:
+    date: '2026-04-20'
+    errata_page: 28
+- number: P8B
+  title: INDIVIDUAL SLAB REPLACEMENT - DOWEL BAR BASKET DETAILS
+  group: PAVEMENTS
+  class: detail
+  of: [P8A]
+  reason: issued by RSP only (2026-04-20)
+  revised:
+    date: '2026-04-20'
+    errata_page: 29
+- number: P10
+  title: CONCRETE PAVEMENT - DOWEL BAR DETAILS
+  group: PAVEMENTS
+  page: 179
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P12
+  title: CONCRETE PAVEMENT - DOWEL BAR BASKET DETAILS
+  group: PAVEMENTS
+  page: 180
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P13
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - SINGLE PIECE TRANSVERSE BAR ASSEMBLY
+  group: PAVEMENTS
+  page: 181
+  class: detail
+  of: [P4, P5A, P5B]
+- number: P14
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - TRANSVERSE CONSTRUCTION JOINT
+  group: PAVEMENTS
+  page: 182
+  class: detail
+  of: [P4, P5A, P5B]
+- number: P15
+  title: CONCRETE PAVEMENT - TIE BAR DETAILS
+  group: PAVEMENTS
+  page: 183
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P16
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - TIE BARS AND JOINT DETAILS
+  group: PAVEMENTS
+  page: 184
+  class: detail
+  of: [P4, P5A, P5B]
+- number: P17
+  title: CONCRETE PAVEMENT - TIE BAR BASKET DETAILS
+  group: PAVEMENTS
+  page: 185
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P18
+  title: CONCRETE PAVEMENT - LANE SCHEMATICS AND ISOLATION JOINT DETAIL
+  group: PAVEMENTS
+  page: 186
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P20
+  title: JOINT SEALS
+  group: PAVEMENTS
+  page: 187
+  class: type
+  reason: the joint seal is paid on its own (section 41)
+- number: P30
+  title: CONCRETE PAVEMENT - END PANEL PAVEMENT TRANSITIONS
+  group: PAVEMENTS
+  page: 188
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P31A
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - TERMINAL JOINT DETAILS
+  group: PAVEMENTS
+  page: 189
+  class: type
+  reason: terminal joint (lug anchor) is a constructed element
+- number: P32
+  title: CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - EXPANSION TERMINAL JOINT SYSTEM
+  group: PAVEMENTS
+  page: 190
+  class: type
+- number: P33
+  title: CONCRETE PAVEMENT - LANE DROP PAVING DETAILS No. 1
+  group: PAVEMENTS
+  page: 191
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P34
+  title: CONCRETE PAVEMENT - LANE DROP PAVING DETAILS No. 2
+  group: PAVEMENTS
+  page: 192
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P35
+  title: CONCRETE PAVEMENT - RAMP TRANSITION PAVING DETAILS
+  group: PAVEMENTS
+  page: 193
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+  revised:
+    date: '2026-04-20'
+    errata_page: 30
+- number: P45
+  title: CONCRETE PAVEMENT - DRAINAGE INLET DETAILS No. 1
+  group: PAVEMENTS
+  page: 194
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P46
+  title: CONCRETE PAVEMENT - DRAINAGE INLET DETAILS No. 2
+  group: PAVEMENTS
+  page: 195
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P50
+  title: PAVEMENT STRUCTURE - DRAINAGE SYSTEM DETAILS
+  group: PAVEMENTS
+  page: 196
+  class: type
+  reason: edge drains and their outlets are elements
+- number: P51
+  title: EDGE DRAIN OUTLET AND VENT DETAILS
+  group: PAVEMENTS
+  page: 197
+  class: type
+  reason: edge drain outlets and vents are paid on their own
+- number: P52
+  title: EDGE DRAIN CLEANOUT AND VENT DETAILS
+  group: PAVEMENTS
+  page: 198
+  class: type
+  reason: edge drain cleanouts and vents are paid on their own
+- number: P53
+  title: CROSS DRAIN INTERCEPTOR DETAILS
+  group: PAVEMENTS
+  page: 199
+  class: type
+- number: P70
+  title: HOT MIX ASPHALT PAVING (LONGITUDINAL TAPERED NOTCHED WEDGE JOINT)
+  group: PAVEMENTS
+  page: 200
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P74
+  title: PAVEMENT EDGE TREATMENTS
+  group: PAVEMENTS
+  page: 201
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P75
+  title: PAVEMENT EDGE TREATMENTS - OVERLAYS
+  group: PAVEMENTS
+  page: 202
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: P76
+  title: PAVEMENT EDGE TREATMENTS - NEW CONSTRUCTION
+  group: PAVEMENTS
+  page: 203
+  class: detail
+  of: [P1, P2, P3A, P3B, P4, P5A, P5B]
+- number: D71
+  title: DRAINAGE INLET MARKERS
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 204
+  class: type
+- number: D72A
+  title: CIP DRAINAGE INLETS - TYPES OS, OL AND GOL
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 205
+  class: type
+- number: D72B
+  title: CIP DRAINAGE INLETS - TYPES G1, G2, G3, G4, G5 AND G6
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 206
+  class: type
+- number: D72C
+  title: CIP DRAINAGE INLETS - TYPES G1, G2, G3, G4, G5 AND G6
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 207
+  class: detail
+  of: [D72B]
+- number: D72D
+  title: CIP DRAINAGE INLETS - TYPES GT1, GT2, GT3 AND GT4
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 208
+  class: type
+- number: D72E
+  title: CIP DRAINAGE INLETS - TYPES GO AND GDO
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 209
+  class: type
+- number: D72F
+  title: CIP DRAINAGE INLET NOTES
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 210
+  class: detail
+  of: [D72A, D72B, D72D, D72E]
+- number: D72G
+  title: CIP DRAINAGE INLET TABLES
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 211
+  class: detail
+  of: [D72A, D72B, D72D, D72E]
+- number: D73A
+  title: PRECAST DRAINAGE INLETS - TYPES OS, OL AND GOL
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 212
+  class: type
+- number: D73B
+  title: PRECAST DRAINAGE INLETS - TYPES G1, G2, G3, G4, G5 AND G6
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 213
+  class: type
+- number: D73C
+  title: PRECAST DRAINAGE INLETS - TYPES G1, G2, G3, G4, G5 AND G6
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 214
+  class: detail
+  of: [D73B]
+- number: D73D
+  title: PRECAST DRAINAGE INLETS - TYPES GT1, GT2, GT3 AND GT4
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 215
+  class: type
+- number: D73E
+  title: PRECAST DRAINAGE INLETS - TYPES GO AND GDO
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 216
+  class: type
+- number: D73F
+  title: PRECAST DRAINAGE INLET NOTES
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 217
+  class: detail
+  of: [D73A, D73B, D73D, D73E]
+- number: D73G
+  title: PRECAST DRAINAGE INLET TABLES
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 218
+  class: detail
+  of: [D73A, D73B, D73D, D73E]
+- number: D74
+  title: DRAINAGE INLET DETAILS
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 219
+  class: detail
+  of: [D72A, D72B, D72D, D72E, D73A, D73B, D73D, D73E]
+- number: D75A
+  title: STEEL PIPE INLETS
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 220
+  class: type
+- number: D75B
+  title: CONCRETE PIPE INLETS
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 221
+  class: type
+- number: D75C
+  title: PIPE INLETS - LADDER AND TRASH RACK DETAILS
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 222
+  class: detail
+  of: [D75A, D75B]
+- number: D77A
+  title: GRATE DETAILS No. 1
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 223
+  class: type
+- number: D77B
+  title: GRATE DETAILS No. 2
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 224
+  class: detail
+  of: [D77A]
+- number: D77C
+  title: ALTERNATIVE HINGED COVER FOR TYPE OL AND OS INLETS AND TRASH RACK FOR TYPE OCP INLET
+  group: DRAINAGE INLETS, PIPE INLETS AND GRATES
+  page: 225
+  class: detail
+  of: [D77A]
+- number: D78A
+  title: GUTTER DEPRESSIONS
+  group: GUTTER AND INLET DEPRESSIONS
+  page: 226
+  class: detail
+  of: [D72A, D72B, D73A, D73B]
+  reason: a local reshaping of the gutter or shoulder at an inlet
+- number: D78B
+  title: INLET DEPRESSIONS - CONCRETE SHOULDERS
+  group: GUTTER AND INLET DEPRESSIONS
+  page: 227
+  class: detail
+  of: [D72A, D72B, D73A, D73B]
+- number: D78C
+  title: INLET DEPRESSIONS - HOT MIX ASPHALT SHOULDERS
+  group: GUTTER AND INLET DEPRESSIONS
+  page: 228
+  class: detail
+  of: [D72A, D72B, D73A, D73B]
+- number: D79
+  title: PRECAST REINFORCED CONCRETE PIPE - DIRECT DESIGN METHOD
+  group: CONCRETE PIPE - DIRECT DESIGN METHOD
+  page: 229
+  class: type
+- number: D79A
+  title: PRECAST REINFORCED CONCRETE PIPE - DIRECT DESIGN METHOD
+  group: CONCRETE PIPE - DIRECT DESIGN METHOD
+  page: 230
+  class: detail
+  of: [D79]
+- number: D80
+  title: CAST-IN-PLACE REINFORCED CONCRETE SINGLE BOX CULVERT
+  group: BOX CULVERTS
+  page: 231
+  class: type
+- number: D81
+  title: CAST-IN-PLACE REINFORCED CONCRETE DOUBLE BOX CULVERT
+  group: BOX CULVERTS
+  page: 232
+  class: type
+- number: D82
+  title: CAST-IN-PLACE REINFORCED CONCRETE BOX CULVERT - MISCELLANEOUS DETAILS
+  group: BOX CULVERTS
+  page: 233
+  class: detail
+  of: [D80, D81]
+- number: D83A
+  title: PRECAST REINFORCED CONCRETE BOX CULVERT
+  group: BOX CULVERTS
+  page: 234
+  class: type
+- number: D83B
+  title: PRECAST REINFORCED CONCRETE BOX CULVERT - MISCELLANEOUS DETAILS
+  group: BOX CULVERTS
+  page: 235
+  class: detail
+  of: [D83A]
+- number: D84
+  title: BOX CULVERT WINGWALLS - TYPES A, B AND C
+  group: BOX CULVERTS
+  page: 236
+  class: type
+- number: D85
+  title: BOX CULVERT WINGWALLS - TYPES D AND E
+  group: BOX CULVERTS
+  page: 237
+  class: type
+- number: D86A
+  title: BOX CULVERT WARPED WINGWALLS
+  group: BOX CULVERTS
+  page: 238
+  class: type
+- number: D86B
+  title: PIPE CULVERT HEADWALLS, ENDWALLS AND WARPED WINGWALLS
+  group: PIPE AND ARCH CULVERT - ENDWALLS AND WARPED WINGWALLS
+  page: 239
+  class: type
+- number: D86C
+  title: ARCH CULVERT HEADWALLS, ENDWALLS AND WARPED WINGWALLS
+  group: PIPE AND ARCH CULVERT - ENDWALLS AND WARPED WINGWALLS
+  page: 240
+  class: type
+- number: D87A
+  title: CORRUGATED METAL PIPE DOWNDRAIN DETAILS
+  group: PIPE DOWNDRAINS, ANCHORAGE SYSTEMS AND OVERSIDE DRAINS
+  page: 241
+  class: type
+- number: D87B
+  title: PLASTIC PIPE DOWNDRAIN DETAILS
+  group: PIPE DOWNDRAINS, ANCHORAGE SYSTEMS AND OVERSIDE DRAINS
+  page: 242
+  class: type
+- number: D87C
+  title: CABLE ANCHORAGE SYSTEM
+  group: PIPE DOWNDRAINS, ANCHORAGE SYSTEMS AND OVERSIDE DRAINS
+  page: 243
+  class: type
+  reason: the cable anchorage system is paid on its own (692381)
+- number: D87D
+  title: OVERSIDE DRAINS
+  group: PIPE DOWNDRAINS, ANCHORAGE SYSTEMS AND OVERSIDE DRAINS
+  page: 244
+  class: type
+- number: D88
+  title: CONSTRUCTION LOADS ON CULVERTS
+  group: CONSTRUCTION LOADS ON CULVERTS AND STRUT DETAILS
+  page: 245
+  class: not modelled
+  reason: construction loading limits on culverts; a rule, not an element
+- number: D88A
+  title: STRUT DETAILS FOR STRUCTURAL STEEL PIPES, ARCHES AND VEHICULAR UNDERCROSSING
+  group: CONSTRUCTION LOADS ON CULVERTS AND STRUT DETAILS
+  page: 246
+  class: detail
+  of: [B14-1]
+  reason: timber struts placed during construction; temporary
+- number: D89A
+  title: PIPE CULVERT HEADWALLS - STRAIGHT AND "L"
+  group: PIPE CULVERT HEADWALLS, ENDWALLS, WINGWALLS AND JUNCTION STRUCTURE
+  page: 247
+  class: type
+- number: D89B
+  title: PIPE CULVERT HEADWALLS - STRAIGHT AND "L"
+  group: PIPE CULVERT HEADWALLS, ENDWALLS, WINGWALLS AND JUNCTION STRUCTURE
+  page: 248
+  class: detail
+  of: [D89A]
+- number: D90
+  title: PIPE CULVERT HEADWALLS, ENDWALLS AND WINGWALLS - TYPES A, B AND C
+  group: PIPE CULVERT HEADWALLS, ENDWALLS, WINGWALLS AND JUNCTION STRUCTURE
+  page: 249
+  class: type
+- number: D91A
+  title: CAST-IN-PLACE REINFORCED CONCRETE JUNCTION STRUCTURE
+  group: PIPE CULVERT HEADWALLS, ENDWALLS, WINGWALLS AND JUNCTION STRUCTURE
+  page: 250
+  class: type
+- number: D91B
+  title: CAST-IN-PLACE REINFORCED CONCRETE JUNCTION STRUCTURE
+  group: PIPE CULVERT HEADWALLS, ENDWALLS, WINGWALLS AND JUNCTION STRUCTURE
+  page: 251
+  class: detail
+  of: [D91A]
+- number: D93A
+  title: PIPE RISER CONNECTIONS
+  group: PIPE RISER AND DRAINAGE INLET RISER CONNECTIONS
+  page: 252
+  class: type
+- number: D93B
+  title: DRAINAGE INLET RISER CONNECTIONS
+  group: PIPE RISER AND DRAINAGE INLET RISER CONNECTIONS
+  page: 253
+  class: detail
+  of: [D93A]
+- number: D93C
+  title: PIPE RISER WITH DEBRIS RACK CAGE
+  group: PIPE RISER AND DRAINAGE INLET RISER CONNECTIONS
+  page: 254
+  class: type
+- number: D94A
+  title: METAL AND PLASTIC FLARED END SECTIONS
+  group: FLARED END SECTIONS
+  page: 255
+  class: type
+- number: D94B
+  title: CONCRETE FLARED END SECTIONS
+  group: FLARED END SECTIONS
+  page: 256
+  class: type
+- number: D97A
+  title: CORRUGATED METAL PIPE COUPLING DETAILS No. 1 - ANNULAR COUPLING BAND, BAR AND STRAP, AND ANGLE
+    CONNECTIONS
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 257
+  class: detail
+  reason: coupling and joint details of pipe culverts, which the specifications type (sections 64-66)
+- number: D97C
+  title: CORRUGATED METAL PIPE COUPLING DETAILS No. 3 - HELICAL AND UNIVERSAL COUPLERS
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 258
+  class: detail
+  reason: coupling and joint details of pipe culverts, which the specifications type (sections 64-66)
+- number: D97D
+  title: CORRUGATED METAL PIPE COUPLING DETAILS No. 4 - HUGGER COUPLING BANDS
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 259
+  class: detail
+  reason: coupling and joint details of pipe culverts, which the specifications type (sections 64-66)
+- number: D97E
+  title: CORRUGATED METAL PIPE COUPLING DETAILS No. 5 - STANDARD JOINT
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 260
+  class: detail
+  reason: coupling and joint details of pipe culverts, which the specifications type (sections 64-66)
+- number: D97F
+  title: CORRUGATED METAL PIPE COUPLING DETAILS No. 6 - POSITIVE JOINT
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 261
+  class: detail
+  reason: coupling and joint details of pipe culverts, which the specifications type (sections 64-66)
+- number: D97G
+  title: CORRUGATED METAL PIPE COUPLING DETAILS No. 7 - DOWNDRAIN
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 262
+  class: detail
+  of: [D87A]
+- number: D97H
+  title: REINFORCED CONCRETE PIPE OR NON-REINFORCED CONCRETE PIPE - STANDARD AND POSITIVE JOINTS
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 263
+  class: detail
+  of: [D79]
+- number: D97I
+  title: CORRUGATED POLYVINYL CHLORIDE PIPE WITH SMOOTH INTERIOR - STANDARD AND POSITIVE JOINTS
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 264
+  class: detail
+  of: [D87B]
+- number: D97J
+  title: COMPOSITE STEEL SPIRAL RIB PIPE WITH SMOOTH INTERIOR - STANDARD JOINT
+  group: PIPE COUPLING AND JOINT DETAILS
+  page: 265
+  class: detail
+  reason: coupling and joint details of pipe culverts, which the specifications type (sections 64-66)
+- number: D98A
+  title: SLOTTED CORRUGATED STEEL PIPE DRAIN DETAILS
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 266
+  class: type
+- number: D98B
+  title: SLOTTED CORRUGATED STEEL PIPE DRAIN DETAILS
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 267
+  class: detail
+  of: [D98A]
+- number: D98D
+  title: SLOTTED PLASTIC PIPE DRAIN DETAILS
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 268
+  class: type
+- number: D98F
+  title: SLOTTED PIPE GRATE EXTENSION DETAILS
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 269
+  class: detail
+  of: [D98A, D98D]
+- number: D98G
+  title: GRATED LINE DRAIN DETAILS No. 1 - POLYMER CONCRETE, 4" NOMINAL WIDTH
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 270
+  class: type
+- number: D98H
+  title: GRATED LINE DRAIN DETAILS No. 2 - INLET CONNECTION DETAILS (ALL TYPES EXCEPT 4" NOMINAL WIDTH
+    POLYMER CONCRETE)
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 271
+  class: detail
+  of: [D98I]
+  revised:
+    date: '2026-04-20'
+    errata_page: 16
+- number: D98I
+  title: GRATED LINE DRAIN DETAILS No. 3 - (ALL TYPES EXCEPT 4" NOMINAL WIDTH POLYMER CONCRETE)
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 272
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 17
+- number: D98J
+  title: GRATED LINE DRAIN DETAILS No. 4 - CONNECTION TO EXISTING DRAINAGE STRUCTURE
+  group: SLOTTED AND GRATED LINE DRAINS
+  page: 273
+  class: detail
+  of: [D98I]
+  revised:
+    date: '2026-04-20'
+    errata_page: 18
+- number: D100A
+  title: GABION BASKET DETAILS No. 1
+  group: GABIONS AND UNDERDRAINS
+  page: 274
+  class: type
+- number: D100B
+  title: GABION BASKET DETAILS No. 2
+  group: GABIONS AND UNDERDRAINS
+  page: 275
+  class: detail
+  of: [D100A]
+- number: D102
+  title: UNDERDRAINS
+  group: GABIONS AND UNDERDRAINS
+  page: 276
+  class: type
+- number: D118
+  title: LADDER DETAILS
+  group: STORMWATER TREATMENT BMPs
+  page: 277
+  class: detail
+  of: [D131, D139B, D140B]
+  reason: ladder details shared by the stormwater devices
+- number: D131
+  title: INFILTRATION TRENCH AND OBSERVATION WELL
+  group: STORMWATER TREATMENT BMPs
+  page: 278
+  class: type
+- number: D139A
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN LEGEND
+  group: STORMWATER TREATMENT BMPs
+  page: 279
+  class: detail
+  of: [D139B]
+- number: D139B
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN LAYOUT
+  group: STORMWATER TREATMENT BMPs
+  page: 280
+  class: type
+- number: D139C
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN DETAILS No. 1
+  group: STORMWATER TREATMENT BMPs
+  page: 281
+  class: detail
+  of: [D139B]
+  revised:
+    date: '2026-04-20'
+    errata_page: 19
+- number: D139D
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN DETAILS No. 2
+  group: STORMWATER TREATMENT BMPs
+  page: 282
+  class: detail
+  of: [D139B]
+- number: D139E
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN DETAILS No. 3 WALL OPENING DETAILS
+  group: STORMWATER TREATMENT BMPs
+  page: 283
+  class: detail
+  of: [D139B]
+- number: D139F1
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN DETAILS No. 4 WEDGE-WIRE SCREEN
+  group: STORMWATER TREATMENT BMPs
+  page: 284
+  class: detail
+  of: [D139B]
+  revised:
+    date: '2026-04-20'
+    errata_page: 20
+- number: D139F2
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN DETAILS No. 5 WEDGE-WIRE SCREEN
+  group: STORMWATER TREATMENT BMPs
+  page: 285
+  class: detail
+  of: [D139B]
+- number: D139G1
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN DETAILS No. 6 PULTRUDED FRP SCREEN
+  group: STORMWATER TREATMENT BMPs
+  page: 286
+  class: detail
+  of: [D139B]
+  revised:
+    date: '2026-04-20'
+    errata_page: 21
+- number: D139G2
+  title: GROSS SOLIDS REMOVAL DEVICE - INCLINED SCREEN DETAILS No. 7 PULTRUDED FRP SCREEN
+  group: STORMWATER TREATMENT BMPs
+  page: 287
+  class: detail
+  of: [D139B]
+- number: D140A
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL LEGEND
+  group: STORMWATER TREATMENT BMPs
+  page: 288
+  class: detail
+  of: [D140B]
+- number: D140B
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL LAYOUT
+  group: STORMWATER TREATMENT BMPs
+  page: 289
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 22
+- number: D140C
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL DETAILS
+  group: STORMWATER TREATMENT BMPs
+  page: 290
+  class: detail
+  of: [D140B]
+- number: D140D
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL OVERFLOW PIPE DETAILS
+  group: STORMWATER TREATMENT BMPs
+  page: 291
+  class: detail
+  of: [D140B]
+- number: D140E
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL SCREENED PIPE DETAILS
+  group: STORMWATER TREATMENT BMPs
+  page: 292
+  class: detail
+  of: [D140B]
+- number: D140F
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL GRATE PANEL DETAILS
+  group: STORMWATER TREATMENT BMPs
+  page: 293
+  class: detail
+  of: [D140B]
+- number: D140G
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL (HIGH VELOCITY) LAYOUT
+  group: STORMWATER TREATMENT BMPs
+  page: 294
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 23
+- number: D140H
+  title: GROSS SOLIDS REMOVAL DEVICE - LINEAR RADIAL (HIGH VELOCITY) DETAILS
+  group: STORMWATER TREATMENT BMPs
+  page: 295
+  class: detail
+  of: [D140G]
+- number: H1
+  title: LANDSCAPE AND EROSION CONTROL SYMBOLS
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 296
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: H2
+  title: LANDSCAPE DETAILS
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 297
+  class: type
+  reason: planting basins; the planting is a geographic element
+- number: H3
+  title: LANDSCAPE DETAILS
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 298
+  class: detail
+  of: [H2]
+- number: H4
+  title: LANDSCAPE DETAILS (SPRINKLER ASSEMBLY)
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 299
+  class: type
+  reason: irrigation assemblies are distribution elements
+- number: H5
+  title: LANDSCAPE DETAILS (SWING JOINT AND PROTECTOR)
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 300
+  class: detail
+  of: [H4]
+- number: H6
+  title: LANDSCAPE DETAILS
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 301
+  class: type
+- number: H7
+  title: LANDSCAPE DETAILS
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 302
+  class: type
+- number: H8
+  title: LANDSCAPE DETAILS
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 303
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 26
+- number: H9
+  title: LANDSCAPE DETAILS
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 304
+  class: detail
+  of: [H4, H6, H7, H8]
+- number: H10
+  title: IRRIGATION CONTROLLER ENCLOSURE CABINET
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 305
+  class: type
+- number: H51
+  title: EROSION CONTROL DETAILS - FIBER ROLL AND COMPOST SOCK
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 306
+  class: type
+- number: H52
+  title: ROLLED EROSION CONTROL PRODUCT
+  group: LANDSCAPE AND EROSION CONTROL
+  page: 307
+  class: type
+- number: T1A
+  title: TEMPORARY CRASH CUSHION - SAND FILLED (UNIDIRECTIONAL)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 308
+  class: type
+  reason: temporary works are modelled for staging
+- number: T1A1
+  title: TEMPORARY CRASH CUSHION - SAND FILLED (UNIDIRECTIONAL)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 309
+  class: type
+  reason: crash cushion arrays TU11, TU17 and TU21
+- number: T1B
+  title: TEMPORARY CRASH CUSHION - SAND FILLED (BIDIRECTIONAL)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 310
+  class: type
+- number: T2
+  title: TEMPORARY CRASH CUSHION - SAND FILLED (SHOULDER INSTALLATIONS)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 311
+  class: type
+- number: T3A
+  title: TEMPORARY RAILING (TYPE K)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 312
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 39
+- number: T3B
+  title: TEMPORARY RAILING (TYPE K)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 313
+  class: detail
+  of: [T3A]
+- number: T3C
+  title: TEMPORARY BARRIER SYSTEM (CROSS BOLT)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 314
+  class: type
+- number: T3D
+  title: TEMPORARY BARRIER SYSTEM (CROSS BOLT)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 315
+  class: detail
+  of: [T3C]
+- number: T3E
+  title: TEMPORARY BARRIER SYSTEM (CROSS BOLT)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 316
+  class: detail
+  of: [T3C]
+- number: T3F
+  title: TEMPORARY BARRIER SYSTEM (CAL F-23)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 317
+  class: type
+- number: T3F2
+  title: TEMPORARY BARRIER SYSTEM (CAL F-23)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 318
+  class: detail
+  of: [T3F]
+- number: T3G
+  title: TEMPORARY BARRIER SYSTEM (STAKING OR ANCHORING)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 319
+  class: type
+- number: T3G2
+  title: TEMPORARY BARRIER SYSTEM (STAKING OR ANCHORING)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 320
+  class: detail
+  of: [T3G]
+- number: T4
+  title: TEMPORARY TRAFFIC SCREEN
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 321
+  class: type
+- number: T4A
+  title: TEMPORARY TRAFFIC SCREEN (CROSS BOLT)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 322
+  class: detail
+  of: [T4]
+- number: T4B
+  title: TEMPORARY BARRIER SYSTEM (CAL F-23)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 323
+  class: detail
+  of: [T4]
+- number: T5
+  title: TEMPORARY TERMINAL SECTION (TYPE K)
+  group: TEMPORARY CRASH CUSHIONS, RAILING AND TRAFFIC SCREEN
+  page: 324
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 40
+- number: T9
+  title: TRAFFIC CONTROL SYSTEM TABLES FOR LANE AND RAMP CLOSURES
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 325
+  class: not modelled
+  reason: tables for laying out traffic control systems
+- number: T10
+  title: TRAFFIC CONTROL SYSTEM FOR LANE CLOSURE ON FREEWAYS AND EXPRESSWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 326
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T10A
+  title: TRAFFIC CONTROL SYSTEM FOR LANE CLOSURE ON FREEWAYS AND EXPRESSWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 327
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T11
+  title: TRAFFIC CONTROL SYSTEM FOR LANE CLOSURE ON MULTILANE CONVENTIONAL HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 328
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+  revised:
+    date: '2026-04-20'
+    errata_page: 41
+- number: T11A
+  title: TRAFFIC CONTROL SYSTEM FOR CHANGEABLE LANE CLOSURE ON MULTILANE CONVENTIONAL HIGHWAYS AND EXPRESSWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 329
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T12
+  title: TRAFFIC CONTROL SYSTEM FOR HALF ROAD CLOSURE ON MULTILANE CONVENTIONAL HIGHWAYS AND EXPRESSWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 330
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+  revised:
+    date: '2026-04-20'
+    errata_page: 42
+- number: T13
+  title: TRAFFIC CONTROL SYSTEM WITH REVERSIBLE CONTROL ON TWO LANE CONVENTIONAL HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 331
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+  revised:
+    date: '2026-04-20'
+    errata_page: 43
+- number: T13A
+  title: TRAFFIC CONTROL SYSTEM TWO LANE CONVENTIONAL HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 332
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+  revised:
+    date: '2026-04-20'
+    errata_page: 44
+- number: T13B
+  title: TRAFFIC CONTROL SYSTEM TWO LANE CONVENTIONAL HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 333
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+  revised:
+    date: '2026-04-20'
+    errata_page: 45
+- number: T13C
+  title: TRAFFIC CONTROL SYSTEM TWO LANE CONVENTIONAL HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+  revised:
+    date: '2026-04-20'
+    errata_page: 46
+- number: T14
+  title: TRAFFIC CONTROL SYSTEM FOR RAMP CLOSURE
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 334
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T15
+  title: TRAFFIC CONTROL SYSTEM FOR MOVING LANE CLOSURE ON MULTILANE HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 335
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T16
+  title: TRAFFIC CONTROL SYSTEM FOR MOVING LANE CLOSURE ON MULTILANE HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 336
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T17
+  title: TRAFFIC CONTROL SYSTEM FOR MOVING LANE CLOSURE ON TWO LANE HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 337
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T18
+  title: TRAFFIC CONTROL SYSTEM - CONSTRUCTION WORK ZONE SPEED LIMIT REDUCTION ON FREEWAYS AND EXPRESSWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 338
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T19
+  title: TRAFFIC CONTROL SYSTEM - CONSTRUCTION WORK ZONE SPEED LIMIT REDUCTION ON CONVENTIONAL HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 339
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T20
+  title: TRAFFIC CONTROL SYSTEM - CONSTRUCTION WORK ZONE SPEED LIMIT REDUCTION DETAILS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 340
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T21
+  title: TRAFFIC CONTROL SYSTEM - CONSTRUCTION WORK ZONE SPEED LIMIT REDUCTION TWENTY-FOUR HOURS A DAY
+    7 DAYS A WEEK (24/7)
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 341
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T22
+  title: TRAFFIC CONTROL SYSTEM FOR CONSTRUCTION WORK ZONE SPEED LIMIT REDUCTION ON TWO LANE CONVENTIONAL
+    HIGHWAYS
+  group: TEMPORARY TRAFFIC CONTROL SYSTEMS
+  page: 342
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T24
+  title: MOBILE BARRIER SYSTEM
+  group: MOBILE BARRIER SYSTEMS
+  page: 343
+  class: not modelled
+  reason: a mobile barrier is a vehicle-mounted system the contractor provides, not a constructed element
+  revised:
+    date: '2026-04-20'
+    errata_page: 47
+- number: T25
+  title: MOBILE BARRIER SYSTEM
+  group: MOBILE BARRIER SYSTEMS
+  page: 344
+  class: not modelled
+  reason: a mobile barrier is a vehicle-mounted system the contractor provides, not a constructed element
+  revised:
+    date: '2026-04-20'
+    errata_page: 48
+- number: T26
+  title: TEMPORARY AUTOMATED END OF QUEUE WARNING SYSTEM TYPE 1 (QUEUE ≤ 3.5 MILES)
+  group: MOBILE BARRIER SYSTEMS
+  page: 345
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T27
+  title: TEMPORARY AUTOMATED END OF QUEUE WARNING SYSTEM TYPE 2 (QUEUE ≤ 7.5 MILES)
+  group: MOBILE BARRIER SYSTEMS
+  page: 346
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T30
+  title: TEMPORARY PEDESTRIAN ACCESS ROUTES - TYPICAL SIDEWALK CLOSURE AND PEDESTRIAN DETOUR
+  group: TEMPORARY PEDESTRIAN ACCESS ROUTES
+  page: 347
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T31
+  title: TEMPORARY PEDESTRIAN ACCESS ROUTES - TYPICAL SIDEWALK DIVERSION WITHIN ROADBED
+  group: TEMPORARY PEDESTRIAN ACCESS ROUTES
+  page: 348
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T32
+  title: TEMPORARY PEDESTRIAN ACCESS ROUTES - TYPICAL SIDEWALK/CROSSWALK CLOSURE AND PEDESTRIAN DETOUR
+  group: TEMPORARY PEDESTRIAN ACCESS ROUTES
+  page: 349
+  class: not modelled
+  reason: temporary traffic control layout; its signs, cones and devices are other types
+- number: T33
+  title: TEMPORARY PEDESTRIAN ACCESS ROUTES - RAMP
+  group: TEMPORARY PEDESTRIAN ACCESS ROUTES
+  page: 350
+  class: type
+- number: T34
+  title: TEMPORARY PEDESTRIAN ACCESS ROUTES - CURB RAMP OPTIONS
+  group: TEMPORARY PEDESTRIAN ACCESS ROUTES
+  page: 351
+  class: type
+- number: T51
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY SILT FENCE)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 352
+  class: type
+  reason: temporary BMPs are paid by quantity and modelled for staging
+- number: T52
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY STRAW BALE BARRIER)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 353
+  class: type
+- number: T53
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY COVER)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 354
+  class: type
+- number: T54
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY EROSION CONTROL BLANKET)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 355
+  class: type
+- number: T55
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY EROSION CONTROL BLANKET)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 356
+  class: detail
+  of: [T54]
+- number: T56
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY FIBER ROLL)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 357
+  class: type
+- number: T57
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY CHECK DAM)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 358
+  class: type
+- number: T58
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY CONSTRUCTION ENTRANCE)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 359
+  class: type
+- number: T59
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY CONCRETE WASHOUT FACILITY)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 360
+  class: type
+- number: T60
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY REINFORCED SILT FENCE)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 361
+  class: type
+- number: T61
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY DRAINAGE INLET PROTECTION)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 362
+  class: type
+- number: T62
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY DRAINAGE INLET PROTECTION)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 363
+  class: type
+  reason: drainage inlet protection types of their own
+- number: T63
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY DRAINAGE INLET PROTECTION)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 364
+  class: type
+- number: T64
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY DRAINAGE INLET PROTECTION)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 365
+  class: type
+- number: T65
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY HIGH-VISIBILITY FENCE)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 366
+  class: type
+- number: T66
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY LARGE SEDIMENT BARRIER)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 367
+  class: type
+- number: T67
+  title: TEMPORARY WATER POLLUTION CONTROL DETAILS (TEMPORARY CONSTRUCTION ROADWAY)
+  group: TEMPORARY WATER POLLUTION CONTROL
+  page: 368
+  class: type
+- number: B0-1
+  title: BRIDGE DETAILS
+  group: BRIDGE DETAILS
+  page: 369
+  class: detail
+  reason: general bridge details for project-designed bridges; no standard type
+- number: B0-3
+  title: BRIDGE DETAILS
+  group: BRIDGE DETAILS
+  page: 370
+  class: detail
+  reason: general bridge details for project-designed bridges; no standard type
+- number: B0-5
+  title: BRIDGE DETAILS
+  group: BRIDGE DETAILS
+  page: 371
+  class: detail
+  reason: general bridge details for project-designed bridges; no standard type
+- number: B0-13
+  title: BRIDGE DETAILS
+  group: BRIDGE DETAILS
+  page: 372
+  class: detail
+  reason: general bridge details for project-designed bridges; no standard type
+- number: B2-3
+  title: 16" AND 24" CAST-IN-DRILLED-HOLE CONCRETE PILE
+  group: PILES
+  page: 373
+  class: type
+- number: B2-5
+  title: PILE DETAILS - CLASS 90 AND CLASS 140
+  group: PILES
+  page: 374
+  class: type
+- number: B2-8
+  title: PILE DETAILS - CLASS 200
+  group: PILES
+  page: 375
+  class: type
+- number: B2-9
+  title: LOAD TEST PILE DETAILS (1)
+  group: PILES
+  page: 376
+  class: type
+  reason: load test piles are paid and built
+- number: B2-10
+  title: LOAD TEST PILE DETAILS (2)
+  group: PILES
+  page: 377
+  class: detail
+  of: [B2-9]
+- number: B2-11
+  title: LOAD TEST PILE DETAILS (3)
+  group: PILES
+  page: 378
+  class: detail
+  of: [B2-9]
+- number: B3-1A
+  title: RETAINING WALL TYPE 1 (CASE 1)
+  group: RETAINING WALLS
+  page: 379
+  class: type
+  reason: the B3 family covers Case 1 only; P.13 owns the family and table past Case 1
+- number: B3-1B
+  title: RETAINING WALL TYPE 1 (CASE 2)
+  group: RETAINING WALLS
+  page: 380
+  class: type
+- number: B3-1C
+  title: RETAINING WALL TYPE 1 (CASE 3)
+  group: RETAINING WALLS
+  page: 381
+  class: type
+- number: B3-3A
+  title: RETAINING WALL TYPE 1A (CASE 1)
+  group: RETAINING WALLS
+  page: 382
+  class: type
+- number: B3-3B
+  title: RETAINING WALL TYPE 1A (CASE 2)
+  group: RETAINING WALLS
+  page: 383
+  class: type
+- number: B3-4A
+  title: RETAINING WALL TYPE 5 (CASE 1)
+  group: RETAINING WALLS
+  page: 384
+  class: type
+- number: B3-4B
+  title: RETAINING WALL TYPE 5 (CASE 2)
+  group: RETAINING WALLS
+  page: 385
+  class: type
+- number: B3-4C
+  title: RETAINING WALL TYPE 5 (CASE 3)
+  group: RETAINING WALLS
+  page: 386
+  class: type
+- number: B3-5
+  title: RETAINING WALL DETAILS No. 1
+  group: RETAINING WALLS
+  page: 387
+  class: detail
+  of: [B3-1A, B3-1B, B3-1C, B3-3A, B3-3B, B3-4A, B3-4B, B3-4C]
+  reason: return walls, footing steps and joints shared by the B3 types
+- number: B3-6
+  title: RETAINING WALL DETAILS No. 2
+  group: RETAINING WALLS
+  page: 388
+  class: detail
+  of: [B3-1A, B3-1B, B3-1C, B3-3A, B3-3B, B3-4A, B3-4B, B3-4C]
+- number: B3-7A
+  title: RETAINING WALL TYPE 6 (CASE 1)
+  group: RETAINING WALLS
+  page: 389
+  class: type
+- number: B3-7B
+  title: RETAINING WALL TYPE 6 (CASE 2)
+  group: RETAINING WALLS
+  page: 390
+  class: type
+- number: B3-7C
+  title: RETAINING WALL TYPE 6 DETAILS
+  group: RETAINING WALLS
+  page: 391
+  class: detail
+  of: [B3-7A, B3-7B]
+- number: B6-1
+  title: T-BEAM DETAILS
+  group: T-BEAM DETAILS
+  page: 392
+  class: detail
+  reason: superstructure details for project-designed bridges; no standard type
+- number: B6-10
+  title: UTILITY OPENINGS - T-BEAM
+  group: T-BEAM DETAILS
+  page: 393
+  class: detail
+  reason: superstructure details for project-designed bridges; no standard type
+- number: B6-21
+  title: JOINT SEALS (MAXIMUM MOVEMENT RANGE = 2")
+  group: JOINT SEALS
+  page: 394
+  class: type
+- number: B7-1
+  title: BOX GIRDER DETAILS
+  group: BOX GIRDER DETAILS
+  page: 395
+  class: detail
+  reason: superstructure details for project-designed bridges; no standard type
+- number: B7-5
+  title: DECK DRAINS
+  group: DECK DRAINS
+  page: 396
+  class: type
+  reason: deck drain Types A and B, area, pedestrian structure and bleeder drains
+- number: B7-6
+  title: DECK DRAINS - TYPES D-1 AND D-2
+  group: DECK DRAINS
+  page: 397
+  class: type
+- number: B7-7
+  title: DECK DRAIN - TYPE D-3
+  group: DECK DRAINS
+  page: 398
+  class: type
+- number: B7-8
+  title: DECK DRAINAGE DETAILS
+  group: DECK DRAINS
+  page: 399
+  class: detail
+  of: [B7-6, B7-7]
+- number: B7-10
+  title: UTILITY OPENING - BOX GIRDER
+  group: UTILITY OPENING
+  page: 400
+  class: detail
+  reason: superstructure details for project-designed bridges; no standard type
+- number: B7-11
+  title: UTILITY DETAILS
+  group: UTILITY OPENING
+  page: 401
+  class: detail
+  reason: superstructure details for project-designed bridges; no standard type
+- number: B8-5
+  title: CAST-IN-PLACE POST-TENSIONED GIRDER DETAILS
+  group: CAST-IN-PLACE POST-TENSIONED GIRDER
+  page: 402
+  class: detail
+  reason: superstructure details for project-designed bridges; no standard type
+- number: B9-1
+  title: STRUCTURE APPROACH - TYPE N (30)
+  group: STRUCTURE APPROACH
+  page: 403
+  class: type
+- number: B9-2
+  title: STRUCTURE APPROACH - TYPE R (30)
+  group: STRUCTURE APPROACH
+  page: 404
+  class: type
+- number: B9-3
+  title: STRUCTURE APPROACH - TYPE R (10)
+  group: STRUCTURE APPROACH
+  page: 405
+  class: type
+- number: B9-4
+  title: STRUCTURE APPROACH - TYPE EQ (10)
+  group: STRUCTURE APPROACH
+  page: 406
+  class: type
+- number: B9-5
+  title: STRUCTURE APPROACH - SLAB DETAILS
+  group: STRUCTURE APPROACH
+  page: 407
+  class: detail
+  of: [B9-1, B9-2, B9-3, B9-4]
+- number: B9-6
+  title: STRUCTURE APPROACH - DRAINAGE DETAILS
+  group: STRUCTURE APPROACH
+  page: 408
+  class: detail
+  of: [B9-1, B9-2, B9-3, B9-4]
+- number: B11-7
+  title: CHAIN LINK RAILING
+  group: CHAIN LINK RAILING, CABLE RAILING AND TUBULAR HAND RAILING
+  page: 409
+  class: type
+- number: B11-47
+  title: CABLE RAILING
+  group: CHAIN LINK RAILING, CABLE RAILING AND TUBULAR HAND RAILING
+  page: 410
+  class: type
+- number: B11-51
+  title: TUBULAR HANDRAILING
+  group: CHAIN LINK RAILING, CABLE RAILING AND TUBULAR HAND RAILING
+  page: 411
+  class: type
+- number: B11-52
+  title: CHAIN LINK RAILING TYPE 7
+  group: CHAIN LINK RAILING, CABLE RAILING AND TUBULAR HAND RAILING
+  page: 412
+  class: type
+- number: B11-58
+  title: CONCRETE BARRIER TYPE 732SW DETAILS No. 1
+  group: BRIDGE CONCRETE BARRIERS
+  page: 413
+  class: type
+- number: B11-59
+  title: CONCRETE BARRIER TYPE 732SW DETAILS No. 2
+  group: BRIDGE CONCRETE BARRIERS
+  page: 414
+  class: detail
+  of: [B11-58]
+- number: B11-59A
+  title: CONCRETE BARRIER TYPE 732SW DETAILS No. 3
+  group: BRIDGE CONCRETE BARRIERS
+  page: 415
+  class: detail
+  of: [B11-58]
+- number: B11-79
+  title: CONCRETE BARRIER TYPE 836 DETAILS No. 1
+  group: CONCRETE BARRIERS
+  page: 416
+  class: type
+- number: B11-80
+  title: CONCRETE BARRIER TYPE 836 DETAILS No. 2
+  group: CONCRETE BARRIERS
+  page: 417
+  class: detail
+  of: [B11-79]
+  revised:
+    date: '2026-04-20'
+    errata_page: 14
+- number: B11-80A
+  title: CONCRETE BARRIER TYPE 836 DETAILS No. 3
+  group: CONCRETE BARRIERS
+  page: 418
+  class: detail
+  of: [B11-79]
+- number: B11-81
+  title: CONCRETE BARRIER TYPE 842 DETAILS No. 1
+  group: CONCRETE BARRIERS
+  page: 419
+  class: type
+- number: B11-82
+  title: CONCRETE BARRIER TYPE 842 DETAILS No. 2
+  group: CONCRETE BARRIERS
+  page: 420
+  class: detail
+  of: [B11-81]
+  revised:
+    date: '2026-04-20'
+    errata_page: 15
+- number: B11-82A
+  title: CONCRETE BARRIER TYPE 842 DETAILS No. 3
+  group: CONCRETE BARRIERS
+  page: 421
+  class: detail
+  of: [B11-81]
+- number: B11-83
+  title: CONCRETE BARRIER TYPE 85 DETAILS No. 1
+  group: CONCRETE BARRIERS
+  page: 422
+  class: type
+- number: B11-83A
+  title: CONCRETE BARRIER TYPE 85 DETAILS No. 2
+  group: CONCRETE BARRIERS
+  page: 423
+  class: detail
+  of: [B11-83]
+- number: B11-84
+  title: CONCRETE BARRIER TYPE 85 DETAILS No. 3
+  group: CONCRETE BARRIERS
+  page: 424
+  class: detail
+  of: [B11-83]
+- number: B11-85
+  title: CONCRETE BARRIER TYPE 85 DETAILS No. 4
+  group: CONCRETE BARRIERS
+  page: 425
+  class: detail
+  of: [B11-83]
+- number: B11-86
+  title: CONCRETE BARRIER TYPE 85 DETAILS No. 5
+  group: CONCRETE BARRIERS
+  page: 426
+  class: detail
+  of: [B11-83]
+- number: B11-87
+  title: CONCRETE BARRIER TYPE 85 DETAILS No. 6
+  group: CONCRETE BARRIERS
+  page: 427
+  class: detail
+  of: [B11-83]
+- number: B11-200
+  title: CALIFORNIA ST-75 BRIDGE RAIL DETAILS No. 1
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 428
+  class: type
+- number: B11-201
+  title: CALIFORNIA ST-75 BRIDGE RAIL DETAILS No. 2
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 429
+  class: detail
+  of: [B11-200]
+- number: B11-202
+  title: CALIFORNIA ST-75 BRIDGE RAIL DETAILS No. 3
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 430
+  class: detail
+  of: [B11-200]
+- number: B11-205
+  title: CALIFORNIA ST-75SW BRIDGE RAIL DETAILS No. 1
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 431
+  class: type
+- number: B11-206
+  title: CALIFORNIA ST-75SW BRIDGE RAIL DETAILS No. 2
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 432
+  class: detail
+  of: [B11-205]
+- number: B11-207
+  title: CALIFORNIA ST-75SW BRIDGE RAIL DETAILS No. 3
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 433
+  class: detail
+  of: [B11-205]
+- number: B11-210
+  title: CALIFORNIA ST-76 BRIDGE RAIL DETAILS No. 1
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 434
+  class: type
+- number: B11-211
+  title: CALIFORNIA ST-76 BRIDGE RAIL DETAILS No. 2
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 435
+  class: detail
+  of: [B11-210]
+- number: B11-212
+  title: CALIFORNIA ST-76 BRIDGE RAIL DETAILS No. 3
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 436
+  class: detail
+  of: [B11-210]
+- number: B11-215
+  title: CALIFORNIA ST-76SW BRIDGE RAIL DETAILS No. 1
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 437
+  class: type
+- number: B11-216
+  title: CALIFORNIA ST-76SW BRIDGE RAIL DETAILS No. 2
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 438
+  class: detail
+  of: [B11-215]
+- number: B11-217
+  title: CALIFORNIA ST-76SW BRIDGE RAIL DETAILS No. 3
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 439
+  class: detail
+  of: [B11-215]
+- number: B11-220
+  title: CALIFORNIA BRIDGE RAIL ST-75, ST-75SW, ST-76, AND ST-76SW POST AND RAIL DETAILS
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 440
+  class: detail
+  of: [B11-200, B11-205, B11-210, B11-215]
+- number: B11-221
+  title: CALIFORNIA BRIDGE RAIL ST-75, ST-75SW, ST-76, AND ST-76SW RAIL SPLICE DETAILS
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 441
+  class: detail
+  of: [B11-200, B11-205, B11-210, B11-215]
+- number: B11-222
+  title: CALIFORNIA BRIDGE RAIL ST-75, ST-75SW, ST-76, AND ST-76SW PARAPET SHOE DETAILS
+  group: BRIDGE METAL RAIL BARRIERS
+  page: 442
+  class: detail
+  of: [B11-200, B11-205, B11-210, B11-215]
+- number: B14-1
+  title: STRUCTURAL STEEL PLATE VEHICULAR UNDERCROSSING
+  group: STRUCTURAL STEEL PLATE VEHICULAR UNDERCROSSING
+  page: 443
+  class: type
+- number: B14-3
+  title: COMMUNICATION AND SPRINKLER CONTROL CONDUITS (CONDUIT LESS THAN 4")
+  group: COMMUNICATION AND SPRINKLER CONTROL CONDUITS (BRIDGE)
+  page: 444
+  class: type
+  reason: conduit carried on a bridge
+- number: B14-4
+  title: WATER SUPPLY LINE (BRIDGE) (PIPE SIZES LESS THAN 4")
+  group: WATER SUPPLY LINE (BRIDGE)
+  page: 445
+  class: type
+- number: B14-5
+  title: WATER SUPPLY LINE (DETAILS) (PIPE SIZES LESS THAN 4")
+  group: WATER SUPPLY LINE (BRIDGE)
+  page: 446
+  class: detail
+  of: [B14-4]
+- number: B15-1
+  title: SOUND WALL MASONRY BLOCK ON FOOTING DETAILS (1)
+  group: SOUND WALLS
+  page: 447
+  class: type
+  reason: out of the DGN fetch scope today (decided 2026-08-17); W.4 needs it
+- number: B15-2
+  title: SOUND WALL MASONRY BLOCK ON FOOTING DETAILS (2)
+  group: SOUND WALLS
+  page: 448
+  class: detail
+  of: [B15-1]
+- number: B15-3
+  title: SOUND WALL MASONRY BLOCK ON PILE CAP DETAILS (1)
+  group: SOUND WALLS
+  page: 449
+  class: type
+- number: B15-4
+  title: SOUND WALL MASONRY BLOCK ON PILE CAP DETAILS (2)
+  group: SOUND WALLS
+  page: 450
+  class: detail
+  of: [B15-3]
+- number: B15-5
+  title: SOUND WALL MASONRY BLOCK ON PILE CAP DETAILS (3)
+  group: SOUND WALLS
+  page: 451
+  class: detail
+  of: [B15-3]
+- number: B15-6
+  title: SOUND WALL MASONRY BLOCK ON TYPE 836S/SV BARRIER DETAILS (1)
+  group: SOUND WALLS
+  page: 452
+  class: type
+- number: B15-7
+  title: SOUND WALL MASONRY BLOCK ON TYPE 836S/SV BARRIER DETAILS (2)
+  group: SOUND WALLS
+  page: 453
+  class: detail
+  of: [B15-6]
+- number: B15-8
+  title: SOUND WALL MASONRY BLOCK ON TYPE 836S/SV BARRIER DETAILS (3)
+  group: SOUND WALLS
+  page: 454
+  class: detail
+  of: [B15-6]
+- number: B15-9
+  title: SOUND WALL MASONRY BLOCK MISCELLANEOUS DETAILS
+  group: SOUND WALLS
+  page: 455
+  class: detail
+  of: [B15-1, B15-3, B15-6]
+- number: B15-10
+  title: SOUND WALL MASONRY BLOCK ON FOOTING OR PILE CAP - 5'-0" ACCESS GATE DETAILS (1)
+  group: SOUND WALLS
+  page: 456
+  class: type
+- number: B15-11
+  title: SOUND WALL MASONRY BLOCK ON FOOTING OR PILE CAP - 5'-0" ACCESS GATE DETAILS (2)
+  group: SOUND WALLS
+  page: 457
+  class: detail
+  of: [B15-10]
+- number: B15-12
+  title: SOUND WALL MASONRY BLOCK ON BARRIER - 5'-0" ACCESS GATE DETAILS (1)
+  group: SOUND WALLS
+  page: 458
+  class: type
+- number: B15-13
+  title: SOUND WALL MASONRY BLOCK ON BARRIER - 5'-0" ACCESS GATE DETAILS (2)
+  group: SOUND WALLS
+  page: 459
+  class: detail
+  of: [B15-12]
+- number: B15-14
+  title: SOUND WALL MASONRY BLOCK ACCESS GATE LOCKING DETAILS
+  group: SOUND WALLS
+  page: 460
+  class: detail
+  of: [B15-10, B15-12]
+- number: B15-15
+  title: SOUND WALL MASONRY BLOCK ON TYPE 836S/SV BARRIER ON PILE FOOTING FOR SPANNING UTILITIES
+  group: SOUND WALLS
+  page: 461
+  class: type
+- number: RS1
+  title: ROADSIDE SIGNS - TYPICAL INSTALLATION DETAILS No. 1
+  group: ROADSIDE SIGNS
+  page: 462
+  class: detail
+  of: [RS2, RS3]
+- number: RS2
+  title: ROADSIDE SIGNS - WOOD POST - TYPICAL INSTALLATION DETAILS No. 2
+  group: ROADSIDE SIGNS
+  page: 463
+  class: type
+- number: RS3
+  title: ROADSIDE SIGNS - LAMINATED WOOD BOX POST - TYPICAL INSTALLATION DETAILS No. 3
+  group: ROADSIDE SIGNS
+  page: 464
+  class: type
+- number: RS4
+  title: ROADSIDE SIGNS - TYPICAL INSTALLATION DETAILS No. 4
+  group: ROADSIDE SIGNS
+  page: 465
+  class: detail
+  of: [RS2, RS3]
+- number: RS5
+  title: ROADSIDE SIGN - PSST POST - TYPICAL INSTALLATION DETAILS No. 1
+  group: ROADSIDE SIGNS
+  page: 466
+  class: type
+- number: RS6
+  title: ROADSIDE SIGN - PSST POST - TYPICAL INSTALLATION DETAILS No. 2
+  group: ROADSIDE SIGNS
+  page: 467
+  class: detail
+  of: [RS5]
+- number: S16
+  title: OVERHEAD SIGNS - WALKWAY DETAILS No. 1
+  group: OVERHEAD SIGNS (TRUSS)
+  page: 468
+  class: detail
+  of: [S31, S32, S101, S106]
+  reason: parts of truss sign structures, tubular and versatile
+- number: S17
+  title: OVERHEAD SIGNS - WALKWAY DETAILS No. 2
+  group: OVERHEAD SIGNS (TRUSS)
+  page: 469
+  class: detail
+  of: [S31, S32, S101, S106]
+- number: S18
+  title: OVERHEAD SIGNS - WALKWAY SAFETY RAILING DETAILS
+  group: OVERHEAD SIGNS (TRUSS)
+  page: 470
+  class: detail
+  of: [S31, S32, S101, S106]
+- number: S19
+  title: OVERHEAD SIGNS - TRUSS, SIGN MOUNTING DETAILS - LAMINATED PANEL - TYPE A
+  group: OVERHEAD SIGNS (TRUSS)
+  page: 471
+  class: detail
+  reason: chord angle details of the non-versatile truss, which has no type sheet in this edition
+- number: S20
+  title: OVERHEAD SIGNS - STEEL FRAMES - REMOVABLE SIGN PANEL FRAMES
+  group: OVERHEAD SIGNS (TRUSS)
+  page: 472
+  class: detail
+  of: [S31, S32, S101, S106]
+- number: S21
+  title: OVERHEAD SIGNS - REMOVABLE SIGN PANEL FRAMES MOUNTING DETAILS
+  group: OVERHEAD SIGNS (TRUSS)
+  page: 473
+  class: detail
+  of: [S31, S32, S92, S101, S106]
+- number: S22
+  title: OVERHEAD SIGNS - TRUSS, REMOVABLE SIGN PANEL FRAMES - 110" AND 120" SIGN PANELS
+  group: OVERHEAD SIGNS (TRUSS)
+  page: 474
+  class: detail
+  of: [S31, S32, S101, S106]
+- number: S30
+  title: OVERHEAD SIGNS - TUBULAR, INSTRUCTIONS AND EXAMPLES
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 475
+  class: not modelled
+  reason: instructions and worked examples for selecting tubular sign structures
+- number: S31
+  title: OVERHEAD SIGNS - TUBULAR, SINGLE POST TYPE - LAYOUT AND PIPE SELECTION
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 476
+  class: type
+- number: S32
+  title: OVERHEAD SIGNS - TUBULAR, TWO POST TYPE - LAYOUT AND PIPE SELECTION
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 477
+  class: type
+- number: S33
+  title: OVERHEAD SIGNS - TUBULAR, STRUCTURAL FRAME - DETAILS No. 1
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 478
+  class: detail
+  of: [S31, S32]
+- number: S34
+  title: OVERHEAD SIGNS - TUBULAR, STRUCTURAL FRAME - DETAILS No. 2
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 479
+  class: detail
+  of: [S31, S32]
+  revised:
+    date: '2026-04-20'
+    errata_page: 31
+- number: S35
+  title: OVERHEAD SIGNS - TUBULAR, SINGLE POST AND TWO POST TYPE - BASE PLATE AND ANCHORAGE DETAILS
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 480
+  class: detail
+  of: [S31, S32]
+  revised:
+    date: '2026-04-20'
+    errata_page: 32
+- number: S35A
+  title: OVERHEAD SIGNS - TUBULAR, GUSSET PLATE DETAILS
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 481
+  class: detail
+  of: [S31, S32]
+  revised:
+    date: '2026-04-20'
+    errata_page: 33
+- number: S36
+  title: OVERHEAD SIGNS - TUBULAR, SINGLE POST AND TWO POST TYPE - SQUARE PEDESTAL PILE FOUNDATION
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 482
+  class: type
+  reason: a sign structure foundation is its own element
+- number: S37
+  title: OVERHEAD SIGNS - TUBULAR, SINGLE POST AND TWO POST TYPE - ROUND PEDESTAL PILE FOUNDATION
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 483
+  class: type
+- number: S38
+  title: OVERHEAD SIGNS - TUBULAR, COMPRESSION STRUT DETAILS AT WALKWAY
+  group: OVERHEAD SIGNS (TUBULAR)
+  page: 484
+  class: detail
+  of: [S31, S32]
+- number: S48
+  title: OVERHEAD SIGNS - LIGHTWEIGHT POST DETAILS
+  group: OVERHEAD SIGNS (LIGHTWEIGHT)
+  page: 485
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 34
+- number: S49
+  title: OVERHEAD SIGNS - LIGHTWEIGHT FOUNDATION DETAILS
+  group: OVERHEAD SIGNS (LIGHTWEIGHT)
+  page: 486
+  class: type
+- number: S50
+  title: OVERHEAD SIGNS - LIGHTWEIGHT, EXTINGUISHABLE MESSAGE SIGN AND FLASHING BEACONS
+  group: OVERHEAD SIGNS (LIGHTWEIGHT)
+  page: 487
+  class: detail
+  of: [S48]
+  revised:
+    date: '2026-04-20'
+    errata_page: 35
+- number: S81
+  title: OVERHEAD LAMINATED SIGN - SINGLE OR MULTIPLE PANEL (TYPE A, 1" THICK)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 488
+  class: type
+- number: S82
+  title: ROADSIDE LAMINATED SIGN - SINGLE OR MULTIPLE PANEL (TYPE B, 1" THICK)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 489
+  class: type
+- number: S83
+  title: ROADSIDE LAMINATED SIGN - SINGLE OR MULTIPLE PANEL (TYPE B, 2½" THICK)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 490
+  class: type
+- number: S84
+  title: ROADSIDE LAMINATED SIGN - SINGLE OR MULTIPLE PANEL (TYPE H, 2½" THICK)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 491
+  class: type
+- number: S85
+  title: SEAM CLOSURE, "H" SECTION EXTRUSION AND POST SPACING TABLES (MULTI-HORIZONTAL LAMINATED PANEL
+    ALUMINUM SIGNS)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 492
+  class: detail
+  of: [S81, S82, S83, S84]
+- number: S86
+  title: LAMINATED PANEL DETAILS (EXTRUSIONS FOR TYPE A, B, AND H PANELS)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 493
+  class: detail
+  of: [S81, S82, S83, S84]
+- number: S87
+  title: TYPE A-1 MOUNTING HARDWARE FOR OVERHEAD LAMINATED TYPE A PANEL (TRUSS AND LIGHTWEIGHT SIGN STRUCTURES)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 494
+  class: detail
+  of: [S81, S82, S83, S84]
+- number: S88
+  title: TYPE A-2 MOUNTING HARDWARE FOR OVERHEAD LAMINATED TYPE A PANEL (BRIDGE MOUNTED AND TUBULAR SIGN
+    STRUCTURES)
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 495
+  class: detail
+  of: [S81, S82, S83, S84]
+  revised:
+    date: '2026-04-20'
+    errata_page: 36
+- number: S89
+  title: ROADSIDE SIGN - FORMED SINGLE SHEET ALUMINUM PANEL
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 496
+  class: type
+- number: S90
+  title: CHANNEL AND BOLT HOLE LOCATION FOR OVERHEAD FORMED SIGN PANEL
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 497
+  class: detail
+  of: [S92]
+- number: S91
+  title: OVERHEAD SIGN - FORMED SIGN PANEL, TYPE A-3 MOUNTING HARDWARE
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 498
+  class: detail
+  of: [S92]
+- number: S92
+  title: OVERHEAD SIGN - FORMED SIGN PANEL
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 499
+  class: type
+- number: S93
+  title: FRAMING DETAILS FOR FRAMED SINGLE SHEET ALUMINUM SIGNS, RECTANGULAR SHAPE
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 500
+  class: detail
+  of: [S94]
+- number: S94
+  title: ROADSIDE FRAMED SINGLE SHEET ALUMINUM SIGNS, RECTANGULAR SHAPE
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 501
+  class: type
+- number: S95
+  title: ROADSIDE SINGLE SHEET ALUMINUM SIGNS, DIAMOND SHAPE
+  group: OVERHEAD AND ROADSIDE SIGN PANELS
+  page: 502
+  class: type
+- number: S100
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, ONE AND TWO POST TYPE
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 503
+  class: detail
+  of: [S101, S106]
+  reason: general layout and selection for the versatile truss types
+  revised:
+    date: '2026-04-20'
+    errata_page: 37
+- number: S101
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, ONE POST TYPE, TRUSS LAYOUT
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 504
+  class: type
+- number: S102
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, ONE POST TYPE, STEEL POST TYPE AND TRUSS MEMBER TABLE
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 505
+  class: detail
+  of: [S101, S106]
+- number: S103
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, ONE POST TYPE, STEEL POST BASE PLATE AND ANCHORAGE DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 506
+  class: detail
+  of: [S101, S106]
+- number: S104
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, ONE POST TYPE, CIDH PILE FOUNDATION DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 507
+  class: type
+- number: S105
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, ONE POST TYPE, CONCRETE PEDESTAL WITH CIDH PILE FOUNDATION
+    DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 508
+  class: type
+- number: S106
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, TWO POST TYPE, TRUSS LAYOUT
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 509
+  class: type
+- number: S107
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, TWO POST TYPE, STEEL POST TYPE AND TRUSS MEMBER TABLE
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 510
+  class: detail
+  of: [S106]
+- number: S108
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, TWO POST TYPE, STEEL POST BASE PLATE AND ANCHORAGE DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 511
+  class: detail
+  of: [S106]
+  revised:
+    date: '2026-04-20'
+    errata_page: 38
+- number: S109
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, TWO POST TYPE, CIDH PILE FOUNDATION DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 512
+  class: type
+- number: S110
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, TWO POST TYPE, CONCRETE PEDESTAL WITH CIDH PILE FOUNDATION
+    DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 513
+  class: type
+- number: S111
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, TRUSS CONNECTION DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 514
+  class: detail
+  of: [S101, S106]
+- number: S112
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, CHORD SPLICE DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 515
+  class: detail
+  of: [S101, S106]
+- number: S113
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, TRUSS TO STEEL POST CONNECTION DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 516
+  class: detail
+  of: [S101, S106]
+- number: S114
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, CIDH PILE FOUNDATION WITH INSPECTION PIPES
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 517
+  class: type
+- number: S115
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, WALKWAY DETAILS No. 1
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 518
+  class: detail
+  of: [S101, S106]
+- number: S116
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, WALKWAY DETAILS No. 2
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 519
+  class: type
+  reason: the walkway grating is paid on its own (560230)
+- number: S117
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, WALKWAY DETAILS No. 3
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 520
+  class: detail
+  of: [S101, S106]
+- number: S118
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, WALKWAY SAFETY RAILING DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 521
+  class: detail
+  of: [S101, S106]
+- number: S119
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, SIGN MOUNTING DETAILS, LAMINATE PANEL - TYPE A
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 522
+  class: detail
+  of: [S101, S106]
+- number: S120
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, REMOVABLE SIGN PANEL FRAMES DETAILS No. 1
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 523
+  class: detail
+  of: [S101, S106]
+- number: S121
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, REMOVABLE SIGN PANEL FRAMES DETAILS No. 2
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 524
+  class: detail
+  of: [S101, S106]
+- number: S122
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, EXIT PLAQUE MOUNTING DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 525
+  class: detail
+  of: [S101, S106]
+- number: S123
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, CMS MOUNTING DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 526
+  class: detail
+  of: [S101, S106]
+- number: S123B
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, ADDITIONAL DETAILS FOR CMS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 527
+  class: detail
+  of: [S101, S106]
+- number: S124
+  title: OVERHEAD SIGNS - VERSATILE TRUSS, EMS AND FLASHING BEACON DETAILS
+  group: OVERHEAD SIGNS - VERSATILE TRUSS
+  page: 528
+  class: detail
+  of: [S101, S106]
+- number: ES-1A
+  title: ELECTRICAL SYSTEMS (LEGEND)
+  group: ELECTRICAL SYSTEMS - LEGEND AND ABBREVIATIONS
+  page: 529
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: ES-1B
+  title: ELECTRICAL SYSTEMS (LEGEND)
+  group: ELECTRICAL SYSTEMS - LEGEND AND ABBREVIATIONS
+  page: 530
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: ES-1C
+  title: ELECTRICAL SYSTEMS (LEGEND)
+  group: ELECTRICAL SYSTEMS - LEGEND AND ABBREVIATIONS
+  page: 531
+  class: not modelled
+  reason: legend, abbreviations or symbols
+- number: ES-2A
+  title: ELECTRICAL SYSTEMS (SERVICE EQUIPMENT)
+  group: ELECTRICAL SYSTEMS - SERVICE EQUIPMENT AND WIRING DIAGRAMS
+  page: 532
+  class: type
+- number: ES-2B
+  title: ELECTRICAL SYSTEMS (SERVICE EQUIPMENT)
+  group: ELECTRICAL SYSTEMS - SERVICE EQUIPMENT AND WIRING DIAGRAMS
+  page: 533
+  class: detail
+  of: [ES-2A]
+- number: ES-2D
+  title: ELECTRICAL SYSTEMS (SERVICE EQUIPMENT ENCLOSURE AND TYPICAL WIRING DIAGRAM, TYPE III - A SERIES)
+  group: ELECTRICAL SYSTEMS - SERVICE EQUIPMENT AND WIRING DIAGRAMS
+  page: 534
+  class: type
+- number: ES-2E
+  title: ELECTRICAL SYSTEMS (SERVICE EQUIPMENT ENCLOSURE AND TYPICAL WIRING DIAGRAM, TYPE III - B SERIES)
+  group: ELECTRICAL SYSTEMS - SERVICE EQUIPMENT AND WIRING DIAGRAMS
+  page: 535
+  class: type
+- number: ES-2F
+  title: ELECTRICAL SYSTEMS (SERVICE EQUIPMENT ENCLOSURE AND TYPICAL WIRING DIAGRAM, TYPE III - C SERIES)
+  group: ELECTRICAL SYSTEMS - SERVICE EQUIPMENT AND WIRING DIAGRAMS
+  page: 536
+  class: type
+- number: ES-2G
+  title: ELECTRICAL SYSTEMS (SERVICE EQUIPMENT ENCLOSURE AND TYPICAL WIRING DIAGRAM, TYPE III - D SERIES)
+  group: ELECTRICAL SYSTEMS - SERVICE EQUIPMENT AND WIRING DIAGRAMS
+  page: 537
+  class: type
+- number: ES-3B
+  title: ELECTRICAL SYSTEMS (CONTROLLER CABINET ADAPTER, FOUNDATIONS AND PAD DETAILS)
+  group: ELECTRICAL SYSTEMS - CONTROLLER CABINETS
+  page: 538
+  class: type
+- number: ES-3C
+  title: ELECTRICAL SYSTEMS (CONTROLLER CABINET FOUNDATION AND PAD DETAILS)
+  group: ELECTRICAL SYSTEMS - CONTROLLER CABINETS
+  page: 539
+  class: type
+- number: ES-3C1
+  title: ELECTRICAL SYSTEMS (CONTROLLER CABINET FOUNDATION AND PAD DETAILS)
+  group: ELECTRICAL SYSTEMS - CONTROLLER CABINETS
+  page: 540
+  class: type
+  reason: the Model 342LX, 344LX and 346LX cabinet foundation
+- number: ES-3C2
+  title: ELECTRICAL SYSTEMS (CONTROLLER CABINET FOUNDATION DETAILS)
+  group: ELECTRICAL SYSTEMS - CONTROLLER CABINETS
+  page: 541
+  class: detail
+  of: [ES-3C1]
+- number: ES-3D
+  title: ELECTRICAL SYSTEMS (TELEPHONE DEMARCATION CABINET, TYPE A)
+  group: ELECTRICAL SYSTEMS - TELEPHONE DEMARCATION CABINETS
+  page: 542
+  class: type
+- number: ES-3E
+  title: ELECTRICAL SYSTEMS (TELEPHONE DEMARCATION CABINET, TYPE B)
+  group: ELECTRICAL SYSTEMS - TELEPHONE DEMARCATION CABINETS
+  page: 543
+  class: type
+- number: ES-3F
+  title: ELECTRICAL SYSTEMS (TELEPHONE DEMARCATION CABINET, TYPE C)
+  group: ELECTRICAL SYSTEMS - TELEPHONE DEMARCATION CABINETS
+  page: 544
+  class: type
+- number: ES-3G
+  title: ELECTRICAL SYSTEMS (TELEPHONE DEMARCATION CABINET, TYPE C DETAILS)
+  group: ELECTRICAL SYSTEMS - TELEPHONE DEMARCATION CABINETS
+  page: 545
+  class: detail
+  of: [ES-3F]
+- number: ES-3H
+  title: ELECTRICAL SYSTEMS (IRRIGATION CONTROLLER ENCLOSURE CABINET)
+  group: ELECTRICAL SYSTEMS - IRRIGATION CONTROLLER ENCLOSURE CABINET
+  page: 546
+  class: type
+- number: ES-3K
+  title: ELECTRICAL SYSTEMS (ELECTRONICS ASSEMBLY CONNECTION DIAGRAM) (BATTERY BACKUP SYSTEM)
+  group: ELECTRICAL SYSTEMS - ELECTRONICS ASSEMBLY CONNECTION DIAGRAM
+  page: 547
+  class: not modelled
+  reason: wiring diagram
+- number: ES-4A
+  title: ELECTRICAL SYSTEMS (SIGNAL HEAD MOUNTING)
+  group: ELECTRICAL SYSTEMS - SIGNAL HEADS, SIGNAL FACES AND MOUNTINGS
+  page: 548
+  class: detail
+  of: [ES-4B, ES-4C, ES-7J]
+- number: ES-4B
+  title: ELECTRICAL SYSTEMS (PEDESTRIAN SIGNAL HEADS)
+  group: ELECTRICAL SYSTEMS - SIGNAL HEADS, SIGNAL FACES AND MOUNTINGS
+  page: 549
+  class: type
+- number: ES-4C
+  title: ELECTRICAL SYSTEMS (SIGNAL HEADS AND MOUNTINGS)
+  group: ELECTRICAL SYSTEMS - SIGNAL HEADS, SIGNAL FACES AND MOUNTINGS
+  page: 550
+  class: type
+- number: ES-4D
+  title: ELECTRICAL SYSTEMS (SIGNAL HEAD MOUNTING)
+  group: ELECTRICAL SYSTEMS - SIGNAL HEADS, SIGNAL FACES AND MOUNTINGS
+  page: 551
+  class: detail
+  of: [ES-4C]
+- number: ES-4E
+  title: ELECTRICAL SYSTEMS (SIGNAL HEADS)
+  group: ELECTRICAL SYSTEMS - SIGNAL HEADS, SIGNAL FACES AND MOUNTINGS
+  page: 552
+  class: detail
+  of: [ES-4C]
+- number: ES-5A
+  title: ELECTRICAL SYSTEMS (LOOP DETECTORS)
+  group: ELECTRICAL SYSTEMS - DETECTORS
+  page: 553
+  class: type
+- number: ES-5B
+  title: ELECTRICAL SYSTEMS (DETECTORS)
+  group: ELECTRICAL SYSTEMS - DETECTORS
+  page: 554
+  class: type
+- number: ES-5C
+  title: ELECTRICAL SYSTEMS (ACCESSIBLE PEDESTRIAN SIGNAL AND PUSH BUTTON ASSEMBLIES)
+  group: ELECTRICAL SYSTEMS - DETECTORS
+  page: 555
+  class: type
+- number: ES-5D
+  title: ELECTRICAL SYSTEMS (CURB AND SHOULDER TERMINATION, TRENCH, AND HANDHOLE DETAILS)
+  group: ELECTRICAL SYSTEMS - DETECTORS
+  page: 556
+  class: detail
+  of: [ES-5A, ES-5B]
+- number: ES-5E
+  title: ELECTRICAL SYSTEMS (TRENCH IN PAVEMENT AND PIEZOELECTRIC AXLE SENSOR DETAILS)
+  group: ELECTRICAL SYSTEMS - DETECTORS
+  page: 557
+  class: detail
+  of: [ES-5A, ES-5B]
+- number: ES-6A
+  title: ELECTRICAL SYSTEMS (LIGHTING STANDARD, TYPES 15 AND 21)
+  group: ELECTRICAL SYSTEMS - LIGHTING STANDARDS
+  page: 558
+  class: type
+- number: ES-6B
+  title: ELECTRICAL SYSTEMS (ELECTROLIER ANCHORAGE AND GROUTING FOR TYPE 15 AND TYPE 21, BARRIER RAIL
+    MOUNTED)
+  group: ELECTRICAL SYSTEMS - LIGHTING STANDARDS
+  page: 559
+  class: detail
+  of: [ES-6A]
+- number: ES-6C
+  title: ELECTRICAL SYSTEMS (LIGHTING STANDARD, TYPES 5 AND 10, OVERHEAD SIGN MOUNTED)
+  group: ELECTRICAL SYSTEMS - LIGHTING STANDARDS
+  page: 560
+  class: type
+- number: ES-6D
+  title: ELECTRICAL SYSTEMS (LIGHTING STANDARD, TYPES 15D AND 21D, DOUBLE LUMINAIRE MAST ARM)
+  group: ELECTRICAL SYSTEMS - LIGHTING STANDARDS
+  page: 561
+  class: type
+- number: ES-6E
+  title: ELECTRICAL SYSTEMS (LIGHTING STANDARD, TYPES 30 AND 31)
+  group: ELECTRICAL SYSTEMS - LIGHTING STANDARDS
+  page: 562
+  class: type
+- number: ES-6F
+  title: ELECTRICAL SYSTEMS (LIGHTING STANDARD, SLIP BASE PLATE)
+  group: ELECTRICAL SYSTEMS - LIGHTING STANDARDS
+  page: 563
+  class: detail
+  of: [ES-6A, ES-6C, ES-6D, ES-6E]
+- number: ES-6G
+  title: ELECTRICAL SYSTEMS (LIGHTING STANDARD, TYPE 32)
+  group: ELECTRICAL SYSTEMS - LIGHTING STANDARDS
+  page: 564
+  class: type
+- number: ES-7A
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, TYPE TS, AND TYPE 2 POST)
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARD, TYPE TS, AND TYPE 2 POST
+  page: 565
+  class: type
+- number: ES-7B
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, TYPE 1 AND EQUIPMENT IDENTIFICATION CHARACTERS)
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARDS
+  page: 566
+  class: type
+- number: ES-7C
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 1 SIGNAL MAST ARM LOADING, WIND VELOCITY
+    = 100 MPH AND SIGNAL MAST ARM LENGTHS 15' TO 30')
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARDS
+  page: 567
+  class: type
+  reason: the signal and lighting standard types this sheet sizes by mast arm loading case
+- number: ES-7D
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 2 SIGNAL MAST ARM LOADING, WIND VELOCITY
+    = 100 MPH AND SIGNAL MAST ARM LENGTHS 15' TO 30')
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARDS
+  page: 568
+  class: type
+- number: ES-7E
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 3 SIGNAL MAST ARM LOADING, WIND VELOCITY
+    = 100 MPH AND SIGNAL MAST ARM LENGTHS 15' TO 45')
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARDS
+  page: 569
+  class: type
+- number: ES-7F
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 4 SIGNAL MAST ARM LOADING, WIND VELOCITY
+    = 100 MPH AND SIGNAL MAST ARM LENGTHS 25' TO 45')
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARDS
+  page: 570
+  class: type
+- number: ES-7G
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 5 SIGNAL MAST ARM LOADING, WIND VELOCITY
+    = 100 MPH AND SIGNAL MAST ARM LENGTHS 50' TO 55')
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARDS
+  page: 571
+  class: type
+- number: ES-7H
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 5 SIGNAL MAST ARM LOADING, WIND VELOCITY
+    = 100 MPH AND SIGNAL MAST ARM LENGTHS 60' TO 65')
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARDS
+  page: 572
+  class: type
+- number: ES-7J
+  title: ELECTRICAL SYSTEMS (FLASHING BEACON ON A TYPE 1, TYPE 15-FBS, AND TYPE 40 STANDARD)
+  group: ELECTRICAL SYSTEMS - FLASHING BEACONS
+  page: 573
+  class: type
+- number: ES-7K
+  title: ELECTRICAL SYSTEMS (FLASHING BEACON WITH TYPE 9, 9A, AND 9B SIGN)
+  group: ELECTRICAL SYSTEMS - FLASHING BEACONS
+  page: 574
+  class: type
+- number: ES-7L
+  title: ELECTRICAL SYSTEMS (FLASHING BEACON WITH TYPE 9, 9A, AND 9B SIGN)
+  group: ELECTRICAL SYSTEMS - FLASHING BEACONS
+  page: 575
+  class: detail
+  of: [ES-7K]
+- number: ES-7M
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, DETAILS No. 1)
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARD DETAILS
+  page: 576
+  class: detail
+  of: [ES-7A, ES-7B, ES-7C, ES-7D, ES-7E, ES-7F, ES-7G, ES-7H]
+- number: ES-7N
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, DETAILS No. 2)
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARD DETAILS
+  page: 577
+  class: detail
+  of: [ES-7A, ES-7B, ES-7C, ES-7D, ES-7E, ES-7F, ES-7G, ES-7H]
+- number: ES-7O
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, DETAILS No. 3)
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING STANDARD DETAILS
+  page: 578
+  class: detail
+  of: [ES-7A, ES-7B, ES-7C, ES-7D, ES-7E, ES-7F, ES-7G, ES-7H]
+  revised:
+    date: '2026-04-20'
+    errata_page: 24
+- number: ES-7Q
+  title: ELECTRICAL SYSTEMS (PEDESTRIAN BARRICADES)
+  group: ELECTRICAL SYSTEMS - PEDESTRIAN BARRICADES
+  page: 579
+  class: type
+- number: ES-7R
+  title: ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING ATTACHMENTS)
+  group: ELECTRICAL SYSTEMS - SIGNAL AND LIGHTING ATTACHMENTS
+  page: 580
+  class: detail
+  of: [ES-7A, ES-7B, ES-7C, ES-7D, ES-7E, ES-7F, ES-7G, ES-7H]
+- number: ES-8A
+  title: ELECTRICAL SYSTEMS (NON-TRAFFIC PULL BOX)
+  group: ELECTRICAL SYSTEMS - PULL BOX
+  page: 581
+  class: type
+- number: ES-8B
+  title: ELECTRICAL SYSTEMS (TRAFFIC PULL BOX)
+  group: ELECTRICAL SYSTEMS - PULL BOX
+  page: 582
+  class: type
+- number: ES-8C
+  title: ELECTRICAL SYSTEMS (VAULTS)
+  group: ELECTRICAL SYSTEMS - PULL BOX
+  page: 583
+  class: type
+- number: ES-8D
+  title: ELECTRICAL SYSTEMS (VAULTS)
+  group: ELECTRICAL SYSTEMS - PULL BOX
+  page: 584
+  class: detail
+  of: [ES-8C]
+- number: ES-9A
+  title: ELECTRICAL SYSTEMS (STRUCTURE PULL BOX INSTALLATIONS)
+  group: ELECTRICAL SYSTEMS - STRUCTURE INSTALLATIONS
+  page: 585
+  class: detail
+  of: [ES-9C]
+- number: ES-9B
+  title: ELECTRICAL SYSTEMS (CONDUIT RISER EXPANSION AND DEFLECTION FITTINGS, STRUCTURE INSTALLATIONS)
+  group: ELECTRICAL SYSTEMS - STRUCTURE INSTALLATIONS
+  page: 586
+  class: detail
+  of: [ES-9C]
+- number: ES-9C
+  title: ELECTRICAL SYSTEMS (STRUCTURE PULL BOX)
+  group: ELECTRICAL SYSTEMS - STRUCTURE INSTALLATIONS
+  page: 587
+  class: type
+- number: ES-9D
+  title: ELECTRICAL SYSTEMS (STRUCTURE PULL BOX INSTALLATIONS)
+  group: ELECTRICAL SYSTEMS - STRUCTURE INSTALLATIONS
+  page: 588
+  class: detail
+  of: [ES-9C]
+- number: ES-9E
+  title: ELECTRICAL SYSTEMS (FLUSH-MOUNTED SOFFIT, PENDANT SOFFIT AND WALL-MOUNTED LUMINAIRE, STRUCTURE
+    INSTALLATIONS)
+  group: ELECTRICAL SYSTEMS - STRUCTURE INSTALLATIONS
+  page: 589
+  class: type
+- number: ES-9F
+  title: ELECTRICAL SYSTEMS (FLUSH-MOUNTED SOFFIT LUMINAIRE DETAILS)
+  group: ELECTRICAL SYSTEMS - STRUCTURE INSTALLATIONS
+  page: 590
+  class: detail
+  of: [ES-9E]
+- number: ES-10B
+  title: ELECTRICAL SYSTEMS (ISOFOOTCANDLE CURVES)
+  group: ELECTRICAL SYSTEMS - ISOFOOTCANDLE CURVES AND FOUNDATION DETAILS
+  page: 591
+  class: not modelled
+  reason: photometric curves
+- number: ES-11
+  title: ELECTRICAL SYSTEMS (FOUNDATION INSTALLATIONS)
+  group: ELECTRICAL SYSTEMS - ISOFOOTCANDLE CURVES AND FOUNDATION DETAILS
+  page: 592
+  class: detail
+  of: [ES-6A, ES-6C, ES-6D, ES-6E, ES-6G, ES-7A, ES-7B]
+  reason: foundations of the lighting and signal standards
+- number: ES-13A
+  title: ELECTRICAL SYSTEMS (SPLICE INSULATION METHODS DETAILS)
+  group: ELECTRICAL SYSTEMS - SPLICE INSULATION METHODS, KINKING AND BANDING DETAILS
+  page: 593
+  class: not modelled
+  reason: splicing method
+- number: ES-13B
+  title: ELECTRICAL SYSTEMS (KINKING AND BANDING DETAIL)
+  group: ELECTRICAL SYSTEMS - SPLICE INSULATION METHODS, KINKING AND BANDING DETAILS
+  page: 594
+  class: not modelled
+  reason: conductor kinking and banding method
+- number: ES-14A
+  title: ELECTRICAL SYSTEMS (EXTINGUISHABLE MESSAGE SIGN 10" LETTERS)
+  group: ELECTRICAL SYSTEMS - EXTINGUISHABLE MESSAGE SIGN
+  page: 595
+  class: type
+- number: ES-14B
+  title: ELECTRICAL SYSTEMS (EMS AND FBE WIRING DIAGRAMS)
+  group: ELECTRICAL SYSTEMS - EXTINGUISHABLE MESSAGE SIGN
+  page: 596
+  class: detail
+  of: [ES-7J, ES-7K]
+  reason: the flashing beacon enclosure that ES-7J and ES-7K mount
+- number: ES-14C
+  title: ELECTRICAL SYSTEMS (EXTINGUISHABLE MESSAGE SIGN ON A FULL CANTILEVER)
+  group: ELECTRICAL SYSTEMS - EXTINGUISHABLE MESSAGE SIGN
+  page: 597
+  class: detail
+  of: [ES-14A]
+- number: ES-15A
+  title: ELECTRICAL SYSTEMS (SIGN ILLUMINATION EQUIPMENT)
+  group: ELECTRICAL SYSTEMS - SIGN ILLUMINATION EQUIPMENT AND CONTROLS
+  page: 598
+  class: type
+- number: ES-15C
+  title: ELECTRICAL SYSTEMS (SIGN ILLUMINATION EQUIPMENT)
+  group: ELECTRICAL SYSTEMS - SIGN ILLUMINATION EQUIPMENT AND CONTROLS
+  page: 599
+  class: detail
+  of: [ES-15A]
+- number: ES-15D
+  title: ELECTRICAL SYSTEMS (LIGHTING AND SIGN ILLUMINATION CONTROL)
+  group: ELECTRICAL SYSTEMS - SIGN ILLUMINATION EQUIPMENT AND CONTROLS
+  page: 600
+  class: not modelled
+  reason: control wiring
+- number: ES-16A
+  title: ELECTRICAL SYSTEMS (CAMERA POLE 5' TO 15', OVERHEAD SIGN MOUNTED)
+  group: ELECTRICAL SYSTEMS - CAMERA AND VEHICLE DETECTION SYSTEM POLES
+  page: 601
+  class: type
+- number: ES-16B
+  title: ELECTRICAL SYSTEMS (CAMERA POLE 25' TO 45')
+  group: ELECTRICAL SYSTEMS - CAMERA AND VEHICLE DETECTION SYSTEM POLES
+  page: 602
+  class: type
+- number: ES-16C
+  title: ELECTRICAL SYSTEMS (HIGH MAST CAMERA POLE 50' TO 90')
+  group: ELECTRICAL SYSTEMS - CAMERA AND VEHICLE DETECTION SYSTEM POLES
+  page: 603
+  class: type
+  revised:
+    date: '2026-04-20'
+    errata_page: 25
+- number: ES-16D
+  title: ELECTRICAL SYSTEMS (VEHICLE DETECTION SYSTEM POLE 30' TO 40')
+  group: ELECTRICAL SYSTEMS - CAMERA AND VEHICLE DETECTION SYSTEM POLES
+  page: 604
+  class: type
+- number: ES-17A
+  title: ELECTRICAL SYSTEMS (FIBER OPTIC MARKER DETAILS)
+  group: ELECTRICAL SYSTEMS - FIBER OPTIC DETAILS
+  page: 605
+  class: type
+- number: ES-18A
+  title: TEMPORARY WOOD POLES - GENERAL NOTES
+  group: TEMPORARY WOOD POLES
+  page: 606
+  class: not modelled
+  reason: general notes for temporary wood poles
+- number: ES-18B
+  title: TEMPORARY WOOD POLES - NON-GUYED - NO SIGNALS ON SPANS
+  group: TEMPORARY WOOD POLES
+  page: 607
+  class: type
+  reason: temporary poles are modelled for staging
+- number: ES-18C
+  title: TEMPORARY WOOD POLES - GUYED - NO SIGNALS ON SPANS
+  group: TEMPORARY WOOD POLES
+  page: 608
+  class: type
+  reason: guyed temporary wood pole cases, with their own pole selection table
+- number: ES-18D
+  title: TEMPORARY WOOD POLES - GUYED - WITH SIGNAL FACES ON SPANS
+  group: TEMPORARY WOOD POLES
+  page: 609
+  class: type
+- number: ES-18E
+  title: TEMPORARY WOOD POLES - NON-GUYED - WITH SIGNAL FACES ON SPAN
+  group: TEMPORARY WOOD POLES
+  page: 610
+  class: type
+- number: ES-19A
+  title: TEMPORARY WOOD POLES - DETAILS No. 1
+  group: TEMPORARY WOOD POLES
+  page: 611
+  class: detail
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
+- number: ES-19B
+  title: TEMPORARY WOOD POLES - DETAILS No. 2
+  group: TEMPORARY WOOD POLES
+  page: 612
+  class: detail
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
+- number: ES-19C
+  title: TEMPORARY WOOD POLES - DETAILS No. 3
+  group: TEMPORARY WOOD POLES
+  page: 613
+  class: detail
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
+- number: ES-19D
+  title: TEMPORARY WOOD POLES - DETAILS No. 4
+  group: TEMPORARY WOOD POLES
+  page: 614
+  class: detail
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
+- number: ES-19E
+  title: TEMPORARY WOOD POLES - DETAILS No. 5
+  group: TEMPORARY WOOD POLES
+  page: 615
+  class: detail
+  of: [ES-18B, ES-18C, ES-18D, ES-18E]
+specifications:
+- section: 1
+  title: GENERAL
+  division: I GENERAL PROVISIONS
+  page: 5
+  class: not modelled
+  reason: contract administration
+- section: 2
+  title: BIDDING
+  division: I GENERAL PROVISIONS
+  page: 23
+  class: not modelled
+  reason: contract administration
+- section: 3
+  title: CONTRACT AWARD AND EXECUTION
+  division: I GENERAL PROVISIONS
+  page: 35
+  class: not modelled
+  reason: contract administration
+- section: 4
+  title: SCOPE OF WORK
+  division: I GENERAL PROVISIONS
+  page: 39
+  class: not modelled
+  reason: contract administration
+- section: 5
+  title: CONTROL OF WORK
+  division: I GENERAL PROVISIONS
+  page: 43
+  class: not modelled
+  reason: contract administration
+- section: 6
+  title: CONTROL OF MATERIALS
+  division: I GENERAL PROVISIONS
+  page: 73
+  class: not modelled
+  reason: contract administration
+- section: 7
+  title: LEGAL RELATIONS AND RESPONSIBILITY TO THE PUBLIC
+  division: I GENERAL PROVISIONS
+  page: 81
+  class: not modelled
+  reason: contract administration
+- section: 8
+  title: PROSECUTION AND PROGRESS
+  division: I GENERAL PROVISIONS
+  page: 117
+  class: not modelled
+  reason: contract administration
+- section: 9
+  title: PAYMENT
+  division: I GENERAL PROVISIONS
+  page: 131
+  class: not modelled
+  reason: contract administration
+- section: 10
+  title: GENERAL
+  division: II GENERAL CONSTRUCTION
+  page: 151
+  class: not modelled
+  reason: division general provisions
+- section: 11
+  title: WELDING
+  division: II GENERAL CONSTRUCTION
+  page: 155
+  class: detail
+  reason: workmanship for steel types
+- section: 12
+  title: TEMPORARY TRAFFIC CONTROL
+  division: II GENERAL CONSTRUCTION
+  page: 161
+  class: type
+- section: 13
+  title: WATER POLLUTION CONTROL
+  division: II GENERAL CONSTRUCTION
+  page: 215
+  class: type
+- section: 14
+  title: ENVIRONMENTAL STEWARDSHIP
+  division: II GENERAL CONSTRUCTION
+  page: 263
+  class: not modelled
+  reason: plans, surveys and hazardous-material handling; no element
+- section: 15
+  title: EXISTING FACILITIES
+  division: II GENERAL CONSTRUCTION
+  page: 281
+  class: not modelled
+  reason: work on existing facilities (removal, adjustment)
+- section: 16
+  title: TEMPORARY FACILITIES
+  division: II GENERAL CONSTRUCTION
+  page: 283
+  class: type
+- section: 17
+  title: GENERAL
+  division: III EARTHWORK AND LANDSCAPE
+  page: 287
+  class: not modelled
+  reason: division general provisions
+- section: 18
+  title: DUST PALLIATIVES
+  division: III EARTHWORK AND LANDSCAPE
+  page: 289
+  class: not modelled
+  reason: a process (dust control), no element
+- section: 19
+  title: EARTHWORK
+  division: III EARTHWORK AND LANDSCAPE
+  page: 297
+  class: type
+- section: 20
+  title: LANDSCAPE
+  division: III EARTHWORK AND LANDSCAPE
+  page: 333
+  class: type
+- section: 21
+  title: EROSION CONTROL
+  division: III EARTHWORK AND LANDSCAPE
+  page: 385
+  class: type
+- section: 22
+  title: FINISHING ROADWAY
+  division: III EARTHWORK AND LANDSCAPE
+  page: 397
+  class: detail
+  reason: finishing of graded and paved areas
+- section: 23
+  title: GENERAL
+  division: IV SUBBASES AND BASES
+  page: 399
+  class: not modelled
+  reason: division general provisions
+- section: 24
+  title: STABILIZED SOILS
+  division: IV SUBBASES AND BASES
+  page: 403
+  class: type
+- section: 25
+  title: AGGREGATE SUBBASES
+  division: IV SUBBASES AND BASES
+  page: 413
+  class: type
+- section: 26
+  title: AGGREGATE BASES
+  division: IV SUBBASES AND BASES
+  page: 417
+  class: type
+- section: 27
+  title: CEMENT TREATED BASES
+  division: IV SUBBASES AND BASES
+  page: 421
+  class: type
+- section: 28
+  title: CONCRETE BASES
+  division: IV SUBBASES AND BASES
+  page: 431
+  class: type
+- section: 29
+  title: TREATED PERMEABLE BASES
+  division: IV SUBBASES AND BASES
+  page: 449
+  class: type
+- section: 30
+  title: RECYCLED PAVEMENT
+  division: IV SUBBASES AND BASES
+  page: 455
+  class: type
+- section: 31
+  title: RESERVED
+  division: IV SUBBASES AND BASES
+  page: 512
+  class: reserved
+- section: 32
+  title: RESERVED
+  division: IV SUBBASES AND BASES
+  page: 512
+  class: reserved
+- section: 33
+  title: RESERVED
+  division: IV SUBBASES AND BASES
+  page: 512
+  class: reserved
+- section: 34
+  title: RESERVED
+  division: IV SUBBASES AND BASES
+  page: 512
+  class: reserved
+- section: 35
+  title: RESERVED
+  division: IV SUBBASES AND BASES
+  page: 512
+  class: reserved
+- section: 36
+  title: GENERAL
+  division: V SURFACINGS AND PAVEMENTS
+  page: 513
+  class: detail
+  reason: general provisions for surfacings; one item (base bond breaker)
+- section: 37
+  title: SEAL COATS
+  division: V SURFACINGS AND PAVEMENTS
+  page: 523
+  class: type
+- section: 38
+  title: RESERVED
+  division: V SURFACINGS AND PAVEMENTS
+  page: 574
+  class: reserved
+- section: 39
+  title: ASPHALT CONCRETE
+  division: V SURFACINGS AND PAVEMENTS
+  page: 575
+  class: type
+- section: 40
+  title: CONCRETE PAVEMENT
+  division: V SURFACINGS AND PAVEMENTS
+  page: 645
+  class: type
+- section: 41
+  title: EXISTING CONCRETE PAVEMENT
+  division: V SURFACINGS AND PAVEMENTS
+  page: 673
+  class: type
+- section: 42
+  title: GROOVE AND GRIND CONCRETE
+  division: V SURFACINGS AND PAVEMENTS
+  page: 701
+  class: detail
+  reason: surface treatment of existing pavement and decks
+- section: 43
+  title: RESERVED
+  division: V SURFACINGS AND PAVEMENTS
+  page: 703
+  class: reserved
+- section: 44
+  title: RESERVED
+  division: V SURFACINGS AND PAVEMENTS
+  page: 703
+  class: reserved
+- section: 45
+  title: GENERAL
+  division: VI STRUCTURES
+  page: 705
+  class: not modelled
+  reason: division general provisions
+- section: 46
+  title: GROUND ANCHORS AND SOIL NAILS
+  division: VI STRUCTURES
+  page: 707
+  class: type
+- section: 47
+  title: EARTH RETAINING SYSTEMS
+  division: VI STRUCTURES
+  page: 725
+  class: type
+- section: 48
+  title: TEMPORARY STRUCTURES
+  division: VI STRUCTURES
+  page: 733
+  class: type
+- section: 49
+  title: PILING
+  division: VI STRUCTURES
+  page: 755
+  class: type
+- section: 50
+  title: PRESTRESSING CONCRETE
+  division: VI STRUCTURES
+  page: 789
+  class: detail
+  reason: prestressing of concrete types
+- section: 51
+  title: CONCRETE STRUCTURES
+  division: VI STRUCTURES
+  page: 801
+  class: type
+- section: 52
+  title: REINFORCEMENT
+  division: VI STRUCTURES
+  page: 855
+  class: detail
+  reason: reinforcement of concrete types
+- section: 53
+  title: SHOTCRETE
+  division: VI STRUCTURES
+  page: 879
+  class: detail
+  reason: shotcrete on wall and slope types
+- section: 54
+  title: WATERPROOFING
+  division: VI STRUCTURES
+  page: 885
+  class: detail
+  reason: waterproofing of structure types
+- section: 55
+  title: STEEL STRUCTURES
+  division: VI STRUCTURES
+  page: 895
+  class: type
+- section: 56
+  title: OVERHEAD SIGN STRUCTURES, STANDARDS, AND POLES
+  division: VI STRUCTURES
+  page: 909
+  class: type
+- section: 57
+  title: WOOD AND PLASTIC LUMBER STRUCTURES
+  division: VI STRUCTURES
+  page: 925
+  class: type
+- section: 58
+  title: SOUND WALLS
+  division: VI STRUCTURES
+  page: 935
+  class: type
+- section: 59
+  title: STRUCTURAL STEEL COATINGS
+  division: VI STRUCTURES
+  page: 941
+  class: detail
+  reason: coatings of steel types
+- section: 60
+  title: EXISTING STRUCTURES
+  division: VI STRUCTURES
+  page: 957
+  class: not modelled
+  reason: work on existing structures
+- section: 61
+  title: GENERAL
+  division: VII DRAINAGE FACILITIES
+  page: 989
+  class: type
+  reason: division general provisions, but it owns the alternative pipe culvert and alternative slotted
+    pipe items
+- section: 62
+  title: STORMWATER TREATMENT
+  division: VII DRAINAGE FACILITIES
+  page: 997
+  class: type
+- section: 63
+  title: RESERVED
+  division: VII DRAINAGE FACILITIES
+  page: 1002
+  class: reserved
+- section: 64
+  title: PLASTIC PIPE
+  division: VII DRAINAGE FACILITIES
+  page: 1003
+  class: type
+- section: 65
+  title: CONCRETE PIPE
+  division: VII DRAINAGE FACILITIES
+  page: 1011
+  class: type
+- section: 66
+  title: CORRUGATED METAL PIPE
+  division: VII DRAINAGE FACILITIES
+  page: 1019
+  class: type
+- section: 67
+  title: STRUCTURAL PLATE CULVERTS
+  division: VII DRAINAGE FACILITIES
+  page: 1027
+  class: type
+- section: 68
+  title: SUBSURFACE DRAINS
+  division: VII DRAINAGE FACILITIES
+  page: 1033
+  class: type
+- section: 69
+  title: OVERSIDE DRAINS
+  division: VII DRAINAGE FACILITIES
+  page: 1047
+  class: type
+- section: 70
+  title: MISCELLANEOUS DRAINAGE FACILITIES
+  division: VII DRAINAGE FACILITIES
+  page: 1051
+  class: type
+- section: 71
+  title: EXISTING DRAINAGE FACILITIES
+  division: VII DRAINAGE FACILITIES
+  page: 1063
+  class: not modelled
+  reason: work on existing drainage facilities
+- section: 72
+  title: SLOPE PROTECTION
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1075
+  class: type
+- section: 73
+  title: CONCRETE CURBS AND SIDEWALKS
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1093
+  class: type
+- section: 74
+  title: PUMPING EQUIPMENT AND CONTROLS
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1099
+  class: type
+- section: 75
+  title: MISCELLANEOUS METAL
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1121
+  class: detail
+  reason: frames, grates, covers and metal parts of other types
+- section: 76
+  title: WELLS
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1131
+  class: type
+- section: 77
+  title: LOCAL INFRASTRUCTURE
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1133
+  class: type
+- section: 78
+  title: INCIDENTAL CONSTRUCTION
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1135
+  class: type
+- section: 79
+  title: RESERVED
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1150
+  class: reserved
+- section: 80
+  title: FENCES
+  division: VIII MISCELLANEOUS CONSTRUCTION
+  page: 1151
+  class: type
+- section: 81
+  title: MISCELLANEOUS TRAFFIC CONTROL DEVICES
+  division: IX TRAFFIC CONTROL DEVICES
+  page: 1165
+  class: type
+- section: 82
+  title: SIGNS AND MARKERS
+  division: IX TRAFFIC CONTROL DEVICES
+  page: 1171
+  class: type
+- section: 83
+  title: RAILINGS AND BARRIERS
+  division: IX TRAFFIC CONTROL DEVICES
+  page: 1185
+  class: type
+- section: 84
+  title: MARKINGS
+  division: IX TRAFFIC CONTROL DEVICES
+  page: 1207
+  class: type
+- section: 85
+  title: RESERVED
+  division: IX TRAFFIC CONTROL DEVICES
+  page: 1218
+  class: reserved
+- section: 86
+  title: GENERAL
+  division: X ELECTRICAL WORK
+  page: 1219
+  class: detail
+  reason: 'electrical general provisions: materials and workmanship for the ES types'
+- section: 87
+  title: ELECTRICAL SYSTEMS
+  division: X ELECTRICAL WORK
+  page: 1253
+  class: type
+- section: 88
+  title: RESERVED
+  division: X ELECTRICAL WORK
+  page: 1294
+  class: reserved
+- section: 89
+  title: AGGREGATE
+  division: XI MATERIALS
+  page: 1295
+  class: detail
+  reason: material
+- section: 90
+  title: CONCRETE
+  division: XI MATERIALS
+  page: 1297
+  class: detail
+  reason: material
+- section: 91
+  title: PAINT
+  division: XI MATERIALS
+  page: 1347
+  class: detail
+  reason: material
+- section: 92
+  title: ASPHALT BINDERS
+  division: XI MATERIALS
+  page: 1351
+  class: detail
+  reason: material
+- section: 93
+  title: RESERVED
+  division: XI MATERIALS
+  page: 1360
+  class: reserved
+- section: 94
+  title: ASPHALTIC EMULSIONS
+  division: XI MATERIALS
+  page: 1361
+  class: detail
+  reason: material
+- section: 95
+  title: EPOXY
+  division: XI MATERIALS
+  page: 1369
+  class: detail
+  reason: material
+- section: 96
+  title: GEOSYNTHETICS
+  division: XI MATERIALS
+  page: 1371
+  class: detail
+  reason: material
+- section: 97
+  title: RESERVED
+  division: XI MATERIALS
+  page: 1379
+  class: reserved
+- section: 98
+  title: RESERVED
+  division: XI MATERIALS
+  page: 1379
+  class: reserved
+- section: 99
+  title: BUILDING CONSTRUCTION
+  division: XII BUILDING CONSTRUCTION
+  page: 1381
+  class: not modelled
+  reason: buildings have no standard plan in this book
