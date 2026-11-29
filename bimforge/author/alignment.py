@@ -52,10 +52,20 @@ def parse_bearing(bearing: str) -> float:
 
 
 def parse_batter(text) -> float:
-    """'0.5:12' -> 0.5/12 horizontal run per unit rise. 'NONE' -> 0.0."""
+    """'0.5:12' -> 0.5/12 horizontal run per unit rise. 'NONE', '' or any
+    numeric zero (0, 0.0, '0.00') -> 0.0."""
     s = str(text).strip().upper()
-    if s in ("NONE", "0", ""):
+    if s in ("NONE", ""):
         return 0.0
+    if ":" not in s:
+        try:
+            bare = float(s)
+        except ValueError:
+            bare = None
+        if bare == 0.0:
+            return 0.0
+        raise ValueError(f"batter {text!r} must be run:rise (e.g. 0.5:12), "
+                         f"'NONE' or 0")
     num, den = s.split(":")
     return float(num) / float(den)
 
