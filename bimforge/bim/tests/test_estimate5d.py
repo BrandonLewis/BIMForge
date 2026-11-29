@@ -1164,6 +1164,18 @@ def test_body_geometry_validation_is_never_a_cost_set():
     assert report.elements_missing_measure == [
         ("P-1", "PILE-200W-FRN", "Length")]
 
+def test_a_body_check_does_not_state_an_old_quantity():
+    # the old set's Length is elsewhere only in Qto_BodyGeometryValidation,
+    # which is no takeoff: the file is not new-sets, the old set is read
+    f = _pile_with_sets({
+        "Qto_BaseQuantities": {"Length": 12_500.0, "Count": 1},
+        "Qto_PileBaseQuantities": {"Count": 1},
+        "Qto_BodyGeometryValidation": {"Length": 12_500.0}})
+    report = estimate5d.embed_estimate(f, PILE_MAP, PILE_COSTS)
+    assert report.qto_sets == "old"
+    assert report.elements_missing_measure == []
+    assert _cost_sets(f) == [["Qto_BaseQuantities"]]
+
 
 def test_two_elements_each_read_by_the_rule():
     """A file that is not new-sets: the element with an old set reads it

@@ -380,6 +380,8 @@ def new_sets_state(model) -> tuple:
     for el in model.by_type("IfcElement"):
         old, new = set(), set()
         for qto in quantity_sets(el):
+            if qto.Name == "Qto_BodyGeometryValidation":
+                continue        # a check on the body, no takeoff (set_rank)
             names = {q.Name for q in qto.Quantities or ()
                      if q.is_a("IfcPhysicalSimpleQuantity")}
             (old if qto.Name in LEGACY_SETS else new).update(names)
