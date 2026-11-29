@@ -1,0 +1,229 @@
+# W.17: what each spec's output carries, by the columns of ROADMAP.md's
+# "Family readiness" grid (bimforge.bim.readiness). test_readiness.py builds
+# every example and conformance spec and holds it to its row here, both
+# ways: a column lost fails, and so does one gained until its row is raised.
+# A column short of `all` says why; one that is `all` has no why. `grid:`
+# names the row in ROADMAP.md's grid, which is this file rendered.
+
+_reasons:
+  untyped: &untyped
+    typed: "X.6: the family emits no types yet"
+    class: "M.1: the class reference rides on X.6's types"
+    dimensions: "M.2: as the family is typed"
+    formulas: "M.3: as the family is typed"
+    route: "M.8: the family writes no route"
+    standard_qto: "M.17: the family writes Qto_BaseQuantities only"
+
+specs:
+  caltrans-b3-retaining-wall:
+    grid: B3 retaining wall
+    elements: 16
+    typed: all
+    class: all
+    dimensions: all
+    formulas: all
+    route: all
+    standard_qto: none
+    why:
+      standard_qto: "M.17: the rest of the move after #118"
+  caltrans-b3-wall-types:
+    elements: 80
+    typed: all
+    class: all
+    dimensions: all
+    formulas: all
+    route: all
+    standard_qto: none
+    why:
+      standard_qto: "M.17: the rest of the move after #118"
+  b3-terrain:
+    elements: 16
+    typed: all
+    class: all
+    dimensions: all
+    formulas: all
+    route: all
+    standard_qto: none
+    why:
+      standard_qto: "M.17: the rest of the move after #118"
+  road-corridor:
+    grid: Road corridor
+    elements: 114
+    typed: 96
+    class: all
+    dimensions: all
+    formulas: all
+    route: none
+    standard_qto: all
+    why:
+      typed: "X.6: the 13 fills and 5 cuts have no type; courses and railings do"
+      route: "M.8: the corridor is placed on its own alignment, not a route"
+  tubular-handrail:
+    grid: B11-51 tubular handrail
+    elements: 48
+    typed: all
+    class: all
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why:
+      dimensions: "M.2: not yet written for the handrail"
+      formulas: "M.3: not yet written for the handrail"
+      route: "M.8: the handrail is not placed on a route"
+      standard_qto: "M.17: the family writes Qto_BaseQuantities only"
+  concrete-barrier-732sw:
+    grid: Type 732SW barrier
+    elements: 58
+    typed: 52
+    class: 52
+    dimensions: none
+    formulas: none
+    route: 4
+    standard_qto: none
+    why: &barrier
+      typed: "X.6: 3 members and 3 fasteners have no type"
+      class: "M.1: the same 6, riding on X.6's types"
+      dimensions: "M.2: not yet written for the barriers"
+      formulas: "M.3: not yet written for the barriers"
+      route: "M.8: only the barrier walls carry the route"
+      standard_qto: "M.17: the family writes Qto_BaseQuantities only"
+  concrete-barrier-842:
+    grid: Type 842 barrier
+    elements: 10
+    typed: 4
+    class: 4
+    dimensions: none
+    formulas: none
+    route: 4
+    standard_qto: none
+    why: *barrier
+  barrier-842-mod:
+    elements: 10
+    typed: 4
+    class: 4
+    dimensions: none
+    formulas: none
+    route: 4
+    standard_qto: none
+    why: *barrier
+  barrier-842-profile:
+    elements: 10
+    typed: 4
+    class: 4
+    dimensions: none
+    formulas: none
+    route: 4
+    standard_qto: none
+    why: *barrier
+  bridge-standard:
+    grid: Bridge (standard)
+    elements: 11
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  caltrans-box-culvert:
+    grid: Box culvert (D80)
+    elements: 2
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  caltrans-culvert-wingwall:
+    grid: Culvert wingwall (D84)
+    elements: 10
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  caltrans-pipe-headwall:
+    grid: Pipe headwall (D89)
+    elements: 8
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  caltrans-d90-headwall:
+    grid: Culvert headwall (D90)
+    elements: 9
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  approach-slab:
+    grid: Approach slab (B9) *
+    elements: 1
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  spillway:
+    grid: Spillway *
+    elements: 17
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  headwall-926-rack-guardrail:
+    grid: Headwall 926 *
+    elements: 7
+    typed: 1
+    class: 1
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why:
+      typed: "X.6: only the railing is typed; the walls, footing and accessory are not"
+      class: "M.1: rides on X.6's types"
+      dimensions: "M.2: as the family is typed"
+      formulas: "M.3: as the family is typed"
+      route: "M.8: the family writes no route"
+      standard_qto: "M.17: the family writes Qto_BaseQuantities only"
+  pipe-supports:
+    grid: Pipe supports *
+    elements: 26
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why: *untyped
+  demo-box:
+    elements: 2
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: none
+    why:
+      typed: "a demonstration family, not modelled to the standard"
+      class: "a demonstration family, not modelled to the standard"
+      dimensions: "a demonstration family, not modelled to the standard"
+      formulas: "a demonstration family, not modelled to the standard"
+      route: "a demonstration family, not modelled to the standard"
+      standard_qto: "a demonstration family, not modelled to the standard"
