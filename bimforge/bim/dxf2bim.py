@@ -212,6 +212,42 @@ def _add_quantities(model, element, set_name: str, measures: dict[str, float]):
     qto.Quantities = tuple(quantities)
 
 
+#: a layer's measures whose meaning is the standard one for the class
+#: (M.17), given to the standard set as a family gives Element.standard_qto:
+#: a slab drawn as an area is extruded by its thickness, so its Width is the
+#: standard thickness; a wall drawn as a line is a constant-section prism,
+#: so its Width and Height are the standard thickness and height
+_STANDARD_MEASURES = {("IfcSlab", "area"): ("Width",),
+                      ("IfcWall", "linear"): ("Width", "Height")}
+#: the classes whose set always had the standard set's name
+_STANDARD_NAMED = ("IfcSlab", "IfcWall")
+
+
+def _write_quantities(model, element, feature: Feature) -> None:
+    """The element's quantity sets (M.17): its class's standard set and
+    BIMForge_BaseQuantities, by the table emit_ifc uses
+    (bimforge.author.standard_qto), and, for an element whose set was the
+    generic Qto_TakeoffBaseQuantities, that set as before, through the
+    overlap release. A slab's and a wall's set always had the standard
+    set's name; it now holds the standard names only. The measures are
+    already in the file's units (metres), so place's ft_to_m stays 1."""
+    from bimforge.author.standard_qto import (LEGACY_TAKEOFF_SET, place,
+                                              standard_set, write_set)
+    cls = element.is_a()
+    if cls not in _STANDARD_NAMED:
+        _add_quantities(model, element, LEGACY_TAKEOFF_SET, feature.measures)
+    std = standard_set(model.schema, cls)
+    declared = _STANDARD_MEASURES.get((cls, feature.kind), ()) if std else ()
+    known = {n: ("length", float(v)) for n, v in feature.measures.items()
+             if n in declared}
+    computed = [(_QTY_ENTITY.get(n, ("IfcQuantityLength",))[0], n, float(v))
+                for n, v in feature.measures.items() if n not in known]
+    placed = place(model.schema, cls, computed,
+                   {std: known} if known else None, label=feature.name)
+    for set_name, rows in placed.items():
+        write_set(model, element, set_name, rows)
+
+
 def _add_classification(model, element, cache: dict, cls: dict):
     """Attach a classification/cost-code reference (Uniclass, MasterFormat, own codes)."""
     system = cls.get("system", "Custom")
@@ -392,11 +428,10 @@ def build_ifc(features: list[Feature], config: dict, out_path: str,
         else:
             run("geometry.edit_object_placement", model, product=element)
 
-        # quantities
-        qto_name = {"IfcSlab": "Qto_SlabBaseQuantities",
-                    "IfcWall": "Qto_WallBaseQuantities"}.get(f.ifc_class,
-                    "Qto_TakeoffBaseQuantities")
-        _add_quantities(model, element, qto_name, f.measures)
+        # quantities (M.17): the class's standard set and
+        # BIMForge_BaseQuantities, and the old generic set through the
+        # overlap release
+        _write_quantities(model, element, f)
 
         # classification / cost code
         if f.classification:
