@@ -341,6 +341,33 @@ def test_a_wall_standard_case_moves_as_a_wall():
             assert sq.moved(schema, "IfcWallStandardCase", old) ==                 sq.moved(schema, "IfcWall", old) is not None, (schema, name)
 
 
+def test_the_moves_doc_is_the_shipped_file():
+    """docs/qto-moves.md, the release's old -> new table for readers, is
+    the shipped moves file printed: every class, every name, both
+    schemas."""
+    if not sq.MOVES_DOC_PATH.parent.is_dir():
+        pytest.skip("not a source checkout: no docs/")
+    assert sq.MOVES_DOC_PATH.read_text("utf-8").replace("\r\n", "\n") == \
+        sq.moves_doc(), "regenerate it: python -m bimforge.author.standard_qto"
+    assert sq.main(["--check"]) == 0
+    doc = sq.moves_doc()
+    for cls in sq.WRITTEN_CLASSES:
+        assert f"## {cls}\n" in doc
+    assert ("| GrossArea | `Qto_WallBaseQuantities.GrossFootPrintArea` | "
+            "`Qto_WallBaseQuantities.GrossFootprintArea` |") in doc
+    assert ("| GrossWeight | `Qto_ReinforcingElementBaseQuantities.Weight` "
+            "| `Qto_ReinforcingElementBaseQuantities.Weight` |") in doc
+
+
+def test_the_moves_doc_says_where_a_class_is_not_in_the_schema():
+    data = {"moves": {"IFC4X3": {"IfcCourse": {
+        f"{old}.{n}": f"{sq.BIMFORGE_SET}.{n}"
+        for old in sq.LEGACY_SETS for n in sq.BIMFORGE_NAMES}}, "IFC4": {}}}
+    doc = sq.moves_doc(data)
+    assert ("| Length | `BIMForge_BaseQuantities.Length` | not in IFC4: see "
+            "IfcBuildingElementProxy |") in doc
+
+
 def test_the_release_notes_table_lists_every_class():
     table = sq.moves_table()
     for cls in sq.WRITTEN_CLASSES:
