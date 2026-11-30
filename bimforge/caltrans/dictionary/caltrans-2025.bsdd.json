@@ -66736,6 +66736,3017 @@
           ]
         }
       ]
+    },
+    {
+      "Code": "p1-jointed-plain-concrete-pavement",
+      "Name": "Jointed plain concrete pavement (new construction)",
+      "ClassType": "Class",
+      "Definition": "\"JOINTED PLAIN CONCRETE PAVEMENT - NEW CONSTRUCTION\": JPCP lanes and JPCP shoulders on base, with transverse joints with dowel bars and longitudinal joints at lane lines with tie bars.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P1, P10, P12, P15, P17, P18, P20, P30",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P1",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P1",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Thickness of the concrete pavement slab, as shown on the project plans. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "TransverseJointSpacing",
+          "PropertyCode": "TransverseJointSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Spacing L of transverse joints, \"L = 14'-0\" Typ\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            }
+          ]
+        },
+        {
+          "Code": "TieBarSpacing",
+          "PropertyCode": "TieBarSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Tie bar spacing along the longitudinal joint, \"Typ 2'-4\" C-C\" (first bar 1'-3\" Min from a transverse joint). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-4",
+              "Value": "2-4"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "401050",
+              "Value": "401050",
+              "Description": "JOINTED PLAIN CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p2-jointed-plain-concrete-pavement-widened-lane",
+      "Name": "Jointed plain concrete pavement (widened lane, new construction)",
+      "ClassType": "Class",
+      "Definition": "\"JOINTED PLAIN CONCRETE PAVEMENT (WIDENED LANE) - NEW CONSTRUCTION\": the outside JPCP lane slab is widened beyond the edge of traveled way, next to an HMA or JPCP shoulder, with rumble strip limits per the project plans.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P2, P10, P12, P15, P17, P18, P20, P30",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P2",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P2",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Thickness of the concrete pavement slab, as shown on the project plans. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "TransverseJointSpacing",
+          "PropertyCode": "TransverseJointSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Spacing L of transverse joints, \"L = 14'-0\" Typ\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            }
+          ]
+        },
+        {
+          "Code": "TieBarSpacing",
+          "PropertyCode": "TieBarSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Tie bar spacing along the longitudinal joint, \"Typ 2'-4\" C-C\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-4",
+              "Value": "2-4"
+            }
+          ]
+        },
+        {
+          "Code": "ShoulderType",
+          "PropertyCode": "ShoulderType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The shoulder beside the widened lane (\"SHOULDER HMA\" or \"SHOULDER JPCP\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "HMA",
+              "Value": "HMA"
+            },
+            {
+              "Code": "JPCP",
+              "Value": "JPCP"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "401050",
+              "Value": "401050",
+              "Description": "JOINTED PLAIN CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p3a-jointed-plain-concrete-pavement-lane-and-shoulder-addition",
+      "Name": "Jointed plain concrete pavement (lane and shoulder addition or replacement)",
+      "ClassType": "Class",
+      "Definition": "\"JOINTED PLAIN CONCRETE PAVEMENT - LANE AND SHOULDER ADDITION OR REPLACEMENT\": new JPCP lanes and shoulder beside existing concrete pavement, either tied (tie bars, transverse joints matching the existing) or isolated (longitudinal isolation joint).",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P3A, P10, P12, P15, P17, P18, P20, P30",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P3A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P3A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Thickness of the concrete pavement slab, as shown on the project plans. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "ConnectionToExisting",
+          "PropertyCode": "ConnectionToExisting",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "How the new JPCP joins the existing concrete pavement (\"PLAN TIED\" or \"PLAN ISOLATED\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "tied",
+              "Value": "tied"
+            },
+            {
+              "Code": "isolated",
+              "Value": "isolated"
+            }
+          ]
+        },
+        {
+          "Code": "TransverseJointSpacing",
+          "PropertyCode": "TransverseJointSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"L=14'-0\" Typ\" for the isolated layout; \"15'-6\" Max SPACING, MATCH Exist TRANSVERSE Jt\" for the tied layout. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            },
+            {
+              "Code": "15-6",
+              "Value": "15-6"
+            }
+          ]
+        },
+        {
+          "Code": "TieBarSpacing",
+          "PropertyCode": "TieBarSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Tie bar spacing along the longitudinal joint, \"Typ 2'-4\" C-C\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-4",
+              "Value": "2-4"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "401050",
+              "Value": "401050",
+              "Description": "JOINTED PLAIN CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p3b-jointed-plain-concrete-pavement-widened-lane-addition",
+      "Name": "Jointed plain concrete pavement (widened lane, lane and shoulder addition or replacement)",
+      "ClassType": "Class",
+      "Definition": "\"JOINTED PLAIN CONCRETE PAVEMENT (WIDENED LANE) - LANE AND SHOULDER ADDITION OR REPLACEMENT\": a widened new JPCP lane beside existing concrete pavement, tied or isolated, with an HMA or JPCP shoulder.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P3B, P10, P12, P15, P17, P18, P20, P30",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P3B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P3B",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Thickness of the concrete pavement slab, as shown on the project plans. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "ConnectionToExisting",
+          "PropertyCode": "ConnectionToExisting",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "How the new JPCP joins the existing concrete pavement (\"PLAN TIED\" or \"PLAN ISOLATED\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "tied",
+              "Value": "tied"
+            },
+            {
+              "Code": "isolated",
+              "Value": "isolated"
+            }
+          ]
+        },
+        {
+          "Code": "ShoulderType",
+          "PropertyCode": "ShoulderType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The shoulder beside the widened lane (\"SHOULDER HMA\" or \"SHOULDER JPCP\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "HMA",
+              "Value": "HMA"
+            },
+            {
+              "Code": "JPCP",
+              "Value": "JPCP"
+            }
+          ]
+        },
+        {
+          "Code": "TransverseJointSpacing",
+          "PropertyCode": "TransverseJointSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"L=14'-0\" Typ\", or \"15'-6\" SPACING, MATCH Exist TRANSVERSE Jt\" where tied. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            },
+            {
+              "Code": "15-6",
+              "Value": "15-6"
+            }
+          ]
+        },
+        {
+          "Code": "TieBarSpacing",
+          "PropertyCode": "TieBarSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Tie bar spacing along the longitudinal joint, \"Typ 2'-4\" C-C\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-4",
+              "Value": "2-4"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "401050",
+              "Value": "401050",
+              "Description": "JOINTED PLAIN CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p3c-jointed-plain-concrete-pavement-median-addition",
+      "Name": "Jointed plain concrete pavement (median addition or reconstruction)",
+      "ClassType": "Class",
+      "Definition": "\"JOINTED PLAIN CONCRETE PAVEMENT - MEDIAN ADDITION/RECONSTRUCTION\": new JPCP median slab added to existing JPCP or existing nondowel JPCP, with straight or skew joints matching the existing transverse joints.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P3C, P10, P15, P18",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P3C",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P3C",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Thickness of the concrete pavement slab, as shown on the project plans. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "JointLayout",
+          "PropertyCode": "JointLayout",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"MEDIAN ADDITION TO LANE WITH STRAIGHT JOINTS\" or \"... WITH SKEW JOINTS\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "straight joints",
+              "Value": "straight joints"
+            },
+            {
+              "Code": "skew joints",
+              "Value": "skew joints"
+            }
+          ]
+        },
+        {
+          "Code": "ConnectionToExisting",
+          "PropertyCode": "ConnectionToExisting",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"LONGITUDINAL Jt WITH TIE BARS\" (see P15) or \"LONGITUDINAL ISOLATION Jt, NO TIE BARS\" (see P18). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "tied",
+              "Value": "tied"
+            },
+            {
+              "Code": "isolated",
+              "Value": "isolated"
+            }
+          ]
+        },
+        {
+          "Code": "TransverseJointSpacing",
+          "PropertyCode": "TransverseJointSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"L=14'-0\", Typ\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            }
+          ]
+        },
+        {
+          "Code": "TieBarSpacing",
+          "PropertyCode": "TieBarSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Tie bar spacing along the longitudinal joint, \"Typ 2'-4\" C-C\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2-4",
+              "Value": "2-4"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "401050",
+              "Value": "401050",
+              "Description": "JOINTED PLAIN CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p4-continuously-reinforced-concrete-pavement",
+      "Name": "Continuously reinforced concrete pavement",
+      "ClassType": "Class",
+      "Definition": "\"CONTINUOUSLY REINFORCED CONCRETE PAVEMENT\": CRCP lanes and shoulders with continuous longitudinal bars over #6 @ 48 transverse bars, tie bars and intermediate transverse bars at longitudinal contraction joints at lane lines.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P4, P10, P12, P13, P14, P15, P16, P17, P18, P20, P30",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P4",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P4",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D - Thickness of CRCP\", the row of Table No. 1 Longitudinal Bar Reinforcement. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "0.75",
+              "Value": "0.75"
+            },
+            {
+              "Code": "0.80",
+              "Value": "0.80"
+            },
+            {
+              "Code": "0.85",
+              "Value": "0.85"
+            },
+            {
+              "Code": "0.90",
+              "Value": "0.90"
+            },
+            {
+              "Code": "0.95",
+              "Value": "0.95"
+            },
+            {
+              "Code": "1.00",
+              "Value": "1.00"
+            },
+            {
+              "Code": "1.05",
+              "Value": "1.05"
+            },
+            {
+              "Code": "1.10",
+              "Value": "1.10"
+            }
+          ]
+        },
+        {
+          "Code": "LongitudinalBarSize",
+          "PropertyCode": "LongitudinalBarSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Table No. 1 bar size (#6 for D = 0.75' to 1.00', #7 for D = 1.05' and 1.10'; read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#6",
+              "Value": "#6"
+            },
+            {
+              "Code": "#7",
+              "Value": "#7"
+            }
+          ]
+        },
+        {
+          "Code": "LongitudinalBarFirstSpacing",
+          "PropertyCode": "LongitudinalBarFirstSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Table No. 1 \"FIRST SPACING AT EDGE OR JOINT\", A. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3\" TO 4\"",
+              "Value": "3\" TO 4\""
+            }
+          ]
+        },
+        {
+          "Code": "LongitudinalBarSpacing",
+          "PropertyCode": "LongitudinalBarSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Table No. 1 regular bar spacing B (7\" at D=0.75' down to 5\" at D=1.00'; 6 1/2\" and 6 1/4\" for the #7 rows). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "7",
+              "Value": "7"
+            },
+            {
+              "Code": "6 1/2",
+              "Value": "6 1/2"
+            },
+            {
+              "Code": "6",
+              "Value": "6"
+            },
+            {
+              "Code": "5 1/2",
+              "Value": "5 1/2"
+            },
+            {
+              "Code": "5 1/4",
+              "Value": "5 1/4"
+            },
+            {
+              "Code": "5",
+              "Value": "5"
+            },
+            {
+              "Code": "6 1/4",
+              "Value": "6 1/4"
+            }
+          ]
+        },
+        {
+          "Code": "AdditionalBarSpacing",
+          "PropertyCode": "AdditionalBarSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Table No. 1 \"ADDITIONAL BARS AT TRANSVERSE CONSTRUCTION JOINT\", spacing 2 x B. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14",
+              "Value": "14"
+            },
+            {
+              "Code": "13",
+              "Value": "13"
+            },
+            {
+              "Code": "12",
+              "Value": "12"
+            },
+            {
+              "Code": "11",
+              "Value": "11"
+            },
+            {
+              "Code": "10 1/2",
+              "Value": "10 1/2"
+            },
+            {
+              "Code": "10",
+              "Value": "10"
+            },
+            {
+              "Code": "12 1/2",
+              "Value": "12 1/2"
+            }
+          ]
+        },
+        {
+          "Code": "LongitudinalBarClearance",
+          "PropertyCode": "LongitudinalBarClearance",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Table No. 1 clearance X to the longitudinal bars. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "4",
+              "Value": "4"
+            },
+            {
+              "Code": "5",
+              "Value": "5"
+            },
+            {
+              "Code": "5 1/2",
+              "Value": "5 1/2"
+            }
+          ]
+        },
+        {
+          "Code": "TransverseBars",
+          "PropertyCode": "TransverseBars",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Transverse bars, \"#6 @ 48\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#6 @ 48",
+              "Value": "#6 @ 48"
+            }
+          ]
+        },
+        {
+          "Code": "TieBars",
+          "PropertyCode": "TieBars",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Tie bars at the longitudinal contraction joint, \"#6 @ 24\"; intermediate transverse bars \"#6 @ 48\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#6 @ 24",
+              "Value": "#6 @ 24"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p5a-continuously-reinforced-concrete-pavement-widened-lane",
+      "Name": "Continuously reinforced concrete pavement (widened lane)",
+      "ClassType": "Class",
+      "Definition": "\"CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (WIDENED LANE)\": a CRCP lane widened beyond the edge of traveled way next to an HMA or concrete (JPCP) shoulder, with rumble strip.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P5A, P13, P14, P16, P18, P20, P30",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P5A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P5A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D = Thickness of CRCP\"; bar size, spacing and clearances per Standard Plan P4 Table No. 1. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "ShoulderType",
+          "PropertyCode": "ShoulderType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The shoulder beside the widened lane (\"SHOULDER HMA\" or \"SHOULDER Conc\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "HMA",
+              "Value": "HMA"
+            },
+            {
+              "Code": "Conc",
+              "Value": "Conc"
+            }
+          ]
+        },
+        {
+          "Code": "TransverseBars",
+          "PropertyCode": "TransverseBars",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Transverse bars and intermediate transverse bars, \"#6 @ 48\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#6 @ 48",
+              "Value": "#6 @ 48"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p5b-continuously-reinforced-concrete-pavement-widened-lane-addition",
+      "Name": "Continuously reinforced concrete pavement (widened lane, lane and shoulder addition or replacement)",
+      "ClassType": "Class",
+      "Definition": "\"CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (WIDENED LANE) - LANE AND SHOULDER ADDITION OR REPLACEMENT\": a widened CRCP lane added beside existing concrete pavement with a longitudinal isolation joint (P18).",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P5B, P13, P14, P16, P18, P20, P30",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P5B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P5B",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D - Thickness of CRCP\"; bar size, spacing and clearances per Standard Plan P4 Table No. 1. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "ShoulderType",
+          "PropertyCode": "ShoulderType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The shoulder beside the widened lane (\"SHOULDER HMA\" or \"SHOULDER Conc\"). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "HMA",
+              "Value": "HMA"
+            },
+            {
+              "Code": "Conc",
+              "Value": "Conc"
+            }
+          ]
+        },
+        {
+          "Code": "TransverseBars",
+          "PropertyCode": "TransverseBars",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Transverse bars and intermediate transverse bars, \"#6 @ 48\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "#6 @ 48",
+              "Value": "#6 @ 48"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p8a-individual-slab-replacement-rapid-strength-concrete",
+      "Name": "Individual slab replacement with rapid strength concrete",
+      "ClassType": "Class",
+      "Definition": "\"INDIVIDUAL SLAB REPLACEMENT WITH RAPID STRENGTH CONCRETE\": an existing JPCP slab removed and replaced with RSC on the base, single or multiple slabs, with 8 dowel bars per transverse joint and a date stamp.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P8A, P8B, P10, P12",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P8A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P8A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Thickness D of the existing pavement the replacement slab matches. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "ReplacementLayout",
+          "PropertyCode": "ReplacementLayout",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"SINGLE SLAB REPLACEMENT\" or \"MULTIPLE SLAB REPLACEMENT\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "single slab",
+              "Value": "single slab"
+            },
+            {
+              "Code": "multiple slabs",
+              "Value": "multiple slabs"
+            }
+          ]
+        },
+        {
+          "Code": "DowelBarCount",
+          "PropertyCode": "DowelBarCount",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"8 DOWEL BARS PER JOINT, Typ\" at transverse construction joints, at 1'-0\" C-C. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "8",
+              "Value": "8"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "41",
+              "Value": "41",
+              "Description": "Section 41 EXISTING CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "90",
+              "Value": "90",
+              "Description": "Section 90 CONCRETE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "411105",
+              "Value": "411105",
+              "Description": "INDIVIDUAL SLAB REPLACEMENT (RSC) (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p20-joint-seal",
+      "Name": "Joint seal",
+      "ClassType": "Class",
+      "Definition": "\"JOINT SEALS\": liquid joint sealant (silicone or asphalt rubber) over a backer rod in a sawn reservoir, or a preformed compression joint seal, in concrete pavement transverse and longitudinal contraction joints.",
+      "RelatedIfcEntityNamesList": [
+        "IfcDiscreteAccessory",
+        "IfcDiscreteAccessoryFILLER"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P20",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "P20",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P20",
+          "IsRequired": true
+        },
+        {
+          "Code": "SealType",
+          "PropertyCode": "SealType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The joint seal, which selects the table of reservoir dimensions. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "silicone",
+              "Value": "silicone"
+            },
+            {
+              "Code": "asphalt rubber",
+              "Value": "asphalt rubber"
+            },
+            {
+              "Code": "preformed compression",
+              "Value": "preformed compression"
+            }
+          ]
+        },
+        {
+          "Code": "ReservoirWidth",
+          "PropertyCode": "ReservoirWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Reservoir width W +/-1/16\", the row key of both tables (read off the sheet image). Minimum reservoir width by construction season (table beside the preformed seal table): winter 1/4\", spring, summer and fall 3/8\"; \"Minimum reservoir width for replace joint seal = existing joint width + 1/8\".\" Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1/4\"",
+              "Value": "1/4\""
+            },
+            {
+              "Code": "3/8\"",
+              "Value": "3/8\""
+            },
+            {
+              "Code": "1/2\"",
+              "Value": "1/2\""
+            },
+            {
+              "Code": "5/8\"",
+              "Value": "5/8\""
+            },
+            {
+              "Code": "3/4\"",
+              "Value": "3/4\""
+            },
+            {
+              "Code": "7/8\"",
+              "Value": "7/8\""
+            },
+            {
+              "Code": "1\"",
+              "Value": "1\""
+            },
+            {
+              "Code": "1 1/8\"",
+              "Value": "1 1/8\""
+            }
+          ]
+        },
+        {
+          "Code": "ReservoirDepth",
+          "PropertyCode": "ReservoirDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Reservoir depth D +/-1/4\" by reservoir width W (read off the sheet image). LIQUID JOINT SEALANT DIMENSIONS, W: backer rod nominal Dia; asphalt rubber D, backer rod b; silicone D, backer rod b, recess r: 1/4\": 3/8\"; 1 3/4\", 7/8\"; 1 3/8\", 1/2\", 1/4\". 3/8\": 1/2\"; 1 7/8\", 7/8\"; 1 1/2\", 1/2\", 1/4\". 1/2\": 3/4\"; 2\", 7/8\"; 1 3/4\", 9/16\", 5/16\". 5/8\": 7/8\"; 2 1/4\", 1\"; 2\", 5/8\", 5/16\". 3/4\": 1\"; 2 3/4\", 1 1/8\"; 2 1/4\", 3/4\", 3/8\". 7/8\": 1 1/4\"; 3\", 1 1/4\"; 2 1/2\", 13/16\", 3/8\". 1\": 1 1/2\"; 3 1/4\", 1 3/8\"; 2 5/8\", 7/8\", 3/8\". 1 1/8\": 1 1/2\"; 3 1/2\", 1 1/2\"; 2 13/16\", 1\", 1/2\". PREFORMED COMPRESSION JOINT SEAL DIMENSIONS, W: nominal seal width s; D: 1/4\": 7/16\"; 1 1/4\". 3/8\": 11/16\"; 1 7/16\". 1/2\": 13/16\"; 1 11/16\". 5/8\": 1\"; 1 7/8\". 3/4\": 1 1/4\"; 2 1/8\". 7/8\": 1 5/8\"; 2 5/8\". 1\": 1 5/8\"; 2 5/8\". 1 1/8\": 2\"; 2 7/8\". Tolerances: b and r +/-1/16\". The 7/8\" and 1\" preformed rows both print s = 1 5/8\" and D = 2 5/8\". \"Larger diameter backer rods may be substituted according to manufacturer recommendations if reservoir depth is increased equivalently.\" Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "41",
+              "Value": "41",
+              "Description": "Section 41 EXISTING CONCRETE PAVEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "414200",
+              "Value": "414200",
+              "Description": "JOINT SEAL (ASPHALT RUBBER) (LF)"
+            },
+            {
+              "Code": "414201",
+              "Value": "414201",
+              "Description": "JOINT SEAL (SILICONE) (LF)"
+            },
+            {
+              "Code": "414202",
+              "Value": "414202",
+              "Description": "JOINT SEAL (PREFORMED COMPRESSION) (LF)"
+            },
+            {
+              "Code": "414240",
+              "Value": "414240",
+              "Description": "ISOLATION JOINT SEAL (ASPHALT RUBBER) (LF)"
+            },
+            {
+              "Code": "414241",
+              "Value": "414241",
+              "Description": "ISOLATION JOINT SEAL (SILICONE) (LF)"
+            },
+            {
+              "Code": "414242",
+              "Value": "414242",
+              "Description": "ISOLATION JOINT SEAL (PREFORMED COMPRESSION) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p31a-crcp-terminal-joint",
+      "Name": "CRCP terminal joint",
+      "ClassType": "Class",
+      "Definition": "\"CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - TERMINAL JOINT DETAILS\": the end of CRCP where it meets existing AC, future pavement, HMA pavement, a structure approach slab or JPCP/existing CRCP (Types A, B, C, F, G).",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P31A, P10, P32",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P31A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P31A",
+          "IsRequired": true
+        },
+        {
+          "Code": "TerminalJointType",
+          "PropertyCode": "TerminalJointType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The terminal joint, chosen by what the CRCP ends against. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "A",
+              "Value": "A"
+            },
+            {
+              "Code": "B",
+              "Value": "B"
+            },
+            {
+              "Code": "C",
+              "Value": "C"
+            },
+            {
+              "Code": "F",
+              "Value": "F"
+            },
+            {
+              "Code": "G",
+              "Value": "G"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p31a-crcp-terminal-joint-type-a",
+      "Name": "CRCP terminal joint Type A (for existing AC)",
+      "ClassType": "Class",
+      "Definition": "\"TERMINAL JOINT TYPE A - For Existing AC\": the CRCP ends against existing AC, with contraction joints (saw cut per P16) at 15'-0\" and 10'-0\" from the end and a 2\" step at the end.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P31A",
+      "ParentClassCode": "p31a-crcp-terminal-joint",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P31A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P31A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D = Thickness of CRCP\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p31a-crcp-terminal-joint-type-b",
+      "Name": "CRCP terminal joint Type B (for future pavement)",
+      "ClassType": "Class",
+      "Definition": "\"TERMINAL JOINT TYPE B - For Future Pavement\": the CRCP ends on a 10\" thick support slab with #5 bars A and B at 12\" C-C and 3 #5 longitudinal bars, the future pavement side graded 3:1 or flatter to drain.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P31A",
+      "ParentClassCode": "p31a-crcp-terminal-joint",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P31A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P31A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D = Thickness of CRCP\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SupportSlabThickness",
+          "PropertyCode": "SupportSlabThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Support slab thickness, 10\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "10",
+              "Value": "10"
+            }
+          ]
+        },
+        {
+          "Code": "SupportSlabWidth",
+          "PropertyCode": "SupportSlabWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Support slab width: the 14\" and 15\" dimensions chain across the full \"SUPPORT SLAB\" width (14\" from the CRCP end to the middle bar, 15\" beyond), so 29\" overall; no total is printed. The 3\" at each end is the cover to the outer of the three #5 bars at equal space (read off the sheet image). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "29",
+              "Value": "29"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p31a-crcp-terminal-joint-type-c",
+      "Name": "CRCP terminal joint Type C (for HMA pavement)",
+      "ClassType": "Class",
+      "Definition": "\"TERMINAL JOINT TYPE C - For HMA Pavement\": permanent CRCP ending on a 10\" support slab, next to temporary or transition HMA pavement 20'-0\" long of depth A over the base, sloped 1:1 at its end.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabPAVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P31A",
+      "ParentClassCode": "p31a-crcp-terminal-joint",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "P31A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P31A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D = Thickness of CRCP\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SupportSlabThickness",
+          "PropertyCode": "SupportSlabThickness",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Support slab thickness, 10\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "10",
+              "Value": "10"
+            }
+          ]
+        },
+        {
+          "Code": "HmaTransitionLength",
+          "PropertyCode": "HmaTransitionLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Length of the temporary or transition HMA pavement, 20'-0\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "20-0",
+              "Value": "20-0"
+            }
+          ]
+        },
+        {
+          "Code": "HmaDepth",
+          "PropertyCode": "HmaDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"A = Depth of HMA as shown on Project Plans\". Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p31a-crcp-terminal-joint-type-f",
+      "Name": "CRCP terminal joint Type F (for structure approach slabs)",
+      "ClassType": "Class",
+      "Definition": "\"TERMINAL JOINT TYPE F - For Structure Approach Slabs\": the CRCP of an expansion terminal joint system joined to the structure approach slab with dowel bars 1 1/2\" below the bottom of the longitudinal bars, 3\" Typ from the joint.",
+      "RelatedIfcEntityNamesList": [
+        "IfcDiscreteAccessory"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P31A, P32",
+      "ParentClassCode": "p31a-crcp-terminal-joint",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "P31A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P31A",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D = Thickness of CRCP\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/p32-crcp-expansion-terminal-joint-system"
+        }
+      ]
+    },
+    {
+      "Code": "p31a-crcp-terminal-joint-type-g",
+      "Name": "CRCP terminal joint Type G (for new or existing JPCP or existing CRCP)",
+      "ClassType": "Class",
+      "Definition": "\"TERMINAL JOINT TYPE G - For New or Existing JPCP or Existing CRCP\": a pavement expansion joint between new CRCP and the other pavement, with dowel bars carrying \"2\" MOVEMENT WITH PLASTIC CAP\" and a Joint Seal Type B (MR=2\") per B6-21.",
+      "RelatedIfcEntityNamesList": [
+        "IfcDiscreteAccessory",
+        "IfcDiscreteAccessoryEXPANSION_JOINT_DEVICE"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P31A",
+      "ParentClassCode": "p31a-crcp-terminal-joint",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementComponentCommon",
+          "PredefinedValue": "P31A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P31A",
+          "IsRequired": true
+        },
+        {
+          "Code": "ExpansionJointOpening",
+          "PropertyCode": "ExpansionJointOpening",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Joint opening \"a\", per Standard Plan B6-21. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "MovementRating",
+          "PropertyCode": "MovementRating",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Joint Seal Type B movement rating, \"MR=2\"\", and the 2\" dowel movement. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2",
+              "Value": "2"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p32-crcp-expansion-terminal-joint-system",
+      "Name": "CRCP expansion terminal joint system",
+      "ClassType": "Class",
+      "Definition": "\"CONTINUOUSLY REINFORCED CONCRETE PAVEMENT - EXPANSION TERMINAL JOINT SYSTEM\": two 14'-0\" transition slabs on a 24'-0\" support slab with geosynthetic bond breaker, a pavement expansion joint between them, and Terminal Joint Type F to the structure approach slab.",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P32, P31A, P10",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "P32",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P32",
+          "IsRequired": true
+        },
+        {
+          "Code": "PavementThickness",
+          "PropertyCode": "PavementThickness",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D = Thickness of CRCP (See Project Plans)\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "TransitionSlabLength",
+          "PropertyCode": "TransitionSlabLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Transition slab length, 14'-0\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "14-0",
+              "Value": "14-0"
+            }
+          ]
+        },
+        {
+          "Code": "SupportSlabLength",
+          "PropertyCode": "SupportSlabLength",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Support slab length, 24'-0\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "24-0",
+              "Value": "24-0"
+            }
+          ]
+        },
+        {
+          "Code": "ExpansionJointOpening",
+          "PropertyCode": "ExpansionJointOpening",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Expansion joint opening \"a\", per Standard Plan B6-21. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "40",
+              "Value": "40",
+              "Description": "Section 40 CONCRETE PAVEMENT"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "400050",
+              "Value": "400050",
+              "Description": "CONTINUOUSLY REINFORCED CONCRETE PAVEMENT (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p50-pavement-structure-drainage-system",
+      "Name": "Pavement structure drainage system",
+      "ClassType": "Class",
+      "Definition": "\"PAVEMENT STRUCTURE - DRAINAGE SYSTEM DETAILS\": a 3\" slotted plastic pipe edge drain centered at the bottom of a trench of treated permeable material wrapped in filter fabric along the pavement edge (Types 1 to 6).",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P50, P51, P52",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P50",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P50",
+          "IsRequired": true
+        },
+        {
+          "Code": "DrainageSystemType",
+          "PropertyCode": "DrainageSystemType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "The pavement structure drainage system type. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1",
+              "Value": "1"
+            },
+            {
+              "Code": "2",
+              "Value": "2"
+            },
+            {
+              "Code": "3",
+              "Value": "3"
+            },
+            {
+              "Code": "4",
+              "Value": "4"
+            },
+            {
+              "Code": "5",
+              "Value": "5"
+            },
+            {
+              "Code": "6",
+              "Value": "6"
+            }
+          ]
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Edge drain pipe diameter; 3\" shown, larger diameters per notes 4 and 5. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681104",
+              "Value": "681104",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681108",
+              "Value": "681108",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p50-pavement-structure-drainage-system-type-1",
+      "Name": "Pavement structure drainage system Type 1 (existing highway facility)",
+      "ClassType": "Class",
+      "Definition": "\"TYPE 1 PAVEMENT STRUCTURE DRAINAGE SYSTEM - For existing highway facility\": a trench at the edge of existing PCC pavement through variable existing AC and aggregate base, filled with treated permeable material around the 3\" slotted edge drain, capped with HMA backfill.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P50",
+      "ParentClassCode": "p50-pavement-structure-drainage-system",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P50",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P50",
+          "IsRequired": true
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Edge drain pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchDepth",
+          "PropertyCode": "TrenchDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Trench depth below the existing base, \"0.90' SEE NOTE 6\" (1.0' Min for pavements thicker than 0.75'). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "0.90",
+              "Value": "0.90"
+            }
+          ]
+        },
+        {
+          "Code": "HmaBackfillDepth",
+          "PropertyCode": "HmaBackfillDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"HMA BACKFILL 0.70' Min, SEE NOTE 4\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "0.70",
+              "Value": "0.70"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681104",
+              "Value": "681104",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681108",
+              "Value": "681108",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p50-pavement-structure-drainage-system-type-2",
+      "Name": "Pavement structure drainage system Type 2",
+      "ClassType": "Class",
+      "Definition": "\"TYPE 2 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction\": concrete pavement on HMA or lean concrete base with HMA shoulders on aggregate base; a 1.0' wide treated permeable material trench at the shoulder edge with filter fabric and the 3\" slotted edge drain.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P50",
+      "ParentClassCode": "p50-pavement-structure-drainage-system",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P50",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P50",
+          "IsRequired": true
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Edge drain pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchWidth",
+          "PropertyCode": "TrenchWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Treated permeable material trench width, 1.0'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681104",
+              "Value": "681104",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681108",
+              "Value": "681108",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p50-pavement-structure-drainage-system-type-3",
+      "Name": "Pavement structure drainage system Type 3",
+      "ClassType": "Class",
+      "Definition": "\"TYPE 3 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction\": concrete pavement and concrete shoulders on HMA or lean concrete base, filter fabric tacked to the slab edge with asphaltic emulsion, and a 1.0' wide treated permeable material trench at the edge with the 3\" slotted edge drain.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P50",
+      "ParentClassCode": "p50-pavement-structure-drainage-system",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P50",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P50",
+          "IsRequired": true
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Edge drain pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchWidth",
+          "PropertyCode": "TrenchWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Treated permeable material trench width, 1.0'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681104",
+              "Value": "681104",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681108",
+              "Value": "681108",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p50-pavement-structure-drainage-system-type-4",
+      "Name": "Pavement structure drainage system Type 4",
+      "ClassType": "Class",
+      "Definition": "\"TYPE 4 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction\": concrete pavement with HMA shoulders on a treated permeable base over aggregate base, with a 1.0' wide treated permeable material trench below the edge of the base holding the 3\" slotted edge drain.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P50",
+      "ParentClassCode": "p50-pavement-structure-drainage-system",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P50",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P50",
+          "IsRequired": true
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Edge drain pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchWidth",
+          "PropertyCode": "TrenchWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Treated permeable material trench width, 1.0'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchDepth",
+          "PropertyCode": "TrenchDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Trench depth below the treated permeable base, 0.5'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "0.5",
+              "Value": "0.5"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681104",
+              "Value": "681104",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681108",
+              "Value": "681108",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p50-pavement-structure-drainage-system-type-5",
+      "Name": "Pavement structure drainage system Type 5",
+      "ClassType": "Class",
+      "Definition": "\"TYPE 5 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction\": HMA traveled way and shoulders on a treated permeable base over aggregate base, with a 1.0' wide treated permeable material trench holding the 3\" slotted edge drain.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P50",
+      "ParentClassCode": "p50-pavement-structure-drainage-system",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P50",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P50",
+          "IsRequired": true
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Edge drain pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchWidth",
+          "PropertyCode": "TrenchWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Treated permeable material trench width, 1.0'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchDepth",
+          "PropertyCode": "TrenchDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Trench depth below the treated permeable base, 0.5'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "0.5",
+              "Value": "0.5"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681104",
+              "Value": "681104",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681108",
+              "Value": "681108",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p50-pavement-structure-drainage-system-type-6",
+      "Name": "Pavement structure drainage system Type 6",
+      "ClassType": "Class",
+      "Definition": "\"TYPE 6 PAVEMENT STRUCTURE DRAINAGE SYSTEM - New construction\": concrete pavement and concrete shoulders on a treated permeable base, filter fabric tacked to the slab edge with asphaltic emulsion, with a 1.0' wide treated permeable material trench holding the 3\" slotted edge drain.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P50, P52",
+      "ParentClassCode": "p50-pavement-structure-drainage-system",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P50",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P50",
+          "IsRequired": true
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Edge drain pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchWidth",
+          "PropertyCode": "TrenchWidth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Treated permeable material trench width, 1.0'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1.0",
+              "Value": "1.0"
+            }
+          ]
+        },
+        {
+          "Code": "TrenchDepth",
+          "PropertyCode": "TrenchDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Trench depth below the treated permeable base, 0.5'. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "0.5",
+              "Value": "0.5"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681104",
+              "Value": "681104",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            },
+            {
+              "Code": "681108",
+              "Value": "681108",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "p51-edge-drain-outlet",
+      "Name": "Edge drain outlet and vent",
+      "ClassType": "Class",
+      "Definition": "\"EDGE DRAIN OUTLET AND VENT DETAILS\" and \"EDGE DRAIN CLEANOUT AND VENT DETAILS\": unslotted 3\" plastic pipe from the edge drain to an outlet (Types A to E), a vent (Types F, G) or a cleanout (Types 1 to 3), with smooth curves R=30\" Min, couplings, Y fittings and a concrete splash pad where shown.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P51",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P51",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P51",
+          "IsRequired": true
+        },
+        {
+          "Code": "OutletType",
+          "PropertyCode": "OutletType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet, Type E outlet connection to drainage pipe, Type F vent. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "A",
+              "Value": "A"
+            },
+            {
+              "Code": "B",
+              "Value": "B"
+            },
+            {
+              "Code": "C",
+              "Value": "C"
+            },
+            {
+              "Code": "D",
+              "Value": "D"
+            },
+            {
+              "Code": "E",
+              "Value": "E"
+            },
+            {
+              "Code": "F",
+              "Value": "F"
+            }
+          ]
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Outlet pipe diameter, \"(UNSLOTTED) 3\" PLASTIC PIPE\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681107",
+              "Value": "681107",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
+            },
+            {
+              "Code": "681112",
+              "Value": "681112",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
+            },
+            {
+              "Code": "681113",
+              "Value": "681113",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/p50-pavement-structure-drainage-system"
+        }
+      ]
+    },
+    {
+      "Code": "p52-edge-drain-cleanout-and-vent",
+      "Name": "Edge drain cleanout and vent",
+      "ClassType": "Class",
+      "Definition": "EDGE DRAIN CLEANOUT AND VENT DETAILS: unslotted 3\" plastic pipe from the slotted edge drain through a \"Y\" fitting, R=30\" Min, to a Type 1 or Type 2 cleanout under an HMA shoulder, or a Type 3 cleanout or Type G vent at a concrete shoulder, closed by a plastic pipe plug (Detail A) or a vent cover.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P52",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P52",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P52",
+          "IsRequired": true
+        },
+        {
+          "Code": "CleanoutType",
+          "PropertyCode": "CleanoutType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Type 1 cleanout, Type 2 cleanout, Type 3 cleanout or Type G vent (Types 3 and G at concrete shoulders, Note 4). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "1",
+              "Value": "1"
+            },
+            {
+              "Code": "2",
+              "Value": "2"
+            },
+            {
+              "Code": "3",
+              "Value": "3"
+            },
+            {
+              "Code": "G",
+              "Value": "G"
+            }
+          ]
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"3\" PLASTIC PIPE (UNSLOTTED)\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681107",
+              "Value": "681107",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
+            },
+            {
+              "Code": "681112",
+              "Value": "681112",
+              "Description": "4\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
+            },
+            {
+              "Code": "681113",
+              "Value": "681113",
+              "Description": "6\" PLASTIC PIPE (EDGE DRAIN OUTLET) (LF)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/p50-pavement-structure-drainage-system"
+        }
+      ]
+    },
+    {
+      "Code": "p53-cross-drain-interceptor",
+      "Name": "Cross drain interceptor",
+      "ClassType": "Class",
+      "Definition": "\"CROSS DRAIN INTERCEPTOR DETAILS\": a 3\" slotted plastic pipe in a treated permeable material trench with filter fabric across the pavement at the end of a treated permeable base, connected to the edge drain.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentRIGIDSEGMENT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans P53, P30, P51, P52",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "P53",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "P53",
+          "IsRequired": true
+        },
+        {
+          "Code": "InterceptorLocation",
+          "PropertyCode": "InterceptorLocation",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"INTERMEDIATE CROSS DRAIN INTERCEPTOR\" (at 500'-0\"+/- where profile grade > 4%), \"TERMINAL CROSS DRAIN INTERCEPTOR\", \"CROSS DRAIN INTERCEPTOR AT END ANCHOR\", \"CROSS DRAIN INTERCEPTOR AT STRUCTURE APPROACH\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "intermediate",
+              "Value": "intermediate"
+            },
+            {
+              "Code": "terminal",
+              "Value": "terminal"
+            },
+            {
+              "Code": "at end anchor",
+              "Value": "at end anchor"
+            },
+            {
+              "Code": "at structure approach",
+              "Value": "at structure approach"
+            }
+          ]
+        },
+        {
+          "Code": "DrainDiameter",
+          "PropertyCode": "DrainDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Interceptor pipe diameter. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3",
+              "Value": "3"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "68",
+              "Value": "68",
+              "Description": "Section 68 SUBSURFACE DRAINS"
+            },
+            {
+              "Code": "29",
+              "Value": "29",
+              "Description": "Section 29 TREATED PERMEABLE BASES"
+            },
+            {
+              "Code": "96",
+              "Value": "96",
+              "Description": "Section 96 GEOSYNTHETICS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "681103",
+              "Value": "681103",
+              "Description": "3\" PLASTIC PIPE (EDGE DRAIN) (LF)"
+            }
+          ]
+        }
+      ]
     }
   ],
   "Properties": [
@@ -66762,6 +69773,12 @@
       "Name": "Abutment type",
       "DataType": "String",
       "Definition": "Abutment the slab ties to, which selects the abutment tie detail."
+    },
+    {
+      "Code": "AdditionalBarSpacing",
+      "Name": "Additional bar spacing",
+      "DataType": "String",
+      "Definition": "Table No. 1 \"ADDITIONAL BARS AT TRANSVERSE CONSTRUCTION JOINT\", spacing 2 x B. Printed in in."
     },
     {
       "Code": "AnchorArrangement",
@@ -67130,6 +70147,12 @@
       ]
     },
     {
+      "Code": "CleanoutType",
+      "Name": "Cleanout type",
+      "DataType": "String",
+      "Definition": "Type 1 cleanout, Type 2 cleanout, Type 3 cleanout or Type G vent (Types 3 and G at concrete shoulders, Note 4)."
+    },
+    {
       "Code": "ConcreteStrength",
       "Name": "Concrete strength",
       "DataType": "String",
@@ -67149,6 +70172,12 @@
       "Name": "Connection plate configuration",
       "DataType": "String",
       "Definition": "Connection plate configuration at the panel ends."
+    },
+    {
+      "Code": "ConnectionToExisting",
+      "Name": "Connection to existing",
+      "DataType": "String",
+      "Definition": "How the new JPCP joins the existing concrete pavement (\"PLAN TIED\" or \"PLAN ISOLATED\")."
     },
     {
       "Code": "ConnectionType",
@@ -67397,6 +70426,15 @@
       "Definition": "Centre-to-centre spacing of the domes. Printed in in."
     },
     {
+      "Code": "DowelBarCount",
+      "Name": "Dowel bar count",
+      "DataType": "Integer",
+      "Definition": "\"8 DOWEL BARS PER JOINT, Typ\" at transverse construction joints, at 1'-0\" C-C.",
+      "Units": [
+        "EA"
+      ]
+    },
+    {
       "Code": "DrainDiameter",
       "Name": "Drain diameter",
       "DataType": "Real",
@@ -67410,6 +70448,12 @@
       "Name": "Drain location",
       "DataType": "String",
       "Definition": "Where the drain sits in the deck section, as the sheet labels it."
+    },
+    {
+      "Code": "DrainageSystemType",
+      "Name": "Drainage system type",
+      "DataType": "String",
+      "Definition": "The pavement structure drainage system type."
     },
     {
       "Code": "DrivewayCase",
@@ -67524,6 +70568,15 @@
       "Name": "End treatment",
       "DataType": "String",
       "Definition": "The end bevel alternative."
+    },
+    {
+      "Code": "ExpansionJointOpening",
+      "Name": "Expansion joint opening",
+      "DataType": "Real",
+      "Definition": "Joint opening \"a\", per Standard Plan B6-21.",
+      "Units": [
+        "in"
+      ]
     },
     {
       "Code": "ExtensionDepth",
@@ -67791,6 +70844,30 @@
       ]
     },
     {
+      "Code": "HmaBackfillDepth",
+      "Name": "Hma backfill depth",
+      "DataType": "Real",
+      "Definition": "\"HMA BACKFILL 0.70' Min, SEE NOTE 4\".",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "HmaDepth",
+      "Name": "Hma depth",
+      "DataType": "Real",
+      "Definition": "\"A = Depth of HMA as shown on Project Plans\".",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "HmaTransitionLength",
+      "Name": "Hma transition length",
+      "DataType": "String",
+      "Definition": "Length of the temporary or transition HMA pavement, 20'-0\". Printed in ft."
+    },
+    {
       "Code": "IBarCount",
       "Name": "Ibar count",
       "DataType": "Integer",
@@ -67929,6 +71006,12 @@
       "Definition": "How the line is carried, as the sheet's installation views label it."
     },
     {
+      "Code": "InterceptorLocation",
+      "Name": "Interceptor location",
+      "DataType": "String",
+      "Definition": "\"INTERMEDIATE CROSS DRAIN INTERCEPTOR\" (at 500'-0\"+/- where profile grade > 4%), \"TERMINAL CROSS DRAIN INTERCEPTOR\", \"CROSS DRAIN INTERCEPTOR AT END ANCHOR\", \"CROSS DRAIN INTERCEPTOR AT STRUCTURE APPROACH\"."
+    },
+    {
       "Code": "InteriorHeight",
       "Name": "Interior height",
       "DataType": "Real",
@@ -67960,6 +71043,12 @@
       "Name": "Invert type",
       "DataType": "String",
       "Definition": "Invert alternative. Single cell: sloped unless trapezoidal, flat or V invert is designated; multiple cell: vee unless flat invert is specified (D82)."
+    },
+    {
+      "Code": "JointLayout",
+      "Name": "Joint layout",
+      "DataType": "String",
+      "Definition": "\"MEDIAN ADDITION TO LANE WITH STRAIGHT JOINTS\" or \"... WITH SKEW JOINTS\"."
     },
     {
       "Code": "JointOpeningWidth",
@@ -68011,6 +71100,30 @@
       "Name": "Loading case",
       "DataType": "String",
       "Definition": "The design loading case the sheet's table is read for."
+    },
+    {
+      "Code": "LongitudinalBarClearance",
+      "Name": "Longitudinal bar clearance",
+      "DataType": "String",
+      "Definition": "Table No. 1 clearance X to the longitudinal bars. Printed in in."
+    },
+    {
+      "Code": "LongitudinalBarFirstSpacing",
+      "Name": "Longitudinal bar first spacing",
+      "DataType": "String",
+      "Definition": "Table No. 1 \"FIRST SPACING AT EDGE OR JOINT\", A. Printed in in."
+    },
+    {
+      "Code": "LongitudinalBarSize",
+      "Name": "Longitudinal bar size",
+      "DataType": "String",
+      "Definition": "Table No. 1 bar size (#6 for D = 0.75' to 1.00', #7 for D = 1.05' and 1.10'; read off the sheet image)."
+    },
+    {
+      "Code": "LongitudinalBarSpacing",
+      "Name": "Longitudinal bar spacing",
+      "DataType": "String",
+      "Definition": "Table No. 1 regular bar spacing B (7\" at D=0.75' down to 5\" at D=1.00'; 6 1/2\" and 6 1/4\" for the #7 rows). Printed in in."
     },
     {
       "Code": "LoopConductorType",
@@ -68253,6 +71366,15 @@
       "Definition": "MR, movement range of the joint, shown on other plan sheets. Printed in in."
     },
     {
+      "Code": "MovementRating",
+      "Name": "Movement rating",
+      "DataType": "Real",
+      "Definition": "Joint Seal Type B movement rating, \"MR=2\"\", and the 2\" dowel movement.",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "NetBearingStressService",
       "Name": "Net bearing stress service",
       "DataType": "Real",
@@ -68301,6 +71423,12 @@
       ]
     },
     {
+      "Code": "OutletType",
+      "Name": "Outlet type",
+      "DataType": "String",
+      "Definition": "Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet, Type E outlet connection to drainage pipe, Type F vent."
+    },
+    {
       "Code": "OutsideLength",
       "Name": "Outside length",
       "DataType": "String",
@@ -68338,6 +71466,15 @@
       "Name": "Passageway gap",
       "DataType": "String",
       "Definition": "\"GAP IN BARRIER\". Printed in ft."
+    },
+    {
+      "Code": "PavementThickness",
+      "Name": "Pavement thickness",
+      "DataType": "Real",
+      "Definition": "Thickness of the concrete pavement slab, as shown on the project plans.",
+      "Units": [
+        "ft"
+      ]
     },
     {
       "Code": "PaymentLimitOffset",
@@ -68580,10 +71717,31 @@
       "Definition": "Relative compaction required of the backfill zone."
     },
     {
+      "Code": "ReplacementLayout",
+      "Name": "Replacement layout",
+      "DataType": "String",
+      "Definition": "\"SINGLE SLAB REPLACEMENT\" or \"MULTIPLE SLAB REPLACEMENT\"."
+    },
+    {
       "Code": "RequiredNominalTensionResistance",
       "Name": "Required nominal tension resistance",
       "DataType": "String",
       "Definition": "The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from the Pile Data Table on the project plans."
+    },
+    {
+      "Code": "ReservoirDepth",
+      "Name": "Reservoir depth",
+      "DataType": "Real",
+      "Definition": "Reservoir depth D +/-1/4\" by reservoir width W (read off the sheet image). LIQUID JOINT SEALANT DIMENSIONS, W: backer rod nominal Dia; asphalt rubber D, backer rod b; silicone D, backer rod b, recess r: 1/4\": 3/8\"; 1 3/4\", 7/8\"; 1 3/8\", 1/2\", 1/4\". 3/8\": 1/2\"; 1 7/8\", 7/8\"; 1 1/2\", 1/2\", 1/4\". 1/2\": 3/4\"; 2\", 7/8\"; 1 3/4\", 9/16\", 5/16\". 5/8\": 7/8\"; 2 1/4\", 1\"; 2\", 5/8\", 5/16\". 3/4\": 1\"; 2 3/4\", 1 1/8\"; 2 1/4\", 3/4\", 3/8\". 7/8\": 1 1/4\"; 3\", 1 1/4\"; 2 1/2\", 13/16\", 3/8\". 1\": 1 1/2\"; 3 1/4\", 1 3/8\"; 2 5/8\", 7/8\", 3/8\". 1 1/8\": 1 1/2\"; 3 1/2\", 1 1/2\"; 2 13/16\", 1\", 1/2\". PREFORMED COMPRESSION JOINT SEAL DIMENSIONS, W: nominal seal width s; D: 1/4\": 7/16\"; 1 1/4\". 3/8\": 11/16\"; 1 7/16\". 1/2\": 13/16\"; 1 11/16\". 5/8\": 1\"; 1 7/8\". 3/4\": 1 1/4\"; 2 1/8\". 7/8\": 1 5/8\"; 2 5/8\". 1\": 1 5/8\"; 2 5/8\". 1 1/8\": 2\"; 2 7/8\". Tolerances: b and r +/-1/16\". The 7/8\" and 1\" preformed rows both print s = 1 5/8\" and D = 2 5/8\". \"Larger diameter backer rods may be substituted according to manufacturer recommendations if reservoir depth is increased equivalently.\"",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "ReservoirWidth",
+      "Name": "Reservoir width",
+      "DataType": "String",
+      "Definition": "Reservoir width W +/-1/16\", the row key of both tables (read off the sheet image). Minimum reservoir width by construction season (table beside the preformed seal table): winter 1/4\", spring, summer and fall 3/8\"; \"Minimum reservoir width for replace joint seal = existing joint width + 1/8\".\" Printed in in."
     },
     {
       "Code": "RetroreflectiveRailFaces",
@@ -68682,6 +71840,12 @@
       ]
     },
     {
+      "Code": "SealType",
+      "Name": "Seal type",
+      "DataType": "String",
+      "Definition": "The joint seal, which selects the table of reservoir dimensions."
+    },
+    {
       "Code": "ServiceFrameType",
       "Name": "Service frame type",
       "DataType": "String",
@@ -68704,6 +71868,12 @@
       "Name": "Service voltage",
       "DataType": "String",
       "Definition": "Service voltage and phase as the sheet's wiring diagram prints it."
+    },
+    {
+      "Code": "ShoulderType",
+      "Name": "Shoulder type",
+      "DataType": "String",
+      "Definition": "The shoulder beside the widened lane (\"SHOULDER HMA\" or \"SHOULDER JPCP\")."
     },
     {
       "Code": "SideClearance",
@@ -68895,6 +72065,30 @@
       ]
     },
     {
+      "Code": "SupportSlabLength",
+      "Name": "Support slab length",
+      "DataType": "String",
+      "Definition": "Support slab length, 24'-0\". Printed in ft."
+    },
+    {
+      "Code": "SupportSlabThickness",
+      "Name": "Support slab thickness",
+      "DataType": "Real",
+      "Definition": "Support slab thickness, 10\".",
+      "Units": [
+        "in"
+      ]
+    },
+    {
+      "Code": "SupportSlabWidth",
+      "Name": "Support slab width",
+      "DataType": "Real",
+      "Definition": "Support slab width: the 14\" and 15\" dimensions chain across the full \"SUPPORT SLAB\" width (14\" from the CRCP end to the middle bar, 15\" beyond), so 29\" overall; no total is printed. The 3\" at each end is the cover to the outer of the three #5 bars at equal space (read off the sheet image).",
+      "Units": [
+        "in"
+      ]
+    },
+    {
       "Code": "SupportSpacing",
       "Name": "Support spacing",
       "DataType": "String",
@@ -68934,6 +72128,12 @@
       ]
     },
     {
+      "Code": "TerminalJointType",
+      "Name": "Terminal joint type",
+      "DataType": "String",
+      "Definition": "The terminal joint, chosen by what the CRCP ends against."
+    },
+    {
       "Code": "TerminalType",
       "Name": "Terminal type",
       "DataType": "String",
@@ -68968,6 +72168,18 @@
       "Units": [
         "in"
       ]
+    },
+    {
+      "Code": "TieBarSpacing",
+      "Name": "Tie bar spacing",
+      "DataType": "String",
+      "Definition": "Tie bar spacing along the longitudinal joint, \"Typ 2'-4\" C-C\" (first bar 1'-3\" Min from a transverse joint). Printed in ft."
+    },
+    {
+      "Code": "TieBars",
+      "Name": "Tie bars",
+      "DataType": "String",
+      "Definition": "Tie bars at the longitudinal contraction joint, \"#6 @ 24\"; intermediate transverse bars \"#6 @ 48\"."
     },
     {
       "Code": "ToeStirrupCount",
@@ -69016,6 +72228,42 @@
       "Name": "Transition length",
       "DataType": "String",
       "Definition": "Length of the barrier transition. Printed in ft."
+    },
+    {
+      "Code": "TransitionSlabLength",
+      "Name": "Transition slab length",
+      "DataType": "String",
+      "Definition": "Transition slab length, 14'-0\". Printed in ft."
+    },
+    {
+      "Code": "TransverseBars",
+      "Name": "Transverse bars",
+      "DataType": "String",
+      "Definition": "Transverse bars, \"#6 @ 48\"."
+    },
+    {
+      "Code": "TransverseJointSpacing",
+      "Name": "Transverse joint spacing",
+      "DataType": "String",
+      "Definition": "Spacing L of transverse joints, \"L = 14'-0\" Typ\". Printed in ft."
+    },
+    {
+      "Code": "TrenchDepth",
+      "Name": "Trench depth",
+      "DataType": "Real",
+      "Definition": "Trench depth below the existing base, \"0.90' SEE NOTE 6\" (1.0' Min for pavements thicker than 0.75').",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "TrenchWidth",
+      "Name": "Trench width",
+      "DataType": "Real",
+      "Definition": "Treated permeable material trench width, 1.0'.",
+      "Units": [
+        "ft"
+      ]
     },
     {
       "Code": "TriangleBase",

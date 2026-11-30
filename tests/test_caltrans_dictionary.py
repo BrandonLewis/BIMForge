@@ -26,7 +26,7 @@ INVENTORY = ROOT / "data" / "caltrans-2025" / "inventory.yaml"
 DICTIONARY = files("bimforge.caltrans") / "dictionary" / "caltrans-2025.bsdd.json"
 
 #: the series the dictionary covers so far (ROADMAP P.10: one PR per series)
-SERIES = ("A", "B", "D", "ES", "H")
+SERIES = ("A", "B", "D", "ES", "H", "P")
 
 IFC_REFERENCE = "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference"
 
