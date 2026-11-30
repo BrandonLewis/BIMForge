@@ -1,17 +1,23 @@
 # Caltrans B9 structure approach slab: structural concrete (CY) routed PER TYPE
-# + bar reinforcing steel (LB). Item numbers are illustrative -- the estimator
-# replaces them per bid. Joint/drainage are reference-only here (map bid-side
-# if paid separately).
+# + bar reinforcing steel (LB). The item numbers are 2025 Caltrans item codes
+# (the 2025 Standard Specifications' standard items): 510086 Type N, 510087
+# Type R (one item for the 30 ft and 10 ft slabs), 510085 Type EQ, and 520102
+# bar reinforcing steel (bridge), whose payment includes diaphragm dowels.
+# The bars are a separate item, not in the slab concrete: Standard
+# Specifications 52-1.04 pays bar in bridge work as bar reinforcing steel
+# (bridge) unless a separate bid item includes it, and 51-5.04 does not.
+# The B9 sheets call for epoxy-coated slab reinforcement; whether a job
+# needs it is an environmental design call, and where it does, the item
+# is 520106 bar reinforcing steel (epoxy coated).
+# The estimator checks them against the bid's item list. Joint/drainage are
+# reference-only here (map bid-side if paid separately).
 rules:
   - match: "(?i)approach slab type_n_30$"
     ifc_class: IfcSlab
     group: as_concrete_n
-  - match: "(?i)approach slab type_r_30$"
+  - match: "(?i)approach slab type_r_(30|10)$"
     ifc_class: IfcSlab
-    group: as_concrete_r30
-  - match: "(?i)approach slab type_r_10$"
-    ifc_class: IfcSlab
-    group: as_concrete_r10
+    group: as_concrete_r
   - match: "(?i)approach slab type_eq_10$"
     ifc_class: IfcSlab
     group: as_concrete_eq
@@ -20,8 +26,7 @@ rules:
     group: as_steel
 groups:
   as_concrete_n: {measure: GrossVolume}
-  as_concrete_r30: {measure: GrossVolume}
-  as_concrete_r10: {measure: GrossVolume}
+  as_concrete_r: {measure: GrossVolume}
   as_concrete_eq: {measure: GrossVolume}
   as_steel: {measure: Weight}
 codes:
@@ -29,30 +34,24 @@ codes:
     group: as_concrete_n
     measure: GrossVolume
     unit: CY
-    item_number: "510062"
+    item_number: "510086"
     description: "Structural concrete, approach slab (Type N)"
-  STRUCT-CONC-AS-R30:
-    group: as_concrete_r30
+  STRUCT-CONC-AS-R:
+    group: as_concrete_r
     measure: GrossVolume
     unit: CY
-    item_number: "510063"
-    description: "Structural concrete, approach slab (Type R, 30 ft)"
-  STRUCT-CONC-AS-R10:
-    group: as_concrete_r10
-    measure: GrossVolume
-    unit: CY
-    item_number: "510064"
-    description: "Structural concrete, approach slab (Type R, 10 ft)"
+    item_number: "510087"
+    description: "Structural concrete, approach slab (Type R)"
   STRUCT-CONC-AS-EQ:
     group: as_concrete_eq
     measure: GrossVolume
     unit: CY
-    item_number: "510065"
+    item_number: "510085"
     description: "Structural concrete, approach slab (Type EQ)"
   BAR-STEEL-AS:
     group: as_steel
     measure: Weight
     unit: LB
-    item_number: "520103"
-    description: "Bar reinforcing steel (approach slab)"
+    item_number: "520102"
+    description: "Bar reinforcing steel (bridge), approach slab"
     elements_carry_weight: true

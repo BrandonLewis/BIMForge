@@ -1,0 +1,37 @@
+# County of Sacramento 9-26H headwall (with the 9-26G trash rack and the
+# 9-26H guardrail): one group per bid item. Item numbers are illustrative --
+# the estimator replaces them per bid. The family models no reinforcing, so
+# no item pays it here; map it bid-side if it is paid separately.
+rules:
+  - match: "(?i)^guardrail$"
+    ifc_class: IfcRailing
+    group: hw_guardrail
+  - match: "(?i)^trash rack$"
+    ifc_class: IfcDiscreteAccessory
+    group: hw_rack
+  - match: "(?i)headwall|wingwall|cutoff wall|footing"
+    group: hw_concrete
+groups:
+  hw_concrete: {measure: GrossVolume}
+  hw_rack: {measure: Weight}
+  hw_guardrail: {measure: Length}
+codes:
+  CONC-HW-926:
+    group: hw_concrete
+    measure: GrossVolume
+    unit: CY
+    item_number: "10"
+    description: "Concrete, headwall, wingwalls, footing and cutoff wall (9-26H)"
+  TRASH-RACK-926G:
+    group: hw_rack
+    measure: Weight
+    unit: LB
+    item_number: "20"
+    description: "Trash rack, steel flat bars (9-26G)"
+    elements_carry_weight: true
+  GUARDRAIL-926H:
+    group: hw_guardrail
+    measure: Length
+    unit: LF
+    item_number: "30"
+    description: "Pipe guardrail, 1-1/2 in steel pipe (9-26H)"

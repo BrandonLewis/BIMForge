@@ -33,18 +33,9 @@ import ifcopenshell.guid  # noqa: E402
 
 from bimforge.author.gate import alignment_issues  # noqa: E402
 
-EXAMPLES = sorted(e.name[:-len(".spec.yaml")]
-                  for e in (files("bimforge.author") / "examples").iterdir()
-                  if e.name.endswith(".spec.yaml"))
-#: specs for the families no example builds, and options the examples
-#: leave off; `conformance: schemas:` names the schemas one is built on
-CONFORMANCE_SPECS = Path(__file__).with_name("conformance_specs")
-VARIANTS = sorted(p.name[:-len(".spec.yaml")]
-                  for p in CONFORMANCE_SPECS.glob("*.spec.yaml"))
-X3, IFC4 = "IFC4X3_ADD2", "IFC4"
-#: every writer is checked on both schemas it writes: IFC4X3 by default,
-#: IFC4 a project's opt-out for viewers that cannot read 4X3
-SCHEMAS = (X3, IFC4)
+from bimforge.bim.tests._conformance import (  # noqa: E402
+    CONFORMANCE_SPECS, EXAMPLES, IFC4, SCHEMAS, VARIANTS, X3,
+    schemas_of)
 
 
 def test_no_conformance_spec_shadows_an_example():
@@ -83,21 +74,6 @@ def _schema_of(schema: str) -> str:
     return "IFC4X3" if schema == X3 else schema
 
 
-def _schemas_of(doc: dict, name: str) -> tuple:
-    """The schemas spec `name` is built on: its `conformance: schemas:`
-    (read by this suite only; load_spec ignores the key), else every one.
-    A list that names nothing, or a schema the suite does not build, is the
-    spec's error: it would build on nothing while counting as built."""
-    schemas = (doc.get("conformance") or {}).get("schemas", SCHEMAS)
-    if not schemas:
-        raise ValueError(f"{name}: conformance.schemas names no schema")
-    bad = [s for s in schemas if s not in SCHEMAS]
-    if bad:
-        raise ValueError(f"{name}: conformance.schemas {bad} not among "
-                         f"{list(SCHEMAS)}")
-    return tuple(schemas)
-
-
 def test_a_spec_names_the_schemas_it_is_built_on(tmp_path):
     """A variant IFC4 cannot write names IFC4X3 alone; one that names none
     is built on both; and the key does not stop the spec building."""
@@ -109,9 +85,9 @@ def test_a_spec_names_the_schemas_it_is_built_on(tmp_path):
                                                "utf-8")
     spec = tmp_path / "demo-box.spec.yaml"
     doc = yaml.safe_load(spec.read_text("utf-8"))
-    assert _schemas_of(doc, "demo-box") == SCHEMAS
+    assert schemas_of(doc, "demo-box") == SCHEMAS
     doc["conformance"] = {"schemas": [X3]}
-    assert _schemas_of(doc, "demo-box") == (X3,)
+    assert schemas_of(doc, "demo-box") == (X3,)
     spec.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
     assert build_from_spec(str(spec), check_only=True) == 0
 
@@ -123,47 +99,7 @@ def test_a_spec_names_the_schemas_it_is_built_on(tmp_path):
 def test_a_spec_naming_no_schema_the_suite_builds_is_refused(schemas, match):
     with pytest.raises(ValueError,
                        match=f"demo-box: conformance.schemas {match}"):
-        _schemas_of({"conformance": {"schemas": schemas}}, "demo-box")
-
-
-@pytest.fixture(scope="module")
-def built(tmp_path_factory) -> dict:
-    """{(name, schema): path of its IFC}: every example, and every
-    conformance spec on the schemas it names, built as a user builds them,
-    the IFC4 copy with `project: schema: IFC4`. A spec this interpreter
-    cannot build (a terrain: block without bimforge[terrain]) maps to the
-    reason, a str: its cases skip, the others still run."""
-    from bimforge.author.families.registry import build_from_spec
-    from bimforge.terrain.testing import missing_terrain_deps, offline
-    no_terrain = missing_terrain_deps()
-    out = {}
-    for schema in SCHEMAS:
-        tmp = tmp_path_factory.mktemp(f"conformance-{schema}")
-        for entry in (files("bimforge.author") / "examples").iterdir():
-            if entry.name.endswith(".yaml"):
-                (tmp / entry.name).write_text(entry.read_text("utf-8"), "utf-8")
-        for entry in CONFORMANCE_SPECS.iterdir():
-            if entry.is_file():
-                (tmp / entry.name).write_bytes(entry.read_bytes())
-        for name in EXAMPLES + VARIANTS:
-            spec = tmp / f"{name}.spec.yaml"
-            doc = yaml.safe_load(spec.read_text("utf-8"))
-            if schema not in _schemas_of(doc, name):
-                continue
-            if doc.get("terrain") and no_terrain:
-                out[name, schema] = (f"{name}: its terrain: block needs "
-                                     f"{', '.join(no_terrain)} "
-                                     f"(pip install bimforge[terrain])")
-                continue
-            if schema != X3:
-                doc.setdefault("project", {})["schema"] = schema
-                spec.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
-            with pytest.MonkeyPatch.context() as mp:
-                if doc.get("terrain"):
-                    offline(mp)     # 3DEP answered locally: a flat DEM
-                assert build_from_spec(str(spec)) == 0, (name, schema)
-            out[name, schema] = tmp / doc["outputs"]["ifc"]
-    return out
+        schemas_of({"conformance": {"schemas": schemas}}, "demo-box")
 
 
 def _clean(f, name):
@@ -454,6 +390,33 @@ def test_the_takeoff_is_one_from_either_set_family(built, name, schema):
                               lambda n: n not in LEGACY_SETS), tmap) == every
 
 
+def test_a_facility_part_holds_its_elements_on_ifc4x3(built):
+    """The demo-box-facility-part variant keeps the IfcFacilityPartCommon
+    writer built: its part, under the facility, holds the footings."""
+    import ifcopenshell.util.element as E
+    f = ifcopenshell.open(str(_built_or_skip(built, "demo-box-facility-part",
+                                             X3)))
+    (part,) = f.by_type("IfcFacilityPartCommon")
+    assert (part.Name, part.UsageType) == ("Demo Footings", "REGION")
+    assert part.Decomposes[0].RelatingObject.is_a() == "IfcFacility"
+    footings = f.by_type("IfcFooting")
+    assert len(footings) == 2
+    assert all(E.get_container(el) == part for el in footings)
+
+
+def test_ifc4_writes_the_facility_part_as_a_building_storey(built):
+    """IFC4 has no facility: the same spec writes a building and storey,
+    and the storey holds the footings."""
+    import ifcopenshell.util.element as E
+    f = ifcopenshell.open(str(_built_or_skip(built, "demo-box-facility-part",
+                                             IFC4)))
+    assert f.schema == "IFC4"
+    (storey,) = f.by_type("IfcBuildingStorey")
+    assert storey.Decomposes[0].RelatingObject.is_a() == "IfcBuilding"
+    assert all(E.get_container(el) == storey
+               for el in f.by_type("IfcFooting"))
+
+
 @pytest.mark.parametrize("schema", SCHEMAS)
 @pytest.mark.parametrize("name", EXAMPLES + VARIANTS)
 def test_every_spec_builds_conformant(built, name, schema):
@@ -469,15 +432,14 @@ def test_every_spec_builds_conformant(built, name, schema):
 
 
 @pytest.mark.parametrize("schema", SCHEMAS)
-@pytest.mark.parametrize("name", ["headwall-926-rack-guardrail",
+@pytest.mark.parametrize("name", ["sacramento-county-9-26h-headwall",
                                   "pipe-supports"])
-def test_the_variants_options_are_inside_the_takeoff_contract(built, name,
-                                                              schema):
-    """The options these specs add (the 926 rack and guardrail, the pipe
-    supports' steel) are classified, so the failing takeoff section holds
-    their quantities: the advisory coverage section names nothing but the
-    pipe supports' casing, reference geometry the family leaves unpaid on
-    purpose (named so no pay rule matches it)."""
+def test_the_options_are_inside_the_takeoff_contract(built, name, schema):
+    """The options these specs carry (the 9-26H headwall's rack and
+    guardrail, the pipe supports' steel) are classified, so the failing
+    takeoff section holds their quantities: the advisory coverage section
+    names nothing but the pipe supports' casing, reference geometry the
+    family leaves unpaid on purpose (named so no pay rule matches it)."""
     if (name, schema) not in built:
         pytest.skip(f"{name} names the schemas it is built on")
     if isinstance(built[name, schema], str):

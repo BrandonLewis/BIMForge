@@ -1,6 +1,11 @@
-# Conformance spec (CI builds it; no example does): two pipe
-# supports under one casing span.
-# Fixture values from the family's own tests; not a project or a bid.
+# Worked pipe-supports run: two saddle supports under one 90.48 ft casing
+# span (a 24 in steel casing carrying an 8 in carrier), each a reinforced
+# pad footing, a grout pad, a bolted steel saddle and its anchor bolts. The
+# casing is reference geometry, left unpaid on purpose. The values are the
+# family's test fixture values; not a project or a bid.
+#
+# IFC4X3: pipe supports serve neither a road nor a bridge, so they are a
+# plain IfcFacility holding their elements, with no part.
 family: pipe-supports
 params:
   supports:
@@ -50,12 +55,9 @@ params:
 paycodes: ./pipe-supports.paycodes.yaml
 outputs: {dxf: out/pipe-supports.dxf, ifc: out/pipe-supports.ifc, takeoff_map: out/pipe-supports-takeoff-map.yaml}
 project:
-  name: Pipe Supports (conformance)
+  name: Pipe Supports (example)
   epsg: 2226
   base: [6594000.0, 1943000.0, 270.0]
   guid_ns: 3b7a5c2e-0000-4000-8000-00000c110003
   vertical_datum: NAVD88
   facility: {kind: facility, name: Pipe Supports}
-spatial_parts:
-- match: .
-  part: {name: Pipe Supports, usage_type: LONGITUDINAL}
