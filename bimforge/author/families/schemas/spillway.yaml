@@ -1,0 +1,343 @@
+# spillway: concrete spillway structures (families/spillway.py, the
+# spillway-pilot port, with primitives.BatteredWall, Prism and
+# SectionPrism): a principal spillway (a symmetric flared chute: slab,
+# cutoff walls, chute walls, outlet wing walls, sloped concrete, boxes)
+# and an auxiliary one (a constant section swept across a clear width:
+# chute slab, ogee weir, chute blocks, dentated sill, end retaining walls
+# with footings), one or both.
+#
+# Not table-driven: every coordinate is the spec's, in each structure's
+# local frame (x across, y along, z = elevation - placement.el0). Nothing
+# here is an agency's value.
+#
+# Variants. A structure, and each of its parts, is read only when truthy:
+# an empty mapping or null is the same as absent, so each part's required
+# keys apply only to a non-empty one (if/then on minProperties).
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building,
+# the values compared with each other, which a schema cannot say:
+#   - a y_axis whose two points coincide (a zero-length +Y)
+#   - a slab half_outline with no point on y = 0 when an inlet cutoff is
+#     asked for
+#   - a cutoff shallower than the slab is thick
+#   - a top of wall below its base (BatteredWall)
+#   - a batter that inverts a wall's base
+#   - a retaining wall whose from_t_ft equals its to_t_ft
+#   - a block row that fits fewer than two pieces in clear_width_ft, or
+#     whose end_in does not close the row within 0.02 ft (solve_block_row
+#     and the closure check)
+#   - a placement origin far from project.base (an absent origin is [0, 0]
+#     in the project CRS, which the pre-emit gate refuses as survey
+#     coordinates baked into the geometry unless the base is near it)
+#   - the pre-emit gate's other geometry and quantity checks
+family: spillway
+params:
+  type: object
+  required: [common]
+  # build(): "need at least one of 'principal' / 'auxiliary'", each read
+  # only when truthy
+  anyOf:
+    - required: [principal]
+      properties: {principal: {type: object, minProperties: 1}}
+    - required: [auxiliary]
+      properties: {auxiliary: {type: object, minProperties: 1}}
+  # every object below is closed: a misspelt key would be silently lost
+  # (exception 2)
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    common:
+      type: object
+      # REQUIRED_COMMON: build() refuses each that is absent or null
+      required: [wall_top_thickness_ft, wall_batter_run_over_rise,
+                 cutoff_wall_thickness_ft]
+      additionalProperties: false
+      properties:
+        # BatteredWall refuses t_top <= 0 (for a structure with walls;
+        # exception 2 for one without)
+        wall_top_thickness_ft: {type: number, exclusiveMinimum: 0,
+                                description: "every wall's thickness at its
+                                  top, ft"}
+        # a negative batter is accepted, so long as it does not invert a
+        # wall's base (BatteredWall refuses that, a cross-value rule)
+        wall_batter_run_over_rise: {type: number,
+                                    description: "every wall's batter on its
+                                      offset face, run per unit rise
+                                      (1/12 is 1:12)"}
+        # exception 2: a zero or negative thickness is physically
+        # impossible (the build accepts it)
+        cutoff_wall_thickness_ft: {type: number, exclusiveMinimum: 0,
+                                   description: "cutoff wall and footing
+                                     cutoff key width, ft"}
+        wall_freeboard_ft: {type: number,
+                            description: "recorded with the walls; the build
+                              does not read it"}
+    principal:
+      type: [object, "null"]
+      description: "the principal spillway: a symmetric flared chute"
+      additionalProperties: false
+      if: {type: object, minProperties: 1}
+      then: {required: [placement, slab]}
+      # wing_wall and sloped_concrete start at the chute wall's LOL: the
+      # build refuses either without a chute_wall
+      allOf:
+        - if: {required: [wing_wall],
+               properties: {wing_wall: {type: object, minProperties: 1}}}
+          then: {required: [chute_wall],
+                 properties: {chute_wall: {type: object, minProperties: 1}}}
+        - if: {required: [sloped_concrete],
+               properties: {sloped_concrete: {type: object,
+                                              minProperties: 1}}}
+          then: {required: [chute_wall],
+                 properties: {chute_wall: {type: object, minProperties: 1}}}
+      properties:
+        # _frame: the build refuses a placement that is absent or empty,
+        # and one without el0
+        placement: &placement
+          type: object
+          required: [el0]
+          additionalProperties: false
+          # exception 2: a y_dir beside a y_axis is never read
+          if: {required: [y_axis],
+               properties: {y_axis: {type: array, minItems: 1}}}
+          then: {properties: {y_dir: {type: "null"}}}
+          properties:
+            # ctx.local(org[0], org[1]): two numbers (exception 1, a third,
+            # which the build ignores, is refused)
+            # origin, y_dir and y_axis are read `or` their default: an
+            # empty list is absent, so each takes none or two items
+            origin:
+              type: [array, "null"]
+              not: {type: array, minItems: 1, maxItems: 1}
+              maxItems: 2
+              items: {type: number}
+              description: "the local origin, [E, N] in project CRS feet;
+                [0, 0] when absent"
+            y_dir:
+              type: [array, "null"]
+              not:
+                anyOf:
+                  - {type: array, minItems: 1, maxItems: 1}
+                  # the build refuses a zero-length +Y (below 1e-9;
+                  # exactly zero is what a schema can say)
+                  - {type: array, minItems: 1, items: {const: 0}}
+              # hypot(*dy): a third item would join the length (exception
+              # 1)
+              maxItems: 2
+              items: {type: number}
+              description: "local +Y as a direction [dE, dN]; [0, 1] when
+                absent"
+            # (e0, n0), (e1, n1) = y_axis: two points of two numbers
+            y_axis:
+              type: [array, "null"]
+              not: {type: array, minItems: 1, maxItems: 1}
+              maxItems: 2
+              items: &point
+                type: array
+                minItems: 2
+                maxItems: 2
+                items: {type: number}
+              description: "local +Y as two points [[E, N], [E, N]], in
+                place of y_dir"
+            el0: {type: number,
+                  description: "the elevation datum the params were written
+                    against, ft: local z = elevation - el0"}
+        slab:
+          type: object
+          required: [top_el, thickness_ft, half_outline]
+          additionalProperties: false
+          properties:
+            top_el: {type: number, description: "level top of slab
+                       elevation, ft"}
+            # exception 2: a zero or negative thickness is physically
+            # impossible (the build accepts it)
+            thickness_ft: {type: number, exclusiveMinimum: 0}
+            # mirror_half unpacks each point as (x, y); mirrored about x = 0
+            # a half of two points is the fewest that rings a plan.
+            # Exception 2: the build accepts one point, a slab of no area
+            half_outline:
+              type: array
+              minItems: 2
+              items: *point
+              description: "the slab plan's +x half, [x, y] ft, first and
+                last points on the centreline"
+            cutoffs:
+              type: [array, "null"]
+              items:
+                type: object
+                required: [edge, depth_ft]
+                additionalProperties: false
+                properties:
+                  # compared exactly: the build refuses any other value
+                  edge: {enum: [inlet, outlet]}
+                  # exception 2: zero or a negative depth is physically
+                  # impossible (the build accepts it)
+                  depth_ft: {type: number, exclusiveMinimum: 0,
+                             description: "bottom of the cutoff below the
+                               top of slab, ft"}
+        chute_wall:
+          type: [object, "null"]
+          additionalProperties: false
+          if: {type: object, minProperties: 1}
+          then: {required: [half_lol, top_profile]}
+          properties:
+            # BatteredWall refuses a line of layout of fewer than two points
+            half_lol:
+              type: array
+              minItems: 2
+              items: *point
+              description: "the +x wall's vertical-face line of layout,
+                [x, y] ft, mirrored for the -x wall"
+            # profile_at indexes prof[0]: an empty profile is refused
+            top_profile: &profile
+              type: array
+              minItems: 1
+              items: *point
+              description: "top of wall, [local key, elevation] ft,
+                piecewise linear, clamped at its ends"
+        wing_wall:
+          type: [object, "null"]
+          additionalProperties: false
+          if: {type: object, minProperties: 1}
+          then: {required: [lol_y_ft, to_x_ft, top_profile]}
+          properties:
+            lol_y_ft: {type: number, description: "local y of the return's
+                         line of layout, ft"}
+            to_x_ft: {type: number, description: "local x the return runs
+                        out to from the chute wall's LOL, ft"}
+            top_profile: *profile
+        sloped_concrete:
+          type: [object, "null"]
+          additionalProperties: false
+          if: {type: object, minProperties: 1}
+          then: {required: [floor_half_width_ft, slope_h_to_v,
+                            ends_at_local_y_ft]}
+          properties:
+            floor_half_width_ft: {type: number,
+                                  description: "half width of the chute
+                                    floor, ft"}
+            # divided by: the build refuses 0 (ZeroDivisionError);
+            # exception 2, a negative slope (the fill would fall below the
+            # floor)
+            slope_h_to_v: {type: number, exclusiveMinimum: 0,
+                           description: "the fill's slope, horizontal per
+                             vertical (2 is 2:1)"}
+            ends_at_local_y_ft: {type: number,
+                                 description: "local y where the slope dies
+                                   into the wall, ft"}
+        boxes:
+          type: [array, "null"]
+          items:
+            type: object
+            required: [name, plan, bot_el, top_el]
+            additionalProperties: false
+            properties:
+              name: {type: string, minLength: 1}
+              # a plan polygon: three points at least (exception 2: the
+              # build accepts fewer, a box of no area)
+              plan:
+                type: array
+                minItems: 3
+                items: *point
+              bot_el: {type: number}
+              top_el: {type: number}
+    auxiliary:
+      type: [object, "null"]
+      description: "the auxiliary spillway: a constant section swept across
+        clear_width_ft"
+      additionalProperties: false
+      if: {type: object, minProperties: 1}
+      then: {required: [placement, clear_width_ft]}
+      properties:
+        placement: *placement
+        # the build refuses clear_width_ft <= 0
+        clear_width_ft: {type: number, exclusiveMinimum: 0,
+                         description: "clear width B between the end walls,
+                           ft: every section is swept across it"}
+        slab:
+          type: [object, "null"]
+          additionalProperties: false
+          if: {type: object, minProperties: 1}
+          then: {required: [profile_t_el]}
+          properties:
+            profile_t_el: &section
+              type: array
+              # SectionPrism refuses a ring of fewer than three points
+              minItems: 3
+              items: *point
+              description: "a closed section ring, [t, elevation] ft"
+        ogee:
+          type: [object, "null"]
+          additionalProperties: false
+          if: {type: object, minProperties: 1}
+          then: {required: [toe_el, coordinates]}
+          properties:
+            toe_el: {type: number, description: "elevation at the weir's
+                       toe, ft: the ring's first point, (0, toe_el)"}
+            # each row is read (c[0], c[-1]), t and elevation, and the
+            # first row is replaced by (0, toe_el): SectionPrism refuses a
+            # ring of fewer than three points, so three rows at least
+            coordinates:
+              type: array
+              minItems: 3
+              items:
+                type: array
+                # exception 2: a row of one number would be read as both
+                # its t and its elevation; items between the first and the
+                # last are the table's and not read
+                minItems: 2
+                items: {type: number}
+              description: "the crest's coordinate table, rows [t, ...,
+                elevation] ft"
+            eps_void_t_el:
+              type: [array, "null"]
+              items: *point
+              description: "the expanded-polystyrene void former's ring,
+                [t, elevation] ft, standing on the weir base"
+        chute_blocks: &blocks
+          type: [object, "null"]
+          additionalProperties: false
+          if: {type: object, minProperties: 1}
+          then: {required: [width_in, gap_in, profile_t_el]}
+          properties:
+            # solve_block_row refuses a width <= 0 and a gap < 0
+            width_in: {type: number, exclusiveMinimum: 0,
+                       description: "typical block width, in"}
+            gap_in: {type: number, minimum: 0,
+                     description: "clear gap between blocks, in"}
+            # SectionPrism refuses a length <= 0
+            end_in: {type: number, exclusiveMinimum: 0,
+                     description: "end-piece width, in; solved to close the
+                       row when absent"}
+            profile_t_el: *section
+        dentated_sill: *blocks
+        retaining_wall:
+          type: [object, "null"]
+          additionalProperties: false
+          if: {type: object, minProperties: 1}
+          then: {required: [from_t_ft, to_t_ft, base_el, top_profile,
+                            footing_width_ft, footing_offset_ft,
+                            footing_thickness_ft, cutoff_depth_ft]}
+          properties:
+            from_t_ft: {type: number, description: "the walls' start, local
+                          t, ft"}
+            to_t_ft: {type: number, description: "the walls' end, local t,
+                        ft"}
+            base_el: {type: number, description: "base of wall and top of
+                        footing elevation, ft"}
+            top_profile: *profile
+            # exception 2 on the three below: zero or a negative width,
+            # thickness or depth is physically impossible (the build
+            # accepts it)
+            footing_width_ft: {type: number, exclusiveMinimum: 0}
+            footing_offset_ft: {type: number,
+                                description: "the footing's toe beyond the
+                                  wall's face, ft"}
+            footing_thickness_ft: {type: number, exclusiveMinimum: 0}
+            cutoff_depth_ft: {type: number, exclusiveMinimum: 0,
+                              description: "bottom of the cutoff key below
+                                the top of footing, ft"}

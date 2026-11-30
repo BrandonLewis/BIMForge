@@ -1,0 +1,166 @@
+# approach-slab: Caltrans B9 structure approach slabs, Types N, R and EQ
+# (families/approach_slab.py, with approach_slab_section.py and
+# approach_slab_rebar.py): a constant-thickness skewed RC slab placed at an
+# abutment by station, skew and roadway width.
+#
+# The rows are the project's: no tables pack carries B9 (bimforge.caltrans
+# has none), so params.tables is written inline or comes from a
+# tables_file. A row is keyed by slab type, the key ending in the slab
+# length in whole feet (type_n_30, type_eq_10). Nothing here is an
+# agency's value.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. The alignment's shape is held (a ref, or
+# a run with a pob or an anchor). Not repeated here, met only on building:
+# the run's contents (the alignment module's), a {ref} with no
+# project.alignments to resolve it, a station on the line, a pob checked
+# against the project's survey (check_pob_survey); and the
+# pre-emit gate's checks, among them the family's own: a row's length_ft
+# must equal the length its type key encodes (_check_length_vs_type_key,
+# a key compared with a value, which a schema cannot say) and the slab
+# alone carries IfcSlab (_check_pay_isolation).
+family: approach-slab
+params:
+  type: object
+  required: [alignment, slabs]
+  anyOf:
+    - required: [tables_pack]
+    - required: [tables_file]
+    - required: [tables]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    tables_pack: {$ref: "#/$defs/tables_pack"}
+    tables_file: {$ref: "#/$defs/tables_file"}
+    tables: {type: object, description: "inline tables, the row format below"}
+    alignment:
+      $ref: "#/$defs/alignment"
+      description: "the roadway alignment the slabs are placed on (pob,
+        run, name)"
+    slabs:
+      # an empty list builds a model with no elements, which the pre-emit
+      # gate refuses ("no element carries any pay code"): the build fails
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required: [name, slab_type, station, width_ft]
+        additionalProperties: false
+        properties:
+          name: {type: string, minLength: 1}
+          slab_type: {type: string, minLength: 1,
+                      description: "the row's key in params.tables, exactly
+                        (type_n_30)"}
+          station: {type: number,
+                    description: "the abutment seat's station on the
+                      alignment, ft"}
+          # the build refuses width_ft <= 0
+          width_ft: {type: number, exclusiveMinimum: 0,
+                     description: "roadway width across the slab, ft,
+                       perpendicular to travel"}
+          # approach_slab._MAX_SKEW_DEG: the build refuses |skew| > 85
+          # (width/cos(skew) runs away near 90)
+          skew_deg: {type: number, default: 0,
+                     minimum: -85, maximum: 85,
+                     description: "skew of the abutment, deg: shears both
+                       transverse edges"}
+          # _slab_corners: str(approach).lower() in (ahead, back), not
+          # stripped; letter classes, since ECMA-262 regex has no (?i); the
+          # end is (?![\s\S]), not $, which in Python also matches before a
+          # trailing newline ("ahead\n", which the build refuses)
+          approach:
+            type: string
+            pattern: '^([Aa][Hh][Ee][Aa][Dd]|[Bb][Aa][Cc][Kk])(?![\s\S])'
+            default: ahead
+            description: "ahead or back: which way the slab runs off the
+              seat; any case"
+          # approach_dowel_bars: str(v).lower().startswith("d") takes the
+          # diaphragm dowels, anything else the seat dowels
+          abutment_type:
+            type: string
+            default: seat
+            description: "seat or diaphragm: a value starting with d (any
+              case) takes the row's diaphragm dowels, any other the seat
+              dowels"
+          joint: {type: boolean, default: true,
+                  description: "model the transverse joint (LF)"}
+          drainage: {type: boolean, default: true,
+                     description: "model the B9-6 treated permeable base
+                       and slotted pipe"}
+          soffit_elev_ft: {type: number, default: 0.0,
+                           description: "soffit elevation, ft"}
+# Every row of the tables is held to this format, not only the rows a
+# spec's slabs pick: a partial row is a latent error for the next slab
+# that picks it.
+tables:
+  type: object
+  # approach_slab_section.length_from_type_key: a key ends in
+  # _<length_ft>, whole feet; a slab_type is a string, so a number key
+  # could never be picked. Its search is r"_(\d+)$", whose Python $ also
+  # matches before one trailing newline: \n? then (?![\s\S]) says the
+  # same in any regex dialect
+  propertyNames:
+    type: string
+    pattern: '_[0-9]+\n?(?![\s\S])'
+  additionalProperties:
+    type: object
+    required: [length_ft, thickness_ft, bars]
+    properties:
+      # ApproachSlabSection refuses either <= 0
+      length_ft: {type: number, exclusiveMinimum: 0,
+                  description: "slab length off the seat, ft: the type
+                    key's length (the gate checks the two agree)"}
+      thickness_ft: {type: number, exclusiveMinimum: 0}
+      # recorded on the section; no quantity reads it
+      design_span_ft: {type: number, default: 0.0}
+      bars:
+        type: object
+        # approach_slab_bars reads all three unconditionally
+        required: [bottom_main, bottom_transverse, top_mat]
+        properties:
+          # box_section.parse_bar_spec: #size@spacing, the size one of
+          # primitives.BAR_PROPS's #3 to #11 (RebarBuilder indexes it), the
+          # spacing a positive number (bar_stations divides by it)
+          bottom_main: &bar_spec
+            type: string
+            pattern: '^\s*#0*([3-9]|1[01])\s*@\s*(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)\s*$'
+            description: "size@spacing in (#10@6)"
+          bottom_transverse: *bar_spec
+          top_mat: *bar_spec
+          # read only when truthy: {} and null are skipped, as the build
+          # does
+          edge_cont:
+            type: [object, "null"]
+            if: {type: object, minProperties: 1}
+            then: {required: [size, count]}
+            properties:
+              size:
+                # int() then BAR_PROPS
+                enum: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+              # exception 2: a negative count is physically impossible
+              # (range() of it builds no bars)
+              count: {type: integer, minimum: 0}
+      dowels:
+        # dict(row.get("dowels") or {}): null is no dowels
+        type: [object, "null"]
+        properties:
+          # read when the slab's abutment_type picks it, and only when
+          # truthy: an empty string is no dowels
+          seat: &dowel_spec
+            type: [string, "null"]
+            pattern: '^(\s*#0*([3-9]|1[01])\s*@\s*(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)\s*)?$'
+            description: "size@spacing in (#5@12)"
+          diaphragm: *dowel_spec
+          # exception 2: a zero or negative bar length is physically
+          # impossible (the build accepts it)
+          seat_len_ft: {type: number, exclusiveMinimum: 0, default: 2.0}
+          diaphragm_len_ft: {type: number, exclusiveMinimum: 0,
+                             default: 2.0}
+selectors:
+  # ApproachSlabSection(slab_type, table): the row by its key, exactly
+  - each: "slabs[]"
+    steps:
+      - group: slab_type

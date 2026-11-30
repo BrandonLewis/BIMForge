@@ -1,0 +1,97 @@
+# pipe-headwall: D89-type straight and L headwalls (families/pipe_headwall.py).
+# The rows come from a tables pack (caltrans/2025/d89-pipe-headwall) or
+# the project's tables_file; nothing here is an agency's value.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building:
+# every opening inside the stem face with concrete all round
+# (_check_openings: clear of the footing, the top of wall and the wall
+# ends, a comparison of values with the row's dimensions, which a schema
+# cannot say); and the pre-emit gate's geometry and quantity checks.
+family: pipe-headwall
+params:
+  type: object
+  required: [headwalls]
+  anyOf:
+    - required: [tables_pack]
+    - required: [tables_file]
+    - required: [tables]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    tables_pack: {$ref: "#/$defs/tables_pack"}
+    tables_file: {$ref: "#/$defs/tables_file"}
+    tables: {type: object, description: "inline tables, the row format below"}
+    headwalls:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required: [name, design_h_ft, length_ft]
+        additionalProperties: false
+        properties:
+          name: {type: string, minLength: 1}
+          form: {enum: [straight, L, l], default: straight}
+          design_h_ft: {type: number, exclusiveMinimum: 0,
+                        description: "design H, ft: the row is the smallest tabulated H that covers it"}
+          length_ft: {type: number, exclusiveMinimum: 0}
+          return_len_ft: {type: number, exclusiveMinimum: 0,
+                          description: "an L headwall's return leg, ft"}
+          openings:
+            type: array
+            items:
+              type: object
+              required: [shape, center_ft]
+              additionalProperties: false
+              properties:
+                shape: {enum: [circular, cmp_arch]}
+                center_ft: {type: number, description: "along the wall, ft"}
+                dia_ft: {type: number, exclusiveMinimum: 0}
+                span_ft: {type: number, exclusiveMinimum: 0}
+                rise_ft: {type: number, exclusiveMinimum: 0}
+                invert_z_ft: {type: number}
+                # _opening_ring takes a null centre as none given
+                center_z_ft: {type: [number, "null"]}
+              # each if requires shape, so an opening without one (which
+              # required reports) meets no branch
+              allOf:
+                - if: {required: [shape],
+                       properties: {shape: {const: circular}}}
+                  then: {required: [dia_ft]}
+                - if: {required: [shape],
+                       properties: {shape: {const: cmp_arch}}}
+                  then: {required: [span_ft, rise_ft]}
+# Every row of the merged tables is held to this format, not only the rows
+# a spec's headwalls pick: a partial row is a latent error for the next
+# headwall that picks it.
+tables:
+  type: object
+  required: [headwall]
+  properties:
+    headwall:
+      type: object
+      minProperties: 1
+      # keys: design H, feet-inches (3-11) or feet (5, 5.0). No pattern
+      # here: the selector reads each key with the build's own parse
+      # (headwall_section._parse_h_key) and names one it cannot read.
+      additionalProperties:
+        type: object
+        required: [T_ft, W_ft, C_ft, B_ft, F_ft, c, d, conc_cy_lf, reinf_lb_lf]
+        properties:
+          T_ft: {type: number, exclusiveMinimum: 0}
+          W_ft: {type: number, exclusiveMinimum: 0}
+          C_ft: {type: number, minimum: 0}
+          B_ft: {type: number, exclusiveMinimum: 0}
+          F_ft: {type: number, exclusiveMinimum: 0}
+          c: {type: string, description: "bar mark c, size@spacing"}
+          d: {type: string, description: "bar mark d, size@spacing"}
+          conc_cy_lf: {type: number, exclusiveMinimum: 0}
+          reinf_lb_lf: {type: number, minimum: 0}
+selectors:
+  - each: "headwalls[]"
+    steps:
+      - into: headwall
+      - {round_up: design_h_ft, keys: feet_inches}

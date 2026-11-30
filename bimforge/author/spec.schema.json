@@ -1,0 +1,5326 @@
+{
+  "$defs": {
+    "alignment": {
+      "anyOf": [
+        {
+          "maxProperties": 1,
+          "required": [
+            "ref"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "pob"
+              ]
+            },
+            {
+              "required": [
+                "anchor",
+                "run_start_station"
+              ]
+            }
+          ],
+          "required": [
+            "run"
+          ]
+        }
+      ],
+      "description": "an alignment: {ref: NAME} into project.alignments, or inline {run, pob} or {run, anchor, run_start_station} (bimforge.author.alignment)",
+      "properties": {
+        "ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "doc": {
+      "description": "documentation only: the family never reads it"
+    },
+    "params/approach-slab": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "tables_pack"
+          ]
+        },
+        {
+          "required": [
+            "tables_file"
+          ]
+        },
+        {
+          "required": [
+            "tables"
+          ]
+        }
+      ],
+      "properties": {
+        "alignment": {
+          "$ref": "#/$defs/alignment",
+          "description": "the roadway alignment the slabs are placed on (pob, run, name)"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "slabs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "abutment_type": {
+                "default": "seat",
+                "description": "seat or diaphragm: a value starting with d (any case) takes the row's diaphragm dowels, any other the seat dowels",
+                "type": "string"
+              },
+              "approach": {
+                "default": "ahead",
+                "description": "ahead or back: which way the slab runs off the seat; any case",
+                "pattern": "^([Aa][Hh][Ee][Aa][Dd]|[Bb][Aa][Cc][Kk])(?![\\s\\S])",
+                "type": "string"
+              },
+              "drainage": {
+                "default": true,
+                "description": "model the B9-6 treated permeable base and slotted pipe",
+                "type": "boolean"
+              },
+              "joint": {
+                "default": true,
+                "description": "model the transverse joint (LF)",
+                "type": "boolean"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "skew_deg": {
+                "default": 0,
+                "description": "skew of the abutment, deg: shears both transverse edges",
+                "maximum": 85,
+                "minimum": -85,
+                "type": "number"
+              },
+              "slab_type": {
+                "description": "the row's key in params.tables, exactly (type_n_30)",
+                "minLength": 1,
+                "type": "string"
+              },
+              "soffit_elev_ft": {
+                "default": 0.0,
+                "description": "soffit elevation, ft",
+                "type": "number"
+              },
+              "station": {
+                "description": "the abutment seat's station on the alignment, ft",
+                "type": "number"
+              },
+              "width_ft": {
+                "description": "roadway width across the slab, ft, perpendicular to travel",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "slab_type",
+              "station",
+              "width_ft"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tables": {
+          "description": "inline tables, the row format below",
+          "type": "object"
+        },
+        "tables_file": {
+          "$ref": "#/$defs/tables_file"
+        },
+        "tables_pack": {
+          "$ref": "#/$defs/tables_pack"
+        }
+      },
+      "required": [
+        "alignment",
+        "slabs"
+      ],
+      "type": "object"
+    },
+    "params/box-culvert": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "tables_pack"
+          ]
+        },
+        {
+          "required": [
+            "tables_file"
+          ]
+        },
+        {
+          "required": [
+            "tables"
+          ]
+        }
+      ],
+      "properties": {
+        "culverts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "barrel_length_ft": {
+                "description": "barrel length along the culvert, ft",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "cells": {
+                "description": "1: single box (D80), 2: double box (D81); the family builds no more (D82's multi-cell boxes are not built)",
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "earth_cover_ft": {
+                "description": "earth cover over the box, ft: the row is the smallest MAXIMUM EARTH COVER band covering it (10, then over 10 to 20); over 20 is a special design (D80/D81). The sheets set no minimum; a negative cover is refused",
+                "minimum": 0,
+                "type": "number"
+              },
+              "height_ft": {
+                "description": "clear height of a cell, ft (see span_ft)",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "span_ft": {
+                "description": "clear span of a cell, ft: with height_ft, the row is the smallest tabulated SxH box covering both (D80/D81: use next greater size box); past 14x14 is a special design",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "cells",
+              "span_ft",
+              "height_ft",
+              "earth_cover_ft",
+              "barrel_length_ft"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "tables": {
+          "description": "inline tables, the row format below",
+          "type": "object"
+        },
+        "tables_file": {
+          "$ref": "#/$defs/tables_file"
+        },
+        "tables_pack": {
+          "$ref": "#/$defs/tables_pack"
+        }
+      },
+      "required": [
+        "culverts"
+      ],
+      "type": "object"
+    },
+    "params/concrete-barrier-732sw": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "runs": {
+                "contains": {
+                  "required": [
+                    "on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "runs"
+            ]
+          },
+          "then": {
+            "required": [
+              "alignment"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "alignment": {
+                "not": {
+                  "required": [
+                    "ref"
+                  ]
+                }
+              },
+              "runs": {
+                "contains": {
+                  "properties": {
+                    "on": {
+                      "required": [
+                        "grade"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "runs",
+              "alignment"
+            ]
+          },
+          "then": {
+            "properties": {
+              "profile": {
+                "anyOf": [
+                  {
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "required": [
+                      "ref"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "curves": {
+                        "minItems": 1
+                      }
+                    },
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "alignment": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/alignment"
+            },
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "ref"
+                  ]
+                },
+                {
+                  "properties": {
+                    "name": {
+                      "default": "P",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pob",
+                    "run"
+                  ]
+                }
+              ]
+            }
+          ],
+          "description": "the project line an on run sweeps along: {ref: NAME} into project.alignments, or inline {pob, run, name}"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "profile": {
+          "description": "the vertical profile an on run's grade is taken from: {ref: NAME}, {curves: [...]}, or the curves as a bare list",
+          "oneOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/profile"
+                },
+                {
+                  "properties": {
+                    "curves": {
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "a symmetric parabolic vertical curve (alignment.Profile): stations ft, grades percent",
+                        "properties": {
+                          "bvc_elev": {
+                            "type": "number"
+                          },
+                          "bvc_station": {
+                            "type": "number"
+                          },
+                          "evc_elev": {
+                            "type": "number"
+                          },
+                          "evc_station": {
+                            "type": "number"
+                          },
+                          "g_in_pct": {
+                            "type": "number"
+                          },
+                          "g_out_pct": {
+                            "type": "number"
+                          },
+                          "length_ft": {
+                            "exclusiveMinimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "bvc_station",
+                          "bvc_elev",
+                          "evc_station",
+                          "evc_elev",
+                          "g_in_pct",
+                          "g_out_pct",
+                          "length_ft"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "items": {
+                "additionalProperties": false,
+                "description": "a symmetric parabolic vertical curve (alignment.Profile): stations ft, grades percent",
+                "properties": {
+                  "bvc_elev": {
+                    "type": "number"
+                  },
+                  "bvc_station": {
+                    "type": "number"
+                  },
+                  "evc_elev": {
+                    "type": "number"
+                  },
+                  "evc_station": {
+                    "type": "number"
+                  },
+                  "g_in_pct": {
+                    "type": "number"
+                  },
+                  "g_out_pct": {
+                    "type": "number"
+                  },
+                  "length_ft": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "bvc_station",
+                  "bvc_elev",
+                  "evc_station",
+                  "evc_elev",
+                  "g_in_pct",
+                  "g_out_pct",
+                  "length_ft"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "runs": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "not": {
+                  "allOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "start_end"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "end_end"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "approach_end_block"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "departure_end_block"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "not": {
+                    "allOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "start_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "start_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "approach_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "approach_end_block"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "end_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "end_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "departure_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "departure_end_block"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "straight_length_ft": {
+                      "minimum": 8
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "start_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "start_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "approach_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "approach_end_block"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "end_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "end_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "departure_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "departure_end_block"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "straight_length_ft": {
+                      "minimum": 14
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "start_end": {
+                          "const": "approach"
+                        }
+                      },
+                      "required": [
+                        "start_end"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "end_end": {
+                          "const": "approach"
+                        }
+                      },
+                      "required": [
+                        "end_end"
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "not": {
+                            "required": [
+                              "start_end"
+                            ]
+                          }
+                        },
+                        {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "properties": {
+                                  "start_end": {
+                                    "const": "none"
+                                  }
+                                },
+                                "required": [
+                                  "start_end"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "approach_end_block": {
+                                    "const": false
+                                  }
+                                },
+                                "required": [
+                                  "approach_end_block"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "required": [
+                    "profile"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "nose_profile": {
+                      "if": {
+                        "type": "object"
+                      },
+                      "then": {
+                        "required": [
+                          "approach"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "nose_profile"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "end_end": {
+                          "const": "departure"
+                        }
+                      },
+                      "required": [
+                        "end_end"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "start_end": {
+                          "const": "departure"
+                        }
+                      },
+                      "required": [
+                        "start_end"
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "not": {
+                            "required": [
+                              "end_end"
+                            ]
+                          }
+                        },
+                        {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "properties": {
+                                  "end_end": {
+                                    "const": "none"
+                                  }
+                                },
+                                "required": [
+                                  "end_end"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "departure_end_block": {
+                                    "const": false
+                                  }
+                                },
+                                "required": [
+                                  "departure_end_block"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "required": [
+                    "profile"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "nose_profile": {
+                      "if": {
+                        "type": "object"
+                      },
+                      "then": {
+                        "required": [
+                          "departure"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "nose_profile"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "on"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "path"
+                      ]
+                    }
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "handrail": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "handrail"
+                  ]
+                }
+              },
+              {
+                "else": {
+                  "properties": {
+                    "name": {
+                      "not": {
+                        "pattern": "[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]"
+                      }
+                    }
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "handrail": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "handrail"
+                  ]
+                }
+              }
+            ],
+            "dependentRequired": {
+              "nose_profile": [
+                "profile"
+              ]
+            },
+            "dependentSchemas": {
+              "profile": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "top_w_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "top_h_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "stem_w_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "barrier_h_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "sw_top_face_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "sw_thick_toe_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "sw_width_ft"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "on"
+                ]
+              },
+              {
+                "required": [
+                  "path"
+                ]
+              },
+              {
+                "required": [
+                  "straight_length_ft"
+                ]
+              }
+            ],
+            "properties": {
+              "approach_end_block": {
+                "default": true,
+                "description": "an approach block at the start",
+                "type": "boolean"
+              },
+              "barrier_h_ft": {
+                "default": 2.6666666666666665,
+                "description": "barrier height above the sidewalk face, ft (2'-8\")",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "deck_slope_pct": {
+                "default": 0.0,
+                "description": "deck cross slope, percent: 0 on a barrier slab or wall, about 2 on a deck",
+                "type": "number"
+              },
+              "departure_end_block": {
+                "default": true,
+                "description": "a departure block at the end",
+                "type": "boolean"
+              },
+              "end_end": {
+                "default": "departure",
+                "description": "the treatment at the run's end",
+                "enum": [
+                  "approach",
+                  "departure",
+                  "none"
+                ]
+              },
+              "end_posts": {
+                "default": [
+                  "start",
+                  "end"
+                ],
+                "description": "the handrail ends that get an end return and rail cap",
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "enum": [
+                      "start",
+                      "end"
+                    ]
+                  },
+                  {
+                    "items": {
+                      "enum": [
+                        "start",
+                        "end"
+                      ]
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "handrail": {
+                "default": true,
+                "description": "the tubular handrail on top (a straight run only)",
+                "type": "boolean"
+              },
+              "joints": {
+                "description": "deck/wall joint stations along the run, ft: a handrail splice sleeve at each",
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "items": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "name": {
+                "default": "732SW",
+                "description": "the run's location label (NB 732SW)",
+                "type": "string"
+              },
+              "nose_profile": {
+                "description": "the end-block nose ring, one for both kinds or {approach, departure}; it pairs with profile by index",
+                "oneOf": [
+                  {
+                    "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "approach": {
+                        "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                        "items": {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "type": "array"
+                        },
+                        "minItems": 3,
+                        "type": "array"
+                      },
+                      "departure": {
+                        "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                        "items": {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "type": "array"
+                        },
+                        "minItems": 3,
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ]
+              },
+              "on": {
+                "additionalProperties": false,
+                "description": "a run swept on params.alignment, the outboard face on the offset line",
+                "oneOf": [
+                  {
+                    "required": [
+                      "grade"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "elevation"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "elevation": {
+                    "description": "a flat run's base elevation, ft",
+                    "type": "number"
+                  },
+                  "from_station": {
+                    "description": "ft",
+                    "type": "number"
+                  },
+                  "grade": {
+                    "description": "the barrier base above the profile, ft",
+                    "type": "number"
+                  },
+                  "offset": {
+                    "description": "the outboard face's distance from the line, ft",
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "side": {
+                    "default": "Rt",
+                    "description": "Lt or Rt (L, Left, R, Right, any case)",
+                    "pattern": "^\\s*([Ll]([Tt]|[Ee][Ff][Tt])?|[Rr]([Tt]|[Ii][Gg][Hh][Tt])?)\\s*(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "to_station": {
+                    "description": "ft",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "from_station",
+                  "to_station",
+                  "offset"
+                ],
+                "type": "object"
+              },
+              "path": {
+                "contains": {
+                  "properties": {
+                    "kind": {
+                      "const": "arc"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "type": "object"
+                },
+                "description": "a local curved run, tangent-continuous segments from station 0 (curved_run.alignment_from_path)",
+                "items": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "straight"
+                        },
+                        "length": {
+                          "description": "ft",
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "delta": {
+                          "description": "the arc's central angle, deg",
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        },
+                        "kind": {
+                          "const": "arc"
+                        },
+                        "radius": {
+                          "description": "ft",
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        },
+                        "turn": {
+                          "default": "R",
+                          "description": "L or R",
+                          "pattern": "^[LlRr](?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "radius",
+                        "delta"
+                      ]
+                    }
+                  ],
+                  "required": [
+                    "kind"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "post_spacing_ft": {
+                "default": 6.166666666666667,
+                "description": "nominal handrail post spacing, ft (6'-2\")",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "profile": {
+                "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "minItems": 3,
+                "type": "array"
+              },
+              "start_end": {
+                "default": "approach",
+                "description": "the treatment at the run's start",
+                "enum": [
+                  "approach",
+                  "departure",
+                  "none"
+                ]
+              },
+              "stem_w_ft": {
+                "default": 0.8333333333333334,
+                "description": "stem width, ft (10 in): the back relief is top_w_ft less it",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "straight_length_ft": {
+                "description": "a straight run's length, ft",
+                "minimum": 2,
+                "type": "number"
+              },
+              "sw_thick_toe_ft": {
+                "default": 0.6666666666666666,
+                "description": "sidewalk thickness at the toe, ft (8 in)",
+                "minimum": 0,
+                "type": "number"
+              },
+              "sw_top_face_ft": {
+                "default": 0.7624,
+                "description": "top of sidewalk at the barrier face, ft",
+                "minimum": 0,
+                "type": "number"
+              },
+              "sw_width_ft": {
+                "default": 6.166666666666667,
+                "description": "sidewalk width, barrier face to toe, ft (6'-2\")",
+                "minimum": 0,
+                "type": "number"
+              },
+              "top_h_ft": {
+                "default": 1.1666666666666667,
+                "description": "thickened top block height, ft (14 in)",
+                "minimum": 0,
+                "type": "number"
+              },
+              "top_w_ft": {
+                "default": 1.0,
+                "description": "thickened top block width, ft",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        }
+      },
+      "required": [
+        "runs"
+      ],
+      "type": "object"
+    },
+    "params/concrete-barrier-842": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "runs": {
+                "contains": {
+                  "required": [
+                    "on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "runs"
+            ]
+          },
+          "then": {
+            "required": [
+              "alignment"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "alignment": {
+                "not": {
+                  "required": [
+                    "ref"
+                  ]
+                }
+              },
+              "runs": {
+                "contains": {
+                  "properties": {
+                    "on": {
+                      "required": [
+                        "grade"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "on"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "runs",
+              "alignment"
+            ]
+          },
+          "then": {
+            "properties": {
+              "profile": {
+                "anyOf": [
+                  {
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  {
+                    "required": [
+                      "ref"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "curves": {
+                        "minItems": 1
+                      }
+                    },
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "alignment": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/alignment"
+            },
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "ref"
+                  ]
+                },
+                {
+                  "properties": {
+                    "name": {
+                      "default": "P",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pob",
+                    "run"
+                  ]
+                }
+              ]
+            }
+          ],
+          "description": "the project line an on run sweeps along: {ref: NAME} into project.alignments, or inline {pob, run, name}"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "profile": {
+          "description": "the vertical profile an on run's grade is taken from: {ref: NAME}, {curves: [...]}, or the curves as a bare list",
+          "oneOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/profile"
+                },
+                {
+                  "properties": {
+                    "curves": {
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "a symmetric parabolic vertical curve (alignment.Profile): stations ft, grades percent",
+                        "properties": {
+                          "bvc_elev": {
+                            "type": "number"
+                          },
+                          "bvc_station": {
+                            "type": "number"
+                          },
+                          "evc_elev": {
+                            "type": "number"
+                          },
+                          "evc_station": {
+                            "type": "number"
+                          },
+                          "g_in_pct": {
+                            "type": "number"
+                          },
+                          "g_out_pct": {
+                            "type": "number"
+                          },
+                          "length_ft": {
+                            "exclusiveMinimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "bvc_station",
+                          "bvc_elev",
+                          "evc_station",
+                          "evc_elev",
+                          "g_in_pct",
+                          "g_out_pct",
+                          "length_ft"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "items": {
+                "additionalProperties": false,
+                "description": "a symmetric parabolic vertical curve (alignment.Profile): stations ft, grades percent",
+                "properties": {
+                  "bvc_elev": {
+                    "type": "number"
+                  },
+                  "bvc_station": {
+                    "type": "number"
+                  },
+                  "evc_elev": {
+                    "type": "number"
+                  },
+                  "evc_station": {
+                    "type": "number"
+                  },
+                  "g_in_pct": {
+                    "type": "number"
+                  },
+                  "g_out_pct": {
+                    "type": "number"
+                  },
+                  "length_ft": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "bvc_station",
+                  "bvc_elev",
+                  "evc_station",
+                  "evc_elev",
+                  "g_in_pct",
+                  "g_out_pct",
+                  "length_ft"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "runs": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "not": {
+                  "allOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "start_end"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "end_end"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "approach_end_block"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "departure_end_block"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "not": {
+                    "allOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "start_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "start_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "approach_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "approach_end_block"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "end_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "end_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "departure_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "departure_end_block"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "straight_length_ft": {
+                      "minimum": 11.833333333333334
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "start_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "start_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "approach_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "approach_end_block"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "end_end": {
+                                "const": "none"
+                              }
+                            },
+                            "required": [
+                              "end_end"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "departure_end_block": {
+                                "const": false
+                              }
+                            },
+                            "required": [
+                              "departure_end_block"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "straight_length_ft": {
+                      "minimum": 21.666666666666668
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "base_kind": {
+                      "const": "trench"
+                    }
+                  },
+                  "required": [
+                    "base_kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "straight_length_ft": {
+                      "minimum": 40
+                    }
+                  }
+                }
+              }
+            ],
+            "dependentRequired": {
+              "nose_profile": [
+                "profile"
+              ]
+            },
+            "dependentSchemas": {
+              "profile": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "stem_h_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "top_slope_x_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "base_w_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "back_x_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "step_x_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "step_from_top_ft"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "chamfer_in"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "on"
+                ]
+              },
+              {
+                "required": [
+                  "path"
+                ]
+              },
+              {
+                "required": [
+                  "straight_length_ft"
+                ]
+              }
+            ],
+            "properties": {
+              "approach_end_block": {
+                "default": true,
+                "description": "an approach block at the start",
+                "type": "boolean"
+              },
+              "back_x_ft": {
+                "default": 0.020833333333333332,
+                "description": "on a deck, x of the upper back face from the deck edge, ft (1/4\")",
+                "type": "number"
+              },
+              "base_kind": {
+                "default": "deck",
+                "description": "deck (842), wall (842A) or trench footing (842B)",
+                "enum": [
+                  "deck",
+                  "wall",
+                  "trench"
+                ]
+              },
+              "base_w_ft": {
+                "default": 1.75,
+                "description": "x of the base of the traffic face, ft (1'-9\")",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "chamfer_in": {
+                "default": 0.0,
+                "description": "the top corners' chamfer, in (B11-82's 1\")",
+                "minimum": 0,
+                "type": "number"
+              },
+              "departure_end_block": {
+                "default": true,
+                "description": "a departure block at the end",
+                "type": "boolean"
+              },
+              "end_end": {
+                "default": "departure",
+                "description": "the treatment at the run's end",
+                "enum": [
+                  "approach",
+                  "departure",
+                  "none"
+                ]
+              },
+              "name": {
+                "default": "842",
+                "description": "the run's location label (NB)",
+                "type": "string"
+              },
+              "nose_profile": {
+                "description": "the end-block nose ring, one for both kinds or {approach, departure}; it pairs with profile by index",
+                "oneOf": [
+                  {
+                    "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "approach": {
+                        "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                        "items": {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "type": "array"
+                        },
+                        "minItems": 3,
+                        "type": "array"
+                      },
+                      "departure": {
+                        "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                        "items": {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "type": "array"
+                        },
+                        "minItems": 3,
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ]
+              },
+              "on": {
+                "additionalProperties": false,
+                "description": "a run swept on params.alignment, the outboard face on the offset line",
+                "oneOf": [
+                  {
+                    "required": [
+                      "grade"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "elevation"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "elevation": {
+                    "description": "a flat run's base elevation, ft",
+                    "type": "number"
+                  },
+                  "from_station": {
+                    "description": "ft",
+                    "type": "number"
+                  },
+                  "grade": {
+                    "description": "the barrier base above the profile, ft",
+                    "type": "number"
+                  },
+                  "offset": {
+                    "description": "the outboard face's distance from the line, ft",
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "side": {
+                    "default": "Rt",
+                    "description": "Lt or Rt (L, Left, R, Right, any case)",
+                    "pattern": "^\\s*([Ll]([Tt]|[Ee][Ff][Tt])?|[Rr]([Tt]|[Ii][Gg][Hh][Tt])?)\\s*(?![\\s\\S])",
+                    "type": "string"
+                  },
+                  "to_station": {
+                    "description": "ft",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "from_station",
+                  "to_station",
+                  "offset"
+                ],
+                "type": "object"
+              },
+              "path": {
+                "contains": {
+                  "properties": {
+                    "kind": {
+                      "const": "arc"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ],
+                  "type": "object"
+                },
+                "description": "a local curved run, tangent-continuous segments from station 0 (curved_run.alignment_from_path)",
+                "items": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "straight"
+                        },
+                        "length": {
+                          "description": "ft",
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "length"
+                      ]
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "delta": {
+                          "description": "the arc's central angle, deg",
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        },
+                        "kind": {
+                          "const": "arc"
+                        },
+                        "radius": {
+                          "description": "ft",
+                          "exclusiveMinimum": 0,
+                          "type": "number"
+                        },
+                        "turn": {
+                          "default": "R",
+                          "description": "L or R",
+                          "pattern": "^[LlRr](?![\\s\\S])",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "radius",
+                        "delta"
+                      ]
+                    }
+                  ],
+                  "required": [
+                    "kind"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "profile": {
+                "description": "the run's own section ring, [x, z] ft in the family's frame (barrier_custom): replaces the computed section",
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "minItems": 3,
+                "type": "array"
+              },
+              "start_end": {
+                "default": "approach",
+                "description": "the treatment at the run's start",
+                "enum": [
+                  "approach",
+                  "departure",
+                  "none"
+                ]
+              },
+              "stem_h_ft": {
+                "default": 3.5,
+                "description": "stem height above the base datum, ft (3'-6\")",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "step_from_top_ft": {
+                "default": 1.1666666666666667,
+                "description": "the back-face step below the top, ft (1'-2\")",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "step_x_ft": {
+                "default": 0.3333333333333333,
+                "description": "x of the lower back face, ft (4\")",
+                "type": "number"
+              },
+              "straight_length_ft": {
+                "description": "a straight run's length, ft",
+                "minimum": 2,
+                "type": "number"
+              },
+              "top_slope_x_ft": {
+                "default": 1.1875,
+                "description": "x of the top of the traffic slope, ft (1/4\" + 1'-2\")",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        }
+      },
+      "required": [
+        "runs"
+      ],
+      "type": "object"
+    },
+    "params/culvert-headwall": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "tables_pack"
+          ]
+        },
+        {
+          "required": [
+            "tables_file"
+          ]
+        },
+        {
+          "required": [
+            "tables"
+          ]
+        }
+      ],
+      "properties": {
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "structures": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "bearing_deg": {
+                "default": 0,
+                "description": "plan rotation of the structure, deg",
+                "type": "number"
+              },
+              "cover_in": {
+                "default": 2.0,
+                "description": "reinforcement cover, in",
+                "minimum": 0,
+                "type": "number"
+              },
+              "design_h_ft": {
+                "description": "design H of the headwall panel, ft: the wall and footing are the B3 Type-1 row of the smallest tabulated H at or above it, with WallSection._lookup_key's 0.5 ft grace (B3; D84 note 5)",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "fl_elev_ft": {
+                "description": "flow line (pipe invert) elevation, ft; without it the structure stays on the local datum",
+                "type": "number"
+              },
+              "kind": {
+                "default": "headwall",
+                "description": "headwall: the inlet; endwall: the outlet, whose flow line may not sit above an inlet's",
+                "enum": [
+                  "headwall",
+                  "endwall"
+                ]
+              },
+              "length_ft": {
+                "description": "headwall panel length, ft",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "pipe": {
+                "additionalProperties": false,
+                "properties": {
+                  "center_ft": {
+                    "description": "pipe center along the panel, ft",
+                    "type": "number"
+                  },
+                  "center_z_ft": {
+                    "description": "pipe center above the top of footing, ft (default dia_ft / 2 + 0.5: the invert 6 in up)",
+                    "type": "number"
+                  },
+                  "dia_ft": {
+                    "description": "pipe diameter, ft",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "material": {
+                    "default": "rc",
+                    "description": "rc, rcp or concrete takes the D90 Note 6 distribution bars (d90.schedule.pipe_dist); metal, cmp or steel takes hook bolts, no bars; any case",
+                    "pattern": "^\\s*([Rr][Cc][Pp]?|[Cc][Oo][Nn][Cc][Rr][Ee][Tt][Ee]|[Mm][Ee][Tt][Aa][Ll]|[Cc][Mm][Pp]|[Ss][Tt][Ee][Ee][Ll])\\s*$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dia_ft",
+                  "center_ft"
+                ],
+                "type": "object"
+              },
+              "position_ft": {
+                "default": [
+                  0,
+                  0
+                ],
+                "description": "plan offset of the structure, [x, y] ft",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "skew_deg": {
+                "default": 0,
+                "description": "plan skew of the pipe through the wall, deg: widens the opening to an ellipse",
+                "exclusiveMaximum": 85,
+                "exclusiveMinimum": -85,
+                "type": "number"
+              },
+              "wingwalls": {
+                "description": "at most one per side",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "base_drop_ft": {
+                      "default": 0,
+                      "description": "total drop of the top of footing from the headwall corner to the free end, ft (ignored when flat)",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "footing": {
+                      "default": "flat",
+                      "description": "the wing's top of footing: level, one linear descent, or level runs stepped by the B3-5 rise",
+                      "enum": [
+                        "flat",
+                        "swept",
+                        "stepped"
+                      ]
+                    },
+                    "side": {
+                      "default": "left",
+                      "enum": [
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "type": {
+                      "description": "a key of the project's d90.wingwalls catalog (A, B, C); a Type C wing carries the Type 836 barrier",
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "name",
+              "design_h_ft",
+              "length_ft",
+              "pipe"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tables": {
+          "description": "inline tables, the row format below",
+          "type": "object"
+        },
+        "tables_file": {
+          "$ref": "#/$defs/tables_file"
+        },
+        "tables_pack": {
+          "$ref": "#/$defs/tables_pack"
+        }
+      },
+      "required": [
+        "structures"
+      ],
+      "type": "object"
+    },
+    "params/culvert-wingwall": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "tables": {
+          "description": "inline tables, the row format below",
+          "type": "object"
+        },
+        "tables_file": {
+          "$ref": "#/$defs/tables_file"
+        },
+        "tables_pack": {
+          "$ref": "#/$defs/tables_pack"
+        },
+        "wingwalls": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "straight"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "length_ft",
+                    "wall_h_ft",
+                    "min_h_ft",
+                    "stem_t_ft",
+                    "toe_ft",
+                    "heel_ft",
+                    "foot_t_ft"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "stepped"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "steps",
+                    "stem_t_ft",
+                    "toe_ft",
+                    "heel_ft",
+                    "foot_t_ft"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "warped"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "length_ft",
+                    "wall_h_ft",
+                    "min_h_ft",
+                    "stem_t_ft",
+                    "toe_ft",
+                    "heel_ft",
+                    "foot_t_ft",
+                    "face_slope"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "batter_toe": {
+                "default": 0.0,
+                "description": "a warped face's batter at the toe, run per unit rise (0.125 is 1.5:12)",
+                "type": "number"
+              },
+              "cover_in": {
+                "default": 2.0,
+                "description": "reinforcement cover, in (stepped, warped)",
+                "minimum": 0,
+                "type": "number"
+              },
+              "face_slope": {
+                "description": "a warped wall's element slope, run:rise (1.5:1)",
+                "pattern": "^\\s*[+-]?([0-9]+\\.?[0-9]*|\\.[0-9]+)([eE][+-]?[0-9]+)?\\s*:\\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\\.?[0-9]*|\\.[0-9]+)([eE][+-]?[0-9]+)?\\s*$",
+                "type": "string"
+              },
+              "foot_t_ft": {
+                "description": "footing thickness, ft (B3-1, F)",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "heel_ft": {
+                "description": "footing heel from the stem front, ft: footing width = toe_ft + heel_ft",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "heel_toe_ft": {
+                "description": "heel at the toe end, ft: the heel tapers in plan from heel_ft (D84: B tapers in plan); straight and warped",
+                "minimum": 0,
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "kind": {
+                "default": "straight",
+                "description": "straight: D84 A/B/C, D85 D (sloped-top stem); stepped: D85 E; warped: D86",
+                "enum": [
+                  "straight",
+                  "stepped",
+                  "warped"
+                ]
+              },
+              "length_ft": {
+                "description": "wall length from the culvert to the toe, ft (straight, warped; a warped wall's length picks its stiffening-beam column in warped.beam.by_l, rounded up). On a stepped wall it is optional and, when given, sets the run of the dowels and spacers in place of the steps' summed length",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "min_h_ft": {
+                "description": "stem height at the toe, ft",
+                "minimum": 0,
+                "type": "number"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "reinf_lb": {
+                "description": "a straight wingwall's reinforcement, lb (by reference to the adjoining box); none when absent or 0",
+                "minimum": 0,
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "stem_t_ft": {
+                "description": "stem thickness, ft (B3-1, T)",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "steps": {
+                "description": "a stepped wall's stem, culvert end first",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "h_ft": {
+                      "description": "stem height of the step, ft: the highest picks the type_e row, rounded up",
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "length_ft": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "length_ft",
+                    "h_ft"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "stiffening_beam": {
+                "additionalProperties": false,
+                "if": {
+                  "minProperties": 1,
+                  "type": "object"
+                },
+                "properties": {
+                  "d_ft": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "w_ft": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  }
+                },
+                "then": {
+                  "required": [
+                    "w_ft",
+                    "d_ft"
+                  ]
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "toe_cutoff": {
+                "additionalProperties": false,
+                "if": {
+                  "minProperties": 1,
+                  "type": "object"
+                },
+                "properties": {
+                  "d_ft": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "w_ft": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  }
+                },
+                "then": {
+                  "required": [
+                    "w_ft",
+                    "d_ft"
+                  ]
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "toe_ft": {
+                "description": "footing toe, ft (B3-1, C)",
+                "minimum": 0,
+                "type": "number"
+              },
+              "wall_h_ft": {
+                "description": "culvert wall H at the culvert, ft: the stem stands wall_h_ft + 0.5 there (the family's reading of D84). A warped wall's H picks its warped.wall row, rounded up (D85/D86: for H not shown use the next greater height)",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "wingwalls"
+      ],
+      "type": "object"
+    },
+    "params/demo-box": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "number of footings",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "depth_ft": {
+          "description": "footing depth, ft",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "size_ft": {
+          "description": "footing plan size, ft (square)",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "spacing_ft": {
+          "description": "centre-to-centre spacing along the line, ft",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "stated_cy": {
+          "description": "the plans' total concrete, CY, which the gate holds the model to (default: the model's own)",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "count",
+        "size_ft",
+        "depth_ft",
+        "spacing_ft"
+      ],
+      "type": "object"
+    },
+    "params/headwall-926": {
+      "additionalProperties": false,
+      "properties": {
+        "cut_depth_ft": {
+          "description": "cutoff wall depth below the bottom of footing, ft",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "el_invert": {
+          "description": "elevation of the pipe invert, ft",
+          "type": "number"
+        },
+        "el_top_hw": {
+          "description": "elevation of the top of the headwall, ft",
+          "type": "number"
+        },
+        "foot_len_ft": {
+          "description": "footing length from the headwall's back face toward the discharge, ft",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "foot_splay_ft": {
+          "description": "the footing's splay each side at its front, ft: front width = headwall width + 2 foot_splay_ft",
+          "type": "number"
+        },
+        "foot_t_ft": {
+          "description": "footing thickness, ft; wall_t_ft when absent",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "guardrail": {
+          "additionalProperties": false,
+          "description": "the guardrail option: posts and one rail along the top of the headwall",
+          "properties": {
+            "height_ft": {
+              "default": 3.5,
+              "description": "post height above the wall top, ft",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "post_spacing_ft": {
+              "default": 6.0,
+              "description": "post spacing, ft (two posts at least)",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "rail_od_in": {
+              "default": 2.375,
+              "description": "rail and post tube outside diameter, in",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "rail_wall_in": {
+              "default": 0.154,
+              "description": "rail and post tube wall, in",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "hw_height_ft": {
+          "description": "headwall height above the top of footing, ft; the wingwalls start at this height",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "hw_int_w_ft": {
+          "description": "the headwall's interior width, ft: its width is hw_int_w_ft + 2 wall_t_ft",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "pipe_dia_ft": {
+          "description": "the outfall pipe's diameter, ft: the opening through the headwall, and the trash rack's span",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "rack": {
+          "additionalProperties": false,
+          "description": "the trash rack option: flat bars over the pipe opening",
+          "properties": {
+            "bar_t_in": {
+              "default": 0.375,
+              "description": "flat bar thickness, in",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "bar_w_in": {
+              "default": 2.0,
+              "description": "flat bar width, in",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "bars": {
+              "default": 7,
+              "description": "number of vertical flat bars",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "length_factor": {
+              "default": 1.25,
+              "description": "bar length as a multiple of pipe_dia_ft",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "wall_t_ft": {
+          "description": "thickness of the headwall, wingwalls and cutoff wall, ft",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "wing_len_ft": {
+          "description": "wingwall length, ft: required by the build, but the wingwall's length is the footing edge's",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "pipe_dia_ft",
+        "wall_t_ft",
+        "hw_int_w_ft",
+        "hw_height_ft",
+        "foot_len_ft",
+        "foot_splay_ft",
+        "wing_len_ft",
+        "cut_depth_ft",
+        "el_top_hw",
+        "el_invert"
+      ],
+      "type": "object"
+    },
+    "params/pipe-headwall": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "tables_pack"
+          ]
+        },
+        {
+          "required": [
+            "tables_file"
+          ]
+        },
+        {
+          "required": [
+            "tables"
+          ]
+        }
+      ],
+      "properties": {
+        "headwalls": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "design_h_ft": {
+                "description": "design H, ft: the row is the smallest tabulated H that covers it",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "form": {
+                "default": "straight",
+                "enum": [
+                  "straight",
+                  "L",
+                  "l"
+                ]
+              },
+              "length_ft": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "openings": {
+                "items": {
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "shape": {
+                            "const": "circular"
+                          }
+                        },
+                        "required": [
+                          "shape"
+                        ]
+                      },
+                      "then": {
+                        "required": [
+                          "dia_ft"
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "shape": {
+                            "const": "cmp_arch"
+                          }
+                        },
+                        "required": [
+                          "shape"
+                        ]
+                      },
+                      "then": {
+                        "required": [
+                          "span_ft",
+                          "rise_ft"
+                        ]
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "center_ft": {
+                      "description": "along the wall, ft",
+                      "type": "number"
+                    },
+                    "center_z_ft": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "dia_ft": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "invert_z_ft": {
+                      "type": "number"
+                    },
+                    "rise_ft": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "shape": {
+                      "enum": [
+                        "circular",
+                        "cmp_arch"
+                      ]
+                    },
+                    "span_ft": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "shape",
+                    "center_ft"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "return_len_ft": {
+                "description": "an L headwall's return leg, ft",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "design_h_ft",
+              "length_ft"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "tables": {
+          "description": "inline tables, the row format below",
+          "type": "object"
+        },
+        "tables_file": {
+          "$ref": "#/$defs/tables_file"
+        },
+        "tables_pack": {
+          "$ref": "#/$defs/tables_pack"
+        }
+      },
+      "required": [
+        "headwalls"
+      ],
+      "type": "object"
+    },
+    "params/pipe-supports": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "key": {
+                    "const": "stiffener_half_width_in"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "key": {
+                    "const": "stiffener_x_offset_in"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "key": {
+                    "const": "saddle_wrap_deg"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "key": {
+                    "const": "collar_bolt_diameter_in"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "key": {
+                    "const": "collar_bolt_length_in"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "key": {
+                    "const": "collar_bolt_gauge_in"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "key": {
+                    "const": "anchor_bolt_projection_above_plate_in"
+                  }
+                },
+                "required": [
+                  "key"
+                ]
+              }
+            }
+          ],
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "key": {
+                      "const": "saddle_wrap_deg"
+                    }
+                  },
+                  "required": [
+                    "key"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "const": 180
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "key": {
+                      "const": "stiffener_half_width_in"
+                    }
+                  },
+                  "required": [
+                    "key"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "value": {
+                      "exclusiveMinimum": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "key": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "reason": {
+                "description": "why the value was taken: the gate refuses a bare assumption",
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "key",
+              "value",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "footing": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "description": "footings in the stated takeoff",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "cover_in": {
+              "description": "rebar clear cover, in",
+              "minimum": 0,
+              "type": "number"
+            },
+            "depth_ft": {
+              "description": "footing depth, ft (24 in at least)",
+              "minimum": 2,
+              "type": "number"
+            },
+            "length_ft": {
+              "description": "footing length along the pipe, ft (18 in at least)",
+              "minimum": 1.5,
+              "type": "number"
+            },
+            "max_wcm": {
+              "default": 0.5,
+              "description": "the mix's maximum water-cementitious ratio",
+              "exclusiveMinimum": 0,
+              "maximum": 0.5,
+              "type": "number"
+            },
+            "width_ft": {
+              "description": "footing width across the pipe, ft (18 in at least)",
+              "minimum": 1.5,
+              "type": "number"
+            }
+          },
+          "required": [
+            "count",
+            "length_ft",
+            "width_ft",
+            "depth_ft",
+            "cover_in"
+          ],
+          "type": "object"
+        },
+        "grout": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "description": "grout pads in the stated takeoff",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "thickness_in": {
+              "description": "grout pad thickness under the base plate, in",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "count",
+            "thickness_in"
+          ],
+          "type": "object"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "quantities": {
+          "description": "independently stated takeoff quantities, each checked against the model's",
+          "items": {
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "unit": {
+                  "const": "LBS"
+                }
+              },
+              "required": [
+                "unit"
+              ]
+            },
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "qty": {
+                "type": "number"
+              },
+              "unit": {
+                "description": "CY: footings; LBS: rebar (an item naming rebar, any case) or plate steel; CF: grout",
+                "enum": [
+                  "CY",
+                  "LBS",
+                  "CF"
+                ]
+              }
+            },
+            "required": [
+              "unit",
+              "qty"
+            ],
+            "then": {
+              "required": [
+                "item"
+              ]
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "rebar": {
+          "additionalProperties": false,
+          "properties": {
+            "bar_size": {
+              "description": "bar number (#5)",
+              "maximum": 11,
+              "minimum": 3,
+              "type": "integer"
+            },
+            "bars_each_way": {
+              "description": "bars in each direction of each mat",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "directions": {
+              "description": "directions per mat in the stated takeoff (2)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "lb_per_ft": {
+              "description": "bar weight, lb/ft",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "mats": {
+              "description": "mats in the stated takeoff (2)",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "spacing_in": {
+              "description": "bar spacing, in",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "bar_size",
+            "lb_per_ft",
+            "spacing_in",
+            "bars_each_way",
+            "directions",
+            "mats"
+          ],
+          "type": "object"
+        },
+        "reference": {
+          "additionalProperties": false,
+          "description": "the pipes, drawn as reference geometry (no pay item)",
+          "properties": {
+            "carrier": {
+              "additionalProperties": false,
+              "properties": {
+                "nominal_in": {
+                  "description": "recorded; the build does not read it",
+                  "type": "number"
+                },
+                "od_in": {
+                  "description": "carrier outside diameter, in: the casing centreline is the invert plus half of it",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "od_in"
+              ],
+              "type": "object"
+            },
+            "casing": {
+              "additionalProperties": false,
+              "properties": {
+                "od_in": {
+                  "description": "casing outside diameter, in: the saddle's inner radius is half of it",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "wall_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "od_in",
+                "wall_in"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "casing",
+            "carrier"
+          ],
+          "type": "object"
+        },
+        "saddle": {
+          "additionalProperties": false,
+          "properties": {
+            "anchor_bolts": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "diameter_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "length_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "leveling_nuts": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "min_embed_below_top_mat_in": {
+                  "description": "the embedment the bolt must reach below the top mat, in",
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "count",
+                "diameter_in",
+                "length_in",
+                "min_embed_below_top_mat_in"
+              ],
+              "type": "object"
+            },
+            "base_plate": {
+              "additionalProperties": false,
+              "properties": {
+                "count_per_support": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "length_in": {
+                  "description": "across the pipe, in",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "thickness_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "width_in": {
+                  "description": "along the pipe, in",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "thickness_in",
+                "length_in",
+                "width_in",
+                "count_per_support"
+              ],
+              "type": "object"
+            },
+            "bearing_plate": {
+              "additionalProperties": false,
+              "description": "the web, standing on the base plate at the centreline",
+              "properties": {
+                "count_per_support": {
+                  "const": 1
+                },
+                "height_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "length_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "thickness_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "thickness_in",
+                "height_in",
+                "length_in",
+                "count_per_support"
+              ],
+              "type": "object"
+            },
+            "cl_approx_in": {
+              "description": "the sheet's APPROX springline above the top of footing, in: the gate holds the derived springline to it",
+              "type": "number"
+            },
+            "cl_approx_tolerance_in": {
+              "description": "how far the derived springline may sit from cl_approx_in, in",
+              "minimum": 0,
+              "type": "number"
+            },
+            "collar_bolts": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "count"
+              ],
+              "type": "object"
+            },
+            "count": {
+              "description": "saddles in the stated takeoff",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "end_plate": {
+              "additionalProperties": false,
+              "properties": {
+                "count_per_support": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "thickness_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "width_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "thickness_in",
+                "width_in",
+                "count_per_support"
+              ],
+              "type": "object"
+            },
+            "holes": {
+              "additionalProperties": false,
+              "properties": {
+                "anchor_bolt_dia_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "collar_bolt_dia_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "anchor_bolt_dia_in",
+                "collar_bolt_dia_in"
+              ],
+              "type": "object"
+            },
+            "lug_plate": {
+              "additionalProperties": false,
+              "description": "the horizontal collar bolt tabs at the springline",
+              "properties": {
+                "bolt_edge_distance_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "count_per_support": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "length_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "projection_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "thickness_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "thickness_in",
+                "projection_in",
+                "length_in",
+                "bolt_edge_distance_in",
+                "count_per_support"
+              ],
+              "type": "object"
+            },
+            "saddle_plate": {
+              "additionalProperties": false,
+              "description": "a half of the collar, wrapping the casing",
+              "properties": {
+                "thickness_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "width_in": {
+                  "description": "width along the pipe, in",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "thickness_in",
+                "width_in"
+              ],
+              "type": "object"
+            },
+            "stiffener_plate": {
+              "additionalProperties": false,
+              "properties": {
+                "locations": {
+                  "description": "1: at the centreline; 2: at +/- the stiffener_x_offset_in assumption",
+                  "enum": [
+                    1,
+                    2
+                  ]
+                },
+                "pieces_per_location": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "thickness_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "thickness_in",
+                "locations",
+                "pieces_per_location"
+              ],
+              "type": "object"
+            },
+            "upper_strap": {
+              "additionalProperties": false,
+              "description": "a half of the collar, wrapping the casing",
+              "properties": {
+                "thickness_in": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "width_in": {
+                  "description": "width along the pipe, in",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "thickness_in",
+                "width_in"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "count",
+            "cl_approx_in",
+            "cl_approx_tolerance_in",
+            "saddle_plate",
+            "upper_strap",
+            "end_plate",
+            "bearing_plate",
+            "base_plate",
+            "lug_plate",
+            "collar_bolts",
+            "stiffener_plate",
+            "anchor_bolts",
+            "holes"
+          ],
+          "type": "object"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "span": {
+          "additionalProperties": false,
+          "properties": {
+            "clear_span_ft": {
+              "description": "clear span between the supports, ft: each support draws half of it of casing",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "clear_span_ft"
+          ],
+          "type": "object"
+        },
+        "supports": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "the support's name, the prefix of its elements' names (PS-1)",
+                "minLength": 1,
+                "type": "string"
+              },
+              "pipe_invert_ft": {
+                "description": "carrier pipe invert elevation, ft",
+                "type": "number"
+              },
+              "station": {
+                "description": "station along the pipe, ft: the first support's is the model's x = 0",
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "station",
+              "pipe_invert_ft"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "validation": {
+          "additionalProperties": false,
+          "properties": {
+            "arc_segments": {
+              "default": 64,
+              "description": "segments per arc (a band's wrap) and per rod circle",
+              "minimum": 19,
+              "type": "integer"
+            },
+            "facet_tolerance": {
+              "description": "recorded; the build does not read it (primitives.FACET_TOLERANCE holds the faceting)",
+              "type": "number"
+            },
+            "groundwater_elevation_ft": {
+              "description": "groundwater elevations, ft: the highest is held min_freeboard_ft below every footing",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "min_freeboard_ft": {
+              "description": "the least clearance from the highest groundwater to a footing bottom, ft",
+              "type": "number"
+            }
+          },
+          "required": [
+            "groundwater_elevation_ft",
+            "min_freeboard_ft"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "supports",
+        "span",
+        "footing",
+        "grout",
+        "rebar",
+        "saddle",
+        "reference",
+        "assumptions",
+        "validation"
+      ],
+      "type": "object"
+    },
+    "params/spillway": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "principal": {
+              "minProperties": 1,
+              "type": "object"
+            }
+          },
+          "required": [
+            "principal"
+          ]
+        },
+        {
+          "properties": {
+            "auxiliary": {
+              "minProperties": 1,
+              "type": "object"
+            }
+          },
+          "required": [
+            "auxiliary"
+          ]
+        }
+      ],
+      "properties": {
+        "auxiliary": {
+          "additionalProperties": false,
+          "description": "the auxiliary spillway: a constant section swept across clear_width_ft",
+          "if": {
+            "minProperties": 1,
+            "type": "object"
+          },
+          "properties": {
+            "chute_blocks": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "end_in": {
+                  "description": "end-piece width, in; solved to close the row when absent",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "gap_in": {
+                  "description": "clear gap between blocks, in",
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "profile_t_el": {
+                  "description": "a closed section ring, [t, elevation] ft",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "width_in": {
+                  "description": "typical block width, in",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "then": {
+                "required": [
+                  "width_in",
+                  "gap_in",
+                  "profile_t_el"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "clear_width_ft": {
+              "description": "clear width B between the end walls, ft: every section is swept across it",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "dentated_sill": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "end_in": {
+                  "description": "end-piece width, in; solved to close the row when absent",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "gap_in": {
+                  "description": "clear gap between blocks, in",
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "profile_t_el": {
+                  "description": "a closed section ring, [t, elevation] ft",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "width_in": {
+                  "description": "typical block width, in",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "then": {
+                "required": [
+                  "width_in",
+                  "gap_in",
+                  "profile_t_el"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "ogee": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "coordinates": {
+                  "description": "the crest's coordinate table, rows [t, ..., elevation] ft",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "eps_void_t_el": {
+                  "description": "the expanded-polystyrene void former's ring, [t, elevation] ft, standing on the weir base",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "toe_el": {
+                  "description": "elevation at the weir's toe, ft: the ring's first point, (0, toe_el)",
+                  "type": "number"
+                }
+              },
+              "then": {
+                "required": [
+                  "toe_el",
+                  "coordinates"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "placement": {
+              "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "y_axis": {
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "y_axis"
+                ]
+              },
+              "properties": {
+                "el0": {
+                  "description": "the elevation datum the params were written against, ft: local z = elevation - el0",
+                  "type": "number"
+                },
+                "origin": {
+                  "description": "the local origin, [E, N] in project CRS feet; [0, 0] when absent",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "not": {
+                    "maxItems": 1,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "y_axis": {
+                  "description": "local +Y as two points [[E, N], [E, N]], in place of y_dir",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "maxItems": 2,
+                  "not": {
+                    "maxItems": 1,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "y_dir": {
+                  "description": "local +Y as a direction [dE, dN]; [0, 1] when absent",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "not": {
+                    "anyOf": [
+                      {
+                        "maxItems": 1,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      {
+                        "items": {
+                          "const": 0
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    ]
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "el0"
+              ],
+              "then": {
+                "properties": {
+                  "y_dir": {
+                    "type": "null"
+                  }
+                }
+              },
+              "type": "object"
+            },
+            "retaining_wall": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "base_el": {
+                  "description": "base of wall and top of footing elevation, ft",
+                  "type": "number"
+                },
+                "cutoff_depth_ft": {
+                  "description": "bottom of the cutoff key below the top of footing, ft",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "footing_offset_ft": {
+                  "description": "the footing's toe beyond the wall's face, ft",
+                  "type": "number"
+                },
+                "footing_thickness_ft": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "footing_width_ft": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "from_t_ft": {
+                  "description": "the walls' start, local t, ft",
+                  "type": "number"
+                },
+                "to_t_ft": {
+                  "description": "the walls' end, local t, ft",
+                  "type": "number"
+                },
+                "top_profile": {
+                  "description": "top of wall, [local key, elevation] ft, piecewise linear, clamped at its ends",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "then": {
+                "required": [
+                  "from_t_ft",
+                  "to_t_ft",
+                  "base_el",
+                  "top_profile",
+                  "footing_width_ft",
+                  "footing_offset_ft",
+                  "footing_thickness_ft",
+                  "cutoff_depth_ft"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "slab": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "profile_t_el": {
+                  "description": "a closed section ring, [t, elevation] ft",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "then": {
+                "required": [
+                  "profile_t_el"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "placement",
+              "clear_width_ft"
+            ]
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "common": {
+          "additionalProperties": false,
+          "properties": {
+            "cutoff_wall_thickness_ft": {
+              "description": "cutoff wall and footing cutoff key width, ft",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "wall_batter_run_over_rise": {
+              "description": "every wall's batter on its offset face, run per unit rise (1/12 is 1:12)",
+              "type": "number"
+            },
+            "wall_freeboard_ft": {
+              "description": "recorded with the walls; the build does not read it",
+              "type": "number"
+            },
+            "wall_top_thickness_ft": {
+              "description": "every wall's thickness at its top, ft",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "wall_top_thickness_ft",
+            "wall_batter_run_over_rise",
+            "cutoff_wall_thickness_ft"
+          ],
+          "type": "object"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "principal": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "wing_wall": {
+                    "minProperties": 1,
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "wing_wall"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "chute_wall": {
+                    "minProperties": 1,
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "chute_wall"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "sloped_concrete": {
+                    "minProperties": 1,
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "sloped_concrete"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "chute_wall": {
+                    "minProperties": 1,
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "chute_wall"
+                ]
+              }
+            }
+          ],
+          "description": "the principal spillway: a symmetric flared chute",
+          "if": {
+            "minProperties": 1,
+            "type": "object"
+          },
+          "properties": {
+            "boxes": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "bot_el": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "plan": {
+                    "items": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "top_el": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "name",
+                  "plan",
+                  "bot_el",
+                  "top_el"
+                ],
+                "type": "object"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "chute_wall": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "half_lol": {
+                  "description": "the +x wall's vertical-face line of layout, [x, y] ft, mirrored for the -x wall",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "top_profile": {
+                  "description": "top of wall, [local key, elevation] ft, piecewise linear, clamped at its ends",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "then": {
+                "required": [
+                  "half_lol",
+                  "top_profile"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "placement": {
+              "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "y_axis": {
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "y_axis"
+                ]
+              },
+              "properties": {
+                "el0": {
+                  "description": "the elevation datum the params were written against, ft: local z = elevation - el0",
+                  "type": "number"
+                },
+                "origin": {
+                  "description": "the local origin, [E, N] in project CRS feet; [0, 0] when absent",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "not": {
+                    "maxItems": 1,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "y_axis": {
+                  "description": "local +Y as two points [[E, N], [E, N]], in place of y_dir",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "maxItems": 2,
+                  "not": {
+                    "maxItems": 1,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "y_dir": {
+                  "description": "local +Y as a direction [dE, dN]; [0, 1] when absent",
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "not": {
+                    "anyOf": [
+                      {
+                        "maxItems": 1,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      {
+                        "items": {
+                          "const": 0
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    ]
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "el0"
+              ],
+              "then": {
+                "properties": {
+                  "y_dir": {
+                    "type": "null"
+                  }
+                }
+              },
+              "type": "object"
+            },
+            "slab": {
+              "additionalProperties": false,
+              "properties": {
+                "cutoffs": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "depth_ft": {
+                        "description": "bottom of the cutoff below the top of slab, ft",
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      },
+                      "edge": {
+                        "enum": [
+                          "inlet",
+                          "outlet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "edge",
+                      "depth_ft"
+                    ],
+                    "type": "object"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                },
+                "half_outline": {
+                  "description": "the slab plan's +x half, [x, y] ft, first and last points on the centreline",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "thickness_ft": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "top_el": {
+                  "description": "level top of slab elevation, ft",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "top_el",
+                "thickness_ft",
+                "half_outline"
+              ],
+              "type": "object"
+            },
+            "sloped_concrete": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "ends_at_local_y_ft": {
+                  "description": "local y where the slope dies into the wall, ft",
+                  "type": "number"
+                },
+                "floor_half_width_ft": {
+                  "description": "half width of the chute floor, ft",
+                  "type": "number"
+                },
+                "slope_h_to_v": {
+                  "description": "the fill's slope, horizontal per vertical (2 is 2:1)",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              },
+              "then": {
+                "required": [
+                  "floor_half_width_ft",
+                  "slope_h_to_v",
+                  "ends_at_local_y_ft"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "wing_wall": {
+              "additionalProperties": false,
+              "if": {
+                "minProperties": 1,
+                "type": "object"
+              },
+              "properties": {
+                "lol_y_ft": {
+                  "description": "local y of the return's line of layout, ft",
+                  "type": "number"
+                },
+                "to_x_ft": {
+                  "description": "local x the return runs out to from the chute wall's LOL, ft",
+                  "type": "number"
+                },
+                "top_profile": {
+                  "description": "top of wall, [local key, elevation] ft, piecewise linear, clamped at its ends",
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "then": {
+                "required": [
+                  "lol_y_ft",
+                  "to_x_ft",
+                  "top_profile"
+                ]
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "placement",
+              "slab"
+            ]
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        }
+      },
+      "required": [
+        "common"
+      ],
+      "type": "object"
+    },
+    "params/standard-plan": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "tables_pack"
+          ]
+        },
+        {
+          "required": [
+            "tables_file"
+          ]
+        },
+        {
+          "required": [
+            "tables"
+          ]
+        }
+      ],
+      "properties": {
+        "alignment": {
+          "$ref": "#/$defs/alignment",
+          "description": "the control line the walls are laid out on (pob, run, name); stations and offsets are on it"
+        },
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        },
+        "tables": {
+          "description": "inline tables, the row format below",
+          "type": "object"
+        },
+        "tables_file": {
+          "$ref": "#/$defs/tables_file"
+        },
+        "tables_pack": {
+          "$ref": "#/$defs/tables_pack"
+        },
+        "walls": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "beg": {
+                "additionalProperties": false,
+                "properties": {
+                  "station": {
+                    "description": "station, ft",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "station"
+                ],
+                "type": "object"
+              },
+              "design_h_segments": {
+                "description": "consecutive runs of one design H from beg; their lengths must sum to the run (the gate checks)",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "H_ft": {
+                      "description": "design H, ft: picks the row of the wall type's table, the smallest tabulated H it does not exceed by more than 6 in (WallSection._lookup_key, every type, Type 6 too). The code reads it as the stem height, top of footing to top of wall; the sheets draw it to finished grade (P.13)",
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "length_ft": {
+                      "description": "segment length along the line, ft",
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "length_ft",
+                    "H_ft"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "end": {
+                "additionalProperties": false,
+                "properties": {
+                  "station": {
+                    "description": "station, ft",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "station"
+                ],
+                "type": "object"
+              },
+              "footing_bottom": {
+                "additionalProperties": false,
+                "properties": {
+                  "steps": {
+                    "description": "bottom-of-footing elevation by station: each holds from its station on; the first also before it",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "elev": {
+                          "description": "bottom-of-footing elevation, ft",
+                          "type": "number"
+                        },
+                        "station": {
+                          "description": "station, ft",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "station",
+                        "elev"
+                      ],
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "steps"
+                ],
+                "type": "object"
+              },
+              "front_side": {
+                "description": "the exposed (front) face's side of the line: Lt, L, Left, Rt, R or Right, any case; the retained side is the other",
+                "pattern": "^(\\s*[Rr]([Tt]|[Ii][Gg][Hh][Tt])?|[Ll]([Tt]|[Ee][Ff][Tt])?)\\s*(?![\\s\\S])",
+                "type": "string"
+              },
+              "grid_ft": {
+                "$ref": "#/$defs/doc",
+                "description": "documentation only: the family slices at top_of_wall.grid_ft"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "top_of_wall": {
+                "additionalProperties": false,
+                "description": "top-of-wall elevations on a station grid, interpolated between points and held flat past either end",
+                "properties": {
+                  "elevs": {
+                    "description": "top-of-wall elevations, ft",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "grid_ft": {
+                    "description": "station spacing of elevs, ft; also where the wall is sliced",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "start_station": {
+                    "description": "station of elevs[0], ft",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "start_station",
+                  "grid_ft",
+                  "elevs"
+                ],
+                "type": "object"
+              },
+              "wall_type": {
+                "description": "the B3 wall type: 1 (B3-1A), 1a (B3-3A), 5 (B3-4A), 6a or 6b (B3-7A); any case. CASE 1 ONLY: the table is type_<type>_case_1, level ground with the live load surcharge. A wall under a 2:1 or 1-1/2:1 backslope (Cases 2 and 3, B3-1B/1C, 3B, 4B/4C, 7B) must not be built from this family until roadmap P.13",
+                "oneOf": [
+                  {
+                    "enum": [
+                      1,
+                      5
+                    ],
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^\\s*(1[Aa]?|5|6[AaBb])\\s*(?![\\s\\S])",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "wall_type",
+              "front_side",
+              "beg",
+              "end",
+              "design_h_segments",
+              "top_of_wall",
+              "footing_bottom"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "alignment",
+        "walls"
+      ],
+      "type": "object"
+    },
+    "params/tubular-handrail": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "$ref": "#/$defs/doc"
+        },
+        "runs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "anchorage": {
+                "default": true,
+                "description": "posts in mortar pockets with dowels",
+                "type": "boolean"
+              },
+              "base_z_ft": {
+                "default": 0.0,
+                "description": "top of the barrier or curb the run stands on, ft",
+                "type": "number"
+              },
+              "end_posts": {
+                "default": [
+                  "start",
+                  "end"
+                ],
+                "description": "the ends that get an end return and rail cap",
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "enum": [
+                      "start",
+                      "end"
+                    ]
+                  },
+                  {
+                    "items": {
+                      "enum": [
+                        "start",
+                        "end"
+                      ]
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "joints": {
+                "description": "deck/wall joint stations along the run, ft: a splice sleeve at each",
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "items": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "type": "array",
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "name": {
+                "default": "handrail",
+                "description": "the run's location label (NB), the prefix of its elements' names",
+                "not": {
+                  "pattern": "[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]"
+                },
+                "type": "string"
+              },
+              "post_spacing_ft": {
+                "default": 6.166666666666667,
+                "description": "nominal post spacing, ft: the bays are equal, none over 9.5 ft",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "straight_length_ft": {
+                "description": "the run's straight length, ft",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "straight_length_ft"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sheets": {
+          "$ref": "#/$defs/doc"
+        }
+      },
+      "required": [
+        "runs"
+      ],
+      "type": "object"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "maxProperties": 1,
+          "required": [
+            "ref"
+          ]
+        },
+        {
+          "required": [
+            "curves"
+          ]
+        }
+      ],
+      "description": "a vertical profile: {ref: NAME} into project.alignments, or inline {curves: [...]}",
+      "properties": {
+        "curves": {
+          "type": "array"
+        },
+        "ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "spatial_part": {
+      "description": "a spatial part: its name, or {name, ...} (bimforge.author.spatial.parse_part)",
+      "oneOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "family_class": {
+              "type": "string"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "parent": {
+              "$ref": "#/$defs/spatial_part"
+            },
+            "predefined_type": {
+              "type": "string"
+            },
+            "usage_type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "tables_file": {
+      "description": "the project's own tables, relative to the spec, merged over the packaged ones",
+      "minLength": 1,
+      "type": "string"
+    },
+    "tables_pack": {
+      "description": "a packaged table, <pack>[/<edition>]/<table> (caltrans/2025/d89-pipe-headwall), or a list of them merged in order",
+      "oneOf": [
+        {
+          "pattern": "^[a-z0-9_]+/([0-9]{4}/)?[a-z0-9_-]+$",
+          "type": "string"
+        },
+        {
+          "items": {
+            "pattern": "^[a-z0-9_]+/([0-9]{4}/)?[a-z0-9_-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "$id": "https://bimforge.dev/spec.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "approach-slab"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1approach-slab"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "box-culvert"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1box-culvert"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "concrete-barrier-732sw"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1concrete-barrier-732sw"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "concrete-barrier-842"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1concrete-barrier-842"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "culvert-headwall"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1culvert-headwall"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "culvert-wingwall"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1culvert-wingwall"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "demo-box"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1demo-box"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "headwall-926"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1headwall-926"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "pipe-headwall"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1pipe-headwall"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "pipe-supports"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1pipe-supports"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "spillway"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1spillway"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "standard-plan"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1standard-plan"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "tubular-handrail"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "$ref": "#/$defs/params~1tubular-handrail"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "bodies": {
+      "items": {
+        "required": [
+          "match",
+          "body"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "conformance": {
+      "description": "read by the conformance suite only",
+      "type": "object"
+    },
+    "family": {
+      "description": "the family that builds this spec",
+      "minLength": 1,
+      "type": "string"
+    },
+    "gate": {
+      "additionalProperties": false,
+      "properties": {
+        "ignore": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "modified": {
+          "enum": [
+            "warn",
+            "error",
+            "off",
+            false,
+            null
+          ]
+        },
+        "schema": {
+          "enum": [
+            "warn",
+            "error",
+            "off",
+            false,
+            null
+          ]
+        },
+        "solid_bodies": {
+          "enum": [
+            "warn",
+            "error",
+            "off"
+          ]
+        },
+        "unread_params": {
+          "enum": [
+            "off",
+            "warn",
+            "error",
+            null
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ifc": {
+      "additionalProperties": false,
+      "properties": {
+        "sweeps": {
+          "enum": [
+            "exact",
+            "mesh"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ifc_surfaces": {
+      "type": "object"
+    },
+    "notes": {
+      "$ref": "#/$defs/doc"
+    },
+    "outputs": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "bbs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dxf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guardrail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ifc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ifc_allow_local": {
+          "type": "boolean"
+        },
+        "ifc_instancing": {
+          "type": "boolean"
+        },
+        "ifc_legacy_qto": {
+          "type": "boolean"
+        },
+        "ifc_sweeps": {
+          "enum": [
+            "exact",
+            "mesh"
+          ]
+        },
+        "masshaul": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path_checks": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qto": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "step": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "structures": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "takeoff_map": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "walls": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "params": {
+      "description": "the family's parameters",
+      "type": "object"
+    },
+    "paycodes": {
+      "description": "the paycodes file, relative to the spec",
+      "minLength": 1,
+      "type": "string"
+    },
+    "placement": {
+      "type": "object"
+    },
+    "project": {
+      "additionalProperties": false,
+      "description": "bimforge.author.project.ProjectContext.from_spec",
+      "properties": {
+        "alignments": {
+          "type": "string"
+        },
+        "allow_zero_origin": {
+          "type": "boolean"
+        },
+        "base": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 2,
+          "type": "array"
+        },
+        "crs_desc": {
+          "type": "string"
+        },
+        "epsg": {
+          "type": "integer"
+        },
+        "facility": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "description": "a facility kind, any case (bridge, road, railway, marine, facility, site)",
+              "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee])(?![\\s\\S])",
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "description": "a facility kind, any case (bridge, road, railway, marine, facility, site)",
+                  "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee])(?![\\s\\S])",
+                  "type": "string"
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "predefined_type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "type": "object"
+            }
+          ],
+          "description": "bimforge.author.spatial.Facility.from_spec"
+        },
+        "geodetic_datum": {
+          "type": "string"
+        },
+        "guid_ns": {
+          "type": "string"
+        },
+        "long_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "schema": {
+          "enum": [
+            "IFC4X3_ADD2",
+            "IFC4"
+          ]
+        },
+        "site_desc": {
+          "type": "string"
+        },
+        "site_name": {
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "us-survey-ft",
+            "ft"
+          ]
+        },
+        "vertical_datum": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "guid_ns"
+      ],
+      "type": "object"
+    },
+    "spatial_parts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "ifc_class": {
+            "type": "string"
+          },
+          "match": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "part": {
+            "$ref": "#/$defs/spatial_part"
+          }
+        },
+        "required": [
+          "match",
+          "part"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "style_pack": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "terrain": {
+      "description": "bimforge.terrain.spec",
+      "type": "object"
+    }
+  },
+  "required": [
+    "family",
+    "params",
+    "paycodes",
+    "outputs",
+    "project"
+  ],
+  "title": "bimforge build spec",
+  "type": "object"
+}

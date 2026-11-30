@@ -1,0 +1,391 @@
+# concrete-barrier-732sw: Caltrans Type 732SW concrete barrier with an
+# integral raised sidewalk, B11-58/59/59A (families/concrete_barrier_732sw.py
+# on barrier_template.build_barrier): per run a running section prism,
+# its reinforcing (barrier_732sw_rebar), an end block at each end with its
+# reinforcing and B11-59/59A transition hardware (barrier_732sw_endblock,
+# barrier_732sw_transition), and the B11-51 tubular handrail on top
+# (rail_run.build_run). A run is straight (straight_length_ft), a local
+# curved `path`, or swept `on` the project's line (params.alignment).
+#
+# Not table-driven: the section is the code's
+# (concrete_barrier_732sw.SECTION_DEFAULTS), each dimension a run may
+# Mod, or the run's own `profile` ring (barrier_custom); the B11-51
+# handrail is rail_section.CONFIG_B11_51. Nothing here is an agency's
+# value.
+#
+# The run block (geometry, ends, profile rings, the line) is
+# barrier_template's and barrier_custom's, shared with concrete-barrier-842;
+# it is written out here as well, since a schema refers to no other
+# family's definitions.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building
+# (each compares values with each other, or with another file, which a
+# schema cannot say): a path or on run too short for its end blocks (the
+# running prism under 2 ft); an on run's stations inside the alignment,
+# from_station below to_station; an on.grade on an alignment {ref} whose
+# line has no profile; a {ref} with no project.alignments to resolve it; a
+# profile or nose_profile ring that crosses itself or encloses no area, and
+# a nose ring that does not pair with the running ring by index
+# (check_pair: vertex counts, winding); the Mod dimensions drawing a ring
+# that the gate finds degenerate; a handrail joint station inside the run
+# (0 < station < the run's length); two runs of one name (their elements'
+# names collide); and the pre-emit gate's own geometry and quantity
+# checks.
+family: concrete-barrier-732sw
+params:
+  type: object
+  # build_barrier: "params.runs is required" when absent, null or empty
+  required: [runs]
+  # every object below is closed: a misspelt key would be silently lost
+  # (exception 2)
+  additionalProperties: false
+  allOf:
+    # _project_line: "an `on:` run needs params.alignment"
+    - if:
+        required: [runs]
+        properties: {runs: {contains: {type: object, required: ["on"]}}}
+      then: {required: [alignment]}
+    # _build_on_alignment_run: "on.grade needs a profile": an inline
+    # alignment carries none, so params.profile gives it (a {ref}'s line
+    # may carry its own: the build's to check)
+    - if:
+        required: [runs, alignment]
+        properties:
+          alignment: {not: {required: [ref]}}
+          runs:
+            contains:
+              type: object
+              required: ["on"]
+              properties: {"on": {type: object, required: [grade]}}
+      then:
+        required: [profile]
+        properties:
+          profile:
+            anyOf:
+              - {type: array, minItems: 1}
+              - {type: object, required: [ref]}
+              - {type: object, properties: {curves: {minItems: 1}}}
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    alignment:
+      # read only for an on run: an inline line is Alignment(pob, run,
+      # name), so the anchor form the shared definition also takes fails
+      allOf:
+        - $ref: "#/$defs/alignment"
+        - anyOf:
+            - required: [ref]
+            - required: [pob, run]
+              properties:
+                name: {type: string, default: P}
+      description: "the project line an on run sweeps along: {ref: NAME}
+        into project.alignments, or inline {pob, run, name}"
+    profile:
+      # read only for an on run with a grade, when the alignment brings no
+      # profile of its own: Profile(curves), a {curves} mapping or the bare
+      # list
+      description: "the vertical profile an on run's grade is taken from:
+        {ref: NAME}, {curves: [...]}, or the curves as a bare list"
+      oneOf:
+        - allOf:
+            - $ref: "#/$defs/profile"
+            - properties:
+                curves:
+                  type: array
+                  items: &curve
+                    type: object
+                    additionalProperties: false
+                    # Profile.elev indexes each of them (which, depends on
+                    # the station), so a curve without one fails the build
+                    required: [bvc_station, bvc_elev, evc_station, evc_elev,
+                               g_in_pct, g_out_pct, length_ft]
+                    description: "a symmetric parabolic vertical curve
+                      (alignment.Profile): stations ft, grades percent"
+                    properties:
+                      bvc_station: {type: number}
+                      bvc_elev: {type: number}
+                      evc_station: {type: number}
+                      evc_elev: {type: number}
+                      g_in_pct: {type: number}
+                      g_out_pct: {type: number}
+                      # r = (g2 - g1) / length_ft: zero divides by zero
+                      length_ft: {type: number, exclusiveMinimum: 0}
+        - {type: array, items: *curve}
+    runs:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        additionalProperties: false
+        # build_barrier: an on run, else a path run, else a straight run
+        # ("a run needs straight_length_ft, path or on"); a path with a
+        # straight_length_ft is refused ("give either ... not both"); an on
+        # run's path or straight_length_ft is never read (exception 2)
+        oneOf:
+          - required: ["on"]
+          - required: [path]
+          - required: [straight_length_ft]
+        # barrier_custom.custom_rings: "nose_profile needs a profile"
+        dependentRequired:
+          nose_profile: [profile]
+        dependentSchemas:
+          # custom_rings: "profile replaces the computed section; drop" the
+          # Mod dimensions (deck_slope_pct is where the barrier sits, not a
+          # Mod)
+          profile:
+            not:
+              anyOf:
+                - required: [top_w_ft]
+                - required: [top_h_ft]
+                - required: [stem_w_ft]
+                - required: [barrier_h_ft]
+                - required: [sw_top_face_ft]
+                - required: [sw_thick_toe_ft]
+                - required: [sw_width_ft]
+        allOf:
+          # end_kinds: start_end/end_end take precedence when either is
+          # given, and the approach_end_block/departure_end_block booleans
+          # are then never read (exception 2: one dialect per run)
+          - not:
+              allOf:
+                - anyOf: [{required: [start_end]}, {required: [end_end]}]
+                - anyOf: [{required: [approach_end_block]},
+                          {required: [departure_end_block]}]
+          # build_barrier: the running prism, the run less its end blocks
+          # (6 ft each, ENDBLOCK_LEN), must be 2 ft at least
+          - if:
+              not:
+                allOf:
+                  - &start_none
+                    anyOf:
+                      - {required: [start_end],
+                         properties: {start_end: {const: none}}}
+                      - {required: [approach_end_block],
+                         properties: {approach_end_block: {const: false}}}
+                  - &end_none
+                    anyOf:
+                      - {required: [end_end],
+                         properties: {end_end: {const: none}}}
+                      - {required: [departure_end_block],
+                         properties: {departure_end_block: {const: false}}}
+            then: {properties: {straight_length_ft: {minimum: 8}}}
+          - if: {not: {anyOf: [*start_none, *end_none]}}
+            then: {properties: {straight_length_ft: {minimum: 14}}}
+          # custom_rings: this family's nose is not a plumbed running
+          # section, so a profile run needs a nose_profile for each kind of
+          # end block it has (one ring for both, or {approach, departure})
+          - if:
+              required: [profile]
+              anyOf:
+                - {required: [start_end], properties: {start_end: {const: approach}}}
+                - {required: [end_end], properties: {end_end: {const: approach}}}
+                - allOf: [{not: {required: [start_end]}}, {not: *start_none}]
+            then:
+              required: [nose_profile]
+              properties:
+                nose_profile: {if: {type: object}, then: {required: [approach]}}
+          - if:
+              required: [profile]
+              anyOf:
+                - {required: [end_end], properties: {end_end: {const: departure}}}
+                - {required: [start_end], properties: {start_end: {const: departure}}}
+                - allOf: [{not: {required: [end_end]}}, {not: *end_none}]
+            then:
+              required: [nose_profile]
+              properties:
+                nose_profile: {if: {type: object}, then: {required: [departure]}}
+          # _extras_732: "handrail geometry on curved / on-line runs is not
+          # yet supported (issue #149); set handrail: false"
+          - if: {anyOf: [{required: ["on"]}, {required: [path]}]}
+            then:
+              required: [handrail]
+              properties: {handrail: {const: false}}
+          # rail_run.build_run: a run name containing a reserved element
+          # token, in any case (run_name.lower()), is refused while the
+          # handrail is built
+          - if: {required: [handrail], properties: {handrail: {const: false}}}
+            else:
+              properties:
+                name:
+                  not:
+                    pattern: '[Tt][Oo][Pp] [Rr][Aa][Ii][Ll]|[Ll][Oo][Ww][Ee][Rr] [Rr][Aa][Ii][Ll]|[Pp][Oo][Ss][Tt]|[Pp][Oo][Cc][Kk][Ee][Tt] [Mm][Oo][Rr][Tt][Aa][Rr]|[Dd][Oo][Ww][Ee][Ll]|[Ee][Nn][Dd] [Rr][Ee][Tt][Uu][Rr][Nn]|[Rr][Aa][Ii][Ll] [Cc][Aa][Pp]|[Ss][Pp][Ll][Ii][Cc][Ee] [Ss][Ll][Ee][Ee][Vv][Ee]'
+        properties:
+          # the prefix of every element's name; a number is refused
+          # (exception 1)
+          name: {type: string, default: 732SW,
+                 description: "the run's location label (NB 732SW)"}
+          # build_barrier refuses a run under 2 ft of running prism (8 ft
+          # with one end block, 14 ft with two: the rules above)
+          straight_length_ft: {type: number, minimum: 2,
+                               description: "a straight run's length, ft"}
+          path:
+            type: array
+            # _build_curved_run: "a straight-only run should use
+            # straight_length_ft"
+            contains: {type: object, required: [kind],
+                       properties: {kind: {const: arc}}}
+            description: "a local curved run, tangent-continuous segments
+              from station 0 (curved_run.alignment_from_path)"
+            items:
+              type: object
+              required: [kind]
+              # alignment_from_path: "path segment kind must be 'straight'
+              # or 'arc'"
+              oneOf:
+                - required: [length]
+                  additionalProperties: false
+                  properties:
+                    kind: {const: straight}
+                    # "straight segment length must be > 0"
+                    length: {type: number, exclusiveMinimum: 0,
+                             description: "ft"}
+                - required: [radius, delta]
+                  additionalProperties: false
+                  properties:
+                    kind: {const: arc}
+                    # "arc radius must be > 0", "arc delta must be > 0 deg"
+                    radius: {type: number, exclusiveMinimum: 0,
+                             description: "ft"}
+                    delta: {type: number, exclusiveMinimum: 0,
+                            description: "the arc's central angle, deg"}
+                    # str(turn).upper() in (L, R), not stripped
+                    turn: {type: string, pattern: '^[LlRr](?![\s\S])',
+                           default: R, description: "L or R"}
+          # quoted: YAML 1.1 reads a bare on as true, a key the build never
+          # reads (a spec must write "on": too; a bare one is refused here)
+          "on":
+            type: object
+            # "on: needs from_station, to_station and offset"
+            required: [from_station, to_station, offset]
+            additionalProperties: false
+            # "on: give grade (profile + dz) or elevation": one, not both
+            oneOf:
+              - required: [grade]
+              - required: [elevation]
+            description: "a run swept on params.alignment, the outboard face
+              on the offset line"
+            properties:
+              from_station: {type: number, description: "ft"}
+              to_station: {type: number, description: "ft"}
+              # "on.offset is a distance; give the side"
+              offset: {type: number, minimum: 0,
+                       description: "the outboard face's distance from the
+                         line, ft"}
+              # str(side).strip().upper() in LT, L, LEFT, RT, R, RIGHT
+              side:
+                type: string
+                default: Rt
+                pattern: '^\s*([Ll]([Tt]|[Ee][Ff][Tt])?|[Rr]([Tt]|[Ii][Gg][Hh][Tt])?)\s*(?![\s\S])'
+                description: "Lt or Rt (L, Left, R, Right, any case)"
+              grade: {type: number,
+                      description: "the barrier base above the profile,
+                        ft"}
+              elevation: {type: number,
+                          description: "a flat run's base elevation, ft"}
+          # end_kinds: the start_end/end_end dialect; compared exactly
+          start_end: {enum: [approach, departure, none], default: approach,
+                      description: "the treatment at the run's start"}
+          end_end: {enum: [approach, departure, none], default: departure,
+                    description: "the treatment at the run's end"}
+          # end_kinds: the boolean dialect, read for truth (exception 1)
+          approach_end_block: {type: boolean, default: true,
+                               description: "an approach block at the
+                                 start"}
+          departure_end_block: {type: boolean, default: true,
+                                description: "a departure block at the
+                                  end"}
+          profile: &ring
+            description: "the run's own section ring, [x, z] ft in the
+              family's frame (barrier_custom): replaces the computed
+              section"
+            type: array
+            # check_ring: "a ring needs at least 3 vertices"; "a ring is a
+            # list of [x, z] pairs"
+            minItems: 3
+            items:
+              type: array
+              minItems: 2
+              maxItems: 2
+              items: {type: number}
+          nose_profile:
+            description: "the end-block nose ring, one for both kinds or
+              {approach, departure}; it pairs with profile by index"
+            oneOf:
+              - *ring
+              - type: object
+                additionalProperties: false
+                properties:
+                  approach: *ring
+                  departure: *ring
+          # SECTION_DEFAULTS, each a Mod a run may give (M.8). The build
+          # refuses a zero top_w_ft or stem_w_ft (the ring will not
+          # triangulate). Exception 2: a negative dimension, and a barrier of
+          # no width or height, are physically impossible (the build draws
+          # them); a zero top block, sidewalk face, toe or sidewalk is a
+          # degenerate ring the build accepts, and so is accepted
+          top_w_ft: {type: number, exclusiveMinimum: 0, default: 1.0,
+                     description: "thickened top block width, ft"}
+          top_h_ft: {type: number, minimum: 0,
+                     default: 1.1666666666666667,
+                     description: "thickened top block height, ft (14 in)"}
+          stem_w_ft: {type: number, exclusiveMinimum: 0,
+                      default: 0.8333333333333334,
+                      description: "stem width, ft (10 in): the back relief
+                        is top_w_ft less it"}
+          barrier_h_ft: {type: number, exclusiveMinimum: 0,
+                         default: 2.6666666666666665,
+                         description: "barrier height above the sidewalk
+                           face, ft (2'-8\")"}
+          sw_top_face_ft: {type: number, minimum: 0,
+                           default: 0.7624,
+                           description: "top of sidewalk at the barrier
+                             face, ft"}
+          sw_thick_toe_ft: {type: number, minimum: 0,
+                            default: 0.6666666666666666,
+                            description: "sidewalk thickness at the toe, ft
+                              (8 in)"}
+          sw_width_ft: {type: number, minimum: 0,
+                        default: 6.166666666666667,
+                        description: "sidewalk width, barrier face to toe,
+                          ft (6'-2\")"}
+          deck_slope_pct: {type: number, default: 0.0,
+                           description: "deck cross slope, percent: 0 on a
+                             barrier slab or wall, about 2 on a deck"}
+          # the B11-51 handrail on top (_extras_732, rail_run.build_run),
+          # read for truth (exception 1)
+          handrail: {type: boolean, default: true,
+                     description: "the tubular handrail on top (a straight
+                       run only)"}
+          # exception 2: a zero spacing divides by zero, a negative one is
+          # physically impossible. The default is the build's 6 + 2/12
+          post_spacing_ft: {type: number, exclusiveMinimum: 0,
+                            default: 6.166666666666667,
+                            description: "nominal handrail post spacing, ft
+                              (6'-2\")"}
+          # _as_list: a bare number is one joint, null none; build_run
+          # refuses a station outside (0, length) and two alike
+          joints:
+            description: "deck/wall joint stations along the run, ft: a
+              handrail splice sleeve at each"
+            oneOf:
+              - type: "null"
+              - {type: number, exclusiveMinimum: 0}
+              - type: array
+                uniqueItems: true
+                items: {type: number, exclusiveMinimum: 0}
+          # _as_list: a bare string is one entry, null none; build_run
+          # refuses any entry but start or end, and an end given twice
+          # ("duplicate element name")
+          end_posts:
+            default: [start, end]
+            description: "the handrail ends that get an end return and
+              rail cap"
+            oneOf:
+              - type: "null"
+              - {enum: [start, end]}
+              - type: array
+                uniqueItems: true
+                items: {enum: [start, end]}
