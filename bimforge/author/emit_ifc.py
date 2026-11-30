@@ -7,8 +7,9 @@
   downstream count x L x W x H reproduces GrossVolume to the last decimal
   (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported), each in the
   class's standard set or BIMForge_BaseQuantities by
-  `bimforge.author.standard_qto` (M.17), and all of them in the old
-  Qto_BaseQuantities through the overlap release (0.1.135);
+  `bimforge.author.standard_qto` (M.17); the old generic
+  Qto_BaseQuantities, written beside them through 0.1.135, is not
+  written from 0.1.136;
 * BidSchedule classification references, one IfcClassificationReference per
   code, associating ALL that code's products (multi-code elements carry one
   association per code — IFC4X3 permits it; the reader has been multi-code
@@ -33,7 +34,7 @@ from bimforge.author.alignment import poly_area
 from bimforge.author.ifc_styles import (material_category, resolve_surface,
                                         sanitize_pack)
 from bimforge.author.paycodes import classification_source
-from bimforge.author.standard_qto import LEGACY_SET, place, write_set
+from bimforge.author.standard_qto import place, write_set
 from bimforge.author.primitives import (
     ARC_SEGMENTS, equal_area_polygon_radius, exact_of,
     taper_prism_triangles)
@@ -2045,23 +2046,20 @@ def sweep_mode(model, override: str | None = None) -> str:
 
 def emit_ifc(model, path: str, paycodes=None, *, allow_local: bool = False,
              stylepack=None, sweeps: str | None = None, source=None,
-             source_name: str | None = None, identify: bool = True,
-             legacy_qto: bool = True) -> str:
+             source_name: str | None = None, identify: bool = True) -> str:
     """Emit one structure. A thin wrapper over emit_combined_ifc so the single-
     and multi-structure paths share one writer (issue #188)."""
     return emit_combined_ifc([model], path, paycodes,
                              allow_local=allow_local, stylepack=stylepack,
                              sweeps=sweeps, source=source,
-                             source_name=source_name, identify=identify,
-                             legacy_qto=legacy_qto)
+                             source_name=source_name, identify=identify)
 
 
 def emit_combined_ifc(models, path: str, paycodes=None, *,
                       allow_local: bool = False, stylepack=None,
                       sweeps: str | None = None, source=None,
                       source_name: str | None = None,
-                      identify: bool = True,
-                      legacy_qto: bool = True) -> str:
+                      identify: bool = True) -> str:
     """Emit one or more structures into a single IFC, each structure as its own
     named IfcBuilding under one shared IfcSite (issue #188, Lever A).
 
@@ -2083,11 +2081,9 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     target, which gets its own once the sources are in.
 
     Each element's quantities are in its class's standard set and
-    BIMForge_BaseQuantities (M.17). `legacy_qto=False` leaves out the old
-    generic Qto_BaseQuantities, which this release (0.1.135) still writes
-    beside them and 0.1.136 drops: the conformance suite builds one file
-    that way (outputs.ifc_legacy_qto: false) so CI holds a file without it
-    to buildingSMART's QTY001."""
+    BIMForge_BaseQuantities (M.17). The old generic Qto_BaseQuantities,
+    written beside them through 0.1.135, is not written (0.1.136), so a
+    file holds to buildingSMART's QTY001."""
     from ifcopenshell.api import run
 
     if not models:
@@ -2265,6 +2261,10 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     dimensioned: list = []     # (product, el): a family_class or dimensions
     routed: list = []          # (product, el): Element.route or based_on
     quantified: list = []      # (product, {set: rows}): written after the sweep
+    # (product, set): an empty stand-in for the old Qto_BaseQuantities,
+    # written where 0.1.135 wrote it and removed after the GlobalId sweep,
+    # so the sweep numbers every other root as it did and none moves
+    old_qto_slots: list = []
     map_cache: dict = {}       # (instance key, style id) -> IfcRepresentationMap
     for m in models:
         _check_parts(m)
@@ -2455,10 +2455,9 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             # enforced by the classification loop below, not here.
             #
             # M.17: bimforge.author.standard_qto places each quantity in the
-            # standard set of the class written or in BIMForge_BaseQuantities.
-            # The old generic Qto_BaseQuantities is written first, where it
-            # always was, through the overlap release. A family's own
-            # standard set (Element.standard_qto, #118) is for the class the
+            # standard set of the class written or in BIMForge_BaseQuantities
+            # (the old generic Qto_BaseQuantities went in 0.1.136). A
+            # family's own standard set (Element.standard_qto, #118) is for the class the
             # model asked for only, so an element written as another (the
             # #364 cut rewrite, the IFC4 proxy fallback) gives none (bSI
             # QTY001); it is written here, where it always was. Every other
@@ -2472,17 +2471,10 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                         if el.quantities else [])
             formula = (volume_formula(el, family_sets) if el.quantities
                        else None)
-            if computed and legacy_qto:
-                # the old set is gated against itself alone, so its
-                # GrossVolume carries the formula only when the set holds
-                # every name it reads (a family's CrossSectionArea is in the
-                # standard set only)
-                own = formula if formula and formula_reads(formula) <= {
-                    qname for _ent, qname, _v in computed} else None
-                write_set(f, product, LEGACY_SET, [
-                    (ent, qname, value,
-                     own if qname == "GrossVolume" else None)
-                    for ent, qname, value in computed])
+            if computed:
+                old_qto_slots.append((product, run(
+                    "pset.add_qto", f, product=product,
+                    name="Qto_BaseQuantities")))
             placed = place(ctx.schema, ifc_class, computed, family_sets,
                            ft_to_m=ctx.ft_to_m, volume_formula=formula,
                            label=el.name)
@@ -2659,6 +2651,10 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     for i, ent in enumerate(f.by_type("IfcRoot")):
         if ent.GlobalId not in assigned:
             ent.GlobalId = ctx.guid(f"root/{i}/{ent.is_a()}")
+    # the old Qto_BaseQuantities went in 0.1.136: its stand-ins held its
+    # places in the sweep, and go now
+    for product, qto in old_qto_slots:
+        run("pset.remove_pset", f, product=product, pset=qto)
     # roots added since the sweep was first written are keyed and come
     # after it, so they renumber nothing (test_example_globalids)
     _bar_types(run, f, ctx, sized_bars)

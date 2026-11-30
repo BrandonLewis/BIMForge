@@ -25,7 +25,10 @@ written last, so the file without it is the file as it was before M.6.
 
 The digests were re-recorded for M.17 (0.1.135): every quantified element
 gains its standard set and BIMForge_BaseQuantities, written after the
-GlobalId sweep, keyed; nothing written before them changed.
+GlobalId sweep, keyed; nothing written before them changed. They were
+re-recorded again for 0.1.136, which writes no old Qto_BaseQuantities: its
+entities are gone and the STEP ids after them renumber; no GlobalId
+moved (test_example_globalids holds every other root's).
 """
 from __future__ import annotations
 
@@ -47,13 +50,13 @@ RECORDED_WITH = "0.9.0.post1"
 
 GOLDEN = {
     "ifc4_single":
-        "d64517b5ac5734b84872488b229f2c8fe6dc0292f52fd7491441eaa9a74cdec7",
+        "d3613905b49df4dc93951bf5c945c2b60ce4c873710ab02e57f695c8d06c85fe",
     "ifc4_combined":
-        "f5b33c4df2c1460c8359685f9d5b081026f63c025f28b4bbce35124c975def9d",
+        "fdcc9564cc0e791808ff33525e56d44e94bfdf5e8fd07efadfb100c7221519d9",
     "ifc4x3_no_facility":
-        "8a3b441e10be7b157b3dd553d81ab4aa3c2cd9dcab9aea6097b873f5766ef209",
+        "c6cc48d8d803d473a372f67e6c511cee2a2ebcc4343d5d5d3c9ddbff51950235",
     "ifc4_federated":
-        "24c3b6e9c4e350fe733e824180f572ae92fc7a5f87bbc6c57fa70648a8665ae7",
+        "6f0c32188fceea481da63be20f73d93d5afe19d7780fa6e20bab6ce0ed5e6a02",
 }
 
 

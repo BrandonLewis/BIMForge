@@ -99,7 +99,7 @@ def check_takeoff(model, takeoff: dict, bases: list[str] | None = None
                 ok = False
                 continue
             # the name the model states it under now: a wall's GrossArea,
-            # recorded off an overlap file, is its GrossFootPrintArea in a
+            # recorded off a 0.1.135 file, is its GrossFootPrintArea in a
             # file with the new sets alone (M.17)
             measure = resolve_measure(q, measure) or measure
             value = q.get(measure)

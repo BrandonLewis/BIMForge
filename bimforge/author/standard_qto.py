@@ -27,12 +27,14 @@ it in the standard set with the rest. One code path, `write_set`, writes
 every set, for emit_ifc and dxf2bim alike.
 
 The old generic sets (Qto_BaseQuantities; dxf2bim's
-Qto_TakeoffBaseQuantities) are written beside the new ones through the
-overlap release, 0.1.135, and dropped in 0.1.136. Where each of their
-quantities is stated now ships as bimforge/bim/contract/qto_moves.json,
-generated from this table:
+Qto_TakeoffBaseQuantities) were written beside the new ones through the
+overlap release, 0.1.135, and are not written from 0.1.136; the readers
+still read them, last, in an older file. Where each of their quantities is
+stated now ships as bimforge/bim/contract/qto_moves.json, generated from
+this table, and is printed for readers in docs/qto-moves.md:
 
-    python -m bimforge.author.standard_qto          # write it
+    python -m bimforge.author.standard_qto          # write both
+    python -m bimforge.author.standard_qto --check  # both are current
     python -m bimforge.author.standard_qto --table  # the release notes' table
 """
 from __future__ import annotations
@@ -47,7 +49,8 @@ from types import MappingProxyType
 
 #: BIMForge's own set: every quantity the class's standard set does not take
 BIMFORGE_SET = "BIMForge_BaseQuantities"
-#: the old generic sets: written through 0.1.135, dropped in 0.1.136
+#: the old generic sets: written through 0.1.135, not from 0.1.136;
+#: read (last) in an older file, and mapped by qto_moves.json
 LEGACY_SET = "Qto_BaseQuantities"
 LEGACY_TAKEOFF_SET = "Qto_TakeoffBaseQuantities"
 LEGACY_SETS = (LEGACY_SET, LEGACY_TAKEOFF_SET)
@@ -143,6 +146,8 @@ AGREE_FLOOR = 1e-12
 #: the shipped moves file; main() writes it into the source tree, for
 #: development (an installed package reads it, never writes it)
 MOVES_PATH = Path(__file__).resolve().parents[1] / "bim" / "contract" / "qto_moves.json"
+#: the moves file printed for readers, in a source checkout's docs/
+MOVES_DOC_PATH = Path(__file__).resolve().parents[2] / "docs" / "qto-moves.md"
 MOVES_FORMAT = "bimforge-qto-moves/1"
 
 
@@ -421,18 +426,82 @@ def moves_table() -> str:
     return "\n".join(lines)
 
 
+def moves_doc(data: dict | None = None) -> str:
+    """docs/qto-moves.md: the moves file (`data`, the shipped one by
+    default) as a table per class, each old name with where it is stated
+    on IFC4X3 and on IFC4. Both old sets move alike, so a row is a name."""
+    data = (data or _shipped())["moves"]
+    lines = [
+        "# Where the old quantity sets' quantities are now (M.17)",
+        "",
+        "Generated from `bimforge/bim/contract/qto_moves.json` by "
+        "`python -m bimforge.author.standard_qto`; "
+        "`python -m bimforge.author.standard_qto --check` and a test hold "
+        "it current. Do not edit by hand.",
+        "",
+        f"BIMForge's build wrote `{LEGACY_SET}`, and `dxf2bim` "
+        f"`{LEGACY_TAKEOFF_SET}`, through 0.1.135; neither is written from "
+        "0.1.136. Each element's quantities are in the standard "
+        "quantity set of the class it is written as, or in "
+        f"`{BIMFORGE_SET}`, each stated once. A row gives, for a quantity "
+        "of either old set on an element of the class, the set and name "
+        "it is stated under now. A reader that keeps records keyed by "
+        "GlobalId, set and name outside the file moves each by this table, "
+        "as `carry_forward` does, and reads an older file's old set last. "
+        "A class not in IFC4 is written there as IfcBuildingElementProxy.",
+    ]
+    for cls in WRITTEN_CLASSES:
+        x3 = data.get("IFC4X3", {}).get(cls)
+        i4 = data.get("IFC4", {}).get(cls)
+        lines += ["", f"## {cls}", "",
+                  "| Old name | IFC4X3 | IFC4 |", "|---|---|---|"]
+        for name in sorted(BIMFORGE_NAMES):
+            cells = []
+            for pairs in (x3, i4):
+                new = {(pairs or {}).get(f"{old}.{name}")
+                       for old in LEGACY_SETS} - {None}
+                if len(new) > 1:
+                    raise RuntimeError(f"{cls} {name}: the old sets move "
+                                       f"apart ({sorted(new)})")
+                cells.append(f"`{new.pop()}`" if new else
+                             "not in IFC4: see IfcBuildingElementProxy")
+            lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
+    return "\n".join(lines) + "\n"
+
+
+def _stale() -> list[str]:
+    """The generated files that are not what main() would write."""
+    stale = []
+    if MOVES_PATH.read_text("utf-8") != moves_json():
+        stale.append(str(MOVES_PATH))
+    if (not MOVES_DOC_PATH.is_file() or MOVES_DOC_PATH.read_text("utf-8")
+            .replace("\r\n", "\n") != moves_doc(moves())):
+        stale.append(str(MOVES_DOC_PATH))
+    return stale
+
+
 def main(argv=None) -> int:
-    """Write the moves file (MOVES_PATH), or print its table (--table)."""
+    """Write the moves file (MOVES_PATH) and its doc (MOVES_DOC_PATH),
+    check that both are current (--check), or print the release notes'
+    table (--table)."""
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv == ["--table"]:
         print(moves_table())
         return 0
+    if argv == ["--check"]:
+        stale = _stale()
+        for p in stale:
+            print(f"{p} is stale: run python -m bimforge.author.standard_qto",
+                  file=sys.stderr)
+        return 1 if stale else 0
     if argv:
-        print("usage: python -m bimforge.author.standard_qto [--table]",
-              file=sys.stderr)
+        print("usage: python -m bimforge.author.standard_qto "
+              "[--check | --table]", file=sys.stderr)
         return 2
     MOVES_PATH.write_text(moves_json(), encoding="utf-8", newline="\n")
     print(f"wrote {MOVES_PATH.name}")
+    MOVES_DOC_PATH.write_text(moves_doc(moves()), encoding="utf-8")
+    print(f"wrote {MOVES_DOC_PATH.name}")
     return 0
 
 

@@ -325,23 +325,29 @@ def test_a_corridor_table_output_needs_a_family_that_makes_it(tmp_path, key):
         registry.build_from_spec(spec, check_only=True)
 
 
-def test_ifc_legacy_qto_false_reaches_the_emit(tmp_path):
-    """outputs.ifc_legacy_qto: false (M.17) builds the IFC without the old
-    Qto_BaseQuantities; anything but true or false is refused."""
+def test_a_build_writes_no_old_quantity_set(tmp_path):
+    """M.17, 0.1.136: the build writes the standard sets and
+    BIMForge_BaseQuantities alone, never the old Qto_BaseQuantities."""
     ifcopenshell = pytest.importorskip("ifcopenshell")
     spec = _stage_example(tmp_path)
-    text = spec.read_text(encoding="utf-8")
-    spec.write_text(text.replace("outputs:\n",
-                                 "outputs:\n  ifc_legacy_qto: false\n", 1),
-                    encoding="utf-8")
     assert registry.build_from_spec(spec) == 0
     names = {q.Name for q in ifcopenshell.open(
         str(tmp_path / "out" / "demo-box.ifc")).by_type("IfcElementQuantity")}
     assert "Qto_BaseQuantities" not in names
     assert "BIMForge_BaseQuantities" in names
+
+
+@pytest.mark.parametrize("value", ["true", "false", "\"no\""])
+def test_outputs_ifc_legacy_qto_is_refused(tmp_path, value):
+    """The option went with the old set (0.1.136): a spec that still sets
+    it, to anything, is told to delete it."""
+    spec = _stage_example(tmp_path)
+    text = spec.read_text(encoding="utf-8")
     spec.write_text(text.replace("outputs:\n",
-                                 "outputs:\n  ifc_legacy_qto: \"no\"\n", 1),
+                                 f"outputs:\n  ifc_legacy_qto: {value}\n", 1),
                     encoding="utf-8")
-    with pytest.raises(ValueError, match="ifc_legacy_qto 'no' must be true "
-                                         "or false"):
+    with pytest.raises(ValueError, match=r"demo-box\.spec\.yaml: "
+                       r"outputs\.ifc_legacy_qto is no longer an option: "
+                       r"Qto_BaseQuantities was dropped in 0\.1\.136 .*"
+                       r"delete the key"):
         registry.load_spec(spec)

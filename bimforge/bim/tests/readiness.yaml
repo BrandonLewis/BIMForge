@@ -313,11 +313,3 @@ specs:
       dimensions: a demonstration family, not modelled to the standard
       formulas: a demonstration family, not modelled to the standard
       route: a demonstration family, not modelled to the standard
-  standard-qto-only:
-    elements: 16
-    typed: all
-    class: all
-    dimensions: all
-    formulas: all
-    route: all
-    standard_qto: all
