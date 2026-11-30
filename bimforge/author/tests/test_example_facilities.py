@@ -2,7 +2,9 @@
 
 A wall, headwall or barrier beside a road is the road's (IfcRoad, its
 ROADSIDE part); a culvert is a bridge (IfcBridge CULVERT); a barrier or
-railing mounted on a bridge deck is the bridge's surface structure. Every
+railing mounted on a bridge deck is the bridge's surface structure; an
+approach slab is the bridge's, in its abutment. A structure that serves
+neither (a spillway, pipe supports) is a plain IfcFacility. Every
 element is contained in the facility or one of its parts, and the ground,
 when there is one, in the site.
 """
@@ -21,6 +23,7 @@ yaml = pytest.importorskip("yaml")
 FACILITIES = {
     "bridge-standard": ("IfcBridge", "GIRDER",
                         {"SUPERSTRUCTURE", "SUBSTRUCTURE", "ABUTMENT", "PIER"}),
+    "caltrans-b9-approach-slab": ("IfcBridge", None, {"ABUTMENT"}),
     "caltrans-box-culvert": ("IfcBridge", "CULVERT", set()),
     "caltrans-culvert-wingwall": ("IfcBridge", "CULVERT", {"ABUTMENT"}),
     "caltrans-b3-retaining-wall": ("IfcRoad", None, {"ROADSIDE"}),
@@ -28,9 +31,12 @@ FACILITIES = {
     "caltrans-d90-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "caltrans-pipe-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "concrete-barrier-732sw": ("IfcRoad", None, {"ROADSIDE"}),
+    "sacramento-county-9-26h-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "concrete-barrier-842": ("IfcBridge", None, {"SURFACESTRUCTURE"}),
     "tubular-handrail": ("IfcBridge", None, {"SURFACESTRUCTURE"}),
     "demo-box": ("IfcFacility", None, set()),
+    "spillway": ("IfcFacility", None, set()),
+    "pipe-supports": ("IfcFacility", None, set()),
     "road-corridor": ("IfcRoad", None,
                       {"ROADSEGMENT", "CARRIAGEWAY", "SHOULDER"}),
 }
@@ -111,7 +117,8 @@ def test_the_facility_is_named_for_the_structure(built):
     assert not set(names.values()) & {
         "standard-plan", "box-culvert", "culvert-wingwall", "culvert-headwall",
         "pipe-headwall", "bridge-standard", "demo-box", "tubular-handrail",
-        "concrete-barrier-732sw", "concrete-barrier-842"}
+        "concrete-barrier-732sw", "concrete-barrier-842", "approach-slab",
+        "spillway", "pipe-supports", "headwall-926"}
 
 
 def _homes(f) -> dict:

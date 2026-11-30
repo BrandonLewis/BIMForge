@@ -1,6 +1,12 @@
-# Conformance spec (CI builds it; no example does): one Type N
-# approach slab on a tangent, its alignment at the project base.
-# Fixture values from the family's own tests; not a project or a bid.
+# Worked Caltrans B9 structure approach slab: one Type N (30 ft) slab
+# ahead of a seat abutment on a tangent, its alignment at the project base.
+# The type rows (thickness, bars, dowels) are the family's test fixture
+# values, not transcribed from the B9 sheets: replace them from the sheets
+# for a bid. Fictitious -- nothing here is a project.
+#
+# IFC4X3: the slab is the bridge's, held by its abutment part.
+# buildingSMART defines IfcSlab APPROACH_SLAB as "part of bridge abutment
+# providing transition from embankment to the bridge".
 family: approach-slab
 params:
   alignment:
@@ -31,10 +37,11 @@ params:
   slabs:
   - {name: Abut 1, slab_type: type_n_30, station: 100.0, skew_deg: 0.0, width_ft: 44.0, approach: ahead,
     abutment_type: seat, joint: false, drainage: false, soffit_elev_ft: 310.0}
-paycodes: ./approach-slab.paycodes.yaml
-outputs: {dxf: out/approach-slab.dxf, ifc: out/approach-slab.ifc, takeoff_map: out/approach-slab-takeoff-map.yaml}
+paycodes: ./caltrans-b9-approach-slab.paycodes.yaml
+outputs: {dxf: out/caltrans-b9-approach-slab.dxf, ifc: out/caltrans-b9-approach-slab.ifc,
+  takeoff_map: out/caltrans-b9-approach-slab-takeoff-map.yaml}
 project:
-  name: Approach Slab (conformance)
+  name: Caltrans B9 Approach Slab (example)
   epsg: 2226
   base: [6594000.0, 1943000.0, 300.0]
   guid_ns: 3b7a5c2e-0000-4000-8000-00000c110002
@@ -42,4 +49,4 @@ project:
   facility: {kind: bridge, name: Approach Slab}
 spatial_parts:
 - match: .
-  part: {name: Substructure, predefined_type: SUBSTRUCTURE}
+  part: {name: Abutment 1, predefined_type: ABUTMENT}

@@ -1,0 +1,76 @@
+# Worked County of Sacramento standard inlet/outfall headwall, with both of
+# its options, the trash rack and the guardrail: the 24 in pipe row of
+# County of Sacramento Standard Drawings 9-26H and 9-26G (Department of
+# Water Resources, 09/2024). Fictitious -- nothing here is a project.
+#
+# From 9-26H (pipe headwall, endwall, wingwall structure), 24 in pipe:
+#   W 4'-6" (the headwall's width: hw_int_w_ft + 2 x wall_t_ft); H min
+#   4'-10" (hw_height_ft); T 10" (wall and slab thickness: wall_t_ft and
+#   foot_t_ft); L min 2'-9", which reaches the model only as foot_len_ft - T,
+#   the wingwalls' run along the pipe axis (the footing runs T + L from the
+#   back of the headwall; with foot_splay_ft 1.0 each wingwall's face is
+#   hypot(1, 2.75), about 2.93 ft, long). wing_len_ft carries L too, but the
+#   family requires it and never reads it. The 24 in cutoff is cut_depth_ft,
+#   which the family hangs below the bottom of the slab; the sheet's 24 in may
+#   be measured from the apron's top, to verify against the sheet. The pipe's
+#   31.5 in OD is pipe_dia_ft: the family cuts its opening, and spans its
+#   rack, at this diameter.
+#   el_invert is the bottom of that opening, set 12 in above the apron (the
+#   sheet's drop at the discharge end). The sheet measures the 12 in to the
+#   pipe's invert, inside the pipe wall, and the family models no pipe wall:
+#   so the modelled opening sits about one pipe wall ((31.5 - 24) / 2 =
+#   3.75 in) higher than the sheet places the pipe.
+# From 9-26H sheet 3, the guardrail: 1-1/2 in seamless steel pipe, ASTM 53
+#   Grade B as printed (1.900 in OD; the sheet gives no wall, a Schedule 40
+#   0.145 in wall is assumed), posts at 6 ft maximum, top rail 42 in.
+# From 9-26G (trash rack), 24 in pipe: 11 bars "A" 3/8 x 2-1/2, the count
+#   including the outside frame, and the rack's H 46 in as the bars' length
+#   (length_factor = 46 / 31.5). All 11 are modelled as 46 in vertical bars
+#   spread over the 31.5 in opening, about 3.15 in apart where the sheet
+#   spaces bar "A" at 6 in. 9-26G's own table gives a 24 in pipe a 30 in
+#   OD, not 9-26H's 31.5 in; the opening follows 9-26H.
+#
+# Where the family is simpler than the drawings: the apron is flat (the
+# sheet slopes it 2%); the guardrail is posts and one rail tube where the
+# sheet has three rails (Section A-A) or two (Section B-B), with no sleeves
+# or grout; the guardrail is typed as the family's Caltrans D90 class (type
+# "Pipe guardrail (D90 headwall)", class pipe-guardrail-d90, Reference D90),
+# not a 9-26H one; the rack is its 11 flat bars alone (the frame's among
+# them), with no hinge, brackets, or the rack's W, L and S; each wingwall
+# meets the headwall at its end rather than the drawings' corner (the family's
+# docstring: about 0.24% less wingwall volume); the sheet's reinforcing (A-E
+# bars, #4 @ 12 in for H <= 7 ft) is not modelled.
+# Not on the sheets, and kept as the family's test fixture values: the
+# wingwalls' splay (foot_splay_ft; "varies per site conditions") and the
+# top-of-wall elevation (el_top_hw, a site value).
+family: headwall-926
+params:
+  pipe_dia_ft: 2.625         # 31.5 in OD
+  wall_t_ft: 0.833333        # T 10 in
+  hw_int_w_ft: 2.833334      # W 4'-6" less 2 T
+  hw_height_ft: 4.833333     # H min 4'-10"
+  foot_t_ft: 0.833333        # T 10 in
+  foot_len_ft: 3.583333      # T + L min 2'-9": the wingwalls run L along the axis
+  foot_splay_ft: 1.0         # fixture: varies per site conditions
+  wing_len_ft: 2.75          # L min 2'-9"; required, never read by the family
+  cut_depth_ft: 2.0          # 24 in cutoff, below the slab (to verify)
+  el_top_hw: 130.26          # fixture: a site value
+  el_invert: 126.426667      # opening bottom, 12 in above the apron (125.426667)
+  rack: {bars: 11, bar_w_in: 2.5, bar_t_in: 0.375, length_factor: 1.460317}
+  guardrail: {post_spacing_ft: 6.0, height_ft: 3.5, rail_od_in: 1.9, rail_wall_in: 0.145}
+paycodes: ./sacramento-county-9-26h-headwall.paycodes.yaml
+outputs:
+  dxf: out/sacramento-county-9-26h-headwall.dxf
+  ifc: out/sacramento-county-9-26h-headwall.ifc
+  takeoff_map: out/sacramento-county-9-26h-headwall-takeoff-map.yaml
+project:
+  name: "Sacramento County 9-26H Headwall (example)"
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 100.0]
+  guid_ns: 3b7a5c2e-0000-4000-8000-00000c110001
+  vertical_datum: NAVD88
+  facility: {kind: road, name: "9-26H Headwall"}
+
+# IFC4X3: the road it serves, its roadside part
+spatial_parts:
+  - {match: ".", part: {name: Roadside, predefined_type: ROADSIDE, usage_type: LATERAL}}

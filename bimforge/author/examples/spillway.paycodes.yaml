@@ -1,0 +1,36 @@
+# Spillway concrete (CY), one group per bid item: the slabs, the walls and
+# their footings, and the weir with its energy dissipators. Item numbers are
+# illustrative -- the estimator replaces them per bid. The family models no
+# reinforcing, so no item pays it here; map it bid-side if it is paid
+# separately.
+rules:
+  - match: "(?i)ogee weir|chute blocks|dentated sills"
+    group: sp_weir
+  - match: "(?i)spillway"
+    ifc_class: IfcSlab
+    group: sp_slab
+  - match: "(?i)spillway .*(wall|footing)"
+    group: sp_wall
+groups:
+  sp_slab: {measure: GrossVolume}
+  sp_wall: {measure: GrossVolume}
+  sp_weir: {measure: GrossVolume}
+codes:
+  CONC-SPILLWAY-SLAB:
+    group: sp_slab
+    measure: GrossVolume
+    unit: CY
+    item_number: "10"
+    description: "Structural concrete, spillway slab"
+  CONC-SPILLWAY-WALL:
+    group: sp_wall
+    measure: GrossVolume
+    unit: CY
+    item_number: "20"
+    description: "Structural concrete, spillway walls and footings"
+  CONC-SPILLWAY-WEIR:
+    group: sp_weir
+    measure: GrossVolume
+    unit: CY
+    item_number: "30"
+    description: "Structural concrete, ogee weir, chute blocks and dentated sill"

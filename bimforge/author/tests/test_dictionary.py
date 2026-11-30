@@ -55,14 +55,16 @@ ifcopenshell = pytest.importorskip("ifcopenshell")
 yaml = pytest.importorskip("yaml")
 
 EXAMPLES = ("concrete-barrier-842", "concrete-barrier-732sw", "bridge-standard",
-            "caltrans-b3-retaining-wall", "caltrans-b3-wall-types")
+            "caltrans-b3-retaining-wall", "caltrans-b3-wall-types",
+            "sacramento-county-9-26h-headwall")
 
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory) -> list:
     """The shipped examples, built: the 732SW run carries a B11-51 handrail,
-    the bridge is stationed on its alignment, and the B3 wall types example
-    builds one wall of every wall type."""
+    the bridge is stationed on its alignment, the B3 wall types example
+    builds one wall of every wall type, and the 9-26H headwall carries the
+    headwall-926 family's guardrail, typed as its D90 class."""
     import ifcopenshell.util.element  # noqa: F401
     from bimforge.author.families.registry import build_from_spec
     tmp = tmp_path_factory.mktemp("dictionary")
@@ -108,10 +110,11 @@ def test_every_emitted_type_is_a_dictionary_class(dictionary, built):
                 pset = ue.get_pset(el, cp["PropertySet"]) or {}
                 if cp["Code"] in pset and "PredefinedValue" in cp:
                     assert pset[cp["Code"]] == cp["PredefinedValue"]
-    # every class but the optional D90 guardrail and the corridor's (typed
-    # by the spec's course names) is exercised by the examples
+    # every class but the corridor's (typed by the spec's course names) is
+    # exercised by the examples; the D90 guardrail class by the 9-26H
+    # headwall, whose family types its guardrail so (P.15)
     assert seen == {c["Code"] for c in dictionary["Classes"]
-                    if not c["Code"].startswith(CORRIDOR)} - {"pipe-guardrail-d90"}
+                    if not c["Code"].startswith(CORRIDOR)}
 
 
 def test_every_standard_plan_reference_is_declared(dictionary, built):

@@ -1,0 +1,26 @@
+# Conformance spec (CI builds it; no example does): the demo-box example
+# with one facility part, so a built file writes an IfcFacilityPartCommon
+# (the spillway and pipe-supports examples, plain IfcFacilities, no longer
+# do). Its paycodes are the example's: the suite stages the examples and
+# the conformance specs in one directory.
+family: demo-box
+params:
+  count: 2
+  size_ft: 4.0
+  depth_ft: 2.0
+  spacing_ft: 20.0
+  stated_cy: 2.3704
+paycodes: ./demo-box.paycodes.yaml
+outputs:
+  dxf: out/demo-box-facility-part.dxf
+  ifc: out/demo-box-facility-part.ifc
+  takeoff_map: out/demo-box-facility-part-takeoff-map.yaml
+project:
+  name: "Demo Box Structure (facility part)"
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 200.0]
+  guid_ns: "3b7a5c2e-0000-4000-8000-00000c110008"
+  facility: {kind: facility, name: "Demo Box Structure"}
+spatial_parts:
+- match: .
+  part: {name: Demo Footings, usage_type: REGION}

@@ -1,6 +1,12 @@
-# Conformance spec (CI builds it; no example does): a principal and
-# an auxiliary spillway, placed by survey origins near the base.
-# Fixture values from the family's own tests; not a project or a bid.
+# Worked spillway run: a principal spillway (a chute slab with cutoffs,
+# battered chute walls, outlet wing walls and sloped side concrete) and an
+# auxiliary spillway (an ogee weir over a chute slab, chute blocks, a
+# dentated sill and two retaining walls), each placed by its survey origin
+# near the base. The values are the family's test fixture values; not a
+# project or a bid.
+#
+# IFC4X3: a spillway serves neither a road nor a bridge, so it is a plain
+# IfcFacility holding its elements, with no part.
 family: spillway
 params:
   common: {wall_top_thickness_ft: 1.0, wall_batter_run_over_rise: 0.08333333333333333, wall_freeboard_ft: 3.5,
@@ -133,12 +139,9 @@ params:
 paycodes: ./spillway.paycodes.yaml
 outputs: {dxf: out/spillway.dxf, ifc: out/spillway.ifc, takeoff_map: out/spillway-takeoff-map.yaml}
 project:
-  name: Spillway (conformance)
+  name: Spillway (example)
   epsg: 2227
   base: [6592000.0, 1943000.0]
   guid_ns: 3b7a5c2e-0000-4000-8000-00000c110004
   vertical_datum: NAVD88
   facility: {kind: facility, name: Spillway}
-spatial_parts:
-- match: .
-  part: {name: Spillway, usage_type: REGION}

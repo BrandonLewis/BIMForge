@@ -211,29 +211,41 @@ is the brief for building one.
 
 ## Family readiness
 
-What each shipped family's output carries, measured on 2026-11-25 by building
-its shipped example at 0.1.132 and reading the file (elements other than
-reinforcing bars). It replaces the "done for the B3 wall, the other families
-next" tails of X.6, M.1, M.2, M.3, M.8, M.9 and M.17: this grid is the list of
-what those rows still owe. A family is ready when its row is full, and a test
-holds every family to its row (W.17).
+What each shipped family's output carries, element by element (other than
+reinforcement, the terrain and openings). The grid is
+`bimforge/bim/tests/readiness.yaml` rendered: `test_readiness.py` builds
+every example and conformance spec and holds it to its row both ways (W.17).
+A column lost fails, and a column gained fails until its row is raised, and
+the grid below must equal the file rendered, so it says what the output
+carries. It replaces the "done for the B3 wall, the other families next"
+tails of X.6, M.1, M.2, M.3, M.8, M.9 and M.17: this grid is the list of
+what those rows still owe. A family is ready when its row is full.
 
 | Family | Typed (X.6) | Class reference (M.1) | Dimensions (M.2) | Formulas (M.3) | Route (M.8) | Standard quantity set (M.17) |
 |---|---|---|---|---|---|---|
-| B3 retaining wall | all | all | all | all | all | none |
-| Road corridor | 65 of 83 | 82 of 83 | 82 of 83 | 82 of 83 | none | 82 of 83 |
-| B11-51 tubular handrail | all | all | none | none | none | none |
-| Type 732SW barrier | 52 of 58 | 52 of 58 | none | none | 4 of 58 | none |
-| Type 842 barrier | 4 of 10 | 4 of 10 | none | none | 4 of 10 | none |
-| Bridge (standard) | none | none | none | none | none | none |
+| B3 retaining wall | all | all | all | all | all | all |
+| Road corridor | 96 of 114 | all | all | all | none | all |
+| B11-51 tubular handrail | all | all | none | none | none | 27 of 47 |
+| Type 732SW barrier | 50 of 56 | 50 of 56 | none | none | 3 of 56 | 33 of 56 |
+| Type 842 barrier | 3 of 9 | 3 of 9 | none | none | 3 of 9 | 6 of 9 |
+| Bridge (standard) | none | none | none | none | none | all |
 | Box culvert (D80) | none | none | none | none | none | none |
-| Culvert wingwall (D84) | none | none | none | none | none | none |
-| Pipe headwall (D89) | none | none | none | none | none | none |
-| Culvert headwall (D90) | none | none | none | none | none | none |
+| Culvert wingwall (D84) | none | none | none | none | none | all |
+| Pipe headwall (D89) | none | none | none | none | none | all |
+| Culvert headwall (D90) | none | none | none | none | none | all |
+| Approach slab (B9) | none | none | none | none | none | all |
+| Spillway | none | none | none | none | none | all |
+| Headwall (Sac. County 9-26H) | 1 of 7 | 1 of 7 | none | none | none | 6 of 7 |
+| Pipe supports | none | none | none | none | none | 18 of 24 |
 
-Not measured, having no shipped example to build: approach slab, spillway,
-headwall 926, pipe supports. No family is ready. The two furthest along each
-lack one column: the wall its standard quantity set, the corridor its route.
+The B3 retaining wall's row is full: it is the first family ready. The road
+corridor lacks its route (M.8) and its earthworks' types (X.6). The handrail
+and the two barriers are typed (the barriers in part) but have no dimensions
+or formulas, a route on few elements or none, and part of the standard
+quantity set. The rest carry the standard quantity set, whole or in part,
+and little else (the D80 box culvert not even that): they lack their types
+first (X.6), and the class reference, dimensions and formulas that ride on
+them.
 
 ## Whole-job families
 
@@ -270,7 +282,7 @@ Kernel and commands, for what the job scripts did that is not a family:
 | W.14 | A published schema for the spec. The format is defined today only by what `load_spec` and each family accept in code, so a spec is found wrong by building it. A JSON Schema for the spec and for each family's parameters, generated from the families and shipped in the wheel, lets a spec be validated before any build, tells an agent what a family takes without reading its source, and is checked in CI against the shipped examples. | Stage 3 |
 | W.15 | Custom code, bounded. A bespoke `bimforge.author` model is the escape for what no family builds, and stays one. It declares what it is based on (M.8), exposes the values it was written around as parameters with their citations (W.13), and is built by the same command through the same gates, so it counts in the yield as custom and not as nothing. A job script that reads no spec is not a model the factory accepts. | Stage 3 |
 | W.16 | Yield, reported. For a model: bid items and elements by route (family, modified, placed, custom, no geometry, not modelled), from the route each element records. Written beside the takeoff and stored by the corpus with the item coverage. It is the number under "Destination", reported after every family that lands. | Stage 4, with W.1 |
-| W.17 | A readiness test. One test builds every shipped family's example and holds it to its row of the grid under "Family readiness": a column a family has reached cannot be lost, and a new family ships with a full row or says which column it lacks and why. Families with no shipped example get one. | Stage 2 |
+| W.17 | A readiness test. One test builds every shipped family's example and holds it to its row of the grid under "Family readiness": a column a family has reached cannot be lost, and a new family ships with a full row or says which column it lacks and why. Families with no shipped example get one. | Done in this PR: `test_readiness.py` holds every example and conformance spec to its row of `bimforge/bim/tests/readiness.yaml` both ways (`bimforge.bim.readiness` measures), and the grid above is the file rendered; the approach slab, spillway, headwall and pipe supports ship as examples (`caltrans-b9-approach-slab`, `spillway`, `sacramento-county-9-26h-headwall` from the County of Sacramento's 9-26H and 9-26G, `pipe-supports`); the `demo-box-facility-part` conformance spec writes a facility part. Bringing the 9-26H family current with the drawings is P.15 (#154) |
 
 Not families, and where they go: existing utilities drawn for a clearance check
 are the overlap gate (G.2); traffic control layouts and staged overlays wrote

@@ -15,8 +15,6 @@ accepted:
       finding is that set; it and this entry go in 0.1.136. The
       standard-qto-only output, built without it, is held to no QTY001.
     outputs:
-      - approach-slab
-      - approach-slab-ifc4
       - b3-terrain
       - b3-terrain-ifc4
       - barrier-842-mod
@@ -35,6 +33,8 @@ accepted:
       - caltrans-b3-retaining-wall-ifc4
       - caltrans-b3-wall-types
       - caltrans-b3-wall-types-ifc4
+      - caltrans-b9-approach-slab
+      - caltrans-b9-approach-slab-ifc4
       - caltrans-box-culvert
       - caltrans-box-culvert-ifc4
       - caltrans-culvert-wingwall
@@ -48,17 +48,19 @@ accepted:
       - concrete-barrier-842
       - concrete-barrier-842-ifc4
       - demo-box
+      - demo-box-facility-part
+      - demo-box-facility-part-ifc4
       - demo-box-ifc4
       - dxf2bim-sample
       - dxf2bim-sample-ifc4
       - federated-headwalls
       - federated-headwalls-ifc4
-      - headwall-926-rack-guardrail
-      - headwall-926-rack-guardrail-ifc4
       - pipe-supports
       - pipe-supports-ifc4
       - road-corridor
       - road-corridor-ifc4
+      - sacramento-county-9-26h-headwall
+      - sacramento-county-9-26h-headwall-ifc4
       - spillway
       - spillway-ifc4
       - tubular-handrail
@@ -72,8 +74,6 @@ accepted:
       reciprocal, against its own description ("the scale from the source to
       the target units"). Ours stays; the rule's is the bug.
     outputs:
-      - approach-slab
-      - approach-slab-ifc4
       - b3-terrain
       - b3-terrain-ifc4
       - barrier-842-mod
@@ -92,6 +92,8 @@ accepted:
       - caltrans-b3-retaining-wall-ifc4
       - caltrans-b3-wall-types
       - caltrans-b3-wall-types-ifc4
+      - caltrans-b9-approach-slab
+      - caltrans-b9-approach-slab-ifc4
       - caltrans-box-culvert
       - caltrans-box-culvert-ifc4
       - caltrans-culvert-wingwall
@@ -105,15 +107,17 @@ accepted:
       - concrete-barrier-842
       - concrete-barrier-842-ifc4
       - demo-box
+      - demo-box-facility-part
+      - demo-box-facility-part-ifc4
       - demo-box-ifc4
       - federated-headwalls
       - federated-headwalls-ifc4
-      - headwall-926-rack-guardrail
-      - headwall-926-rack-guardrail-ifc4
       - pipe-supports
       - pipe-supports-ifc4
       - road-corridor
       - road-corridor-ifc4
+      - sacramento-county-9-26h-headwall
+      - sacramento-county-9-26h-headwall-ifc4
       - spillway
       - spillway-ifc4
       - standard-qto-only
