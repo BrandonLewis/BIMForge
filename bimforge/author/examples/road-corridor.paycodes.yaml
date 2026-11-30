@@ -5,8 +5,8 @@
 #   PAVE-AB, PATH-AB    260203 CLASS 2 AGGREGATE BASE (CY) (CY, 26-1.04)
 #   EARTH-CUT           190101 ROADWAY EXCAVATION (CY, 19-2.04)
 #   EARTH-FILL          198010 IMPORTED BORROW (CY) (CY, 19-3.04)
+#   RAIL-MGS            832006 MIDWEST GUARDRAIL SYSTEM (STEEL POST) (LF, 83-1.04)
 #   RAIL-PATH           833094 TUBULAR BICYCLE RAILING (LF, 83-1.04)
-# RAIL-MGS carries no item number here.
 # HMA is paid by the ton: its groups carry a density, so the course's modelled
 # volume becomes a weight (paycodes.apply) and the TON unit divides it by 2000.
 rules:
@@ -67,6 +67,7 @@ codes:
     group: rc_mgs
     measure: Length
     unit: LF
+    item_number: "832006"
     description: "Midwest guardrail system (steel post)"
   PATH-HMA:
     group: rc_path_hma
