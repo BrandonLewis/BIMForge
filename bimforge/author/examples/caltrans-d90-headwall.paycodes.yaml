@@ -1,4 +1,11 @@
 # Caltrans D90 culvert headwall: structural concrete (CY) + reinforcing (LB).
+# The item numbers are 2025 Caltrans item codes (bimforge/caltrans/dictionary/
+# caltrans-items-2025.bsdd.json):
+#   STRUCT-CONC-HW  510092 STRUCTURAL CONCRETE, HEADWALL (CY, 51-1.04)
+#   BAR-STEEL-HW    no item number: the bars are paid in the headwall concrete
+#                   item, per common Caltrans practice; a project's bid item
+#                   list governs. The code stays as a tracking quantity (LB),
+#                   the way the barrier and handrail examples keep theirs.
 # Rules are ordered, first-match per element (paycodes.group_of). The steel
 # rule MUST come first: a reinforcing element is named
 # "<name> headwall reinforcing <mark> #<size>", which also contains "headwall",
@@ -16,12 +23,11 @@ codes:
     group: hw_concrete
     measure: GrossVolume
     unit: CY
-    item_number: "510060"
-    description: "Structural concrete, culvert headwall"
+    item_number: "510092"
+    description: "Structural concrete, headwall (D90 culvert headwall)"
   BAR-STEEL-HW:
     group: hw_steel
     measure: Weight
     unit: LB
-    item_number: "520102"
-    description: "Bar reinforcing steel (culvert headwall)"
+    description: "Bar reinforcing steel (culvert headwall) -- paid in 510092"
     elements_carry_weight: true
