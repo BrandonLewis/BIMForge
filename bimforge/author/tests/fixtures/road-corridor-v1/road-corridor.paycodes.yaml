@@ -1,4 +1,6 @@
-# Road corridor: pavement courses and earthwork (CY).
+# Road corridor: pavement (TON, CY) and earthwork (CY).
+# HMA is 390132 HOT MIX ASPHALT (TYPE A), paid by the TON (2025 Caltrans
+# items): the group's density turns the course volume into a weight.
 rules:
   - match: "(?i)^HMA "
     group: rc_hma
@@ -9,17 +11,20 @@ rules:
   - match: "(?i)^Fill "
     group: rc_fill
 groups:
-  rc_hma: {measure: GrossVolume}
+  rc_hma: {measure: GrossVolume, density_pcf: 146.64}
+  # density from the HMA mix design's bulk specific gravity, Gmb (AASHTO
+  # T 166): density_pcf = Gmb x 62.4; 2.35 is a placeholder (typical
+  # 2.20-2.50, i.e. ~1.85-2.11 ton/CY) - use the project's mix design
   rc_ab: {measure: GrossVolume}
   rc_cut: {measure: GrossVolume}
   rc_fill: {measure: GrossVolume}
 codes:
   PAVE-HMA:
     group: rc_hma
-    measure: GrossVolume
-    unit: CY
+    measure: GrossWeight
+    unit: TON
     item_number: "390132"
-    description: "Hot mix asphalt"
+    description: "Hot mix asphalt (Type A)"
   PAVE-AB:
     group: rc_ab
     measure: GrossVolume

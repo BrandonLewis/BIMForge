@@ -3,6 +3,11 @@
 # Example paycodes for Concrete Barrier Type 842 (R31).
 # Ordered first-match on element name; transition rules FIRST so HSS/
 # bolt parts never fall into the barrier/rebar groups (name-coupling guard).
+# The item number is a 2025 Caltrans item code: CONC-BARRIER-842 is 839746
+# CONCRETE BARRIER (TYPE 842) (LF). The other codes are tracking quantities
+# with no item number; the transition HS bolts are paid in the rail item (the
+# barrier's LF item), per common Caltrans practice; a project's bid item list
+# governs.
 rules:
   - match: "(?i)842 transition HS bolts"
     group: b_bolts
@@ -22,7 +27,7 @@ codes:
     group: b_conc
     measure: Length
     unit: LF
-    item_number: "832005"
+    item_number: "839746"
     description: "Concrete barrier Type 842 (B11-81)"
   B842-CONC:
     group: b_conc
@@ -45,5 +50,4 @@ codes:
     group: b_bolts
     measure: Count
     unit: EA
-    item_number: "833602"
-    description: "Type 842 transition galvanized HS bolts"
+    description: "Type 842 transition galvanized HS bolts -- paid in the rail item"

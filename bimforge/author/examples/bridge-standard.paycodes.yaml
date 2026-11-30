@@ -1,11 +1,29 @@
-# CIP box-girder bridge: superstructure and substructure concrete (CY).
+# CIP box-girder bridge: superstructure, footing and substructure concrete (CY).
+# The item numbers are 2025 Caltrans item codes (bimforge/caltrans/dictionary/
+# caltrans-items-2025.bsdd.json):
+#   STRUCT-CONC-BR-DECK  510053 STRUCTURAL CONCRETE, BRIDGE (CY, 51-1.04)
+#   STRUCT-CONC-BR-FTG   510051 STRUCTURAL CONCRETE, BRIDGE FOOTING (CY, 51-1.04)
+#   STRUCT-CONC-BR-SUB   510053 STRUCTURAL CONCRETE, BRIDGE (CY, 51-1.04)
+# Footings are split out under their own item and the rest of the substructure
+# is paid as bridge concrete with the deck, per common Caltrans practice; a
+# project's bid item list governs. The bridge-standard family models no
+# footing (seat abutments and a column bent, columns to base_el), so this
+# example's takeoff has no 510051 line: the footing rules are there for a
+# substructure that has footings, an element named "... footing" or an
+# IfcFooting.
 rules:
   - match: "(?i)superstructure"
     group: br_super
+  - match: "(?i)footing"                # before the substructure rule: an
+    group: br_footing                   # "A1 abutment footing" is a footing
+  - match: "."
+    ifc_class: IfcFooting
+    group: br_footing
   - match: "(?i)(column|bent cap|abutment|diaphragm)"
     group: br_sub
 groups:
   br_super: {measure: GrossVolume}
+  br_footing: {measure: GrossVolume}
   br_sub: {measure: GrossVolume}
 codes:
   STRUCT-CONC-BR-DECK:
@@ -14,9 +32,15 @@ codes:
     unit: CY
     item_number: "510053"
     description: "Structural concrete, bridge"
+  STRUCT-CONC-BR-FTG:
+    group: br_footing
+    measure: GrossVolume
+    unit: CY
+    item_number: "510051"
+    description: "Structural concrete, bridge footing"
   STRUCT-CONC-BR-SUB:
     group: br_sub
     measure: GrossVolume
     unit: CY
-    item_number: "510060"
-    description: "Structural concrete, bridge footing and substructure"
+    item_number: "510053"
+    description: "Structural concrete, bridge (substructure)"
