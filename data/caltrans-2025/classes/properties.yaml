@@ -6,6 +6,10 @@ AbutmentType:
   name: Abutment type
   datatype: String
   definition: Abutment the slab ties to, which selects the abutment tie detail.
+AnchorArrangement:
+  name: Anchor arrangement
+  datatype: String
+  definition: Single or double anchor rods.
 AnchorBars:
   name: Anchor bars
   datatype: String
@@ -27,10 +31,18 @@ AnchorSpacing:
   definition: >-
     Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the "Min L" tables
     on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not tabulated.
+ApproachSpeed:
+  name: Approach speed
+  datatype: String
+  definition: Approach speed the array is selected for.
 ArchSize:
   name: Arch size
   datatype: String
   definition: Pipe-arch size, span x rise, as the sheet prints it.
+ArrowType:
+  name: Arrow type
+  datatype: String
+  definition: Arrow type as the sheet labels it; "use mirror image" for (R).
 BarrierDepth:
   name: Barrier depth
   datatype: String
@@ -39,7 +51,7 @@ BarrierDepth:
 BarrierHeight:
   name: Barrier height
   datatype: String
-  units: [ft]
+  units: [in, ft]
   definition: Height of the barrier above the deck or finished grade.
 BarsA:
   name: Bars a
@@ -139,11 +151,24 @@ BearingStrength:
   datatype: Real
   units: [ksf]
   definition: 'Str (q''o, B''): net bearing stress and effective footing width, strength limit.'
+BeddingMaterial:
+  name: Bedding material
+  datatype: String
+  definition: Bedding alternative.
 BleederSpacing:
   name: Bleeder spacing
   datatype: Real
   units: [ft]
   definition: '"PIPE 2 Std DRAIN @ 20''-0" Max CENTERS ON LOW SIDE OF DECK".'
+BlockOutSize:
+  name: Block out size
+  datatype: String
+  units: [in]
+  definition: Size of the block-out around each post.
+BlockSize:
+  name: Block size
+  datatype: String
+  definition: Block size as printed; the 6" x 12" block with 6" Type A dike.
 BottomSlabThickness:
   name: Bottom slab thickness
   datatype: Real
@@ -160,6 +185,10 @@ BoxHeight:
   datatype: Real
   units: [ft]
   definition: Clear height "H" of the box, the table column.
+BridgeSiteCondition:
+  name: Bridge site condition
+  datatype: String
+  definition: The case of the sheet.
 BridgeType:
   name: Bridge type
   datatype: String
@@ -206,30 +235,87 @@ ConduitDiameter:
   definition: >-
     Nominal conduit size; the sheet covers conduit less than 4" (2" Max in railing and overhang, 3" Max
     in box girder).
+ConnectionPlateConfiguration:
+  name: Connection plate configuration
+  datatype: String
+  definition: Connection plate configuration at the panel ends.
 ConnectionType:
   name: Connection type
   datatype: String
   definition: >-
     Alternative connection for pipe to metal flared end section: circular 12"-24" Type I or III, 30"-84"
     Type II or III; pipe-arches 21"x15" thru 57"x38" Type II or III, 64"x43" thru 83"x57" Type III.
+CrosswalkPattern:
+  name: Crosswalk pattern
+  datatype: String
+  definition: Crosswalk pattern as the sheet titles it.
+CrosswalkWidth:
+  name: Crosswalk width
+  datatype: String
+  units: [ft]
+  definition: Width of the crosswalk between its outside lines.
+CulvertShape:
+  name: Culvert shape
+  datatype: String
+  definition: Reinforced concrete box or arch culvert.
 CulvertSpan:
   name: Culvert span
   datatype: Real
   units: [in]
   definition: Diameter or span of the culvert the wall is built around.
+CurbDesignation:
+  name: Curb designation
+  datatype: String
+  definition: Curb type and face height as Table A keys it.
+CurbDimensionH1:
+  name: Curb dimension h1
+  datatype: Real
+  units: [in]
+  definition: '"H1" of Table A (1''-2", 1''-4").'
+CurbDimensionH2:
+  name: Curb dimension h2
+  datatype: Real
+  units: [in]
+  definition: '"H2" of Table A.'
+CurbDimensionW1:
+  name: Curb dimension w1
+  datatype: String
+  units: [in]
+  definition: '"W1" of Table A.'
+CurbDimensionW2:
+  name: Curb dimension w2
+  datatype: String
+  units: [in]
+  definition: '"W2" of Table A.'
 CurbOpeningLength:
   name: Curb opening length
   datatype: Real
   units: [ft]
   definition: Length of the inlet's curb opening, as the tables key it.
+CurbRampCase:
+  name: Curb ramp case
+  datatype: String
+  definition: The curb ramp case of the sheet.
 CurbTypeInQuantities:
   name: Curb type in quantities
   datatype: String
   definition: 'Table D: the curb type included in the tabulated quantities.'
+CutSlope:
+  name: Cut slope
+  datatype: String
+  units: [ratio]
+  definition: Cut slope the anchor is buried in.
 DeckConcretePlaced:
   name: Deck concrete placed
   datatype: String
   definition: Season the deck concrete is placed, which selects the "a" column.
+DelineatorType:
+  name: Delineator type
+  datatype: String
+  definition: >-
+    Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white
+    front, white back (3" x 3" Min, Note 1); F white front, no back; G yellow front, no back; J red front,
+    no back.
 DesignCapacity:
   name: Design capacity
   datatype: String
@@ -254,11 +340,20 @@ DesignWidth:
   datatype: Real
   units: [ft]
   definition: '"DESIGN WIDTH W", shown on the plans.'
+DetectableWarningDepth:
+  name: Detectable warning depth
+  datatype: String
+  units: [ft]
+  definition: Depth of the detectable warning surface in the direction of travel.
 DiaphragmCount:
   name: Diaphragm count
   datatype: Integer
   units: [EA]
   definition: Number of diaphragms.
+DikeBackfillCase:
+  name: Dike backfill case
+  datatype: String
+  definition: Type D and E backfill details.
 DimensionB:
   name: Dimension b
   datatype: Real
@@ -297,6 +392,11 @@ DitchSection:
   name: Ditch section
   datatype: String
   definition: Cross section of the slope ditch.
+DomeSpacing:
+  name: Dome spacing
+  datatype: String
+  units: [in]
+  definition: Centre-to-centre spacing of the domes.
 DrainDiameter:
   name: Drain diameter
   datatype: Real
@@ -306,6 +406,19 @@ DrainLocation:
   name: Drain location
   datatype: String
   definition: Where the drain sits in the deck section, as the sheet labels it.
+DrivewayCase:
+  name: Driveway case
+  datatype: String
+  definition: '"Case A driveway section typically applies."'
+DrivewayUse:
+  name: Driveway use
+  datatype: String
+  definition: Use, which sets the thickness.
+DrivewayWidth:
+  name: Driveway width
+  datatype: Real
+  units: [ft]
+  definition: '"W", the driveway width.'
 EdgeType:
   name: Edge type
   datatype: String
@@ -368,6 +481,19 @@ FabricHeight:
   datatype: String
   units: [ft]
   definition: Width of the chain link fabric as installed.
+FenceHeight:
+  name: Fence height
+  datatype: String
+  units: [ft]
+  definition: Height of the fence, as the sheet keys or draws it.
+FenceType:
+  name: Fence type
+  datatype: String
+  definition: '"TYPE CL-4 = 4''-0" FABRIC", "TYPE CL-6 = 6''-0" FABRIC".'
+FillHeightCase:
+  name: Fill height case
+  datatype: String
+  definition: The fill height case of the sheet.
 FillSlope:
   name: Fill slope
   datatype: Real
@@ -378,6 +504,13 @@ FlareAngle:
   datatype: Real
   units: [deg]
   definition: Angle of flare of a wingwall.
+FlareRate:
+  name: Flare rate
+  datatype: String
+  units: [ratio]
+  definition: >-
+    "Maximum flare rate of guardrail should be 15:1 based on ETW"; up to 10:1 once the toe of cut slope
+    intersects the back of the post.
 FlowRate:
   name: Flow rate
   datatype: String
@@ -413,6 +546,16 @@ GabionSize:
     x 3'-0" x 3'-0", 3, 4.0; D 6'-0" x 3'-0" x 1'-6", 1, 1.0; E 9'-0" x 3'-0" x 1'-6", 2, 1.5; F 12'-0"
     x 3'-0" x 1'-6", 3, 2.0; G 6'-0" x 3'-0" x 1'-0", 1, 0.66; H 9'-0" x 3'-0" x 1'-0", 2, 1.0; I 12'-0"
     x 3'-0" x 1'-0", 3, 1.33.
+GateNominalWidth:
+  name: Gate nominal width
+  datatype: String
+  units: [ft]
+  definition: '"GATE WIDTH AS SPECIFIED"; "Maximum Gate Width is 12''-0"" for each gate.'
+GatePostDiameter:
+  name: Gate post diameter
+  datatype: String
+  units: [in]
+  definition: Round pipe OD of the gate post.
 GateWidth:
   name: Gate width
   datatype: String
@@ -464,7 +607,7 @@ GrossVolumePerAddedHeight:
 GrossVolumePerLength:
   name: Gross volume per length
   datatype: Real
-  units: [CF/LF, CY/LF]
+  units: [CY/LF, CF/LF]
   definition: Concrete volume per foot of length, as tabulated.
 GroundCase:
   name: Ground case
@@ -503,6 +646,39 @@ IBarCount:
   units: [EA]
   definition: >-
     "i" bars for earth covers up to and including 10'-0", NUMBER by span; over 10'-0" use #4 @ 12 max.
+IndentationDepth:
+  name: Indentation depth
+  datatype: String
+  units: [in]
+  definition: Depth of the ground-in indentation.
+IndentationLength:
+  name: Indentation length
+  datatype: Real
+  units: [in]
+  definition: Length of each indentation across the direction of travel.
+IndentationPeriod:
+  name: Indentation period
+  datatype: String
+  units: [ft]
+  definition: >-
+    Wavelength of the sinusoidal indentation, a to a; the low point e is at 7", and locations a, b, c,
+    d, e are 1 3/4" apart (read off the sheet image).
+IndentationSpacing:
+  name: Indentation spacing
+  datatype: Real
+  units: [in]
+  definition: Centre-to-centre spacing of indentations ("1'-0" Typ").
+IndentationWidth:
+  name: Indentation width
+  datatype: Real
+  units: [in]
+  definition: Width of each indentation along the direction of travel.
+InfillOption:
+  name: Infill option
+  datatype: String
+  definition: >-
+    "Contractor options for fill between concrete barrier walls": A 4" PCC at base; B 1'-0" granular at
+    base; C granular to bottom of cap; D monolithic concrete with foam blockouts (not permitted).
 InletConnectionDepth:
   name: Inlet connection depth
   datatype: Real
@@ -538,6 +714,10 @@ InspectionTubes:
   name: Inspection tubes
   datatype: String
   definition: Whether the pile is built with or without inspection tubes.
+InstallationCondition:
+  name: Installation condition
+  datatype: String
+  definition: Whether the pipe is laid in trench or in embankment.
 InstallationMethod:
   name: Installation method
   datatype: String
@@ -577,11 +757,25 @@ JointOpeningWidth:
   datatype: Real
   units: [in]
   definition: '"a": the joint opening required, from the DIMENSIONS "a" OF JOINT REQUIRED table.'
+LandingLength:
+  name: Landing length
+  datatype: String
+  units: [ft]
+  definition: Length of the landing (platform) at the top of the ramp.
 LateralSkew:
   name: Lateral skew
   datatype: Real
   units: [deg]
   definition: '"Maximum skew for lateral pipe B is 45 degrees."'
+LinePostDiameter:
+  name: Line post diameter
+  datatype: Real
+  units: [in]
+  definition: Round pipe OD of the line post.
+LinePostSize:
+  name: Line post size
+  datatype: String
+  definition: Line post size as printed.
 LinearRadialType:
   name: Linear radial type
   datatype: String
@@ -595,6 +789,41 @@ MarkerLegend:
   datatype: String
   definition: >-
     The legend and graphic printed on the marker (receiving water body and aquatic creature graphic).
+MarkerType:
+  name: Marker type
+  datatype: String
+  definition: Marker type letter as the legends print it.
+MarkerVariant:
+  name: Marker variant
+  datatype: String
+  definition: >-
+    "Yellow retroreflective. N-1(CA). Red retroreflective. N-2(CA). Orange retroreflective. N-3(CA)."
+MarkingArea:
+  name: Marking area
+  datatype: Real
+  units: [SQFT]
+  definition: >-
+    "A" of the marking, square feet, as printed under each figure: Type I 10'-0" 14, Type I 18'-0" 25,
+    Type I 24'-0" 31, IV (L) 15, V 33, VI 42, VII (L) 27, VIII 36, bike lane arrow 3.5 (read off the sheet
+    image).
+MarkingSpacing:
+  name: Marking spacing
+  datatype: String
+  definition: >-
+    "Engineer to determine length and spacing based on approach and target speeds in the field."
+MarkingSymbol:
+  name: Marking symbol
+  datatype: String
+  definition: The symbol as the sheet titles it.
+MarkingWord:
+  name: Marking word
+  datatype: String
+  definition: The word, as the WORD MARKINGS table lists it (STOP 22, YIELD 24, SCHOOL 35 ...).
+MatLength:
+  name: Mat length
+  datatype: Real
+  units: [ft]
+  definition: '"MAT LENGTH": length of the reinforcement mats, which sets the base width.'
 MaxEarthCover:
   name: Max earth cover
   datatype: Real
@@ -619,6 +848,38 @@ MaximumTensileTestForce:
   name: Maximum tensile test force
   datatype: String
   definition: Maximum tensile test force per pile, as printed (kips).
+MeshBurialDepth:
+  name: Mesh burial depth
+  datatype: Real
+  units: [in]
+  definition: '"12" DEEP HARDWARE CLOTH BURIED MESH".'
+MeshHeight:
+  name: Mesh height
+  datatype: Real
+  units: [in]
+  definition: Height of the hardware cloth above ground.
+MinimumPassagewaySpacing:
+  name: Minimum passageway spacing
+  datatype: Real
+  units: [ft]
+  definition: '"Wildlife Passageway (Type MS) should be placed a minimum of 100 feet apart."'
+MinimumPipeClass:
+  name: Minimum pipe class
+  datatype: String
+  definition: '"MINIMUM CLASS AND D-LOAD" of RCP for the method and cover.'
+ModuleArray:
+  name: Module array
+  datatype: String
+  definition: Array designation.
+ModuleDiameter:
+  name: Module diameter
+  datatype: String
+  units: [ft]
+  definition: Inside diameter of the module.
+MountingType:
+  name: Mounting type
+  datatype: String
+  definition: How the marker is installed.
 MovementRange:
   name: Movement range
   datatype: String
@@ -634,6 +895,12 @@ NominalDiameter:
   datatype: String
   units: [in]
   definition: Nominal diameter of the pipe.
+ObstructionOffset:
+  name: Obstruction offset
+  datatype: Real
+  units: [ft]
+  definition: >-
+    "W is the offset in feet"; "Provide an additional foot of offset for a raised obstruction".
 OuterCageSteelArea:
   name: Outer cage steel area
   datatype: String
@@ -648,6 +915,30 @@ OutletPipeDiameter:
   datatype: Real
   units: [ft]
   definition: D2, "limited to 12' maximum diameter".
+PaidLength:
+  name: Paid length
+  datatype: String
+  units: [ft]
+  definition: '"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60MP".'
+PanelType:
+  name: Panel type
+  datatype: String
+  definition: Panel type by its end conditions.
+PassagewayGap:
+  name: Passageway gap
+  datatype: String
+  units: [ft]
+  definition: '"GAP IN BARRIER".'
+PaymentLimitOffset:
+  name: Payment limit offset
+  datatype: String
+  units: [ft]
+  definition: Horizontal offset of the payment limit outside the structure.
+PedestalLength:
+  name: Pedestal length
+  datatype: String
+  units: [ft]
+  definition: Length of the pedestal.
 PileAlternative:
   name: Pile alternative
   datatype: String
@@ -675,9 +966,21 @@ PileType:
   name: Pile type
   datatype: String
   definition: The pile type the load test pile and anchor piles are built as.
+PillarDiameter:
+  name: Pillar diameter
+  datatype: String
+  units: [in]
+  definition: >-
+    Diameter of the CIDH below existing ground, "18" Dia Min CIDH"; the pillar above ground is 16" Dia
+    (read off the sheet image).
+PinToPinLength:
+  name: Pin to pin length
+  datatype: String
+  units: [ft]
+  definition: '"CENTER OF CONNECTION PIN HOLE TO CENTER OF CONNECTION PIN HOLE".'
 PipeDiameter:
   name: Pipe diameter
-  datatype: Real
+  datatype: String
   units: [in]
   definition: Diameter of the pipe, the row the sheet's table is read on.
 PipeOpeningSize:
@@ -695,16 +998,59 @@ PlateThickness:
   datatype: Real
   units: [in]
   definition: Specified steel plate thickness (includes galvanization).
+PoleType:
+  name: Pole type
+  datatype: String
+  definition: The pole the pedestal carries.
+PostFootingDepth:
+  name: Post footing depth
+  datatype: String
+  units: [ft]
+  definition: '"D": depth of the post footing.'
+PostFootingWidth:
+  name: Post footing width
+  datatype: Real
+  units: [in]
+  definition: >-
+    "B": footing width, "not less than 3 times maximum cross section of post with minimum of 8"".
+PostLength:
+  name: Post length
+  datatype: String
+  units: [in, ft]
+  definition: Length of the metal post ("8'-0" for Type P object marker").
+PostMaterial:
+  name: Post material
+  datatype: String
+  definition: Wood post or metal post installation.
 PostSpacing:
   name: Post spacing
-  datatype: Real
+  datatype: String
   units: [ft]
   definition: Post spacing, centre to centre, within the sheet's limits.
+PostWeightPerLength:
+  name: Post weight per length
+  datatype: Real
+  units: [LB/LF]
+  definition: Weight of the post per foot, Group 1A and Group 1C pipe.
+PullPostInterval:
+  name: Pull post interval
+  datatype: Real
+  units: [ft]
+  definition: '"At 1320''-0" maximum intervals for BW fence."'
+RailCount:
+  name: Rail count
+  datatype: Integer
+  units: [EA]
+  definition: Number of rails.
 RailHeight:
   name: Rail height
   datatype: String
-  units: [ft]
+  units: [in, ft]
   definition: Height of the top of rail above the walking or deck surface.
+RampSlope:
+  name: Ramp slope
+  datatype: String
+  definition: Running slope of the ramp.
 RearFaceReinforcement:
   name: Rear face reinforcement
   datatype: String
@@ -712,12 +1058,25 @@ RearFaceReinforcement:
     Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
     at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
     #6@7, #6@6, #7@6.
+RecessedInstallation:
+  name: Recessed installation
+  datatype: String
+  definition: Surface-applied or recessed stripe (A20D, "RECESSED TRAFFIC STRIPE DETAIL").
+RelativeCompaction:
+  name: Relative compaction
+  datatype: String
+  definition: Relative compaction required of the backfill zone.
 RequiredNominalTensionResistance:
   name: Required nominal tension resistance
   datatype: String
   definition: >-
     The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
     the Pile Data Table on the project plans.
+RetroreflectiveRailFaces:
+  name: Retroreflective rail faces
+  datatype: Integer
+  units: [EA]
+  definition: '"NUMBER OF RETROREFLECTIVE RAIL FACES" of Table 2.'
 Rise:
   name: Rise
   datatype: String
@@ -738,10 +1097,24 @@ RiserType:
   name: Riser type
   datatype: String
   definition: Riser form.
+RoadbedOffset:
+  name: Roadbed offset
+  datatype: String
+  units: [in]
+  definition: Vertical offset between the roadbed surfaces either side of the barrier.
 RoadwayPavement:
   name: Roadway pavement
   datatype: String
   definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+RumbleStripLocation:
+  name: Rumble strip location
+  datatype: String
+  definition: Where the strip is placed.
+SandWeight:
+  name: Sand weight
+  datatype: Real
+  units: [LB]
+  definition: '"Weight of sand in pounds for each module" ("All sand weights are nominal").'
 ScreenLength:
   name: Screen length
   datatype: String
@@ -759,6 +1132,11 @@ ScreenedPipeLength:
   datatype: Real
   units: [ft]
   definition: Total screened pipe length "T_S".
+SideClearance:
+  name: Side clearance
+  datatype: String
+  units: [ft]
+  definition: Minimum clear width of excavation each side of the pipe.
 SideOpeningCount:
   name: Side opening count
   datatype: Integer
@@ -779,6 +1157,10 @@ SlabLength:
   datatype: String
   units: [ft]
   definition: Approach slab length along the roadway, to the transverse joint.
+Slatted:
+  name: Slatted
+  datatype: String
+  definition: Whether the fence is slatted, the second key of the table.
 SlopeLength:
   name: Slope length
   datatype: Real
@@ -830,6 +1212,27 @@ StirrupsZone2:
   name: Stirrups zone2
   datatype: String
   definition: Zone 2 s bars (stirrups) as tabulated.
+StripeColor:
+  name: Stripe color
+  datatype: String
+  definition: Color of the stripe.
+StripePattern:
+  name: Stripe pattern
+  datatype: String
+  units: [ft]
+  definition: >-
+    Gap and stripe lengths of a broken line, gap first as the items write them (the items name broken
+    6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns). Read off the sheet images: 17-7 (7'-0" stripe, 17'-0"
+    gap) in Details 1, 2, 8, 9, 9A, 15, 16, 35 and 35A; 36-12 (12'-0" stripe, 36'-0" gap, drawn 18'-0"
+    + 18'-0" where a marker sits mid-gap) in Details 5, 6, 11, 12, 12A, 18, 19, 31, 32, 34, 34A and 42;
+    12-3 (3'-0" stripe, 12'-0" gap) in Details 27C, 37 and 37B; 8-4 (4'-0" stripe, 8'-0" gap) in Detail
+    39A over the last 200'-0" before the intersection; 6-1 (1'-0" stripe, 6'-0" gap) in Details 40 and
+    41. No detail draws 18-12.
+StripeWidth:
+  name: Stripe width
+  datatype: Real
+  units: [in]
+  definition: Width of the stripe as the legend prints it ("6" YELLOW LINE", "8" WHITE LINE").
 SupportSpacing:
   name: Support spacing
   datatype: String
@@ -837,11 +1240,26 @@ SupportSpacing:
   definition: >-
     Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
     image); box girder cradles "@ 10'-0" CENTERS".
+SurchargeHeight:
+  name: Surcharge height
+  datatype: Real
+  units: [ft]
+  definition: '"SURCHARGE HEIGHT", listed in the special provisions.'
+SurchargeLength:
+  name: Surcharge length
+  datatype: String
+  units: [ft]
+  definition: Length of the surcharge from the abutment.
 TaperDimensions:
   name: Taper dimensions
   datatype: Real
   units: [ft]
   definition: Dimensions A, B, C, D, E, F, G as tabulated.
+TaperLength:
+  name: Taper length
+  datatype: Real
+  units: [ft]
+  definition: '"L=WS ... S is bicycle approach speed in mph"; L=(W+1)S for a raised obstruction.'
 TerminalType:
   name: Terminal type
   datatype: String
@@ -849,7 +1267,7 @@ TerminalType:
 Thickness:
   name: Thickness
   datatype: String
-  units: [ft]
+  units: [in, ft]
   definition: Thickness of the slab or layer, as the sheet gives it.
 ThicknessAtCulvert:
   name: Thickness at culvert
@@ -885,6 +1303,27 @@ TopSlabThickness:
   datatype: Real
   units: [in]
   definition: Thickness of the top slab (roof).
+TrafficLineDetail:
+  name: Traffic line detail
+  datatype: String
+  definition: >-
+    The numbered "DETAIL" of the typical traffic line details (Detail 1 to Detail 45, with lettered variants;
+    several are marked DELETED).
+TransitionLength:
+  name: Transition length
+  datatype: String
+  units: [ft]
+  definition: Length of the barrier transition.
+TriangleBase:
+  name: Triangle base
+  datatype: String
+  units: [ft]
+  definition: Base of each triangle, "2'-0" Typ" (read off the sheet image).
+TriangleHeight:
+  name: Triangle height
+  datatype: String
+  units: [ft]
+  definition: Height of each triangle, "3'-0" Typ" (read off the sheet image).
 UnderdrainLocation:
   name: Underdrain location
   datatype: String
@@ -893,6 +1332,11 @@ Variant:
   name: Variant
   datatype: String
   definition: Variant of the type, as the sheet names it.
+VegetationControlWidthBehindPost:
+  name: Vegetation control width behind post
+  datatype: Real
+  units: [in]
+  definition: Extent of the vegetation control behind the post ("36" Typ").
 WallDesignation:
   name: Wall designation
   datatype: String
@@ -915,6 +1359,10 @@ WallReinforcement:
   name: Wall reinforcement
   datatype: String
   definition: The wall bars of the sheet's table, as printed.
+WallSiteCondition:
+  name: Wall site condition
+  datatype: String
+  definition: The case of the sheet the wall is built in.
 WallThickness:
   name: Wall thickness
   datatype: Real
