@@ -3,6 +3,12 @@
 # (the 2025 Standard Specifications' standard items): 510086 Type N, 510087
 # Type R (one item for the 30 ft and 10 ft slabs), 510085 Type EQ, and 520102
 # bar reinforcing steel (bridge), whose payment includes diaphragm dowels.
+# The bars are a separate item, not in the slab concrete: Standard
+# Specifications 52-1.04 pays bar in bridge work as bar reinforcing steel
+# (bridge) unless a separate bid item includes it, and 51-5.04 does not.
+# The B9 sheets call for epoxy-coated slab reinforcement; whether a job
+# needs it is an environmental design call, and where it does, the item
+# is 520106 bar reinforcing steel (epoxy coated).
 # The estimator checks them against the bid's item list. Joint/drainage are
 # reference-only here (map bid-side if paid separately).
 rules:
