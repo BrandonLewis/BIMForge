@@ -1,6 +1,14 @@
 # Example paycodes for Concrete Barrier Type 732SW (R28). Per-bid data; ships as
 # a template. Ordered first-match on element name. Handrail rules FIRST so the
 # hosted R27 rail parts never fall into the barrier groups (name-coupling guard).
+# The item numbers are 2025 Caltrans item codes (bimforge/caltrans/dictionary/
+# caltrans-items-2025.bsdd.json):
+#   CONC-BARRIER-732SW  839719 CONCRETE BARRIER (TYPE 732SW) (LF, 83-3.04)
+#   TUBULAR-HANDRAIL    833088 TUBULAR HANDRAILING (LF, 83-1.04)
+# The other codes are tracking quantities incidental to those LF items and
+# carry no item number. B732SW-HS-BOLTS is one of them: the list has no bolt
+# item, and the transition HS bolts are paid in the rail item (the barrier's
+# LF item), per common Caltrans practice; a project's bid item list governs.
 rules:
   - match: "(?i)top rail"
     group: hr_pay
@@ -32,7 +40,7 @@ codes:
     group: hr_pay
     measure: Length
     unit: LF
-    item_number: "833601"
+    item_number: "833088"
     description: "Tubular handrailing (B11-51)"
   HANDRAIL-STL-TOP:
     group: hr_pay
@@ -59,7 +67,7 @@ codes:
     group: b_conc
     measure: Length
     unit: LF
-    item_number: "832001"
+    item_number: "839719"
     description: "Concrete barrier Type 732SW (B11-58)"
   B732SW-CONC:
     group: b_conc
@@ -82,5 +90,4 @@ codes:
     group: b_bolts
     measure: Count
     unit: EA
-    item_number: "833602"
-    description: "Type 732SW transition galvanized HS bolts"
+    description: "Type 732SW transition galvanized HS bolts -- paid in the rail item"
