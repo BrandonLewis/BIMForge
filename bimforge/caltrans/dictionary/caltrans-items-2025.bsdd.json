@@ -36674,6 +36674,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 49-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s49-lightweight-sign-structure-pile-foundation"
+        }
       ]
     },
     {
@@ -36721,6 +36727,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 49-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s49-lightweight-sign-structure-pile-foundation"
         }
       ]
     },
@@ -36914,6 +36926,36 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 49-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s36-tubular-sign-structure-square-pedestal-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s37-tubular-sign-structure-round-pedestal-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s104-versatile-truss-one-post-cidh-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s105-versatile-truss-one-post-concrete-pedestal-cidh-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s109-versatile-truss-two-post-cidh-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s110-versatile-truss-two-post-concrete-pedestal-cidh-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s114-versatile-truss-cidh-pile-foundation-with-inspection-pipes"
+        }
       ]
     },
     {
@@ -36961,6 +37003,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 49-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s104-versatile-truss-one-post-cidh-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s114-versatile-truss-cidh-pile-foundation-with-inspection-pipes"
         }
       ]
     },
@@ -37010,6 +37062,16 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 49-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s109-versatile-truss-two-post-cidh-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s114-versatile-truss-cidh-pile-foundation-with-inspection-pipes"
+        }
       ]
     },
     {
@@ -37057,6 +37119,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 49-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s109-versatile-truss-two-post-cidh-pile-foundation"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s114-versatile-truss-cidh-pile-foundation-with-inspection-pipes"
         }
       ]
     },
@@ -46155,6 +46227,16 @@
           "PredefinedValue": "Paid by the pound (LB). A final pay item: paid on the Bid Item List quantity (section 9-1.02C). Measured as section 56-2.04 provides: For determining the payment quantity for furnish sign structure and install sign structure, the weight of extruded aluminum used for steel slot channel for the light fixture mounting channel is the computed weight of the steel channel.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s31-tubular-sign-structure-single-post"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s32-tubular-sign-structure-two-post"
+        }
       ]
     },
     {
@@ -46202,6 +46284,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the pound (LB). A final pay item: paid on the Bid Item List quantity (section 9-1.02C). Measured as section 56-2.04 provides: The payment quantity for install sign structure does not include the weight of sign panels.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s31-tubular-sign-structure-single-post"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s32-tubular-sign-structure-two-post"
         }
       ]
     },
@@ -46251,6 +46343,12 @@
           "PredefinedValue": "Paid by the pound (LB). A final pay item: paid on the Bid Item List quantity (section 9-1.02C). Measured as section 56-2.04 provides: For determining the payment quantity for furnish sign structure and install sign structure, the weight of extruded aluminum used for steel slot channel for the light fixture mounting channel is the computed weight of the steel channel.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s48-lightweight-sign-structure"
+        }
       ]
     },
     {
@@ -46298,6 +46396,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the pound (LB). A final pay item: paid on the Bid Item List quantity (section 9-1.02C). Measured as section 56-2.04 provides: The payment quantity for install sign structure does not include the weight of sign panels.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s48-lightweight-sign-structure"
         }
       ]
     },
@@ -46532,6 +46636,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s116-versatile-truss-aluminum-walkway-grating"
+        }
       ]
     },
     {
@@ -46580,6 +46690,20 @@
           "PredefinedValue": "Paid by the pound (LB). A final pay item: paid on the Bid Item List quantity (section 9-1.02C). Measured as section 56-2.04 provides: For determining the payment quantity for furnish sign structure and install sign structure, the weight of extruded aluminum used for steel slot channel for the light fixture mounting channel is the computed weight of the steel channel.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s100-versatile-truss-sign-structure"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s101-versatile-truss-sign-structure-one-post"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s106-versatile-truss-sign-structure-two-post"
+        }
       ]
     },
     {
@@ -46627,6 +46751,20 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the pound (LB). A final pay item: paid on the Bid Item List quantity (section 9-1.02C). Measured as section 56-2.04 provides: The payment quantity for install sign structure does not include the weight of sign panels.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s100-versatile-truss-sign-structure"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s101-versatile-truss-sign-structure-one-post"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s106-versatile-truss-sign-structure-two-post"
         }
       ]
     },
@@ -106930,6 +107068,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s89-roadside-formed-single-sheet-aluminum-sign-panel"
+        }
       ]
     },
     {
@@ -106970,6 +107114,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s92-overhead-formed-sign-panel"
         }
       ]
     },
@@ -107012,6 +107162,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s81-overhead-laminated-sign-panel-type-a"
+        }
       ]
     },
     {
@@ -107052,6 +107208,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s82-roadside-laminated-sign-panel-type-b-1-inch"
         }
       ]
     },
@@ -107094,6 +107256,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s83-roadside-laminated-sign-panel-type-b-2-1-2-inch"
+        }
       ]
     },
     {
@@ -107134,6 +107302,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s84-roadside-laminated-sign-panel-type-h"
         }
       ]
     },
@@ -107176,6 +107350,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s95-roadside-single-sheet-aluminum-sign-diamond"
+        }
       ]
     },
     {
@@ -107216,6 +107396,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s95-roadside-single-sheet-aluminum-sign-diamond"
         }
       ]
     },
@@ -107299,6 +107485,12 @@
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s94-roadside-framed-single-sheet-aluminum-sign-rectangular"
+        }
       ]
     },
     {
@@ -107339,6 +107531,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square foot (SQFT). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s94-roadside-framed-single-sheet-aluminum-sign-rectangular"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/s95-roadside-single-sheet-aluminum-sign-diamond"
         }
       ]
     },

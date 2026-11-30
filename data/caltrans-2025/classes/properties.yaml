@@ -23,6 +23,10 @@ AnchorBoltSize:
   name: Anchor bolt size
   datatype: String
   definition: Anchor bolt size and number as printed (read off the sheet image).
+AnchorBolts:
+  name: Anchor bolts
+  datatype: String
+  definition: BOLT TOTAL AND Dia of the anchor bolts.
 AnchorPileSpacingA:
   name: Anchor pile spacing a
   datatype: Real
@@ -48,6 +52,12 @@ ArchSize:
   name: Arch size
   datatype: String
   definition: Pipe-arch size, span x rise, as the sheet prints it.
+ArmLength:
+  name: Arm length
+  datatype: Real
+  units: [ft]
+  definition: >-
+    LONGER ARM LENGTH "L", the row of the S102 tables (shorter arm members match the longer arm).
 ArrowType:
   name: Arrow type
   datatype: String
@@ -120,6 +130,11 @@ BasePlateDiameter:
   datatype: String
   units: [in]
   definition: Round base plate diameter.
+BasePlateSize:
+  name: Base plate size
+  datatype: String
+  units: [in]
+  definition: BASE PLATE thickness x width x length for the post.
 BasePlateThickness:
   name: Base plate thickness
   datatype: String
@@ -203,6 +218,11 @@ BoltCircle:
   datatype: String
   units: [ft, in]
   definition: Anchor bolt circle diameter "BC".
+BoltCircleDiameter:
+  name: Bolt circle diameter
+  datatype: String
+  units: [ft]
+  definition: Anchor BOLT CIRCLE Dia.
 BottomSlabThickness:
   name: Bottom slab thickness
   datatype: Real
@@ -249,6 +269,35 @@ CableDiameter:
     Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: "3/4" dia cable shown, 1/2"
     dia cable is allowable for pipe downdrain diameters of 8" to 15". Use 1 1/2" dimension for 3/4" cable
     and 1 1/4" dimension for 1/2" cable." Cable is "6 x 19 - IWRC (GALVANIZED)".
+Camber:
+  name: Camber
+  datatype: String
+  units: [in]
+  definition: >-
+    CAMBER FOR FABRICATION AT MAIN SPAN CENTERLINE by span band and frame depth (read off the sheet image),
+    FRAME DEPTH 60" / 72" / 120": 30'-0" TO 60'-0" 1 1/2" / 1 1/4" / 1"; 61'-0" TO 105'-0" 3 1/2" / 3"
+    / 2"; 106'-0" TO 150'-0" 8" / 6 1/4" / 3 1/2".
+CamberX:
+  name: Camber x
+  datatype: String
+  units: [in]
+  definition: >-
+    Table C camber "X" at the 1/4 and 3/4 points (read off the sheet image): 2 1/4" for SPAN LENGTH 50'-0"
+    TO 119'-0", 3 3/4" for 120'-0" TO 145'-0", the same for post types II to VI.
+CamberY:
+  name: Camber y
+  datatype: String
+  units: [in]
+  definition: >-
+    Table C camber "Y" at the 1/2 point (read off the sheet image): 3 1/2" for SPAN LENGTH 50'-0" TO 119'-0",
+    5" for 120'-0" TO 145'-0", the same for post types II to VI.
+CantileverLength:
+  name: Cantilever length
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Cantilever span beyond a post, shown on the project plans; "maximum cantilever length < main span
+    length/3".
 CellCount:
   name: Cell count
   datatype: String
@@ -256,6 +305,11 @@ CellCount:
   definition: >-
     Number of cells. D82: "For culverts with more than two cells, use dimensions and reinforcement for
     the standard "double box culvert". Reduce spacing of "f" bars and "b" bars by 1/2"".
+ChannelCount:
+  name: Channel count
+  datatype: Integer
+  units: [EA]
+  definition: S90 TOTAL No. OF CHANNELS PER PANEL, by panel depth.
 ChannelDepth:
   name: Channel depth
   datatype: Real
@@ -272,6 +326,15 @@ ChannelWidth:
     frame "Var 5" TO 12 1/4"", "12 3/4" Max" overall; the "Var, 1'-4" TO 6'-7" Max" string is the length
     of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. "Minimum channel width
     must be equal or greater than maximum channel width of grated line drain section."
+ChordMember:
+  name: Chord member
+  datatype: String
+  definition: CHORD angle size from the TRUSS MEMBER TABLE.
+CidhPileDiameter:
+  name: Cidh pile diameter
+  datatype: String
+  units: [ft, in]
+  definition: CIDH PILE Dia from the foundation table.
 CleanoutType:
   name: Cleanout type
   datatype: String
@@ -413,6 +476,10 @@ DetectableWarningDepth:
   datatype: String
   units: [ft]
   definition: Depth of the detectable warning surface in the direction of travel.
+DiagonalMember:
+  name: Diagonal member
+  datatype: String
+  definition: DIAGONAL angle size from the TRUSS MEMBER TABLE.
 DiaphragmCount:
   name: Diaphragm count
   datatype: Integer
@@ -520,6 +587,11 @@ EffectiveFootingWidthStrength:
   datatype: Real
   units: [ft]
   definition: B' at the strength limit state I (Str row).
+ElbowRadius:
+  name: Elbow radius
+  datatype: String
+  units: [ft]
+  definition: '"R" radius of the 90 deg elbow for the post type.'
 ElementSlope:
   name: Element slope
   datatype: String
@@ -612,6 +684,15 @@ FootingDepth:
   datatype: Real
   units: [ft]
   definition: '"D": trench footing depth from the TRENCH FOOTING table.'
+FootingPlanSize:
+  name: Footing plan size
+  datatype: String
+  units: [ft]
+  definition: FOOTING WIDTH x LENGTH.
+FootingReinforcement:
+  name: Footing reinforcement
+  datatype: String
+  definition: TOP (total 5), BOTTOM (total 6) and L BAR (total 10) bar sizes.
 FootingThickness:
   name: Footing thickness
   datatype: String
@@ -632,6 +713,21 @@ FoundationDiameter:
   datatype: String
   units: [ft]
   definition: CIDH pile foundation diameter.
+FrameDepth:
+  name: Frame depth
+  datatype: String
+  units: [in]
+  definition: >-
+    Truss FRAME DEPTH from the TRUSS FRAME DEPTH AND VERTICAL ANGLE SPACING TABLE, by maximum sign panel
+    depth.
+FrameDetail:
+  name: Frame detail
+  datatype: String
+  definition: 'FRAME TYPE: no frame or roadside sign detail No. 6, 7 or 8.'
+FrameMemberType:
+  name: Frame member type
+  datatype: String
+  definition: S93 horizontal and vertical MEMBER TYPE (channel sizes).
 FrontFaceReinforcement:
   name: Front face reinforcement
   datatype: String
@@ -836,6 +932,11 @@ InsideWidth:
   datatype: String
   units: [ft]
   definition: Minimum inside width "WI".
+InspectionPipeCount:
+  name: Inspection pipe count
+  datatype: Integer
+  units: [EA]
+  definition: Number of INSPECTION PIPES for the post type.
 InspectionTubes:
   name: Inspection tubes
   datatype: String
@@ -870,6 +971,10 @@ InteriorHeight:
     "Hb is equal to the largest inside height dimension between the top and bottom slabs", tabulated against
     span. Read off the D91B image: HEIGHT Hb is 5'-6" for spans 4' and 5', and equals the span for spans
     6' to 12'.
+InteriorMember:
+  name: Interior member
+  datatype: String
+  definition: INTERIOR angle size from the TRUSS MEMBER TABLE.
 InteriorSpan:
   name: Interior span
   datatype: Real
@@ -1089,6 +1194,11 @@ MinimumPassagewaySpacing:
   datatype: Real
   units: [ft]
   definition: '"Wildlife Passageway (Type MS) should be placed a minimum of 100 feet apart."'
+MinimumPileLength:
+  name: Minimum pile length
+  datatype: String
+  units: [ft]
+  definition: MINIMUM CIDH PILE LENGTH from the table.
 MinimumPipeClass:
   name: Minimum pipe class
   datatype: String
@@ -1112,6 +1222,11 @@ MountingCondition:
   definition: >-
     Elevation A on a CIDH pile foundation, or Elevation B barrier rail mounted (ES-6B anchorage, B11-80
     or B11-82).
+MountingHardwareUnits:
+  name: Mounting hardware units
+  datatype: Integer
+  units: [EA]
+  definition: Type A-1 (S87) or Type A-2 (S88) hardware units by sign length and depth.
 MountingHeight:
   name: Mounting height
   datatype: String
@@ -1187,9 +1302,14 @@ PaidLength:
   datatype: String
   units: [ft]
   definition: '"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60MP".'
+PanelDepth:
+  name: Panel depth
+  datatype: Real
+  units: [ft]
+  definition: Panel depth; "1'-8" to 5'-0", graduated in increments of 10"".
 PanelLength:
   name: Panel length
-  datatype: Real
+  datatype: String
   units: [ft]
   definition: Length of a sign panel or barrier segment, as the sheet keys it.
 PanelType:
@@ -1211,11 +1331,31 @@ PaymentLimitOffset:
   datatype: String
   units: [ft]
   definition: Horizontal offset of the payment limit outside the structure.
+PedestalHeight:
+  name: Pedestal height
+  datatype: Real
+  units: [ft]
+  definition: PEDESTAL HEIGHT "L", 4'-6" Min, 9'-0" Max, shown on the project plans.
 PedestalLength:
   name: Pedestal length
   datatype: String
   units: [ft]
   definition: Length of the pedestal.
+PedestalReinforcement:
+  name: Pedestal reinforcement
+  datatype: String
+  definition: Pedestal vertical reinforcing.
+PedestalShape:
+  name: Pedestal shape
+  datatype: String
+  definition: >-
+    Pedestal shape, square or round, shown on the project plans (S100: "Pedestal height and shape, if
+    applicable").
+PedestalSize:
+  name: Pedestal size
+  datatype: String
+  units: [ft]
+  definition: Pedestal plan dimension (square side or diameter) from the table.
 PileAlternative:
   name: Pile alternative
   datatype: String
@@ -1267,7 +1407,7 @@ PipeOpeningSize:
   definition: Inlet and outlet pipe openings, 30" max, "shown on the Drainage Plans".
 PipeWallThickness:
   name: Pipe wall thickness
-  datatype: Real
+  datatype: String
   units: [in]
   definition: Thickness of the pipe wall.
 PlateThickness:
@@ -1305,6 +1445,27 @@ PoleWallThickness:
   datatype: String
   units: [in]
   definition: Pole wall thickness, as tabulated.
+PostAlignment:
+  name: Post alignment
+  datatype: String
+  definition: 'Post form: slanted post cantilever (post raked 10 deg) or vertical post cantilever.'
+PostClearHeight:
+  name: Post clear height
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Post clear height, "measured to underside of bottom truss chord", the column of the post selection
+    table.
+PostCount:
+  name: Post count
+  datatype: Integer
+  units: [EA]
+  definition: NUMBER OF POSTS from the S85 table.
+PostDiameter:
+  name: Post diameter
+  datatype: String
+  units: [in]
+  definition: Post pipe size (NPS) or post outside diameter for the post type.
 PostEmbedment:
   name: Post embedment
   datatype: String
@@ -1321,6 +1482,11 @@ PostFootingWidth:
   units: [in]
   definition: >-
     "B": footing width, "not less than 3 times maximum cross section of post with minimum of 8"".
+PostHeight:
+  name: Post height
+  datatype: String
+  units: [ft]
+  definition: '"H" post height, from bottom of base plate, the row of the post type table.'
 PostHoleDiameter:
   name: Post hole diameter
   datatype: String
@@ -1344,6 +1510,22 @@ PostSpacing:
   datatype: String
   units: [ft]
   definition: Post spacing, centre to centre, within the sheet's limits.
+PostSplit:
+  name: Post split
+  datatype: String
+  units: [in]
+  definition: S107 SPLIT of the post (N/A for 2A-2E, 12" for 2F-2H).
+PostType:
+  name: Post type
+  datatype: String
+  definition: POST TYPE No. read from the sheet's post type table.
+PostWallThickness:
+  name: Post wall thickness
+  datatype: String
+  units: [in]
+  definition: >-
+    "t" = post wall thickness, the second key of the table (read off the RSP S48 image): 6 NPS 9/32" or
+    7/16"; 8 NPS 5/16" or 1/2"; 10 and 12 NPS 1/2"; 14 NPS 1/2" or 3/4".
 PostWeightPerLength:
   name: Post weight per length
   datatype: Real
@@ -1513,6 +1695,11 @@ ServiceVoltage:
   name: Service voltage
   datatype: String
   definition: Service voltage and phase as the sheet's wiring diagram prints it.
+SheetThickness:
+  name: Sheet thickness
+  datatype: String
+  units: [in]
+  definition: PANEL THICKNESS of the aluminum sheet.
 ShoulderType:
   name: Shoulder type
   datatype: String
@@ -1537,8 +1724,8 @@ SignCenterHeight:
     (Note 1d); keys TABLE 2.
 SignDepth:
   name: Sign depth
-  datatype: Real
-  units: [ft]
+  datatype: String
+  units: [ft, in]
   definition: Sign depth "D", as the sheet keys it.
 SignOverhang:
   name: Sign overhang
@@ -1550,6 +1737,18 @@ SignPanelLength:
   datatype: Real
   units: [ft]
   definition: Length of sign panel, 5'-0" to 64'-0" in 1'-0" steps in the table.
+SignSize:
+  name: Sign size
+  datatype: String
+  units: [ft]
+  definition: SIGN SIZE of the diamond.
+SignStructureSpan:
+  name: Sign structure span
+  datatype: Real
+  units: [ft]
+  definition: >-
+    SPAN of the sign structure, the column of the post type table (cantilever span for the single post
+    type; span between foundations for the two post type).
 SignalFace:
   name: Signal face
   datatype: String
@@ -1635,6 +1834,10 @@ Span:
   datatype: String
   units: [ft]
   definition: Clear span, as the sheet's table keys it.
+SpiralReinforcement:
+  name: Spiral reinforcement
+  datatype: String
+  definition: Spiral or hoop bar size and pitch.
 SprinklerType:
   name: Sprinkler type
   datatype: String
@@ -1702,6 +1905,10 @@ SupportSpacing:
   definition: >-
     Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
     image); box girder cradles "@ 10'-0" CENTERS".
+SupportedPostType:
+  name: Supported post type
+  datatype: String
+  definition: POST TYPE No. of the post the foundation carries, the table row.
 SurchargeHeight:
   name: Surcharge height
   datatype: Real
@@ -1854,10 +2061,26 @@ VegetationControlWidthBehindPost:
   datatype: Real
   units: [in]
   definition: Extent of the vegetation control behind the post ("36" Typ").
+VerticalAngleSpacing:
+  name: Vertical angle spacing
+  datatype: String
+  units: [in]
+  definition: MAXIMUM VERTICAL L SPACING for the frame depth.
+VerticalMember:
+  name: Vertical member
+  datatype: String
+  definition: VERTICAL angle size from the TRUSS MEMBER TABLE.
 VisorType:
   name: Visor type
   datatype: String
   definition: Visor form.
+WalkwayLength:
+  name: Walkway length
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Walkway length, shown on the project plans for two post signs (continuous for the entire frame on
+    one post signs).
 WallDesignation:
   name: Wall designation
   datatype: String
@@ -1908,6 +2131,10 @@ WeldedWireFabricArea:
   name: Welded wire fabric area
   datatype: String
   definition: Minimum welded wire fabric "a" to "f", square inches per foot.
+WindBraceMember:
+  name: Wind brace member
+  datatype: String
+  definition: WIND BRACE angle size from the TRUSS MEMBER TABLE.
 WindVelocity:
   name: Wind velocity
   datatype: String
