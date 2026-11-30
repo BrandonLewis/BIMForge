@@ -604,14 +604,12 @@ def test_a_field_is_one_key_for_one_param():
             {"round_up": ["S", "H"], "keys": "size", "field": "k"}]}])
 
 
-CONFORMANCE = (Path(__file__).resolve().parents[2] / "bim" / "tests"
-               / "conformance_specs")
-
-
 def _approach_slab_spec(tmp_path, alignment):
-    for f in ("approach-slab.spec.yaml", "approach-slab.paycodes.yaml"):
-        shutil.copy(CONFORMANCE / f, tmp_path)
-    path = tmp_path / "approach-slab.spec.yaml"
+    # the shipped B9 example (W.17 moved it from the conformance specs)
+    for f in ("caltrans-b9-approach-slab.spec.yaml",
+              "caltrans-b9-approach-slab.paycodes.yaml"):
+        shutil.copy(EXAMPLES / f, tmp_path)
+    path = tmp_path / "caltrans-b9-approach-slab.spec.yaml"
     doc = yaml.safe_load(path.read_text("utf-8"))
     if alignment is not None:
         doc["params"]["alignment"] = alignment(doc["params"]["alignment"])
@@ -983,12 +981,11 @@ def test_a_lower_case_c_wing_is_not_type_c(tmp_path):
     assert ss.check_spec(path) == []
 
 
-PIPE_SUPPORTS = (Path(str(files("bimforge.bim"))) / "tests"
-                 / "conformance_specs" / "pipe-supports.spec.yaml")
+PIPE_SUPPORTS = EXAMPLES / "pipe-supports.spec.yaml"
 
 
 def _pipe_supports(tmp_path, edit):
-    """The pipe-supports conformance spec copied to tmp_path, edited."""
+    """The pipe-supports example copied to tmp_path, edited."""
     doc = yaml.safe_load(PIPE_SUPPORTS.read_text("utf-8"))
     edit(doc["params"])
     shutil.copy(PIPE_SUPPORTS.parent / doc["paycodes"], tmp_path)
