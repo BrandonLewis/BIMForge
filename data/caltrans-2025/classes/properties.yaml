@@ -14,6 +14,10 @@ AnchorBars:
   name: Anchor bars
   datatype: String
   definition: '"A" bars (pile anchor bars) for the tension column.'
+AnchorBoltSize:
+  name: Anchor bolt size
+  datatype: String
+  definition: Anchor bolt size and number as printed (read off the sheet image).
 AnchorPileSpacingA:
   name: Anchor pile spacing a
   datatype: Real
@@ -106,6 +110,21 @@ BarsLCount:
   datatype: Integer
   units: [EA]
   definition: '"L" bars, number each wall.'
+BasePlateDiameter:
+  name: Base plate diameter
+  datatype: String
+  units: [in]
+  definition: Round base plate diameter.
+BasePlateThickness:
+  name: Base plate thickness
+  datatype: String
+  units: [in]
+  definition: Base plate thickness.
+BasePlateWidth:
+  name: Base plate width
+  datatype: String
+  units: [ft]
+  definition: Square base plate side "C".
 BaseSlabReinforcement:
   name: Base slab reinforcement
   datatype: String
@@ -127,6 +146,11 @@ Batter:
   datatype: Real
   units: [ratio]
   definition: Batter of the stem's sloped face, horizontal per 12 vertical as printed.
+BatteryBackup:
+  name: Battery backup
+  datatype: String
+  definition: >-
+    Whether an LX battery backup system cabinet is mounted to the controller cabinet, and on which side.
 BeamBars:
   name: Beam bars
   datatype: String
@@ -169,11 +193,21 @@ BlockSize:
   name: Block size
   datatype: String
   definition: Block size as printed; the 6" x 12" block with 6" Type A dike.
+BoltCircle:
+  name: Bolt circle
+  datatype: String
+  units: [ft, in]
+  definition: Anchor bolt circle diameter "BC".
 BottomSlabThickness:
   name: Bottom slab thickness
   datatype: Real
   units: [in]
   definition: Thickness of the bottom slab (invert).
+BoxDepth:
+  name: Box depth
+  datatype: String
+  units: [in, ft]
+  definition: Minimum depth of the box "D".
 BoxExpanded:
   name: Box expanded
   datatype: String
@@ -185,6 +219,11 @@ BoxHeight:
   datatype: Real
   units: [ft]
   definition: Clear height "H" of the box, the table column.
+BoxThickness:
+  name: Box thickness
+  datatype: String
+  units: [in]
+  definition: Minimum wall thickness of the pull box.
 BridgeSiteCondition:
   name: Bridge site condition
   datatype: String
@@ -193,6 +232,10 @@ BridgeType:
   name: Bridge type
   datatype: String
   definition: 'Bridge type column of the "a" table: CIP/PS (cast-in-place prestressed) or all others.'
+CabinetModel:
+  name: Cabinet model
+  datatype: String
+  definition: Controller cabinet model the foundation is built for.
 CableDiameter:
   name: Cable diameter
   datatype: String
@@ -476,6 +519,11 @@ EndTreatment:
   name: End treatment
   datatype: String
   definition: The end bevel alternative.
+ExtensionDepth:
+  name: Extension depth
+  datatype: String
+  units: [in]
+  definition: Minimum depth of the extension "E".
 FabricHeight:
   name: Fabric height
   datatype: String
@@ -511,6 +559,11 @@ FlareRate:
   definition: >-
     "Maximum flare rate of guardrail should be 15:1 based on ETW"; up to 10:1 once the toe of cut slope
     intersects the back of the post.
+FlashingBeaconMastArmLength:
+  name: Flashing beacon mast arm length
+  datatype: String
+  units: [ft]
+  definition: Flashing beacon mast arm length.
 FlowRate:
   name: Flow rate
   datatype: String
@@ -530,6 +583,16 @@ FootingWidth:
   datatype: Real
   units: [ft]
   definition: 'W: overall footing width, toe edge to heel edge.'
+FoundationDepth:
+  name: Foundation depth
+  datatype: String
+  units: [ft]
+  definition: Depth of the foundation below finished grade.
+FoundationDiameter:
+  name: Foundation diameter
+  datatype: String
+  units: [ft]
+  definition: CIDH pile foundation diameter.
 FrontFaceReinforcement:
   name: Front face reinforcement
   datatype: String
@@ -615,6 +678,10 @@ GroundCase:
   definition: >-
     Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
     ground on the opposite side.
+GroundSlope:
+  name: Ground slope
+  datatype: String
+  definition: Ground at the foundation, which selects the CIDH length and footing size.
 HaunchDimension:
   name: Haunch dimension
   datatype: Real
@@ -707,13 +774,22 @@ InsideDiameter:
   definition: Pipe inside diameter "ID", the table row.
 InsideLength:
   name: Inside length
-  datatype: Real
+  datatype: String
   units: [ft]
   definition: Inside length of the device.
+InsideWidth:
+  name: Inside width
+  datatype: String
+  units: [ft]
+  definition: Minimum inside width "WI".
 InspectionTubes:
   name: Inspection tubes
   datatype: String
   definition: Whether the pile is built with or without inspection tubes.
+Installation:
+  name: Installation
+  datatype: String
+  definition: Where the flashing beacon is installed, as the sheet's details name it.
 InstallationCondition:
   name: Installation condition
   datatype: String
@@ -784,6 +860,49 @@ LoadingCase:
   name: Loading case
   datatype: String
   definition: The design loading case the sheet's table is read for.
+LoopConductorType:
+  name: Loop conductor type
+  datatype: String
+  definition: >-
+    Loop conductor type, which sets the slot width: "5/16" Min to 1/2" Max for Type 1 loop conductor",
+    "5/8" Max to 1/2" Min for Type 2".
+LoopConfiguration:
+  name: Loop configuration
+  datatype: String
+  definition: Loop detector configuration type (ES-5B).
+LoopLength:
+  name: Loop length
+  datatype: String
+  units: [ft]
+  definition: Saw cut loop length along the lane, as drawn.
+LoopWidth:
+  name: Loop width
+  datatype: String
+  units: [ft]
+  definition: Saw cut loop width across the lane, as drawn.
+LuminaireCount:
+  name: Luminaire count
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    Number of overhead sign luminaires, by length of sign panel (read off the sheet image): 1 for 5'-0"
+    to 16'-0", 2 for 17'-0" to 32'-0", 3 for 33'-0" to 48'-0", 4 for 49'-0" to 64'-0".
+LuminaireMastArmLength:
+  name: Luminaire mast arm length
+  datatype: String
+  units: [ft]
+  definition: Luminaire mast arm projected length "M"; 12'-0" "unless otherwise noted on the plans".
+LuminaireSpacing:
+  name: Luminaire spacing
+  datatype: Real
+  units: [ft]
+  definition: >-
+    "The first number listed is the dimension from the edge of the sign panel to the center of the end-most
+    sign luminaire. The second number listed is the dimension between centers of successive sign luminaire."
+    Read off the sheet image row by row: every row equals L/(2n) to the end-most luminaire and L/n between
+    luminaires, for panel length L and n luminaires (for example 5'-0": 2'-6"; 16'-0": 8'-0"; 17'-0":
+    4'-3":8'-6"; 32'-0": 8'-0":16'-0"; 33'-0": 5'-6":11'-0"; 41'-0": 6'-10":13'-8"; 49'-0": 6'-1 1/2":12'-3";
+    59'-0": 7'-4 1/2":14'-9"; 64'-0": 8'-0":16'-0"). The one-luminaire rows print only the edge distance.
 MarkerLegend:
   name: Marker legend
   datatype: String
@@ -844,10 +963,20 @@ MaximumFillHeight:
   datatype: Real
   units: [ft]
   definition: MAXIMUM HEIGHT OF FILL for the span and plate thickness.
+MaximumSag:
+  name: Maximum sag
+  datatype: Real
+  units: [in]
+  definition: '"Maximum dp" column of the pole selection table.'
 MaximumTensileTestForce:
   name: Maximum tensile test force
   datatype: String
   definition: Maximum tensile test force per pile, as printed (kips).
+MaximumWeight:
+  name: Maximum weight
+  datatype: String
+  units: [LB]
+  definition: Maximum weight of the box, as tabulated.
 MeshBurialDepth:
   name: Mesh burial depth
   datatype: Real
@@ -858,6 +987,11 @@ MeshHeight:
   datatype: Real
   units: [in]
   definition: Height of the hardware cloth above ground.
+MessageHeight:
+  name: Message height
+  datatype: Real
+  units: [in]
+  definition: Height of the message letters.
 MinimumPassagewaySpacing:
   name: Minimum passageway spacing
   datatype: Real
@@ -867,6 +1001,10 @@ MinimumPipeClass:
   name: Minimum pipe class
   datatype: String
   definition: '"MINIMUM CLASS AND D-LOAD" of RCP for the method and cover.'
+MinimumPoleClass:
+  name: Minimum pole class
+  datatype: String
+  definition: Minimum wood pole class from the pole selection table.
 ModuleArray:
   name: Module array
   datatype: String
@@ -876,6 +1014,17 @@ ModuleDiameter:
   datatype: String
   units: [ft]
   definition: Inside diameter of the module.
+MountingCondition:
+  name: Mounting condition
+  datatype: String
+  definition: >-
+    Elevation A on a CIDH pile foundation, or Elevation B barrier rail mounted (ES-6B anchorage, B11-80
+    or B11-82).
+MountingHeight:
+  name: Mounting height
+  datatype: String
+  units: [ft]
+  definition: Luminaire mounting height "P", by luminaire mast arm length as tabulated.
 MountingType:
   name: Mounting type
   datatype: String
@@ -915,6 +1064,21 @@ OutletPipeDiameter:
   datatype: Real
   units: [ft]
   definition: D2, "limited to 12' maximum diameter".
+OutsideLength:
+  name: Outside length
+  datatype: String
+  units: [ft]
+  definition: Outside length "LO", as the nominal range printed.
+OutsideWidth:
+  name: Outside width
+  datatype: String
+  units: [ft]
+  definition: Outside width "WO", as the nominal range printed.
+OverheadSpan:
+  name: Overhead span
+  datatype: Real
+  units: [ft]
+  definition: Overhead bundle horizontal span (Max).
 PaidLength:
   name: Paid length
   datatype: String
@@ -998,10 +1162,36 @@ PlateThickness:
   datatype: Real
   units: [in]
   definition: Specified steel plate thickness (includes galvanization).
+PoleBaseDiameter:
+  name: Pole base diameter
+  datatype: String
+  units: [in]
+  definition: Minimum outside diameter of the pole at the base.
+PoleCase:
+  name: Pole case
+  datatype: String
+  definition: >-
+    Pole case of the pole selection table: 1N dead end, 2N tangent without attachments, 3N tangent or
+    corner, 4N junction, 5N without overhead bundle (non-guyed, ES-18B).
+PoleEmbedment:
+  name: Pole embedment
+  datatype: String
+  units: [ft]
+  definition: Pole embedment "E" from the pole selection table.
+PoleHeight:
+  name: Pole height
+  datatype: String
+  units: [ft]
+  definition: Pole height "A" from the bottom of the base plate, as tabulated.
 PoleType:
   name: Pole type
   datatype: String
   definition: The pole the pedestal carries.
+PoleWallThickness:
+  name: Pole wall thickness
+  datatype: String
+  units: [in]
+  definition: Pole wall thickness, as tabulated.
 PostFootingDepth:
   name: Post footing depth
   datatype: String
@@ -1132,6 +1322,24 @@ ScreenedPipeLength:
   datatype: Real
   units: [ft]
   definition: Total screened pipe length "T_S".
+ServiceFrameType:
+  name: Service frame type
+  datatype: String
+  definition: Service frame on a utility wood pole (ES-2B), where the SCE arrangement is used.
+ServiceGroundingType:
+  name: Service grounding type
+  datatype: String
+  definition: >-
+    Service grounding Type A, or Type B "where service utility requires 18" clearance between grounding
+    electrode and the pole or service equipment enclosure".
+ServiceType:
+  name: Service type
+  datatype: String
+  definition: The pole mounted service installation type, as the sheet labels it.
+ServiceVoltage:
+  name: Service voltage
+  datatype: String
+  definition: Service voltage and phase as the sheet's wiring diagram prints it.
 SideClearance:
   name: Side clearance
   datatype: String
@@ -1143,6 +1351,31 @@ SideOpeningCount:
   units: [EA]
   definition: >-
     "More than one side opening may be required. Location and number as ordered by the Engineer."
+SignPanelLength:
+  name: Sign panel length
+  datatype: Real
+  units: [ft]
+  definition: Length of sign panel, 5'-0" to 64'-0" in 1'-0" steps in the table.
+SignalFace:
+  name: Signal face
+  datatype: String
+  definition: Special signal faces the sheet shows.
+SignalMastArmLength:
+  name: Signal mast arm length
+  datatype: String
+  units: [ft]
+  definition: >-
+    Signal mast arm projected length "E" the pole type takes; the boxed value is used "unless otherwise
+    noted on plans".
+SignalMounting:
+  name: Signal mounting
+  datatype: String
+  definition: Signal head mounting type, as ES-4A, ES-4C and ES-4E label them.
+SignalSectionSize:
+  name: Signal section size
+  datatype: Real
+  units: [in]
+  definition: Nominal signal section diameter.
 Skew:
   name: Skew
   datatype: String
@@ -1199,6 +1432,10 @@ Span:
   datatype: String
   units: [ft]
   definition: Clear span, as the sheet's table keys it.
+StandardUse:
+  name: Standard use
+  datatype: String
+  definition: What the standard carries, which sets its height (12'-0", 10'-0" or 7'-0" ±2").
 StemThickness:
   name: Stem thickness
   datatype: Real
@@ -1324,6 +1561,12 @@ TriangleHeight:
   datatype: String
   units: [ft]
   definition: Height of each triangle, "3'-0" Typ" (read off the sheet image).
+TurnCount:
+  name: Turn count
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    Number of turns of loop conductor in the slot ("3 turns loop conductors (unless otherwise specified)").
 UnderdrainLocation:
   name: Underdrain location
   datatype: String
@@ -1337,6 +1580,10 @@ VegetationControlWidthBehindPost:
   datatype: Real
   units: [in]
   definition: Extent of the vegetation control behind the post ("36" Typ").
+VisorType:
+  name: Visor type
+  datatype: String
+  definition: Visor form.
 WallDesignation:
   name: Wall designation
   datatype: String
@@ -1387,6 +1634,10 @@ WeldedWireFabricArea:
   name: Welded wire fabric area
   datatype: String
   definition: Minimum welded wire fabric "a" to "f", square inches per foot.
+WindVelocity:
+  name: Wind velocity
+  datatype: String
+  definition: Design wind velocity, mph, of the pole type designation.
 WingwallHeight:
   name: Wingwall height
   datatype: Real
