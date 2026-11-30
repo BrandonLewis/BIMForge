@@ -1,0 +1,962 @@
+# Caltrans 2025 dictionary, H series (planting and irrigation standard plans): one class per type the
+# sheets define, read from the sheets the inventory classes `type` and their details.
+# Built into bimforge/caltrans/dictionary/caltrans-2025.bsdd.json by
+# scripts/build_caltrans_dictionary.py. `ifc_reason`, `notes` and `unread` stay here:
+# `unread` lists what could not be read off the sheet, never guessed.
+
+- code: h2-planting
+  sheet: H2
+  also: [H3]
+  name: Planting (plant in a plant basin)
+  definition: >-
+    A plant set with its root ball in a plant basin of mulch around it, in one of three basin types for
+    flat and slope areas.
+  ifc:
+  - IfcGeographicElement
+  - IfcGeographicElementVEGETATION
+  ifc_reason: >-
+    IfcGeographicElement is "a generalization of all elements within a geographical landscape ... such
+    as trees"; VEGETATION is "plant life or plant cover". The basin is the form of the planting, so the
+    planting is the element (the inventory's reading of H2).
+  pset: null
+  spec_sections: [20]
+  pay_items:
+    '204035': PLANT (GROUP A) (EA)
+    '204036': PLANT (GROUP B) (EA)
+    '204003': PLANT (GROUP C) (EA)
+    '204005': PLANT (GROUP E) (EA)
+    '204006': PLANT (GROUP F) (EA)
+    '204008': PLANT (GROUP H) (EA)
+    '204009': PLANT (GROUP I) (EA)
+    '204011': PLANT (GROUP K) (EA)
+    '204013': PLANT (GROUP M) (EA)
+    '204010': PLANT (GROUP O) (EA)
+    '204020': PLANT (GROUP P) (EA)
+    '204015': PLANT (GROUP S) (EA)
+    '204038': PLANT (GROUP U) (EA)
+    '204025': PLANT (GROUP Z) (EA) (EA)
+  properties: []
+  notes: >-
+    Grouping class for basin Types I, II and III. IfcGeographicElement has no Pset_*Common with Reference.
+    "Basin area equivalent to 2'-0" Dia." Pay items: the plant group items (A to Z) pay for the plant
+    and its basin; which group applies is set by the project plant legend.
+- code: h2-plant-basin-type-i
+  sheet: H2
+  also: [H3]
+  name: Planting, basin Type I
+  definition: >-
+    Basin Type I: on flat ground "TOP OF ROOT BALL 1" ABOVE FG" and "BOTTOM OF BASIN 3" BELOW FG", 2'-0"
+    Dia; on slopes "BOTTOM OF BASIN 4" BELOW TOP OF ROOT BALL".
+  ifc:
+  - IfcGeographicElement
+  - IfcGeographicElementVEGETATION
+  ifc_reason: >-
+    IfcGeographicElement is "a generalization of all elements within a geographical landscape ... such
+    as trees"; VEGETATION is "plant life or plant cover". The basin is the form of the planting, so the
+    planting is the element (the inventory's reading of H2).
+  pset: null
+  parent: h2-planting
+  spec_sections: [20]
+  pay_items:
+    '204035': PLANT (GROUP A) (EA)
+    '204036': PLANT (GROUP B) (EA)
+    '204003': PLANT (GROUP C) (EA)
+    '204005': PLANT (GROUP E) (EA)
+    '204006': PLANT (GROUP F) (EA)
+    '204008': PLANT (GROUP H) (EA)
+    '204009': PLANT (GROUP I) (EA)
+    '204011': PLANT (GROUP K) (EA)
+    '204013': PLANT (GROUP M) (EA)
+    '204010': PLANT (GROUP O) (EA)
+    '204020': PLANT (GROUP P) (EA)
+    '204015': PLANT (GROUP S) (EA)
+    '204038': PLANT (GROUP U) (EA)
+    '204025': PLANT (GROUP Z) (EA) (EA)
+  properties:
+  - code: TerrainCase
+    role: parameter
+    values: [Flat Area, Slope Area]
+    definition: Section the basin is drawn for.
+  notes: >-
+    "* Basin area equivalent to 2'-0" Dia." The basin type for each plant is given in the project plant
+    legend (H4 Note 2).
+- code: h2-plant-basin-type-ii
+  sheet: H2
+  also: [H3]
+  name: Planting, basin Type II
+  definition: >-
+    Basin Type II: as Type I with a raised rim, "TOP OF BASIN 3" ABOVE FG" on flat ground and "TOP OF
+    BASIN 4" ABOVE TOP OF ROOT BALL" on slopes.
+  ifc:
+  - IfcGeographicElement
+  - IfcGeographicElementVEGETATION
+  ifc_reason: >-
+    IfcGeographicElement is "a generalization of all elements within a geographical landscape ... such
+    as trees"; VEGETATION is "plant life or plant cover". The basin is the form of the planting, so the
+    planting is the element (the inventory's reading of H2).
+  pset: null
+  parent: h2-planting
+  spec_sections: [20]
+  pay_items:
+    '204035': PLANT (GROUP A) (EA)
+    '204036': PLANT (GROUP B) (EA)
+    '204003': PLANT (GROUP C) (EA)
+    '204005': PLANT (GROUP E) (EA)
+    '204006': PLANT (GROUP F) (EA)
+    '204008': PLANT (GROUP H) (EA)
+    '204009': PLANT (GROUP I) (EA)
+    '204011': PLANT (GROUP K) (EA)
+    '204013': PLANT (GROUP M) (EA)
+    '204010': PLANT (GROUP O) (EA)
+    '204020': PLANT (GROUP P) (EA)
+    '204015': PLANT (GROUP S) (EA)
+    '204038': PLANT (GROUP U) (EA)
+    '204025': PLANT (GROUP Z) (EA) (EA)
+  properties:
+  - code: TerrainCase
+    role: parameter
+    values: [Flat Area, Slope Area]
+    definition: Section the basin is drawn for.
+  notes: >-
+    "* Basin area equivalent to 2'-0" Dia." The basin type for each plant is given in the project plant
+    legend (H4 Note 2).
+- code: h2-plant-basin-type-iii
+  sheet: H2
+  also: [H3]
+  name: Planting, basin Type III
+  definition: >-
+    Basin Type III: against a fence or face of wall, "PLANT AS CLOSE TO FENCE OR WALL AS POSSIBLE", the
+    basin on the open side only.
+  ifc:
+  - IfcGeographicElement
+  - IfcGeographicElementVEGETATION
+  ifc_reason: >-
+    IfcGeographicElement is "a generalization of all elements within a geographical landscape ... such
+    as trees"; VEGETATION is "plant life or plant cover". The basin is the form of the planting, so the
+    planting is the element (the inventory's reading of H2).
+  pset: null
+  parent: h2-planting
+  spec_sections: [20]
+  pay_items:
+    '204035': PLANT (GROUP A) (EA)
+    '204036': PLANT (GROUP B) (EA)
+    '204003': PLANT (GROUP C) (EA)
+    '204005': PLANT (GROUP E) (EA)
+    '204006': PLANT (GROUP F) (EA)
+    '204008': PLANT (GROUP H) (EA)
+    '204009': PLANT (GROUP I) (EA)
+    '204011': PLANT (GROUP K) (EA)
+    '204013': PLANT (GROUP M) (EA)
+    '204010': PLANT (GROUP O) (EA)
+    '204020': PLANT (GROUP P) (EA)
+    '204015': PLANT (GROUP S) (EA)
+    '204038': PLANT (GROUP U) (EA)
+    '204025': PLANT (GROUP Z) (EA) (EA)
+  properties:
+  - code: TerrainCase
+    role: parameter
+    values: [Flat Area, Slope Area]
+    definition: Section the basin is drawn for.
+  notes: >-
+    "* Basin area equivalent to 2'-0" Dia." The basin type for each plant is given in the project plant
+    legend (H4 Note 2).
+- code: h3-foliage-protector
+  sheet: H3
+  name: Foliage protector
+  definition: >-
+    A wire mesh cylinder around a plant above finished grade, with a jute mesh cover 4"+/- deep at the
+    top wrapped with two wraps of twine, tied with tie wire to 3 wood or rebar support stakes driven 1'-0"
+    Min below FG (Notes 1 and 2; read off the sheet image).
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No specific IFC4X3 class fits; IfcBuildingElementProxy "provides the same functionality as subtypes
+    of IfcBuiltElement, but without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  part_of: h2-planting
+  spec_sections: [20]
+  pay_items:
+    '205051': FOLIAGE PROTECTOR (EA)
+  properties: []
+  notes: >-
+    Paid on its own (205051 FOLIAGE PROTECTOR, EA). "For wood support stakes: a. Fasten wood screws 2"
+    from top of stake and 1" above FG. b. Secure wire mesh to stake with screws and tie wire." "For rebar
+    support stakes, secure wire mesh to stake with tie wire." The 1'-6" Min on H3 is the tree stake embedment
+    of the tree staking detail, not the foliage protector (read off the sheet image).
+- code: h3-root-protector
+  sheet: H3
+  name: Root protector
+  definition: >-
+    A "wire mesh cylinder with bottom" set in the planting hole around the root ball, the top of the cylinder
+    3" above finished grade (read off the sheet image).
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No specific IFC4X3 class fits; IfcBuildingElementProxy "provides the same functionality as subtypes
+    of IfcBuiltElement, but without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  part_of: h2-planting
+  spec_sections: [20]
+  pay_items:
+    '205061': ROOT PROTECTOR (EA)
+  properties: []
+  notes: >-
+    Paid on its own (205061 ROOT PROTECTOR, EA). The root protector has its own section on H3; the 4"
+    and 1'-6" Min belong to the tree staking detail and the 1'-0" Min to the foliage protector stakes
+    (read off the sheet image).
+- code: h4-riser-sprinkler-assembly-type-i
+  sheet: H4
+  also: [H9]
+  name: Riser sprinkler assembly, riser Type I
+  definition: >-
+    A sprinkler on a Riser Type I: riser of rigid pipe with a "PL COUPLING (T x T)" 1" above finished
+    grade and couplings "AS REQUIRED (SAME MATERIAL AS RISER)" below the sprinkler.
+  ifc: [IfcLiquidTerminal]
+  ifc_reason: >-
+    IfcLiquidTerminal is "a terminating or origination point for the transfer of liquid ... where the
+    liquid distribution system interacts with the external environment", which a sprinkler on its riser
+    is. No predefined type fits (HOSEREEL, LOADINGARM). IfcFireSuppressionTerminal SPRINKLER was not used:
+    that entity is for "delivering a fluid ... that will suppress a fire".
+  pset: null
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties:
+  - code: RiserType
+    role: parameter
+    values: [I]
+    definition: Riser form, as the sheet labels it.
+  - code: SprinklerType
+    role: project
+    definition: '"See Project Plans for type and quantity of sprinklers."'
+  notes: >-
+    IfcLiquidTerminal has no Pset_*Common with Reference. Riser height is dimensioned but not given; the
+    sprinkler and riser are set from the project plans. Gear driven sprinklers are paid as 208446.
+- code: h4-riser-sprinkler-assembly-type-ii
+  sheet: H4
+  also: [H9]
+  name: Riser sprinkler assembly, riser Type II
+  definition: >-
+    A sprinkler on a Riser Type II: one-piece rigid riser with couplings "AS REQUIRED (SAME MATERIAL AS
+    RISER)" at the sprinkler.
+  ifc: [IfcLiquidTerminal]
+  ifc_reason: >-
+    IfcLiquidTerminal is "a terminating or origination point for the transfer of liquid ... where the
+    liquid distribution system interacts with the external environment", which a sprinkler on its riser
+    is. No predefined type fits (HOSEREEL, LOADINGARM). IfcFireSuppressionTerminal SPRINKLER was not used:
+    that entity is for "delivering a fluid ... that will suppress a fire".
+  pset: null
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties:
+  - code: RiserType
+    role: parameter
+    values: [II]
+    definition: Riser form, as the sheet labels it.
+  - code: SprinklerType
+    role: project
+    definition: '"See Project Plans for type and quantity of sprinklers."'
+  notes: >-
+    IfcLiquidTerminal has no Pset_*Common with Reference. Riser height is dimensioned but not given; the
+    sprinkler and riser are set from the project plans. Gear driven sprinklers are paid as 208446.
+- code: h4-riser-sprinkler-assembly-type-iii
+  sheet: H4
+  also: [H9]
+  name: Riser sprinkler assembly, riser Type III
+  definition: 'A sprinkler on a Riser Type III: "FLEXIBLE RISER" from below grade to the sprinkler.'
+  ifc: [IfcLiquidTerminal]
+  ifc_reason: >-
+    IfcLiquidTerminal is "a terminating or origination point for the transfer of liquid ... where the
+    liquid distribution system interacts with the external environment", which a sprinkler on its riser
+    is. No predefined type fits (HOSEREEL, LOADINGARM). IfcFireSuppressionTerminal SPRINKLER was not used:
+    that entity is for "delivering a fluid ... that will suppress a fire".
+  pset: null
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties:
+  - code: RiserType
+    role: parameter
+    values: [III]
+    definition: Riser form, as the sheet labels it.
+  - code: SprinklerType
+    role: project
+    definition: '"See Project Plans for type and quantity of sprinklers."'
+  notes: >-
+    IfcLiquidTerminal has no Pset_*Common with Reference. Riser height is dimensioned but not given; the
+    sprinkler and riser are set from the project plans. Gear driven sprinklers are paid as 208446.
+- code: h4-riser-sprinkler-assembly-type-iv
+  sheet: H4
+  also: [H9]
+  name: Riser sprinkler assembly, riser Type IV
+  definition: >-
+    A sprinkler on a Riser Type IV: riser clamped with stainless steel hose clamps to a #4 Reinf BAR driven
+    1'-6" Min, with a "PL COUPLING OR FLOW SHUTOFF DEVICE (T x T) (WHEN REQUIRED)", 3" Max above the bar.
+  ifc: [IfcLiquidTerminal]
+  ifc_reason: >-
+    IfcLiquidTerminal is "a terminating or origination point for the transfer of liquid ... where the
+    liquid distribution system interacts with the external environment", which a sprinkler on its riser
+    is. No predefined type fits (HOSEREEL, LOADINGARM). IfcFireSuppressionTerminal SPRINKLER was not used:
+    that entity is for "delivering a fluid ... that will suppress a fire".
+  pset: null
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties:
+  - code: RiserType
+    role: parameter
+    values: [IV]
+    definition: Riser form, as the sheet labels it.
+  - code: SprinklerType
+    role: project
+    definition: '"See Project Plans for type and quantity of sprinklers."'
+  notes: >-
+    IfcLiquidTerminal has no Pset_*Common with Reference. Riser height is dimensioned but not given; the
+    sprinkler and riser are set from the project plans. Gear driven sprinklers are paid as 208446.
+- code: h4-riser-sprinkler-assembly-type-v
+  sheet: H4
+  also: [H9]
+  name: Riser sprinkler assembly, riser Type V
+  definition: >-
+    A sprinkler on a Riser Type V: "FLEXIBLE HOSE" 2'-6" Min to 4'-0" Max from a PL adapter at the supply
+    line to the sprinkler, "TOP OF SPRINKLER 3" ABOVE TOP OF ROOT BALL", set at the edge of the root ball
+    of a tree, shrub or vine.
+  ifc: [IfcLiquidTerminal]
+  ifc_reason: >-
+    IfcLiquidTerminal is "a terminating or origination point for the transfer of liquid ... where the
+    liquid distribution system interacts with the external environment", which a sprinkler on its riser
+    is. No predefined type fits (HOSEREEL, LOADINGARM). IfcFireSuppressionTerminal SPRINKLER was not used:
+    that entity is for "delivering a fluid ... that will suppress a fire".
+  pset: null
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties:
+  - code: RiserType
+    role: parameter
+    values: [V]
+    definition: Riser form, as the sheet labels it.
+  - code: SprinklerType
+    role: project
+    definition: '"See Project Plans for type and quantity of sprinklers."'
+  notes: >-
+    IfcLiquidTerminal has no Pset_*Common with Reference. Riser height is dimensioned but not given; the
+    sprinkler and riser are set from the project plans. Gear driven sprinklers are paid as 208446.
+- code: h4-tree-well-sprinkler-assembly
+  sheet: H4
+  also: [H9]
+  name: Tree well sprinkler assembly
+  definition: >-
+    A bubbler on a riser inside a "4" Dia PERFORATED DRAIN PIPE, FILLED WITH GRAVEL, HOLES FACING ROOT
+    BALL" with a removable drain grate, in the plant basin of a tree, shrub or vine, fed from the lateral
+    supply line through a swing joint.
+  ifc: [IfcLiquidTerminal]
+  ifc_reason: >-
+    IfcLiquidTerminal is "a terminating or origination point for the transfer of liquid ... where the
+    liquid distribution system interacts with the external environment", which a sprinkler on its riser
+    is. No predefined type fits (HOSEREEL, LOADINGARM). IfcFireSuppressionTerminal SPRINKLER was not used:
+    that entity is for "delivering a fluid ... that will suppress a fire".
+  pset: null
+  spec_sections: [20]
+  pay_items:
+    '208445': TREE WELL SPRINKLER ASSEMBLY (EA)
+  properties:
+  - code: SprinklerType
+    role: project
+    definition: '"See Project Plans for type and quantity of sprinklers."'
+  notes: >-
+    Top of drain pipe "1" Min TO 2" Max CLEARANCE" below FG; swing joint 4" Min Clr. IfcLiquidTerminal
+    has no Pset_*Common with Reference.
+- code: h5-swing-joint-type-i
+  sheet: H5
+  name: Swing joint Type I
+  definition: >-
+    The fitting assembly joining a sprinkler riser to the supply line: PL street ell (T x T), "PL NIPPLE
+    LENGTH 1'-0"", PL street ell and PL ell (T x T) to the riser.
+  ifc: [IfcPipeFitting, IfcPipeFittingBEND]
+  ifc_reason: >-
+    IfcPipeFitting is "a junction or transition in a piping flow distribution system used to connect pipe
+    segments"; BEND is "a fitting with typically two ports used to change the direction of flow", as the
+    swing joint turns flow from the supply line up into the riser.
+  pset: Pset_PipeFittingTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+    '208449': POP-UP SPRINKLER ASSEMBLY (EA)
+    '208447': POP-UP SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties: []
+  notes: >-
+    No item pays for a swing joint on its own; it is installed within the sprinkler assembly items listed.
+- code: h5-swing-joint-type-ii
+  sheet: H5
+  name: Swing joint Type II
+  definition: >-
+    The fitting assembly joining a sprinkler riser to the supply line: PL street ell (T x T), PL adapter
+    (S x T), "FLEXIBLE HOSE LENGTH 2'-0" Min" and PL ell (S x T) to the riser.
+  ifc: [IfcPipeFitting, IfcPipeFittingBEND]
+  ifc_reason: >-
+    IfcPipeFitting is "a junction or transition in a piping flow distribution system used to connect pipe
+    segments"; BEND is "a fitting with typically two ports used to change the direction of flow", as the
+    swing joint turns flow from the supply line up into the riser.
+  pset: Pset_PipeFittingTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+    '208449': POP-UP SPRINKLER ASSEMBLY (EA)
+    '208447': POP-UP SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties: []
+  notes: >-
+    No item pays for a swing joint on its own; it is installed within the sprinkler assembly items listed.
+- code: h5-swing-joint-type-iii
+  sheet: H5
+  name: Swing joint Type III
+  definition: >-
+    The fitting assembly joining a sprinkler riser to the supply line: two PL street ells (T x T) directly
+    from the supply line to the riser.
+  ifc: [IfcPipeFitting, IfcPipeFittingBEND]
+  ifc_reason: >-
+    IfcPipeFitting is "a junction or transition in a piping flow distribution system used to connect pipe
+    segments"; BEND is "a fitting with typically two ports used to change the direction of flow", as the
+    swing joint turns flow from the supply line up into the riser.
+  pset: Pset_PipeFittingTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208448': RISER SPRINKLER ASSEMBLY (EA)
+    '208446': RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+    '208449': POP-UP SPRINKLER ASSEMBLY (EA)
+    '208447': POP-UP SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)
+  properties: []
+  notes: >-
+    No item pays for a swing joint on its own; it is installed within the sprinkler assembly items listed.
+- code: h5-sprinkler-protector-type-i
+  sheet: H5
+  name: Sprinkler protector Type I
+  definition: >-
+    A 1'-2" x 1'-2" PCC pad, 4" deep, cast around a sprinkler at finished grade, the sprinkler in a formed
+    opening with 1/2" Clr and 1" Clr below.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No specific IFC4X3 class fits; IfcBuildingElementProxy "provides the same functionality as subtypes
+    of IfcBuiltElement, but without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [20]
+  pay_items: {}
+  properties:
+  - code: ProtectorSize
+    role: output
+    unit: ft
+    values: [1'-2" x 1'-2"]
+    definition: Plan size of the PCC protector.
+  notes: No item in the 2026-04-20 item code list pays for a sprinkler protector on its own.
+- code: h5-sprinkler-protector-type-ii
+  sheet: H5
+  name: Sprinkler protector Type II
+  definition: >-
+    A 1'-8" x 1'-8" PCC pad, 4" deep, cast around a sprinkler at finished grade, the sprinkler in a formed
+    opening with 1/2" Clr and 1" Clr below.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No specific IFC4X3 class fits; IfcBuildingElementProxy "provides the same functionality as subtypes
+    of IfcBuiltElement, but without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [20]
+  pay_items: {}
+  properties:
+  - code: ProtectorSize
+    role: output
+    unit: ft
+    values: [1'-8" x 1'-8"]
+    definition: Plan size of the PCC protector.
+  notes: No item in the 2026-04-20 item code list pays for a sprinkler protector on its own.
+- code: h6-wye-strainer-assembly
+  sheet: H6
+  name: Wye strainer assembly
+  definition: >-
+    A wye strainer in the supply line in a valve box, "POSITION STRAINER BARREL 45° FROM Horiz", with
+    a 3/4" loose key GARV and galvanized steel street ell.
+  ifc: [IfcFilter, IfcFilterSTRAINER]
+  ifc_reason: >-
+    IfcFilter removes unwanted matter from a fluid; STRAINER is "a filter used to remove particulates
+    from a fluid".
+  pset: Pset_FilterTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '206630': 3/4" WYE STRAINER ASSEMBLY (EA)
+    '206631': 1" WYE STRAINER ASSEMBLY (EA)
+    '206632': 1 1/4" WYE STRAINER ASSEMBLY (EA)
+    '206633': 1 1/2" WYE STRAINER ASSEMBLY (EA)
+    '206634': 2" WYE STRAINER ASSEMBLY (EA)
+    '206635': 2 1/2" WYE STRAINER ASSEMBLY (EA)
+    '206636': 3" WYE STRAINER ASSEMBLY (EA)
+  properties:
+  - code: NominalDiameter
+    role: parameter
+    unit: in
+    values: [3/4", 1", 1 1/4", 1 1/2", 2", 2 1/2", 3"]
+    definition: Nominal size of the strainer (the item sizes).
+  notes: >-
+    H7: "Wye strainer and fittings must be the same size as the backflow preventer shown on the plans."
+    2" Min to 4" Max below the valve box cover.
+- code: h6-remote-control-valve
+  sheet: H6
+  also: [H9]
+  name: Valve in valve box (remote control valve)
+  definition: >-
+    A valve in the supply line set in a valve box, 2" Min to 4" Max below the cover, with the "INLET FOR
+    STRAIGHT PATTERN VALVE".
+  ifc: [IfcValve, IfcValveISOLATING]
+  ifc_reason: >-
+    IfcValve is "used in a building services piping distribution system to control or modulate the flow";
+    ISOLATING is a "valve that closes off flow in a pipeline", as a remote control valve opens and closes
+    an irrigation circuit.
+  pset: Pset_ValveTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '206561': 3/4" REMOTE CONTROL VALVE (EA)
+    '206562': 1" REMOTE CONTROL VALVE (EA)
+    '206563': 1 1/4" REMOTE CONTROL VALVE (EA)
+    '206564': 1 1/2" REMOTE CONTROL VALVE (EA)
+    '206565': 2" REMOTE CONTROL VALVE (EA)
+    '206566': 2 1/2" REMOTE CONTROL VALVE (EA)
+    '206567': 3" REMOTE CONTROL VALVE (EA)
+    '206568': 4" REMOTE CONTROL VALVE (EA)
+    '206570': REMOTE CONTROL VALVE WITH FLOW SENSOR (EA)
+    '206571': REMOTE CONTROL VALVE WITH PRESSURE REGULATOR (EA)
+  properties:
+  - code: NominalDiameter
+    role: parameter
+    unit: in
+    values: [3/4", 1", 1 1/4", 1 1/2", 2", 2 1/2", 3", 4"]
+    definition: Nominal valve size (the item sizes).
+  notes: >-
+    The valve box carries an identification label: "FOR CONTROLLER AND STATION NUMBER SEE PROJECT PLANS";
+    "RECYCLED WATER WARNING SIGN WHEN REQUIRED". H9: 12" downstream of RCV, 18" upstream of RCV.
+  unread: >-
+    The H6 detail is labelled only "VALVE" on the sheet image too; reading it as the remote control valve
+    (the valve the sheet's valve box identification and drip valve assembly name) is a judgment. Gate
+    and ball valve items are not listed.
+- code: h6-valve-box
+  sheet: H6
+  name: Valve box
+  definition: >-
+    A valve box with cover set on 6" Min of 3/4" Dia gravel or crushed rock and woven wire cloth, its
+    cover 2" above finished grade, with an identification label bolted to the cover.
+  ifc:
+  - IfcDistributionChamberElement
+  - IfcDistributionChamberElementVALVECHAMBER
+  ifc_reason: >-
+    IfcDistributionChamberElement is "a formed volume used in a distribution system"; VALVECHAMBER is
+    "a chamber that houses a valve", as the valve box does.
+  pset: Pset_DistributionChamberElementCommon
+  spec_sections: [20]
+  pay_items: {}
+  properties: []
+  notes: >-
+    Paid within the valve and assembly items it houses; 208565 REPLACE VALVE BOX COVER is work on existing
+    boxes.
+- code: h6-drip-valve-assembly
+  sheet: H6
+  name: Drip valve assembly
+  definition: >-
+    A remote control valve (RCV), wye filter and pressure regulator in series in the supply line, in one
+    valve box with "2" CLEARANCE ON ALL SIDES".
+  ifc: [IfcElementAssembly]
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; the valve, filter
+    and regulator form one assembly paid as one unit. No predefined type fits.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [20]
+  pay_items:
+    '208450': DRIP VALVE ASSEMBLY (EA)
+  properties: []
+- code: h6-garden-valve-assembly
+  sheet: H6
+  name: Garden valve assembly
+  definition: >-
+    A 3/4" loose key GARV on a 3/4" GSP riser clamped to a #4 rebar with two stainless steel hose clamps,
+    18" below and 6" above finished grade, with a 3/8" location marker post beside it.
+  ifc: [IfcValve, IfcValveFAUCET]
+  ifc_reason: >-
+    IfcValve controls the flow of the fluid; FAUCET is a "faucet valve typically used as a flow discharge",
+    as the garden valve (a hose valve) is.
+  pset: Pset_ValveTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208444': GARDEN VALVE ASSEMBLY (EA)
+  properties: []
+  notes: 'Location marker: 2''-0" above and 1''-0" below FG; not paid on its own.'
+- code: h7-backflow-preventer-assembly
+  sheet: H7
+  also: [H9]
+  name: Backflow preventer assembly
+  definition: >-
+    A backflow preventer with wye strainer, ball or gate valves, unions and a tee with threaded plug on
+    a PCC pad, on the supply line (main) from the water meter, with concrete thrust blocks, in a one piece
+    or two piece backflow preventer enclosure.
+  ifc: [IfcValve, IfcValveDOUBLECHECK]
+  ifc_reason: >-
+    IfcValve controls flow in a piping system; DOUBLECHECK is "an assembly that incorporates two valves
+    used to prevent backflow".
+  pset: Pset_ValveTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208422': 3/4" BACKFLOW PREVENTER ASSEMBLY (EA)
+    '208423': 1" BACKFLOW PREVENTER ASSEMBLY (EA)
+    '208424': 1 1/4" BACKFLOW PREVENTER ASSEMBLY (EA)
+    '208425': 1 1/2" BACKFLOW PREVENTER ASSEMBLY (EA)
+    '208426': 2" BACKFLOW PREVENTER ASSEMBLY (EA)
+    '208427': 2 1/2" BACKFLOW PREVENTER ASSEMBLY (EA)
+    '208428': 3" BACKFLOW PREVENTER ASSEMBLY (EA)
+    '208430': 4" BACKFLOW PREVENTER ASSEMBLY (EA)
+  properties:
+  - code: NominalDiameter
+    role: parameter
+    unit: in
+    values: [3/4", 1", 1 1/4", 1 1/2", 2", 2 1/2", 3", 4"]
+    definition: Nominal size of the backflow preventer (the item sizes).
+  notes: >-
+    Thrust block: "Min 1 CF OF PCC FOR SUPPLY LINE (MAIN) PIPE 1 1/2" AND SMALLER, Min 2 CF ... 2" AND
+    LARGER". "Supply line (main) pipe installed from the water meter to the backflow preventer assembly
+    must be the same type of pipe used for the backflow preventer assembly manifold pipe." "All metal
+    in contact with soil and portland cement concrete must be wrapped with 2" wide plastic backed adhesive
+    polyethylene tape 20 mil thick." "The connector must be located 6 to 9 inches away from the edge of
+    PCC pad."
+- code: h7-backflow-preventer-enclosure
+  sheet: H7
+  name: Backflow preventer enclosure
+  definition: >-
+    A lockable mesh enclosure over the backflow preventer assembly on its PCC pad, with lifting handles,
+    lock guard, clasp or latch for padlock and pivot points, "In one piece enclosure" or "In two piece
+    enclosure".
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No specific IFC4X3 class fits; IfcBuildingElementProxy "provides the same functionality as subtypes
+    of IfcBuiltElement, but without having a predefined meaning".
+  pset: Pset_BuildingElementProxyCommon
+  part_of: h7-backflow-preventer-assembly
+  spec_sections: [20]
+  pay_items:
+    '208440': BACKFLOW PREVENTER ENCLOSURE (EA)
+  properties:
+  - code: Variant
+    role: parameter
+    values: [One piece enclosure, Two piece enclosure]
+    definition: Variant of the type, as the sheet names it.
+  notes: >-
+    Paid on its own (208440 BACKFLOW PREVENTER ENCLOSURE). PCC pad 6" Min beyond the enclosure on all
+    sides.
+- code: h7-backflow-preventer-blanket
+  sheet: H7
+  name: Backflow preventer blanket
+  definition: >-
+    An insulating blanket over the backflow preventer inside the enclosure ("BACKFLOW PREVENTER WITH BLANKET").
+  ifc: [IfcCovering, IfcCoveringINSULATION]
+  ifc_reason: >-
+    IfcCovering "covers some part of another element and is fully dependent on that other element"; INSULATION
+    is "used to insulate an element for thermal ... purposes".
+  pset: Pset_CoveringCommon
+  part_of: h7-backflow-preventer-assembly
+  spec_sections: [20]
+  pay_items:
+    '208441': BACKFLOW PREVENTER BLANKET (EA)
+  properties: []
+  notes: Paid on its own (208441 BACKFLOW PREVENTER BLANKET).
+- code: h7-flow-sensor
+  sheet: H7
+  name: Flow sensor
+  definition: >-
+    A tee mounted flow sensor in the supply line in a valve box, wired to the irrigation controller ("COIL
+    3'-0" OF WIRE IN BOX"), with "10 x PIPE Dia Min OF STRAIGHT UNINTERUPTED FLOW UPSTREAM" and "5 x PIPE
+    Dia Min ... DOWNSTREAM".
+  ifc: [IfcSensor, IfcSensorFLOWSENSOR]
+  ifc_reason: >-
+    IfcSensor is a device that measures a physical quantity; FLOWSENSOR is "a device that senses or detects
+    flow in a fluid".
+  pset: Pset_SensorTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208442': FLOW SENSOR (EA)
+  properties: []
+- code: h8-quick-coupling-valve
+  sheet: H8
+  name: Quick coupling valve
+  definition: >-
+    A quick coupling valve with dust cap on a GSP nipple and check valve, clamped to a #4 rebar, on a
+    galvanized steel ell from the supply line, set in a valve box on gravel with a 1 CF thrust block.
+  ifc: [IfcValve, IfcValveDRAWOFFCOCK]
+  ifc_reason: >-
+    IfcValve controls the flow of the fluid; DRAWOFFCOCK is "a valve used to remove fluid from a piping
+    system", as the quick coupler draws water off the supply line through a key.
+  pset: Pset_ValveTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208649': QUICK COUPLING VALVE (EA)
+  properties: []
+  notes: >-
+    "WHEN USED WITH RECYCLED WATER, REPLACE GSP PIPE FITTINGS WITH PVC AND COUPLING." RSP H8 (April 20,
+    2026).
+- code: h8-cam-coupler-assembly
+  sheet: H8
+  name: Cam coupler assembly
+  definition: >-
+    A cam coupler with dust cap on a GSP nipple and a check valve "INSTALL IN DIRECTION OF FLOW", clamped
+    to a #4 rebar, on a galvanized steel ell from the supply line, in a valve box on gravel with a 1 CF
+    thrust block.
+  ifc: [IfcPipeFitting, IfcPipeFittingCONNECTOR]
+  ifc_reason: >-
+    IfcPipeFitting connects pipe segments; CONNECTOR is a "fitting, typically used to join two ports together",
+    as the cam coupler joins a hose to the supply line.
+  pset: Pset_PipeFittingTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208562': CAM COUPLER ASSEMBLY (EA)
+  properties: []
+- code: h8-check-valve
+  sheet: H8
+  name: Check valve
+  definition: >-
+    The check valve on the riser of the quick coupling valve and cam coupler assembly, installed in the
+    direction of flow.
+  ifc: [IfcValve, IfcValveCHECK]
+  ifc_reason: >-
+    IfcValve controls the flow of the fluid; CHECK is a "valve that permits water to flow in one direction
+    only".
+  pset: Pset_ValveTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208670': CHECK VALVE (EA)
+  properties: []
+  notes: >-
+    Paid on its own where the project lists 208670 CHECK VALVE; drawn within both H8 assemblies, so part_of
+    is left empty.
+- code: h8-irrigation-conduit
+  sheet: H8
+  name: Irrigation conduit (under traveled way)
+  definition: >-
+    A conduit carrying the irrigation supply line and control and neutral conductors (CNC) under the traveled
+    way, turned up with a long sweep ell and bushing into a No. 5 pull box at each end (4'-0" Min), with
+    a Type G pavement marker and a 2 CF thrust block.
+  ifc: [IfcCovering, IfcCoveringSLEEVING]
+  ifc_reason: >-
+    IfcCovering "covers some part of another element and is fully dependent on that other element"; SLEEVING
+    is "used to isolate a distribution element from a space in which it is contained", as the conduit
+    sleeve carries the supply line under pavement.
+  pset: Pset_CoveringCommon
+  spec_sections: [20]
+  pay_items:
+    '208688': PVC PIPE CONDUIT (LF)
+    '208702': 8" ABS COMPOSITE PIPE CONDUIT (LF)
+    '208703': 10" ABS COMPOSITE PIPE CONDUIT (LF)
+    '208704': 12" ABS COMPOSITE PIPE CONDUIT (LF)
+    '208738': 8" CORRUGATED HIGH DENSITY POLYETHYLENE PIPE CONDUIT (LF)
+    '208739': 10" CORRUGATED HIGH DENSITY POLYETHYLENE PIPE CONDUIT (LF)
+    '208740': 12" CORRUGATED HIGH DENSITY POLYETHYLENE PIPE CONDUIT (LF)
+    '208756': 6" CORRUGATED STEEL PIPE CONDUIT (.064" THICK) (LF)
+    '208758': 8" CORRUGATED STEEL PIPE CONDUIT (.064" THICK) (LF)
+    '208760': 10" CORRUGATED STEEL PIPE CONDUIT (.064" THICK) (LF)
+    '208762': 12" CORRUGATED STEEL PIPE CONDUIT (.064" THICK) (LF)
+    '208813': 1 1/4" WELDED STEEL PIPE CONDUIT (LF)
+    '208814': 1 1/2" WELDED STEEL PIPE CONDUIT (LF)
+    '208815': 2" WELDED STEEL PIPE CONDUIT (LF)
+    '208816': 3" WELDED STEEL PIPE CONDUIT (LF)
+    '208817': 4" WELDED STEEL PIPE CONDUIT (LF)
+    '208818': 6" WELDED STEEL PIPE CONDUIT (LF)
+    '208819': 8" WELDED STEEL PIPE CONDUIT (LF)
+    '208820': 10" WELDED STEEL PIPE CONDUIT (LF)
+    '208821': 12" WELDED STEEL PIPE CONDUIT (LF)
+  properties:
+  - code: CoverDepth
+    role: output
+    unit: in
+    values: [40" to 50"]
+    definition: Depth below surface to the conduit (Note 1).
+  notes: >-
+    "CNC IN CONDUIT (ADD PULL WIRE IF NO CNC ARE BEING INSTALLED)." "CAP THE END." Pay items: the irrigation
+    pipe conduit items by material and size; which applies is set by the project.
+  unread: >-
+    The sheet does not name the conduit material (confirmed on the sheet image, which labels it only "IRRIGATION
+    CONDUIT"); listing all section 20 pipe conduit items is a judgment.
+- code: h8-pvc-pipe-conduit-sleeve
+  sheet: H8
+  name: PVC pipe conduit (sleeve)
+  definition: >-
+    A PVC pipe conduit (sleeve) around the irrigation supply line "Under sidewalks, driveways pavement,
+    slope paving, paved ditches and paths", extending 6" beyond the surfacing.
+  ifc: [IfcCovering, IfcCoveringSLEEVING]
+  ifc_reason: >-
+    IfcCovering "covers some part of another element and is fully dependent on that other element"; SLEEVING
+    is "used to isolate a distribution element from a space in which it is contained", as the conduit
+    sleeve carries the supply line under pavement.
+  pset: Pset_CoveringCommon
+  spec_sections: [20]
+  pay_items:
+    '208690': PVC PIPE CONDUIT (SLEEVE) (LF)
+  properties:
+  - code: CoverDepth
+    role: output
+    unit: in
+    values: [12" downstream of RCV, 18" upstream of RCV]
+    definition: >-
+      Depth below the surfacing to the sleeve, dimensioned "SEE NOTE 2" in the section; Note 2 of RSP
+      H8: "12" downstream of RCV, 18" upstream of RCV" (read off the sheet image; the same depths as the
+      H9 irrigation trench notes).
+- code: h10-irrigation-controller-enclosure-cabinet
+  sheet: H10
+  name: Irrigation controller enclosure cabinet
+  definition: >-
+    A gasketed steel enclosure cabinet with mounting panel and space for an irrigation controller (and
+    a 2nd controller when required), on a concrete foundation and pad with anchor bolts and leveling nuts,
+    with a vandal resistant rain sensor enclosure and dome antenna when required.
+  ifc: [IfcFurniture, IfcFurnitureTECHNICALCABINET]
+  ifc_reason: >-
+    IfcFurniture includes cabinets "which may or may not be permanently attached"; TECHNICALCABINET is
+    "a piece of furniture for holding, displaying and protecting technical appliances", the controllers.
+  pset: Pset_FurnitureTypeCommon
+  spec_sections: [20]
+  pay_items:
+    '208301': IRRIGATION CONTROLLER ENCLOSURE CABINET (EA)
+  properties:
+  - code: ControllerCount
+    role: project
+    unit: EA
+    definition: '"See project plans for location and number of irrigation controllers for each cabinet."'
+  notes: >-
+    "Install the cabinet with the back facing the direction of oncoming traffic in the nearest traffic
+    lane." "Mortar shall be 1-part cement, 2-parts plaster sand." "Rain sensor unit and remote control
+    valve actuator connectors to be provided when specified." Electrical items: see Standard Plan ES-3H.
+    Controllers are paid by their own items.
+- code: h51-fiber-roll-type-1
+  sheet: H51
+  name: Fiber roll (Type 1)
+  definition: >-
+    A fiber roll set in a 2" to 4" furrow across the slope and staked through the roll, stake 1'-0" Min
+    in the ground.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No IFC4X3 class names a sediment barrier; IfcBuildingElementProxy "provides the same functionality
+    as subtypes of IfcBuiltElement, but without having a predefined meaning". IfcCourse was not used:
+    a course is a layer laid on another element, not a staked roll.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [21]
+  pay_items:
+    '210350': FIBER ROLLS (LF)
+  properties:
+  - code: RowSpacing
+    role: project
+    unit: ft
+    definition: Spacing of rows down the slope, shown on the project plans.
+  notes: >-
+    Rows from "6'-6" BELOW GRADING CONFORM" at top to "5'-0" ABOVE TOE OF SLOPE"; "STAGGER JOINTS 5'-0"
+    TO 10'-0""; "1'-0" OVERLAP, Typ". "Installations shown in the perspectives are for slope inclination
+    of 10:1 (Horiz:Vert) and steeper." Stake notch 1/2" x 1/2".
+- code: h51-fiber-roll-type-2
+  sheet: H51
+  name: Fiber roll (Type 2)
+  definition: >-
+    A fiber roll laid across the slope and held by rope tied over it between notched stakes on both sides
+    at 2'-0" spacing, stakes 1'-6" Min apart across the roll.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No IFC4X3 class names a sediment barrier; IfcBuildingElementProxy "provides the same functionality
+    as subtypes of IfcBuiltElement, but without having a predefined meaning". IfcCourse was not used:
+    a course is a layer laid on another element, not a staked roll.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [21]
+  pay_items:
+    '210350': FIBER ROLLS (LF)
+  properties:
+  - code: RowSpacing
+    role: project
+    unit: ft
+    definition: Spacing of rows down the slope, shown on the project plans.
+  notes: >-
+    Rows from "6'-6" BELOW GRADING CONFORM" at top to "5'-0" ABOVE TOE OF SLOPE"; "STAGGER JOINTS 5'-0"
+    TO 10'-0""; "1'-0" OVERLAP, Typ". "Installations shown in the perspectives are for slope inclination
+    of 10:1 (Horiz:Vert) and steeper." Stake notch 1/2" x 1/2".
+- code: h51-compost-sock-type-1
+  sheet: H51
+  name: Compost sock (Type 1)
+  definition: >-
+    A compost sock laid across the slope and staked through the sock ("May install stake adjacent to bottom
+    edge of compost sock"), stake 1'-0" Min in the ground.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No IFC4X3 class names a sediment barrier; IfcBuildingElementProxy "provides the same functionality
+    as subtypes of IfcBuiltElement, but without having a predefined meaning". IfcCourse was not used:
+    a course is a layer laid on another element, not a staked roll.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [21]
+  pay_items:
+    '210360': COMPOST SOCK (LF)
+  properties:
+  - code: RowSpacing
+    role: project
+    unit: ft
+    definition: Spacing of rows down the slope, shown on the project plans.
+  notes: >-
+    Rows from "6'-6" BELOW GRADING CONFORM" at top to "5'-0" ABOVE TOE OF SLOPE"; "STAGGER JOINTS 5'-0"
+    TO 10'-0""; "1'-0" OVERLAP, Typ". "Installations shown in the perspectives are for slope inclination
+    of 10:1 (Horiz:Vert) and steeper." Stake notch 1/2" x 1/2".
+- code: h51-compost-sock-type-2
+  sheet: H51
+  name: Compost sock (Type 2)
+  definition: >-
+    A compost sock laid across the slope and held by rope tied over it between notched stakes, as fiber
+    roll Type 2.
+  ifc: [IfcBuildingElementProxy]
+  ifc_reason: >-
+    No IFC4X3 class names a sediment barrier; IfcBuildingElementProxy "provides the same functionality
+    as subtypes of IfcBuiltElement, but without having a predefined meaning". IfcCourse was not used:
+    a course is a layer laid on another element, not a staked roll.
+  pset: Pset_BuildingElementProxyCommon
+  spec_sections: [21]
+  pay_items:
+    '210360': COMPOST SOCK (LF)
+  properties:
+  - code: RowSpacing
+    role: project
+    unit: ft
+    definition: Spacing of rows down the slope, shown on the project plans.
+  notes: >-
+    Rows from "6'-6" BELOW GRADING CONFORM" at top to "5'-0" ABOVE TOE OF SLOPE"; "STAGGER JOINTS 5'-0"
+    TO 10'-0""; "1'-0" OVERLAP, Typ". "Installations shown in the perspectives are for slope inclination
+    of 10:1 (Horiz:Vert) and steeper." Stake notch 1/2" x 1/2".
+- code: h52-rolled-erosion-control-product
+  sheet: H52
+  name: Rolled erosion control product (RECP)
+  definition: >-
+    A rolled erosion control product laid down the slope with longitudinal RECP joints and fasteners "AS
+    PER THE MANUFACTURER'S INSTRUCTIONS", keyed into entrenchment key trenches at the top of slope or
+    upper conform and at the toe of slope or lower conform.
+  ifc: [IfcCourse, IfcCoursePROTECTION]
+  ifc_reason: >-
+    IfcCourse is a built element "whose length greatly exceeds its thickness ... laid on site on top of
+    another ... element"; PROTECTION is a "layer with the primary task to provide protection against erosion
+    and scour", which the RECP is.
+  pset: null
+  spec_sections: [21]
+  pay_items:
+    '210260': ROLLED EROSION CONTROL PRODUCT (JUTE MESH) (SQFT)
+    '210270': ROLLED EROSION CONTROL PRODUCT (NETTING) (SQFT)
+    '210280': ROLLED EROSION CONTROL PRODUCT (BLANKET) (SQFT)
+    '210290': ROLLED EROSION CONTROL PRODUCT (TRM) (SQFT)
+  properties:
+  - code: ProductType
+    role: project
+    values: [JUTE MESH, NETTING, BLANKET, TRM]
+    definition: RECP product, by the pay item the project uses.
+  notes: >-
+    IfcCourse has no Pset_*Common with Reference. Paid by area "measured parallel to the ground surface
+    except overlaps, embedment, and key trenches" (21-2.04). Read off the sheet image: Detail A longitudinal
+    joint, 1'-0" overlap, the overlapping edge over the covered edge, fastened; Detail B transverse joint,
+    1'-0" overlap beside a 6" by 6" key trench; Detail C key trench at top of slope, 6" by 6", 2'-0" Min
+    back from the hinge point; Detail D key trench at toe of slope, 6" by 6"; Details E and F key trenches
+    at the upper and lower conform, 6" deep, with a fiber roll or compost sock shown for reference only.
+    Each key trench is backfilled and tamped with a fastener in it. "If transverse rolled erosion control
+    product joints are required on slopes, see Detail B."
