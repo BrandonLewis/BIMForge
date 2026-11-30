@@ -107573,6 +107573,16 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 82-3.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/rs2-roadside-sign-wood-post-single-post"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/rs5-roadside-sign-psst-post-single-post"
+        }
       ]
     },
     {
@@ -107620,6 +107630,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 82-3.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/rs2-roadside-sign-wood-post-two-post"
         }
       ]
     },
@@ -107942,6 +107958,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the each (EA). Measured as section 82-3.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/rs3-roadside-sign-laminated-wood-box-post"
         }
       ]
     },

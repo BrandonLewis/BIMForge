@@ -69747,6 +69747,687 @@
           ]
         }
       ]
+    },
+    {
+      "Code": "rs2-roadside-sign-wood-post-single-post",
+      "Name": "Roadside sign, wood post, single post installation",
+      "ClassType": "Class",
+      "Definition": "A roadside sign panel bolted to one wood post, \"BALANCED\" or \"UNBALANCED\", with wood block spacers and back braces as Note 2 requires and a drilled-hole breakaway feature; rectangular signs to 4'-6\" length, diamond signs to 4'-0\" x 4'-0\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans RS2, RS1, RS4",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "RS2",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "RS2",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSize",
+          "PropertyCode": "PostSize",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post size, the row of the POST EMBEDMENT table; \"For post size see sign layout, format or quantity sheets\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "4\" x 4\"",
+              "Value": "4\" x 4\""
+            },
+            {
+              "Code": "4\" x 6\"",
+              "Value": "4\" x 6\""
+            },
+            {
+              "Code": "6\" x 6\"",
+              "Value": "6\" x 6\""
+            },
+            {
+              "Code": "6\" x 8\"",
+              "Value": "6\" x 8\""
+            }
+          ]
+        },
+        {
+          "Code": "PostEmbedment",
+          "PropertyCode": "PostEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post embedment \"E\" for the post size. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3'-6\"",
+              "Value": "3'-6\""
+            },
+            {
+              "Code": "4'-6\"",
+              "Value": "4'-6\""
+            },
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            },
+            {
+              "Code": "6'-0\"",
+              "Value": "6'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Length of sign panel; \"Max LENGTH, RECTANGULAR SIGN = 4'-6\"\". Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820840",
+              "Value": "820840",
+              "Description": "ROADSIDE SIGN - ONE POST (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "rs2-roadside-sign-wood-post-two-post",
+      "Name": "Roadside sign, wood post, two post installation",
+      "ClassType": "Class",
+      "Definition": "A roadside sign panel bolted to two wood posts with drilled-hole breakaway features, post spacing \"C\" and overhang \"B\" from the POST SPACING TABLE by sign panel length \"A\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans RS2, RS1, RS4",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "RS2",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "RS2",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSize",
+          "PropertyCode": "PostSize",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Post size, the row of the POST EMBEDMENT table; \"For post size see sign layout, format or quantity sheets\". Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "4\" x 4\"",
+              "Value": "4\" x 4\""
+            },
+            {
+              "Code": "4\" x 6\"",
+              "Value": "4\" x 6\""
+            },
+            {
+              "Code": "6\" x 6\"",
+              "Value": "6\" x 6\""
+            },
+            {
+              "Code": "6\" x 8\"",
+              "Value": "6\" x 8\""
+            }
+          ]
+        },
+        {
+          "Code": "PostEmbedment",
+          "PropertyCode": "PostEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post embedment \"E\" for the post size. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "3'-6\"",
+              "Value": "3'-6\""
+            },
+            {
+              "Code": "4'-6\"",
+              "Value": "4'-6\""
+            },
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            },
+            {
+              "Code": "6'-0\"",
+              "Value": "6'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"A\" length of sign panel, the row of the POST SPACING TABLE (4'-6\" to 24'-0\"). Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SignDepth",
+          "PropertyCode": "SignDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D\" sign depth; selects block spacers and back braces (Note 2). Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SignOverhang",
+          "PropertyCode": "SignOverhang",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"B\" sign panel overhang from the POST SPACING TABLE. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"C\" post spacing from the POST SPACING TABLE (3'-6\" to 14'-6\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820850",
+              "Value": "820850",
+              "Description": "ROADSIDE SIGN - TWO POST (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "rs3-roadside-sign-laminated-wood-box-post",
+      "Name": "Roadside sign, laminated wood box post installation",
+      "ClassType": "Class",
+      "Definition": "A roadside sign of Type B or Type H laminated sign panels lag-screwed to one or two laminated wood box posts (Type L or Type M) set in post holes with granular backfill, with a saw-cut breakaway feature, a plywood end cap and a galvanized metal cap.",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans RS3, RS1, RS4",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "RS3",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "RS3",
+          "IsRequired": true
+        },
+        {
+          "Code": "PanelLength",
+          "PropertyCode": "PanelLength",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"A\" length of sign panel, the row of TABLE 1 (8'-0\" to 24'-0\"). Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SignDepth",
+          "PropertyCode": "SignDepth",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"D\" depth of sign; with \"A\" decides the additional 1/2\" lag screws (Note 3). Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SignOverhang",
+          "PropertyCode": "SignOverhang",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"B\" sign panel overhang from TABLE 1. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PostSpacing",
+          "PropertyCode": "PostSpacing",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "\"C\" mounting hole spacing = post spacing from TABLE 1. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SignCenterHeight",
+          "PropertyCode": "SignCenterHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Height \"hL\" and \"hR\" of centerline of sign above ground line at each post, shown on the project plans (Note 1d); keys TABLE 2. Selects or sizes the type, as the sheet tabulates against it."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820920",
+              "Value": "820920",
+              "Description": "INSTALL ROADSIDE SIGN (LAMINATED WOOD BOX POST) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "rs3-laminated-wood-box-post-type-l",
+      "Name": "Laminated wood box post, Type L",
+      "ClassType": "Class",
+      "Definition": "A Type L laminated wood box post, 1'-2 7/8\" x 7 7/8\" in section (Section A-A), with the saw-cut breakaway feature (Detail G), exterior grade plywood end cap and 0.035\" galvanized metal cap; embedment \"E\" from TABLE 2 by \"hL\" or \"hR\" and total sign area.",
+      "RelatedIfcEntityNamesList": [
+        "IfcMember",
+        "IfcMemberPOST"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans RS3, RS1",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_MemberCommon",
+          "PredefinedValue": "RS3",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "RS3",
+          "IsRequired": true
+        },
+        {
+          "Code": "SignCenterHeight",
+          "PropertyCode": "SignCenterHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Height \"hL\" or \"hR\" of centerline of sign above ground at the post, the row of TABLE 2; shown on the project plans. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "9'-0\" TO 13'-0\"",
+              "Value": "9'-0\" TO 13'-0\""
+            },
+            {
+              "Code": "13'-0\"+ TO 17'-0\"",
+              "Value": "13'-0\"+ TO 17'-0\""
+            },
+            {
+              "Code": "17'-0\"+ TO 21'-0\"",
+              "Value": "17'-0\"+ TO 21'-0\""
+            },
+            {
+              "Code": "21'-0\"+ TO 26'-0\"",
+              "Value": "21'-0\"+ TO 26'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "TotalSignArea",
+          "PropertyCode": "TotalSignArea",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "TOTAL SIGN AREA SQFT, the column of TABLE 2 (square feet). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "40 TO 90",
+              "Value": "40 TO 90"
+            },
+            {
+              "Code": "90+ TO 140",
+              "Value": "90+ TO 140"
+            },
+            {
+              "Code": "140+ TO 190",
+              "Value": "140+ TO 190"
+            },
+            {
+              "Code": "190+ TO 240",
+              "Value": "190+ TO 240"
+            },
+            {
+              "Code": "240+ TO 290",
+              "Value": "240+ TO 290"
+            }
+          ]
+        },
+        {
+          "Code": "PostEmbedment",
+          "PropertyCode": "PostEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Minimum post embedment \"E\" from TABLE 2. Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "PostHoleDiameter",
+          "PropertyCode": "PostHoleDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Minimum diameter of post holes for the post type. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2'-6\"",
+              "Value": "2'-6\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/rs3-roadside-sign-laminated-wood-box-post"
+        }
+      ]
+    },
+    {
+      "Code": "rs3-laminated-wood-box-post-type-m",
+      "Name": "Laminated wood box post, Type M",
+      "ClassType": "Class",
+      "Definition": "A Type M laminated wood box post, 7 7/8\" x 7 7/8\" in section (Section A-A), with the saw-cut breakaway feature (Detail G), exterior grade plywood end cap and 0.035\" galvanized metal cap; embedment \"E\" 6'-0\" minimum.",
+      "RelatedIfcEntityNamesList": [
+        "IfcMember",
+        "IfcMemberPOST"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans RS3, RS1",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_MemberCommon",
+          "PredefinedValue": "RS3",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "RS3",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostEmbedment",
+          "PropertyCode": "PostEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Post embedment \"E\"; \"Embedment for Type M posts shall be 6'-0\" minimum\". Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "6'-0\"",
+              "Value": "6'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "PostHoleDiameter",
+          "PropertyCode": "PostHoleDiameter",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Minimum diameter of post holes for the post type. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2'-0\"",
+              "Value": "2'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/rs3-roadside-sign-laminated-wood-box-post"
+        }
+      ]
+    },
+    {
+      "Code": "rs5-roadside-sign-psst-post-single-post",
+      "Name": "Roadside sign, perforated square steel tube (PSST) post, single post installation",
+      "ClassType": "Class",
+      "Definition": "A roadside sign on one galvanized perforated square steel tube sign post (7/16\" Dia holes 1\" on center on all four sides) set into a square steel anchor sleeve embedded in an unreinforced concrete footing (1'-0\" Dia, on 3\" gravel), in a paved or unpaved surface, fastened with two 3/8\" drive rivets or the fastener alternative.",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly",
+        "IfcElementAssemblySIGNALASSEMBLY"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans RS5, RS1, RS6",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "RS5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "RS5",
+          "IsRequired": true
+        },
+        {
+          "Code": "PostSize",
+          "PropertyCode": "PostSize",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "POST SIZE of the PSST post, the row of the sheet's table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "2\" x 2\" x 12 Ga",
+              "Value": "2\" x 2\" x 12 Ga"
+            },
+            {
+              "Code": "2 1/2\" x 2 1/2\" x 10 Ga",
+              "Value": "2 1/2\" x 2 1/2\" x 10 Ga"
+            }
+          ]
+        },
+        {
+          "Code": "SignCenterHeight",
+          "PropertyCode": "SignCenterHeight",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "HEIGHT TO CENTER OF SIGN, the column of the table. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "5'-0\"",
+              "Value": "5'-0\""
+            },
+            {
+              "Code": "6'-0\"",
+              "Value": "6'-0\""
+            },
+            {
+              "Code": "7'-0\"",
+              "Value": "7'-0\""
+            },
+            {
+              "Code": "8'-0\"",
+              "Value": "8'-0\""
+            },
+            {
+              "Code": "9'-0\"",
+              "Value": "9'-0\""
+            },
+            {
+              "Code": "10'-0\"",
+              "Value": "10'-0\""
+            },
+            {
+              "Code": "11'-0\"",
+              "Value": "11'-0\""
+            }
+          ]
+        },
+        {
+          "Code": "MaxSignArea",
+          "PropertyCode": "MaxSignArea",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Max AREA (SQUARE FEET) OF SIGN for the post size and height (\"SINGLE POST GROUND SIGNS 100 MPH WIND SPEED\"). Tabulated by the sheet for the selected type."
+        },
+        {
+          "Code": "SleeveSize",
+          "PropertyCode": "SleeveSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Anchor SLEEVE SIZE for the post size. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "2 1/2\" x 2 1/2\" x 7 Ga",
+              "Value": "2 1/2\" x 2 1/2\" x 7 Ga"
+            },
+            {
+              "Code": "3\" x 3\" x 7 Ga",
+              "Value": "3\" x 3\" x 7 Ga"
+            }
+          ]
+        },
+        {
+          "Code": "SleeveEmbedment",
+          "PropertyCode": "SleeveEmbedment",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Anchor sleeve length in the footing for the post size. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "4'-0\"",
+              "Value": "4'-0\""
+            },
+            {
+              "Code": "4'-6\"",
+              "Value": "4'-6\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "82",
+              "Value": "82",
+              "Description": "Section 82 SIGNS AND MARKERS"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "820840",
+              "Value": "820840",
+              "Description": "ROADSIDE SIGN - ONE POST (EA)"
+            }
+          ]
+        }
+      ]
     }
   ],
   "Properties": [
@@ -71237,6 +71918,12 @@
       ]
     },
     {
+      "Code": "MaxSignArea",
+      "Name": "Max sign area",
+      "DataType": "String",
+      "Definition": "Max AREA (SQUARE FEET) OF SIGN for the post size and height (\"SINGLE POST GROUND SIGNS 100 MPH WIND SPEED\")."
+    },
+    {
       "Code": "MaxWallHeight",
       "Name": "Max wall height",
       "DataType": "String",
@@ -71456,6 +72143,15 @@
       "Definition": "\"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60MP\". Printed in ft."
     },
     {
+      "Code": "PanelLength",
+      "Name": "Panel length",
+      "DataType": "Real",
+      "Definition": "Length of a sign panel or barrier segment, as the sheet keys it.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "PanelType",
       "Name": "Panel type",
       "DataType": "String",
@@ -71615,6 +72311,12 @@
       "Definition": "Pole wall thickness, as tabulated. Printed in in."
     },
     {
+      "Code": "PostEmbedment",
+      "Name": "Post embedment",
+      "DataType": "String",
+      "Definition": "Post embedment \"E\" for the post size. Printed in ft."
+    },
+    {
       "Code": "PostFootingDepth",
       "Name": "Post footing depth",
       "DataType": "String",
@@ -71630,6 +72332,12 @@
       ]
     },
     {
+      "Code": "PostHoleDiameter",
+      "Name": "Post hole diameter",
+      "DataType": "String",
+      "Definition": "Minimum diameter of post holes for the post type. Printed in ft."
+    },
+    {
       "Code": "PostLength",
       "Name": "Post length",
       "DataType": "String",
@@ -71640,6 +72348,12 @@
       "Name": "Post material",
       "DataType": "String",
       "Definition": "Wood post or metal post installation."
+    },
+    {
+      "Code": "PostSize",
+      "Name": "Post size",
+      "DataType": "String",
+      "Definition": "Post size, the row of the sheet's post table."
     },
     {
       "Code": "PostSpacing",
@@ -71891,6 +72605,30 @@
       ]
     },
     {
+      "Code": "SignCenterHeight",
+      "Name": "Sign center height",
+      "DataType": "String",
+      "Definition": "Height \"hL\" and \"hR\" of centerline of sign above ground line at each post, shown on the project plans (Note 1d); keys TABLE 2. Printed in ft."
+    },
+    {
+      "Code": "SignDepth",
+      "Name": "Sign depth",
+      "DataType": "Real",
+      "Definition": "Sign depth \"D\", as the sheet keys it.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
+      "Code": "SignOverhang",
+      "Name": "Sign overhang",
+      "DataType": "Real",
+      "Definition": "Sign panel overhang \"B\" beyond the post.",
+      "Units": [
+        "ft"
+      ]
+    },
+    {
       "Code": "SignPanelLength",
       "Name": "Sign panel length",
       "DataType": "Real",
@@ -71949,6 +72687,18 @@
       "Name": "Slatted",
       "DataType": "String",
       "Definition": "Whether the fence is slatted, the second key of the table."
+    },
+    {
+      "Code": "SleeveEmbedment",
+      "Name": "Sleeve embedment",
+      "DataType": "String",
+      "Definition": "Anchor sleeve length in the footing for the post size. Printed in ft."
+    },
+    {
+      "Code": "SleeveSize",
+      "Name": "Sleeve size",
+      "DataType": "String",
+      "Definition": "Anchor SLEEVE SIZE for the post size."
     },
     {
       "Code": "SlopeLength",
@@ -72216,6 +72966,12 @@
       "Units": [
         "in"
       ]
+    },
+    {
+      "Code": "TotalSignArea",
+      "Name": "Total sign area",
+      "DataType": "String",
+      "Definition": "TOTAL SIGN AREA SQFT, the column of TABLE 2 (square feet)."
     },
     {
       "Code": "TrafficLineDetail",
