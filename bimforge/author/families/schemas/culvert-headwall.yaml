@@ -1,0 +1,300 @@
+# culvert-headwall: Caltrans D90 pipe-culvert headwalls (inlet) and
+# endwalls (outlet) with Type A/B/C flared wingwalls on one continuous
+# B3 Type-1 footing (families/culvert_headwall.py, with
+# culvert_headwall_section.py, culvert_headwall_wingwall.py and
+# culvert_headwall_rebar.py).
+#
+# D90 fixes very little: its Note 4 has the Engineer vary wingwall
+# elevation, length and flare in the field, and the wall and footing
+# (C, B, F, W, T, batter) come from B3-1A/1B/1C. So the tables are three
+# parts, merged: the B3 Type-1 rows (type_1_case_1, the B3 pack or the
+# project's tables_file), the D90 sheet-fixed rules (the pack
+# caltrans/2025/d90-headwall: d90.wingwall_types, d90.type_c_barrier,
+# d90.pipe, ...), and the project's field-varied d90.wingwalls catalog and
+# d90.schedule. Nothing here is an agency's value.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building:
+# the pipe opening must fit inside the panel (culvert_headwall_section's
+# containment guard, skew and end mitres included); the footing must not
+# self-intersect in plan (a skew or flare too extreme); an endwall's flow
+# line may not sit above a headwall's; the Type 836 section must be one
+# BarrierSection can build (its profile or dims); and the pre-emit gate's
+# geometry and quantity checks.
+family: culvert-headwall
+params:
+  type: object
+  required: [structures]
+  anyOf:
+    - required: [tables_pack]
+    - required: [tables_file]
+    - required: [tables]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    tables_pack: {$ref: "#/$defs/tables_pack"}
+    tables_file: {$ref: "#/$defs/tables_file"}
+    tables: {type: object, description: "inline tables, the row format below"}
+    structures:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required: [name, design_h_ft, length_ft, pipe]
+        additionalProperties: false
+        properties:
+          name: {type: string, minLength: 1}
+          kind: {enum: [headwall, endwall], default: headwall,
+                 description: "headwall: the inlet; endwall: the outlet,
+                   whose flow line may not sit above an inlet's"}
+          design_h_ft: {type: number, exclusiveMinimum: 0,
+                        description: "design H of the headwall panel, ft:
+                          the wall and footing are the B3 Type-1 row of
+                          the smallest tabulated H at or above it, with
+                          WallSection._lookup_key's 0.5 ft grace (B3; D84
+                          note 5)"}
+          length_ft: {type: number, exclusiveMinimum: 0,
+                      description: "headwall panel length, ft"}
+          # culvert_headwall_section._MAX_SKEW_DEG: the build refuses
+          # |skew| >= 85 (r/cos(skew) diverges as the pipe nears parallel
+          # to the wall)
+          skew_deg: {type: number, default: 0,
+                     exclusiveMinimum: -85, exclusiveMaximum: 85,
+                     description: "plan skew of the pipe through the wall,
+                       deg: widens the opening to an ellipse"}
+          fl_elev_ft: {type: number,
+                       description: "flow line (pipe invert) elevation, ft;
+                         without it the structure stays on the local
+                         datum"}
+          bearing_deg: {type: number, default: 0,
+                        description: "plan rotation of the structure, deg"}
+          position_ft:
+            type: array
+            minItems: 2
+            maxItems: 2
+            items: {type: number}
+            default: [0, 0]
+            description: "plan offset of the structure, [x, y] ft"
+          cover_in: {type: number, minimum: 0, default: 2.0,
+                     description: "reinforcement cover, in"}
+          pipe:
+            type: object
+            required: [dia_ft, center_ft]
+            additionalProperties: false
+            properties:
+              dia_ft: {type: number, exclusiveMinimum: 0,
+                       description: "pipe diameter, ft"}
+              center_ft: {type: number,
+                          description: "pipe center along the panel, ft"}
+              center_z_ft: {type: number,
+                            description: "pipe center above the top of
+                              footing, ft (default dia_ft / 2 + 0.5: the
+                              invert 6 in up)"}
+              # culvert_headwall_rebar's RC and METAL sets, matched as it
+              # normalises (str(v).strip().lower()); letter classes, since
+              # ECMA-262 regex has no (?i)
+              material:
+                type: string
+                pattern: '^\s*([Rr][Cc][Pp]?|[Cc][Oo][Nn][Cc][Rr][Ee][Tt][Ee]|[Mm][Ee][Tt][Aa][Ll]|[Cc][Mm][Pp]|[Ss][Tt][Ee][Ee][Ll])\s*$'
+                default: rc
+                description: "rc, rcp or concrete takes the D90 Note 6
+                  distribution bars (d90.schedule.pipe_dist); metal, cmp
+                  or steel takes hook bolts, no bars; any case"
+          wingwalls:
+            type: array
+            # exception 2: the build keeps one wing per side, a later one
+            # silently replacing an earlier; maxItems refuses a third (two
+            # on one side still pass, and the build keeps the second)
+            maxItems: 2
+            description: "at most one per side"
+            items:
+              type: object
+              required: [type]
+              additionalProperties: false
+              properties:
+                type: {type: string, minLength: 1,
+                       description: "a key of the project's d90.wingwalls
+                         catalog (A, B, C); a Type C wing carries the Type
+                         836 barrier"}
+                side: {enum: [left, right], default: left}
+                footing: {enum: [flat, swept, stepped], default: flat,
+                          description: "the wing's top of footing: level,
+                            one linear descent, or level runs stepped by
+                            the B3-5 rise"}
+                base_drop_ft: {type: number, minimum: 0, default: 0,
+                               description: "total drop of the top of
+                                 footing from the headwall corner to the
+                                 free end, ft (ignored when flat)"}
+# Every row of the merged tables is held to this format, not only the rows
+# a spec's structures pick. Required is what the family reads on every
+# structure; the parts the D90 pack does not carry (type_1_case_1, the
+# project's d90.wingwalls and d90.schedule) are not required here, since
+# the pack alone must fit: the selectors below find them missing.
+tables:
+  type: object
+  properties:
+    # written as standard-plan.yaml writes it (a test holds the two alike)
+    type_1_case_1:
+      type: object
+      required: [table]
+      properties:
+        # in the pack and the examples; WallSection reads the row's T_ft
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table:
+          type: object
+          minProperties: 1
+          # keys: design H, ft (4, 6, "6"): the selector reads each key
+          # as the build does (float) and names one it cannot read
+          additionalProperties:
+            type: object
+            required: [W_ft, C_ft, B_ft, T_ft, F_ft, batter]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+              C_ft: {type: number, minimum: 0}
+              B_ft: {type: number, exclusiveMinimum: 0}
+              T_ft: {type: number, exclusiveMinimum: 0}
+              F_ft: {type: number, exclusiveMinimum: 0}
+              # alignment.parse_batter: NONE, "" or any numeric zero (0,
+              # 0.0, "0.00": no batter), else num:den with a nonzero den; a
+              # bare non-zero number it refuses. float()'s other forms (inf,
+              # nan, 1_0) are refused: exception 1, a numeric string.
+              # 1:1e-400 passes though its denominator rounds to 0 (the
+              # build divides by zero): a regex cannot see float underflow.
+              # The pattern: NONE | a zero | empty, or num:den with den != 0.
+              batter:
+                anyOf:
+                  - {type: number, const: 0}
+                  - type: string
+                    pattern: '^\s*(([Nn][Oo][Nn][Ee]|[+-]?(0+\.?0*|\.0+)([eE][+-]?[0-9]+)?)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
+                description: "batter, run:rise (0.5:12) or NONE"
+    d90:
+      type: object
+      properties:
+        # recorded on the D90 pack; the build does not read it (the grace
+        # is WallSection._lookup_key's own 0.5 ft)
+        wall_height_tolerance_ft: {type: number, minimum: 0}
+        type_c_barrier: &barrier
+          type: object
+          description: "the Type 836 section on Type C wings (B11-80):
+            read only when a structure has one"
+          # barrier_rebar.barrier_bars reads row["bars"] unconditionally
+          # once a Type C wing takes this row
+          required: [bars]
+          properties:
+            shape: {type: string, minLength: 1}
+            barrier_type: {type: [string, integer]}
+            h_ft: {type: [number, "null"]}
+            height_ft: {type: number}
+            haunch_ft: {type: number, minimum: 0}
+            bars:
+              type: object
+              required: [longitudinal, ties]
+              properties:
+                longitudinal: &counted
+                  type: object
+                  required: [size, count]
+                  properties:
+                    size: &bar_size
+                      # primitives.BAR_PROPS: the sizes RebarBuilder knows
+                      enum: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+                    count: {type: integer, minimum: 0}
+                ties: &spaced
+                  type: object
+                  required: [size, spacing_in]
+                  properties:
+                    size: *bar_size
+                    spacing_in: {type: number, exclusiveMinimum: 0}
+                # barrier_rebar reads haunch, cont and dowels with
+                # `if x:`, so null or an empty mapping is none of them
+                haunch:
+                  type: [object, "null"]
+                  properties:
+                    cont:
+                      anyOf:
+                        - {type: "null"}
+                        - {type: object, maxProperties: 0}
+                        - *counted
+                    dowels:
+                      type: [object, "null"]
+                      if: {type: object, minProperties: 1}
+                      then: {required: [size, spacing_in]}
+                      properties:
+                        size: *bar_size
+                        spacing_in: {type: number, exclusiveMinimum: 0}
+                        count: {type: integer, minimum: 0}
+                        length_ft: {type: number, exclusiveMinimum: 0}
+        wingwalls:
+          type: object
+          description: "the project's field-varied wingwall catalog, by
+            type (D90 Note 4)"
+          # the build matches a wing's type with `typ in wing_cat`, and a
+          # spec's type is a string, so a number key could never be picked
+          propertyNames: {type: string}
+          additionalProperties:
+            type: object
+            required: [angle_deg, length_ft, h_far_ft]
+            properties:
+              angle_deg: {type: number,
+                          description: "flare from the headwall line, deg"}
+              length_ft: {type: number, exclusiveMinimum: 0}
+              h_far_ft: {type: number, minimum: 0,
+                         description: "wall height at the free end, ft"}
+              # a Type C wing's own barrier row, taken over
+              # d90.type_c_barrier when it is a mapping with a shape
+              barrier:
+                if: {type: object, required: [shape]}
+                then: *barrier
+        schedule:
+          type: object
+          description: "the project's bar schedule (D90 takes the B3
+            Type-1 reinforcing)"
+          required: [wall_vert, footing, wing_vert]
+          properties:
+            wall_vert: *spaced
+            footing: *spaced
+            wing_vert: *spaced
+            # read for an RC pipe only (the selector below)
+            pipe_dist: *counted
+selectors:
+  # the headwall panel's wall and footing: WallSection("1", design_h_ft),
+  # the B3 Type-1 Case 1 table with WallSection._lookup_key's 0.5 ft grace
+  # (B3; D84 note 5); the pack's wall_height_tolerance_ft records the same
+  # value and is not read
+  - each: "structures[]"
+    steps:
+      - into: type_1_case_1
+      - into: table
+      - {round_up: design_h_ft, keys: number, grace: 0.5}
+  # the bar schedule, which the build requires once there is a structure
+  - each: "structures[]"
+    steps:
+      - into: d90
+      - into: schedule
+  # an RC pipe's distribution bars (culvert_headwall_rebar; material
+  # defaults to rc)
+  - each: "structures[]"
+    # norm: lower, as culvert_headwall_rebar normalises the material
+    where: {"pipe.material": {in: [rc, rcp, concrete], default: rc,
+                              norm: lower}}
+    steps:
+      - into: d90
+      - into: schedule
+      - into: pipe_dist
+  # each wingwall's catalog row, by its type
+  - each: "structures[].wingwalls[]"
+    steps:
+      - into: d90
+      - into: wingwalls
+      - group: type
+  # a Type C wing's barrier (culvert_headwall.build): the where is exact,
+  # as the build tests typ == "C" (a wing typed c carries none); the own
+  # d90.wingwalls.C.barrier when it is a mapping with a shape, else the
+  # shared d90.type_c_barrier, which then needs one
+  - each: "structures[].wingwalls[]"
+    where: {type: [C]}
+    steps:
+      - into: d90
+      - {into_any: [wingwalls.C.barrier, type_c_barrier], having: shape}
