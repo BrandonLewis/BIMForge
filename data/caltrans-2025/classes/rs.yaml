@@ -1,0 +1,270 @@
+# Caltrans 2025 dictionary, RS series (roadside sign standard plans): one class per type the
+# sheets define, read from the sheets the inventory classes `type` and their details.
+# Built into bimforge/caltrans/dictionary/caltrans-2025.bsdd.json by
+# scripts/build_caltrans_dictionary.py. `ifc_reason`, `notes` and `unread` stay here:
+# `unread` lists what could not be read off the sheet, never guessed.
+
+- code: rs2-roadside-sign-wood-post-single-post
+  sheet: RS2
+  also: [RS1, RS4]
+  name: Roadside sign, wood post, single post installation
+  definition: >-
+    A roadside sign panel bolted to one wood post, "BALANCED" or "UNBALANCED", with wood block spacers
+    and back braces as Note 2 requires and a drilled-hole breakaway feature; rectangular signs to 4'-6"
+    length, diamond signs to 4'-0" x 4'-0".
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [82]
+  pay_items:
+    '820840': ROADSIDE SIGN - ONE POST (EA)
+  properties:
+  - code: PostSize
+    role: parameter
+    values: [4" x 4", 4" x 6", 6" x 6", 6" x 8"]
+    definition: >-
+      Post size, the row of the POST EMBEDMENT table; "For post size see sign layout, format or quantity
+      sheets".
+  - code: PostEmbedment
+    role: output
+    unit: ft
+    values: [3'-6", 4'-6", 5'-0", 6'-0"]
+    definition: Post embedment "E" for the post size.
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: Length of sign panel; "Max LENGTH, RECTANGULAR SIGN = 4'-6"".
+  notes: >-
+    Breakaway feature: "Drill 3" holes in 6" x 8" post, 2" holes in 6" x 6" post, and 1 1/2" holes for
+    4" x 6" posts"; "Breakaway feature for single post installation shall be the same as the breakaway
+    feature shown for the two post installation." "Place long dimension of post cross section normal to
+    sign axis." RS1: signs placed 12'-0" Min to 30'-0" Max from edge of traveled way, 7'-0" Min height
+    (rural 5'-0"). Payment: "1 post is 1 measurement unit of roadside sign - one post"; sign panels are
+    paid separately.
+- code: rs2-roadside-sign-wood-post-two-post
+  sheet: RS2
+  also: [RS1, RS4]
+  name: Roadside sign, wood post, two post installation
+  definition: >-
+    A roadside sign panel bolted to two wood posts with drilled-hole breakaway features, post spacing
+    "C" and overhang "B" from the POST SPACING TABLE by sign panel length "A".
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [82]
+  pay_items:
+    '820850': ROADSIDE SIGN - TWO POST (EA)
+  properties:
+  - code: PostSize
+    role: parameter
+    values: [4" x 4", 4" x 6", 6" x 6", 6" x 8"]
+    definition: >-
+      Post size, the row of the POST EMBEDMENT table; "For post size see sign layout, format or quantity
+      sheets".
+  - code: PostEmbedment
+    role: output
+    unit: ft
+    values: [3'-6", 4'-6", 5'-0", 6'-0"]
+    definition: Post embedment "E" for the post size.
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: '"A" length of sign panel, the row of the POST SPACING TABLE (4''-6" to 24''-0").'
+  - code: SignDepth
+    role: parameter
+    unit: ft
+    definition: '"D" sign depth; selects block spacers and back braces (Note 2).'
+  - code: SignOverhang
+    role: output
+    unit: ft
+    definition: '"B" sign panel overhang from the POST SPACING TABLE.'
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: '"C" post spacing from the POST SPACING TABLE (3''-6" to 14''-6").'
+  notes: >-
+    "Tolerance for diameter of drilled holes in breakaway feature is ±1/8"." "Bolt hole layout is dependent
+    on type of panel. Drill holes in post to match panel." Payment: "2 posts is 1 measurement unit of
+    roadside sign - two post".
+- code: rs3-roadside-sign-laminated-wood-box-post
+  sheet: RS3
+  also: [RS1, RS4]
+  name: Roadside sign, laminated wood box post installation
+  definition: >-
+    A roadside sign of Type B or Type H laminated sign panels lag-screwed to one or two laminated wood
+    box posts (Type L or Type M) set in post holes with granular backfill, with a saw-cut breakaway feature,
+    a plywood end cap and a galvanized metal cap.
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [82]
+  pay_items:
+    '820920': INSTALL ROADSIDE SIGN (LAMINATED WOOD BOX POST) (EA)
+  properties:
+  - code: PanelLength
+    role: parameter
+    unit: ft
+    definition: '"A" length of sign panel, the row of TABLE 1 (8''-0" to 24''-0").'
+  - code: SignDepth
+    role: parameter
+    unit: ft
+    definition: '"D" depth of sign; with "A" decides the additional 1/2" lag screws (Note 3).'
+  - code: SignOverhang
+    role: output
+    unit: ft
+    definition: '"B" sign panel overhang from TABLE 1.'
+  - code: PostSpacing
+    role: output
+    unit: ft
+    definition: '"C" mounting hole spacing = post spacing from TABLE 1.'
+  - code: SignCenterHeight
+    role: parameter
+    unit: ft
+    definition: >-
+      Height "hL" and "hR" of centerline of sign above ground line at each post, shown on the project
+      plans (Note 1d); keys TABLE 2.
+  notes: >-
+    "Type B laminated sign panels are 1" nominal thick for sign lengths of 15'-0" and less. Panels over
+    15'-0" in length and Type H laminated sign panels are 2 1/2" nominal thick." "Dimensions shown on
+    project plans are for fabrication. During installation adjust these dimensions to provide a level
+    sign approximately 7'-0" above roadway shoulder." Payment: "1 or 2 laminated wood box posts is 1 measurement
+    unit of install roadside sign (laminated wood box post)".
+- code: rs3-laminated-wood-box-post-type-l
+  sheet: RS3
+  also: [RS1]
+  name: Laminated wood box post, Type L
+  definition: >-
+    A Type L laminated wood box post, 1'-2 7/8" x 7 7/8" in section (Section A-A), with the saw-cut breakaway
+    feature (Detail G), exterior grade plywood end cap and 0.035" galvanized metal cap; embedment "E"
+    from TABLE 2 by "hL" or "hR" and total sign area.
+  ifc: [IfcMember, IfcMemberPOST]
+  ifc_reason: >-
+    IfcMember is "a structural member designed to carry loads between or beyond points of support"; POST
+    is "a linear (usually vertical) member used to support something", the sign panel.
+  pset: Pset_MemberCommon
+  part_of: rs3-roadside-sign-laminated-wood-box-post
+  spec_sections: [82]
+  pay_items: {}
+  properties:
+  - code: SignCenterHeight
+    role: parameter
+    unit: ft
+    values: [9'-0" TO 13'-0", 13'-0"+ TO 17'-0", 17'-0"+ TO 21'-0", 21'-0"+ TO 26'-0"]
+    definition: >-
+      Height "hL" or "hR" of centerline of sign above ground at the post, the row of TABLE 2; shown on
+      the project plans.
+  - code: TotalSignArea
+    role: parameter
+    values: [40 TO 90, 90+ TO 140, 140+ TO 190, 190+ TO 240, 240+ TO 290]
+    definition: TOTAL SIGN AREA SQFT, the column of TABLE 2 (square feet).
+  - code: PostEmbedment
+    role: output
+    unit: ft
+    definition: Minimum post embedment "E" from TABLE 2.
+  - code: PostHoleDiameter
+    role: output
+    unit: ft
+    values: [2'-6"]
+    definition: Minimum diameter of post holes for the post type.
+  notes: >-
+    The project plans give "Type of post, L and M" for each post (Note 1e), so the post is scheduled on
+    its own; it is paid within 820920 INSTALL ROADSIDE SIGN (LAMINATED WOOD BOX POST).
+- code: rs3-laminated-wood-box-post-type-m
+  sheet: RS3
+  also: [RS1]
+  name: Laminated wood box post, Type M
+  definition: >-
+    A Type M laminated wood box post, 7 7/8" x 7 7/8" in section (Section A-A), with the saw-cut breakaway
+    feature (Detail G), exterior grade plywood end cap and 0.035" galvanized metal cap; embedment "E"
+    6'-0" minimum.
+  ifc: [IfcMember, IfcMemberPOST]
+  ifc_reason: >-
+    IfcMember is "a structural member designed to carry loads between or beyond points of support"; POST
+    is "a linear (usually vertical) member used to support something", the sign panel.
+  pset: Pset_MemberCommon
+  part_of: rs3-roadside-sign-laminated-wood-box-post
+  spec_sections: [82]
+  pay_items: {}
+  properties:
+  - code: PostEmbedment
+    role: output
+    unit: ft
+    values: [6'-0"]
+    definition: Post embedment "E"; "Embedment for Type M posts shall be 6'-0" minimum".
+  - code: PostHoleDiameter
+    role: output
+    unit: ft
+    values: [2'-0"]
+    definition: Minimum diameter of post holes for the post type.
+  notes: >-
+    The project plans give "Type of post, L and M" for each post (Note 1e), so the post is scheduled on
+    its own; it is paid within 820920 INSTALL ROADSIDE SIGN (LAMINATED WOOD BOX POST).
+- code: rs5-roadside-sign-psst-post-single-post
+  sheet: RS5
+  also: [RS1, RS6]
+  name: Roadside sign, perforated square steel tube (PSST) post, single post installation
+  definition: >-
+    A roadside sign on one galvanized perforated square steel tube sign post (7/16" Dia holes 1" on center
+    on all four sides) set into a square steel anchor sleeve embedded in an unreinforced concrete footing
+    (1'-0" Dia, on 3" gravel), in a paved or unpaved surface, fastened with two 3/8" drive rivets or the
+    fastener alternative.
+  ifc:
+  - IfcElementAssembly
+  - IfcElementAssemblySIGNALASSEMBLY
+  ifc_reason: >-
+    IfcElementAssembly is "complex element assemblies aggregated from several elements"; SIGNALASSEMBLY
+    is "an assembly to physically aggregate together one or more signal instances (and also sign instances)
+    including any supporting structural elements such as a simple pole or a rigid frame gantry", which
+    a sign structure carrying sign panels is.
+  pset: Pset_ElementAssemblyCommon
+  spec_sections: [82]
+  pay_items:
+    '820840': ROADSIDE SIGN - ONE POST (EA)
+  properties:
+  - code: PostSize
+    role: parameter
+    values: [2" x 2" x 12 Ga, 2 1/2" x 2 1/2" x 10 Ga]
+    definition: POST SIZE of the PSST post, the row of the sheet's table.
+  - code: SignCenterHeight
+    role: parameter
+    unit: ft
+    values: [5'-0", 6'-0", 7'-0", 8'-0", 9'-0", 10'-0", 11'-0"]
+    definition: HEIGHT TO CENTER OF SIGN, the column of the table.
+  - code: MaxSignArea
+    role: output
+    definition: >-
+      Max AREA (SQUARE FEET) OF SIGN for the post size and height ("SINGLE POST GROUND SIGNS 100 MPH WIND
+      SPEED").
+  - code: SleeveSize
+    role: output
+    values: [2 1/2" x 2 1/2" x 7 Ga, 3" x 3" x 7 Ga]
+    definition: Anchor SLEEVE SIZE for the post size.
+  - code: SleeveEmbedment
+    role: output
+    unit: ft
+    values: [4'-0", 4'-6"]
+    definition: Anchor sleeve length in the footing for the post size.
+  notes: >-
+    Max area: 2" x 2" x 12 Ga 10.8, 8.9, 7.6, 6.6, 5.9, 5.3, 4.8 sq ft and 2 1/2" x 2 1/2" x 10 Ga 20,
+    18, 16, 14, 12, 11, 10 sq ft at 5'-0" to 11'-0". "All anchor sleeves shall be embedded in PCC." "All
+    steel sign posts and anchor sleeves shall be galvanized." "Steel post: fy = 60 ksi." RS6: "Wood block
+    spacers are not required for signs mounted on metal posts"; Max rectangular sign 54" length, Max diamond
+    48" x 48".

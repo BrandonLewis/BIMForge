@@ -6,10 +6,27 @@ AbutmentType:
   name: Abutment type
   datatype: String
   definition: Abutment the slab ties to, which selects the abutment tie detail.
+AdditionalBarSpacing:
+  name: Additional bar spacing
+  datatype: String
+  units: [in]
+  definition: Table No. 1 "ADDITIONAL BARS AT TRANSVERSE CONSTRUCTION JOINT", spacing 2 x B.
+AnchorArrangement:
+  name: Anchor arrangement
+  datatype: String
+  definition: Single or double anchor rods.
 AnchorBars:
   name: Anchor bars
   datatype: String
   definition: '"A" bars (pile anchor bars) for the tension column.'
+AnchorBoltSize:
+  name: Anchor bolt size
+  datatype: String
+  definition: Anchor bolt size and number as printed (read off the sheet image).
+AnchorBolts:
+  name: Anchor bolts
+  datatype: String
+  definition: BOLT TOTAL AND Dia of the anchor bolts.
 AnchorPileSpacingA:
   name: Anchor pile spacing a
   datatype: Real
@@ -27,10 +44,40 @@ AnchorSpacing:
   definition: >-
     Anchor assembly spacing. Read off the sheet image: D87A prints no anchor spacing; the "Min L" tables
     on the sheet are the mountable dike flare lengths (see the downdrain class), and spacing is not tabulated.
+AnchorSubstrate:
+  name: Anchor substrate
+  datatype: String
+  definition: What the anchor is drilled and bonded into.
+ApproachSpeed:
+  name: Approach speed
+  datatype: String
+  definition: Approach speed the array is selected for.
 ArchSize:
   name: Arch size
   datatype: String
   definition: Pipe-arch size, span x rise, as the sheet prints it.
+ArmLength:
+  name: Arm length
+  datatype: Real
+  units: [ft]
+  definition: >-
+    LONGER ARM LENGTH "L", the row of the S102 tables (shorter arm members match the longer arm).
+ArrowType:
+  name: Arrow type
+  datatype: String
+  definition: Arrow type as the sheet labels it; "use mirror image" for (R).
+BarrierAngle:
+  name: Barrier angle
+  datatype: Real
+  units: [deg]
+  definition: >-
+    "ANGLE FROM FACE OF CURB" from the spacing table (read off the sheet image): 70 deg for slopes 0 TO
+    0.9, 1 TO 1.9 and 2 TO 2.9; 45 deg for 3 TO 4 and 5+.
+BarrierBaseWidth:
+  name: Barrier base width
+  datatype: String
+  units: [ft]
+  definition: Width of the barrier at its base.
 BarrierDepth:
   name: Barrier depth
   datatype: String
@@ -39,8 +86,18 @@ BarrierDepth:
 BarrierHeight:
   name: Barrier height
   datatype: String
-  units: [ft]
+  units: [in, ft]
   definition: Height of the barrier above the deck or finished grade.
+BarrierInterval:
+  name: Barrier interval
+  datatype: Real
+  units: [ft]
+  definition: '"INTERVAL BETWEEN BERM" from the Gravel Bag Berm (Type 3A) Spacing Table.'
+BarrierLength:
+  name: Barrier length
+  datatype: Real
+  units: [ft]
+  definition: '"SUGGESTED BARRIER LENGTH", 6''.'
 BarsA:
   name: Bars a
   datatype: String
@@ -94,6 +151,26 @@ BarsLCount:
   datatype: Integer
   units: [EA]
   definition: '"L" bars, number each wall.'
+BasePlateDiameter:
+  name: Base plate diameter
+  datatype: String
+  units: [in]
+  definition: Round base plate diameter.
+BasePlateSize:
+  name: Base plate size
+  datatype: String
+  units: [in]
+  definition: BASE PLATE thickness x width x length for the post.
+BasePlateThickness:
+  name: Base plate thickness
+  datatype: String
+  units: [in]
+  definition: Base plate thickness.
+BasePlateWidth:
+  name: Base plate width
+  datatype: String
+  units: [ft]
+  definition: Square base plate side "C".
 BaseSlabReinforcement:
   name: Base slab reinforcement
   datatype: String
@@ -115,6 +192,11 @@ Batter:
   datatype: Real
   units: [ratio]
   definition: Batter of the stem's sloped face, horizontal per 12 vertical as printed.
+BatteryBackup:
+  name: Battery backup
+  datatype: String
+  definition: >-
+    Whether an LX battery backup system cabinet is mounted to the controller cabinet, and on which side.
 BeamBars:
   name: Beam bars
   datatype: String
@@ -139,16 +221,48 @@ BearingStrength:
   datatype: Real
   units: [ksf]
   definition: 'Str (q''o, B''): net bearing stress and effective footing width, strength limit.'
+BeddingMaterial:
+  name: Bedding material
+  datatype: String
+  definition: Bedding alternative.
+BlanketLocation:
+  name: Blanket location
+  datatype: String
+  definition: Where the blanket is laid (T54 slope, T55 ditches).
 BleederSpacing:
   name: Bleeder spacing
   datatype: Real
   units: [ft]
   definition: '"PIPE 2 Std DRAIN @ 20''-0" Max CENTERS ON LOW SIDE OF DECK".'
+BlockOutSize:
+  name: Block out size
+  datatype: String
+  units: [in]
+  definition: Size of the block-out around each post.
+BlockSize:
+  name: Block size
+  datatype: String
+  definition: Block size as printed; the 6" x 12" block with 6" Type A dike.
+BoltCircle:
+  name: Bolt circle
+  datatype: String
+  units: [ft, in]
+  definition: Anchor bolt circle diameter "BC".
+BoltCircleDiameter:
+  name: Bolt circle diameter
+  datatype: String
+  units: [ft]
+  definition: Anchor BOLT CIRCLE Dia.
 BottomSlabThickness:
   name: Bottom slab thickness
   datatype: Real
   units: [in]
   definition: Thickness of the bottom slab (invert).
+BoxDepth:
+  name: Box depth
+  datatype: String
+  units: [in, ft]
+  definition: Minimum depth of the box "D".
 BoxExpanded:
   name: Box expanded
   datatype: String
@@ -160,10 +274,23 @@ BoxHeight:
   datatype: Real
   units: [ft]
   definition: Clear height "H" of the box, the table column.
+BoxThickness:
+  name: Box thickness
+  datatype: String
+  units: [in]
+  definition: Minimum wall thickness of the pull box.
+BridgeSiteCondition:
+  name: Bridge site condition
+  datatype: String
+  definition: The case of the sheet.
 BridgeType:
   name: Bridge type
   datatype: String
   definition: 'Bridge type column of the "a" table: CIP/PS (cast-in-place prestressed) or all others.'
+CabinetModel:
+  name: Cabinet model
+  datatype: String
+  definition: Controller cabinet model the foundation is built for.
 CableDiameter:
   name: Cable diameter
   datatype: String
@@ -172,6 +299,35 @@ CableDiameter:
     Cable diameter, by downdrain diameter. Read off the sheet image, Note 2: "3/4" dia cable shown, 1/2"
     dia cable is allowable for pipe downdrain diameters of 8" to 15". Use 1 1/2" dimension for 3/4" cable
     and 1 1/4" dimension for 1/2" cable." Cable is "6 x 19 - IWRC (GALVANIZED)".
+Camber:
+  name: Camber
+  datatype: String
+  units: [in]
+  definition: >-
+    CAMBER FOR FABRICATION AT MAIN SPAN CENTERLINE by span band and frame depth (read off the sheet image),
+    FRAME DEPTH 60" / 72" / 120": 30'-0" TO 60'-0" 1 1/2" / 1 1/4" / 1"; 61'-0" TO 105'-0" 3 1/2" / 3"
+    / 2"; 106'-0" TO 150'-0" 8" / 6 1/4" / 3 1/2".
+CamberX:
+  name: Camber x
+  datatype: String
+  units: [in]
+  definition: >-
+    Table C camber "X" at the 1/4 and 3/4 points (read off the sheet image): 2 1/4" for SPAN LENGTH 50'-0"
+    TO 119'-0", 3 3/4" for 120'-0" TO 145'-0", the same for post types II to VI.
+CamberY:
+  name: Camber y
+  datatype: String
+  units: [in]
+  definition: >-
+    Table C camber "Y" at the 1/2 point (read off the sheet image): 3 1/2" for SPAN LENGTH 50'-0" TO 119'-0",
+    5" for 120'-0" TO 145'-0", the same for post types II to VI.
+CantileverLength:
+  name: Cantilever length
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Cantilever span beyond a post, shown on the project plans; "maximum cantilever length < main span
+    length/3".
 CellCount:
   name: Cell count
   datatype: String
@@ -179,6 +335,11 @@ CellCount:
   definition: >-
     Number of cells. D82: "For culverts with more than two cells, use dimensions and reinforcement for
     the standard "double box culvert". Reduce spacing of "f" bars and "b" bars by 1/2"".
+ChannelCount:
+  name: Channel count
+  datatype: Integer
+  units: [EA]
+  definition: S90 TOTAL No. OF CHANNELS PER PANEL, by panel depth.
 ChannelDepth:
   name: Channel depth
   datatype: Real
@@ -195,6 +356,26 @@ ChannelWidth:
     frame "Var 5" TO 12 1/4"", "12 3/4" Max" overall; the "Var, 1'-4" TO 6'-7" Max" string is the length
     of a frame and grate unit in the FRAME AND GRATE DETAIL, not a channel width. "Minimum channel width
     must be equal or greater than maximum channel width of grated line drain section."
+CheckDamSpacing:
+  name: Check dam spacing
+  datatype: String
+  units: [ft]
+  definition: Spacing between check dams, 20'-0" Max.
+ChordMember:
+  name: Chord member
+  datatype: String
+  definition: CHORD angle size from the TRUSS MEMBER TABLE.
+CidhPileDiameter:
+  name: Cidh pile diameter
+  datatype: String
+  units: [ft, in]
+  definition: CIDH PILE Dia from the foundation table.
+CleanoutType:
+  name: Cleanout type
+  datatype: String
+  definition: >-
+    Type 1 cleanout, Type 2 cleanout, Type 3 cleanout or Type G vent (Types 3 and G at concrete shoulders,
+    Note 4).
 ConcreteStrength:
   name: Concrete strength
   datatype: String
@@ -206,30 +387,109 @@ ConduitDiameter:
   definition: >-
     Nominal conduit size; the sheet covers conduit less than 4" (2" Max in railing and overhang, 3" Max
     in box girder).
+ConnectionPlateConfiguration:
+  name: Connection plate configuration
+  datatype: String
+  definition: Connection plate configuration at the panel ends.
+ConnectionToExisting:
+  name: Connection to existing
+  datatype: String
+  definition: How the new JPCP joins the existing concrete pavement ("PLAN TIED" or "PLAN ISOLATED").
 ConnectionType:
   name: Connection type
   datatype: String
   definition: >-
     Alternative connection for pipe to metal flared end section: circular 12"-24" Type I or III, 30"-84"
     Type II or III; pipe-arches 21"x15" thru 57"x38" Type II or III, 64"x43" thru 83"x57" Type III.
+ControllerCount:
+  name: Controller count
+  datatype: Integer
+  units: [EA]
+  definition: '"See project plans for location and number of irrigation controllers for each cabinet."'
+CoverDepth:
+  name: Cover depth
+  datatype: String
+  units: [in]
+  definition: Depth below surface to the conduit (Note 1).
+CoverLocation:
+  name: Cover location
+  datatype: String
+  definition: '"TEMPORARY COVER ON SLOPE" or "TEMPORARY COVER ON STOCKPILE".'
+CrashTestCriteria:
+  name: Crash test criteria
+  datatype: String
+  definition: '"Approach speeds indicated conform to MASH criteria."'
+CrosswalkPattern:
+  name: Crosswalk pattern
+  datatype: String
+  definition: Crosswalk pattern as the sheet titles it.
+CrosswalkWidth:
+  name: Crosswalk width
+  datatype: String
+  units: [ft]
+  definition: Width of the crosswalk between its outside lines.
+CulvertShape:
+  name: Culvert shape
+  datatype: String
+  definition: Reinforced concrete box or arch culvert.
 CulvertSpan:
   name: Culvert span
   datatype: Real
   units: [in]
   definition: Diameter or span of the culvert the wall is built around.
+CurbDesignation:
+  name: Curb designation
+  datatype: String
+  definition: Curb type and face height as Table A keys it.
+CurbDimensionH1:
+  name: Curb dimension h1
+  datatype: Real
+  units: [in]
+  definition: '"H1" of Table A (1''-2", 1''-4").'
+CurbDimensionH2:
+  name: Curb dimension h2
+  datatype: Real
+  units: [in]
+  definition: '"H2" of Table A.'
+CurbDimensionW1:
+  name: Curb dimension w1
+  datatype: String
+  units: [in]
+  definition: '"W1" of Table A.'
+CurbDimensionW2:
+  name: Curb dimension w2
+  datatype: String
+  units: [in]
+  definition: '"W2" of Table A.'
 CurbOpeningLength:
   name: Curb opening length
   datatype: Real
   units: [ft]
   definition: Length of the inlet's curb opening, as the tables key it.
+CurbRampCase:
+  name: Curb ramp case
+  datatype: String
+  definition: The curb ramp case of the sheet.
 CurbTypeInQuantities:
   name: Curb type in quantities
   datatype: String
   definition: 'Table D: the curb type included in the tabulated quantities.'
+CutSlope:
+  name: Cut slope
+  datatype: String
+  units: [ratio]
+  definition: Cut slope the anchor is buried in.
 DeckConcretePlaced:
   name: Deck concrete placed
   datatype: String
   definition: Season the deck concrete is placed, which selects the "a" column.
+DelineatorType:
+  name: Delineator type
+  datatype: String
+  definition: >-
+    Delineator type of Table 1, by front and back sheeting colors (read off the sheet image): E white
+    front, white back (3" x 3" Min, Note 1); F white front, no back; G yellow front, no back; J red front,
+    no back.
 DesignCapacity:
   name: Design capacity
   datatype: String
@@ -254,11 +514,24 @@ DesignWidth:
   datatype: Real
   units: [ft]
   definition: '"DESIGN WIDTH W", shown on the plans.'
+DetectableWarningDepth:
+  name: Detectable warning depth
+  datatype: String
+  units: [ft, in]
+  definition: Depth of the detectable warning surface in the direction of travel.
+DiagonalMember:
+  name: Diagonal member
+  datatype: String
+  definition: DIAGONAL angle size from the TRUSS MEMBER TABLE.
 DiaphragmCount:
   name: Diaphragm count
   datatype: Integer
   units: [EA]
   definition: Number of diaphragms.
+DikeBackfillCase:
+  name: Dike backfill case
+  datatype: String
+  definition: Type D and E backfill details.
 DimensionB:
   name: Dimension b
   datatype: Real
@@ -297,6 +570,16 @@ DitchSection:
   name: Ditch section
   datatype: String
   definition: Cross section of the slope ditch.
+DomeSpacing:
+  name: Dome spacing
+  datatype: String
+  units: [in]
+  definition: Centre-to-centre spacing of the domes.
+DowelBarCount:
+  name: Dowel bar count
+  datatype: Integer
+  units: [EA]
+  definition: '"8 DOWEL BARS PER JOINT, Typ" at transverse construction joints, at 1''-0" C-C.'
 DrainDiameter:
   name: Drain diameter
   datatype: Real
@@ -306,6 +589,28 @@ DrainLocation:
   name: Drain location
   datatype: String
   definition: Where the drain sits in the deck section, as the sheet labels it.
+DrainageSystemType:
+  name: Drainage system type
+  datatype: String
+  definition: The pavement structure drainage system type.
+DrivewayCase:
+  name: Driveway case
+  datatype: String
+  definition: '"Case A driveway section typically applies."'
+DrivewayUse:
+  name: Driveway use
+  datatype: String
+  definition: Use, which sets the thickness.
+DrivewayWidth:
+  name: Driveway width
+  datatype: Real
+  units: [ft]
+  definition: '"W", the driveway width.'
+EdgeProtectionHeight:
+  name: Edge protection height
+  datatype: String
+  units: [in]
+  definition: Edge protection rail, right side G and left side H.
 EdgeType:
   name: Edge type
   datatype: String
@@ -330,6 +635,11 @@ EffectiveFootingWidthStrength:
   datatype: Real
   units: [ft]
   definition: B' at the strength limit state I (Str row).
+ElbowRadius:
+  name: Elbow radius
+  datatype: String
+  units: [ft]
+  definition: '"R" radius of the 90 deg elbow for the post type.'
 ElementSlope:
   name: Element slope
   datatype: String
@@ -363,11 +673,44 @@ EndTreatment:
   name: End treatment
   datatype: String
   definition: The end bevel alternative.
+EntranceLength:
+  name: Entrance length
+  datatype: String
+  units: [ft]
+  definition: Entrance length, 50'-0" Min.
+EntranceWidth:
+  name: Entrance width
+  datatype: String
+  units: [ft]
+  definition: Entrance width, 16'-0" Min (TYPE 1 perspective, read off the sheet image).
+ExpansionJointOpening:
+  name: Expansion joint opening
+  datatype: Real
+  units: [in]
+  definition: Joint opening "a", per Standard Plan B6-21.
+ExtensionDepth:
+  name: Extension depth
+  datatype: String
+  units: [in]
+  definition: Minimum depth of the extension "E".
 FabricHeight:
   name: Fabric height
   datatype: String
   units: [ft]
   definition: Width of the chain link fabric as installed.
+FenceHeight:
+  name: Fence height
+  datatype: String
+  units: [ft, in]
+  definition: Height of the fence, as the sheet keys or draws it.
+FenceType:
+  name: Fence type
+  datatype: String
+  definition: '"TYPE CL-4 = 4''-0" FABRIC", "TYPE CL-6 = 6''-0" FABRIC".'
+FillHeightCase:
+  name: Fill height case
+  datatype: String
+  definition: The fill height case of the sheet.
 FillSlope:
   name: Fill slope
   datatype: Real
@@ -378,6 +721,18 @@ FlareAngle:
   datatype: Real
   units: [deg]
   definition: Angle of flare of a wingwall.
+FlareRate:
+  name: Flare rate
+  datatype: String
+  units: [ratio]
+  definition: >-
+    "Maximum flare rate of guardrail should be 15:1 based on ETW"; up to 10:1 once the toe of cut slope
+    intersects the back of the post.
+FlashingBeaconMastArmLength:
+  name: Flashing beacon mast arm length
+  datatype: String
+  units: [ft]
+  definition: Flashing beacon mast arm length.
 FlowRate:
   name: Flow rate
   datatype: String
@@ -387,6 +742,15 @@ FootingDepth:
   datatype: Real
   units: [ft]
   definition: '"D": trench footing depth from the TRENCH FOOTING table.'
+FootingPlanSize:
+  name: Footing plan size
+  datatype: String
+  units: [ft]
+  definition: FOOTING WIDTH x LENGTH.
+FootingReinforcement:
+  name: Footing reinforcement
+  datatype: String
+  definition: TOP (total 5), BOTTOM (total 6) and L BAR (total 10) bar sizes.
 FootingThickness:
   name: Footing thickness
   datatype: String
@@ -397,6 +761,31 @@ FootingWidth:
   datatype: Real
   units: [ft]
   definition: 'W: overall footing width, toe edge to heel edge.'
+FoundationDepth:
+  name: Foundation depth
+  datatype: String
+  units: [ft]
+  definition: Depth of the foundation below finished grade.
+FoundationDiameter:
+  name: Foundation diameter
+  datatype: String
+  units: [ft]
+  definition: CIDH pile foundation diameter.
+FrameDepth:
+  name: Frame depth
+  datatype: String
+  units: [in]
+  definition: >-
+    Truss FRAME DEPTH from the TRUSS FRAME DEPTH AND VERTICAL ANGLE SPACING TABLE, by maximum sign panel
+    depth.
+FrameDetail:
+  name: Frame detail
+  datatype: String
+  definition: 'FRAME TYPE: no frame or roadside sign detail No. 6, 7 or 8.'
+FrameMemberType:
+  name: Frame member type
+  datatype: String
+  definition: S93 horizontal and vertical MEMBER TYPE (channel sizes).
 FrontFaceReinforcement:
   name: Front face reinforcement
   datatype: String
@@ -413,6 +802,16 @@ GabionSize:
     x 3'-0" x 3'-0", 3, 4.0; D 6'-0" x 3'-0" x 1'-6", 1, 1.0; E 9'-0" x 3'-0" x 1'-6", 2, 1.5; F 12'-0"
     x 3'-0" x 1'-6", 3, 2.0; G 6'-0" x 3'-0" x 1'-0", 1, 0.66; H 9'-0" x 3'-0" x 1'-0", 2, 1.0; I 12'-0"
     x 3'-0" x 1'-0", 3, 1.33.
+GateNominalWidth:
+  name: Gate nominal width
+  datatype: String
+  units: [ft]
+  definition: '"GATE WIDTH AS SPECIFIED"; "Maximum Gate Width is 12''-0"" for each gate.'
+GatePostDiameter:
+  name: Gate post diameter
+  datatype: String
+  units: [in]
+  definition: Round pipe OD of the gate post.
 GateWidth:
   name: Gate width
   datatype: String
@@ -464,7 +863,7 @@ GrossVolumePerAddedHeight:
 GrossVolumePerLength:
   name: Gross volume per length
   datatype: Real
-  units: [CF/LF, CY/LF]
+  units: [CY/LF, CF/LF]
   definition: Concrete volume per foot of length, as tabulated.
 GroundCase:
   name: Ground case
@@ -472,6 +871,15 @@ GroundCase:
   definition: >-
     Case 1: level ground (+/-10%) on both sides; Case 2: level ground on one (traffic) side and sloping
     ground on the opposite side.
+GroundSlope:
+  name: Ground slope
+  datatype: String
+  definition: Ground at the foundation, which selects the CIDH length and footing size.
+HandrailHeight:
+  name: Handrail height
+  datatype: String
+  units: [in]
+  definition: Hand rail height, right side E and left side F.
 HaunchDimension:
   name: Haunch dimension
   datatype: Real
@@ -497,12 +905,60 @@ HeelWidth:
   datatype: Real
   units: [ft]
   definition: 'B: heel width, from the stem''s front face to the footing''s heel edge.'
+HmaBackfillDepth:
+  name: Hma backfill depth
+  datatype: Real
+  units: [ft]
+  definition: '"HMA BACKFILL 0.70'' Min, SEE NOTE 4".'
+HmaDepth:
+  name: Hma depth
+  datatype: Real
+  units: [in]
+  definition: '"A = Depth of HMA as shown on Project Plans".'
+HmaTransitionLength:
+  name: Hma transition length
+  datatype: String
+  units: [ft]
+  definition: Length of the temporary or transition HMA pavement, 20'-0".
 IBarCount:
   name: Ibar count
   datatype: Integer
   units: [EA]
   definition: >-
     "i" bars for earth covers up to and including 10'-0", NUMBER by span; over 10'-0" use #4 @ 12 max.
+IndentationDepth:
+  name: Indentation depth
+  datatype: String
+  units: [in]
+  definition: Depth of the ground-in indentation.
+IndentationLength:
+  name: Indentation length
+  datatype: Real
+  units: [in]
+  definition: Length of each indentation across the direction of travel.
+IndentationPeriod:
+  name: Indentation period
+  datatype: String
+  units: [ft]
+  definition: >-
+    Wavelength of the sinusoidal indentation, a to a; the low point e is at 7", and locations a, b, c,
+    d, e are 1 3/4" apart (read off the sheet image).
+IndentationSpacing:
+  name: Indentation spacing
+  datatype: Real
+  units: [in]
+  definition: Centre-to-centre spacing of indentations ("1'-0" Typ").
+IndentationWidth:
+  name: Indentation width
+  datatype: Real
+  units: [in]
+  definition: Width of each indentation along the direction of travel.
+InfillOption:
+  name: Infill option
+  datatype: String
+  definition: >-
+    "Contractor options for fill between concrete barrier walls": A 4" PCC at base; B 1'-0" granular at
+    base; C granular to bottom of cap; D monolithic concrete with foam blockouts (not permitted).
 InletConnectionDepth:
   name: Inlet connection depth
   datatype: Real
@@ -520,6 +976,10 @@ InletPipeDiameter:
   datatype: Real
   units: [ft]
   definition: D1, "limited to 12' maximum diameter".
+InletProtectionType:
+  name: Inlet protection type
+  datatype: String
+  definition: The inlet protection type.
 InnerCageSteelArea:
   name: Inner cage steel area
   datatype: String
@@ -531,13 +991,31 @@ InsideDiameter:
   definition: Pipe inside diameter "ID", the table row.
 InsideLength:
   name: Inside length
-  datatype: Real
+  datatype: String
   units: [ft]
   definition: Inside length of the device.
+InsideWidth:
+  name: Inside width
+  datatype: String
+  units: [ft]
+  definition: Minimum inside width "WI".
+InspectionPipeCount:
+  name: Inspection pipe count
+  datatype: Integer
+  units: [EA]
+  definition: Number of INSPECTION PIPES for the post type.
 InspectionTubes:
   name: Inspection tubes
   datatype: String
   definition: Whether the pile is built with or without inspection tubes.
+Installation:
+  name: Installation
+  datatype: String
+  definition: Where the flashing beacon is installed, as the sheet's details name it.
+InstallationCondition:
+  name: Installation condition
+  datatype: String
+  definition: Whether the pipe is laid in trench or in embankment.
 InstallationMethod:
   name: Installation method
   datatype: String
@@ -546,6 +1024,12 @@ InstallationType:
   name: Installation type
   datatype: String
   definition: How the line is carried, as the sheet's installation views label it.
+InterceptorLocation:
+  name: Interceptor location
+  datatype: String
+  definition: >-
+    "INTERMEDIATE CROSS DRAIN INTERCEPTOR" (at 500'-0"+/- where profile grade > 4%), "TERMINAL CROSS DRAIN
+    INTERCEPTOR", "CROSS DRAIN INTERCEPTOR AT END ANCHOR", "CROSS DRAIN INTERCEPTOR AT STRUCTURE APPROACH".
 InteriorHeight:
   name: Interior height
   datatype: Real
@@ -554,6 +1038,10 @@ InteriorHeight:
     "Hb is equal to the largest inside height dimension between the top and bottom slabs", tabulated against
     span. Read off the D91B image: HEIGHT Hb is 5'-6" for spans 4' and 5', and equals the span for spans
     6' to 12'.
+InteriorMember:
+  name: Interior member
+  datatype: String
+  definition: INTERIOR angle size from the TRUSS MEMBER TABLE.
 InteriorSpan:
   name: Interior span
   datatype: Real
@@ -572,16 +1060,52 @@ InvertType:
   definition: >-
     Invert alternative. Single cell: sloped unless trapezoidal, flat or V invert is designated; multiple
     cell: vee unless flat invert is specified (D82).
+JointLayout:
+  name: Joint layout
+  datatype: String
+  definition: '"MEDIAN ADDITION TO LANE WITH STRAIGHT JOINTS" or "... WITH SKEW JOINTS".'
 JointOpeningWidth:
   name: Joint opening width
   datatype: Real
   units: [in]
   definition: '"a": the joint opening required, from the DIMENSIONS "a" OF JOINT REQUIRED table.'
+LandingCrossSlope:
+  name: Landing cross slope
+  datatype: String
+  definition: Top landing I and bottom landing M cross slope.
+LandingDepth:
+  name: Landing depth
+  datatype: String
+  units: [in]
+  definition: Top landing L and bottom landing P depth.
+LandingLength:
+  name: Landing length
+  datatype: String
+  units: [ft]
+  definition: Length of the landing (platform) at the top of the ramp.
+LandingSlope:
+  name: Landing slope
+  datatype: String
+  definition: Top landing J and bottom landing N slope.
+LandingWidth:
+  name: Landing width
+  datatype: String
+  units: [in]
+  definition: Top landing K and bottom landing O width.
 LateralSkew:
   name: Lateral skew
   datatype: Real
   units: [deg]
   definition: '"Maximum skew for lateral pipe B is 45 degrees."'
+LinePostDiameter:
+  name: Line post diameter
+  datatype: Real
+  units: [in]
+  definition: Round pipe OD of the line post.
+LinePostSize:
+  name: Line post size
+  datatype: String
+  definition: Line post size as printed.
 LinearRadialType:
   name: Linear radial type
   datatype: String
@@ -590,16 +1114,122 @@ LoadingCase:
   name: Loading case
   datatype: String
   definition: The design loading case the sheet's table is read for.
+LongitudinalBarClearance:
+  name: Longitudinal bar clearance
+  datatype: String
+  units: [in]
+  definition: Table No. 1 clearance X to the longitudinal bars.
+LongitudinalBarFirstSpacing:
+  name: Longitudinal bar first spacing
+  datatype: String
+  units: [in]
+  definition: Table No. 1 "FIRST SPACING AT EDGE OR JOINT", A.
+LongitudinalBarSize:
+  name: Longitudinal bar size
+  datatype: String
+  definition: >-
+    Table No. 1 bar size (#6 for D = 0.75' to 1.00', #7 for D = 1.05' and 1.10'; read off the sheet image).
+LongitudinalBarSpacing:
+  name: Longitudinal bar spacing
+  datatype: String
+  units: [in]
+  definition: >-
+    Table No. 1 regular bar spacing B (7" at D=0.75' down to 5" at D=1.00'; 6 1/2" and 6 1/4" for the
+    #7 rows).
+LoopConductorType:
+  name: Loop conductor type
+  datatype: String
+  definition: >-
+    Loop conductor type, which sets the slot width: "5/16" Min to 1/2" Max for Type 1 loop conductor",
+    "5/8" Max to 1/2" Min for Type 2".
+LoopConfiguration:
+  name: Loop configuration
+  datatype: String
+  definition: Loop detector configuration type (ES-5B).
+LoopLength:
+  name: Loop length
+  datatype: String
+  units: [ft]
+  definition: Saw cut loop length along the lane, as drawn.
+LoopWidth:
+  name: Loop width
+  datatype: String
+  units: [ft]
+  definition: Saw cut loop width across the lane, as drawn.
+LuminaireCount:
+  name: Luminaire count
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    Number of overhead sign luminaires, by length of sign panel (read off the sheet image): 1 for 5'-0"
+    to 16'-0", 2 for 17'-0" to 32'-0", 3 for 33'-0" to 48'-0", 4 for 49'-0" to 64'-0".
+LuminaireMastArmLength:
+  name: Luminaire mast arm length
+  datatype: String
+  units: [ft]
+  definition: Luminaire mast arm projected length "M"; 12'-0" "unless otherwise noted on the plans".
+LuminaireSpacing:
+  name: Luminaire spacing
+  datatype: Real
+  units: [ft]
+  definition: >-
+    "The first number listed is the dimension from the edge of the sign panel to the center of the end-most
+    sign luminaire. The second number listed is the dimension between centers of successive sign luminaire."
+    Read off the sheet image row by row: every row equals L/(2n) to the end-most luminaire and L/n between
+    luminaires, for panel length L and n luminaires (for example 5'-0": 2'-6"; 16'-0": 8'-0"; 17'-0":
+    4'-3":8'-6"; 32'-0": 8'-0":16'-0"; 33'-0": 5'-6":11'-0"; 41'-0": 6'-10":13'-8"; 49'-0": 6'-1 1/2":12'-3";
+    59'-0": 7'-4 1/2":14'-9"; 64'-0": 8'-0":16'-0"). The one-luminaire rows print only the edge distance.
 MarkerLegend:
   name: Marker legend
   datatype: String
   definition: >-
     The legend and graphic printed on the marker (receiving water body and aquatic creature graphic).
+MarkerType:
+  name: Marker type
+  datatype: String
+  definition: Marker type letter as the legends print it.
+MarkerVariant:
+  name: Marker variant
+  datatype: String
+  definition: >-
+    "Yellow retroreflective. N-1(CA). Red retroreflective. N-2(CA). Orange retroreflective. N-3(CA)."
+MarkingArea:
+  name: Marking area
+  datatype: Real
+  units: [SQFT]
+  definition: >-
+    "A" of the marking, square feet, as printed under each figure: Type I 10'-0" 14, Type I 18'-0" 25,
+    Type I 24'-0" 31, IV (L) 15, V 33, VI 42, VII (L) 27, VIII 36, bike lane arrow 3.5 (read off the sheet
+    image).
+MarkingSpacing:
+  name: Marking spacing
+  datatype: String
+  definition: >-
+    "Engineer to determine length and spacing based on approach and target speeds in the field."
+MarkingSymbol:
+  name: Marking symbol
+  datatype: String
+  definition: The symbol as the sheet titles it.
+MarkingWord:
+  name: Marking word
+  datatype: String
+  definition: The word, as the WORD MARKINGS table lists it (STOP 22, YIELD 24, SCHOOL 35 ...).
+MatLength:
+  name: Mat length
+  datatype: Real
+  units: [ft]
+  definition: '"MAT LENGTH": length of the reinforcement mats, which sets the base width.'
 MaxEarthCover:
   name: Max earth cover
   datatype: Real
   units: [ft]
   definition: The maximum earth cover column of the sheet's table.
+MaxSignArea:
+  name: Max sign area
+  datatype: String
+  definition: >-
+    Max AREA (SQUARE FEET) OF SIGN for the post size and height ("SINGLE POST GROUND SIGNS 100 MPH WIND
+    SPEED").
 MaxWallHeight:
   name: Max wall height
   datatype: String
@@ -615,15 +1245,106 @@ MaximumFillHeight:
   datatype: Real
   units: [ft]
   definition: MAXIMUM HEIGHT OF FILL for the span and plate thickness.
+MaximumSag:
+  name: Maximum sag
+  datatype: Real
+  units: [in]
+  definition: '"Maximum dp" column of the pole selection table.'
 MaximumTensileTestForce:
   name: Maximum tensile test force
   datatype: String
   definition: Maximum tensile test force per pile, as printed (kips).
+MaximumWeight:
+  name: Maximum weight
+  datatype: String
+  units: [LB]
+  definition: Maximum weight of the box, as tabulated.
+MeshBurialDepth:
+  name: Mesh burial depth
+  datatype: Real
+  units: [in]
+  definition: '"12" DEEP HARDWARE CLOTH BURIED MESH".'
+MeshHeight:
+  name: Mesh height
+  datatype: Real
+  units: [in]
+  definition: Height of the hardware cloth above ground.
+MessageHeight:
+  name: Message height
+  datatype: Real
+  units: [in]
+  definition: Height of the message letters.
+MinimumPassagewaySpacing:
+  name: Minimum passageway spacing
+  datatype: Real
+  units: [ft]
+  definition: '"Wildlife Passageway (Type MS) should be placed a minimum of 100 feet apart."'
+MinimumPileLength:
+  name: Minimum pile length
+  datatype: String
+  units: [ft]
+  definition: MINIMUM CIDH PILE LENGTH from the table.
+MinimumPipeClass:
+  name: Minimum pipe class
+  datatype: String
+  definition: '"MINIMUM CLASS AND D-LOAD" of RCP for the method and cover.'
+MinimumPoleClass:
+  name: Minimum pole class
+  datatype: String
+  definition: Minimum wood pole class from the pole selection table.
+ModuleArray:
+  name: Module array
+  datatype: String
+  definition: Array designation.
+ModuleCount:
+  name: Module count
+  datatype: Integer
+  units: [EA]
+  definition: Number of sand-filled modules in the array.
+ModuleDiameter:
+  name: Module diameter
+  datatype: String
+  units: [ft]
+  definition: Inside diameter of the module.
+ModuleSandWeight:
+  name: Module sand weight
+  datatype: Real
+  units: [LB]
+  definition: Nominal weight of sand in the module, as the array diagram prints it.
+MountingBarrier:
+  name: Mounting barrier
+  datatype: String
+  definition: The barrier the screen is mounted on (T4, T4A, T4B).
+MountingCondition:
+  name: Mounting condition
+  datatype: String
+  definition: >-
+    Elevation A on a CIDH pile foundation, or Elevation B barrier rail mounted (ES-6B anchorage, B11-80
+    or B11-82).
+MountingHardwareUnits:
+  name: Mounting hardware units
+  datatype: Integer
+  units: [EA]
+  definition: Type A-1 (S87) or Type A-2 (S88) hardware units by sign length and depth.
+MountingHeight:
+  name: Mounting height
+  datatype: String
+  units: [ft]
+  definition: Luminaire mounting height "P", by luminaire mast arm length as tabulated.
+MountingType:
+  name: Mounting type
+  datatype: String
+  definition: How the marker is installed.
 MovementRange:
   name: Movement range
   datatype: String
   units: [in]
   definition: MR, movement range of the joint, shown on other plan sheets.
+MovementRating:
+  name: Movement rating
+  datatype: Real
+  units: [in]
+  definition: Joint Seal Type B movement rating, "MR=2"", and the 2" dowel movement.
 NetBearingStressService:
   name: Net bearing stress service
   datatype: Real
@@ -634,6 +1355,12 @@ NominalDiameter:
   datatype: String
   units: [in]
   definition: Nominal diameter of the pipe.
+ObstructionOffset:
+  name: Obstruction offset
+  datatype: Real
+  units: [ft]
+  definition: >-
+    "W is the offset in feet"; "Provide an additional foot of offset for a raised obstruction".
 OuterCageSteelArea:
   name: Outer cage steel area
   datatype: String
@@ -648,6 +1375,90 @@ OutletPipeDiameter:
   datatype: Real
   units: [ft]
   definition: D2, "limited to 12' maximum diameter".
+OutletType:
+  name: Outlet type
+  datatype: String
+  definition: >-
+    Type A outlet, Type B outlet, Type C outlet and/or vent, Type D outlet connection to drainage inlet,
+    Type E outlet connection to drainage pipe, Type F vent.
+OutsideLength:
+  name: Outside length
+  datatype: String
+  units: [ft]
+  definition: Outside length "LO", as the nominal range printed.
+OutsideWidth:
+  name: Outside width
+  datatype: String
+  units: [ft]
+  definition: Outside width "WO", as the nominal range printed.
+OverheadSpan:
+  name: Overhead span
+  datatype: Real
+  units: [ft]
+  definition: Overhead bundle horizontal span (Max).
+PaidLength:
+  name: Paid length
+  datatype: String
+  units: [ft]
+  definition: '"LIMITS OF PAYMENT FOR CONCRETE BARRIER TYPE 60MP".'
+PanelDepth:
+  name: Panel depth
+  datatype: Real
+  units: [ft]
+  definition: Panel depth; "1'-8" to 5'-0", graduated in increments of 10"".
+PanelLength:
+  name: Panel length
+  datatype: String
+  units: [ft]
+  definition: Length of a sign panel or barrier segment, as the sheet keys it.
+PanelType:
+  name: Panel type
+  datatype: String
+  definition: Panel type by its end conditions.
+PanelWeight:
+  name: Panel weight
+  datatype: String
+  definition: '"Weight per panel: 3.9 tons".'
+PassagewayGap:
+  name: Passageway gap
+  datatype: String
+  units: [ft]
+  definition: '"GAP IN BARRIER".'
+PavementThickness:
+  name: Pavement thickness
+  datatype: Real
+  units: [ft]
+  definition: Thickness of the concrete pavement slab, as shown on the project plans.
+PaymentLimitOffset:
+  name: Payment limit offset
+  datatype: String
+  units: [ft]
+  definition: Horizontal offset of the payment limit outside the structure.
+PedestalHeight:
+  name: Pedestal height
+  datatype: Real
+  units: [ft]
+  definition: PEDESTAL HEIGHT "L", 4'-6" Min, 9'-0" Max, shown on the project plans.
+PedestalLength:
+  name: Pedestal length
+  datatype: String
+  units: [ft]
+  definition: Length of the pedestal.
+PedestalReinforcement:
+  name: Pedestal reinforcement
+  datatype: String
+  definition: Pedestal vertical reinforcing.
+PedestalShape:
+  name: Pedestal shape
+  datatype: String
+  definition: >-
+    Pedestal shape, square or round, shown on the project plans (S100: "Pedestal height and shape, if
+    applicable").
+PedestalSize:
+  name: Pedestal size
+  datatype: String
+  units: [ft]
+  definition: Pedestal plan dimension (square side or diameter) from the table.
 PileAlternative:
   name: Pile alternative
   datatype: String
@@ -675,9 +1486,21 @@ PileType:
   name: Pile type
   datatype: String
   definition: The pile type the load test pile and anchor piles are built as.
+PillarDiameter:
+  name: Pillar diameter
+  datatype: String
+  units: [in]
+  definition: >-
+    Diameter of the CIDH below existing ground, "18" Dia Min CIDH"; the pillar above ground is 16" Dia
+    (read off the sheet image).
+PinToPinLength:
+  name: Pin to pin length
+  datatype: String
+  units: [ft]
+  definition: '"CENTER OF CONNECTION PIN HOLE TO CENTER OF CONNECTION PIN HOLE".'
 PipeDiameter:
   name: Pipe diameter
-  datatype: Real
+  datatype: String
   units: [in]
   definition: Diameter of the pipe, the row the sheet's table is read on.
 PipeOpeningSize:
@@ -687,7 +1510,7 @@ PipeOpeningSize:
   definition: Inlet and outlet pipe openings, 30" max, "shown on the Drainage Plans".
 PipeWallThickness:
   name: Pipe wall thickness
-  datatype: Real
+  datatype: String
   units: [in]
   definition: Thickness of the pipe wall.
 PlateThickness:
@@ -695,16 +1518,164 @@ PlateThickness:
   datatype: Real
   units: [in]
   definition: Specified steel plate thickness (includes galvanization).
-PostSpacing:
-  name: Post spacing
+PoleBaseDiameter:
+  name: Pole base diameter
+  datatype: String
+  units: [in]
+  definition: Minimum outside diameter of the pole at the base.
+PoleCase:
+  name: Pole case
+  datatype: String
+  definition: >-
+    Pole case of the pole selection table: 1N dead end, 2N tangent without attachments, 3N tangent or
+    corner, 4N junction, 5N without overhead bundle (non-guyed, ES-18B).
+PoleEmbedment:
+  name: Pole embedment
+  datatype: String
+  units: [ft]
+  definition: Pole embedment "E" from the pole selection table.
+PoleHeight:
+  name: Pole height
+  datatype: String
+  units: [ft]
+  definition: Pole height "A" from the bottom of the base plate, as tabulated.
+PoleType:
+  name: Pole type
+  datatype: String
+  definition: The pole the pedestal carries.
+PoleWallThickness:
+  name: Pole wall thickness
+  datatype: String
+  units: [in]
+  definition: Pole wall thickness, as tabulated.
+PostAlignment:
+  name: Post alignment
+  datatype: String
+  definition: 'Post form: slanted post cantilever (post raked 10 deg) or vertical post cantilever.'
+PostClearHeight:
+  name: Post clear height
   datatype: Real
   units: [ft]
+  definition: >-
+    Post clear height, "measured to underside of bottom truss chord", the column of the post selection
+    table.
+PostCount:
+  name: Post count
+  datatype: Integer
+  units: [EA]
+  definition: NUMBER OF POSTS from the S85 table.
+PostDiameter:
+  name: Post diameter
+  datatype: String
+  units: [in]
+  definition: Post pipe size (NPS) or post outside diameter for the post type.
+PostEmbedment:
+  name: Post embedment
+  datatype: String
+  units: [ft]
+  definition: Post embedment "E" for the post size.
+PostFootingDepth:
+  name: Post footing depth
+  datatype: String
+  units: [ft]
+  definition: '"D": depth of the post footing.'
+PostFootingWidth:
+  name: Post footing width
+  datatype: Real
+  units: [in]
+  definition: >-
+    "B": footing width, "not less than 3 times maximum cross section of post with minimum of 8"".
+PostHeight:
+  name: Post height
+  datatype: String
+  units: [ft]
+  definition: '"H" post height, from bottom of base plate, the row of the post type table.'
+PostHoleDiameter:
+  name: Post hole diameter
+  datatype: String
+  units: [ft]
+  definition: Minimum diameter of post holes for the post type.
+PostLength:
+  name: Post length
+  datatype: String
+  units: [in, ft]
+  definition: Length of the metal post ("8'-0" for Type P object marker").
+PostMaterial:
+  name: Post material
+  datatype: String
+  definition: Wood post or metal post installation.
+PostSize:
+  name: Post size
+  datatype: String
+  definition: Post size, the row of the sheet's post table.
+PostSpacing:
+  name: Post spacing
+  datatype: String
+  units: [ft]
   definition: Post spacing, centre to centre, within the sheet's limits.
+PostSplit:
+  name: Post split
+  datatype: String
+  units: [in]
+  definition: S107 SPLIT of the post (N/A for 2A-2E, 12" for 2F-2H).
+PostType:
+  name: Post type
+  datatype: String
+  definition: POST TYPE No. read from the sheet's post type table.
+PostWallThickness:
+  name: Post wall thickness
+  datatype: String
+  units: [in]
+  definition: >-
+    "t" = post wall thickness, the second key of the table (read off the RSP S48 image): 6 NPS 9/32" or
+    7/16"; 8 NPS 5/16" or 1/2"; 10 and 12 NPS 1/2"; 14 NPS 1/2" or 3/4".
+PostWeightPerLength:
+  name: Post weight per length
+  datatype: Real
+  units: [LB/LF]
+  definition: Weight of the post per foot, Group 1A and Group 1C pipe.
+ProductType:
+  name: Product type
+  datatype: String
+  definition: RECP product, by the pay item the project uses.
+ProtectorSize:
+  name: Protector size
+  datatype: String
+  units: [ft]
+  definition: Plan size of the PCC protector.
+PullPostInterval:
+  name: Pull post interval
+  datatype: Real
+  units: [ft]
+  definition: '"At 1320''-0" maximum intervals for BW fence."'
+RailCount:
+  name: Rail count
+  datatype: Integer
+  units: [EA]
+  definition: Number of rails.
 RailHeight:
   name: Rail height
   datatype: String
-  units: [ft]
+  units: [in, ft]
   definition: Height of the top of rail above the walking or deck surface.
+RampCrossSlope:
+  name: Ramp cross slope
+  datatype: String
+  definition: Ramp cross slope B.
+RampLength:
+  name: Ramp length
+  datatype: String
+  units: [ft]
+  definition: Ramp length D.
+RampSlope:
+  name: Ramp slope
+  datatype: String
+  definition: Running slope of the ramp.
+RampWidth:
+  name: Ramp width
+  datatype: String
+  units: [in]
+  definition: Ramp width C.
 RearFaceReinforcement:
   name: Rear face reinforcement
   datatype: String
@@ -712,12 +1683,53 @@ RearFaceReinforcement:
     Rear face reinforcement as printed. Read off the sheet image, by "H" 8' or less to 20': 1/4:1 #4@12
     at every "H"; 3/4:1 #4@12, #4@12, #4@12, #4@10, #4@7, #4@6, #5@8; 1 1/4:1 #4@8, #4@8, #4@5, #5@6,
     #6@7, #6@6, #7@6.
+RecessedInstallation:
+  name: Recessed installation
+  datatype: String
+  definition: Surface-applied or recessed stripe (A20D, "RECESSED TRAFFIC STRIPE DETAIL").
+RelativeCompaction:
+  name: Relative compaction
+  datatype: String
+  definition: Relative compaction required of the backfill zone.
+ReplacementLayout:
+  name: Replacement layout
+  datatype: String
+  definition: '"SINGLE SLAB REPLACEMENT" or "MULTIPLE SLAB REPLACEMENT".'
 RequiredNominalTensionResistance:
   name: Required nominal tension resistance
   datatype: String
   definition: >-
     The REQUIRED NOMINAL RESISTANCE (TENSION) column of the pile embedment table; the value comes from
     the Pile Data Table on the project plans.
+ReservoirDepth:
+  name: Reservoir depth
+  datatype: Real
+  units: [in]
+  definition: >-
+    Reservoir depth D +/-1/4" by reservoir width W (read off the sheet image). LIQUID JOINT SEALANT DIMENSIONS,
+    W: backer rod nominal Dia; asphalt rubber D, backer rod b; silicone D, backer rod b, recess r: 1/4":
+    3/8"; 1 3/4", 7/8"; 1 3/8", 1/2", 1/4". 3/8": 1/2"; 1 7/8", 7/8"; 1 1/2", 1/2", 1/4". 1/2": 3/4";
+    2", 7/8"; 1 3/4", 9/16", 5/16". 5/8": 7/8"; 2 1/4", 1"; 2", 5/8", 5/16". 3/4": 1"; 2 3/4", 1 1/8";
+    2 1/4", 3/4", 3/8". 7/8": 1 1/4"; 3", 1 1/4"; 2 1/2", 13/16", 3/8". 1": 1 1/2"; 3 1/4", 1 3/8"; 2
+    5/8", 7/8", 3/8". 1 1/8": 1 1/2"; 3 1/2", 1 1/2"; 2 13/16", 1", 1/2". PREFORMED COMPRESSION JOINT
+    SEAL DIMENSIONS, W: nominal seal width s; D: 1/4": 7/16"; 1 1/4". 3/8": 11/16"; 1 7/16". 1/2": 13/16";
+    1 11/16". 5/8": 1"; 1 7/8". 3/4": 1 1/4"; 2 1/8". 7/8": 1 5/8"; 2 5/8". 1": 1 5/8"; 2 5/8". 1 1/8":
+    2"; 2 7/8". Tolerances: b and r +/-1/16". The 7/8" and 1" preformed rows both print s = 1 5/8" and
+    D = 2 5/8". "Larger diameter backer rods may be substituted according to manufacturer recommendations
+    if reservoir depth is increased equivalently."
+ReservoirWidth:
+  name: Reservoir width
+  datatype: String
+  units: [in]
+  definition: >-
+    Reservoir width W +/-1/16", the row key of both tables (read off the sheet image). Minimum reservoir
+    width by construction season (table beside the preformed seal table): winter 1/4", spring, summer
+    and fall 3/8"; "Minimum reservoir width for replace joint seal = existing joint width + 1/8"."
+RetroreflectiveRailFaces:
+  name: Retroreflective rail faces
+  datatype: Integer
+  units: [EA]
+  definition: '"NUMBER OF RETROREFLECTIVE RAIL FACES" of Table 2.'
 Rise:
   name: Rise
   datatype: String
@@ -738,10 +1750,48 @@ RiserType:
   name: Riser type
   datatype: String
   definition: Riser form.
+RoadbedOffset:
+  name: Roadbed offset
+  datatype: String
+  units: [in]
+  definition: Vertical offset between the roadbed surfaces either side of the barrier.
 RoadwayPavement:
   name: Roadway pavement
   datatype: String
   definition: Roadway pavement at the transverse joint, which selects the joint arrangement.
+RoadwaySlope:
+  name: Roadway slope
+  datatype: String
+  definition: Slope of roadway (percent), which keys the berm spacing table.
+RoadwayWidth:
+  name: Roadway width
+  datatype: String
+  units: [ft]
+  definition: Roadway width, 20'-0" Min.
+RockThickness:
+  name: Rock thickness
+  datatype: String
+  units: [ft]
+  definition: Rock thickness, 1'-0" Min.
+RollDiameter:
+  name: Roll diameter
+  datatype: String
+  units: [in]
+  definition: 13-10.02 large sediment barrier "diameter from 18 to 22 inches".
+RowSpacing:
+  name: Row spacing
+  datatype: Real
+  units: [ft]
+  definition: Spacing of rows down the slope, shown on the project plans.
+RumbleStripLocation:
+  name: Rumble strip location
+  datatype: String
+  definition: Where the strip is placed.
+SandWeight:
+  name: Sand weight
+  datatype: Real
+  units: [LB]
+  definition: '"Weight of sand in pounds for each module" ("All sand weights are nominal").'
 ScreenLength:
   name: Screen length
   datatype: String
@@ -754,17 +1804,125 @@ ScreenMaterial:
   datatype: String
   definition: >-
     Inclined screen material: wedge-wire (D139F1/F2) or pultruded FRP (D139G1/G2); paid by separate items.
+ScreenPanelMaterial:
+  name: Screen panel material
+  datatype: String
+  definition: >-
+    "PLYWOOD OR 1/2" THICK ORIENTED STRANDBOARD" (12-3.21B also allows plastic panels on the Authorized
+    Material List).
+ScreenPanelsPerSegment:
+  name: Screen panels per segment
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    Screen panels per barrier segment: 1 on a 10-foot cross bolt or 12-foot Cal F-23 segment, 2 on a 20-foot
+    segment, 3 on a 30-foot cross bolt segment.
 ScreenedPipeLength:
   name: Screened pipe length
   datatype: Real
   units: [ft]
   definition: Total screened pipe length "T_S".
+SealType:
+  name: Seal type
+  datatype: String
+  definition: The joint seal, which selects the table of reservoir dimensions.
+SectionLength:
+  name: Section length
+  datatype: String
+  units: [ft]
+  definition: Length of the terminal section.
+ServiceFrameType:
+  name: Service frame type
+  datatype: String
+  definition: Service frame on a utility wood pole (ES-2B), where the SCE arrangement is used.
+ServiceGroundingType:
+  name: Service grounding type
+  datatype: String
+  definition: >-
+    Service grounding Type A, or Type B "where service utility requires 18" clearance between grounding
+    electrode and the pole or service equipment enclosure".
+ServiceType:
+  name: Service type
+  datatype: String
+  definition: The pole mounted service installation type, as the sheet labels it.
+ServiceVoltage:
+  name: Service voltage
+  datatype: String
+  definition: Service voltage and phase as the sheet's wiring diagram prints it.
+SheetThickness:
+  name: Sheet thickness
+  datatype: String
+  units: [in]
+  definition: PANEL THICKNESS of the aluminum sheet.
+ShoulderType:
+  name: Shoulder type
+  datatype: String
+  definition: The shoulder beside the widened lane ("SHOULDER HMA" or "SHOULDER JPCP").
+SideClearance:
+  name: Side clearance
+  datatype: String
+  units: [ft]
+  definition: Minimum clear width of excavation each side of the pipe.
 SideOpeningCount:
   name: Side opening count
   datatype: Integer
   units: [EA]
   definition: >-
     "More than one side opening may be required. Location and number as ordered by the Engineer."
+SignCenterHeight:
+  name: Sign center height
+  datatype: String
+  units: [ft]
+  definition: >-
+    Height "hL" and "hR" of centerline of sign above ground line at each post, shown on the project plans
+    (Note 1d); keys TABLE 2.
+SignDepth:
+  name: Sign depth
+  datatype: String
+  units: [ft, in]
+  definition: Sign depth "D", as the sheet keys it.
+SignOverhang:
+  name: Sign overhang
+  datatype: Real
+  units: [ft]
+  definition: Sign panel overhang "B" beyond the post.
+SignPanelLength:
+  name: Sign panel length
+  datatype: Real
+  units: [ft]
+  definition: Length of sign panel, 5'-0" to 64'-0" in 1'-0" steps in the table.
+SignSize:
+  name: Sign size
+  datatype: String
+  units: [ft]
+  definition: SIGN SIZE of the diamond.
+SignStructureSpan:
+  name: Sign structure span
+  datatype: Real
+  units: [ft]
+  definition: >-
+    SPAN of the sign structure, the column of the post type table (cantilever span for the single post
+    type; span between foundations for the two post type).
+SignalFace:
+  name: Signal face
+  datatype: String
+  definition: Special signal faces the sheet shows.
+SignalMastArmLength:
+  name: Signal mast arm length
+  datatype: String
+  units: [ft]
+  definition: >-
+    Signal mast arm projected length "E" the pole type takes; the boxed value is used "unless otherwise
+    noted on plans".
+SignalMounting:
+  name: Signal mounting
+  datatype: String
+  definition: Signal head mounting type, as ES-4A, ES-4C and ES-4E label them.
+SignalSectionSize:
+  name: Signal section size
+  datatype: Real
+  units: [in]
+  definition: Nominal signal section diameter.
 Skew:
   name: Skew
   datatype: String
@@ -779,6 +1937,19 @@ SlabLength:
   datatype: String
   units: [ft]
   definition: Approach slab length along the roadway, to the transverse joint.
+Slatted:
+  name: Slatted
+  datatype: String
+  definition: Whether the fence is slatted, the second key of the table.
+SleeveEmbedment:
+  name: Sleeve embedment
+  datatype: String
+  units: [ft]
+  definition: Anchor sleeve length in the footing for the post size.
+SleeveSize:
+  name: Sleeve size
+  datatype: String
+  definition: Anchor SLEEVE SIZE for the post size.
 SlopeLength:
   name: Slope length
   datatype: Real
@@ -817,6 +1988,34 @@ Span:
   datatype: String
   units: [ft]
   definition: Clear span, as the sheet's table keys it.
+SpillwayDepth:
+  name: Spillway depth
+  datatype: Real
+  units: [in]
+  definition: '"d" = 6" Min.'
+SpiralReinforcement:
+  name: Spiral reinforcement
+  datatype: String
+  definition: Spiral or hoop bar size and pitch.
+SprinklerType:
+  name: Sprinkler type
+  datatype: String
+  definition: '"See Project Plans for type and quantity of sprinklers."'
+StakeLength:
+  name: Stake length
+  datatype: Real
+  units: [in]
+  definition: Stake length, 36".
+StakingConfiguration:
+  name: Staking configuration
+  datatype: String
+  definition: >-
+    How the railing is held: freestanding; T3B capped stakes for two-way traffic or 3" to 24" from an
+    excavation; or threaded rods into the deck where the deck edge is less than 2'-0" away (note 3).
+StandardUse:
+  name: Standard use
+  datatype: String
+  definition: What the standard carries, which sets its height (12'-0", 10'-0" or 7'-0" ±2").
 StemThickness:
   name: Stem thickness
   datatype: Real
@@ -830,6 +2029,45 @@ StirrupsZone2:
   name: Stirrups zone2
   datatype: String
   definition: Zone 2 s bars (stirrups) as tabulated.
+StripeColor:
+  name: Stripe color
+  datatype: String
+  definition: Color of the stripe.
+StripePattern:
+  name: Stripe pattern
+  datatype: String
+  units: [ft]
+  definition: >-
+    Gap and stripe lengths of a broken line, gap first as the items write them (the items name broken
+    6-1, 8-4, 12-3, 17-7, 18-12 and 36-12 patterns). Read off the sheet images: 17-7 (7'-0" stripe, 17'-0"
+    gap) in Details 1, 2, 8, 9, 9A, 15, 16, 35 and 35A; 36-12 (12'-0" stripe, 36'-0" gap, drawn 18'-0"
+    + 18'-0" where a marker sits mid-gap) in Details 5, 6, 11, 12, 12A, 18, 19, 31, 32, 34, 34A and 42;
+    12-3 (3'-0" stripe, 12'-0" gap) in Details 27C, 37 and 37B; 8-4 (4'-0" stripe, 8'-0" gap) in Detail
+    39A over the last 200'-0" before the intersection; 6-1 (1'-0" stripe, 6'-0" gap) in Details 40 and
+    41. No detail draws 18-12.
+StripeWidth:
+  name: Stripe width
+  datatype: Real
+  units: [in]
+  definition: Width of the stripe as the legend prints it ("6" YELLOW LINE", "8" WHITE LINE").
+SupportSlabLength:
+  name: Support slab length
+  datatype: String
+  units: [ft]
+  definition: Support slab length, 24'-0".
+SupportSlabThickness:
+  name: Support slab thickness
+  datatype: Real
+  units: [in]
+  definition: Support slab thickness, 10".
+SupportSlabWidth:
+  name: Support slab width
+  datatype: Real
+  units: [in]
+  definition: >-
+    Support slab width: the 14" and 15" dimensions chain across the full "SUPPORT SLAB" width (14" from
+    the CRCP end to the middle bar, 15" beyond), so 29" overall; no total is printed. The 3" at each end
+    is the cover to the outer of the three #5 bars at equal space (read off the sheet image).
 SupportSpacing:
   name: Support spacing
   datatype: String
@@ -837,19 +2075,46 @@ SupportSpacing:
   definition: >-
     Spacing of conduit hangers or straps from TABLE A, 10'-0" for every conduit size (read off the sheet
     image); box girder cradles "@ 10'-0" CENTERS".
+SupportedPostType:
+  name: Supported post type
+  datatype: String
+  definition: POST TYPE No. of the post the foundation carries, the table row.
+SurchargeHeight:
+  name: Surcharge height
+  datatype: Real
+  units: [ft]
+  definition: '"SURCHARGE HEIGHT", listed in the special provisions.'
+SurchargeLength:
+  name: Surcharge length
+  datatype: String
+  units: [ft]
+  definition: Length of the surcharge from the abutment.
 TaperDimensions:
   name: Taper dimensions
   datatype: Real
   units: [ft]
   definition: Dimensions A, B, C, D, E, F, G as tabulated.
+TaperLength:
+  name: Taper length
+  datatype: Real
+  units: [ft]
+  definition: '"L=WS ... S is bicycle approach speed in mph"; L=(W+1)S for a raised obstruction.'
+TerminalJointType:
+  name: Terminal joint type
+  datatype: String
+  definition: The terminal joint, chosen by what the CRCP ends against.
 TerminalType:
   name: Terminal type
   datatype: String
   definition: Cable anchor terminal.
+TerrainCase:
+  name: Terrain case
+  datatype: String
+  definition: Section the basin is drawn for.
 Thickness:
   name: Thickness
   datatype: String
-  units: [ft]
+  units: [in, ft]
   definition: Thickness of the slab or layer, as the sheet gives it.
 ThicknessAtCulvert:
   name: Thickness at culvert
@@ -865,6 +2130,18 @@ ThicknessAtCutoffWall:
   definition: >-
     "D" at cutoff wall. By "H" 8' or less, 10', 12', 14', 16', 18', 20': 6 1/2", 6 1/2", 6 1/2", 8", 8
     1/2", 10", 11 1/2" (read off the sheet image).
+TieBarSpacing:
+  name: Tie bar spacing
+  datatype: String
+  units: [ft]
+  definition: >-
+    Tie bar spacing along the longitudinal joint, "Typ 2'-4" C-C" (first bar 1'-3" Min from a transverse
+    joint).
+TieBars:
+  name: Tie bars
+  datatype: String
+  definition: >-
+    Tie bars at the longitudinal contraction joint, "#6 @ 24"; intermediate transverse bars "#6 @ 48".
 ToeStirrupCount:
   name: Toe stirrup count
   datatype: Integer
@@ -885,6 +2162,62 @@ TopSlabThickness:
   datatype: Real
   units: [in]
   definition: Thickness of the top slab (roof).
+TotalSignArea:
+  name: Total sign area
+  datatype: String
+  definition: TOTAL SIGN AREA SQFT, the column of TABLE 2 (square feet).
+TrafficLineDetail:
+  name: Traffic line detail
+  datatype: String
+  definition: >-
+    The numbered "DETAIL" of the typical traffic line details (Detail 1 to Detail 45, with lettered variants;
+    several are marked DELETED).
+TransitionLength:
+  name: Transition length
+  datatype: String
+  units: [ft]
+  definition: Length of the barrier transition.
+TransitionSlabLength:
+  name: Transition slab length
+  datatype: String
+  units: [ft]
+  definition: Transition slab length, 14'-0".
+TransverseBars:
+  name: Transverse bars
+  datatype: String
+  definition: Transverse bars, "#6 @ 48".
+TransverseJointSpacing:
+  name: Transverse joint spacing
+  datatype: String
+  units: [ft]
+  definition: Spacing L of transverse joints, "L = 14'-0" Typ".
+TrenchDepth:
+  name: Trench depth
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Trench depth below the existing base, "0.90' SEE NOTE 6" (1.0' Min for pavements thicker than 0.75').
+TrenchWidth:
+  name: Trench width
+  datatype: Real
+  units: [ft]
+  definition: Treated permeable material trench width, 1.0'.
+TriangleBase:
+  name: Triangle base
+  datatype: String
+  units: [ft]
+  definition: Base of each triangle, "2'-0" Typ" (read off the sheet image).
+TriangleHeight:
+  name: Triangle height
+  datatype: String
+  units: [ft]
+  definition: Height of each triangle, "3'-0" Typ" (read off the sheet image).
+TurnCount:
+  name: Turn count
+  datatype: Integer
+  units: [EA]
+  definition: >-
+    Number of turns of loop conductor in the slot ("3 turns loop conductors (unless otherwise specified)").
 UnderdrainLocation:
   name: Underdrain location
   datatype: String
@@ -893,6 +2226,31 @@ Variant:
   name: Variant
   datatype: String
   definition: Variant of the type, as the sheet names it.
+VegetationControlWidthBehindPost:
+  name: Vegetation control width behind post
+  datatype: Real
+  units: [in]
+  definition: Extent of the vegetation control behind the post ("36" Typ").
+VerticalAngleSpacing:
+  name: Vertical angle spacing
+  datatype: String
+  units: [in]
+  definition: MAXIMUM VERTICAL L SPACING for the frame depth.
+VerticalMember:
+  name: Vertical member
+  datatype: String
+  definition: VERTICAL angle size from the TRUSS MEMBER TABLE.
+VisorType:
+  name: Visor type
+  datatype: String
+  definition: Visor form.
+WalkwayLength:
+  name: Walkway length
+  datatype: Real
+  units: [ft]
+  definition: >-
+    Walkway length, shown on the project plans for two post signs (continuous for the entire frame on
+    one post signs).
 WallDesignation:
   name: Wall designation
   datatype: String
@@ -915,6 +2273,10 @@ WallReinforcement:
   name: Wall reinforcement
   datatype: String
   definition: The wall bars of the sheet's table, as printed.
+WallSiteCondition:
+  name: Wall site condition
+  datatype: String
+  definition: The case of the sheet the wall is built in.
 WallThickness:
   name: Wall thickness
   datatype: Real
@@ -939,6 +2301,14 @@ WeldedWireFabricArea:
   name: Welded wire fabric area
   datatype: String
   definition: Minimum welded wire fabric "a" to "f", square inches per foot.
+WindBraceMember:
+  name: Wind brace member
+  datatype: String
+  definition: WIND BRACE angle size from the TRUSS MEMBER TABLE.
+WindVelocity:
+  name: Wind velocity
+  datatype: String
+  definition: Design wind velocity, mph, of the pole type designation.
 WingwallHeight:
   name: Wingwall height
   datatype: Real
