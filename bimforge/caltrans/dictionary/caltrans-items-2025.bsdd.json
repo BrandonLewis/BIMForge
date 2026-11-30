@@ -1469,6 +1469,24 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t3c-temporary-barrier-system-cross-bolt"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t3f-temporary-barrier-system-cal-f-23"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t3g-temporary-barrier-stake"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t3g-temporary-barrier-anchor"
+        }
       ]
     },
     {
@@ -1591,6 +1609,24 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the lump sum (LS). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t33-temporary-pedestrian-access-route-ramp"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t34-temporary-curb-ramp-option-a"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t34-temporary-curb-ramp-option-b"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t34-temporary-curb-ramp-option-c"
         }
       ]
     },
@@ -1920,6 +1956,16 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t3a-temporary-railing-type-k"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t5-temporary-terminal-section-type-k"
+        }
       ]
     },
     {
@@ -2207,6 +2253,44 @@
           "PredefinedValue": "Paid by the each (EA). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t1-temporary-crash-cushion-module-sand-filled"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t1a-temporary-crash-cushion-array-tu14m"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t1a1-temporary-crash-cushion-array-tu11"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t1a1-temporary-crash-cushion-array-tu17"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t1a1-temporary-crash-cushion-array-tu21"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t1b-temporary-crash-cushion-array-tb11"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t1b-temporary-crash-cushion-array-tb14"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t2-temporary-crash-cushion-array-ts11"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t2-temporary-crash-cushion-array-ts14"
+        }
       ]
     },
     {
@@ -2329,6 +2413,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t4-temporary-traffic-screen"
         }
       ]
     },
@@ -2844,6 +2934,12 @@
           "PredefinedValue": "Paid by the square yard (SQYD). Measured as section 13-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t54-temporary-erosion-control-blanket"
+        }
       ]
     },
     {
@@ -3324,6 +3420,12 @@
           "PredefinedValue": "Paid by the square yard (SQYD). Measured as section 13-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t53-temporary-cover"
+        }
       ]
     },
     {
@@ -3371,6 +3473,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 13-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t57-temporary-check-dam-type-1"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t57-temporary-check-dam-type-2"
         }
       ]
     },
@@ -3420,6 +3532,48 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 13-6.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t61-temporary-drainage-inlet-protection"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t61-temporary-drainage-inlet-protection-type-1"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t61-temporary-drainage-inlet-protection-type-2"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t62-temporary-drainage-inlet-protection-type-3a"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t62-temporary-drainage-inlet-protection-type-3b"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t63-temporary-drainage-inlet-protection-type-4a"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t63-temporary-drainage-inlet-protection-type-4b"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t64-temporary-drainage-inlet-protection-type-5"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t64-temporary-drainage-inlet-protection-type-6a"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t64-temporary-drainage-inlet-protection-type-6b"
+        }
       ]
     },
     {
@@ -3467,6 +3621,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 13-6.04 provides: The payment quantity for temporary fiber roll does not include the additional quantity used for overlaps.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t56-temporary-fiber-roll-type-1"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t56-temporary-fiber-roll-type-2"
         }
       ]
     },
@@ -3564,6 +3728,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 13-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t66-temporary-large-sediment-barrier"
+        }
       ]
     },
     {
@@ -3611,6 +3781,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 13-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t60-temporary-reinforced-silt-fence-type-1"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t60-temporary-reinforced-silt-fence-type-2"
         }
       ]
     },
@@ -3660,6 +3840,12 @@
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 13-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t51-temporary-silt-fence"
+        }
       ]
     },
     {
@@ -3707,6 +3893,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured as section 13-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t52-temporary-straw-bale-barrier"
         }
       ]
     },
@@ -3756,6 +3948,16 @@
           "PredefinedValue": "Paid by the each (EA). Measured as section 13-1.04 provides.",
           "IsRequired": true
         }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t58-temporary-construction-entrance-type-1"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t58-temporary-construction-entrance-type-2"
+        }
       ]
     },
     {
@@ -3803,6 +4005,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the square yard (SQYD). Measured as section 13-1.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t67-temporary-construction-roadway"
         }
       ]
     },
@@ -3947,6 +4155,16 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the lump sum (LS). Measured as section 13-9.04 provides.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t59-temporary-concrete-washout-facility-on-grade"
+        },
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t59-temporary-concrete-washout-facility-below-grade"
         }
       ]
     },
@@ -5246,6 +5464,12 @@
           "PropertySet": "Caltrans_PayItem",
           "PredefinedValue": "Paid by the linear foot (LF). Measured by the Engineer under section 9-1.02.",
           "IsRequired": true
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/t65-temporary-high-visibility-fence"
         }
       ]
     },
