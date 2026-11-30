@@ -63857,6 +63857,2885 @@
           ]
         }
       ]
+    },
+    {
+      "Code": "h2-planting",
+      "Name": "Planting (plant in a plant basin)",
+      "ClassType": "Class",
+      "Definition": "A plant set with its root ball in a plant basin of mulch around it, in one of three basin types for flat and slope areas.",
+      "RelatedIfcEntityNamesList": [
+        "IfcGeographicElement",
+        "IfcGeographicElementVEGETATION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H2, H3",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H2",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "204035",
+              "Value": "204035",
+              "Description": "PLANT (GROUP A) (EA)"
+            },
+            {
+              "Code": "204036",
+              "Value": "204036",
+              "Description": "PLANT (GROUP B) (EA)"
+            },
+            {
+              "Code": "204003",
+              "Value": "204003",
+              "Description": "PLANT (GROUP C) (EA)"
+            },
+            {
+              "Code": "204005",
+              "Value": "204005",
+              "Description": "PLANT (GROUP E) (EA)"
+            },
+            {
+              "Code": "204006",
+              "Value": "204006",
+              "Description": "PLANT (GROUP F) (EA)"
+            },
+            {
+              "Code": "204008",
+              "Value": "204008",
+              "Description": "PLANT (GROUP H) (EA)"
+            },
+            {
+              "Code": "204009",
+              "Value": "204009",
+              "Description": "PLANT (GROUP I) (EA)"
+            },
+            {
+              "Code": "204011",
+              "Value": "204011",
+              "Description": "PLANT (GROUP K) (EA)"
+            },
+            {
+              "Code": "204013",
+              "Value": "204013",
+              "Description": "PLANT (GROUP M) (EA)"
+            },
+            {
+              "Code": "204010",
+              "Value": "204010",
+              "Description": "PLANT (GROUP O) (EA)"
+            },
+            {
+              "Code": "204020",
+              "Value": "204020",
+              "Description": "PLANT (GROUP P) (EA)"
+            },
+            {
+              "Code": "204015",
+              "Value": "204015",
+              "Description": "PLANT (GROUP S) (EA)"
+            },
+            {
+              "Code": "204038",
+              "Value": "204038",
+              "Description": "PLANT (GROUP U) (EA)"
+            },
+            {
+              "Code": "204025",
+              "Value": "204025",
+              "Description": "PLANT (GROUP Z) (EA) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h2-plant-basin-type-i",
+      "Name": "Planting, basin Type I",
+      "ClassType": "Class",
+      "Definition": "Basin Type I: on flat ground \"TOP OF ROOT BALL 1\" ABOVE FG\" and \"BOTTOM OF BASIN 3\" BELOW FG\", 2'-0\" Dia; on slopes \"BOTTOM OF BASIN 4\" BELOW TOP OF ROOT BALL\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcGeographicElement",
+        "IfcGeographicElementVEGETATION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H2, H3",
+      "ParentClassCode": "h2-planting",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H2",
+          "IsRequired": true
+        },
+        {
+          "Code": "TerrainCase",
+          "PropertyCode": "TerrainCase",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Section the basin is drawn for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "Flat Area",
+              "Value": "Flat Area"
+            },
+            {
+              "Code": "Slope Area",
+              "Value": "Slope Area"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "204035",
+              "Value": "204035",
+              "Description": "PLANT (GROUP A) (EA)"
+            },
+            {
+              "Code": "204036",
+              "Value": "204036",
+              "Description": "PLANT (GROUP B) (EA)"
+            },
+            {
+              "Code": "204003",
+              "Value": "204003",
+              "Description": "PLANT (GROUP C) (EA)"
+            },
+            {
+              "Code": "204005",
+              "Value": "204005",
+              "Description": "PLANT (GROUP E) (EA)"
+            },
+            {
+              "Code": "204006",
+              "Value": "204006",
+              "Description": "PLANT (GROUP F) (EA)"
+            },
+            {
+              "Code": "204008",
+              "Value": "204008",
+              "Description": "PLANT (GROUP H) (EA)"
+            },
+            {
+              "Code": "204009",
+              "Value": "204009",
+              "Description": "PLANT (GROUP I) (EA)"
+            },
+            {
+              "Code": "204011",
+              "Value": "204011",
+              "Description": "PLANT (GROUP K) (EA)"
+            },
+            {
+              "Code": "204013",
+              "Value": "204013",
+              "Description": "PLANT (GROUP M) (EA)"
+            },
+            {
+              "Code": "204010",
+              "Value": "204010",
+              "Description": "PLANT (GROUP O) (EA)"
+            },
+            {
+              "Code": "204020",
+              "Value": "204020",
+              "Description": "PLANT (GROUP P) (EA)"
+            },
+            {
+              "Code": "204015",
+              "Value": "204015",
+              "Description": "PLANT (GROUP S) (EA)"
+            },
+            {
+              "Code": "204038",
+              "Value": "204038",
+              "Description": "PLANT (GROUP U) (EA)"
+            },
+            {
+              "Code": "204025",
+              "Value": "204025",
+              "Description": "PLANT (GROUP Z) (EA) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h2-plant-basin-type-ii",
+      "Name": "Planting, basin Type II",
+      "ClassType": "Class",
+      "Definition": "Basin Type II: as Type I with a raised rim, \"TOP OF BASIN 3\" ABOVE FG\" on flat ground and \"TOP OF BASIN 4\" ABOVE TOP OF ROOT BALL\" on slopes.",
+      "RelatedIfcEntityNamesList": [
+        "IfcGeographicElement",
+        "IfcGeographicElementVEGETATION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H2, H3",
+      "ParentClassCode": "h2-planting",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H2",
+          "IsRequired": true
+        },
+        {
+          "Code": "TerrainCase",
+          "PropertyCode": "TerrainCase",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Section the basin is drawn for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "Flat Area",
+              "Value": "Flat Area"
+            },
+            {
+              "Code": "Slope Area",
+              "Value": "Slope Area"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "204035",
+              "Value": "204035",
+              "Description": "PLANT (GROUP A) (EA)"
+            },
+            {
+              "Code": "204036",
+              "Value": "204036",
+              "Description": "PLANT (GROUP B) (EA)"
+            },
+            {
+              "Code": "204003",
+              "Value": "204003",
+              "Description": "PLANT (GROUP C) (EA)"
+            },
+            {
+              "Code": "204005",
+              "Value": "204005",
+              "Description": "PLANT (GROUP E) (EA)"
+            },
+            {
+              "Code": "204006",
+              "Value": "204006",
+              "Description": "PLANT (GROUP F) (EA)"
+            },
+            {
+              "Code": "204008",
+              "Value": "204008",
+              "Description": "PLANT (GROUP H) (EA)"
+            },
+            {
+              "Code": "204009",
+              "Value": "204009",
+              "Description": "PLANT (GROUP I) (EA)"
+            },
+            {
+              "Code": "204011",
+              "Value": "204011",
+              "Description": "PLANT (GROUP K) (EA)"
+            },
+            {
+              "Code": "204013",
+              "Value": "204013",
+              "Description": "PLANT (GROUP M) (EA)"
+            },
+            {
+              "Code": "204010",
+              "Value": "204010",
+              "Description": "PLANT (GROUP O) (EA)"
+            },
+            {
+              "Code": "204020",
+              "Value": "204020",
+              "Description": "PLANT (GROUP P) (EA)"
+            },
+            {
+              "Code": "204015",
+              "Value": "204015",
+              "Description": "PLANT (GROUP S) (EA)"
+            },
+            {
+              "Code": "204038",
+              "Value": "204038",
+              "Description": "PLANT (GROUP U) (EA)"
+            },
+            {
+              "Code": "204025",
+              "Value": "204025",
+              "Description": "PLANT (GROUP Z) (EA) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h2-plant-basin-type-iii",
+      "Name": "Planting, basin Type III",
+      "ClassType": "Class",
+      "Definition": "Basin Type III: against a fence or face of wall, \"PLANT AS CLOSE TO FENCE OR WALL AS POSSIBLE\", the basin on the open side only.",
+      "RelatedIfcEntityNamesList": [
+        "IfcGeographicElement",
+        "IfcGeographicElementVEGETATION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H2, H3",
+      "ParentClassCode": "h2-planting",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H2",
+          "IsRequired": true
+        },
+        {
+          "Code": "TerrainCase",
+          "PropertyCode": "TerrainCase",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Section the basin is drawn for. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "Flat Area",
+              "Value": "Flat Area"
+            },
+            {
+              "Code": "Slope Area",
+              "Value": "Slope Area"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "204035",
+              "Value": "204035",
+              "Description": "PLANT (GROUP A) (EA)"
+            },
+            {
+              "Code": "204036",
+              "Value": "204036",
+              "Description": "PLANT (GROUP B) (EA)"
+            },
+            {
+              "Code": "204003",
+              "Value": "204003",
+              "Description": "PLANT (GROUP C) (EA)"
+            },
+            {
+              "Code": "204005",
+              "Value": "204005",
+              "Description": "PLANT (GROUP E) (EA)"
+            },
+            {
+              "Code": "204006",
+              "Value": "204006",
+              "Description": "PLANT (GROUP F) (EA)"
+            },
+            {
+              "Code": "204008",
+              "Value": "204008",
+              "Description": "PLANT (GROUP H) (EA)"
+            },
+            {
+              "Code": "204009",
+              "Value": "204009",
+              "Description": "PLANT (GROUP I) (EA)"
+            },
+            {
+              "Code": "204011",
+              "Value": "204011",
+              "Description": "PLANT (GROUP K) (EA)"
+            },
+            {
+              "Code": "204013",
+              "Value": "204013",
+              "Description": "PLANT (GROUP M) (EA)"
+            },
+            {
+              "Code": "204010",
+              "Value": "204010",
+              "Description": "PLANT (GROUP O) (EA)"
+            },
+            {
+              "Code": "204020",
+              "Value": "204020",
+              "Description": "PLANT (GROUP P) (EA)"
+            },
+            {
+              "Code": "204015",
+              "Value": "204015",
+              "Description": "PLANT (GROUP S) (EA)"
+            },
+            {
+              "Code": "204038",
+              "Value": "204038",
+              "Description": "PLANT (GROUP U) (EA)"
+            },
+            {
+              "Code": "204025",
+              "Value": "204025",
+              "Description": "PLANT (GROUP Z) (EA) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h3-foliage-protector",
+      "Name": "Foliage protector",
+      "ClassType": "Class",
+      "Definition": "A wire mesh cylinder around a plant above finished grade, with a jute mesh cover 4\"+/- deep at the top wrapped with two wraps of twine, tied with tie wire to 3 wood or rebar support stakes driven 1'-0\" Min below FG (Notes 1 and 2; read off the sheet image).",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H3",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H3",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H3",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "205051",
+              "Value": "205051",
+              "Description": "FOLIAGE PROTECTOR (EA)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        }
+      ]
+    },
+    {
+      "Code": "h3-root-protector",
+      "Name": "Root protector",
+      "ClassType": "Class",
+      "Definition": "A \"wire mesh cylinder with bottom\" set in the planting hole around the root ball, the top of the cylinder 3\" above finished grade (read off the sheet image).",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H3",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H3",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H3",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "205061",
+              "Value": "205061",
+              "Description": "ROOT PROTECTOR (EA)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h2-planting"
+        }
+      ]
+    },
+    {
+      "Code": "h4-riser-sprinkler-assembly-type-i",
+      "Name": "Riser sprinkler assembly, riser Type I",
+      "ClassType": "Class",
+      "Definition": "A sprinkler on a Riser Type I: riser of rigid pipe with a \"PL COUPLING (T x T)\" 1\" above finished grade and couplings \"AS REQUIRED (SAME MATERIAL AS RISER)\" below the sprinkler.",
+      "RelatedIfcEntityNamesList": [
+        "IfcLiquidTerminal"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H4, H9",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H4",
+          "IsRequired": true
+        },
+        {
+          "Code": "RiserType",
+          "PropertyCode": "RiserType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Riser form, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "I",
+              "Value": "I"
+            }
+          ]
+        },
+        {
+          "Code": "SprinklerType",
+          "PropertyCode": "SprinklerType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"See Project Plans for type and quantity of sprinklers.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h4-riser-sprinkler-assembly-type-ii",
+      "Name": "Riser sprinkler assembly, riser Type II",
+      "ClassType": "Class",
+      "Definition": "A sprinkler on a Riser Type II: one-piece rigid riser with couplings \"AS REQUIRED (SAME MATERIAL AS RISER)\" at the sprinkler.",
+      "RelatedIfcEntityNamesList": [
+        "IfcLiquidTerminal"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H4, H9",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H4",
+          "IsRequired": true
+        },
+        {
+          "Code": "RiserType",
+          "PropertyCode": "RiserType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Riser form, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "II",
+              "Value": "II"
+            }
+          ]
+        },
+        {
+          "Code": "SprinklerType",
+          "PropertyCode": "SprinklerType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"See Project Plans for type and quantity of sprinklers.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h4-riser-sprinkler-assembly-type-iii",
+      "Name": "Riser sprinkler assembly, riser Type III",
+      "ClassType": "Class",
+      "Definition": "A sprinkler on a Riser Type III: \"FLEXIBLE RISER\" from below grade to the sprinkler.",
+      "RelatedIfcEntityNamesList": [
+        "IfcLiquidTerminal"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H4, H9",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H4",
+          "IsRequired": true
+        },
+        {
+          "Code": "RiserType",
+          "PropertyCode": "RiserType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Riser form, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "III",
+              "Value": "III"
+            }
+          ]
+        },
+        {
+          "Code": "SprinklerType",
+          "PropertyCode": "SprinklerType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"See Project Plans for type and quantity of sprinklers.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h4-riser-sprinkler-assembly-type-iv",
+      "Name": "Riser sprinkler assembly, riser Type IV",
+      "ClassType": "Class",
+      "Definition": "A sprinkler on a Riser Type IV: riser clamped with stainless steel hose clamps to a #4 Reinf BAR driven 1'-6\" Min, with a \"PL COUPLING OR FLOW SHUTOFF DEVICE (T x T) (WHEN REQUIRED)\", 3\" Max above the bar.",
+      "RelatedIfcEntityNamesList": [
+        "IfcLiquidTerminal"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H4, H9",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H4",
+          "IsRequired": true
+        },
+        {
+          "Code": "RiserType",
+          "PropertyCode": "RiserType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Riser form, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "IV",
+              "Value": "IV"
+            }
+          ]
+        },
+        {
+          "Code": "SprinklerType",
+          "PropertyCode": "SprinklerType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"See Project Plans for type and quantity of sprinklers.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h4-riser-sprinkler-assembly-type-v",
+      "Name": "Riser sprinkler assembly, riser Type V",
+      "ClassType": "Class",
+      "Definition": "A sprinkler on a Riser Type V: \"FLEXIBLE HOSE\" 2'-6\" Min to 4'-0\" Max from a PL adapter at the supply line to the sprinkler, \"TOP OF SPRINKLER 3\" ABOVE TOP OF ROOT BALL\", set at the edge of the root ball of a tree, shrub or vine.",
+      "RelatedIfcEntityNamesList": [
+        "IfcLiquidTerminal"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H4, H9",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H4",
+          "IsRequired": true
+        },
+        {
+          "Code": "RiserType",
+          "PropertyCode": "RiserType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Riser form, as the sheet labels it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "V",
+              "Value": "V"
+            }
+          ]
+        },
+        {
+          "Code": "SprinklerType",
+          "PropertyCode": "SprinklerType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"See Project Plans for type and quantity of sprinklers.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h4-tree-well-sprinkler-assembly",
+      "Name": "Tree well sprinkler assembly",
+      "ClassType": "Class",
+      "Definition": "A bubbler on a riser inside a \"4\" Dia PERFORATED DRAIN PIPE, FILLED WITH GRAVEL, HOLES FACING ROOT BALL\" with a removable drain grate, in the plant basin of a tree, shrub or vine, fed from the lateral supply line through a swing joint.",
+      "RelatedIfcEntityNamesList": [
+        "IfcLiquidTerminal"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H4, H9",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H4",
+          "IsRequired": true
+        },
+        {
+          "Code": "SprinklerType",
+          "PropertyCode": "SprinklerType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"See Project Plans for type and quantity of sprinklers.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208445",
+              "Value": "208445",
+              "Description": "TREE WELL SPRINKLER ASSEMBLY (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h5-swing-joint-type-i",
+      "Name": "Swing joint Type I",
+      "ClassType": "Class",
+      "Definition": "The fitting assembly joining a sprinkler riser to the supply line: PL street ell (T x T), \"PL NIPPLE LENGTH 1'-0\"\", PL street ell and PL ell (T x T) to the riser.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeFitting",
+        "IfcPipeFittingBEND"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeFittingTypeCommon",
+          "PredefinedValue": "H5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            },
+            {
+              "Code": "208449",
+              "Value": "208449",
+              "Description": "POP-UP SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208447",
+              "Value": "208447",
+              "Description": "POP-UP SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h5-swing-joint-type-ii",
+      "Name": "Swing joint Type II",
+      "ClassType": "Class",
+      "Definition": "The fitting assembly joining a sprinkler riser to the supply line: PL street ell (T x T), PL adapter (S x T), \"FLEXIBLE HOSE LENGTH 2'-0\" Min\" and PL ell (S x T) to the riser.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeFitting",
+        "IfcPipeFittingBEND"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeFittingTypeCommon",
+          "PredefinedValue": "H5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            },
+            {
+              "Code": "208449",
+              "Value": "208449",
+              "Description": "POP-UP SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208447",
+              "Value": "208447",
+              "Description": "POP-UP SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h5-swing-joint-type-iii",
+      "Name": "Swing joint Type III",
+      "ClassType": "Class",
+      "Definition": "The fitting assembly joining a sprinkler riser to the supply line: two PL street ells (T x T) directly from the supply line to the riser.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeFitting",
+        "IfcPipeFittingBEND"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeFittingTypeCommon",
+          "PredefinedValue": "H5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H5",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208448",
+              "Value": "208448",
+              "Description": "RISER SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208446",
+              "Value": "208446",
+              "Description": "RISER SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            },
+            {
+              "Code": "208449",
+              "Value": "208449",
+              "Description": "POP-UP SPRINKLER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208447",
+              "Value": "208447",
+              "Description": "POP-UP SPRINKLER ASSEMBLY (GEAR DRIVEN) (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h5-sprinkler-protector-type-i",
+      "Name": "Sprinkler protector Type I",
+      "ClassType": "Class",
+      "Definition": "A 1'-2\" x 1'-2\" PCC pad, 4\" deep, cast around a sprinkler at finished grade, the sprinkler in a formed opening with 1/2\" Clr and 1\" Clr below.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H5",
+          "IsRequired": true
+        },
+        {
+          "Code": "ProtectorSize",
+          "PropertyCode": "ProtectorSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Plan size of the PCC protector. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1'-2\" x 1'-2\"",
+              "Value": "1'-2\" x 1'-2\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h5-sprinkler-protector-type-ii",
+      "Name": "Sprinkler protector Type II",
+      "ClassType": "Class",
+      "Definition": "A 1'-8\" x 1'-8\" PCC pad, 4\" deep, cast around a sprinkler at finished grade, the sprinkler in a formed opening with 1/2\" Clr and 1\" Clr below.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H5",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H5",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H5",
+          "IsRequired": true
+        },
+        {
+          "Code": "ProtectorSize",
+          "PropertyCode": "ProtectorSize",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Plan size of the PCC protector. Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "1'-8\" x 1'-8\"",
+              "Value": "1'-8\" x 1'-8\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h6-wye-strainer-assembly",
+      "Name": "Wye strainer assembly",
+      "ClassType": "Class",
+      "Definition": "A wye strainer in the supply line in a valve box, \"POSITION STRAINER BARREL 45° FROM Horiz\", with a 3/4\" loose key GARV and galvanized steel street ell.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFilter",
+        "IfcFilterSTRAINER"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H6",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FilterTypeCommon",
+          "PredefinedValue": "H6",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H6",
+          "IsRequired": true
+        },
+        {
+          "Code": "NominalDiameter",
+          "PropertyCode": "NominalDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Nominal size of the strainer (the item sizes). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3/4\"",
+              "Value": "3/4\""
+            },
+            {
+              "Code": "1\"",
+              "Value": "1\""
+            },
+            {
+              "Code": "1 1/4\"",
+              "Value": "1 1/4\""
+            },
+            {
+              "Code": "1 1/2\"",
+              "Value": "1 1/2\""
+            },
+            {
+              "Code": "2\"",
+              "Value": "2\""
+            },
+            {
+              "Code": "2 1/2\"",
+              "Value": "2 1/2\""
+            },
+            {
+              "Code": "3\"",
+              "Value": "3\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "206630",
+              "Value": "206630",
+              "Description": "3/4\" WYE STRAINER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "206631",
+              "Value": "206631",
+              "Description": "1\" WYE STRAINER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "206632",
+              "Value": "206632",
+              "Description": "1 1/4\" WYE STRAINER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "206633",
+              "Value": "206633",
+              "Description": "1 1/2\" WYE STRAINER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "206634",
+              "Value": "206634",
+              "Description": "2\" WYE STRAINER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "206635",
+              "Value": "206635",
+              "Description": "2 1/2\" WYE STRAINER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "206636",
+              "Value": "206636",
+              "Description": "3\" WYE STRAINER ASSEMBLY (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h6-remote-control-valve",
+      "Name": "Valve in valve box (remote control valve)",
+      "ClassType": "Class",
+      "Definition": "A valve in the supply line set in a valve box, 2\" Min to 4\" Max below the cover, with the \"INLET FOR STRAIGHT PATTERN VALVE\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcValve",
+        "IfcValveISOLATING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H6, H9",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ValveTypeCommon",
+          "PredefinedValue": "H6",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H6",
+          "IsRequired": true
+        },
+        {
+          "Code": "NominalDiameter",
+          "PropertyCode": "NominalDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Nominal valve size (the item sizes). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3/4\"",
+              "Value": "3/4\""
+            },
+            {
+              "Code": "1\"",
+              "Value": "1\""
+            },
+            {
+              "Code": "1 1/4\"",
+              "Value": "1 1/4\""
+            },
+            {
+              "Code": "1 1/2\"",
+              "Value": "1 1/2\""
+            },
+            {
+              "Code": "2\"",
+              "Value": "2\""
+            },
+            {
+              "Code": "2 1/2\"",
+              "Value": "2 1/2\""
+            },
+            {
+              "Code": "3\"",
+              "Value": "3\""
+            },
+            {
+              "Code": "4\"",
+              "Value": "4\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "206561",
+              "Value": "206561",
+              "Description": "3/4\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206562",
+              "Value": "206562",
+              "Description": "1\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206563",
+              "Value": "206563",
+              "Description": "1 1/4\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206564",
+              "Value": "206564",
+              "Description": "1 1/2\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206565",
+              "Value": "206565",
+              "Description": "2\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206566",
+              "Value": "206566",
+              "Description": "2 1/2\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206567",
+              "Value": "206567",
+              "Description": "3\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206568",
+              "Value": "206568",
+              "Description": "4\" REMOTE CONTROL VALVE (EA)"
+            },
+            {
+              "Code": "206570",
+              "Value": "206570",
+              "Description": "REMOTE CONTROL VALVE WITH FLOW SENSOR (EA)"
+            },
+            {
+              "Code": "206571",
+              "Value": "206571",
+              "Description": "REMOTE CONTROL VALVE WITH PRESSURE REGULATOR (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h6-valve-box",
+      "Name": "Valve box",
+      "ClassType": "Class",
+      "Definition": "A valve box with cover set on 6\" Min of 3/4\" Dia gravel or crushed rock and woven wire cloth, its cover 2\" above finished grade, with an identification label bolted to the cover.",
+      "RelatedIfcEntityNamesList": [
+        "IfcDistributionChamberElement",
+        "IfcDistributionChamberElementVALVECHAMBER"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H6",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_DistributionChamberElementCommon",
+          "PredefinedValue": "H6",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H6",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h6-drip-valve-assembly",
+      "Name": "Drip valve assembly",
+      "ClassType": "Class",
+      "Definition": "A remote control valve (RCV), wye filter and pressure regulator in series in the supply line, in one valve box with \"2\" CLEARANCE ON ALL SIDES\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcElementAssembly"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H6",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ElementAssemblyCommon",
+          "PredefinedValue": "H6",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H6",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208450",
+              "Value": "208450",
+              "Description": "DRIP VALVE ASSEMBLY (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h6-garden-valve-assembly",
+      "Name": "Garden valve assembly",
+      "ClassType": "Class",
+      "Definition": "A 3/4\" loose key GARV on a 3/4\" GSP riser clamped to a #4 rebar with two stainless steel hose clamps, 18\" below and 6\" above finished grade, with a 3/8\" location marker post beside it.",
+      "RelatedIfcEntityNamesList": [
+        "IfcValve",
+        "IfcValveFAUCET"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H6",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ValveTypeCommon",
+          "PredefinedValue": "H6",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H6",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208444",
+              "Value": "208444",
+              "Description": "GARDEN VALVE ASSEMBLY (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h7-backflow-preventer-assembly",
+      "Name": "Backflow preventer assembly",
+      "ClassType": "Class",
+      "Definition": "A backflow preventer with wye strainer, ball or gate valves, unions and a tee with threaded plug on a PCC pad, on the supply line (main) from the water meter, with concrete thrust blocks, in a one piece or two piece backflow preventer enclosure.",
+      "RelatedIfcEntityNamesList": [
+        "IfcValve",
+        "IfcValveDOUBLECHECK"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H7, H9",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ValveTypeCommon",
+          "PredefinedValue": "H7",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H7",
+          "IsRequired": true
+        },
+        {
+          "Code": "NominalDiameter",
+          "PropertyCode": "NominalDiameter",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Nominal size of the backflow preventer (the item sizes). Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "3/4\"",
+              "Value": "3/4\""
+            },
+            {
+              "Code": "1\"",
+              "Value": "1\""
+            },
+            {
+              "Code": "1 1/4\"",
+              "Value": "1 1/4\""
+            },
+            {
+              "Code": "1 1/2\"",
+              "Value": "1 1/2\""
+            },
+            {
+              "Code": "2\"",
+              "Value": "2\""
+            },
+            {
+              "Code": "2 1/2\"",
+              "Value": "2 1/2\""
+            },
+            {
+              "Code": "3\"",
+              "Value": "3\""
+            },
+            {
+              "Code": "4\"",
+              "Value": "4\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208422",
+              "Value": "208422",
+              "Description": "3/4\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208423",
+              "Value": "208423",
+              "Description": "1\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208424",
+              "Value": "208424",
+              "Description": "1 1/4\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208425",
+              "Value": "208425",
+              "Description": "1 1/2\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208426",
+              "Value": "208426",
+              "Description": "2\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208427",
+              "Value": "208427",
+              "Description": "2 1/2\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208428",
+              "Value": "208428",
+              "Description": "3\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            },
+            {
+              "Code": "208430",
+              "Value": "208430",
+              "Description": "4\" BACKFLOW PREVENTER ASSEMBLY (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h7-backflow-preventer-enclosure",
+      "Name": "Backflow preventer enclosure",
+      "ClassType": "Class",
+      "Definition": "A lockable mesh enclosure over the backflow preventer assembly on its PCC pad, with lifting handles, lock guard, clasp or latch for padlock and pivot points, \"In one piece enclosure\" or \"In two piece enclosure\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H7",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H7",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H7",
+          "IsRequired": true
+        },
+        {
+          "Code": "Variant",
+          "PropertyCode": "Variant",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Variant of the type, as the sheet names it. Selects or sizes the type, as the sheet tabulates against it.",
+          "AllowedValues": [
+            {
+              "Code": "One piece enclosure",
+              "Value": "One piece enclosure"
+            },
+            {
+              "Code": "Two piece enclosure",
+              "Value": "Two piece enclosure"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208440",
+              "Value": "208440",
+              "Description": "BACKFLOW PREVENTER ENCLOSURE (EA)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
+        }
+      ]
+    },
+    {
+      "Code": "h7-backflow-preventer-blanket",
+      "Name": "Backflow preventer blanket",
+      "ClassType": "Class",
+      "Definition": "An insulating blanket over the backflow preventer inside the enclosure (\"BACKFLOW PREVENTER WITH BLANKET\").",
+      "RelatedIfcEntityNamesList": [
+        "IfcCovering",
+        "IfcCoveringINSULATION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H7",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_CoveringCommon",
+          "PredefinedValue": "H7",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H7",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208441",
+              "Value": "208441",
+              "Description": "BACKFLOW PREVENTER BLANKET (EA)"
+            }
+          ]
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/h7-backflow-preventer-assembly"
+        }
+      ]
+    },
+    {
+      "Code": "h7-flow-sensor",
+      "Name": "Flow sensor",
+      "ClassType": "Class",
+      "Definition": "A tee mounted flow sensor in the supply line in a valve box, wired to the irrigation controller (\"COIL 3'-0\" OF WIRE IN BOX\"), with \"10 x PIPE Dia Min OF STRAIGHT UNINTERUPTED FLOW UPSTREAM\" and \"5 x PIPE Dia Min ... DOWNSTREAM\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcSensor",
+        "IfcSensorFLOWSENSOR"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H7",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SensorTypeCommon",
+          "PredefinedValue": "H7",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H7",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208442",
+              "Value": "208442",
+              "Description": "FLOW SENSOR (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h8-quick-coupling-valve",
+      "Name": "Quick coupling valve",
+      "ClassType": "Class",
+      "Definition": "A quick coupling valve with dust cap on a GSP nipple and check valve, clamped to a #4 rebar, on a galvanized steel ell from the supply line, set in a valve box on gravel with a 1 CF thrust block.",
+      "RelatedIfcEntityNamesList": [
+        "IfcValve",
+        "IfcValveDRAWOFFCOCK"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H8",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ValveTypeCommon",
+          "PredefinedValue": "H8",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H8",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208649",
+              "Value": "208649",
+              "Description": "QUICK COUPLING VALVE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h8-cam-coupler-assembly",
+      "Name": "Cam coupler assembly",
+      "ClassType": "Class",
+      "Definition": "A cam coupler with dust cap on a GSP nipple and a check valve \"INSTALL IN DIRECTION OF FLOW\", clamped to a #4 rebar, on a galvanized steel ell from the supply line, in a valve box on gravel with a 1 CF thrust block.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeFitting",
+        "IfcPipeFittingCONNECTOR"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H8",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeFittingTypeCommon",
+          "PredefinedValue": "H8",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H8",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208562",
+              "Value": "208562",
+              "Description": "CAM COUPLER ASSEMBLY (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h8-check-valve",
+      "Name": "Check valve",
+      "ClassType": "Class",
+      "Definition": "The check valve on the riser of the quick coupling valve and cam coupler assembly, installed in the direction of flow.",
+      "RelatedIfcEntityNamesList": [
+        "IfcValve",
+        "IfcValveCHECK"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H8",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_ValveTypeCommon",
+          "PredefinedValue": "H8",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H8",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208670",
+              "Value": "208670",
+              "Description": "CHECK VALVE (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h8-irrigation-conduit",
+      "Name": "Irrigation conduit (under traveled way)",
+      "ClassType": "Class",
+      "Definition": "A conduit carrying the irrigation supply line and control and neutral conductors (CNC) under the traveled way, turned up with a long sweep ell and bushing into a No. 5 pull box at each end (4'-0\" Min), with a Type G pavement marker and a 2 CF thrust block.",
+      "RelatedIfcEntityNamesList": [
+        "IfcCovering",
+        "IfcCoveringSLEEVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H8",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_CoveringCommon",
+          "PredefinedValue": "H8",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H8",
+          "IsRequired": true
+        },
+        {
+          "Code": "CoverDepth",
+          "PropertyCode": "CoverDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Depth below surface to the conduit (Note 1). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "40\" to 50\"",
+              "Value": "40\" to 50\""
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208688",
+              "Value": "208688",
+              "Description": "PVC PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208702",
+              "Value": "208702",
+              "Description": "8\" ABS COMPOSITE PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208703",
+              "Value": "208703",
+              "Description": "10\" ABS COMPOSITE PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208704",
+              "Value": "208704",
+              "Description": "12\" ABS COMPOSITE PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208738",
+              "Value": "208738",
+              "Description": "8\" CORRUGATED HIGH DENSITY POLYETHYLENE PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208739",
+              "Value": "208739",
+              "Description": "10\" CORRUGATED HIGH DENSITY POLYETHYLENE PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208740",
+              "Value": "208740",
+              "Description": "12\" CORRUGATED HIGH DENSITY POLYETHYLENE PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208756",
+              "Value": "208756",
+              "Description": "6\" CORRUGATED STEEL PIPE CONDUIT (.064\" THICK) (LF)"
+            },
+            {
+              "Code": "208758",
+              "Value": "208758",
+              "Description": "8\" CORRUGATED STEEL PIPE CONDUIT (.064\" THICK) (LF)"
+            },
+            {
+              "Code": "208760",
+              "Value": "208760",
+              "Description": "10\" CORRUGATED STEEL PIPE CONDUIT (.064\" THICK) (LF)"
+            },
+            {
+              "Code": "208762",
+              "Value": "208762",
+              "Description": "12\" CORRUGATED STEEL PIPE CONDUIT (.064\" THICK) (LF)"
+            },
+            {
+              "Code": "208813",
+              "Value": "208813",
+              "Description": "1 1/4\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208814",
+              "Value": "208814",
+              "Description": "1 1/2\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208815",
+              "Value": "208815",
+              "Description": "2\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208816",
+              "Value": "208816",
+              "Description": "3\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208817",
+              "Value": "208817",
+              "Description": "4\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208818",
+              "Value": "208818",
+              "Description": "6\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208819",
+              "Value": "208819",
+              "Description": "8\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208820",
+              "Value": "208820",
+              "Description": "10\" WELDED STEEL PIPE CONDUIT (LF)"
+            },
+            {
+              "Code": "208821",
+              "Value": "208821",
+              "Description": "12\" WELDED STEEL PIPE CONDUIT (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h8-pvc-pipe-conduit-sleeve",
+      "Name": "PVC pipe conduit (sleeve)",
+      "ClassType": "Class",
+      "Definition": "A PVC pipe conduit (sleeve) around the irrigation supply line \"Under sidewalks, driveways pavement, slope paving, paved ditches and paths\", extending 6\" beyond the surfacing.",
+      "RelatedIfcEntityNamesList": [
+        "IfcCovering",
+        "IfcCoveringSLEEVING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H8",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_CoveringCommon",
+          "PredefinedValue": "H8",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H8",
+          "IsRequired": true
+        },
+        {
+          "Code": "CoverDepth",
+          "PropertyCode": "CoverDepth",
+          "PropertySet": "Caltrans_Tabulated",
+          "IsRequired": false,
+          "Description": "Depth below the surfacing to the sleeve, dimensioned \"SEE NOTE 2\" in the section; Note 2 of RSP H8: \"12\" downstream of RCV, 18\" upstream of RCV\" (read off the sheet image; the same depths as the H9 irrigation trench notes). Tabulated by the sheet for the selected type.",
+          "AllowedValues": [
+            {
+              "Code": "12\" downstream of RCV",
+              "Value": "12\" downstream of RCV"
+            },
+            {
+              "Code": "18\" upstream of RCV",
+              "Value": "18\" upstream of RCV"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208690",
+              "Value": "208690",
+              "Description": "PVC PIPE CONDUIT (SLEEVE) (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h10-irrigation-controller-enclosure-cabinet",
+      "Name": "Irrigation controller enclosure cabinet",
+      "ClassType": "Class",
+      "Definition": "A gasketed steel enclosure cabinet with mounting panel and space for an irrigation controller (and a 2nd controller when required), on a concrete foundation and pad with anchor bolts and leveling nuts, with a vandal resistant rain sensor enclosure and dome antenna when required.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFurniture",
+        "IfcFurnitureTECHNICALCABINET"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H10",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FurnitureTypeCommon",
+          "PredefinedValue": "H10",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H10",
+          "IsRequired": true
+        },
+        {
+          "Code": "ControllerCount",
+          "PropertyCode": "ControllerCount",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "\"See project plans for location and number of irrigation controllers for each cabinet.\" Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "20",
+              "Value": "20",
+              "Description": "Section 20 LANDSCAPE"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "208301",
+              "Value": "208301",
+              "Description": "IRRIGATION CONTROLLER ENCLOSURE CABINET (EA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h51-fiber-roll-type-1",
+      "Name": "Fiber roll (Type 1)",
+      "ClassType": "Class",
+      "Definition": "A fiber roll set in a 2\" to 4\" furrow across the slope and staked through the roll, stake 1'-0\" Min in the ground.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H51",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H51",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H51",
+          "IsRequired": true
+        },
+        {
+          "Code": "RowSpacing",
+          "PropertyCode": "RowSpacing",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Spacing of rows down the slope, shown on the project plans. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "21",
+              "Value": "21",
+              "Description": "Section 21 EROSION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "210350",
+              "Value": "210350",
+              "Description": "FIBER ROLLS (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h51-fiber-roll-type-2",
+      "Name": "Fiber roll (Type 2)",
+      "ClassType": "Class",
+      "Definition": "A fiber roll laid across the slope and held by rope tied over it between notched stakes on both sides at 2'-0\" spacing, stakes 1'-6\" Min apart across the roll.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H51",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H51",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H51",
+          "IsRequired": true
+        },
+        {
+          "Code": "RowSpacing",
+          "PropertyCode": "RowSpacing",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Spacing of rows down the slope, shown on the project plans. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "21",
+              "Value": "21",
+              "Description": "Section 21 EROSION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "210350",
+              "Value": "210350",
+              "Description": "FIBER ROLLS (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h51-compost-sock-type-1",
+      "Name": "Compost sock (Type 1)",
+      "ClassType": "Class",
+      "Definition": "A compost sock laid across the slope and staked through the sock (\"May install stake adjacent to bottom edge of compost sock\"), stake 1'-0\" Min in the ground.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H51",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H51",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H51",
+          "IsRequired": true
+        },
+        {
+          "Code": "RowSpacing",
+          "PropertyCode": "RowSpacing",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Spacing of rows down the slope, shown on the project plans. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "21",
+              "Value": "21",
+              "Description": "Section 21 EROSION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "210360",
+              "Value": "210360",
+              "Description": "COMPOST SOCK (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h51-compost-sock-type-2",
+      "Name": "Compost sock (Type 2)",
+      "ClassType": "Class",
+      "Definition": "A compost sock laid across the slope and held by rope tied over it between notched stakes, as fiber roll Type 2.",
+      "RelatedIfcEntityNamesList": [
+        "IfcBuildingElementProxy"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H51",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BuildingElementProxyCommon",
+          "PredefinedValue": "H51",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H51",
+          "IsRequired": true
+        },
+        {
+          "Code": "RowSpacing",
+          "PropertyCode": "RowSpacing",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "Spacing of rows down the slope, shown on the project plans. Supplied by the project's plans; the sheet leaves it to the Engineer."
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "21",
+              "Value": "21",
+              "Description": "Section 21 EROSION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "210360",
+              "Value": "210360",
+              "Description": "COMPOST SOCK (LF)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Code": "h52-rolled-erosion-control-product",
+      "Name": "Rolled erosion control product (RECP)",
+      "ClassType": "Class",
+      "Definition": "A rolled erosion control product laid down the slope with longitudinal RECP joints and fasteners \"AS PER THE MANUFACTURER'S INSTRUCTIONS\", keyed into entrenchment key trenches at the top of slope or upper conform and at the toe of slope or lower conform.",
+      "RelatedIfcEntityNamesList": [
+        "IfcCourse",
+        "IfcCoursePROTECTION"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans H52",
+      "ClassProperties": [
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "H52",
+          "IsRequired": true
+        },
+        {
+          "Code": "ProductType",
+          "PropertyCode": "ProductType",
+          "PropertySet": "Caltrans_StandardPlan",
+          "IsRequired": true,
+          "Description": "RECP product, by the pay item the project uses. Supplied by the project's plans; the sheet leaves it to the Engineer.",
+          "AllowedValues": [
+            {
+              "Code": "JUTE MESH",
+              "Value": "JUTE MESH"
+            },
+            {
+              "Code": "NETTING",
+              "Value": "NETTING"
+            },
+            {
+              "Code": "BLANKET",
+              "Value": "BLANKET"
+            },
+            {
+              "Code": "TRM",
+              "Value": "TRM"
+            }
+          ]
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "21",
+              "Value": "21",
+              "Description": "Section 21 EROSION CONTROL"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "210260",
+              "Value": "210260",
+              "Description": "ROLLED EROSION CONTROL PRODUCT (JUTE MESH) (SQFT)"
+            },
+            {
+              "Code": "210270",
+              "Value": "210270",
+              "Description": "ROLLED EROSION CONTROL PRODUCT (NETTING) (SQFT)"
+            },
+            {
+              "Code": "210280",
+              "Value": "210280",
+              "Description": "ROLLED EROSION CONTROL PRODUCT (BLANKET) (SQFT)"
+            },
+            {
+              "Code": "210290",
+              "Value": "210290",
+              "Description": "ROLLED EROSION CONTROL PRODUCT (TRM) (SQFT)"
+            }
+          ]
+        }
+      ]
     }
   ],
   "Properties": [
@@ -64276,6 +67155,21 @@
       "Name": "Connection type",
       "DataType": "String",
       "Definition": "Alternative connection for pipe to metal flared end section: circular 12\"-24\" Type I or III, 30\"-84\" Type II or III; pipe-arches 21\"x15\" thru 57\"x38\" Type II or III, 64\"x43\" thru 83\"x57\" Type III."
+    },
+    {
+      "Code": "ControllerCount",
+      "Name": "Controller count",
+      "DataType": "Integer",
+      "Definition": "\"See project plans for location and number of irrigation controllers for each cabinet.\"",
+      "Units": [
+        "EA"
+      ]
+    },
+    {
+      "Code": "CoverDepth",
+      "Name": "Cover depth",
+      "DataType": "String",
+      "Definition": "Depth below surface to the conduit (Note 1). Printed in in."
     },
     {
       "Code": "CrosswalkPattern",
@@ -65626,6 +68520,18 @@
       ]
     },
     {
+      "Code": "ProductType",
+      "Name": "Product type",
+      "DataType": "String",
+      "Definition": "RECP product, by the pay item the project uses."
+    },
+    {
+      "Code": "ProtectorSize",
+      "Name": "Protector size",
+      "DataType": "String",
+      "Definition": "Plan size of the PCC protector. Printed in ft."
+    },
+    {
       "Code": "PullPostInterval",
       "Name": "Pull post interval",
       "DataType": "Real",
@@ -65729,6 +68635,15 @@
       "Name": "Roadway pavement",
       "DataType": "String",
       "Definition": "Roadway pavement at the transverse joint, which selects the joint arrangement."
+    },
+    {
+      "Code": "RowSpacing",
+      "Name": "Row spacing",
+      "DataType": "Real",
+      "Definition": "Spacing of rows down the slope, shown on the project plans.",
+      "Units": [
+        "ft"
+      ]
     },
     {
       "Code": "RumbleStripLocation",
@@ -65926,6 +68841,12 @@
       "Definition": "Clear span, as the sheet's table keys it. Printed in ft."
     },
     {
+      "Code": "SprinklerType",
+      "Name": "Sprinkler type",
+      "DataType": "String",
+      "Definition": "\"See Project Plans for type and quantity of sprinklers.\""
+    },
+    {
       "Code": "StandardUse",
       "Name": "Standard use",
       "DataType": "String",
@@ -66017,6 +68938,12 @@
       "Name": "Terminal type",
       "DataType": "String",
       "Definition": "Cable anchor terminal."
+    },
+    {
+      "Code": "TerrainCase",
+      "Name": "Terrain case",
+      "DataType": "String",
+      "Definition": "Section the basin is drawn for."
     },
     {
       "Code": "Thickness",
