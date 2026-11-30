@@ -6,63 +6,6 @@
 # on IFC4). Rules run at the ifc-gherkin-rules commit pinned in
 # bimforge/bim/contract/bsi_rules.yaml.
 accepted:
-  QTY001:
-    why: >-
-      M.17 writes every element's quantities in its class's standard set
-      and BIMForge_BaseQuantities, and keeps the old generic
-      Qto_BaseQuantities (dxf2bim's Qto_TakeoffBaseQuantities) beside them
-      through the overlap release, 0.1.135, for readers to move first. The
-      finding is that set; it and this entry go in 0.1.136. The
-      standard-qto-only output, built without it, is held to no QTY001.
-    outputs:
-      - approach-slab
-      - approach-slab-ifc4
-      - b3-terrain
-      - b3-terrain-ifc4
-      - barrier-842-mod
-      - barrier-842-mod-ifc4
-      - barrier-842-profile
-      - barrier-842-profile-ifc4
-      - bridge-standard
-      - bridge-standard-4d-cost5d
-      - bridge-standard-4d-cost5d-ifc4
-      - bridge-standard-carried
-      - bridge-standard-carried-ifc4
-      - bridge-standard-estimate-model
-      - bridge-standard-estimate-model-ifc4
-      - bridge-standard-ifc4
-      - caltrans-b3-retaining-wall
-      - caltrans-b3-retaining-wall-ifc4
-      - caltrans-b3-wall-types
-      - caltrans-b3-wall-types-ifc4
-      - caltrans-box-culvert
-      - caltrans-box-culvert-ifc4
-      - caltrans-culvert-wingwall
-      - caltrans-culvert-wingwall-ifc4
-      - caltrans-d90-headwall
-      - caltrans-d90-headwall-ifc4
-      - caltrans-pipe-headwall
-      - caltrans-pipe-headwall-ifc4
-      - concrete-barrier-732sw
-      - concrete-barrier-732sw-ifc4
-      - concrete-barrier-842
-      - concrete-barrier-842-ifc4
-      - demo-box
-      - demo-box-ifc4
-      - dxf2bim-sample
-      - dxf2bim-sample-ifc4
-      - federated-headwalls
-      - federated-headwalls-ifc4
-      - headwall-926-rack-guardrail
-      - headwall-926-rack-guardrail-ifc4
-      - pipe-supports
-      - pipe-supports-ifc4
-      - road-corridor
-      - road-corridor-ifc4
-      - spillway
-      - spillway-ifc4
-      - tubular-handrail
-      - tubular-handrail-ifc4
   GRF005:
     why: >-
       The rule inverts IfcMapConversion.Scale. The schema scales local
@@ -116,7 +59,5 @@ accepted:
       - road-corridor-ifc4
       - spillway
       - spillway-ifc4
-      - standard-qto-only
-      - standard-qto-only-ifc4
       - tubular-handrail
       - tubular-handrail-ifc4
