@@ -103,3 +103,35 @@ def unread_params_check(tracked: TrackedParams, ignore=()):
         return [f"spec declares {p!r} but the family never reads it"
                 for p in unread_params(tracked, ignore)]
     return check_unread_params
+
+
+class ProbingParams(TrackedParams):
+    """A TrackedParams that also records the keys a family *asked for*, so
+    a `.get(key, default)` on a key the spec does not set is seen (`tried`)
+    where TrackedParams, which records only keys that exist, misses it.
+    It is for reading what a family accepts (W.14's schema check); the
+    build keeps TrackedParams.
+    """
+
+    __slots__ = ("_tried",)
+
+    def __init__(self, data, seen: set | None = None, prefix: str = "",
+                 tried: set | None = None) -> None:
+        super().__init__(data, seen, prefix)
+        self._tried = set() if tried is None else tried
+
+    def __getitem__(self, key):
+        self._tried.add(f"{self._prefix}{key}")
+        return super().__getitem__(key)
+
+    def _wrap(self, path: str, value):
+        self._seen.add(path)
+        if isinstance(value, Mapping):
+            return ProbingParams(value, self._seen, path + ".", self._tried)
+        if isinstance(value, (list, tuple)):
+            return [self._wrap(f"{path}[{i}]", v) for i, v in enumerate(value)]
+        return value
+
+    def tried(self) -> set[str]:
+        """Every path the family has asked for, present or not."""
+        return set(self._tried)

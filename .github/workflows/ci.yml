@@ -43,6 +43,10 @@ jobs:
               sys.exit("estimating_tools is installed; bimforge must test standalone")
           print("standalone ok")
           PY
+      - name: The spec's published schema is current (W.14)
+        # a family schema file or a registry constant changed: regenerate
+        # with python scripts/spec_schema.py and commit the result
+        run: python scripts/spec_schema.py --check
       - run: python -m pytest bimforge tests -q
       - name: Dependency vulnerability audit (pip-audit)
         # newest leg only: a fix can need a newer Python than the floor, and an
@@ -90,6 +94,8 @@ jobs:
           PY
           /tmp/smoke/bin/est-bim --help >/dev/null
           /tmp/smoke/bin/est-sheets --help >/dev/null
+          # the family schemas (families/schemas/*.yaml) are in the wheel
+          /tmp/smoke/bin/est-bim spec-schema --family demo-box >/dev/null
           echo "CLIs ok"
 
   bsi-rules:

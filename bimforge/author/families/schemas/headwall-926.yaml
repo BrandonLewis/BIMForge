@@ -1,0 +1,106 @@
+# headwall-926: a standard-plan pipe outfall headwall (families/headwall_926.py):
+# a headwall with the pipe opening, a trapezoid footing splaying toward the
+# discharge, two triangular wingwalls along its splayed edges, a cutoff wall
+# under its front, and two options, a trash rack and a guardrail.
+#
+# Not table-driven: every dimension is the spec's. No helper takes the
+# params: build() reads them all itself. Nothing here is an agency's value.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building:
+# the values compared with each other, which a schema cannot say (a pipe
+# opening wider than the headwall's interior or taller than it stands, an
+# invert below the top of footing, a footing front that narrows to nothing
+# with a negative splay, a guardrail rail wall thicker than its radius,
+# which Tube refuses); and the pre-emit gate's checks, among them the
+# family's own wingwall taper check (_check_wingwall_taper).
+family: headwall-926
+params:
+  type: object
+  # REQUIRED: build() refuses each that is absent or null
+  required: [pipe_dia_ft, wall_t_ft, hw_int_w_ft, hw_height_ft, foot_len_ft,
+             foot_splay_ft, wing_len_ft, cut_depth_ft, el_top_hw, el_invert]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    # exception 2 on every length and thickness below: zero or a negative
+    # one is physically impossible. The build accepts most of them and
+    # makes a flat or inside-out solid (the pre-emit gate refuses only a
+    # few: a zero hw_height_ft, a negative wall_t_ft)
+    pipe_dia_ft: {type: number, exclusiveMinimum: 0,
+                  description: "the outfall pipe's diameter, ft: the opening
+                    through the headwall, and the trash rack's span"}
+    wall_t_ft: {type: number, exclusiveMinimum: 0,
+                description: "thickness of the headwall, wingwalls and cutoff
+                  wall, ft"}
+    hw_int_w_ft: {type: number, exclusiveMinimum: 0,
+                  description: "the headwall's interior width, ft: its width
+                    is hw_int_w_ft + 2 wall_t_ft"}
+    hw_height_ft: {type: number, exclusiveMinimum: 0,
+                   description: "headwall height above the top of footing,
+                     ft; the wingwalls start at this height"}
+    foot_len_ft: {type: number, exclusiveMinimum: 0,
+                  description: "footing length from the headwall's back face
+                    toward the discharge, ft"}
+    # a negative splay narrows the footing toward the discharge, which the
+    # build accepts (the footing's front width is checked against nothing)
+    foot_splay_ft: {type: number,
+                    description: "the footing's splay each side at its front,
+                      ft: front width = headwall width + 2 foot_splay_ft"}
+    # the family's REQUIRED list forces it though nothing reads it (a
+    # family change, outside W.14): a wingwall runs the footing's splayed
+    # edge, its length set by foot_len_ft and foot_splay_ft
+    wing_len_ft: {type: number, exclusiveMinimum: 0,
+                  description: "wingwall length, ft: required by the build,
+                    but the wingwall's length is the footing edge's"}
+    cut_depth_ft: {type: number, exclusiveMinimum: 0,
+                   description: "cutoff wall depth below the bottom of
+                     footing, ft"}
+    el_top_hw: {type: number,
+                description: "elevation of the top of the headwall, ft"}
+    el_invert: {type: number,
+                description: "elevation of the pipe invert, ft"}
+    foot_t_ft: {type: number, exclusiveMinimum: 0,
+                description: "footing thickness, ft; wall_t_ft when absent"}
+    # `rack is not None`: null is no rack; anything else is read with .get
+    # (false is refused by the build). Both options are closed: a
+    # misspelt key would be silently lost (exception 2)
+    rack:
+      type: [object, "null"]
+      additionalProperties: false
+      description: "the trash rack option: flat bars over the pipe opening"
+      properties:
+        # int() in build(): a fraction is refused (exception 1, int()
+        # truncates it); exception 2: none or a negative count, which the
+        # build accepts and emits as a rack element of no bars
+        bars: {type: integer, minimum: 1, default: 7,
+               description: "number of vertical flat bars"}
+        bar_w_in: {type: number, exclusiveMinimum: 0, default: 2.0,
+                   description: "flat bar width, in"}
+        bar_t_in: {type: number, exclusiveMinimum: 0, default: 0.375,
+                   description: "flat bar thickness, in"}
+        length_factor: {type: number, exclusiveMinimum: 0, default: 1.25,
+                        description: "bar length as a multiple of
+                          pipe_dia_ft"}
+    guardrail:
+      type: [object, "null"]
+      additionalProperties: false
+      description: "the guardrail option: posts and one rail along the top
+        of the headwall"
+      properties:
+        # hw_w // spacing: the build refuses 0 (ZeroDivisionError); a
+        # negative spacing is exception 2 (the build accepts it: two posts)
+        post_spacing_ft: {type: number, exclusiveMinimum: 0, default: 6.0,
+                          description: "post spacing, ft (two posts at
+                            least)"}
+        height_ft: {type: number, exclusiveMinimum: 0, default: 3.5,
+                    description: "post height above the wall top, ft"}
+        rail_od_in: {type: number, exclusiveMinimum: 0, default: 2.375,
+                     description: "rail and post tube outside diameter, in"}
+        # Tube refuses a wall <= 0 (and one past the radius, rail_od_in / 2,
+        # a cross-value rule not said here)
+        rail_wall_in: {type: number, exclusiveMinimum: 0, default: 0.154,
+                       description: "rail and post tube wall, in"}

@@ -1,0 +1,310 @@
+# standard-plan: Caltrans B3 retaining walls, Types 1, 1A, 5, 6A and 6B
+# (families/standard_plan.py, with alignment.WallSection): each wall run
+# along an alignment, sliced at every grid point, design-H break and
+# footing step, each slice a footing and a stem from the B3 table row its
+# design H picks. The rows come from the B3 pack
+# (caltrans/2025/b3-retaining-wall) or the project's tables_file;
+# nothing here is an agency's value.
+#
+# CASE 1 ONLY. The 2025 transcription (caltrans/2025/b3-retaining-wall)
+# and WallSection carry only Case 1, level ground with the variable live
+# load surcharge (B3-1A, B3-3A, B3-4A, B3-7A); the case is hard-coded
+# (the table group is type_<N>_case_1) and no param names it. The sheets
+# define more: Case 2 (2:1 backslope) and Case 3 (1-1/2:1 backslope) for
+# Types 1 and 5 (B3-1B, B3-1C; B3-4B, B3-4C), Case 2 for Type 1A (B3-3B)
+# and for Types 6A/6B (B3-7B), each with its own W, C, B, F, T and batter.
+# They are not interchangeable with Case 1 (B3-1B's T reaches 3'-7" at
+# H 36 against Case 1's 1'-1"). A wall under a backslope must not be built
+# from this family until roadmap P.13 (PR #137) adds the case.
+#
+# Wall types and design H, per the sheets and the pack: Type 1, 4 to 36 ft
+# (B3-1A); Type 1A, 4 to 12 ft (B3-3A); Type 5, 4 to 12 ft (B3-4A);
+# Types 6A and 6B, 3'-4" to 6'-0" (B3-7A), each its own table. Which
+# heights a spec may use is the tables' to say: the selector below holds
+# each design-H segment to the rows of its wall type's table.
+#
+# The 6-in grace. B3-1A to B3-4C: "Design H may be exceeded by 6" before
+# going to the next size." The build (WallSection._lookup_key) gives every
+# type that grace, Type 6 too, though B3-7A/B carry no such note and their
+# Note 3 limits Type 6 to "Design H of 6'-0" or less": the build takes a
+# Type 6 wall to H 6.5. The selector mirrors the build (spec-check says
+# what the build does), so it passes Type 6 H 6.5 and refuses 6.6; the
+# difference from the sheets is P.13's.
+#
+# Design H. The code takes H_ft as the design H that picks the table row;
+# WallSection's docstring calls it the stem height, top of footing to top
+# of wall. The stem it draws runs from the top of footing to top_of_wall,
+# whatever H_ft is. The sheets draw Case 1's Design H to finished grade;
+# in the sloping cases (2, 3) they draw it to the gutter / toe-of-slope
+# line, the wall top projecting above that line (P.13, to verify against
+# the sheets). The sheets state no minimum H: the build takes the first
+# row for an H below the smallest tabulated one.
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. The alignment's shape is held (a ref, or a
+# run with a pob or an anchor), and a ref is resolved (check_spec's second
+# pass). Not repeated here, met only on building: the run's contents (the
+# alignment module's), a pob checked against the project's survey
+# (check_pob_survey); and the pre-emit gate's checks, among them the
+# family's own: a wall's design-H segments must sum to its run, end
+# station less beg (_check_segments_cover_runs, a sum compared with a
+# difference, which a schema cannot say).
+family: standard-plan
+params:
+  type: object
+  required: [alignment, walls]
+  # load_spec merges the family's default pack (caltrans/b3-retaining-wall)
+  # only into the baseline the project's tables are compared with, not
+  # into params.tables: a spec names its tables, or the build has none
+  anyOf:
+    - required: [tables_pack]
+    - required: [tables_file]
+    - required: [tables]
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    tables_pack: {$ref: "#/$defs/tables_pack"}
+    tables_file: {$ref: "#/$defs/tables_file"}
+    tables: {type: object, description: "inline tables, the row format below"}
+    alignment:
+      $ref: "#/$defs/alignment"
+      description: "the control line the walls are laid out on (pob, run,
+        name); stations and offsets are on it"
+    walls:
+      # an empty list builds a model with no elements, which the pre-emit
+      # gate refuses ("no element carries any pay code"): the build fails
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required: [name, wall_type, front_side, beg, end,
+                   design_h_segments, top_of_wall, footing_bottom]
+        additionalProperties: false
+        properties:
+          name: {type: string, minLength: 1}
+          # WallSection: str(wall_type).strip().lower() in 1, 1a, 5, 6a,
+          # 6b; an integer 1 or 5 reads as its string. 1.0 is a JSON
+          # integer to the schema but str(1.0) is "1.0", which the build
+          # refuses: the selector below names it. Letter classes, since
+          # ECMA-262 regex has no (?i)
+          wall_type:
+            description: "the B3 wall type: 1 (B3-1A), 1a (B3-3A), 5
+              (B3-4A), 6a or 6b (B3-7A); any case. CASE 1 ONLY: the table
+              is type_<type>_case_1, level ground with the live load
+              surcharge. A wall under a 2:1 or 1-1/2:1 backslope (Cases 2
+              and 3, B3-1B/1C, 3B, 4B/4C, 7B) must not be built from this
+              family until roadmap P.13"
+            oneOf:
+              - {type: integer, enum: [1, 5]}
+              - type: string
+                pattern: '^\s*(1[Aa]?|5|6[AaBb])\s*(?![\s\S])'
+          # Alignment.station_offset: str(side).strip().upper() in RT, R,
+          # RIGHT, LT, L, LEFT. The back side is "Rt" when
+          # str(front).upper().startswith("L"), not stripped: a left side
+          # with leading whitespace (" Lt") puts the back on the front's
+          # side, the footing folded onto its toe, which the pre-emit gate
+          # refuses (its volumes do not reproduce), so the schema does too;
+          # a right side with leading whitespace builds right and passes
+          front_side:
+            type: string
+            pattern: '^(\s*[Rr]([Tt]|[Ii][Gg][Hh][Tt])?|[Ll]([Tt]|[Ee][Ff][Tt])?)\s*(?![\s\S])'
+            description: "the exposed (front) face's side of the line: Lt,
+              L, Left, Rt, R or Right, any case; the retained side is the
+              other"
+          beg: &station_at
+            type: object
+            required: [station]
+            additionalProperties: false
+            properties:
+              station: {type: number, description: "station, ft"}
+          end: *station_at
+          # not read: the slices follow top_of_wall.grid_ft
+          grid_ft:
+            $ref: "#/$defs/doc"
+            description: "documentation only: the family slices at
+              top_of_wall.grid_ft"
+          design_h_segments:
+            type: array
+            # _wall_H falls back on the last segment: there must be one
+            minItems: 1
+            description: "consecutive runs of one design H from beg; their
+              lengths must sum to the run (the gate checks)"
+            items:
+              type: object
+              required: [length_ft, H_ft]
+              additionalProperties: false
+              properties:
+                # exception 2: a zero-length segment's H is never used (no
+                # slice's midpoint falls in it), a negative length is
+                # physically impossible
+                length_ft: {type: number, exclusiveMinimum: 0,
+                            description: "segment length along the line,
+                              ft"}
+                # exception 2: a design H at or below zero is physically
+                # impossible (the build takes the first row for it)
+                H_ft:
+                  type: number
+                  exclusiveMinimum: 0
+                  description: "design H, ft: picks the row of the wall
+                    type's table, the smallest tabulated H it does not
+                    exceed by more than 6 in (WallSection._lookup_key, every
+                    type, Type 6 too). The code reads it as the stem height,
+                    top of footing to top of wall; the sheets draw it to
+                    finished grade (P.13)"
+          top_of_wall:
+            type: object
+            required: [start_station, grid_ft, elevs]
+            additionalProperties: false
+            description: "top-of-wall elevations on a station grid,
+              interpolated between points and held flat past either end"
+            properties:
+              start_station: {type: number,
+                              description: "station of elevs[0], ft"}
+              # the build's own check (standard_plan._cuts refuses a grid
+              # that is not a finite number > 0); JSON has no infinity or NaN,
+              # so only a YAML .inf or .nan gets past this to the build
+              grid_ft: {type: number, exclusiveMinimum: 0,
+                        description: "station spacing of elevs, ft; also
+                          where the wall is sliced"}
+              elevs:
+                type: array
+                # _wall_top reads ev[i + 1] with i >= 0: two at least
+                minItems: 2
+                items: {type: number}
+                description: "top-of-wall elevations, ft"
+          footing_bottom:
+            type: object
+            required: [steps]
+            additionalProperties: false
+            properties:
+              steps:
+                type: array
+                # _wall_footing_bottom starts from steps[0]
+                minItems: 1
+                description: "bottom-of-footing elevation by station: each
+                  holds from its station on; the first also before it"
+                items:
+                  type: object
+                  required: [station, elev]
+                  additionalProperties: false
+                  properties:
+                    station: {type: number, description: "station, ft"}
+                    elev: {type: number,
+                           description: "bottom-of-footing elevation, ft"}
+# Every group present in the merged tables is held to this format, every
+# row of it, not only the rows a spec's walls pick: a partial row is a
+# latent error for the next wall that picks it. No group is required here
+# (a spec of Type 1 walls needs only type_1_case_1): the selector finds a
+# wall's group missing. Within a group, what WallSection reads for every
+# wall of that type is required.
+tables:
+  type: object
+  properties:
+    type_1_case_1:
+      type: object
+      required: [table]
+      properties:
+        # in the pack and the examples; WallSection reads the row's T_ft
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table:
+          type: object
+          minProperties: 1
+          # keys: design H, ft (4, 6, "6"): the selector reads each key
+          # as the build does (float) and names one it cannot read
+          additionalProperties:
+            type: object
+            required: [W_ft, C_ft, B_ft, T_ft, F_ft, batter]
+            properties: &type_1_row
+              W_ft: {type: number, exclusiveMinimum: 0}
+              C_ft: {type: number, minimum: 0}
+              B_ft: {type: number, exclusiveMinimum: 0}
+              T_ft: {type: number, exclusiveMinimum: 0}
+              F_ft: {type: number, exclusiveMinimum: 0}
+              # alignment.parse_batter: NONE, "" or any numeric zero (0,
+              # 0.0, "0.00": no batter), else num:den with a nonzero den; a
+              # bare non-zero number it refuses. float()'s other forms (inf,
+              # nan, 1_0) are refused: exception 1, a numeric string.
+              # 1:1e-400 passes though its denominator rounds to 0 (the
+              # build divides by zero): a regex cannot see float underflow.
+              # The pattern: NONE | a zero | empty, or num:den with den != 0.
+              batter: &batter
+                anyOf:
+                  - {type: number, const: 0}
+                  - type: string
+                    pattern: '^\s*(([Nn][Oo][Nn][Ee]|[+-]?(0+\.?0*|\.0+)([eE][+-]?[0-9]+)?)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
+                description: "batter, run:rise (0.5:12) or NONE"
+    type_1a_case_1:
+      type: object
+      # B3-3A: a constant 1'-0" vertical stem on a 1'-2" footing, read
+      # from the group for every Type 1A wall
+      required: [table, stem_thickness_ft, footing_thickness_ft]
+      properties:
+        stem_thickness_ft: {type: number, exclusiveMinimum: 0}
+        footing_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table:
+          type: object
+          minProperties: 1
+          additionalProperties:
+            type: object
+            required: [W_ft, C_ft, B_ft]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+              C_ft: {type: number, minimum: 0}
+              B_ft: {type: number, exclusiveMinimum: 0}
+    type_5_case_1:
+      type: object
+      # B3-4A: stem top 11-1/2", footing 1'-6"; the toe is
+      # WallSection.TYPE5_TOE_FT (1'-4") plus the batter's run, the heel
+      # W less the toe
+      required: [table, stem_top_thickness_ft, footing_thickness_ft]
+      properties:
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        footing_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table:
+          type: object
+          minProperties: 1
+          additionalProperties:
+            type: object
+            required: [W_ft, batter]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+              batter: *batter
+    type_6a_case_1: &type_6
+      type: object
+      # B3-7A: stem 7-5/8", footing 1'-0", toe 8", read from the group for
+      # every Type 6 wall; only W is tabulated (the heel is W less the toe).
+      # The 6A toe/heel may be mirrored against B3-7A, where the 8 in reads
+      # as 6A's heel (P.13)
+      required: [table, stem_thickness_ft, footing_thickness_ft, toe_ft]
+      properties:
+        stem_thickness_ft: {type: number, exclusiveMinimum: 0}
+        footing_thickness_ft: {type: number, exclusiveMinimum: 0}
+        toe_ft: {type: number, minimum: 0}
+        table:
+          type: object
+          minProperties: 1
+          additionalProperties:
+            type: object
+            required: [W_ft]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+    type_6b_case_1: *type_6
+selectors:
+  # WallSection(wall_type, H, tables): the wall type names the group,
+  # matched as WallSection normalises it (str(v).strip().lower()), with no
+  # cast: the build refuses wall_type 1.0. Case 1 only (the header). Each
+  # design-H segment's H_ft rounds up within the group's table with
+  # WallSection._lookup_key's 0.5 ft grace
+  - each: "walls[]"
+    steps:
+      - group: wall_type
+        map: {"1": type_1_case_1, "1a": type_1a_case_1, "5": type_5_case_1,
+              "6a": type_6a_case_1, "6b": type_6b_case_1}
+      - into: table
+      # the build applies the 6-in grace to every type, Type 6 included,
+      # though B3-7A/B cap Type 6 at Design H 6'-0" with no grace note; the
+      # selector mirrors the build until that is fixed (roadmap row P.13)
+      - {round_up: "design_h_segments[].H_ft", keys: number, grace: 0.5}

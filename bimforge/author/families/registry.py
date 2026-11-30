@@ -167,6 +167,10 @@ def get(name: str, family_paths=()):
 REQUIRED_SPEC_KEYS = ("family", "params", "paycodes", "outputs", "project")
 OUTPUT_KEYS = ("dxf", "ifc", "takeoff_map", "qto", "step", "bbs", "masshaul",
                "walls", "structures", "guardrail", "path", "path_checks")
+#: outputs keys that set how a file is written, not a file to write
+#: (spec_schema types each one, so a new option is typed there too)
+OUTPUT_OPTIONS = ("ifc_allow_local", "ifc_sweeps", "ifc_instancing",
+                  "ifc_legacy_qto")
 #: outputs a family writes from StructureModel.tables, as CSV
 TABLE_OUTPUTS = ("walls", "structures", "guardrail", "path", "path_checks")
 
@@ -266,9 +270,7 @@ def load_spec(path: Path | str) -> dict:
     if missing:
         raise ValueError(f"{path.name}: missing spec keys {missing}")
     outs = spec["outputs"]
-    unknown = set(outs) - set(OUTPUT_KEYS) - {"ifc_allow_local", "ifc_sweeps",
-                                              "ifc_instancing",
-                                              "ifc_legacy_qto"}
+    unknown = set(outs) - set(OUTPUT_KEYS) - set(OUTPUT_OPTIONS)
     if unknown:
         raise ValueError(f"{path.name}: unknown outputs keys {sorted(unknown)}")
     if not isinstance(outs.get("ifc_legacy_qto", True), bool):
@@ -490,6 +492,47 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     pc = pc_mod.load(spec["paycodes"])
     alignments = spec_alignments(spec)
     gate_cfg = spec.get("gate") or {}
+    # the spec against its schema and tables (W.14): warn (the default)
+    # prints each problem, error also refuses the build, off skips it. A
+    # notice (a family that declares no schema yet) prints nothing here. A
+    # missing jsonschema is one notice under warn and the build goes on;
+    # under error the check it asks for cannot run, so the build fails.
+    from bimforge.author import spec_schema as ss
+    # as gate.modified reads it: YAML 1.1 reads an unquoted `off` as
+    # false, and an empty `schema:` is the default
+    schema_raw = gate_cfg.get("schema")
+    schema_mode = ("warn" if schema_raw is None else "off"
+                   if schema_raw is False else str(schema_raw).lower())
+    if schema_mode not in ss.SCHEMA_MODES:
+        raise ValueError(f"{Path(spec_path).name}: gate.schema "
+                         f"{schema_mode!r} must be one of {ss.SCHEMA_MODES}")
+    if schema_mode != "off":
+        # its lines carry `spec-check:` so they are not read as the
+        # build's own `tables:` report of a project's table changes (M.9)
+        try:
+            schema_bad = ss.failing(ss.check_spec(spec_path, family_paths))
+        except ImportError as exc:
+            if exc.name != "jsonschema":
+                raise
+            if schema_mode == "error":
+                print(f"error: gate.schema is error, but the spec cannot be "
+                      f"checked against its schema ({exc})", file=sys.stderr)
+                return 1
+            schema_bad = []
+            print(f"notice: the spec is not checked against its schema "
+                  f"({exc})", file=sys.stderr)
+        except ValueError as exc:
+            # a schema that cannot be read (a third party's PARAMS_SCHEMA):
+            # warn never fails a build for it, error does
+            if schema_mode == "error":
+                raise
+            schema_bad = []
+            print(f"notice: the spec is not checked against its schema "
+                  f"({exc})", file=sys.stderr)
+        for p in schema_bad:
+            print(f"spec-check: {p.line()}", file=sys.stderr)
+        if schema_bad and schema_mode == "error":
+            return 1
     unread = str(gate_cfg.get("unread_params", unread_params)).lower()
     ignore = tuple(gate_cfg.get("ignore") or ())
     params = spec_params(spec, alignments)

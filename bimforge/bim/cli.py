@@ -3284,6 +3284,24 @@ def main(argv=None) -> int:
                    help="style the IFC with this palette (a pack directory or "
                         "package), over the spec's style_pack and the org pack")
 
+    ssc = sub.add_parser("spec-schema", help="print the build spec's JSON "
+                         "Schema, or one family's params schema (W.14)")
+    ssc.add_argument("--family", help="one family's params schema")
+    ssc.add_argument("--tables", action="append", default=[], metavar="REF",
+                     help="with --family: write these packs' rows into it "
+                          "(caltrans/2025/d89-pipe-headwall); repeatable")
+    ssc.add_argument("--family-path", action="append", default=[],
+                     dest="family_paths", metavar="DIR",
+                     help="with --family: also resolve the family from the "
+                          "modules in DIR; repeatable")
+    sck = sub.add_parser("spec-check", help="check a build spec against its "
+                         "schema and its tables, before any build (W.14)")
+    sck.add_argument("spec", help="build spec YAML")
+    sck.add_argument("--family-path", action="append", default=[],
+                     dest="family_paths", metavar="DIR",
+                     help="also resolve the family from the modules in DIR; "
+                          "repeatable")
+
     tr = sub.add_parser("terrain", help="fetch the existing ground a build spec's "
                                         "terrain: block asks for, ahead of the "
                                         "build, and report it")
@@ -3402,6 +3420,10 @@ def main(argv=None) -> int:
             except (OSError, ValueError, KeyError, RuntimeError) as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 return 1
+        if args.cmd == "spec-schema":
+            return _run_spec_schema(args)
+        if args.cmd == "spec-check":
+            return _run_spec_check(args)
         if args.cmd == "build":
             from bimforge.author.families.registry import build_from_spec
             try:
@@ -3421,6 +3443,74 @@ def main(argv=None) -> int:
         )
         return 1
     return 0
+
+
+def _schema_dependency(exc: ImportError) -> int:
+    """A missing jsonschema, named with the extra that installs it (the
+    generic handler in main names only bimforge[all])."""
+    if exc.name != "jsonschema":
+        raise exc
+    print("error: missing dependency (jsonschema): spec-check needs it; "
+          "install with:\n"
+          '  pip install "bimforge[schema]"  (or "bimforge[all]")',
+          file=sys.stderr)
+    return 1
+
+
+def _run_spec_schema(args) -> int:
+    """est-bim spec-schema: the whole spec schema, one family's params
+    schema, or that schema with a tables pack's rows written into it."""
+    import json
+
+    from bimforge.author import spec_schema as ss
+    if args.tables and not args.family:
+        print("error: --tables needs --family", file=sys.stderr)
+        return 1
+    if args.family_paths and not args.family:
+        # the whole schema is the shipped families'; a directory family
+        # has its schema printed by name
+        print("error: --family-path needs --family", file=sys.stderr)
+        return 1
+    try:
+        if not args.family:
+            out = ss.spec_schema()
+        elif args.tables:
+            out = ss.specialise(args.family, args.tables, args.family_paths)
+        else:
+            out = ss.family_schema(args.family, args.family_paths)
+            if out is None:
+                raise KeyError(f"{args.family!r} declares no schema")
+    except (KeyError, ValueError) as exc:
+        print(f"error: {exc.args[0] if exc.args else exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(out, indent=2, sort_keys=True))
+    return 0
+
+
+def _run_spec_check(args) -> int:
+    """est-bim spec-check: 0 clean, 1 problems (a notice is not one) or a
+    family or schema that cannot be loaded, 2 the spec cannot be read."""
+    import yaml
+
+    from bimforge.author import spec_schema as ss
+    try:
+        problems = ss.check_spec(args.spec, args.family_paths)
+    except ImportError as exc:
+        return _schema_dependency(exc)
+    except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
+        print(f"error: cannot read {args.spec}: {exc}", file=sys.stderr)
+        return 2
+    except (KeyError, ValueError) as exc:
+        # a --family-path that does not load, two families of one name, a
+        # third party's PARAMS_SCHEMA or selector that is badly defined
+        print(f"error: {exc.args[0] if exc.args else exc}", file=sys.stderr)
+        return 1
+    for p in problems:
+        print(p.line())
+    bad = ss.failing(problems)
+    print(f"{args.spec}: {len(bad)} problem(s)" if bad
+          else f"{args.spec}: clean")
+    return 1 if bad else 0
 
 
 def _run_elevation(args) -> int:

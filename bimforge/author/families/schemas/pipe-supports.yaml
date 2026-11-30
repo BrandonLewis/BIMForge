@@ -1,0 +1,381 @@
+# pipe-supports: aerial pipe-crossing supports (families/pipe_supports.py,
+# the pipe-supports-pilot port, with primitives.Plate, ArcBand,
+# ShapedStiffener and Bolt): per support a footing with two mats of rebar, a
+# grout pad, a fabricated steel saddle (saddle plate and upper strap,
+# end plates, shaped stiffeners, lug plates, bearing plate, base plate),
+# anchor and collar bolts, and the casing pipe as reference geometry.
+#
+# Not table-driven: every dimension is the spec's (the sheet's), and the
+# dimensions the sheets leave underdetermined are `assumptions`, each with
+# its reason. Nothing here is an agency's value.
+#
+# The family's gate checks (gate_checks) read params the builder does not:
+# assumptions[].reason, footing.max_wcm, saddle.anchor_bolts
+# .min_embed_below_top_mat_in, saddle.cl_approx_in and
+# cl_approx_tolerance_in, validation.groundwater_elevation_ft and
+# min_freeboard_ft. They are declared here like any other read, and what
+# those checks refuse that a schema can say is said at its rule (a footing
+# under 24 in deep or 18 in in plan, a w/cm over 0.50, a bearing plate
+# count other than 1, stiffener locations other than 1 or 2, a collar that
+# does not wrap 360 deg, a non-positive stiffener half-width, an
+# assumption without a reason, arcs too coarse for the faceting tolerance).
+#
+# The schema accepts what the build accepts, but for the two exceptions
+# spec_schema's docstring records (stricter JSON types; input physically
+# impossible or silently lost, said at its rule). spec-check is not the
+# whole of the build's checks. Not repeated here, met only on building:
+# the gate checks that compare values with each other, which a schema
+# cannot say: the rebar spacing span against the footing inside cover; the
+# anchor bolt's reach below the top mat; every bolt hole inside its plate;
+# the bearing plate's length against the saddle plate's width, its
+# thickness against the stiffeners'; the derived springline within
+# cl_approx_tolerance_in of cl_approx_in; the end plate's height; a
+# stiffener clear of the anchor bolts and inside the web, and its half
+# width inside the end plates and the saddle radius; the upper strap's
+# thickness against the saddle plate's; the collar bolt's length against
+# two tabs and two nuts; the shaped stiffener's faceting error at
+# arc_segments; the groundwater freeboard; each stated quantity
+# against the model's; and an assumption key given twice (the first is
+# read). And the pre-emit gate's own geometry and quantity checks.
+#
+# A count written 7.0 (rebar.bars_each_way, validation.arc_segments) is
+# refused by spec-check, which counts only an int as an integer
+# (exception 1: range() refuses the float); the published
+# spec.schema.json keeps JSON's integer, a value, and accepts it.
+family: pipe-supports
+params:
+  type: object
+  # REQUIRED: build() refuses each that is absent or null
+  required: [supports, span, footing, grout, rebar, saddle, reference,
+             assumptions, validation]
+  # every object below is closed: a misspelt key would be silently lost
+  # (exception 2)
+  additionalProperties: false
+  properties:
+    notes: {$ref: "#/$defs/doc"}
+    sheets: {$ref: "#/$defs/doc"}
+    supports:
+      type: array
+      # local_origin reads supports[0]: the build refuses an empty list
+      minItems: 1
+      items:
+        type: object
+        required: [id, station, pipe_invert_ft]
+        additionalProperties: false
+        properties:
+          # e.name.startswith(sid) gathers a support's steel into its
+          # assembly: an id must be a string (the build refuses a number),
+          # and exception 2, an empty one would gather every support's
+          id: {type: string, minLength: 1,
+               description: "the support's name, the prefix of its
+                 elements' names (PS-1)"}
+          station: {type: number,
+                    description: "station along the pipe, ft: the first
+                      support's is the model's x = 0"}
+          pipe_invert_ft: {type: number,
+                           description: "carrier pipe invert elevation,
+                             ft"}
+    span:
+      type: object
+      required: [clear_span_ft]
+      additionalProperties: false
+      properties:
+        # exception 2: a zero or negative span is physically impossible
+        clear_span_ft: {type: number, exclusiveMinimum: 0,
+                        description: "clear span between the supports, ft:
+                          each support draws half of it of casing"}
+    footing:
+      type: object
+      required: [count, length_ft, width_ft, depth_ft, cover_in]
+      additionalProperties: false
+      properties:
+        # read only by the stated quantities (footing CY, rebar LBS);
+        # exception 2, no footings
+        count: {type: integer, minimum: 1,
+                description: "footings in the stated takeoff"}
+        # gate_checks: "footing plan dimension < 18 in minimum"
+        length_ft: {type: number, minimum: 1.5,
+                    description: "footing length along the pipe, ft (18 in
+                      at least)"}
+        width_ft: {type: number, minimum: 1.5,
+                   description: "footing width across the pipe, ft (18 in
+                     at least)"}
+        # gate_checks: "footing depth < 24 in minimum"
+        depth_ft: {type: number, minimum: 2,
+                   description: "footing depth, ft (24 in at least)"}
+        # exception 2: a negative cover is physically impossible
+        cover_in: {type: number, minimum: 0,
+                   description: "rebar clear cover, in"}
+        # gate_checks: "w/cm exceeds the 0.50 limit"; exception 2, a w/cm
+        # of zero or less
+        max_wcm: {type: number, exclusiveMinimum: 0, maximum: 0.5,
+                  default: 0.5,
+                  description: "the mix's maximum water-cementitious
+                    ratio"}
+    grout:
+      type: object
+      required: [count, thickness_in]
+      additionalProperties: false
+      properties:
+        # read only by the stated grout CF; exception 2, no pads
+        count: {type: integer, minimum: 1,
+                description: "grout pads in the stated takeoff"}
+        # exception 2: a zero or negative thickness is physically impossible
+        thickness_in: {type: number, exclusiveMinimum: 0,
+                       description: "grout pad thickness under the base
+                         plate, in"}
+    rebar:
+      type: object
+      required: [bar_size, lb_per_ft, spacing_in, bars_each_way,
+                 directions, mats]
+      additionalProperties: false
+      properties:
+        # bar_size=int(...) on each IfcReinforcingBar: emit_ifc refuses a
+        # size not in primitives.BAR_PROPS, #3 to #11
+        bar_size: {type: integer, minimum: 3, maximum: 11,
+                   description: "bar number (#5)"}
+        # exception 2 on the two below: zero or less is physically
+        # impossible
+        lb_per_ft: {type: number, exclusiveMinimum: 0,
+                    description: "bar weight, lb/ft"}
+        spacing_in: {type: number, exclusiveMinimum: 0,
+                     description: "bar spacing, in"}
+        # range(n): exception 2, no bars
+        bars_each_way: {type: integer, minimum: 1,
+                        description: "bars in each direction of each mat"}
+        # read only by the stated rebar LBS (the model always draws two
+        # mats each way); exception 2, none
+        directions: {type: integer, minimum: 1,
+                     description: "directions per mat in the stated takeoff
+                       (2)"}
+        mats: {type: integer, minimum: 1,
+               description: "mats in the stated takeoff (2)"}
+    saddle:
+      type: object
+      required: [count, cl_approx_in, cl_approx_tolerance_in, saddle_plate,
+                 upper_strap, end_plate, bearing_plate, base_plate,
+                 lug_plate, collar_bolts, stiffener_plate, anchor_bolts,
+                 holes]
+      additionalProperties: false
+      properties:
+        # read only by the stated plate steel LBS; exception 2, none
+        count: {type: integer, minimum: 1,
+                description: "saddles in the stated takeoff"}
+        cl_approx_in: {type: number,
+                       description: "the sheet's APPROX springline above
+                         the top of footing, in: the gate holds the derived
+                         springline to it"}
+        # the gate fails |derived - approx| > tolerance: a negative
+        # tolerance always fails
+        cl_approx_tolerance_in: {type: number, minimum: 0,
+                                 description: "how far the derived
+                                   springline may sit from cl_approx_in,
+                                   in"}
+        # exception 2 on every dimension and count below: zero or a
+        # negative thickness, width, length, height, diameter or count is
+        # physically impossible (the build accepts most of them)
+        saddle_plate: &band
+          type: object
+          required: [thickness_in, width_in]
+          additionalProperties: false
+          description: "a half of the collar, wrapping the casing"
+          properties:
+            thickness_in: {type: number, exclusiveMinimum: 0}
+            width_in: {type: number, exclusiveMinimum: 0,
+                       description: "width along the pipe, in"}
+        upper_strap: *band
+        end_plate:
+          type: object
+          required: [thickness_in, width_in, count_per_support]
+          additionalProperties: false
+          properties:
+            thickness_in: {type: number, exclusiveMinimum: 0}
+            width_in: {type: number, exclusiveMinimum: 0}
+            count_per_support: {type: integer, minimum: 1}
+        bearing_plate:
+          type: object
+          required: [thickness_in, height_in, length_in, count_per_support]
+          additionalProperties: false
+          description: "the web, standing on the base plate at the
+            centreline"
+          properties:
+            thickness_in: {type: number, exclusiveMinimum: 0}
+            height_in: {type: number, exclusiveMinimum: 0}
+            length_in: {type: number, exclusiveMinimum: 0}
+            # gate_checks: "bearing plate count != 1; the section draws a
+            # single web"
+            count_per_support: {const: 1}
+        base_plate:
+          type: object
+          required: [thickness_in, length_in, width_in, count_per_support]
+          additionalProperties: false
+          properties:
+            thickness_in: {type: number, exclusiveMinimum: 0}
+            length_in: {type: number, exclusiveMinimum: 0,
+                        description: "across the pipe, in"}
+            width_in: {type: number, exclusiveMinimum: 0,
+                       description: "along the pipe, in"}
+            count_per_support: {type: integer, minimum: 1}
+        lug_plate:
+          type: object
+          required: [thickness_in, projection_in, length_in,
+                     bolt_edge_distance_in, count_per_support]
+          additionalProperties: false
+          description: "the horizontal collar bolt tabs at the springline"
+          properties:
+            thickness_in: {type: number, exclusiveMinimum: 0}
+            projection_in: {type: number, exclusiveMinimum: 0}
+            length_in: {type: number, exclusiveMinimum: 0}
+            bolt_edge_distance_in: {type: number, exclusiveMinimum: 0}
+            count_per_support: {type: integer, minimum: 1}
+        collar_bolts:
+          type: object
+          required: [count]
+          additionalProperties: false
+          properties:
+            # count // 2 holes in each lug plate
+            count: {type: integer, minimum: 1}
+        stiffener_plate:
+          type: object
+          required: [thickness_in, locations, pieces_per_location]
+          additionalProperties: false
+          properties:
+            thickness_in: {type: number, exclusiveMinimum: 0}
+            # gate_checks: "stiffener locations must be 1 or 2"
+            locations: {enum: [1, 2],
+                        description: "1: at the centreline; 2: at +/- the
+                          stiffener_x_offset_in assumption"}
+            pieces_per_location: {type: integer, minimum: 1}
+        anchor_bolts:
+          type: object
+          required: [count, diameter_in, length_in,
+                     min_embed_below_top_mat_in]
+          additionalProperties: false
+          properties:
+            count: {type: integer, minimum: 1}
+            diameter_in: {type: number, exclusiveMinimum: 0}
+            length_in: {type: number, exclusiveMinimum: 0}
+            # read by the gate's anchor reach check only
+            min_embed_below_top_mat_in: {type: number, minimum: 0,
+                                         description: "the embedment the
+                                           bolt must reach below the top
+                                           mat, in"}
+            # read for truth (two nuts or one): exception 1, a boolean
+            leveling_nuts: {type: boolean, default: false}
+        holes:
+          type: object
+          required: [anchor_bolt_dia_in, collar_bolt_dia_in]
+          additionalProperties: false
+          properties:
+            anchor_bolt_dia_in: {type: number, exclusiveMinimum: 0}
+            collar_bolt_dia_in: {type: number, exclusiveMinimum: 0}
+    reference:
+      type: object
+      required: [casing, carrier]
+      additionalProperties: false
+      description: "the pipes, drawn as reference geometry (no pay item)"
+      # exception 2 on the dimensions below: zero or less is physically
+      # impossible (the build accepts a zero wall)
+      properties:
+        casing:
+          type: object
+          required: [od_in, wall_in]
+          additionalProperties: false
+          properties:
+            od_in: {type: number, exclusiveMinimum: 0,
+                    description: "casing outside diameter, in: the saddle's
+                      inner radius is half of it"}
+            wall_in: {type: number, exclusiveMinimum: 0}
+        carrier:
+          type: object
+          required: [od_in]
+          additionalProperties: false
+          properties:
+            od_in: {type: number, exclusiveMinimum: 0,
+                    description: "carrier outside diameter, in: the casing
+                      centreline is the invert plus half of it"}
+            nominal_in: {type: number,
+                         description: "recorded; the build does not read
+                           it"}
+    assumptions:
+      type: array
+      # assumption() raises "undocumented assumption" for any key the
+      # build reads and the list lacks: all seven are read on every build
+      # (stiffener_x_offset_in too, for one stiffener location)
+      allOf:
+        - contains: {required: [key], properties: {key: {const: stiffener_half_width_in}}}
+        - contains: {required: [key], properties: {key: {const: stiffener_x_offset_in}}}
+        - contains: {required: [key], properties: {key: {const: saddle_wrap_deg}}}
+        - contains: {required: [key], properties: {key: {const: collar_bolt_diameter_in}}}
+        - contains: {required: [key], properties: {key: {const: collar_bolt_length_in}}}
+        - contains: {required: [key], properties: {key: {const: collar_bolt_gauge_in}}}
+        - contains: {required: [key], properties: {key: {const: anchor_bolt_projection_above_plate_in}}}
+      items:
+        type: object
+        required: [key, value, reason]
+        additionalProperties: false
+        # an assumption key the build does not read is documentation, and
+        # accepted
+        allOf:
+          # gate_checks: "the two collar halves wrap {2 x value} deg; two
+          # halves at the springline must close 360"
+          - if: {required: [key],
+                 properties: {key: {const: saddle_wrap_deg}}}
+            then: {properties: {value: {const: 180}}}
+          # gate_checks: "stiffener half-width is not positive"
+          - if: {required: [key],
+                 properties: {key: {const: stiffener_half_width_in}}}
+            then: {properties: {value: {exclusiveMinimum: 0}}}
+        properties:
+          key: {type: string, minLength: 1}
+          value: {type: number}
+          # gate_checks: "assumption has no documented reason": reason
+          # .strip() must leave something
+          reason: {type: string, pattern: '\S',
+                   description: "why the value was taken: the gate refuses
+                     a bare assumption"}
+    quantities:
+      type: array
+      description: "independently stated takeoff quantities, each checked
+        against the model's"
+      items:
+        type: object
+        required: [unit, qty]
+        additionalProperties: false
+        # an LBS row is rebar when its item names rebar, else plate steel
+        if: {required: [unit], properties: {unit: {const: LBS}}}
+        then: {required: [item]}
+        properties:
+          # compared exactly; exception 2, any other unit is never checked
+          unit: {enum: [CY, LBS, CF],
+                 description: "CY: footings; LBS: rebar (an item naming
+                   rebar, any case) or plate steel; CF: grout"}
+          qty: {type: number}
+          item: {type: string}
+    validation:
+      type: object
+      required: [groundwater_elevation_ft, min_freeboard_ft]
+      additionalProperties: false
+      properties:
+        # max() of the list: the build refuses an empty one
+        groundwater_elevation_ft:
+          type: array
+          minItems: 1
+          items: {type: number}
+          description: "groundwater elevations, ft: the highest is held
+            min_freeboard_ft below every footing"
+        min_freeboard_ft: {type: number,
+                           description: "the least clearance from the
+                             highest groundwater to a footing bottom, ft"}
+        # check_arc_faceting holds each ArcBand within FACET_TOLERANCE
+        # (0.5%): a band's faceting error is 1 - sin(w/n)/(w/n) for a wrap w
+        # of n segments, which with the 180 deg wrap required above is
+        # 0.507% at 18 segments and 0.455% at 19. The stiffener's error,
+        # which hangs on its geometry, is left to the build
+        arc_segments: {type: integer, minimum: 19, default: 64,
+                       description: "segments per arc (a band's wrap) and
+                         per rod circle"}
+        facet_tolerance: {type: number,
+                          description: "recorded; the build does not read
+                            it (primitives.FACET_TOLERANCE holds the
+                            faceting)"}
