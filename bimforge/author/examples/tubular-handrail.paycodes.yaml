@@ -1,5 +1,8 @@
 # Caltrans B11-51 tubular handrailing: LF pay + supporting steel/mortar/rebar.
 # Steel weight is emergent from hollow volume x 490 pcf (see rail_section note).
+# The item number is a 2025 Caltrans item code (bimforge/caltrans/dictionary/
+# caltrans-items-2025.bsdd.json):
+#   TUBULAR-HANDRAIL  833088 TUBULAR HANDRAILING (LF, 83-1.04)
 rules:
   - match: "(?i)top rail"                                  # payment rail: LF + steel
     group: hr_pay
@@ -23,7 +26,7 @@ codes:
     group: hr_pay
     measure: Length
     unit: LF
-    item_number: "833601"
+    item_number: "833088"
     description: "Tubular handrailing (B11-51)"
   HANDRAIL-STL-TOP:
     group: hr_pay

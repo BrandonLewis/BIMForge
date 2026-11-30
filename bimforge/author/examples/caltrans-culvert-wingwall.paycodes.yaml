@@ -1,4 +1,10 @@
 # Caltrans culvert-wingwall structural concrete (CY) + bar reinforcing steel (LB).
+# The item numbers are 2025 Caltrans item codes (bimforge/caltrans/dictionary/
+# caltrans-items-2025.bsdd.json). The list has no wingwall item: the wingwalls
+# of a box culvert are paid in the box culvert's items, per common Caltrans
+# practice; a project's bid item list governs.
+#   STRUCT-CONC-WW  510090 STRUCTURAL CONCRETE, BOX CULVERT (CY, 51-1.04)
+#   BAR-STEEL-WW    520107 BAR REINFORCING STEEL (BOX CULVERT) (LB, 52-1.04)
 rules:
   - match: "(?i)wingwall reinforcing"    # FIRST: per-mark bar elements (k/L/front/rear/beam/dowel/spacer)
     group: ww_steel                      # -- so the "beam" mark is not caught by the concrete beam rule below
@@ -18,12 +24,12 @@ codes:
     group: ww_concrete
     measure: GrossVolume
     unit: CY
-    item_number: "510060"
-    description: "Structural concrete, culvert wingwall"
+    item_number: "510090"
+    description: "Structural concrete, box culvert, culvert wingwall"
   BAR-STEEL-WW:
     group: ww_steel
     measure: Weight
     unit: LB
-    item_number: "520102"
-    description: "Bar reinforcing steel (culvert wingwall)"
+    item_number: "520107"
+    description: "Bar reinforcing steel (box culvert), culvert wingwall"
     elements_carry_weight: true

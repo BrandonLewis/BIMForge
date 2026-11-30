@@ -1,6 +1,13 @@
 # Example paycodes for Concrete Barrier Type 842 (R31). Per-bid data; ships as a
 # template. Ordered first-match on element name; transition rules FIRST so HSS/
 # bolt parts never fall into the barrier/rebar groups (name-coupling guard).
+# The item numbers are 2025 Caltrans item codes (bimforge/caltrans/dictionary/
+# caltrans-items-2025.bsdd.json):
+#   CONC-BARRIER-842  839746 CONCRETE BARRIER (TYPE 842) (LF, 83-3.04)
+# The other codes are tracking quantities incidental to that LF item and
+# carry no item number. B842-HS-BOLTS is one of them: the list has no bolt
+# item, and the transition HS bolts are paid in the rail item (the barrier's
+# LF item), per common Caltrans practice; a project's bid item list governs.
 rules:
   - match: "(?i)842 transition HS bolts"
     group: b_bolts
@@ -20,7 +27,7 @@ codes:
     group: b_conc
     measure: Length
     unit: LF
-    item_number: "832005"
+    item_number: "839746"
     description: "Concrete barrier Type 842 (B11-81)"
   B842-CONC:
     group: b_conc
@@ -43,5 +50,4 @@ codes:
     group: b_bolts
     measure: Count
     unit: EA
-    item_number: "833602"
-    description: "Type 842 transition galvanized HS bolts"
+    description: "Type 842 transition galvanized HS bolts -- paid in the rail item"
