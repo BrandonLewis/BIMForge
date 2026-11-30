@@ -397,7 +397,7 @@ def _cost_sets(model):
     A file that states its quantities in the new sets
     (ifc_takeoff.new_sets_state) is read through those alone, on every
     item, so no cost item points at a quantity of Qto_BaseQuantities,
-    which the next release drops (ProjectCommand apportions a cost item's
+    which 0.1.136 no longer writes (ProjectCommand apportions a cost item's
     value through these references). An older file is read per element:
     where the occurrence has an old generic set of its own (a type's old
     set does not count: the occurrence's own quantities would go unread)
@@ -579,7 +579,7 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
                 # the one quantity priced (M.17), never every same-named
                 # quantity of the element's sets, which
                 # assign_cost_item_quantity(prop_name=) would reference:
-                # through the overlap that is the old set's too
+                # in a 0.1.135 file that is the old set's too
                 ctl.assign_control(model, related_objects=[el],
                                    relating_control=child)
                 child.CostQuantities = (q_ent,)

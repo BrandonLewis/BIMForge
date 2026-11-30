@@ -20,7 +20,8 @@ returned file alone (nothing of an earlier carry is read):
   to its objective, M.5), is copied too.
 
 A measurement check keyed to a quantity of the old generic sets
-(Qto_BaseQuantities, Qto_TakeoffBaseQuantities) is moved onto the set the
+(Qto_BaseQuantities, Qto_TakeoffBaseQuantities, written through 0.1.135)
+is moved onto the set the
 rebuilt element states that quantity in, by
 bimforge/bim/contract/qto_moves.json (M.17), and the move is reported.
 
@@ -273,7 +274,7 @@ def _move_checks(rebuilt, report: CarryReport) -> None:
     Qto_TakeoffBaseQuantities.X, a standard set's X) the later approved
     moves, Qto_BaseQuantities on a tie. A move not made is reported with
     `skipped`; its check stays where it was: on an old set, still a check
-    of what the overlap release writes; on a standard set, lapsed, since
+    of what 0.1.135 and older wrote; on a standard set, lapsed, since
     the rebuild no longer states it there. A move between sets compares
     the carried value at its destination, so a name whose meaning differs
     there (an area slab's Width, its thickness, rebuilt as a line slab,

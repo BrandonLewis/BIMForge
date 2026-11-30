@@ -338,8 +338,8 @@ def set_rank(name: str | None) -> int:
     (M.17), higher wins: a standard set (2), BIMForge_BaseQuantities or
     any other set (1), the old generic Qto_BaseQuantities and
     Qto_TakeoffBaseQuantities, and Qto_BodyGeometryValidation, a check on
-    the body rather than a takeoff (0). Through the overlap release the
-    values agree; the order says which set `source` names."""
+    the body rather than a takeoff (0). In a 0.1.135 file, which states
+    both, the values agree; the order says which set `source` names."""
     if name in LEGACY_SETS or name == BODY_SET:
         return 0
     if name != BIMFORGE_SET and (name or "").startswith("Qto_"):

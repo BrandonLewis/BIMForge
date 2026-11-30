@@ -12,7 +12,10 @@ before the Phase 1 typing work (C.4), and re-recorded for every example but
 the road corridor when the examples declared their IFC4X3 facilities (the
 facility tree drops the building and storey and renumbers the file-order
 ids of four examples; no element's id changed). The road corridor's block
-was last re-recorded for its V1.1 and path changes. A writer change may ADD
+was last re-recorded for its V1.1 and path changes. The old generic
+Qto_BaseQuantities' own roots (each set and its rel) left every block in
+0.1.136, when the build stopped writing them; the build holds their places
+in the GlobalId sweep, so no other root moved. A writer change may ADD
 roots (a type, a declaration); it may not move or drop one. An element may
 change class (a proxy that becomes a virtual element), which the contract
 says keeps its id. An example added later is recorded as it first ships.

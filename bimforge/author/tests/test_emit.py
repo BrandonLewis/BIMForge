@@ -1631,8 +1631,8 @@ def test_emit_ifc_types_occurrences_and_hangs_parts_under_their_whole(tmp_path):
     assert rep.passed, rep.failures
     # the top rail's pay length survives the aggregation
     (rail,) = [r for r in f.by_type("IfcRailing") if r.Name == "NB top rail"]
-    assert ue.get_psets(rail)["Qto_BaseQuantities"]["Length"] == pytest.approx(
-        12.0 * m.ctx.ft_to_m)
+    assert ue.get_psets(rail)["Qto_RailingBaseQuantities"]["Length"] == \
+        pytest.approx(12.0 * m.ctx.ft_to_m)
 
 
 def test_emit_ifc_typed_model_is_byte_deterministic_and_types_keyed(tmp_path):
@@ -2101,7 +2101,8 @@ def test_standard_qto_is_written_beside_the_base_set(tmp_path):
     el = next(e for e in f.by_type("IfcFooting") if e.Name == "PS-1 footing")
     qtos = ifcopenshell.util.element.get_psets(el, qtos_only=True)
     k = m.ctx.ft_to_m
-    assert {"Qto_BaseQuantities", "Qto_FootingBaseQuantities"} <= set(qtos)
+    assert "Qto_FootingBaseQuantities" in qtos
+    assert "Qto_BaseQuantities" not in qtos
     std = qtos["Qto_FootingBaseQuantities"]
     assert std["Length"] == pytest.approx(4.0 * k)
     assert std["GrossVolume"] == pytest.approx(32.0 * k ** 3)
@@ -2109,8 +2110,8 @@ def test_standard_qto_is_written_beside_the_base_set(tmp_path):
 
 def test_standard_qto_is_written_only_on_the_class_it_is_for(tmp_path):
     # a standard set is defined for its own class (bSI QTY001): an element
-    # written as another class (IFC4's proxy fallback here) carries none,
-    # though it keeps Qto_BaseQuantities
+    # written as another class (IFC4's proxy fallback here) carries none;
+    # its quantities are in BIMForge_BaseQuantities
     import dataclasses
 
     import ifcopenshell
@@ -2127,8 +2128,7 @@ def test_standard_qto_is_written_only_on_the_class_it_is_for(tmp_path):
     f = ifcopenshell.open(str(out))
     (prod,) = [e for e in f.by_type("IfcBuildingElementProxy") if e.Name == "PS-1 footing"]
     qtos = ifcopenshell.util.element.get_psets(prod, qtos_only=True)
-    assert "Qto_BaseQuantities" in qtos
-    assert "Qto_EarthworksFillBaseQuantities" not in qtos
+    assert set(qtos) == {"BIMForge_BaseQuantities"}
 
 
 def test_standard_qto_refuses_an_unknown_measure(tmp_path):
@@ -2347,9 +2347,9 @@ def test_dimensions_take_text_leave_out_an_optional_one_and_feed_a_formula(
 def test_quantities_go_to_the_standard_set_or_bimforges(tmp_path):
     """M.17: a footing's Length and GrossVolume are in
     Qto_FootingBaseQuantities; its Count, GrossArea, Perimeter, mean Width
-    and volume-equivalent Height in BIMForge_BaseQuantities; and the old
-    Qto_BaseQuantities beside them through the overlap release, holding
-    all of them. A fastener's class has no standard set."""
+    and volume-equivalent Height in BIMForge_BaseQuantities; the old
+    Qto_BaseQuantities is not written (0.1.136). A fastener's class has no
+    standard set."""
     import ifcopenshell
     import ifcopenshell.util.element as ue
 
@@ -2365,36 +2365,28 @@ def test_quantities_go_to_the_standard_set_or_bimforges(tmp_path):
     assert names("Qto_FootingBaseQuantities") == {"Length", "GrossVolume"}
     assert names("BIMForge_BaseQuantities") == {
         "Count", "GrossArea", "Perimeter", "Height", "Width"}
-    assert names("Qto_BaseQuantities") == (
-        names("Qto_FootingBaseQuantities") | names("BIMForge_BaseQuantities"))
+    assert "Qto_BaseQuantities" not in qtos
     k = m.ctx.ft_to_m
     assert qtos["Qto_FootingBaseQuantities"]["GrossVolume"] == pytest.approx(
         32.0 * k ** 3)
     assert qtos["BIMForge_BaseQuantities"]["Height"] == pytest.approx(2.0 * k)
     (bolt,) = f.by_type("IfcMechanicalFastener")
     assert set(ue.get_psets(bolt, qtos_only=True)) == {
-        "Qto_BaseQuantities", "BIMForge_BaseQuantities"}
+        "BIMForge_BaseQuantities"}
 
 
-def test_legacy_qto_false_writes_the_new_sets_alone(tmp_path):
+def test_the_new_sets_alone_are_written(tmp_path):
+    """0.1.136: the old generic set is gone; every set written is one of
+    the new two."""
     import ifcopenshell
     m = _fixture_model()
     out = tmp_path / "new.ifc"
-    emit_ifc(m, str(out), PC, legacy_qto=False)
+    emit_ifc(m, str(out), PC)
     f = ifcopenshell.open(str(out))
     assert {q.Name for q in f.by_type("IfcElementQuantity")} == {
         "Qto_FootingBaseQuantities", "BIMForge_BaseQuantities"}
-    # and they are the sets the overlap release writes beside the old one
-    both = tmp_path / "both.ifc"
-    emit_ifc(m, str(both), PC)
-
-    def new_sets(path):
-        g = ifcopenshell.open(str(path))     # held: its entities die with it
-        return {(qs.DefinesOccurrence[0].RelatedObjects[0].Name, qs.Name):
-                [(q.Name, q[3], q.Formula) for q in qs.Quantities]
-                for qs in g.by_type("IfcElementQuantity")
-                if qs.Name != "Qto_BaseQuantities"}
-    assert new_sets(out) == new_sets(both)
+    with pytest.raises(TypeError, match="legacy_qto"):
+        emit_ifc(m, str(out), PC, legacy_qto=True)
 
 
 def test_the_new_sets_are_keyed_after_the_sweep(tmp_path):
@@ -2473,11 +2465,10 @@ def _section_beam(ifc_class="IfcBeam", schema="IFC4X3_ADD2"):
     return m, el
 
 
-def test_a_formula_over_a_family_quantity_is_not_on_the_old_set(tmp_path):
+def test_a_formula_over_a_family_quantity_is_on_the_standard_set(tmp_path):
     """A section formula whose CrossSectionArea only the family gives is
     written on the standard set, where the gate reads it over both new
-    sets; the old Qto_BaseQuantities, gated against itself alone, has no
-    CrossSectionArea, so its GrossVolume is written without the formula."""
+    sets; no old Qto_BaseQuantities is written."""
     import ifcopenshell
     from bimforge.author.gate import _ifc_formula_check
     m, el = _section_beam()
@@ -2490,8 +2481,7 @@ def test_a_formula_over_a_family_quantity_is_not_on_the_old_set(tmp_path):
             for qs in f.by_type("IfcElementQuantity")}
     assert sets["Qto_BeamBaseQuantities"]["GrossVolume"].Formula == (
         "CrossSectionArea * Length")
-    assert "CrossSectionArea" not in sets["Qto_BaseQuantities"]
-    assert sets["Qto_BaseQuantities"]["GrossVolume"].Formula is None
+    assert "Qto_BaseQuantities" not in sets
     assert _ifc_formula_check(m, str(out)) == []
 
 

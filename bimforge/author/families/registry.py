@@ -20,7 +20,6 @@ The spec file:
               path: CAD/x.path.csv,               # its shared-use path by station
               path_checks: CAD/x.path-checks.csv, # the path's HDM 1003.1 rows
               ifc_allow_local: false,
-              ifc_legacy_qto: true,  # false: no Qto_BaseQuantities (M.17)
               ifc_sweeps: exact}    # overrides ifc.sweeps for this emit
     ifc: {sweeps: exact}    # exact (default) | mesh: how alignment sweeps
                             # are written (StructureModel.ifc_sweeps; viewers
@@ -266,14 +265,15 @@ def load_spec(path: Path | str) -> dict:
     if missing:
         raise ValueError(f"{path.name}: missing spec keys {missing}")
     outs = spec["outputs"]
+    if "ifc_legacy_qto" in outs:
+        raise ValueError(f"{path.name}: outputs.ifc_legacy_qto is no "
+                         f"longer an option: Qto_BaseQuantities was dropped "
+                         f"in 0.1.136 and is not written (M.17); delete the "
+                         f"key")
     unknown = set(outs) - set(OUTPUT_KEYS) - {"ifc_allow_local", "ifc_sweeps",
-                                              "ifc_instancing",
-                                              "ifc_legacy_qto"}
+                                              "ifc_instancing"}
     if unknown:
         raise ValueError(f"{path.name}: unknown outputs keys {sorted(unknown)}")
-    if not isinstance(outs.get("ifc_legacy_qto", True), bool):
-        raise ValueError(f"{path.name}: outputs.ifc_legacy_qto "
-                         f"{outs['ifc_legacy_qto']!r} must be true or false")
     from bimforge.author.emit_ifc import SWEEP_MODES
     if outs.get("ifc_sweeps", "exact") not in SWEEP_MODES:
         raise ValueError(f"{path.name}: outputs.ifc_sweeps "
@@ -587,7 +587,6 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
                            allow_local=bool(outs.get("ifc_allow_local")),
                            stylepack=spec_stylepack(spec, style_pack),
                            sweeps=outs.get("ifc_sweeps"),   # None: the model's
-                           legacy_qto=outs.get("ifc_legacy_qto", True),
                            source=spec_source(spec_path, builder, style_pack),
                            source_name=Path(spec_path).name),
                   file=sys.stderr)

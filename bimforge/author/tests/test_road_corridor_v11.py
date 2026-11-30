@@ -3,7 +3,8 @@
 fixtures/road-corridor-v11/ holds the shipped example as V1.1 shipped it,
 its spec and paycodes copied before part C changed the example, and what it
 built then: every element's and root's GlobalId, every element's
-Qto_BaseQuantities GrossVolume, and the mass-haul, walls, structures and
+GrossVolume (then in Qto_BaseQuantities), and the
+mass-haul, walls, structures and
 guardrail tables. Every part C key is optional: without `path` the corridor
 builds the same elements, GlobalIds, quantities and tables. The only change
 is three new columns, `location` in the walls table and `carries` and
@@ -13,6 +14,10 @@ The earthwork volumes and the mass haul were re-recorded when the earthwork
 columns began following the leaning section rays (corridor.earthwork) in
 place of standing vertically over plan triangles: each band's volume rose
 0.024 to 0.156 %, 0.09 % in all. Nothing else moved.
+
+The old Qto_BaseQuantities' own roots (each set and its rel) left the
+recorded roots in 0.1.136, when the build stopped writing them (M.17); the
+build holds their places in the GlobalId sweep, so no other root moved.
 """
 from __future__ import annotations
 
@@ -82,9 +87,10 @@ def test_every_v11_volume_is_unchanged(built):
     f, _out = built
     now = {}
     for el in f.by_type("IfcElement"):
-        base = E.get_psets(el, qtos_only=True).get("Qto_BaseQuantities", {})
-        if "GrossVolume" in base:
-            now[el.Name] = base["GrossVolume"]
+        # stated once, in the standard set or BIMForge's (M.17)
+        for name, qset in E.get_psets(el, qtos_only=True).items():
+            if name != "Qto_BodyGeometryValidation" and "GrossVolume" in qset:
+                now[el.Name] = qset["GrossVolume"]
     was = _recorded("volumes.json")
     assert set(now) == set(was)
     for name, v in was.items():

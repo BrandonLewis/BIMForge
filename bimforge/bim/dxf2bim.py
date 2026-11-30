@@ -195,23 +195,6 @@ _QTY_ENTITY = {
 }
 
 
-def _add_quantities(model, element, set_name: str, measures: dict[str, float]):
-    """Create an IfcElementQuantity with explicitly-typed quantities."""
-    qto = run("pset.add_qto", model, product=element, name=set_name)
-    quantities = []
-    for qname, value in measures.items():
-        ent, attr = _QTY_ENTITY.get(qname, ("IfcQuantityLength", "LengthValue"))
-        q = model.create_entity(ent, Name=qname)
-        # IfcCountMeasure is an INTEGER in IFC4X3 (a NUMBER in IFC4), and
-        # ifcopenshell refuses a float for it.
-        if attr == "CountValue" and model.schema_identifier.startswith("IFC4X3"):
-            setattr(q, attr, int(round(value)))
-        else:
-            setattr(q, attr, float(value))
-        quantities.append(q)
-    qto.Quantities = tuple(quantities)
-
-
 #: a layer's measures whose meaning is the standard one for the class
 #: (M.17), given to the standard set as a family gives Element.standard_qto:
 #: a slab drawn as an area is extruded by its thickness, so its Width is the
@@ -219,30 +202,25 @@ def _add_quantities(model, element, set_name: str, measures: dict[str, float]):
 #: so its Width and Height are the standard thickness and height
 _STANDARD_MEASURES = {("IfcSlab", "area"): ("Width",),
                       ("IfcWall", "linear"): ("Width", "Height")}
-#: the classes whose set always had the standard set's name
-_STANDARD_NAMED = ("IfcSlab", "IfcWall")
 
 
 def _write_quantities(model, element, feature: Feature) -> None:
     """The element's quantity sets (M.17): its class's standard set and
     BIMForge_BaseQuantities, by the table emit_ifc uses
-    (bimforge.author.standard_qto), and, for an element whose set was the
-    generic Qto_TakeoffBaseQuantities, that set as before, through the
-    overlap release. A slab's and a wall's set always had the standard
-    set's name; it now holds the standard names only. The measures are
-    already in the file's units (metres), so place's ft_to_m stays 1."""
-    from bimforge.author.standard_qto import (LEGACY_TAKEOFF_SET, place,
-                                              standard_set, write_set)
+    (bimforge.author.standard_qto). The generic Qto_TakeoffBaseQuantities,
+    written beside them through 0.1.135, is not written (0.1.136). A
+    slab's and a wall's set always had the standard set's name; it holds
+    the standard names only. The measures are already in the file's units
+    (metres), so place's ft_to_m stays 1."""
+    from bimforge.author.standard_qto import place, standard_set, write_set
     # looked up by the class written: an IFC4 IfcWallStandardCase layer is
     # no IfcWall here, so its Width and Height go to BIMForge_BaseQuantities
     cls = element.is_a()
-    if cls not in _STANDARD_NAMED:
-        _add_quantities(model, element, LEGACY_TAKEOFF_SET, feature.measures)
     std = standard_set(model.schema, cls)
     declared = _STANDARD_MEASURES.get((cls, feature.kind), ()) if std else ()
     known = {n: ("length", float(v)) for n, v in feature.measures.items()
              if n in declared}
-    # a count is whole, as _add_quantities writes it on IFC4X3 (write_set
+    # a count is whole (IfcCountMeasure is an INTEGER on IFC4X3; write_set
     # refuses one that is not)
     computed = [(_QTY_ENTITY.get(n, ("IfcQuantityLength",))[0], n,
                  float(round(v)) if n == "Count" else float(v))
@@ -434,8 +412,7 @@ def build_ifc(features: list[Feature], config: dict, out_path: str,
             run("geometry.edit_object_placement", model, product=element)
 
         # quantities (M.17): the class's standard set and
-        # BIMForge_BaseQuantities, and the old generic set through the
-        # overlap release
+        # BIMForge_BaseQuantities
         _write_quantities(model, element, f)
 
         # classification / cost code

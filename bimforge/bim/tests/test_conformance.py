@@ -235,10 +235,11 @@ def _standard_set_findings(f) -> list[str]:
     """QTY001 as bimforge holds itself to it (M.17), on every quantity set
     in the file, whatever carries it: a Qto_ set is on an element
     occurrence (never on a type object, QTO_OCCURRENCEDRIVEN on IFC4, nor on
-    a non-element); one but the old generic two is the standard set the
-    templates apply to the element's class, holding only its template's
-    names in its template's entities, MethodOfMeasurement BaseQuantities;
-    and no name is in both of an element's new sets."""
+    a non-element); it is the standard set the templates apply to the
+    element's class, holding only its template's names in its template's
+    entities, MethodOfMeasurement BaseQuantities (so the old generic two,
+    not written from 0.1.136, are findings); and no name is in both of an
+    element's new sets."""
     from bimforge.author.standard_qto import (BIMFORGE_SET, LEGACY_SETS,
                                               standard_set,
                                               template_quantities)
@@ -251,6 +252,8 @@ def _standard_set_findings(f) -> list[str]:
             found.append(f"{o.Name} ({o.is_a()}) {d.Name}: a Qto_ set on "
                          f"{'a type object' if o in types else 'a non-element'}")
         if d.Name in LEGACY_SETS:
+            found.append(f"{d.Name} #{d.id()}: the old generic set "
+                         f"(not written from 0.1.136)")
             continue
         if d.MethodOfMeasurement != "BaseQuantities":
             found.append(f"{d.Name} #{d.id()}: MethodOfMeasurement "
@@ -306,9 +309,18 @@ def _moves_findings(f, legacy: str) -> list[str]:
     return found
 
 
+def _with_old_set(path):
+    """The IFC at `path` with its old Qto_BaseQuantities put back, as
+    0.1.135 and older wrote it (by qto_moves.json)."""
+    from bimforge.bim.tests.test_standard_qto_readers import with_old_set
+    return with_old_set(path)
+
+
 def _without_sets(path, drop):
-    """The IFC at `path` with the quantity sets `drop(name)` picks removed."""
-    f = ifcopenshell.open(str(path))
+    """The IFC at `path` (or the file `path`) with the quantity sets
+    `drop(name)` picks removed."""
+    f = path if isinstance(path, ifcopenshell.file) else \
+        ifcopenshell.open(str(path))
     for rel in list(f.by_type("IfcRelDefinesByProperties")):
         d = rel.RelatingPropertyDefinition
         if d.is_a("IfcElementQuantity") and drop(d.Name):
@@ -363,7 +375,9 @@ def test_a_qto_set_on_a_type_is_a_finding(schema, set_name):
                          Name="WT", PredefinedType="NOTDEFINED")
     write_set(f, wt, set_name, [("IfcQuantityLength", "Length", 3.0, None)])
     found = _standard_set_findings(f)
-    assert len(found) == 1 and "WT (IfcWallType)" in found[0], found
+    assert "WT (IfcWallType)" in found[0], found
+    # the old generic set is a finding of its own (not written from 0.1.136)
+    assert len(found) == (2 if set_name == "Qto_BaseQuantities" else 1), found
 
 
 @pytest.mark.parametrize("schema", SCHEMAS)
@@ -405,11 +419,10 @@ def test_an_old_set_on_a_non_element_has_no_move(schema):
 def test_every_quantity_is_in_its_standard_set_or_bimforges(built, name,
                                                             schema):
     """M.17, on every output: each standard set is the class's, holds only
-    its template's names, no name is in both new sets, and every quantity
-    of the old set is where qto_moves.json says, with its value."""
+    its template's names, no name is in both new sets, and the old generic
+    set is not written (0.1.136)."""
     f = ifcopenshell.open(str(_built_or_skip(built, name, schema)))
     assert _standard_set_findings(f) == []
-    assert _moves_findings(f, "Qto_BaseQuantities") == []
 
 
 def _built_with_map(built, name, schema):
@@ -426,43 +439,19 @@ def _built_with_map(built, name, schema):
 @pytest.mark.parametrize("schema", SCHEMAS)
 @pytest.mark.parametrize("name", EXAMPLES + VARIANTS)
 def test_the_takeoff_is_one_from_either_set_family(built, name, schema):
-    """M.17: all three sets (this release's file), the new sets alone (the
-    next release's) and the old sets alone (a file from before) give one
-    takeoff, row by row and element by element."""
+    """M.17: the new sets alone (this release's file), all three (a
+    0.1.135 file) and the old set alone (a file from before) give one
+    takeoff, row by row and element by element: the readers still read
+    an older file's old set, last."""
     from bimforge.author.standard_qto import LEGACY_SETS
     path, tmap = _built_with_map(built, name, schema)
-    every = _pay(ifcopenshell.open(str(path)), tmap)
-    assert _pay(_without_sets(path, lambda n: n in LEGACY_SETS), tmap) == every
     f = ifcopenshell.open(str(path))
-    if any(q.Name in LEGACY_SETS for q in f.by_type("IfcElementQuantity")):
-        assert _pay(_without_sets(path, lambda n: n not in LEGACY_SETS),
-                    tmap) == every
-
-
-@pytest.mark.parametrize("schema", SCHEMAS)
-def test_the_standard_sets_alone_variant_writes_no_old_set(built, schema):
-    from bimforge.author.standard_qto import LEGACY_SETS
-    f = ifcopenshell.open(str(_built_or_skip(built, "standard-qto-only",
-                                             schema)))
-    names = {q.Name for q in f.by_type("IfcElementQuantity")}
-    assert not names & set(LEGACY_SETS)
-    assert {"Qto_WallBaseQuantities", "Qto_FootingBaseQuantities",
-            "BIMForge_BaseQuantities"} <= names
-
-
-@pytest.mark.parametrize("schema", SCHEMAS)
-def test_the_standard_sets_alone_variant_pays_as_its_example(built, schema):
-    """The variant is the B3 example's wall without the old sets: its
-    takeoff is the example's, row by row and value by value (its guid_ns
-    differs, so its GlobalIds do)."""
-    def rows(name):
-        path, tmap = _built_with_map(built, name, schema)
-        return [(code, item, unit, qty, sorted(v for _gid, v in els))
-                for code, item, unit, qty, els in
-                _pay(ifcopenshell.open(str(path)), tmap)]
-    variant = rows("standard-qto-only")
-    assert variant and all(r[4] for r in variant)
-    assert variant == rows("caltrans-b3-retaining-wall")
+    assert not {q.Name for q in f.by_type("IfcElementQuantity")} \
+        & set(LEGACY_SETS)
+    every = _pay(f, tmap)
+    assert _pay(_with_old_set(path), tmap) == every
+    assert _pay(_without_sets(_with_old_set(path),
+                              lambda n: n not in LEGACY_SETS), tmap) == every
 
 
 @pytest.mark.parametrize("schema", SCHEMAS)
@@ -572,9 +561,10 @@ def test_dxf2bim_sample_is_conformant(tmp_path, schema):
     f = ifcopenshell.open(str(out))
     assert f.schema == _schema_of(schema)
     _clean(f, _label("dxf2bim-sample", schema))
-    # M.17: the standard sets, and the old generic set's moves
+    # M.17: the standard sets alone; the old generic set is not written
     assert _standard_set_findings(f) == []
-    assert _moves_findings(f, "Qto_TakeoffBaseQuantities") == []
+    assert "Qto_TakeoffBaseQuantities" not in {
+        q.Name for q in f.by_type("IfcElementQuantity")}
 
 
 @pytest.mark.parametrize("schema", SCHEMAS)

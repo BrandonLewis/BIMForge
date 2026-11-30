@@ -167,6 +167,15 @@ def test_every_typed_element_references_its_class(dictionary, built):
     assert checked
 
 
+def _stated(el, name):
+    """`name` from el's new sets (M.17): each quantity is stated once,
+    in its class's standard set or BIMForge_BaseQuantities."""
+    import ifcopenshell.util.element as ue
+    (value,) = [q[name] for s, q in ue.get_psets(el, qtos_only=True).items()
+                if s != "Qto_BodyGeometryValidation" and name in q]
+    return value
+
+
 def test_constant_stems_are_layered_and_the_rest_plain(built):
     """X.6: a B3 stem of constant thickness (Types 1A, 6A, 6B) is an IfcWall
     with a material layer set usage, its type the one-layer set, the layer
@@ -187,12 +196,12 @@ def test_constant_stems_are_layered_and_the_rest_plain(built):
             assert ue.get_material(ue.get_type(el)) == mat.ForLayerSet
             (layer,) = mat.ForLayerSet.MaterialLayers
             assert layer.Material.Name == "Concrete"
-            width = ue.get_pset(el, "Qto_BaseQuantities")["Width"]
+            width = _stated(el, "Width")
             assert abs(layer.LayerThickness - width) < 1e-9
             reps = {r.RepresentationIdentifier: r
                     for r in el.Representation.Representations}
             assert reps["Axis"].RepresentationType == "Curve2D"
-            length = ue.get_pset(el, "Qto_BaseQuantities")["Length"]
+            length = _stated(el, "Length")
             (p0, p1) = reps["Axis"].Items[0].Points
             assert p0.Coordinates == (0.0, 0.0)
             assert abs(p1.Coordinates[0] - length) < 1e-6 * max(1.0, length / k)
@@ -285,7 +294,6 @@ def test_b3_volumes_are_boxes_over_their_own_quantities(built):
         # the formula's names span the new sets (M.17)
         q = {x.Name: x for r in el.IsDefinedBy
              if r.RelatingPropertyDefinition.is_a("IfcElementQuantity")
-             and r.RelatingPropertyDefinition.Name != "Qto_BaseQuantities"
              for x in r.RelatingPropertyDefinition.Quantities}
         vol = q["GrossVolume"]
         assert vol.Formula == "Length * Width * Height", el.Name

@@ -440,7 +440,7 @@ def test_on_ifc4x3_every_cut_voids_the_plane_s_terrain(x3, model):
     # the void is the viewer's to draw: the declared volumes are the model's
     k = 0.3048006096012192
     for c in cuts:
-        gross = E.get_psets(c, qtos_only=True)["Qto_BaseQuantities"]["GrossVolume"]
+        gross = E.get_psets(c, qtos_only=True)["BIMForge_BaseQuantities"]["GrossVolume"]
         assert gross == pytest.approx(model.element(c.Name).quantities["volume_cf"] * k ** 3)
 
 
@@ -472,7 +472,7 @@ def test_the_earthwork_carries_its_standard_set_and_the_haul(x3):
         if not (el.Name or "").startswith(("Cut ", "Fill ")):
             continue
         qtos = E.get_psets(el, qtos_only=True)
-        assert "Qto_BaseQuantities" in qtos
+        assert "Qto_BaseQuantities" not in qtos
         if el.Name.startswith("Cut "):
             # it voids the plane's TERRAIN, so it is the cut its set is for
             assert el.is_a("IfcEarthworksCut")
@@ -499,7 +499,7 @@ def test_the_ifc4_file_passes_the_schema_and_its_bodies_are_solid(tmp_path, mode
     import ifcopenshell.util.element as E
     for prod in f.by_type("IfcBuildingElementProxy"):
         assert set(E.get_psets(prod, qtos_only=True)) <= {
-            "Qto_BaseQuantities", "BIMForge_BaseQuantities"}, prod.Name
+            "BIMForge_BaseQuantities"}, prod.Name
     with quiet_stdout():
         assert _only_point_contacts(
             _ifc_solid_body_check(model, str(out / "rc.ifc"))) == []

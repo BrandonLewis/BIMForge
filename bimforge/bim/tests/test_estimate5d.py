@@ -1258,9 +1258,9 @@ _EXAMPLES = Path(__file__).resolve().parents[2] / "author" / "examples"
 
 @pytest.fixture(scope="module")
 def built_estimates(tmp_path_factory):
-    """{(spec, schema, legacy_qto): (estimated file, report)} for two
-    shipped specs built through the registry, with and without the old
-    sets (M.17)."""
+    """{(spec, schema, old set): (estimated file, report)} for two
+    shipped specs built through the registry, as this release writes them
+    and with the old Qto_BaseQuantities put back, a 0.1.135 file (M.17)."""
     import copy
 
     from bimforge.author import paycodes as pc_mod
@@ -1268,6 +1268,7 @@ def built_estimates(tmp_path_factory):
     from bimforge.author.families import registry as reg
     from bimforge.author.project import ProjectContext
     from bimforge.bim.ifc_takeoff import normalize_map
+    from bimforge.bim.tests.test_standard_qto_readers import with_old_set
 
     out = tmp_path_factory.mktemp("overlap")
     built = {}
@@ -1287,13 +1288,14 @@ def built_estimates(tmp_path_factory):
                 reg.place_from_spec(model, spec, al)
                 pc_mod.apply(model, pc)
                 path = out / f"{name}-{schema}-{legacy}.ifc"
-                emit_ifc(model, str(path), pc, legacy_qto=legacy,
+                emit_ifc(model, str(path), pc,
                          sweeps=spec["outputs"].get("ifc_sweeps"))
                 tmap = pc.takeoff_map(model.codes_used())
                 costs = {code: {"cost": 1000.0, "labor_hours": None,
                                 "unit_price": 3.0}
                          for code in normalize_map(tmap)[0]}
-                f = ifcopenshell.open(str(path))
+                f = (with_old_set(path) if legacy
+                     else ifcopenshell.open(str(path)))
                 built[(name, schema, legacy)] = (
                     f, estimate5d.embed_estimate(f, tmap, costs))
     return built

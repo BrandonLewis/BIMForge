@@ -492,13 +492,11 @@ def test_an_old_set_only_file_passes(tmp_path):
     path = _dxf2bim(tmp_path, "IFC4X3_ADD2", [
         ("IfcBuildingElementProxy", "area", AREA, "PRX")], "new.ifc")
     f = ifcopenshell.open(str(path))
-    for rel in list(f.by_type("IfcRelDefinesByProperties")):
-        qto = rel.RelatingPropertyDefinition
-        if qto.is_a("IfcElementQuantity") and qto.Name != "Qto_TakeoffBaseQuantities":
-            for q in qto.Quantities:
-                f.remove(q)
-            f.remove(rel)
-            f.remove(qto)
+    # a proxy's quantities are all BIMForge's: under the old set's name,
+    # the file is one dxf2bim wrote before 0.1.135
+    (qto,) = f.by_type("IfcElementQuantity")
+    assert qto.Name == "BIMForge_BaseQuantities"
+    qto.Name = "Qto_TakeoffBaseQuantities"
     (proxy,) = f.by_type("IfcBuildingElementProxy")
     assert [q.Name for q in proxy.IsDefinedBy[0].RelatingPropertyDefinition
             .Quantities] == list(AREA)

@@ -1,7 +1,7 @@
 """dxf2bim writes the standard sets (M.17): a column its
 Qto_ColumnBaseQuantities, a slab its thickness as the standard Width, a
-proxy BIMForge_BaseQuantities alone, and every element whose set was the
-generic Qto_TakeoffBaseQuantities keeps it through the overlap release."""
+proxy BIMForge_BaseQuantities alone; the generic
+Qto_TakeoffBaseQuantities, written through 0.1.135, is not written."""
 import pytest
 
 ifcopenshell = pytest.importorskip("ifcopenshell")
@@ -48,9 +48,7 @@ def test_dxf2bim_writes_the_standard_sets(tmp_path, schema):
     model = _build(tmp_path, schema)
     got = _sets(model)
     col = got["COL-1"]
-    assert set(col) == {"Qto_TakeoffBaseQuantities", "Qto_ColumnBaseQuantities",
-                        "BIMForge_BaseQuantities"}
-    assert col["Qto_TakeoffBaseQuantities"] == COLUMN
+    assert set(col) == {"Qto_ColumnBaseQuantities", "BIMForge_BaseQuantities"}
     assert col["Qto_ColumnBaseQuantities"] == {"GrossVolume": 6.0}
     assert col["BIMForge_BaseQuantities"] == {
         "GrossArea": 2.0, "Perimeter": 6.0, "Width": 3.0}
@@ -58,13 +56,14 @@ def test_dxf2bim_writes_the_standard_sets(tmp_path, schema):
     # its extrusion depth the standard Width
     assert got["SLAB-1"] == {"Qto_SlabBaseQuantities": SLAB}
     proxy = got["PROXY-1"]
-    assert set(proxy) == {"Qto_TakeoffBaseQuantities", "BIMForge_BaseQuantities"}
-    assert proxy["BIMForge_BaseQuantities"] == SLAB
+    assert proxy == {"BIMForge_BaseQuantities": SLAB}
     # a wall drawn as a line is a constant-section prism: its Width and
     # Height are the standard thickness and height
     assert got["WALL-1"] == {"Qto_WallBaseQuantities": WALL}
-    # every old set's quantity is stated again: the readers price the new sets
+    # the readers price the new sets
     assert ifc_takeoff.states_new_sets(model)
+    assert "Qto_TakeoffBaseQuantities" not in {
+        q.Name for q in model.by_type("IfcElementQuantity")}
 
 
 @pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
@@ -97,8 +96,7 @@ def test_what_the_table_leaves_moves_to_bimforge(tmp_path, schema):
 
 @pytest.mark.parametrize("schema", ["IFC4X3_ADD2", "IFC4"])
 def test_a_count_is_written_whole(tmp_path, schema):
-    """A hand-built Feature's count of 2.4 builds as before: the old set's
-    as _add_quantities writes it, the new sets' rounded."""
+    """A hand-built Feature's count of 2.4 is written whole."""
     out = tmp_path / "m.ifc"
     build_ifc([_feature("IfcBuildingElementProxy", "count", {"Count": 2.4},
                         "PROXY-C"),
@@ -107,9 +105,7 @@ def test_a_count_is_written_whole(tmp_path, schema):
                            "guid_ns": "3b7a5c2e-0000-4000-8000-0000000d2b17"}},
               str(out))
     got = _sets(ifcopenshell.open(str(out)))
-    assert got["PROXY-C"]["BIMForge_BaseQuantities"] == {"Count": 2}
-    assert got["PROXY-C"]["Qto_TakeoffBaseQuantities"] == {
-        "Count": 2.4 if schema == "IFC4" else 2}
+    assert got["PROXY-C"] == {"BIMForge_BaseQuantities": {"Count": 2}}
     assert got["SLAB-C"] == {"BIMForge_BaseQuantities": {"Count": 2}}
 
 
@@ -153,9 +149,9 @@ def test_the_standard_measures_are_in_the_files_units(tmp_path):
 def test_a_wall_standard_case_layers_old_quantities_all_move(tmp_path,
                                                              schema):
     """A layer mapped to IfcWallStandardCase (IFC4's, deprecated but
-    declared on IFC4X3) keeps Qto_TakeoffBaseQuantities through the
-    overlap; qto_moves.json says where each of its quantities is now, and
-    the element states it there with its value."""
+    declared on IFC4X3) wrote Qto_TakeoffBaseQuantities through 0.1.135,
+    its layer's measures; qto_moves.json says where each of them is now,
+    and the element states it there with its value."""
     from bimforge.author.standard_qto import moved
     out = tmp_path / "m.ifc"
     build_ifc([_feature("IfcWallStandardCase", "linear", WALL, "WSC-L"),
@@ -165,9 +161,8 @@ def test_a_wall_standard_case_layers_old_quantities_all_move(tmp_path,
               str(out))
     model = ifcopenshell.open(str(out))
     got = _sets(model)
-    for name in ("WSC-L", "WSC-A"):
-        old = got[name]["Qto_TakeoffBaseQuantities"]
-        assert old
+    for name, old in (("WSC-L", WALL), ("WSC-A", SLAB)):
+        assert "Qto_TakeoffBaseQuantities" not in got[name]
         for q, value in old.items():
             dest = moved(schema, "IfcWallStandardCase",
                          f"Qto_TakeoffBaseQuantities.{q}")
