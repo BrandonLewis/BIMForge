@@ -34,6 +34,16 @@ properties; a reader of the old name must read the new one.
 
 ### Fixed
 
+- **The examples' Caltrans item numbers match the 2025 item list**
+  (`bimforge/caltrans/dictionary/caltrans-items-2025.bsdd.json`), and each
+  paycodes header names its items. Headwalls (D89, D90) 510092 (were
+  510060), their bars in the concrete; box culvert 510090 / 520107 (were
+  510060 / 520102), and the culvert wingwall paid in them; bridge
+  substructure 510053 (was 510060), footings 510051; 732SW barrier 839719
+  (was 832001), 842 barrier 839746 (was 832005), tubular handrailing 833088
+  (was 833601), the transition HS bolts uncoded (were 833602); the road
+  corridor's HMA 390132 by the TON (was CY) from a placeholder Gmb 2.35
+  density, its path HMA 390132, path base 260203 and path rail 833094.
 - A wall table's `batter: 0.0` (or any numeric zero) reads as no batter; a
   bare non-zero number is refused as not `run:rise` (e.g. `0.5:12`).
 - Box culvert tables with quoted cover keys (`"10":`, `"20.5":`) find their row;
