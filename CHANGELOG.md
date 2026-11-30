@@ -4,6 +4,32 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For every IFC reader (ProjectCommand and BidSheet.ai among them):
+`Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` are no longer written
+(M.17).** 0.1.135 wrote them beside the new sets for one release, as it
+announced. `build` and `dxf2bim` now write each element's quantities in the
+standard set of its class (`Qto_WallBaseQuantities`,
+`Qto_FootingBaseQuantities`, ...) and in `BIMForge_BaseQuantities`, each
+quantity once. Read the standard set, then `BIMForge_BaseQuantities`.
+`bimforge/bim/contract/qto_moves.json` maps each old `set.name` to the new
+one, per schema and class: the table at the end of this section sums it up
+and [docs/qto-moves.md](docs/qto-moves.md) prints all of it. BIMForge's own
+readers (`est-bim takeoff`, `ifc2gis`, `model-elements`, `est-bim check`,
+`estimate5d`, `carry_forward`) still read the old set of a 0.1.135 or older
+file, last. The measure names change as 0.1.135 said they would: a wall's
+per-element measure in the takeoff JSON is now `GrossFootPrintArea` (IFC4:
+`GrossFootprintArea`) and a rebar's `Weight`, where a 0.1.135 file gave
+`GrossArea` and `GrossWeight`, and `ifc2gis` drops its `GrossArea` and
+`GrossWeight` attributes on them and keeps `GrossFootPrintArea` and
+`Weight`. Totals are unchanged: every example's takeoff is the 0.1.135
+one, quantity by quantity and element by element. The old sets' own
+GlobalIds (each set and its relationship) go, and no other GlobalId moves.
+`model-elements` already named the new sets as `source` on a 0.1.135 file,
+so a BidSheet.ai import reports nothing changed. A build-to-build compare
+against a 0.1.135 file reports the old sets removed.
+`outputs.ifc_legacy_qto` is gone: a spec that still sets it, to true or
+false, is refused; delete the key.
+
 **For readers of the terrain set:** the terrain's provenance
 set is renamed `Pset_BimforgeTerrain` -> `BIMForge_Terrain`, same
 properties; a reader of the old name must read the new one.
@@ -17,6 +43,12 @@ properties; a reader of the old name must read the new one.
   length 349.07 ft, but R 1000 x delta 20 deg is 349.06585 ft: ...` for
   each such curve over 0.01 mm (ALS016's tolerance), and builds on.
   `Alignment.curve_length_notes`.
+- **`docs/qto-moves.md`: the moves file as a table, for readers.** Per
+  class, each quantity of the old sets with the set and name it is stated
+  under on IFC4X3 and on IFC4, printed from
+  `bimforge/bim/contract/qto_moves.json`.
+  `python -m bimforge.author.standard_qto` writes both, and `--check` (and
+  a test) fails when either is stale.
 
 ### Changed
 
@@ -32,6 +64,24 @@ properties; a reader of the old name must read the new one.
   road's EC and end move 0.004 ft back, to 19+49.06585 and 25+49.06585,
   its profiles with them. ALS016 and PSE001 leave `scripts/bsi_baseline.yaml`.
 
+### Removed
+
+- **The old generic quantity sets (M.17, C.14, QTY001).** The build no
+  longer writes `Qto_BaseQuantities`, and `dxf2bim` no longer writes
+  `Qto_TakeoffBaseQuantities`; buildingSMART's QTY001 leaves
+  `scripts/bsi_baseline.yaml`, which now holds no finding of ours (GRF005
+  is disputed, C.15). The build numbers its other roots as if the old set
+  were still written, so no recorded GlobalId moves
+  (`test_example_globalids`). The conformance spec `standard-qto-only`
+  goes: every build is that shape now, and the suite holds every output to
+  having no old set and pays each one the same with the old set put back
+  (a 0.1.135 file) and with it alone (an older one).
+- **`outputs.ifc_legacy_qto`, and `legacy_qto=` on `emit_ifc` and
+  `emit_combined_ifc`.** A spec that sets the key, to true or false, is
+  refused: `outputs.ifc_legacy_qto is no longer an option:
+  Qto_BaseQuantities was dropped in 0.1.136 and is not written (M.17);
+  delete the key`.
+
 ### Fixed
 
 - A wall table's `batter: 0.0` (or any numeric zero) reads as no batter; a
@@ -44,6 +94,46 @@ properties; a reader of the old name must read the new one.
 - A spec (any section, and its `tables_file`) that holds a bare `on:`/`off:`/`yes:`/`no:` key (read as
   true/false by YAML 1.1) is refused with the path to quote; a barrier run
   with no length names its three forms (`straight_length_ft`, `path`, `on`).
+
+### Known limitations
+
+- **`takeoff check` follows the wall alias one way** (as in 0.1.135). A
+  takeoff recorded off a file of this release (a wall's measure
+  `GrossFootPrintArea`), checked against a 0.1.134 or older file, which
+  states the old set alone, reports the wall missing.
+
+#### Where the old quantities are now (M.17)
+
+The summary; [docs/qto-moves.md](docs/qto-moves.md) has every name, per
+schema and class, from `bimforge/bim/contract/qto_moves.json`.
+
+| Class | To its standard set (IFC4X3) | IFC4 |
+|---|---|---|
+| IfcBeam | `Qto_BeamBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight, Length | the same |
+| IfcBearing | none | not in IFC4: written as IfcBuildingElementProxy |
+| IfcBuildingElementProxy | none | the same |
+| IfcColumn | `Qto_ColumnBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight | the same |
+| IfcCourse | `Qto_CourseBaseQuantities`: Length | not in IFC4: written as IfcBuildingElementProxy |
+| IfcCovering | `Qto_CoveringBaseQuantities`: GrossArea | the same |
+| IfcDiscreteAccessory | none | the same |
+| IfcEarthworksCut | `Qto_EarthworksCutBaseQuantities`: Length | not in IFC4: written as IfcBuildingElementProxy |
+| IfcEarthworksElement | none | not in IFC4: written as IfcBuildingElementProxy |
+| IfcEarthworksFill | `Qto_EarthworksFillBaseQuantities`: Length | not in IFC4: written as IfcBuildingElementProxy |
+| IfcElementAssembly | none | the same |
+| IfcFooting | `Qto_FootingBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight, Length | the same |
+| IfcGeographicElement | none | the same |
+| IfcMechanicalFastener | none | the same |
+| IfcMember | `Qto_MemberBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight | the same |
+| IfcPile | `Qto_PileBaseQuantities`: CrossSectionArea, GrossVolume, GrossWeight, Length | the same |
+| IfcPipeSegment | `Qto_PipeSegmentBaseQuantities`: GrossWeight, Length | the same |
+| IfcPlate | `Qto_PlateBaseQuantities`: GrossVolume, GrossWeight | the same |
+| IfcRailing | `Qto_RailingBaseQuantities`: Length | the same |
+| IfcReinforcingBar | `Qto_ReinforcingElementBaseQuantities`: Count, GrossWeight as Weight, Length | the same |
+| IfcSlab | `Qto_SlabBaseQuantities`: GrossArea, GrossVolume, GrossWeight, Perimeter | the same |
+| IfcWall | `Qto_WallBaseQuantities`: GrossArea as GrossFootPrintArea, GrossVolume, GrossWeight, Length | `Qto_WallBaseQuantities`: GrossArea as GrossFootprintArea, GrossVolume, GrossWeight, Length |
+| IfcWallStandardCase | `Qto_WallBaseQuantities`: GrossArea as GrossFootPrintArea, GrossVolume, GrossWeight, Length | `Qto_WallBaseQuantities`: GrossArea as GrossFootprintArea, GrossVolume, GrossWeight, Length |
+
+Every other quantity of `Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` goes to `BIMForge_BaseQuantities` under its own name.
 
 ## 0.1.135 — 2026-11-29
 
