@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.136 — 2026-11-30
 
 **For every IFC reader (ProjectCommand and BidSheet.ai among them):
 `Qto_BaseQuantities` and `Qto_TakeoffBaseQuantities` are no longer written
