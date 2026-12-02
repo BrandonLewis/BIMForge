@@ -8,26 +8,42 @@ def _tables():
 
 
 def test_a_type_1_section_names_its_row():
-    ws = WallSection(1, 8.0, _tables())
+    ws = WallSection(1, 8.0, _tables(), 1)
     row = ("type_1_case_1", "table", 8)
     assert ws.sources["W"] == [row + ("W_ft",)]
     assert ws.sources["T"] == [row + ("T_ft",)]
     assert ws.sources["batter"] == [row + ("batter",)]
 
 
-def test_a_type_5_toe_is_read_from_the_batter():
-    ws = WallSection(5, 8.0, _tables())
+def test_a_type_5_heel_is_read_from_the_width():
+    """B3-4A: no toe, so the heel is W itself and nothing reads the toe."""
+    ws = WallSection(5, 8.0, _tables(), 1)
     tab = _tables()["type_5_case_1"]["table"]
     key = next(k for k in sorted(tab, key=float) if 8.0 <= float(k) + 0.5)
     row = ("type_5_case_1", "table", key)
     assert ws.sources["T"] == [("type_5_case_1", "stem_top_thickness_ft")]
-    assert ws.sources["C"] == [row + ("batter",)]
-    assert ws.sources["B"] == [row + ("W_ft",), row + ("batter",)]
+    assert "C" not in ws.sources and ws.C == 0.0
+    assert ws.sources["B"] == [row + ("W_ft",)]
+
+
+def test_a_type_6a_toe_is_read_from_the_width_stem_and_heel():
+    ws = WallSection("6a", 6.0, _tables(), 1)
+    g, row = "type_6a_case_1", ("type_6a_case_1", "table", 6.0)
+    assert ws.sources["B"] == [(g, "stem_thickness_ft"), (g, "heel_ft")]
+    assert ws.sources["C"] == [row + ("W_ft",), (g, "stem_thickness_ft"),
+                               (g, "heel_ft")]
+
+
+def test_a_slope_case_reads_its_own_group():
+    ws = WallSection(5, 8.0, _tables(), 2, 6.0)
+    row = ("type_5_case_2", "table", 8)
+    assert ws.sources["F"] == [row + ("F_ft",)]
+    assert ws.rows == {("type_5_case_2", "table"): (8.0, 8)}
 
 
 def test_the_stem_and_footing_read_their_own_fields():
     from bimforge.author.families.standard_plan import _table_reads
-    ws = WallSection(1, 8.0, _tables())
+    ws = WallSection(1, 8.0, _tables(), 1)
     row = ("type_1_case_1", "table", 8)
     stem = _table_reads("retaining-wall-b3-type-1", ws, ("T", "batter"))
     foot = _table_reads("retaining-wall-b3-type-1-footing", ws,
@@ -44,7 +60,7 @@ WALL_8FT_PARAMS = (
     "{tables_file: ./t.yaml, "
     "alignment: {pob: {station: 0.0, northing: 1943000.0, easting: 6594000.0}, "
     "run: [{kind: tangent, bearing: 'N 0-0-0 E', length: 32.0}]}, "
-    "walls: [{name: R1, wall_type: 1, front_side: Lt, "
+    "walls: [{name: R1, wall_type: 1, loading_case: 1, front_side: Lt, "
     "beg: {station: 0.0}, end: {station: 32.0}, grid_ft: 8.0, "
     "design_h_segments: [{length_ft: 32.0, H_ft: 8}], "
     "top_of_wall: {start_station: 0.0, grid_ft: 8.0, "
@@ -105,7 +121,7 @@ def test_gate_modified_off_says_nothing(tmp_path, capsys):
 def test_a_section_names_the_row_it_chose_and_for_which_H():
     tables = _tables()
     del tables["type_1a_case_1"]["table"][10]
-    ws = WallSection("1a", 10.0, tables)
+    ws = WallSection("1a", 10.0, tables, 1)
     assert ws.rows == {("type_1a_case_1", "table"): (10.0, 12)}
 
 
@@ -146,7 +162,7 @@ def test_the_elements_carry_the_row_and_the_model_how_one_is_chosen(tmp_path):
             == _tables()["type_1a_case_1"]["table"].keys())
     model = standard_plan.build(spec["params"],
                                 ProjectContext.from_spec(spec["project"]))
-    assert model.row_lookup is WallSection._lookup_key
+    assert model.row_lookup == WallSection.row_key
     assert {tuple(el.table_rows.items()) for el in model.elements} == {
         ((("type_1a_case_1", "table"), (8.0, 10)),)}
 

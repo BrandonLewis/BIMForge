@@ -23,6 +23,14 @@ specs:
     formulas: all
     route: all
     standard_qto: all
+  caltrans-b3-slope-cases:
+    elements: 80
+    typed: all
+    class: all
+    dimensions: all
+    formulas: all
+    route: all
+    standard_qto: all
   b3-terrain:
     elements: 16
     typed: all

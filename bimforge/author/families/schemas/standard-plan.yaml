@@ -6,39 +6,40 @@
 # (caltrans/2025/b3-retaining-wall) or the project's tables_file;
 # nothing here is an agency's value.
 #
-# CASE 1 ONLY. The 2025 transcription (caltrans/2025/b3-retaining-wall)
-# and WallSection carry only Case 1, level ground with the variable live
-# load surcharge (B3-1A, B3-3A, B3-4A, B3-7A); the case is hard-coded
-# (the table group is type_<N>_case_1) and no param names it. The sheets
-# define more: Case 2 (2:1 backslope) and Case 3 (1-1/2:1 backslope) for
-# Types 1 and 5 (B3-1B, B3-1C; B3-4B, B3-4C), Case 2 for Type 1A (B3-3B)
-# and for Types 6A/6B (B3-7B), each with its own W, C, B, F, T and batter.
-# They are not interchangeable with Case 1 (B3-1B's T reaches 3'-7" at
-# H 36 against Case 1's 1'-1"). A wall under a backslope must not be built
-# from this family until roadmap P.13 (PR #137) adds the case.
+# Loading cases. Each wall names its case, loading_case, which with its
+# wall type names the table group, type_<type>_case_<case>: Case 1 is
+# level ground with the variable live load surcharge (B3-1A, B3-3A,
+# B3-4A, B3-7A), Case 2 a 2:1 backslope from the gutter or toe-of-slope
+# line (B3-1B, B3-3B, B3-4B, B3-7B), Case 3 a 1-1/2:1 one (B3-1C,
+# B3-4C). Types 1 and 5 have all three, 1A, 6A and 6B two. Nothing is
+# assumed: a wall without a case is refused, since a wall under a
+# backslope built from the level-ground table is wrong without a sign
+# (B3-1B's T reaches 3'-7" at H 36 against Case 1's 1'-1"). A slope case
+# takes slope_rise_ft, the slope's rise above the gutter or toe-of-slope
+# line, which the build holds to the group's limit (max_slope_rise_ft, or
+# max_retained_height_ft on design H plus the rise: a sum with a param of
+# another list, which a schema cannot say). Type 6 Case 2 is transcribed
+# but not built: B3-7B thickens the masonry stem above Design H 4'-8" and
+# does not give every section's footing (WallSection.NOT_BUILT).
 #
 # Wall types and design H, per the sheets and the pack: Type 1, 4 to 36 ft
-# (B3-1A); Type 1A, 4 to 12 ft (B3-3A); Type 5, 4 to 12 ft (B3-4A);
-# Types 6A and 6B, 3'-4" to 6'-0" (B3-7A), each its own table. Which
-# heights a spec may use is the tables' to say: the selector below holds
-# each design-H segment to the rows of its wall type's table.
+# (B3-1A/1B/1C); Type 1A, 4 to 12 ft (B3-3A/3B); Type 5, 4 to 12 ft
+# (B3-4A/4B/4C); Types 6A and 6B, 3'-4" to 6'-0" (B3-7A/7B), each its own
+# table. Which heights a spec may use is the tables' to say: the selectors
+# below hold each design-H segment to the rows of its group's table.
 #
 # The 6-in grace. B3-1A to B3-4C: "Design H may be exceeded by 6" before
-# going to the next size." The build (WallSection._lookup_key) gives every
-# type that grace, Type 6 too, though B3-7A/B carry no such note and their
-# Note 3 limits Type 6 to "Design H of 6'-0" or less": the build takes a
-# Type 6 wall to H 6.5. The selector mirrors the build (spec-check says
-# what the build does), so it passes Type 6 H 6.5 and refuses 6.6; the
-# difference from the sheets is P.13's.
+# going to the next size." B3-7A/B carry no such note and their Note 3
+# limits Type 6 to "Design H of 6'-0" or less": a Type 6 row takes only
+# the transcription's rounding, 0.001 ft (WallSection.grace), so 3.3334
+# picks 3'-4" (3.3333) and 6.01 is refused.
 #
-# Design H. The code takes H_ft as the design H that picks the table row;
-# WallSection's docstring calls it the stem height, top of footing to top
-# of wall. The stem it draws runs from the top of footing to top_of_wall,
-# whatever H_ft is. The sheets draw Case 1's Design H to finished grade;
-# in the sloping cases (2, 3) they draw it to the gutter / toe-of-slope
-# line, the wall top projecting above that line (P.13, to verify against
-# the sheets). The sheets state no minimum H: the build takes the first
-# row for an H below the smallest tabulated one.
+# Design H. The sheets draw it from the top of footing to finished grade
+# (Case 1) or to the gutter or toe-of-slope line (Cases 2 and 3), the wall
+# top projecting above it (1'-0", or 1'-0" Min). H_ft picks the row; the
+# stem runs from the top of footing to top_of_wall, which the spec gives.
+# The sheets state no minimum H: the build takes the first row for an H
+# below the smallest tabulated one.
 #
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
@@ -80,9 +81,41 @@ params:
       minItems: 1
       items:
         type: object
-        required: [name, wall_type, front_side, beg, end,
+        required: [name, wall_type, loading_case, front_side, beg, end,
                    design_h_segments, top_of_wall, footing_bottom]
         additionalProperties: false
+        # a slope case takes the slope's rise, level ground none
+        # (WallSection._slope_rise); Type 6 is built in Case 1 only
+        # (WallSection.NOT_BUILT)
+        allOf:
+          - if:
+              required: [loading_case]
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [2, 3]}
+                    - {type: string, pattern: '^\s*[23]\s*(?![\s\S])'}
+            then: {required: [slope_rise_ft]}
+            else: {not: {required: [slope_rise_ft]}}
+          - if:
+              required: [wall_type]
+              properties: {wall_type: {type: string, pattern: '^\s*6'}}
+            then:
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [1]}
+                    - {type: string, pattern: '^\s*1\s*(?![\s\S])'}
+          # Type 1A has Cases 1 and 2 only (B3-3A, B3-3B)
+          - if:
+              required: [wall_type]
+              properties: {wall_type: {type: string, pattern: '^\s*1[Aa]'}}
+            then:
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [1, 2]}
+                    - {type: string, pattern: '^\s*[12]\s*(?![\s\S])'}
         properties:
           name: {type: string, minLength: 1}
           # WallSection: str(wall_type).strip().lower() in 1, 1a, 5, 6a,
@@ -91,16 +124,30 @@ params:
           # refuses: the selector below names it. Letter classes, since
           # ECMA-262 regex has no (?i)
           wall_type:
-            description: "the B3 wall type: 1 (B3-1A), 1a (B3-3A), 5
-              (B3-4A), 6a or 6b (B3-7A); any case. CASE 1 ONLY: the table
-              is type_<type>_case_1, level ground with the live load
-              surcharge. A wall under a 2:1 or 1-1/2:1 backslope (Cases 2
-              and 3, B3-1B/1C, 3B, 4B/4C, 7B) must not be built from this
-              family until roadmap P.13"
+            description: "the B3 wall type: 1 (B3-1A/1B/1C), 1a
+              (B3-3A/3B), 5 (B3-4A/4B/4C), 6a or 6b (B3-7A); any case. With
+              loading_case it names the table, type_<type>_case_<case>"
             oneOf:
               - {type: integer, enum: [1, 5]}
               - type: string
                 pattern: '^\s*(1[Aa]?|5|6[AaBb])\s*(?![\s\S])'
+          # WallSection.loading_case: 1, 2 or 3, or its string
+          loading_case:
+            description: "the B3 loading case: 1, level ground with the
+              live load surcharge; 2, a 2:1 backslope; 3, a 1-1/2:1
+              backslope, each from the gutter or toe-of-slope line. Types 1
+              and 5 have cases 1 to 3, Type 1A 1 and 2, Types 6A and 6B are
+              built in case 1. Required: no case is assumed"
+            oneOf:
+              - {type: integer, enum: [1, 2, 3]}
+              - {type: string, pattern: '^\s*[123]\s*(?![\s\S])'}
+          slope_rise_ft:
+            type: number
+            minimum: 0
+            description: "cases 2 and 3: the backslope's rise above the
+              gutter or toe-of-slope line, ft, held to the case's limit
+              (max_slope_rise_ft, or max_retained_height_ft on design H
+              plus the rise)"
           # Alignment.station_offset: str(side).strip().upper() in RT, R,
           # RIGHT, LT, L, LEFT. The back side is "Rt" when
           # str(front).upper().startswith("L"), not stripped: a left side
@@ -148,12 +195,11 @@ params:
                 H_ft:
                   type: number
                   exclusiveMinimum: 0
-                  description: "design H, ft: picks the row of the wall
-                    type's table, the smallest tabulated H it does not
-                    exceed by more than 6 in (WallSection._lookup_key, every
-                    type, Type 6 too). The code reads it as the stem height,
-                    top of footing to top of wall; the sheets draw it to
-                    finished grade (P.13)"
+                  description: "design H, ft, top of footing to finished
+                    grade (case 1) or to the gutter or toe-of-slope line
+                    (cases 2 and 3): picks the row of the group's table, the
+                    smallest tabulated H it does not exceed by more than 6 in
+                    (Types 1, 1A, 5; Type 6 by none, WallSection.grace)"
           top_of_wall:
             type: object
             required: [start_station, grid_ft, elevs]
@@ -207,9 +253,10 @@ tables:
       type: object
       required: [table]
       properties:
+        sheet: &sheet {type: string, description: "the standard plan sheet"}
         # in the pack and the examples; WallSection reads the row's T_ft
         stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
-        table:
+        table: &type_1_table
           type: object
           minProperties: 1
           # keys: design H, ft (4, 6, "6"): the selector reads each key
@@ -236,12 +283,27 @@ tables:
                   - type: string
                     pattern: '^\s*(([Nn][Oo][Nn][Ee]|[+-]?(0+\.?0*|\.0+)([eE][+-]?[0-9]+)?)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
                 description: "batter, run:rise (0.5:12) or NONE"
+    # B3-1B (2:1, the slope rising 40'-0" max) and B3-1C (1-1/2:1, 5'-0"
+    # max): Type 1's row, the slope's limit beside it
+    type_1_case_2: &type_1_slope
+      type: object
+      required: [table]
+      properties:
+        sheet: *sheet
+        slope: &slope {type: string, description: "the backslope, run:rise"}
+        # WallSection._slope_rise: the rise itself, or design H plus it
+        max_slope_rise_ft: &max {type: number, exclusiveMinimum: 0}
+        max_retained_height_ft: *max
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table: *type_1_table
+    type_1_case_3: *type_1_slope
     type_1a_case_1:
       type: object
       # B3-3A: a constant 1'-0" vertical stem on a 1'-2" footing, read
       # from the group for every Type 1A wall
       required: [table, stem_thickness_ft, footing_thickness_ft]
       properties:
+        sheet: *sheet
         stem_thickness_ft: {type: number, exclusiveMinimum: 0}
         footing_thickness_ft: {type: number, exclusiveMinimum: 0}
         table:
@@ -254,13 +316,35 @@ tables:
               W_ft: {type: number, exclusiveMinimum: 0}
               C_ft: {type: number, minimum: 0}
               B_ft: {type: number, exclusiveMinimum: 0}
+    type_1a_case_2:
+      type: object
+      # B3-3B: the 1'-0" stem; the footing's F tabulated per row
+      required: [table, stem_thickness_ft]
+      properties:
+        sheet: *sheet
+        slope: *slope
+        max_slope_rise_ft: *max
+        max_retained_height_ft: *max
+        stem_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table:
+          type: object
+          minProperties: 1
+          additionalProperties:
+            type: object
+            required: [W_ft, C_ft, B_ft, F_ft]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+              C_ft: {type: number, minimum: 0}
+              B_ft: {type: number, exclusiveMinimum: 0}
+              F_ft: {type: number, exclusiveMinimum: 0}
     type_5_case_1:
       type: object
-      # B3-4A: stem top 11-1/2", footing 1'-6"; the toe is
-      # WallSection.TYPE5_TOE_FT (1'-4") plus the batter's run, the heel
-      # W less the toe
+      # B3-4A: stem top 11-1/2", footing 1'-6"; the front face is on the
+      # line of layout, flush with the footing's front edge (no toe), the
+      # heel the whole width W
       required: [table, stem_top_thickness_ft, footing_thickness_ft]
       properties:
+        sheet: *sheet
         stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
         footing_thickness_ft: {type: number, exclusiveMinimum: 0}
         table:
@@ -272,18 +356,41 @@ tables:
             properties:
               W_ft: {type: number, exclusiveMinimum: 0}
               batter: *batter
-    type_6a_case_1: &type_6
+    # B3-4B (2:1, 35'-0" retained) and B3-4C (1-1/2:1, 5'-0" rise): as
+    # Case 1, the footing's F tabulated per row
+    type_5_case_2: &type_5_slope
       type: object
-      # B3-7A: stem 7-5/8", footing 1'-0", toe 8", read from the group for
-      # every Type 6 wall; only W is tabulated (the heel is W less the toe).
-      # The 6A toe/heel may be mirrored against B3-7A, where the 8 in reads
-      # as 6A's heel (P.13)
-      required: [table, stem_thickness_ft, footing_thickness_ft, toe_ft]
+      required: [table, stem_top_thickness_ft]
       properties:
+        sheet: *sheet
+        slope: *slope
+        max_slope_rise_ft: *max
+        max_retained_height_ft: *max
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table:
+          type: object
+          minProperties: 1
+          additionalProperties:
+            type: object
+            required: [W_ft, F_ft, batter]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+              F_ft: {type: number, exclusiveMinimum: 0}
+              batter: *batter
+    type_5_case_3: *type_5_slope
+    type_6a_case_1:
+      type: object
+      # B3-7A Type 6A: stem 7-5/8", footing 1'-0", the stem near the heel,
+      # 8" from its back face to the heel edge, read from the group for
+      # every Type 6A wall; only W is tabulated (the toe is W less the
+      # stem and that 8")
+      required: [table, stem_thickness_ft, footing_thickness_ft, heel_ft]
+      properties:
+        sheet: *sheet
         stem_thickness_ft: {type: number, exclusiveMinimum: 0}
         footing_thickness_ft: {type: number, exclusiveMinimum: 0}
-        toe_ft: {type: number, minimum: 0}
-        table:
+        heel_ft: {type: number, minimum: 0}
+        table: &type_6_table
           type: object
           minProperties: 1
           additionalProperties:
@@ -291,20 +398,65 @@ tables:
             required: [W_ft]
             properties:
               W_ft: {type: number, exclusiveMinimum: 0}
-    type_6b_case_1: *type_6
+    type_6b_case_1:
+      type: object
+      # B3-7A Type 6B: as 6A, the stem near the toe, 8" from the footing's
+      # front edge to its front face (the heel is W less that 8")
+      required: [table, stem_thickness_ft, footing_thickness_ft, toe_ft]
+      properties:
+        sheet: *sheet
+        stem_thickness_ft: {type: number, exclusiveMinimum: 0}
+        footing_thickness_ft: {type: number, exclusiveMinimum: 0}
+        toe_ft: {type: number, minimum: 0}
+        table: *type_6_table
+    # B3-7B: transcribed, not built (WallSection.NOT_BUILT); no wall picks
+    # them, so only their tables are held to a format
+    type_6a_case_2: &type_6_slope
+      type: object
+      required: [table]
+      properties:
+        sheet: *sheet
+        slope: *slope
+        max_retained_height_ft: *max
+        table: *type_6_table
+    type_6b_case_2: *type_6_slope
 selectors:
-  # WallSection(wall_type, H, tables): the wall type names the group,
-  # matched as WallSection normalises it (str(v).strip().lower()), with no
-  # cast: the build refuses wall_type 1.0. Case 1 only (the header). Each
-  # design-H segment's H_ft rounds up within the group's table with
-  # WallSection._lookup_key's 0.5 ft grace
+  # WallSection(wall_type, H, tables, case): the wall type and its loading
+  # case name the group, each matched as WallSection normalises it
+  # (str(v).strip().lower()), with no cast: the build refuses wall_type
+  # 1.0. Each design-H segment's H_ft rounds up within the group's table
+  # with WallSection.grace: 0.5 ft for Types 1, 1A and 5, the
+  # transcription's 0.001 ft for Type 6. One selector per case, as the
+  # group's name joins two params
   - each: "walls[]"
+    where: {loading_case: {in: ["1"], norm: lower},
+            wall_type: {in: ["1", "1a", "5"], norm: lower}}
     steps:
       - group: wall_type
-        map: {"1": type_1_case_1, "1a": type_1a_case_1, "5": type_5_case_1,
-              "6a": type_6a_case_1, "6b": type_6b_case_1}
+        map: {"1": type_1_case_1, "1a": type_1a_case_1, "5": type_5_case_1}
       - into: table
-      # the build applies the 6-in grace to every type, Type 6 included,
-      # though B3-7A/B cap Type 6 at Design H 6'-0" with no grace note; the
-      # selector mirrors the build until that is fixed (roadmap row P.13)
       - {round_up: "design_h_segments[].H_ft", keys: number, grace: 0.5}
+  - each: "walls[]"
+    where: {loading_case: {in: ["2"], norm: lower},
+            wall_type: {in: ["1", "1a", "5"], norm: lower}}
+    steps:
+      - group: wall_type
+        map: {"1": type_1_case_2, "1a": type_1a_case_2, "5": type_5_case_2}
+      - into: table
+      - {round_up: "design_h_segments[].H_ft", keys: number, grace: 0.5}
+  - each: "walls[]"
+    where: {loading_case: {in: ["3"], norm: lower},
+            wall_type: {in: ["1", "5"], norm: lower}}
+    steps:
+      - group: wall_type
+        map: {"1": type_1_case_3, "5": type_5_case_3}
+      - into: table
+      - {round_up: "design_h_segments[].H_ft", keys: number, grace: 0.5}
+  - each: "walls[]"
+    where: {loading_case: {in: ["1"], norm: lower},
+            wall_type: {in: ["6a", "6b"], norm: lower}}
+    steps:
+      - group: wall_type
+        map: {"6a": type_6a_case_1, "6b": type_6b_case_1}
+      - into: table
+      - {round_up: "design_h_segments[].H_ft", keys: number, grace: 0.001}

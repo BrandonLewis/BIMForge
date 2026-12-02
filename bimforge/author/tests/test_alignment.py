@@ -220,15 +220,15 @@ TABLES = {
 
 
 def test_wallsection_lookup_rounds_up_with_6in_grace():
-    assert WallSection(1, 8.0, TABLES).W == 6.00     # exact row
-    assert WallSection(1, 8.4, TABLES).W == 6.00     # within the 6 in grace
-    assert WallSection(1, 8.6, TABLES).W == 6.75     # next size up
+    assert WallSection(1, 8.0, TABLES, 1).W == 6.00     # exact row
+    assert WallSection(1, 8.4, TABLES, 1).W == 6.00     # within the 6 in grace
+    assert WallSection(1, 8.6, TABLES, 1).W == 6.75     # next size up
     with pytest.raises(ValueError):
-        WallSection(1, 11.0, TABLES)
+        WallSection(1, 11.0, TABLES, 1)
 
 
 def test_wallsection_type1_w_equals_c_plus_b_and_area():
-    ws = WallSection(1, 8.0, TABLES)
+    ws = WallSection(1, 8.0, TABLES, 1)
     assert ws.W == pytest.approx(ws.C + ws.B)
     # stem trapezoid: H * (T + (T + b*H)) / 2
     b = 0.5 / 12
@@ -238,12 +238,18 @@ def test_wallsection_type1_w_equals_c_plus_b_and_area():
     assert ws.area_sf() == pytest.approx(want_stem + ws.W * ws.F)
 
 
-def test_wallsection_type5_derived_toe():
-    ws = WallSection(5, 8.0, TABLES)
-    assert ws.C == pytest.approx(WallSection.TYPE5_TOE_FT + (0.25 / 12) * 8.0)
-    assert ws.B == pytest.approx(ws.W - ws.C)
-    assert ws.front_face_x(0.0) == pytest.approx(-(0.25 / 12) * 8.0)
-    assert ws.front_face_x(8.0) == 0.0
+def test_wallsection_type5_has_no_toe_and_a_battered_back():
+    """B3-4A: the front face is vertical on the line of layout, flush with
+    the footing's front edge; the back face carries the batter."""
+    ws = WallSection(5, 8.0, TABLES, 1)
+    assert ws.C == 0.0
+    assert ws.B == ws.W == 7.0
+    assert ws.front == "vertical"
+    assert ws.front_face_x(0.0) == ws.front_face_x(8.0) == 0.0
+    b = 0.25 / 12
+    assert ws.stem_polygon() == [(0.0, 0.0), (0.0, 8.0), (0.9583, 8.0),
+                                 (pytest.approx(0.9583 + b * 8.0), 0.0)]
+    assert ws.stem_base_thickness == pytest.approx(0.9583 + b * 8.0)
 
 
 def test_poly_area_survives_large_world_coordinates():
@@ -310,9 +316,15 @@ def _b3_check_w_only(table):
 def _b3_check_catalog(tables):
     """Validate every section type present, each against its own schema."""
     _b3_check_table(tables["type_1_case_1"]["table"])
-    if "type_1a_case_1" in tables:
-        _b3_check_wcb(tables["type_1a_case_1"]["table"])
-    for key in ("type_5_case_1", "type_6a_case_1", "type_6b_case_1"):
+    for key in ("type_1_case_2", "type_1_case_3"):
+        if key in tables:
+            _b3_check_table(tables[key]["table"])
+    for key in ("type_1a_case_1", "type_1a_case_2"):
+        if key in tables:
+            _b3_check_wcb(tables[key]["table"])
+    for key in ("type_5_case_1", "type_5_case_2", "type_5_case_3",
+                "type_6a_case_1", "type_6b_case_1", "type_6a_case_2",
+                "type_6b_case_2"):
         if key in tables:
             _b3_check_w_only(tables[key]["table"])
 
@@ -338,7 +350,7 @@ def _fixture_tables():
 
 
 def test_wallsection_type1_reads_example_fixture():
-    ws = WallSection(1, 8.0, _fixture_tables())
+    ws = WallSection(1, 8.0, _fixture_tables(), 1)
     assert ws.W == pytest.approx(ws.C + ws.B)
     assert ws.area_sf() > 0.0
 
@@ -346,7 +358,7 @@ def test_wallsection_type1_reads_example_fixture():
 def test_wallsection_type1a_vertical_constant_stem():
     """Type 1A: constant 1'-0" vertical stem (no batter); W == C + B, stem is a
     T x H rectangle and the footing is W x F."""
-    ws = WallSection("1a", 12.0, _fixture_tables())
+    ws = WallSection("1a", 12.0, _fixture_tables(), 1)
     assert ws.wall_type == "1a"
     assert ws.front == "vertical"
     assert ws.batter == 0.0
@@ -359,35 +371,107 @@ def test_wallsection_type1a_vertical_constant_stem():
 
 
 def test_wallsection_type6a_and_6b_short_vertical_stem():
-    """Type 6A/6B: short vertical stem, only W tabulated; C is the constant 8"
-    toe, B = W - C, stem a 7-5/8" x H rectangle, footing W x F."""
+    """Type 6A/6B: short vertical stem, only W tabulated, stem a 7-5/8" x H
+    rectangle, footing W x F. B3-7A puts the 8" on 6A's heel (the stem's
+    back face to the heel edge) and on 6B's toe."""
     tables = _fixture_tables()
     for wt in ("6a", "6b"):
-        ws = WallSection(wt, 6.0, tables)
+        ws = WallSection(wt, 6.0, tables, 1)
         assert ws.wall_type == wt
         assert ws.front == "vertical"
         assert ws.batter == 0.0
         assert ws.T == pytest.approx(0.6354)
         assert ws.F == pytest.approx(1.0)
-        assert ws.C == pytest.approx(0.6667)
-        assert ws.B == pytest.approx(ws.W - ws.C)
+        assert ws.W == pytest.approx(ws.C + ws.B)
         assert poly_area(ws.stem_polygon()) == pytest.approx(0.6354 * 6.0)
         assert poly_area(ws.footing_polygon()) == pytest.approx(ws.W * ws.F)
+    a = WallSection("6a", 6.0, tables, 1)
+    assert a.B - a.T == pytest.approx(0.6667)          # the 8" heel
+    assert a.C == pytest.approx(4.5 - 0.6354 - 0.6667)
+    assert WallSection("6b", 6.0, tables, 1).C == pytest.approx(0.6667)
 
 
-def test_wallsection_type6_float_design_h_keys_round_up():
-    """Design H keys are 8-in increments (floats); lookup rounds up within the
-    6-in grace, and beyond the top tabulated size (6') it raises."""
+def test_wallsection_type6_rounds_up_without_the_grace():
+    """Design H keys are 8-in increments (floats); lookup rounds up to the
+    next one. B3-7A/7B print no 6-in grace and cap Type 6 at 6'-0": past a
+    row by more than the transcription's rounding is the next row, past 6'
+    is refused."""
     tables = _fixture_tables()
-    assert WallSection("6a", 4.0, tables).W == pytest.approx(3.5)
-    assert WallSection("6a", 5.0, tables).W == pytest.approx(4.5)  # rounds up
-    with pytest.raises(ValueError):
-        WallSection("6a", 7.0, tables)
+    assert WallSection("6a", 4.0, tables, 1).W == pytest.approx(3.5)
+    assert WallSection("6a", 4.0009, tables, 1).W == pytest.approx(3.5)
+    assert WallSection("6a", 4.01, tables, 1).W == pytest.approx(4.5)
+    assert WallSection("6a", 5.0, tables, 1).W == pytest.approx(4.5)
+    for H in (6.01, 6.5, 7.0):
+        with pytest.raises(ValueError):
+            WallSection("6a", H, tables, 1)
+    assert WallSection(1, 10.5, tables, 1).W == pytest.approx(6.75)
 
 
 def test_wallsection_unsupported_type_raises():
     with pytest.raises(ValueError):
-        WallSection("9z", 6.0, _fixture_tables())
+        WallSection("9z", 6.0, _fixture_tables(), 1)
+
+
+def test_wallsection_case_names_the_group():
+    tables = _fixture_tables()
+    ws = WallSection(1, 8.0, tables, "2", slope_rise_ft=6.0)
+    assert ws.case == 2 and ws.slope_rise == 6.0
+    assert ws.rows == {("type_1_case_2", "table"): (8.0, 8)}
+    assert ws.T == pytest.approx(0.9583) and ws.F == pytest.approx(2.0)
+    assert WallSection(1, 8.0, tables, 1).rows == {
+        ("type_1_case_1", "table"): (8.0, 8)}
+    # Type 1A Case 2 and Type 5 Cases 2 and 3 tabulate F per row
+    assert WallSection("1a", 8.0, tables, 2, 6.0).F == pytest.approx(1.5833)
+    ws = WallSection(5, 8.0, tables, 3, 4.0)
+    assert (ws.F, ws.C, ws.B) == (pytest.approx(1.3333), 0.0, 9.25)
+    assert ws.sources["F"] == [("type_5_case_3", "table", 8, "F_ft")]
+
+
+@pytest.mark.parametrize("case", [None, 0, 4, "", "case 2", True, 2.5])
+def test_wallsection_refuses_a_missing_or_unknown_case(case):
+    with pytest.raises(ValueError, match="loading case must be 1, 2 or 3"):
+        WallSection(1, 8.0, _fixture_tables(), case)
+
+
+def test_wallsection_refuses_a_case_its_sheets_do_not_define():
+    with pytest.raises(ValueError, match="no loading case 3"):
+        WallSection("1a", 8.0, _fixture_tables(), 3, 2.0)
+
+
+def test_wallsection_refuses_type_6_case_2():
+    """B3-7B is transcribed, not built: its stem steps out above 4'-8"."""
+    from bimforge import caltrans
+    tables = caltrans.load_table("b3-retaining-wall")
+    for wt in ("6a", "6b"):
+        with pytest.raises(ValueError, match="case 2 is not built"):
+            WallSection(wt, 4.0, tables, 2, 2.0)
+
+
+def test_wallsection_slope_rise_is_held_to_the_case():
+    tables = _fixture_tables()
+    with pytest.raises(ValueError, match="takes no slope rise"):
+        WallSection(1, 8.0, tables, 1, 0.0)
+    for bad in (None, -1.0, "6", True):
+        with pytest.raises(ValueError, match="needs the slope's rise"):
+            WallSection(1, 8.0, tables, 2, bad)
+    # B3-1B: the slope rises 40'-0" max above the gutter
+    WallSection(1, 8.0, tables, 2, 40.0)
+    with pytest.raises(ValueError, match="past the case's 40 ft"):
+        WallSection(1, 8.0, tables, 2, 40.5)
+    # B3-1C: 5'-0" max
+    with pytest.raises(ValueError, match="past the case's 5 ft"):
+        WallSection(1, 8.0, tables, 3, 5.5)
+    # B3-3B: design H plus the rise, 35'-0" max
+    WallSection("1a", 8.0, tables, 2, 27.0)
+    with pytest.raises(ValueError, match="retains 35.5 ft, past the case's 35"):
+        WallSection("1a", 8.0, tables, 2, 27.5)
+
+
+def test_row_key_gives_each_type_its_grace():
+    t = {4.0: {}, 6.0: {}}
+    assert WallSection.row_key(("type_1_case_2", "table"), t, 4.4) == 4.0
+    assert WallSection.row_key(("type_6a_case_1", "table"), t, 4.4) == 6.0
+    assert WallSection.row_key(("type_6b_case_1", "table"), t, 4.0005) == 4.0
 
 
 # ---------------------------------------------------------- sweep accessors

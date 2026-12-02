@@ -208,7 +208,9 @@ def build(params: dict, ctx) -> StructureModel:
             raise ValueError(f"{s['name']}: kind must be headwall|endwall")
         start = len(model.elements)               # elements added for THIS structure
         name, L = s["name"], float(s["length_ft"])
-        wall = WallSection("1", float(s["design_h_ft"]), tables)
+        # B3 Type 1, Case 1 (level ground): the headwall's loading case is
+        # P.13's next step (D90 builds Types A and B to B3-1A/1B/1C)
+        wall = WallSection("1", float(s["design_h_ft"]), tables, 1)
         rise = step_rise_ft(wall.H)
 
         # --- gather wingwalls per side (catalog dims + field grade/mode) ------

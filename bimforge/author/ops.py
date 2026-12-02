@@ -37,8 +37,9 @@ def station_line(msp, align, s0: float, s1: float, *, step: float = 2.0,
 
 def wingwall_section(align, tables, wall_type: int, H: float,
                      s0: float, s1: float, front: str,
-                     ft_top: float, *, ctx=None):
-    """(footing Prism, stem Prism) for one wall slice at design H.
+                     ft_top: float, *, case, slope_rise_ft=None, ctx=None):
+    """(footing Prism, stem Prism) for one wall slice at design H, in B3
+    loading `case` (1, 2 or 3; a slope case with its `slope_rise_ft`).
 
     With the project's `ctx` the slice is in the model frame, as
     standard-plan builds one: `ft_top` is an elevation and becomes z =
@@ -49,7 +50,7 @@ def wingwall_section(align, tables, wall_type: int, H: float,
     from bimforge.author.alignment import WallSection
     from bimforge.author.primitives import Prism
     from bimforge.author.sweep import to_model, to_model_elev
-    ws = WallSection(wall_type, H, tables)
+    ws = WallSection(wall_type, H, tables, case, slope_rise_ft)
     back = "Rt" if str(front).upper().startswith("L") else "Lt"
 
     def at(station, offset, side):

@@ -16,7 +16,7 @@ B3 = {"type_1_case_1": {"table": {
 
 
 def test_headwall_stem_volume_is_panel_minus_pipe():
-    wall = WallSection("1", 6.0, B3)
+    wall = WallSection("1", 6.0, B3, 1)
     stem = headwall_stem("HW stem", wall, length=10.0,
                          pipe={"dia_ft": 3.0, "center_ft": 5.0})
     # Track what the code actually integrates: the faceted 32-gon void, not the
@@ -28,7 +28,7 @@ def test_headwall_stem_volume_is_panel_minus_pipe():
 
 
 def test_headwall_footing_is_clean_box():
-    wall = WallSection("1", 6.0, B3)
+    wall = WallSection("1", 6.0, B3, 1)
     foot = headwall_footing("HW footing", wall, length=10.0)
     assert foot.volume_cf == pytest.approx(10.0 * 5.0 * 1.0)  # L*W*F
     # clean box: dims reproduce volume (gate invariant)
@@ -36,14 +36,14 @@ def test_headwall_footing_is_clean_box():
 
 
 def test_pipe_wider_than_wall_raises():
-    wall = WallSection("1", 6.0, B3)
+    wall = WallSection("1", 6.0, B3, 1)
     with pytest.raises(ValueError, match="pipe"):
         headwall_stem("x", wall, length=10.0,
                       pipe={"dia_ft": 7.0, "center_ft": 5.0})  # > H
 
 
 def test_pipe_pokes_through_panel_top_raises():
-    wall = WallSection("1", 6.0, B3)
+    wall = WallSection("1", 6.0, B3, 1)
     # dia < H (5.8 < 6) but the placed void top = dia+0.5 = 6.3 > H
     with pytest.raises(ValueError, match="pipe"):
         headwall_stem("x", wall, length=10.0,
@@ -51,7 +51,7 @@ def test_pipe_pokes_through_panel_top_raises():
 
 
 def test_pipe_pokes_through_panel_side_raises():
-    wall = WallSection("1", 6.0, B3)
+    wall = WallSection("1", 6.0, B3, 1)
     # cu = 1.0 < r = 1.5, so the void pokes out the left edge
     with pytest.raises(ValueError, match="pipe"):
         headwall_stem("x", wall, length=10.0,

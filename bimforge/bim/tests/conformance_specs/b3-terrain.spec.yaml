@@ -11,6 +11,7 @@ params:
   walls:
   - name: R1
     wall_type: 1
+    loading_case: 1
     front_side: Lt
     beg: {station: 0.0}
     end: {station: 64.0}

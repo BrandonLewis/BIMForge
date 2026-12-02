@@ -305,8 +305,8 @@ class StructureModel:
     #: `ifc: {sweeps: mesh}`; `emit_ifc(sweeps=)` / `outputs.ifc_sweeps`
     #: override it for one emit (emit_ifc.SWEEP_MODES).
     ifc_sweeps: str = "exact"
-    #: How the family chooses a tabulated row (M.9): `(table, H) -> key`
-    #: (standard_plan sets `WallSection._lookup_key`), so the build can
+    #: How the family chooses a tabulated row (M.9): `(path, table, H) ->
+    #: key` (standard_plan sets `WallSection.row_key`), so the build can
     #: say which row the packaged tables would have chosen for each
     #: element's `table_rows`; None = rows are not checked.
     row_lookup: object = None

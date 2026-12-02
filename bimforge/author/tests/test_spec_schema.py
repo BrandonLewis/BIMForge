@@ -1346,9 +1346,14 @@ def test_specialise_names_the_tables_a_group_picks_among():
     sch = ss.specialise("standard-plan", ["caltrans/2025/b3-retaining-wall"])
     wall_type = sch["properties"]["walls"]["items"]["properties"][
         "wall_type"]
-    assert ("wall_type picks one of: type_1_case_1, type_1a_case_1, "
-            "type_5_case_1, type_6a_case_1, type_6b_case_1"
-            in wall_type["description"])
+    # one selector per loading case (and Type 6, without the grace)
+    for picks in ("type_1_case_1, type_1a_case_1, type_5_case_1",
+                  "type_1_case_2, type_1a_case_2, type_5_case_2",
+                  "type_1_case_3, type_5_case_3",
+                  "type_6a_case_1, type_6b_case_1"):
+        assert (f"wall_type picks one of: {picks} >"
+                in wall_type["description"]), picks
+    assert "(+0.001 grace)" in wall_type["description"]
 
 
 #: the packs each bounded family is specialised against in the test below

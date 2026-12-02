@@ -6,10 +6,12 @@ Params (all data, no client content in the plugin — real agency tables live
 bid-side):
 
     alignment: {pob: {...}|anchor form, run: [...]}     # author.alignment
-    tables: {type_1_case_1: {...}, type_5_case_1: {...}}  # WallSection format
+    tables: {type_1_case_1: {...}, type_1_case_2: {...}}  # WallSection format
     walls:
       - name: R1
         wall_type: 1
+        loading_case: 2              # 1 level, 2 a 2:1, 3 a 1-1/2:1 backslope
+        slope_rise_ft: 6.0           # cases 2 and 3: the slope's rise
         front_side: Lt
         beg: {station: 3026.0}
         end: {station: 3410.0}
@@ -110,12 +112,15 @@ def _own_frame(ring):
                    "bearing_deg": math.degrees(math.atan2(uy, ux))}
 
 
-def _dimensions(cls, ws) -> dict:
+def _dimensions(cls, ws, h) -> dict:
     """The dimensions `cls` declares (M.2), from the slice's section: design
-    H, the stem's thickness at top and base and its batter, the footing's
-    toe and heel (its width and thickness are quantities)."""
-    have = {"DesignHeight": ws.H, "StemThickness": ws.T,
-            "StemBaseThickness": ws.stem_base_thickness, "Batter": ws.batter,
+    H, the loading case and the slope's rise, the stem's thickness at top
+    and at its base (the batter over the stem's height `h`, top of footing
+    to top of wall, which the sheets draw above design H) and its batter,
+    the footing's toe and heel (its width and thickness are quantities)."""
+    have = {"DesignHeight": ws.H, "LoadingCase": str(ws.case),
+            "SlopeRise": ws.slope_rise, "StemThickness": ws.T,
+            "StemBaseThickness": ws.T + ws.batter * h, "Batter": ws.batter,
             "ToeWidth": ws.C, "HeelWidth": ws.B}
     return {code: have[code] for code in fd.dimensions(cls)}
 
@@ -147,10 +152,24 @@ def _plan(align, ctx, station, offset, side):
     return x, y
 
 
-def wall_class(wall_type) -> str:
-    """The dictionary class of a B3 wall type's stem ("retaining-wall-b3-
-    type-1"); its footing's is the same code with "-footing"."""
-    return f"retaining-wall-b3-type-{str(wall_type).strip().lower()}"
+def wall_class(wall_type, case=1) -> str:
+    """The dictionary class of a B3 wall type's stem in a loading case
+    ("retaining-wall-b3-type-1", Case 1; "retaining-wall-b3-type-1-case-2"):
+    each case is its own sheet, the class's Reference. Its footing's is the
+    same code with "-footing"."""
+    code = f"retaining-wall-b3-type-{str(wall_type).strip().lower()}"
+    case = WallSection.loading_case(case)
+    return code if case == 1 else f"{code}-case-{case}"
+
+
+def _loading_case(w):
+    """The wall's loading case, which the spec must name: a wall under a
+    backslope built from the level-ground table is the error this guards."""
+    if w.get("loading_case") is None:
+        raise ValueError(
+            f"{w['name']}: loading_case missing -- 1 (level ground), 2 (2:1 "
+            f"backslope) or 3 (1-1/2:1 backslope); Case 1 is not assumed")
+    return WallSection.loading_case(w["loading_case"])
 
 
 def build(params: dict, ctx) -> StructureModel:
@@ -163,19 +182,21 @@ def build(params: dict, ctx) -> StructureModel:
     align = Alignment(pob, pl["run"], name=pl.get("name", "P"))
     tables = params["tables"]
     model = StructureModel("standard-plan", ctx)
-    model.row_lookup = WallSection._lookup_key      # how a row is chosen
+    model.row_lookup = WallSection.row_key          # how a row is chosen
 
     for w in params["walls"]:
         tag = w["name"]
         front = w["front_side"]
         back = "Rt" if str(front).upper().startswith("L") else "Lt"
         cuts = _cuts(w)
-        stem_cls = wall_class(w["wall_type"])
+        case = _loading_case(w)
+        stem_cls = wall_class(w["wall_type"], case)
         foot_cls = f"{stem_cls}-footing"
         for a, b in zip(cuts[:-1], cuts[1:]):
             mid = (a + b) / 2.0
             H = _wall_H(w, mid)
-            ws = WallSection(w["wall_type"], H, tables)
+            ws = WallSection(w["wall_type"], H, tables, case,
+                             w.get("slope_rise_ft"))
             # elevations -> model z (E - base_h), the frame every emitter reads
             fb = to_model_elev(ctx, _wall_footing_bottom(w, mid))
             ft_top = fb + ws.F
@@ -195,7 +216,7 @@ def build(params: dict, ctx) -> StructureModel:
                 type_name=fd.type_name(foot_cls),
                 psets=fd.reference_psets(foot_cls), family_class=foot_cls,
                 typed_late=True,
-                dimensions=_dimensions(foot_cls, ws), volume_formula="box",
+                dimensions=_dimensions(foot_cls, ws, h), volume_formula="box",
                 table_reads=_table_reads(foot_cls, ws, _FOOTING_PARTS),
                 table_rows=dict(ws.rows),
                 quantities={"length_ft": b - a, "width_ft": ws.W,
@@ -218,7 +239,7 @@ def build(params: dict, ctx) -> StructureModel:
                 type_name=fd.type_name(stem_cls),
                 psets=fd.reference_psets(stem_cls), family_class=stem_cls,
                 typed_late=True,
-                dimensions=_dimensions(stem_cls, ws), volume_formula="box",
+                dimensions=_dimensions(stem_cls, ws, h), volume_formula="box",
                 table_reads=_table_reads(stem_cls, ws, _STEM_PARTS),
                 table_rows=dict(ws.rows),
                 layer_thickness_ft=th if layered else None, **place,

@@ -4385,6 +4385,104 @@
         "walls": {
           "items": {
             "additionalProperties": false,
+            "allOf": [
+              {
+                "else": {
+                  "not": {
+                    "required": [
+                      "slope_rise_ft"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            2,
+                            3
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*[23]\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "loading_case"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "slope_rise_ft"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "wall_type": {
+                      "pattern": "^\\s*6",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "wall_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            1
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*1\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "wall_type": {
+                      "pattern": "^\\s*1[Aa]",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "wall_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            1,
+                            2
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*[12]\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
             "properties": {
               "beg": {
                 "additionalProperties": false,
@@ -4405,7 +4503,7 @@
                   "additionalProperties": false,
                   "properties": {
                     "H_ft": {
-                      "description": "design H, ft: picks the row of the wall type's table, the smallest tabulated H it does not exceed by more than 6 in (WallSection._lookup_key, every type, Type 6 too). The code reads it as the stem height, top of footing to top of wall; the sheets draw it to finished grade (P.13)",
+                      "description": "design H, ft, top of footing to finished grade (case 1) or to the gutter or toe-of-slope line (cases 2 and 3): picks the row of the group's table, the smallest tabulated H it does not exceed by more than 6 in (Types 1, 1A, 5; Type 6 by none, WallSection.grace)",
                       "exclusiveMinimum": 0,
                       "type": "number"
                     },
@@ -4478,9 +4576,31 @@
                 "$ref": "#/$defs/doc",
                 "description": "documentation only: the family slices at top_of_wall.grid_ft"
               },
+              "loading_case": {
+                "description": "the B3 loading case: 1, level ground with the live load surcharge; 2, a 2:1 backslope; 3, a 1-1/2:1 backslope, each from the gutter or toe-of-slope line. Types 1 and 5 have cases 1 to 3, Type 1A 1 and 2, Types 6A and 6B are built in case 1. Required: no case is assumed",
+                "oneOf": [
+                  {
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^\\s*[123]\\s*(?![\\s\\S])",
+                    "type": "string"
+                  }
+                ]
+              },
               "name": {
                 "minLength": 1,
                 "type": "string"
+              },
+              "slope_rise_ft": {
+                "description": "cases 2 and 3: the backslope's rise above the gutter or toe-of-slope line, ft, held to the case's limit (max_slope_rise_ft, or max_retained_height_ft on design H plus the rise)",
+                "minimum": 0,
+                "type": "number"
               },
               "top_of_wall": {
                 "additionalProperties": false,
@@ -4512,7 +4632,7 @@
                 "type": "object"
               },
               "wall_type": {
-                "description": "the B3 wall type: 1 (B3-1A), 1a (B3-3A), 5 (B3-4A), 6a or 6b (B3-7A); any case. CASE 1 ONLY: the table is type_<type>_case_1, level ground with the live load surcharge. A wall under a 2:1 or 1-1/2:1 backslope (Cases 2 and 3, B3-1B/1C, 3B, 4B/4C, 7B) must not be built from this family until roadmap P.13",
+                "description": "the B3 wall type: 1 (B3-1A/1B/1C), 1a (B3-3A/3B), 5 (B3-4A/4B/4C), 6a or 6b (B3-7A); any case. With loading_case it names the table, type_<type>_case_<case>",
                 "oneOf": [
                   {
                     "enum": [
@@ -4531,6 +4651,7 @@
             "required": [
               "name",
               "wall_type",
+              "loading_case",
               "front_side",
               "beg",
               "end",

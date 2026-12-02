@@ -30,7 +30,7 @@ TABLES = {"type_1_case_1": {"stem_top_thickness_ft": 1.0, "table": {
 
 def test_wingwall_section_prisms():
     foot, stem = wingwall_section(AL, TABLES, 1, 8.0, 0.0, 10.0, "Lt",
-                                  ft_top=100.0)
+                                  ft_top=100.0, case=1)
     assert foot.volume_cf == pytest.approx(10.0 * 6.0 * 1.0)
     assert stem.volume_cf == pytest.approx(10.0 * 1.0 * 8.0)
     assert stem.z_bot == 100.0 and stem.z_top == 108.0
@@ -48,7 +48,7 @@ def test_wingwall_section_is_in_the_model_frame():
     al = Alignment({"station": 0.0, "northing": 1943000.0, "easting": 6594000.0},
                    [{"kind": "tangent", "bearing": "N 0-0-0 E", "length": 250.0}])
     foot, stem = wingwall_section(al, TABLES, 1, 8.0, 0.0, 10.0, "Lt",
-                                  ft_top=100.0, ctx=ctx)
+                                  ft_top=100.0, case=1, ctx=ctx)
     assert (stem.z_bot, stem.z_top) == (pytest.approx(10.0), pytest.approx(18.0))
     xs, ys = [p[0] for p in foot.base], [p[1] for p in foot.base]
     assert (min(xs), max(xs)) == (pytest.approx(-2.0), pytest.approx(4.0))

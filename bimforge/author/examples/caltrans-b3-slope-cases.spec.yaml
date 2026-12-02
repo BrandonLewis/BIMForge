@@ -1,0 +1,86 @@
+# One B3 wall of every slope case the family builds (P.13): Type 1 under a
+# 2:1 backslope (B3-1B) and a 1-1/2:1 one (B3-1C), Type 1A under a 2:1
+# (B3-3B), Type 5 under a 2:1 (B3-4B) and a 1-1/2:1 (B3-4C), from the
+# packaged tables, on a skewed tangent, the retained side alternating. Each
+# wall's design H is 8 ft to the gutter or toe-of-slope line, its top 1'-0"
+# above it as the sheets draw it, and slope_rise_ft is the backslope's rise
+# above that line, within its case's limit. Type 6 Case 2 (B3-7B) is
+# transcribed but not built.
+family: standard-plan
+params:
+  tables_pack: caltrans/2025/b3-retaining-wall
+  alignment:
+    pob: {station: 0.0, northing: 1943500.0, easting: 6594500.0}
+    run:
+      - {kind: tangent, bearing: "N 52-30-0 W", length: 320.0}
+  walls:
+    - name: T1c2
+      wall_type: 1
+      loading_case: 2
+      slope_rise_ft: 6.0
+      front_side: Lt
+      beg: {station: 0.0}
+      end: {station: 64.0}
+      grid_ft: 8.0
+      design_h_segments: [{length_ft: 64.0, H_ft: 8}]
+      top_of_wall: {start_station: 0.0, grid_ft: 8.0, elevs: [109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0]}
+      footing_bottom: {steps: [{station: 0.0, elev: 100.0}]}
+    - name: T1c3
+      wall_type: 1
+      loading_case: 3
+      slope_rise_ft: 4.0
+      front_side: Rt
+      beg: {station: 64.0}
+      end: {station: 128.0}
+      grid_ft: 8.0
+      design_h_segments: [{length_ft: 64.0, H_ft: 8}]
+      top_of_wall: {start_station: 64.0, grid_ft: 8.0, elevs: [109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0]}
+      footing_bottom: {steps: [{station: 64.0, elev: 100.0}]}
+    - name: T1ac2
+      wall_type: 1a
+      loading_case: 2
+      slope_rise_ft: 6.0
+      front_side: Lt
+      beg: {station: 128.0}
+      end: {station: 192.0}
+      grid_ft: 8.0
+      design_h_segments: [{length_ft: 64.0, H_ft: 8}]
+      top_of_wall: {start_station: 128.0, grid_ft: 8.0, elevs: [109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0]}
+      footing_bottom: {steps: [{station: 128.0, elev: 100.0}]}
+    - name: T5c2
+      wall_type: 5
+      loading_case: 2
+      slope_rise_ft: 6.0
+      front_side: Rt
+      beg: {station: 192.0}
+      end: {station: 256.0}
+      grid_ft: 8.0
+      design_h_segments: [{length_ft: 64.0, H_ft: 8}]
+      top_of_wall: {start_station: 192.0, grid_ft: 8.0, elevs: [109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0]}
+      footing_bottom: {steps: [{station: 192.0, elev: 100.0}]}
+    - name: T5c3
+      wall_type: 5
+      loading_case: 3
+      slope_rise_ft: 4.0
+      front_side: Lt
+      beg: {station: 256.0}
+      end: {station: 320.0}
+      grid_ft: 8.0
+      design_h_segments: [{length_ft: 64.0, H_ft: 8}]
+      top_of_wall: {start_station: 256.0, grid_ft: 8.0, elevs: [109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0]}
+      footing_bottom: {steps: [{station: 256.0, elev: 100.0}]}
+paycodes: ./caltrans-b3-retaining-wall.paycodes.yaml
+outputs:
+  dxf: out/caltrans-b3-slope-cases.dxf
+  ifc: out/caltrans-b3-slope-cases.ifc
+  takeoff_map: out/caltrans-b3-slope-cases-takeoff-map.yaml
+project:
+  name: "Caltrans B3 Retaining Wall Slope Cases (example)"
+  epsg: 2226
+  base: [6594500.0, 1943500.0, 100.0]
+  guid_ns: "3b7a5c2e-0000-4000-8000-0000000023b3"
+  facility: {kind: road, name: "B3 Retaining Wall Slope Cases"}
+
+# IFC4X3: the road it serves, its roadside part
+spatial_parts:
+  - {match: ".", part: {name: Roadside, predefined_type: ROADSIDE, usage_type: LATERAL}}

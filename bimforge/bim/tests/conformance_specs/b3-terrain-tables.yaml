@@ -26,7 +26,7 @@ type_5_case_1:
 type_6a_case_1:
   stem_thickness_ft: 0.6354     # 7-5/8"
   footing_thickness_ft: 1.0     # 1'-0"
-  toe_ft: 0.6667                # 8"
+  heel_ft: 0.6667               # 8", the stem's back face to the heel edge
   table:
     4.0: {W_ft: 3.5}
     6.0: {W_ft: 4.5}
