@@ -24,7 +24,7 @@ type_5_case_1:
 type_6a_case_1:
   stem_thickness_ft: 0.6354     # 7-5/8"
   footing_thickness_ft: 1.0     # 1'-0"
-  toe_ft: 0.6667                # 8"
+  heel_ft: 0.6667               # 8", the stem's back face to the heel edge
   table:
     4.0: {W_ft: 3.5}
     6.0: {W_ft: 4.5}
@@ -36,3 +36,45 @@ type_6b_case_1:
   table:
     4.0: {W_ft: 3.0}
     6.0: {W_ft: 4.5}
+
+# The slope cases (P.13): rows of the pack's B3-1B, B3-1C, B3-3B, B3-4B and
+# B3-4C tables, each with its sheet's limit on the slope.
+type_1_case_2:
+  slope: "2:1"
+  max_slope_rise_ft: 40.0
+  stem_top_thickness_ft: 0.9583
+  table:
+    8: {W_ft: 7.6667, C_ft: 2.8333, B_ft: 4.8334, F_ft: 2.0, T_ft: 0.9583, batter: "0.5:12"}
+    10: {W_ft: 8.75, C_ft: 3.0, B_ft: 5.75, F_ft: 2.25, T_ft: 0.9583, batter: "0.5:12"}
+
+type_1_case_3:
+  slope: "1.5:1"
+  max_slope_rise_ft: 5.0
+  stem_top_thickness_ft: 0.9583
+  table:
+    8: {W_ft: 6.75, C_ft: 2.25, B_ft: 4.5, F_ft: 1.3333, T_ft: 0.9583, batter: "0.5:12"}
+    10: {W_ft: 8.1667, C_ft: 2.6667, B_ft: 5.5, F_ft: 1.3333, T_ft: 0.9583, batter: "0.5:12"}
+
+type_1a_case_2:
+  slope: "2:1"
+  max_retained_height_ft: 35.0
+  stem_thickness_ft: 1.0
+  table:
+    8: {W_ft: 6.5833, C_ft: 2.3333, B_ft: 4.25, F_ft: 1.5833}
+    12: {W_ft: 8.25, C_ft: 2.5, B_ft: 5.75, F_ft: 1.75}
+
+type_5_case_2:
+  slope: "2:1"
+  max_retained_height_ft: 35.0
+  stem_top_thickness_ft: 0.9583
+  table:
+    8: {W_ft: 8.8333, F_ft: 1.5, batter: "0.375:12"}
+    12: {W_ft: 11.0, F_ft: 1.8333, batter: "0.625:12"}
+
+type_5_case_3:
+  slope: "1.5:1"
+  max_slope_rise_ft: 5.0
+  stem_top_thickness_ft: 0.9583
+  table:
+    8: {W_ft: 9.25, F_ft: 1.3333, batter: "0.375:12"}
+    12: {W_ft: 10.75, F_ft: 1.5833, batter: "0.625:12"}

@@ -437,46 +437,104 @@ class Datum:
 
 # ---------------------------------------------------------------- wall section
 class WallSection:
-    """Caltrans B3 retaining-wall section as a function of design H.
+    """Caltrans B3 retaining-wall section as a function of design H and the
+    loading case.
 
     Local 2D coordinates, origin at the top of footing on the stem FRONT face:
         x = horizontal, positive toward the RETAINED side (into the backfill)
         y = vertical, positive up; y = 0 is top of footing
 
-    Supported types (sheet -> geometry), read off the 2025 B3 DGN sheets:
-      1   (B3-1A): front (exposed) face VERTICAL, back face battered; W/C/B/F/T
-                   and the back batter all tabulated per design H (H 4'-36').
-      1a  (B3-3A): a DISTINCT type -- constant-thickness VERTICAL stem (no
-                   batter) on a spread footing; W/C/B tabulated (H 4'-12'),
-                   stem T = 1'-0" and footing F = 1'-2" constant.
-      5   (B3-4A): front face BATTERED, back face vertical; only total footing
-                   width W tabulated (H 4'-12') with a per-H front batter, and
-                   stem top T = 11-1/2", footing F = 1'-6", toe 1'-4" constant.
-      6a  (B3-7A): short masonry/concrete VERTICAL stem, H <= 6'; only W
-                   tabulated (H 3'-4"..6'-0"), stem T = 7-5/8" (8" nominal),
-                   footing F = 1'-0", toe 8" constant.
-      6b  (B3-7A): as 6a but the stem sits near the toe (long heel); its own W
-                   table, same constant stem/footing.
+    The loading case names the table group, type_<type>_case_<case>: Case 1
+    is level ground with the variable live load surcharge, Case 2 a 2:1
+    backslope from the gutter or toe-of-slope line, Case 3 a 1-1/2:1 one,
+    each sheet its own table (Type 1: B3-1A/1B/1C; 1A: B3-3A/3B; 5: B3-4A/4B/
+    4C; 6A and 6B: B3-7A/7B). A slope case takes the slope's rise above the
+    gutter or toe-of-slope line, held to the group's limit: max_slope_rise_ft
+    on the rise itself, or max_retained_height_ft on design H plus the rise.
+
+    Supported types (sheet -> geometry), read off the 2025 B3 sheets:
+      1   front (exposed) face VERTICAL, back face battered; W/C/B/F/T and the
+          back batter all tabulated per design H (H 4'-36').
+      1a  a constant-thickness VERTICAL stem (no batter) on a spread footing;
+          W/C/B tabulated (H 4'-12'), stem T = 1'-0"; F constant in Case 1
+          (1'-2"), tabulated in Case 2.
+      5   front face VERTICAL on the line of layout, flush with the footing's
+          front edge (no toe), back face battered; W and the batter
+          tabulated (H 4'-12'), stem top T = 11-1/2"; F constant in Case 1
+          (1'-6"), tabulated in Cases 2 and 3.
+      6a  short masonry/concrete VERTICAL stem, H <= 6'; only W tabulated
+          (H 3'-4"..6'-0"), stem T = 7-5/8" (8" nominal), footing F = 1'-0",
+          the stem near the heel: 8" from its back face to the heel edge.
+      6b  as 6a but the stem near the toe: 8" from the footing's front edge
+          to its front face; its own W table.
 
     W == C + B on every type: C is the toe (footing toe edge to stem FRONT
     face), B the heel (front face to footing heel edge; the stem base lies
-    inside the B span). Design H is the stem height, top of footing to top of
-    wall.
+    inside the B span). Design H is the sheets' Design H: top of footing to
+    finished grade (Case 1) or to the gutter or toe-of-slope line (Cases 2
+    and 3), the wall top projecting above it. It picks the row; `stem_height`
+    defaults to it where the caller knows no top of wall.
     """
 
-    TYPE5_TOE_FT = 1.3333          # B3-4A spread footing section: 1'-4" toe
+    #: B3-1A to B3-4C: "Design H may be exceeded by 6" before going to the
+    #: next size". B3-7A/7B carry no such note, and their Note 3 limits Type 6
+    #: to "Design H of 6'-0" or less": no grace, but the transcription's
+    #: rounding (its keys are to 0.0001 ft: 3'-4" is 3.3333).
+    GRACE_FT = 0.5
+    ROUNDING_FT = 0.001
+    NO_GRACE = ("6a", "6b")
+    #: a slope case's limits on its slope, at least one per group
+    LIMITS = ("max_slope_rise_ft", "max_retained_height_ft")
+    #: the loading cases each type's sheets define
+    CASES = {"1": (1, 2, 3), "1a": (1, 2), "5": (1, 2, 3), "6a": (1, 2),
+             "6b": (1, 2)}
+    #: why a case the sheets define is not built
+    NOT_BUILT = {
+        ("6a", 2): "above Design H 4'-8\" B3-7B thickens the masonry stem "
+                   "to 11-5/8\" over its lowest 3'-4\" Min, and it does not "
+                   "give the footing thickness of every section",
+        ("6b", 2): "above Design H 4'-8\" B3-7B thickens the masonry stem "
+                   "to 11-5/8\" over its lowest 3'-4\" Min, and it does not "
+                   "give the footing thickness of every section",
+    }
 
-    def __init__(self, wall_type, H: float, tables: dict) -> None:
+    def __init__(self, wall_type, H: float, tables: dict, case,
+                 slope_rise_ft: float | None = None) -> None:
         # int 1/5 or str "1a"/"6a"/"6b" -> normalised lower-case tag
         self.wall_type = str(wall_type).strip().lower()
         self.H = float(H)
         wt = self.wall_type
+        if wt not in self.CASES:
+            raise ValueError(f"unsupported wall type {wall_type!r}")
+        self.case = self.loading_case(case)
+        if self.case not in self.CASES[wt]:
+            raise ValueError(
+                f"wall type {wt}: no loading case {self.case} (its sheets "
+                f"define {', '.join(map(str, self.CASES[wt]))})")
+        if (wt, self.case) in self.NOT_BUILT:
+            raise ValueError(
+                f"wall type {wt} case {self.case} is not built: "
+                f"{self.NOT_BUILT[(wt, self.case)]}")
+        tkey = self.group(wt, self.case)
+        if tkey not in tables:
+            raise ValueError(f"wall type {wt} case {self.case}: no {tkey} "
+                             f"in the tables")
+        tt = tables[tkey]
+        #: the slope's rise above the gutter or toe-of-slope line (None in
+        #: Case 1), held to the group's limit
+        self.slope_rise = self._slope_rise(tkey, tt, slope_rise_ft)
+        #: the sheet the group was read from, when the tables say
+        self.sheet = tt.get("sheet")
+        k = self._lookup_key(tt["table"], H, self.grace(wt))
+        t, row = tt["table"][k], (tkey, "table", k)
+
+        def foot():
+            # F tabulated per row (the slope cases), else the group's constant
+            if "F_ft" in t:
+                return t["F_ft"], [row + ("F_ft",)]
+            return tt["footing_thickness_ft"], [(tkey, "footing_thickness_ft")]
 
         if wt in ("1", "1a"):
-            tkey = "type_1_case_1" if wt == "1" else "type_1a_case_1"
-            tt = tables[tkey]
-            k = self._lookup_key(tt["table"], H)
-            t, row = tt["table"][k], (tkey, "table", k)
             self.W, self.C, self.B = t["W_ft"], t["C_ft"], t["B_ft"]
             src = {"W": [row + ("W_ft",)], "C": [row + ("C_ft",)],
                    "B": [row + ("B_ft",)]}
@@ -487,48 +545,49 @@ class WallSection:
                         "batter": [row + ("batter",)]}
             else:                        # 1a: constant vertical stem, no batter
                 self.T = tt["stem_thickness_ft"]
-                self.F = tt["footing_thickness_ft"]
+                self.F, src["F"] = foot()
                 self.batter = 0.0
-                src |= {"T": [(tkey, "stem_thickness_ft")],
-                        "F": [(tkey, "footing_thickness_ft")]}
-            self.front = "vertical"
+                src["T"] = [(tkey, "stem_thickness_ft")]
         elif wt == "5":
-            tkey = "type_5_case_1"
-            tt = tables[tkey]
-            k = self._lookup_key(tt["table"], H)
-            t, row = tt["table"][k], (tkey, "table", k)
+            # the front face is on the line of layout, flush with the
+            # footing's front edge: no toe, the heel the whole width
             self.T = tt["stem_top_thickness_ft"]
-            self.F = tt["footing_thickness_ft"]
+            self.F, f_src = foot()
             self.W = t["W_ft"]
             self.batter = parse_batter(t["batter"])
-            self.C = self.TYPE5_TOE_FT + self.batter * self.H
-            self.B = self.W - self.C
-            self.front = "battered"
-            # the toe is the constant 1'-4" plus the batter's run, so it is
-            # read from the batter, and the heel from the width and the batter
-            src = {"T": [(tkey, "stem_top_thickness_ft")],
-                   "F": [(tkey, "footing_thickness_ft")],
+            self.C = 0.0
+            self.B = self.W
+            src = {"T": [(tkey, "stem_top_thickness_ft")], "F": f_src,
                    "W": [row + ("W_ft",)], "batter": [row + ("batter",)],
-                   "C": [row + ("batter",)],
-                   "B": [row + ("W_ft",), row + ("batter",)]}
-        elif wt in ("6a", "6b"):
-            tkey = f"type_{wt}_case_1"
-            tt = tables[tkey]
-            k = self._lookup_key(tt["table"], H)
-            t, row = tt["table"][k], (tkey, "table", k)
+                   "B": [row + ("W_ft",)]}
+        else:                            # 6a, 6b
             self.T = tt["stem_thickness_ft"]
             self.F = tt["footing_thickness_ft"]
             self.W = t["W_ft"]
             self.batter = 0.0
-            self.C = tt["toe_ft"]        # W tabulated only; toe is constant
-            self.B = self.W - self.C
-            self.front = "vertical"
-            src = {"T": [(tkey, "stem_thickness_ft")],
-                   "F": [(tkey, "footing_thickness_ft")],
-                   "W": [row + ("W_ft",)], "C": [(tkey, "toe_ft")],
-                   "B": [row + ("W_ft",), (tkey, "toe_ft")]}
-        else:
-            raise ValueError(f"unsupported wall type {wall_type!r}")
+            if wt == "6a":
+                # 8" from the stem's back face to the heel edge
+                self.B = self.T + tt["heel_ft"]
+                self.C = self.W - self.B
+                src = {"B": [(tkey, "stem_thickness_ft"), (tkey, "heel_ft")],
+                       "C": [row + ("W_ft",), (tkey, "stem_thickness_ft"),
+                             (tkey, "heel_ft")]}
+            else:
+                # 8" from the footing's front edge to the stem's front face
+                self.C = tt["toe_ft"]
+                self.B = self.W - self.C
+                src = {"C": [(tkey, "toe_ft")],
+                       "B": [row + ("W_ft",), (tkey, "toe_ft")]}
+            src |= {"T": [(tkey, "stem_thickness_ft")],
+                    "F": [(tkey, "footing_thickness_ft")],
+                    "W": [row + ("W_ft",)]}
+        if self.C < 0.0:
+            raise ValueError(f"{tkey} row {k}: W {self.W} is narrower than "
+                             f"the stem and heel {self.B}")
+        # the slope's limit admits the whole section: a project's change to
+        # it routes the elements as modified like any value they read
+        src["slope"] = [(tkey, n) for n in self.LIMITS if n in tt]
+        self.front = "vertical"          # every type's exposed face
         #: {section attribute: [table paths it was read from]} (M.9): which
         #: of the project's changes to the tables reach which part
         self.sources = src
@@ -539,32 +598,86 @@ class WallSection:
         self.stem_base_thickness = self.T + self.batter * self.H
 
     @staticmethod
-    def _lookup_key(table: dict, H: float):
-        """The key of the nearest tabulated design H at or above the
-        requested one (see `_lookup`)."""
-        pairs = sorted((float(k), k) for k in table)
-        for fk, k in pairs:
-            if H <= fk + 0.5:
-                return k
-        raise ValueError(
-            f"design H {H} ft exceeds the tabulated range {pairs[-1][0]} ft")
+    def loading_case(case) -> int:
+        """1, 2 or 3 from an int or its string; anything else refused."""
+        if not isinstance(case, bool) and str(case).strip() in ("1", "2", "3"):
+            return int(str(case).strip())
+        raise ValueError(f"loading case must be 1, 2 or 3, not {case!r}")
 
     @staticmethod
-    def _lookup(table: dict, H: float) -> dict:
+    def group(wall_type, case) -> str:
+        """The table group of a wall type and loading case: type_1a_case_2."""
+        return (f"type_{str(wall_type).strip().lower()}_case_"
+                f"{WallSection.loading_case(case)}")
+
+    @classmethod
+    def grace(cls, wall_type) -> float:
+        """The design H a row may be exceeded by before the next one."""
+        return cls.ROUNDING_FT if str(wall_type).strip().lower() in \
+            cls.NO_GRACE else cls.GRACE_FT
+
+    def _slope_rise(self, tkey, tt, rise):
+        if self.case == 1:
+            if rise is not None:
+                raise ValueError(f"{tkey}: Case 1 is level ground, it takes "
+                                 f"no slope rise (got {rise!r})")
+            return None
+        if isinstance(rise, bool) or not isinstance(rise, (int, float)) \
+                or not rise >= 0.0:
+            raise ValueError(f"{tkey}: Case {self.case} needs the slope's rise "
+                             f"above the gutter or toe of slope, ft >= 0, not "
+                             f"{rise!r}")
+        rise = float(rise)
+        if not any(n in tt for n in self.LIMITS):
+            raise ValueError(
+                f"{tkey}: Case {self.case} tables give no limit on the slope "
+                f"({' or '.join(self.LIMITS)}), so the rise cannot be held "
+                f"to the sheet's")
+        top = tt.get("max_slope_rise_ft")
+        if top is not None and rise > top + 1e-9:
+            raise ValueError(f"{tkey}: a slope rising {rise:g} ft is past the "
+                             f"case's {top:g} ft (sheet {tt.get('sheet')})")
+        top = tt.get("max_retained_height_ft")
+        if top is not None and self.H + rise > top + 1e-9:
+            raise ValueError(
+                f"{tkey}: design H {self.H:g} ft plus a slope rising {rise:g} "
+                f"ft retains {self.H + rise:g} ft, past the case's {top:g} ft "
+                f"(sheet {tt.get('sheet')})")
+        return rise
+
+    @staticmethod
+    def _lookup_key(table: dict, H: float, grace: float = GRACE_FT):
+        """The key of the nearest tabulated design H at or above the
+        requested one, less `grace` (see `_lookup`)."""
+        pairs = sorted((float(k), k) for k in table)
+        for fk, k in pairs:
+            if H <= fk + grace:
+                return k
+        raise ValueError(
+            f"design H {H} ft exceeds the tabulated range {pairs[-1][0]} ft"
+            + (f" (+{grace:g} ft grace)" if grace >= 0.5 else ""))
+
+    @classmethod
+    def row_key(cls, path, table: dict, H: float):
+        """`StructureModel.row_lookup`: the row the family would choose in
+        the table at `path` ((group, "table")), with its type's grace."""
+        wt = str(path[0]).split("_case_")[0].removeprefix("type_")
+        return cls._lookup_key(table, H, cls.grace(wt))
+
+    @staticmethod
+    def _lookup(table: dict, H: float, grace: float = GRACE_FT) -> dict:
         """Nearest tabulated design H at or above the requested one.
 
-        The B3 sheets note "Design H may be exceeded by 6 in before going to the
-        next size", so round UP to the next tabulated size. Keys may be int or
-        float feet (Type 6 uses 8-in increments); the original key is preserved.
+        The B3-1 to B3-4 sheets note "Design H may be exceeded by 6 in before
+        going to the next size", so round UP to the next tabulated size with
+        that grace (none for Type 6). Keys may be int or float feet (Type 6
+        uses 8-in increments); the original key is preserved.
         """
-        return table[WallSection._lookup_key(table, H)]
+        return table[WallSection._lookup_key(table, H, grace)]
 
     # -- section outlines ---------------------------------------------------
     def stem_polygon(self) -> list[tuple[float, float]]:
         H, T, b = self.H, self.T, self.batter
-        if self.front == "battered":
-            # type 5: front face battered, back face vertical at x = T
-            return [(-b * H, 0.0), (0.0, H), (T, H), (T, 0.0)]
         # vertical front face at x = 0; back face battered (b = 0 => rectangle)
         return [(0.0, 0.0), (0.0, H), (T, H), (T + b * H, 0.0)]
 
@@ -577,9 +690,8 @@ class WallSection:
         return poly_area(self.stem_polygon()) + poly_area(self.footing_polygon())
 
     def front_face_x(self, y: float) -> float:
-        """Horizontal position of the exposed face at height y above top of footing."""
-        if self.front == "battered":
-            return -self.batter * (self.H - y)
+        """Horizontal position of the exposed face at height y above top of
+        footing: every type's is vertical, on the line of layout."""
         return 0.0
 
 
@@ -622,8 +734,9 @@ class AlignmentModel:
             self._datum = Datum(self.data["datum"]["horizontal"]["epsg"])
         return self._datum
 
-    def wall_section(self, wall_type: int, H: float) -> WallSection:
-        return WallSection(wall_type, H, self.wall_tables)
+    def wall_section(self, wall_type: int, H: float, case,
+                     slope_rise_ft: float | None = None) -> WallSection:
+        return WallSection(wall_type, H, self.wall_tables, case, slope_rise_ft)
 
     def wall(self, name: str) -> dict:
         return self.data["retaining_walls"][name]

@@ -626,7 +626,9 @@ def test_b3_wall_sends_class_type_plan_parameters_formula_and_model(
         assert e["class_uri"] == fd.class_uri(code)
         assert e["type_name"] == fd.type_name(code)
         assert e["standard_plan"] == fd.standard_plan(code)
-        assert set(e["parameters"]) == set(fd.dimensions(code))
+        # a text dimension (LoadingCase) is not sent: no length or ratio
+        assert set(e["parameters"]) == {d for d in fd.dimensions(code)
+                                         if fd.measure(d) != fd.TEXT}
         assert e["quantities"]["concrete_cy"]["formula"] ==             "Length * Width * Height"
         assert e["based_on"] == code
         # the example's own Type 1 rows are rounded off the packaged ones

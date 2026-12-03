@@ -28,7 +28,8 @@ def emitted_footing(tmp_path):
         el = Element.from_geometry(p.name, p, ifc_class="IfcFooting")
         el.family_class = overrides.pop("family_class", CLASS)
         if el.family_class:                 # a class's required dimensions
-            el.dimensions = {"DesignHeight": 8.0, "ToeWidth": 2.3333,
+            el.dimensions = {"DesignHeight": 8.0, "LoadingCase": "1",
+                             "ToeWidth": 2.3333,
                              "HeelWidth": 4.25}
         for k, v in overrides.items():
             setattr(el, k, v)

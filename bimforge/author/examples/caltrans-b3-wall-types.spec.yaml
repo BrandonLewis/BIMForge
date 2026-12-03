@@ -1,4 +1,5 @@
-# One B3 wall of every supported type (1, 1A, 5, 6A, 6B) on a skewed tangent,
+# One B3 wall of every supported type (1, 1A, 5, 6A, 6B), each on level ground
+# (loading case 1; the slope cases are caltrans-b3-slope-cases), on a skewed tangent,
 # the retained side alternating: the constant-thickness stems (1A, 6A,
 # 6B) are written with a material layer set, the battered ones without.
 family: standard-plan
@@ -11,6 +12,7 @@ params:
   walls:
     - name: T1
       wall_type: 1
+      loading_case: 1
       front_side: Lt
       beg: {station: 0.0}
       end: {station: 64.0}
@@ -20,6 +22,7 @@ params:
       footing_bottom: {steps: [{station: 0.0, elev: 100.0}]}
     - name: T1a
       wall_type: 1a
+      loading_case: 1
       front_side: Rt
       beg: {station: 64.0}
       end: {station: 128.0}
@@ -29,6 +32,7 @@ params:
       footing_bottom: {steps: [{station: 64.0, elev: 100.0}]}
     - name: T5
       wall_type: 5
+      loading_case: 1
       front_side: Lt
       beg: {station: 128.0}
       end: {station: 192.0}
@@ -38,6 +42,7 @@ params:
       footing_bottom: {steps: [{station: 128.0, elev: 100.0}]}
     - name: T6a
       wall_type: 6a
+      loading_case: 1
       front_side: Rt
       beg: {station: 192.0}
       end: {station: 256.0}
@@ -47,6 +52,7 @@ params:
       footing_bottom: {steps: [{station: 192.0, elev: 100.0}]}
     - name: T6b
       wall_type: 6b
+      loading_case: 1
       front_side: Lt
       beg: {station: 256.0}
       end: {station: 320.0}

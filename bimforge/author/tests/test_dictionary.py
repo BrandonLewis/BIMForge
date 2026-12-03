@@ -56,7 +56,7 @@ yaml = pytest.importorskip("yaml")
 
 EXAMPLES = ("concrete-barrier-842", "concrete-barrier-732sw", "bridge-standard",
             "caltrans-b3-retaining-wall", "caltrans-b3-wall-types",
-            "sacramento-county-9-26h-headwall")
+            "caltrans-b3-slope-cases", "sacramento-county-9-26h-headwall")
 
 
 @pytest.fixture(scope="module")
@@ -192,7 +192,8 @@ def test_constant_stems_are_layered_and_the_rest_plain(built):
     layered = set()
     for el in model.by_type("IfcWall") + model.by_type("IfcFooting"):
         mat = ue.get_material(el)
-        wall_type = el.Name.split()[0][1:].lower()           # "T1a ..." -> "1a"
+        # "T1a ..." -> "1a", "T1ac2 ..." (Type 1A, Case 2) -> "1a"
+        wall_type = el.Name.split()[0][1:].lower().split("c")[0]
         if el.is_a("IfcWall") and wall_type in CONSTANT_STEM:
             assert mat.is_a("IfcMaterialLayerSetUsage"), el.Name
             assert mat.LayerSetDirection == "AXIS2"
@@ -266,14 +267,29 @@ def test_b3_dimensions_are_the_sections(built):
     tables = _yaml.safe_load(
         (files("bimforge.author") / "examples" / "caltrans-b3-tables.example.yaml")
         .read_text("utf-8"))
-    model = built[EXAMPLES.index("caltrans-b3-wall-types")]
     k = 0.3048 * 1200 / 3937 / 0.3048            # us-survey-ft -> m
-    heights = {"T1": 8, "T1a": 8, "T5": 8, "T6a": 6, "T6b": 6}
-    for el in model.by_type("IfcWall") + model.by_type("IfcFooting"):
+    heights = {"T1": 8, "T1a": 8, "T5": 8, "T6a": 6, "T6b": 6, "T1c2": 8,
+               "T1c3": 8, "T1ac2": 8, "T5c2": 8, "T5c3": 8}
+    # the slope cases' walls: (loading case, the slope's rise, ft)
+    slopes = {"T1c2": (2, 6.0), "T1c3": (3, 4.0), "T1ac2": (2, 6.0),
+              "T5c2": (2, 6.0), "T5c3": (3, 4.0)}
+    els = [el for name in ("caltrans-b3-wall-types", "caltrans-b3-slope-cases")
+           for m in [built[EXAMPLES.index(name)]]
+           for el in m.by_type("IfcWall") + m.by_type("IfcFooting")]
+    assert {el.Name.split()[0] for el in els} == set(heights)
+    for el in els:
         dims = {n: p.NominalValue.wrappedValue
                 for n, p in ue_pset(el, fd.DIMENSIONS).items()}
         tag = el.Name.split()[0]
         assert abs(dims["DesignHeight"] - heights[tag] * k) < 1e-9, el.Name
+        case, rise = slopes.get(tag, (1, None))
+        assert dims["LoadingCase"] == str(case), el.Name
+        if rise is None:
+            assert "SlopeRise" not in dims, el.Name
+        else:
+            assert abs(dims["SlopeRise"] - rise * k) < 1e-9, el.Name
+        if tag in ("T5", "T5c2", "T5c3") and el.is_a("IfcFooting"):
+            assert dims["ToeWidth"] == 0.0, el.Name     # B3-4A/4B/4C: no toe
         if tag == "T6a" and el.is_a("IfcWall"):
             assert abs(dims["StemThickness"]
                        - tables["type_6a_case_1"]["stem_thickness_ft"] * k) < 1e-9

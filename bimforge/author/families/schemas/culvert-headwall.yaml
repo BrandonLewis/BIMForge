@@ -141,6 +141,7 @@ tables:
       type: object
       required: [table]
       properties:
+        sheet: {type: string, description: "the standard plan sheet"}
         # in the pack and the examples; WallSection reads the row's T_ft
         stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
         table:

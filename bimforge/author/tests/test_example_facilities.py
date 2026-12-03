@@ -28,6 +28,7 @@ FACILITIES = {
     "caltrans-culvert-wingwall": ("IfcBridge", "CULVERT", {"ABUTMENT"}),
     "caltrans-b3-retaining-wall": ("IfcRoad", None, {"ROADSIDE"}),
     "caltrans-b3-wall-types": ("IfcRoad", None, {"ROADSIDE"}),
+    "caltrans-b3-slope-cases": ("IfcRoad", None, {"ROADSIDE"}),
     "caltrans-d90-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "caltrans-pipe-headwall": ("IfcRoad", None, {"ROADSIDE"}),
     "concrete-barrier-732sw": ("IfcRoad", None, {"ROADSIDE"}),

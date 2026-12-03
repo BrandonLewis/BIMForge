@@ -224,7 +224,7 @@
       "Code": "retaining-wall-b3-type-1",
       "Name": "Retaining wall Type 1",
       "ClassType": "Class",
-      "Definition": "The stem of a Caltrans Type 1 retaining wall: front face vertical, back face battered. Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "Definition": "The stem of a Caltrans Type 1 retaining wall: front face vertical, back face battered, on level ground (loading case 1). Each slice of the run between grid points and design-H breaks is one wall of this type.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -243,6 +243,13 @@
         {
           "Code": "DesignHeight",
           "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
           "PropertySet": "BIMForge_Dimensions",
           "IsRequired": true,
           "Description": "A dimension that sizes the element (M.2)."
@@ -298,6 +305,13 @@
           "Description": "A dimension that sizes the element (M.2)."
         },
         {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
           "Code": "ToeWidth",
           "PropertyCode": "ToeWidth",
           "PropertySet": "BIMForge_Dimensions",
@@ -320,10 +334,264 @@
       ]
     },
     {
+      "Code": "retaining-wall-b3-type-1-case-2",
+      "Name": "Retaining wall Type 1 (Case 2)",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type 1 retaining wall: front face vertical, back face battered, under a 2:1 backslope rising from the gutter or toe-of-slope line (loading case 2). Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-1B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "B3-1B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemThickness",
+          "PropertyCode": "StemThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemBaseThickness",
+          "PropertyCode": "StemBaseThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "Batter",
+          "PropertyCode": "Batter",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "retaining-wall-b3-type-1-case-2-footing",
+      "Name": "Retaining wall Type 1 (Case 2) footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type 1 retaining wall's stem under a 2:1 backslope rising from the gutter or toe-of-slope line (loading case 2), sliced as the stem is.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-1B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "B3-1B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "ToeWidth",
+          "PropertyCode": "ToeWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "HeelWidth",
+          "PropertyCode": "HeelWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/retaining-wall-b3-type-1-case-2"
+        }
+      ]
+    },
+    {
+      "Code": "retaining-wall-b3-type-1-case-3",
+      "Name": "Retaining wall Type 1 (Case 3)",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type 1 retaining wall: front face vertical, back face battered, under a 1-1/2:1 backslope rising from the gutter or toe-of-slope line (loading case 3). Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-1C",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "B3-1C",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemThickness",
+          "PropertyCode": "StemThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemBaseThickness",
+          "PropertyCode": "StemBaseThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "Batter",
+          "PropertyCode": "Batter",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "retaining-wall-b3-type-1-case-3-footing",
+      "Name": "Retaining wall Type 1 (Case 3) footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type 1 retaining wall's stem under a 1-1/2:1 backslope rising from the gutter or toe-of-slope line (loading case 3), sliced as the stem is.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-1C",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "B3-1C",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "ToeWidth",
+          "PropertyCode": "ToeWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "HeelWidth",
+          "PropertyCode": "HeelWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/retaining-wall-b3-type-1-case-3"
+        }
+      ]
+    },
+    {
       "Code": "retaining-wall-b3-type-1a",
       "Name": "Retaining wall Type 1A",
       "ClassType": "Class",
-      "Definition": "The stem of a Caltrans Type 1A retaining wall: a constant-thickness vertical stem. Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "Definition": "The stem of a Caltrans Type 1A retaining wall: a constant-thickness vertical stem, on level ground (loading case 1). Each slice of the run between grid points and design-H breaks is one wall of this type.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -342,6 +610,13 @@
         {
           "Code": "DesignHeight",
           "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
           "PropertySet": "BIMForge_Dimensions",
           "IsRequired": true,
           "Description": "A dimension that sizes the element (M.2)."
@@ -383,6 +658,13 @@
           "Description": "A dimension that sizes the element (M.2)."
         },
         {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
           "Code": "ToeWidth",
           "PropertyCode": "ToeWidth",
           "PropertySet": "BIMForge_Dimensions",
@@ -405,10 +687,123 @@
       ]
     },
     {
+      "Code": "retaining-wall-b3-type-1a-case-2",
+      "Name": "Retaining wall Type 1A (Case 2)",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type 1A retaining wall: a constant-thickness vertical stem, under a 2:1 backslope rising from the gutter or toe-of-slope line (loading case 2). Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-3B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "B3-3B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemThickness",
+          "PropertyCode": "StemThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "retaining-wall-b3-type-1a-case-2-footing",
+      "Name": "Retaining wall Type 1A (Case 2) footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type 1A retaining wall's stem under a 2:1 backslope rising from the gutter or toe-of-slope line (loading case 2), sliced as the stem is.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-3B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "B3-3B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "ToeWidth",
+          "PropertyCode": "ToeWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "HeelWidth",
+          "PropertyCode": "HeelWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/retaining-wall-b3-type-1a-case-2"
+        }
+      ]
+    },
+    {
       "Code": "retaining-wall-b3-type-5",
       "Name": "Retaining wall Type 5",
       "ClassType": "Class",
-      "Definition": "The stem of a Caltrans Type 5 retaining wall: front face battered, back face vertical. Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "Definition": "The stem of a Caltrans Type 5 retaining wall: front face vertical, flush with the footing's front edge; back face battered, on level ground (loading case 1). Each slice of the run between grid points and design-H breaks is one wall of this type.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -427,6 +822,13 @@
         {
           "Code": "DesignHeight",
           "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
           "PropertySet": "BIMForge_Dimensions",
           "IsRequired": true,
           "Description": "A dimension that sizes the element (M.2)."
@@ -482,6 +884,13 @@
           "Description": "A dimension that sizes the element (M.2)."
         },
         {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
           "Code": "ToeWidth",
           "PropertyCode": "ToeWidth",
           "PropertySet": "BIMForge_Dimensions",
@@ -504,10 +913,264 @@
       ]
     },
     {
+      "Code": "retaining-wall-b3-type-5-case-2",
+      "Name": "Retaining wall Type 5 (Case 2)",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type 5 retaining wall: front face vertical, flush with the footing's front edge; back face battered, under a 2:1 backslope rising from the gutter or toe-of-slope line (loading case 2). Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-4B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "B3-4B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemThickness",
+          "PropertyCode": "StemThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemBaseThickness",
+          "PropertyCode": "StemBaseThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "Batter",
+          "PropertyCode": "Batter",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "retaining-wall-b3-type-5-case-2-footing",
+      "Name": "Retaining wall Type 5 (Case 2) footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type 5 retaining wall's stem under a 2:1 backslope rising from the gutter or toe-of-slope line (loading case 2), sliced as the stem is.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-4B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "B3-4B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "ToeWidth",
+          "PropertyCode": "ToeWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "HeelWidth",
+          "PropertyCode": "HeelWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/retaining-wall-b3-type-5-case-2"
+        }
+      ]
+    },
+    {
+      "Code": "retaining-wall-b3-type-5-case-3",
+      "Name": "Retaining wall Type 5 (Case 3)",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type 5 retaining wall: front face vertical, flush with the footing's front edge; back face battered, under a 1-1/2:1 backslope rising from the gutter or toe-of-slope line (loading case 3). Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-4C",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "B3-4C",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemThickness",
+          "PropertyCode": "StemThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemBaseThickness",
+          "PropertyCode": "StemBaseThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "Batter",
+          "PropertyCode": "Batter",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "retaining-wall-b3-type-5-case-3-footing",
+      "Name": "Retaining wall Type 5 (Case 3) footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type 5 retaining wall's stem under a 1-1/2:1 backslope rising from the gutter or toe-of-slope line (loading case 3), sliced as the stem is.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B3-4C",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "B3-4C",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "ToeWidth",
+          "PropertyCode": "ToeWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "HeelWidth",
+          "PropertyCode": "HeelWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/retaining-wall-b3-type-5-case-3"
+        }
+      ]
+    },
+    {
       "Code": "retaining-wall-b3-type-6a",
       "Name": "Retaining wall Type 6A",
       "ClassType": "Class",
-      "Definition": "The stem of a Caltrans Type 6A retaining wall: a short vertical stem, at most 6 ft high. Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "Definition": "The stem of a Caltrans Type 6A retaining wall: a short vertical stem, at most 6 ft high, set near the heel, on level ground (loading case 1). Each slice of the run between grid points and design-H breaks is one wall of this type.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -526,6 +1189,13 @@
         {
           "Code": "DesignHeight",
           "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
           "PropertySet": "BIMForge_Dimensions",
           "IsRequired": true,
           "Description": "A dimension that sizes the element (M.2)."
@@ -567,6 +1237,13 @@
           "Description": "A dimension that sizes the element (M.2)."
         },
         {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
           "Code": "ToeWidth",
           "PropertyCode": "ToeWidth",
           "PropertySet": "BIMForge_Dimensions",
@@ -592,7 +1269,7 @@
       "Code": "retaining-wall-b3-type-6b",
       "Name": "Retaining wall Type 6B",
       "ClassType": "Class",
-      "Definition": "The stem of a Caltrans Type 6B retaining wall: a short vertical stem set near the toe, with a long heel. Each slice of the run between grid points and design-H breaks is one wall of this type.",
+      "Definition": "The stem of a Caltrans Type 6B retaining wall: a short vertical stem set near the toe, with a long heel, on level ground (loading case 1). Each slice of the run between grid points and design-H breaks is one wall of this type.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -611,6 +1288,13 @@
         {
           "Code": "DesignHeight",
           "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
           "PropertySet": "BIMForge_Dimensions",
           "IsRequired": true,
           "Description": "A dimension that sizes the element (M.2)."
@@ -647,6 +1331,13 @@
         {
           "Code": "DesignHeight",
           "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
           "PropertySet": "BIMForge_Dimensions",
           "IsRequired": true,
           "Description": "A dimension that sizes the element (M.2)."
@@ -1232,7 +1923,26 @@
       "Units": [
         "m"
       ],
-      "Definition": "Design H: the height a standard plan's table is entered with, top of footing to top of wall.",
+      "Definition": "Design H: the height a standard plan's table is entered with, as the plan draws it. On the Caltrans B3 sheets, from the top of footing to finished grade (loading case 1) or to the gutter or toe-of-slope line (cases 2 and 3), the wall top projecting above it.",
+      "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities. Measured in the project length unit."
+    },
+    {
+      "Code": "LoadingCase",
+      "Name": "LoadingCase",
+      "DataType": "String",
+      "Definition": "The loading case whose table a Caltrans B3 retaining wall is built from: 1, level ground with the variable live load surcharge; 2, a 2:1 backslope; 3, a 1-1/2:1 backslope, each rising from the gutter or toe-of-slope line.",
+      "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities."
+    },
+    {
+      "Code": "SlopeRise",
+      "Name": "SlopeRise",
+      "DataType": "Real",
+      "Dimension": "1 0 0 0 0 0 0",
+      "PhysicalQuantity": "length",
+      "Units": [
+        "m"
+      ],
+      "Definition": "Rise of a Caltrans B3 wall's backslope above the gutter or toe-of-slope line (loading cases 2 and 3), which the case's sheet limits.",
       "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities. Measured in the project length unit."
     },
     {
@@ -1256,7 +1966,7 @@
       "Units": [
         "m"
       ],
-      "Definition": "Stem thickness at the top of the footing: T plus the batter times the design height.",
+      "Definition": "Stem thickness at the top of the footing: T plus the batter times the stem's height, top of footing to top of wall.",
       "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities. Measured in the project length unit."
     },
     {

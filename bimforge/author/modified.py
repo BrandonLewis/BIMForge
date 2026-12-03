@@ -138,14 +138,14 @@ def _at(tables, path: tuple):
 def _row_differences(el, lookup, baseline: dict, source: str) -> list:
     """A "Row" difference for each of `el.table_rows` the standard would
     choose another row of (or has no such table, or no row for that H):
-    `lookup(table, H)` is how the family chooses one."""
+    `lookup(path, table, H)` is how the family chooses one."""
     out = []
     for path, (H, key) in el.table_rows.items():
         table = _at(baseline, path)
         std = None
         if isinstance(table, dict) and table:
             try:
-                std = lookup(table, H)
+                std = lookup(path, table, H)
             except ValueError:              # H beyond the standard's rows
                 pass
         if std is not None and _same(std, key):

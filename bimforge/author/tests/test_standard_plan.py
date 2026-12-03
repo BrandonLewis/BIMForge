@@ -24,7 +24,7 @@ PARAMS = {
                            "length": 64.0}]},
     "tables": TABLES,
     "walls": [{
-        "name": "R1", "wall_type": 1, "front_side": "Lt",
+        "name": "R1", "wall_type": 1, "loading_case": 1, "front_side": "Lt",
         "beg": {"station": 0.0}, "end": {"station": 64.0}, "grid_ft": 8.0,
         "design_h_segments": [{"length_ft": 32.0, "H_ft": 8},
                               {"length_ft": 32.0, "H_ft": 10}],
@@ -93,7 +93,7 @@ def test_b3_paycodes_classify_footing_and_stem():
 
 
 TABLES6 = {"type_6a_case_1": {
-    "stem_thickness_ft": 0.6354, "footing_thickness_ft": 1.0, "toe_ft": 0.6667,
+    "stem_thickness_ft": 0.6354, "footing_thickness_ft": 1.0, "heel_ft": 0.6667,
     "table": {4.0: {"W_ft": 3.5}, 6.0: {"W_ft": 4.5}}}}
 
 PARAMS6 = {
@@ -102,7 +102,7 @@ PARAMS6 = {
                            "length": 16.0}]},
     "tables": TABLES6,
     "walls": [{
-        "name": "W6", "wall_type": "6a", "front_side": "Lt",
+        "name": "W6", "wall_type": "6a", "loading_case": 1, "front_side": "Lt",
         "beg": {"station": 0.0}, "end": {"station": 16.0}, "grid_ft": 8.0,
         "design_h_segments": [{"length_ft": 16.0, "H_ft": 6}],
         "top_of_wall": {"start_station": 0.0, "grid_ft": 8.0,

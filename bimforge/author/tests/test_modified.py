@@ -158,7 +158,7 @@ def _row_el(H, key):
 def test_a_row_the_standard_would_not_choose_is_a_row_difference():
     from bimforge.author.modified import assign_routes
     el = _row_el(10.0, 12)               # the project has no row 10
-    assign_routes(_Model(el, row_lookup=WallSection._lookup_key), [],
+    assign_routes(_Model(el, row_lookup=WallSection.row_key), [],
                   "caltrans/2025/b3-retaining-wall", baseline=_BASELINE)
     assert el.route == "modified-by-value"
     assert el.differences == [{
@@ -169,7 +169,7 @@ def test_a_row_the_standard_would_not_choose_is_a_row_difference():
 def test_the_row_the_standard_chooses_is_standard():
     from bimforge.author.modified import assign_routes
     el = _row_el(8.0, 8)
-    assign_routes(_Model(el, row_lookup=WallSection._lookup_key), [], "s",
+    assign_routes(_Model(el, row_lookup=WallSection.row_key), [], "s",
                   baseline=_BASELINE)
     assert el.route == "standard" and el.differences == []
 
@@ -177,7 +177,7 @@ def test_the_row_the_standard_chooses_is_standard():
 def test_a_table_the_standard_does_not_have_is_a_row_difference():
     from bimforge.author.modified import assign_routes
     el = _el("f", rows={("type_9_case_1", "table"): (8.0, 8)})
-    assign_routes(_Model(el, row_lookup=WallSection._lookup_key), [], "s",
+    assign_routes(_Model(el, row_lookup=WallSection.row_key), [], "s",
                   baseline=_BASELINE)
     assert el.differences == [{"name": "Row", "standard": None, "actual": 8,
                                "source": "s type_9_case_1.table"}]
