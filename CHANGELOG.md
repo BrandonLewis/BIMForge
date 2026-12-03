@@ -2,6 +2,35 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For every IFC reader: each element now carries `BIMForge_Fingerprint`
+(C.16).** `build` and `dxf2bim` write it on every IfcElement: a hash each of
+the element's attributes, placement, shape and property sets, the names of
+the sets covered, and the method. It adds one property set per element and
+moves no GlobalId; ignore it if you don't need it. A tool that edits a
+model of ours leaves it alone.
+
+### Fixed
+
+- `est-bim schedule --returned` now reports a returned file's edits to our
+  elements. It used to check only tasks, controls and resources, so an
+  element another tool moved, reshaped, renamed, re-propertied, split or
+  deleted was rebuilt from the source without a word, against
+  `docs/globalid-contract.md`. Each element is checked against its own
+  fingerprint, not the rebuild, so a spec changed since the issue never
+  reads as a downstream edit. The report (`<out>.carry.json`) gains
+  `changed` (which parts) on each modified element, `not_returned` (ours the
+  rebuild has and the returned file does not), `proposed` and `unchecked`
+  (elements from a file written before this change).
+- A piece another tool split from one of our elements (an element naming
+  ours in a `ParentGlobalId` property, with `StationStart`, `StationEnd`
+  and `Alignment` beside it) was carried onto the rebuild beside our whole
+  element, counting the quantity twice. It is now held back with what makes
+  it up and reported in `proposed`, its parent and stations included, for
+  the spec to take (M.16, M.18). The convention is in
+  `docs/globalid-contract.md`.
+
 ## 0.1.136 — 2026-11-30
 
 **For every IFC reader (ProjectCommand and BidSheet.ai among them):

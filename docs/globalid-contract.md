@@ -132,6 +132,20 @@ from ours (`stable_ids.foreign`).
 A change to bimforge's own plan comes as a BCF topic against our GlobalIds and
 is made in the source.
 
+A tool that splits one of our elements (to hand part of a run to a sub, say)
+writes each piece as its own element with its own GlobalId, and names the
+element it came from in a property set of its own:
+
+- `ParentGlobalId`: our element's GlobalId (IfcGloballyUniqueId or a label);
+- `StationStart`, `StationEnd`: the piece's station range along `Alignment`,
+  in the project's length unit, as `BIMForge_LinearReference` measures them;
+- `Alignment`: the IfcAlignment's Name or GlobalId.
+
+The stations are read as data; a clipping solid on the piece, if it has one,
+is for viewers and is not read. Until the spec can take the split (M.16 for
+our models, M.18 for others'), the pieces are held back on a rebuild and
+reported, never carried beside our whole element.
+
 Which schedule a reader plays:
 
 1. Schedules whose tasks are tied by IfcRelDefinesByObject form a group.
@@ -161,6 +175,16 @@ read, so a file holding fewer additions than the last one reads as it is. An
 addition's ChangeAction (ADDED or MODIFIED) does not matter; only our own
 entities are checked for change.
 
+Our elements are checked against their own fingerprint (C.16), not against
+the rebuild, so a spec changed since the file was issued never reads as a
+downstream edit. `build` and `dxf2bim` write `BIMForge_Fingerprint` on every
+IfcElement (`bimforge/bim/fingerprint.py`): a hash each of its attributes,
+placement, shape and property sets, and the names of the sets covered. A set
+added later, by a downstream tool or by one of our own later steps
+(`est-bim stations`), is not covered, so adding one is not an edit. An
+element from a file written before C.16 has no fingerprint and is counted as
+unchecked.
+
 The report (`<out>.carry.json`) lists what no longer lines up:
 
 - an addition dropped because nothing is left to relate;
@@ -169,7 +193,15 @@ The report (`<out>.carry.json`) lists what no longer lines up:
   no downstream task does (only when the returned file has a schedule of its
   own);
 - our entities the returned file changed. They are rebuilt from the source,
-  so that change is lost, but named.
+  so that change is lost, but named; an element with what changed on it
+  (attributes, placement, shape, sets);
+- our elements the rebuild has and the returned file does not: deleted
+  downstream, or new in the source since the issue (the report cannot tell
+  which);
+- pieces held back, each with the element it names as its parent and its
+  stations: a proposed edit for the spec. What else hangs from a piece (an
+  approval on it, a task building it) has nothing left to relate and is
+  reported dropped.
 
 A returned file from another project is refused. bimforge writes its schedule
 as PLANNED (or the source's `schedule_type`), with CreationDate taken from the

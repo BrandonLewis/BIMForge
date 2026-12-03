@@ -2670,6 +2670,11 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     # ifcopenshell.api set-unions reorder members nondeterministically) — after
     # the sweep, so the sort keys are the final GlobalIds.
     _pin_relationship_order(f)
+    # each element's fingerprint (C.16), over everything above, so a
+    # returned file shows by itself which of ours another tool changed
+    from bimforge.bim import fingerprint
+    for product in f.by_type("IfcElement"):
+        fingerprint.write(f, product, ctx.guid)
     # last, so a model without a named source is identified by all of it
     if identify:
         from bimforge.bim import model_identity

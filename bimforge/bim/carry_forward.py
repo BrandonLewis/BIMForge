@@ -30,15 +30,35 @@ lines up: additions whose target is gone (dropped, or the whole relationship
 when nothing is left to relate), our tasks and elements no downstream task
 covers, and our entities the returned file changed anyway (they are rebuilt
 from the source, so that edit is lost, but loudly).
+
+Our elements are checked against their own fingerprint (C.16,
+bimforge.bim.fingerprint), not against the rebuild, so a spec changed since
+the file was issued never reads as a downstream edit: each element of ours
+another tool changed is named with what changed (attributes, placement,
+shape, sets). Ours the rebuild has and the returned file does not are listed
+too: deleted downstream, or new in the source since the issue.
+
+An element another tool added that names one of ours as its parent (a
+`ParentGlobalId` property in any of its sets: a split piece) is held back,
+not carried, with what makes it up (its own sets, type, containment,
+material): carrying it would put the piece beside our rebuilt whole and count
+the quantity twice. It is reported as a proposed edit, with its parent and
+any StationStart, StationEnd and Alignment beside the ParentGlobalId, for the
+spec to take (M.16, M.18); what else hangs from it is reported dropped.
 """
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
+from bimforge.bim import fingerprint
 from bimforge.bim.stable_ids import _ends, foreign
 
 # what a changed entity of ours is looked for in: what the embedders write
 _OURS = ("IfcProcess", "IfcControl", "IfcResource")
+# a held piece's own relationships: what makes it up, held with it
+_PIECE_RELS = ("IfcRelDefinesByProperties", "IfcRelDefinesByType",
+               "IfcRelContainedInSpatialStructure", "IfcRelAssociatesMaterial")
+PARENT = "ParentGlobalId"
 
 
 @dataclass
@@ -52,6 +72,13 @@ class CarryReport:
     uncovered_tasks: list[dict] = field(default_factory=list)
     uncovered_elements: list[dict] = field(default_factory=list)
     modified: list[dict] = field(default_factory=list)
+    #: elements another tool added naming one of ours as their parent, held
+    #: back: {global_id, class, name, parent, set, station_start, ...}
+    proposed: list[dict] = field(default_factory=list)
+    #: ours the rebuild has and the returned file does not
+    not_returned: list[dict] = field(default_factory=list)
+    #: elements of ours with no fingerprint (a file from before C.16)
+    unchecked: int = 0
     #: checks moved off the old generic quantity sets (M.17):
     #: {global_id, class, name, from, to}
     moved: list[dict] = field(default_factory=list)
@@ -79,6 +106,7 @@ class _Copier:
         self.src, self.dst = src, dst
         self.memo: dict[int, object] = {}
         self.missing: dict[str, object] = {}       # GlobalId -> returned entity
+        self.held: set[int] = set()                # held back: never copied
 
     def _ours(self, ent):
         try:
@@ -97,6 +125,9 @@ class _Copier:
             return self.dst.create_entity(ent.is_a(), ent.wrappedValue)
         if ent.id() in self.memo:
             return self.memo[ent.id()]
+        if ent.id() in self.held:
+            self.missing[ent.GlobalId] = ent
+            return None
         if ent.is_a("IfcRoot") and not foreign(ent):
             hit = self._ours(ent)
             self.memo[ent.id()] = hit
@@ -186,6 +217,11 @@ def carry_forward(returned, rebuilt) -> CarryReport:
     added = [e for e in returned.by_type("IfcRoot") if foreign(e)]
     report.applications = sorted({_app(e) for e in added})
     copier = _Copier(returned, rebuilt)
+    pieces, held = _held(returned, rebuilt, added, report)
+    # all of it, so a reference from something carried (a type's
+    # IfcRelDeclares) cannot bring a held definition back
+    copier.held = held
+    added = [e for e in added if e.id() not in held]
 
     def present(ent) -> bool:
         try:
@@ -221,13 +257,142 @@ def carry_forward(returned, rebuilt) -> CarryReport:
     report.links = _resource_links(returned, copier)
     _move_checks(rebuilt, report)
     for gid, ent in copier.missing.items():
+        if ent.id() in copier.held:
+            continue
         if not any(gid in [m["global_id"] for m in r["missing"]]
                    for r in report.vanished + report.dropped):
             report.vanished.append({**_label(ent), "missing": [_label(ent)]})
 
     _modified(returned, rebuilt, report)
+    _elements(returned, rebuilt, report)
     _uncovered(rebuilt, report)
     return report
+
+
+def _ours(ent, rebuilt) -> bool:
+    """An entity of ours: unstamped, or stamped by an editor that kept our
+    GlobalId (the rebuild has it) and our fingerprint."""
+    if not foreign(ent):
+        return True
+    try:
+        rebuilt.by_guid(ent.GlobalId)
+    except RuntimeError:
+        return False
+    return fingerprint.read(ent) is not None
+
+
+def _parent(piece, returned, rebuilt):
+    """(parent, set, props) when a set on `piece` names one of our entities
+    as its ParentGlobalId, else None. The parent is looked for in `returned`,
+    then in `rebuilt`: a split may delete the whole it was cut from."""
+    for rel in piece.IsDefinedBy or ():
+        if not rel.is_a("IfcRelDefinesByProperties"):
+            continue
+        d = rel.RelatingPropertyDefinition
+        if not getattr(d, "is_a", None) or not d.is_a("IfcPropertySet"):
+            continue
+        props = {p.Name: getattr(p.NominalValue, "wrappedValue", None)
+                 for p in d.HasProperties or ()
+                 if p.is_a("IfcPropertySingleValue")
+                 and p.NominalValue is not None}
+        gid = props.get(PARENT)
+        if not gid:
+            continue
+        for f in (returned, rebuilt):
+            try:
+                parent = f.by_guid(str(gid))
+            except RuntimeError:
+                continue
+            if parent is not None and _ours(parent, rebuilt):
+                return parent, d.Name, props
+    return None
+
+
+def _held(returned, rebuilt, added, report: CarryReport):
+    """The pieces held back (elements another tool added naming one of ours
+    as parent) and every id held with them: their own sets, types and
+    relationships. Each piece is reported in `report.proposed`."""
+    pieces = []
+    for ent in added:
+        if not ent.is_a("IfcElement") or _ours(ent, rebuilt):
+            continue
+        hit = _parent(ent, returned, rebuilt)
+        if hit is None:
+            continue
+        parent, set_name, props = hit
+        pieces.append(ent)
+        row = {**_label(ent), "parent": _label(parent), "set": set_name}
+        for key, prop in (("station_start", "StationStart"),
+                          ("station_end", "StationEnd"),
+                          ("alignment", "Alignment")):
+            if props.get(prop) is not None:
+                row[key] = props[prop]
+        report.proposed.append(row)
+    ids = {e.id() for e in pieces}
+    held = set(ids)
+    if not pieces:
+        return pieces, held
+    for rel in added:
+        if not rel.is_a("IfcRelationship") or rel.is_a() not in _PIECE_RELS:
+            continue
+        relating, related = _ends(rel)
+        if related and all(r.id() in ids for r in related):
+            held.add(rel.id())
+            # the set or type the relationship hangs on the piece, when
+            # nothing else of the returned file uses it
+            for r in relating:
+                if foreign(r) and _only_for(r, ids):
+                    held.add(r.id())
+    # a relationship that only relates what is held with the pieces (an
+    # IfcRelDeclares of their types) goes with them too; one on a piece
+    # itself (an approval) does not, and is reported dropped
+    parts = held - ids
+    for rel in added:
+        if rel.is_a("IfcRelationship") and rel.id() not in held:
+            related = _ends(rel)[1]
+            if related and all(r.id() in parts for r in related):
+                held.add(rel.id())
+    return pieces, held
+
+
+def _only_for(definition, ids: set[int]) -> bool:
+    """True when every object `definition` (a set or a type) is related
+    to is one of `ids`."""
+    rels = list(getattr(definition, "DefinesOccurrence", None) or ())
+    rels += list(getattr(definition, "Types", None) or ())
+    objs = [o for rel in rels for o in _ends(rel)[1]]
+    return bool(objs) and all(o.id() in ids for o in objs)
+
+
+def _elements(returned, rebuilt, report: CarryReport) -> None:
+    """Our elements another tool changed, by their fingerprint (C.16), and
+    ours the rebuild has that the returned file does not."""
+    for ent in returned.by_type("IfcElement"):
+        if not _ours(ent, rebuilt):
+            continue
+        changed = fingerprint.changes(ent)
+        stamped = (ent.OwnerHistory is not None
+                   and ent.OwnerHistory.ChangeAction in ("MODIFIED",
+                                                         "MODIFIEDADDED"))
+        if changed is None:
+            report.unchecked += 1
+            changed = []
+        if changed or stamped:
+            try:
+                rebuilt.by_guid(ent.GlobalId)
+                still = True
+            except RuntimeError:
+                still = False
+            report.modified.append({**_label(ent), "changed": changed
+                                    or ["stamped MODIFIED"],
+                                    "rebuilt": still})
+    for ent in rebuilt.by_type("IfcElement"):
+        if foreign(ent):
+            continue
+        try:
+            returned.by_guid(ent.GlobalId)
+        except RuntimeError:
+            report.not_returned.append(_label(ent))
 
 
 def _resource_links(returned, copier) -> int:
