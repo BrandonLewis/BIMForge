@@ -361,6 +361,21 @@ def test_every_quantity_is_in_its_standard_set_or_bimforges(built, name,
     assert _standard_set_findings(f) == []
 
 
+@pytest.mark.parametrize("schema", SCHEMAS)
+@pytest.mark.parametrize("name", EXAMPLES + VARIANTS)
+def test_every_element_carries_a_fingerprint_that_holds(built, name, schema):
+    """C.16, on every output: each element has its BIMForge_Fingerprint,
+    and the file as written and read back matches it, so a returned file
+    shows an edit to one of ours, and nothing else."""
+    from bimforge.bim import fingerprint
+    f = ifcopenshell.open(str(_built_or_skip(built, name, schema)))
+    els = f.by_type("IfcElement")
+    assert els
+    bad = {e.Name: fingerprint.changes(e) for e in els
+           if fingerprint.changes(e) != []}
+    assert bad == {}
+
+
 def _built_with_map(built, name, schema):
     """(the IFC `name` built on `schema`, the takeoff map it wrote)."""
     path = _built_or_skip(built, name, schema)
