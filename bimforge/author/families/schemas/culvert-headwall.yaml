@@ -7,11 +7,11 @@
 # D90 fixes very little: its Note 4 has the Engineer vary wingwall
 # elevation, length and flare in the field, and the wall and footing
 # (C, B, F, W, T, batter) come from B3-1A/1B/1C. So the tables are three
-# parts, merged: the B3 Type-1 rows (type_1_case_1, the B3 pack or the
-# project's tables_file), the D90 sheet-fixed rules (the pack
-# caltrans/2025/d90-headwall: d90.wingwall_types, d90.type_c_barrier,
-# d90.pipe, ...), and the project's field-varied d90.wingwalls catalog and
-# d90.schedule. Nothing here is an agency's value.
+# parts, merged: the B3 Type-1 rows of each loading case (type_1_case_1 to
+# type_1_case_3, the B3 pack or the project's tables_file), the D90
+# sheet-fixed rules (the pack caltrans/2025/d90-headwall: d90.wingwall_types,
+# d90.barrier, d90.pipe, ...), and the project's field-varied d90.wingwalls
+# catalog and d90.schedule. Nothing here is an agency's value.
 #
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
@@ -20,7 +20,9 @@
 # the pipe opening must fit inside the panel (culvert_headwall_section's
 # containment guard, skew and end mitres included); the footing must not
 # self-intersect in plan (a skew or flare too extreme); an endwall's flow
-# line may not sit above a headwall's; the Type 836 section must be one
+# line may not sit above a headwall's; a slope case's rise is held to its
+# group's limit (WallSection._slope_rise); a tables d90 that
+# still says type_c_barrier is refused; the Type 836 section must be one
 # BarrierSection can build (its profile or dims); and the pre-emit gate's
 # geometry and quantity checks.
 family: culvert-headwall
@@ -43,19 +45,76 @@ params:
       minItems: 1
       items:
         type: object
-        required: [name, design_h_ft, length_ft, pipe]
+        required: [name, loading_case, design_h_ft, length_ft, pipe]
         additionalProperties: false
+        # culvert_headwall: a slope case takes the slope's rise, level
+        # ground none (WallSection._slope_rise); the barrier is D90 Note 2's
+        # option on a Type B wall in Case 1. A wing type is matched exactly,
+        # as the build tests it
+        allOf:
+          - if:
+              required: [loading_case]
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [2, 3]}
+                    - {type: string, pattern: '^\s*[23]\s*(?![\s\S])'}
+            then: {required: [slope_rise_ft]}
+            else: {not: {required: [slope_rise_ft]}}
+          - if:
+              required: [barrier]
+              properties: {barrier: {const: true}}
+            then:
+              required: [wingwalls]
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [1]}
+                    - {type: string, pattern: '^\s*1\s*(?![\s\S])'}
+                wingwalls:
+                  minItems: 1
+                  items: {properties: {type: {const: B}}}
         properties:
           name: {type: string, minLength: 1}
+          # WallSection.loading_case: 1, 2 or 3, or its string
+          loading_case:
+            description: "the B3 loading case of the wall (D90's table of
+              design loading cases): 1, level ground with the live load
+              surcharge (B3-1A); 2, a 2:1 backslope (B3-1B); 3, a 1-1/2:1
+              backslope (B3-1C). Required: no case is assumed"
+            oneOf:
+              - {type: integer, enum: [1, 2, 3]}
+              - {type: string, pattern: '^\s*[123]\s*(?![\s\S])'}
+          slope_rise_ft:
+            type: number
+            minimum: 0
+            description: "cases 2 and 3: the backslope's rise above finished
+              grade at the wall, ft, held to the case's limit (B3-1B 40'-0\"
+              Max, B3-1C 5'-0\" Max)"
+          # culvert_headwall._parapet: at least MIN_PARAPET_FT
+          parapet_ft:
+            type: number
+            minimum: 1
+            default: 1
+            description: "the parapet above design H, ft (D90 Section B-B:
+              1'-0\" Min above FG): the panel and the wings' corner tops
+              stand design H plus it"
+          barrier:
+            type: boolean
+            default: false
+            description: "the Type 836 barrier (B11-80) across the headwall
+              and its wings: D90 Note 2's option on a Type B wall in Case 1"
           kind: {enum: [headwall, endwall], default: headwall,
                  description: "headwall: the inlet; endwall: the outlet,
                    whose flow line may not sit above an inlet's"}
-          design_h_ft: {type: number, exclusiveMinimum: 0,
-                        description: "design H of the headwall panel, ft:
-                          the wall and footing are the B3 Type-1 row of
-                          the smallest tabulated H at or above it, with
-                          WallSection._lookup_key's 0.5 ft grace (B3; D84
-                          note 5)"}
+          # culvert_headwall.MAX_DESIGN_H_FT: D90 Section B-B
+          design_h_ft: {type: number, exclusiveMinimum: 0, maximum: 21,
+                        description: "design H, ft, top of footing to
+                          finished grade, 21'-0\" Max (D90 Section B-B): the
+                          wall and footing are the B3 Type-1 row of the
+                          loading case's smallest tabulated H at or above
+                          it, with WallSection._lookup_key's 0.5 ft grace
+                          (B3; D90 Note 5)"}
           length_ft: {type: number, exclusiveMinimum: 0,
                       description: "headwall panel length, ft"}
           # culvert_headwall_section._MAX_SKEW_DEG: the build refuses
@@ -115,10 +174,12 @@ params:
               required: [type]
               additionalProperties: false
               properties:
-                type: {type: string, minLength: 1,
+                # culvert_headwall.NOT_BUILT: D90's Type C wall stands
+                # below the pipe's crown, which the panel's opening cannot
+                type: {type: string, minLength: 1, not: {const: C},
                        description: "a key of the project's d90.wingwalls
-                         catalog (A, B, C); a Type C wing carries the Type
-                         836 barrier"}
+                         catalog: D90's wall type A or B (the barrier is
+                         Type B's); Type C is not built"}
                 side: {enum: [left, right], default: left}
                 footing: {enum: [flat, swept, stepped], default: flat,
                           description: "the wing's top of footing: level,
@@ -141,10 +202,10 @@ tables:
       type: object
       required: [table]
       properties:
-        sheet: {type: string, description: "the standard plan sheet"}
+        sheet: &sheet {type: string, description: "the standard plan sheet"}
         # in the pack and the examples; WallSection reads the row's T_ft
         stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
-        table:
+        table: &type_1_table
           type: object
           minProperties: 1
           # keys: design H, ft (4, 6, "6"): the selector reads each key
@@ -171,18 +232,37 @@ tables:
                   - type: string
                     pattern: '^\s*(([Nn][Oo][Nn][Ee]|[+-]?(0+\.?0*|\.0+)([eE][+-]?[0-9]+)?)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
                 description: "batter, run:rise (0.5:12) or NONE"
+    # B3-1B (2:1, the slope rising 40'-0" max) and B3-1C (1-1/2:1, 5'-0"
+    # max): Type 1's row, the slope's limit beside it
+    type_1_case_2: &type_1_slope
+      type: object
+      required: [table]
+      # WallSection._slope_rise refuses a slope case without a limit
+      anyOf:
+        - required: [max_slope_rise_ft]
+        - required: [max_retained_height_ft]
+      properties:
+        sheet: *sheet
+        slope: {type: string, description: "the backslope, run:rise"}
+        # WallSection._slope_rise: the rise itself, or design H plus it
+        max_slope_rise_ft: &max {type: number, exclusiveMinimum: 0}
+        max_retained_height_ft: *max
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table: *type_1_table
+    type_1_case_3: *type_1_slope
     d90:
       type: object
       properties:
         # recorded on the D90 pack; the build does not read it (the grace
         # is WallSection._lookup_key's own 0.5 ft)
         wall_height_tolerance_ft: {type: number, minimum: 0}
-        type_c_barrier: &barrier
+        barrier: &barrier
           type: object
-          description: "the Type 836 section on Type C wings (B11-80):
-            read only when a structure has one"
+          description: "the Type 836 section (B11-80), D90 Note 2's option
+            on a Type B wall in Case 1: read only when a structure asks
+            for it"
           # barrier_rebar.barrier_bars reads row["bars"] unconditionally
-          # once a Type C wing takes this row
+          # once a structure takes this row
           required: [bars]
           properties:
             shape: {type: string, minLength: 1}
@@ -243,8 +323,8 @@ tables:
               length_ft: {type: number, exclusiveMinimum: 0}
               h_far_ft: {type: number, minimum: 0,
                          description: "wall height at the free end, ft"}
-              # a Type C wing's own barrier row, taken over
-              # d90.type_c_barrier when it is a mapping with a shape
+              # a Type B wing's own barrier row, taken over d90.barrier
+              # when it is a mapping with a shape
               barrier:
                 if: {type: object, required: [shape]}
                 then: *barrier
@@ -260,13 +340,27 @@ tables:
             # read for an RC pipe only (the selector below)
             pipe_dist: *counted
 selectors:
-  # the headwall panel's wall and footing: WallSection("1", design_h_ft),
-  # the B3 Type-1 Case 1 table with WallSection._lookup_key's 0.5 ft grace
-  # (B3; D84 note 5); the pack's wall_height_tolerance_ft records the same
-  # value and is not read
+  # the headwall panel's wall and footing: WallSection("1", design_h_ft,
+  # tables, loading_case), the B3 Type-1 table of the structure's case with
+  # WallSection._lookup_key's 0.5 ft grace (B3; D90 Note 5); the pack's
+  # wall_height_tolerance_ft records the same value and is not read. One
+  # selector per case, matched as WallSection.loading_case reads it
   - each: "structures[]"
+    where: {loading_case: {in: ["1"], norm: lower}}
     steps:
       - into: type_1_case_1
+      - into: table
+      - {round_up: design_h_ft, keys: number, grace: 0.5}
+  - each: "structures[]"
+    where: {loading_case: {in: ["2"], norm: lower}}
+    steps:
+      - into: type_1_case_2
+      - into: table
+      - {round_up: design_h_ft, keys: number, grace: 0.5}
+  - each: "structures[]"
+    where: {loading_case: {in: ["3"], norm: lower}}
+    steps:
+      - into: type_1_case_3
       - into: table
       - {round_up: design_h_ft, keys: number, grace: 0.5}
   # the bar schedule, which the build requires once there is a structure
@@ -290,12 +384,12 @@ selectors:
       - into: d90
       - into: wingwalls
       - group: type
-  # a Type C wing's barrier (culvert_headwall.build): the where is exact,
-  # as the build tests typ == "C" (a wing typed c carries none); the own
-  # d90.wingwalls.C.barrier when it is a mapping with a shape, else the
-  # shared d90.type_c_barrier, which then needs one
-  - each: "structures[].wingwalls[]"
-    where: {type: [C]}
+  # the barrier a structure asks for (culvert_headwall.build; the schema
+  # holds its wings to Type B): the wings' own d90.wingwalls.B.barrier when
+  # it is a mapping with a shape, else the shared d90.barrier, which then
+  # needs one
+  - each: "structures[]"
+    where: {barrier: [true]}
     steps:
       - into: d90
-      - {into_any: [wingwalls.C.barrier, type_c_barrier], having: shape}
+      - {into_any: [wingwalls.B.barrier, barrier], having: shape}

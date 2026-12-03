@@ -24,7 +24,7 @@ d90:
   # Real Type 836 single-slope barrier (Caltrans Standard Plans sheet 440,
   # B11-80), same block as the committed data/caltrans-2025 catalog -- see
   # that file's comments for the transcription/derivation notes.
-  type_c_barrier:
+  barrier:
     barrier_type: '836'
     h_ft: 3.0
     per_standard_plan: B11-80

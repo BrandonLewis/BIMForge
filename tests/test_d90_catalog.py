@@ -10,13 +10,14 @@ CAT = (Path(__file__).resolve().parents[1] / "data" / "caltrans-2025"
 def test_d90_catalog_fixed_rules_present():
     d90 = yaml.safe_load(CAT.read_text())["d90"]
 
-    # Wingwall types A/B/C: A/B straight, C is a wall; Type C requires a barrier.
+    # Wingwall types A/B/C: A/B straight, C is a wall. The barrier is Note
+    # 2's option on Type B in Case 1; A and C carry none.
     wt = d90["wingwall_types"]
     assert set(wt) >= {"A", "B", "C"}
     assert wt["A"]["shape"] == "straight" and wt["B"]["shape"] == "straight"
     assert wt["C"]["shape"] == "wall"
-    assert wt["C"]["barrier"] == "required"
-    assert wt["A"]["barrier"] == "none"
+    assert wt["B"]["barrier"] == "optional_case1"
+    assert wt["A"]["barrier"] == wt["C"]["barrier"] == "none"
     for t in ("A", "B", "C"):
         assert wt[t]["b3_plans"], t   # each references B3 Type-1 standard plans
 
@@ -26,8 +27,8 @@ def test_d90_catalog_fixed_rules_present():
     assert 6 in pipe["distribution"]["sizes"]
     assert pipe["metal"] == "hook_bolts"
 
-    # Type C barrier is Caltrans Type 836 (36in = 3.0 ft) per B11-80.
-    tcb = d90["type_c_barrier"]
+    # The barrier is Caltrans Type 836 (36in = 3.0 ft) per B11-80.
+    tcb = d90["barrier"]
     assert tcb["barrier_type"] == "836"
     assert tcb["h_ft"] == pytest.approx(3.0)
 

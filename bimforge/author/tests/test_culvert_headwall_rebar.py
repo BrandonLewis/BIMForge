@@ -11,7 +11,7 @@ SCHED = {"wall_vert": {"size": 5, "spacing_in": 12},
 
 def test_headwall_bars_marks_and_positive():
     bars = headwall_bars(
-        wall_length=10.0, design_h=6.0, footing_w=5.0,
+        wall_length=10.0, wall_h=6.0, footing_w=5.0,
         pipe={"dia_ft": 3.0, "material": "rc"},
         wingwalls=[{"length_ft": 8.0}, {"length_ft": 8.0}],
         schedule={"wall_vert": {"size": 5, "spacing_in": 12},
@@ -39,7 +39,7 @@ def test_headwall_bars_marks_and_positive():
 
 def test_metal_pipe_has_no_distribution_bars():
     bars = headwall_bars(
-        wall_length=10.0, design_h=6.0, footing_w=5.0,
+        wall_length=10.0, wall_h=6.0, footing_w=5.0,
         pipe={"dia_ft": 3.0, "material": "metal"},
         wingwalls=[], schedule={"wall_vert": {"size": 5, "spacing_in": 12},
                                 "footing": {"size": 5, "spacing_in": 12},
@@ -52,7 +52,7 @@ def test_metal_pipe_has_no_distribution_bars():
 def test_unknown_pipe_material_raises():
     with pytest.raises(ValueError, match="material"):
         headwall_bars(
-            wall_length=10.0, design_h=6.0, footing_w=5.0,
+            wall_length=10.0, wall_h=6.0, footing_w=5.0,
             pipe={"dia_ft": 3.0, "material": "bogus"},
             wingwalls=[], schedule={"wall_vert": {"size": 5, "spacing_in": 12},
                                     "footing": {"size": 5, "spacing_in": 12},
@@ -63,7 +63,7 @@ def test_unknown_pipe_material_raises():
 
 def test_footing_bars_cover_wingwalls_and_corners():
     from collections import Counter
-    bars = headwall_bars(wall_length=10.0, design_h=6.0, footing_w=5.0,
+    bars = headwall_bars(wall_length=10.0, wall_h=6.0, footing_w=5.0,
                          pipe={"dia_ft": 3.0, "center_ft": 5.0, "material": "rc"},
                          wingwalls=[{"length_ft": 8.0}, {"length_ft": 8.0}],
                          schedule=SCHED)                 # existing fixture
@@ -72,7 +72,7 @@ def test_footing_bars_cover_wingwalls_and_corners():
     assert marks["wall_dowel"] > 0
     # footing bars now run under the headwall AND both wingwalls: strictly more
     # than the headwall-only count. Compare against a no-wingwall build.
-    hw_only = headwall_bars(wall_length=10.0, design_h=6.0, footing_w=5.0,
+    hw_only = headwall_bars(wall_length=10.0, wall_h=6.0, footing_w=5.0,
                             pipe={"dia_ft": 3.0, "center_ft": 5.0, "material": "rc"},
                             wingwalls=[], schedule=SCHED)
     assert Counter(b.mark for b in bars)["footing"] > \
@@ -85,7 +85,7 @@ def test_no_wingwalls_no_corner_or_wingfooting_bars():
     # (guards that corner/footing counts actually key off the wingwall list,
     # not a hardcoded constant).
     from collections import Counter
-    bars = headwall_bars(wall_length=10.0, design_h=6.0, footing_w=5.0,
+    bars = headwall_bars(wall_length=10.0, wall_h=6.0, footing_w=5.0,
                          pipe={"dia_ft": 3.0, "center_ft": 5.0, "material": "rc"},
                          wingwalls=[], schedule=SCHED)
     assert Counter(b.mark for b in bars)["corner"] == 0

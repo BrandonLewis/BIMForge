@@ -55,15 +55,18 @@ def elliptical_void(dia: float, skew_deg: float, cu: float, cz: float,
 
 def headwall_stem(name: str, wall, length: float, pipe: dict,
                   skew_deg: float = 0.0,
-                  end_slopes: tuple = (0.0, 0.0)) -> SectionPrism:
-    """Headwall panel: length x H elevation, thickness T at the top battering
+                  end_slopes: tuple = (0.0, 0.0),
+                  height: float | None = None) -> SectionPrism:
+    """Headwall panel: length x `height` elevation (top of footing to top of
+    wall: design H plus the parapet; `wall.H` when not given), thickness T
+    at the top battering
     by `wall.batter` toward the earth (-Y) with the creek face (y = T) plumb,
     elliptical pipe void widened by plan skew (skew_deg = 0 -> circular void).
 
     `end_slopes = (k0, k1)`: the ends cut on the vertical planes
     x = k0*y and x = length + k1*y (the mitres the wingwalls close on), as
     `SectionPrism` takes them."""
-    H, T = wall.H, wall.T
+    H, T = (wall.H if height is None else float(height)), wall.T
     dia = float(pipe["dia_ft"])
     r = dia / 2.0
     a = _skew_widen(r, skew_deg)

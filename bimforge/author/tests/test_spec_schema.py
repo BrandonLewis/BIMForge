@@ -863,23 +863,23 @@ def test_a_where_compares_exactly_unless_it_says_norm_lower():
 def test_into_any_takes_the_first_location_having_the_key():
     sel = {"each": "", "steps": [
         {"into": "d90"},
-        {"into_any": ["wingwalls.C.barrier", "type_c_barrier"],
+        {"into_any": ["wingwalls.B.barrier", "barrier"],
          "having": "shape"}]}
-    own = {"d90": {"wingwalls": {"C": {"barrier": {"shape": "s"}}}}}
-    shared = {"d90": {"wingwalls": {"C": {"barrier": {"h_ft": 3}}},
-                      "type_c_barrier": {"shape": "s"}}}
+    own = {"d90": {"wingwalls": {"B": {"barrier": {"shape": "s"}}}}}
+    shared = {"d90": {"wingwalls": {"B": {"barrier": {"h_ft": 3}}},
+                      "barrier": {"shape": "s"}}}
     assert _check(sel, {}, own) == [] and _check(sel, {}, shared) == []
-    none = {"d90": {"wingwalls": {"C": {"barrier": "required"}},
-                    "type_c_barrier": {"shape": ""}}}
+    none = {"d90": {"wingwalls": {"B": {"barrier": "optional_case1"}},
+                    "barrier": {"shape": ""}}}
     assert _check(sel, {}, none) == [(
-        "params.tables.d90.type_c_barrier",
-        "no shape in d90.wingwalls.C.barrier or d90.type_c_barrier (T)")]
+        "params.tables.d90.barrier",
+        "no shape in d90.wingwalls.B.barrier or d90.barrier (T)")]
     # without having, the first location that exists
     del sel["steps"][1]["having"]
-    assert _check(sel, {}, {"d90": {"type_c_barrier": {}}}) == []
+    assert _check(sel, {}, {"d90": {"barrier": {}}}) == []
     assert _check(sel, {}, {"d90": {}}) == [(
-        "params.tables.d90.type_c_barrier",
-        "no d90.wingwalls.C.barrier or d90.type_c_barrier (T)")]
+        "params.tables.d90.barrier",
+        "no d90.wingwalls.B.barrier or d90.barrier (T)")]
 
 
 @pytest.mark.parametrize("bad, match", [
@@ -958,27 +958,68 @@ def _d90_spec(tmp_path, tables_edit):
     return tmp_path / "caltrans-d90-headwall.spec.yaml"
 
 
-def test_a_type_c_barrier_needs_its_bars(tmp_path):
-    # barrier_rebar reads row["bars"] once there is a Type C wing
+def test_a_barrier_needs_its_bars(tmp_path):
+    # barrier_rebar reads row["bars"] once a structure asks for the barrier
     def no_bars(t):
-        del t["d90"]["type_c_barrier"]["bars"]
+        del t["d90"]["barrier"]["bars"]
     probs = ss.check_spec(_d90_spec(tmp_path, no_bars))
     assert [(p.layer, p.path) for p in probs] == [
-        ("tables", "params.tables.d90.type_c_barrier")]
+        ("tables", "params.tables.d90.barrier")]
     assert "'bars' is a required property" in probs[0].message
 
 
-def test_a_lower_case_c_wing_is_not_type_c(tmp_path):
-    # the build's Type C test is exact (typ == "C"): a catalog key c and
-    # type c wings carry no barrier, so none is asked for
+def _d90_text(path, old, new):
+    text = path.read_text("utf-8")
+    assert old in text, old
+    path.write_text(text.replace(old, new), "utf-8")
+
+
+def test_type_c_is_refused_and_a_lower_case_c_is_not_type_c(tmp_path):
+    # the build's Type C test is exact (NOT_BUILT["C"]): a catalog key c
+    # and type c wings are a project's own type, built
     def lower_c(t):
         d90 = t["d90"]
         d90["wingwalls"]["c"] = d90["wingwalls"].pop("C")
-        del d90["type_c_barrier"]
     path = _d90_spec(tmp_path, lower_c)
-    path.write_text(path.read_text("utf-8").replace("type: C", "type: c"),
-                    "utf-8")
+    _d90_text(path, "type: A,", "type: c,")
     assert ss.check_spec(path) == []
+    _d90_text(path, "type: c,", "type: C,")
+    probs = ss.check_spec(path)
+    assert probs and {p.path for p in probs} == {
+        "params.structures[0].wingwalls[0].type",
+        "params.structures[0].wingwalls[1].type"}, probs
+
+
+@pytest.mark.parametrize("old, new, where", [
+    # D90 Note 2: the barrier on a Type B wall in Case 1 only
+    ("type: B,", "type: A,", "params.structures[1].wingwalls[0].type"),
+    ("loading_case: 1\n      barrier: true",
+     "loading_case: 2\n      slope_rise_ft: 2.0\n      barrier: true",
+     "params.structures[1].loading_case"),
+    # Section B-B: Design "H" = 21'-0" Max
+    ("design_h_ft: 6.0\n      length_ft: 10.0\n      skew_deg: 15.0",
+     "design_h_ft: 21.5\n      length_ft: 10.0\n      skew_deg: 15.0",
+     "params.structures[0].design_h_ft"),
+    # a slope case takes its rise, level ground none
+    ("loading_case: 1\n      design_h_ft",
+     "loading_case: 3\n      design_h_ft",
+     "params.structures[0]"),
+    ("loading_case: 1\n      design_h_ft",
+     "loading_case: 1\n      slope_rise_ft: 1.0\n      design_h_ft",
+     "params.structures[0]"),
+    ("loading_case: 1\n      design_h_ft", "design_h_ft",
+     "params.structures[0]"),
+    # the parapet, 1'-0" Min above FG
+    ("loading_case: 1\n      design_h_ft",
+     "loading_case: 1\n      parapet_ft: 0.5\n      design_h_ft",
+     "params.structures[0].parapet_ft"),
+])
+def test_d90_rules_are_in_the_schema(tmp_path, old, new, where):
+    path = _d90_spec(tmp_path, lambda t: None)
+    assert ss.check_spec(path) == []
+    _d90_text(path, old, new)
+    probs = ss.failing(ss.check_spec(path))
+    assert any(p.path == where for p in probs), probs
 
 
 PIPE_SUPPORTS = EXAMPLES / "pipe-supports.spec.yaml"
@@ -1357,10 +1398,10 @@ def test_specialise_names_the_tables_a_group_picks_among():
 
 
 #: the packs each bounded family is specialised against in the test below
+#: (culvert-headwall's selectors are one per loading case, behind a where,
+#: so it carries no table bound: its design H is D90's 21 ft, in its schema)
 _BOUND_PACKS = {
     "pipe-headwall": ["caltrans/2025/d89-pipe-headwall"],
-    "culvert-headwall": ["caltrans/2025/b3-retaining-wall",
-                         "caltrans/2025/d90-headwall"],
 }
 
 
@@ -1773,7 +1814,8 @@ def _shipped_schema(name: str) -> dict:
 def test_the_b3_type_1_rows_are_written_alike_in_both_schemas():
     std = _shipped_schema("standard-plan")["tables"]["properties"]
     chw = _shipped_schema("culvert-headwall")["tables"]["properties"]
-    assert std["type_1_case_1"] == chw["type_1_case_1"]
+    for case in (1, 2, 3):
+        assert std[f"type_1_case_{case}"] == chw[f"type_1_case_{case}"], case
 
 
 def _v(family, section="params"):

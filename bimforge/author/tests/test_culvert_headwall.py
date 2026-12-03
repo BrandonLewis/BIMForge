@@ -19,7 +19,7 @@ SPEC = {"tables": {"type_1_case_1": B3["type_1_case_1"],
                            "wingwalls": {"A": {"angle_deg": 30.0, "length_ft": 8.0,
                                                "h_far_ft": 1.0, "t_ft": 1.0}}}},
         "structures": [
-            {"name": "HW1", "kind": "headwall", "design_h_ft": 6.0,
+            {"name": "HW1", "kind": "headwall", "loading_case": 1, "design_h_ft": 6.0,
              "length_ft": 10.0,
              "pipe": {"dia_ft": 3.0, "center_ft": 5.0, "material": "rc"},
              "wingwalls": [{"type": "A", "side": "left"},
@@ -40,16 +40,19 @@ TCB_836 = {
                                    "length_ft": 3.0}}}}
 
 
-def _typec_spec():
-    d90 = {"schedule": SCHED, "type_c_barrier": TCB_836,
-           "wingwalls": {"C": {"angle_deg": 30.0, "length_ft": 8.0,
+def _barrier_spec(sides=("left",)):
+    """A Type B wall in Case 1 with D90 Note 2's optional barrier."""
+    d90 = {"schedule": SCHED, "barrier": TCB_836,
+           "wingwalls": {"B": {"angle_deg": 30.0, "length_ft": 8.0,
                                "h_far_ft": 1.0, "t_ft": 1.0}}}
     return {"tables": {"type_1_case_1": B3["type_1_case_1"], "d90": d90},
-            "structures": [{"name": "HWC", "kind": "headwall", "design_h_ft": 6.0,
-                            "length_ft": 10.0,
+            "structures": [{"name": "HWB", "kind": "headwall",
+                            "loading_case": 1, "barrier": True,
+                            "design_h_ft": 6.0, "length_ft": 10.0,
                             "pipe": {"dia_ft": 3.0, "center_ft": 5.0,
                                      "material": "rc"},
-                            "wingwalls": [{"type": "C", "side": "left"}]}]}
+                            "wingwalls": [{"type": "B", "side": sd}
+                                          for sd in sides]}]}
 
 
 def test_missing_structures_raises():
@@ -62,7 +65,7 @@ def test_missing_schedule_raises():
     # fail loud rather than silently emit zero pay steel.
     spec = {"tables": {"type_1_case_1": B3["type_1_case_1"], "d90": {}},
             "structures": [{"name": "HW1", "kind": "headwall",
-                            "design_h_ft": 6.0, "length_ft": 10.0,
+                            "loading_case": 1, "design_h_ft": 6.0, "length_ft": 10.0,
                             "pipe": {"dia_ft": 3.0, "center_ft": 5.0,
                                      "material": "rc"},
                             "wingwalls": []}]}
@@ -86,8 +89,7 @@ def test_headwall_concrete_and_gate():
     # The mitred footing and the battered-loft wingwalls carry length+volume
     # only (an irregular prism must not declare L x W x H). The L x W x H ==
     # volume invariant is exercised on the one element that DOES declare all
-    # three dims: the clean-box Type-C barrier. (No barrier in SPEC, so the
-    # loop is exercised by the Type-C tests below.)
+    # three dims. (No barrier in SPEC: the barrier tests below build one.)
     for nm in m.elements:
         q = nm.quantities
         if all(k in q for k in ("length_ft", "width_ft", "height_ft",
@@ -146,7 +148,7 @@ def test_wingwalls_taper_full_height_at_headwall():
     # wall thickness along the leg normal, so sampling at the old stations reads
     # mid-wall and fails for no physical reason. The height at its own ends is
     # what this test is about.
-    wall_h, h_far_ft = 6.0, 1.0
+    wall_h, h_far_ft = 6.0 + 1.0, 1.0       # design H + the 1'-0" parapet
     m = build(SPEC, CTX)
     for side in ("left", "right"):
         plate = m.element(f"HW1 wingwall {side}").geometry
@@ -234,33 +236,23 @@ def test_headwall_concrete_weight_rolls_up_nonzero():
     from bimforge.author import paycodes as pc_mod
     p = (Path(__file__).resolve().parents[1]
          / "examples" / "caltrans-d90-headwall.paycodes.yaml")
-    # Type-C spec so the barrier concrete path is also exercised
-    d90 = {"schedule": SCHED, "type_c_barrier": TCB_836,
-           "wingwalls": {"C": {"angle_deg": 30.0, "length_ft": 8.0,
-                               "h_far_ft": 1.0, "t_ft": 1.0}}}
-    spec = {"tables": {"type_1_case_1": B3["type_1_case_1"], "d90": d90},
-            "structures": [
-                {"name": "HWC", "kind": "headwall", "design_h_ft": 6.0,
-                 "length_ft": 10.0,
-                 "pipe": {"dia_ft": 3.0, "center_ft": 5.0, "material": "rc"},
-                 "wingwalls": [{"type": "C", "side": "left"},
-                               {"type": "C", "side": "right"}]}]}
-    m = build(spec, CTX)
+    # the barrier asked for, so its concrete path is also exercised
+    m = build(_barrier_spec(("left", "right")), CTX)
     pc_mod.apply(m, pc_mod.load(p))
     conc = [e for e in m.elements if e.classifications == ["STRUCT-CONC-HW"]]
     assert conc and sum(e.quantities["volume_cf"] for e in conc) > 0
     names = {e.name for e in conc}
-    # ONE continuous rail across both Type-C wings + the headwall
-    assert {"HWC headwall panel", "HWC footing",
-            "HWC wingwall left", "HWC wingwall right",
-            "HWC headwall barrier rail"} <= names
+    # ONE continuous rail across both wings + the headwall
+    assert {"HWB headwall panel", "HWB footing",
+            "HWB wingwall left", "HWB wingwall right",
+            "HWB headwall barrier rail"} <= names
 
 
 def test_barrier_is_swept_836_rail_not_a_box():
-    # _typec_spec has a LEFT Type-C wing -> the rail crosses the headwall too:
+    # _barrier_spec has a LEFT wing -> the rail crosses the headwall too:
     # left wing (8) + headwall (10) = 18 ft continuous.
-    m = build(_typec_spec(), CTX)
-    bar = m.element("HWC headwall barrier rail")
+    m = build(_barrier_spec(), CTX)
+    bar = m.element("HWB headwall barrier rail")
     # length + volume only (irregular prism) -- no box width/height keys
     assert "width_ft" not in bar.quantities and "height_ft" not in bar.quantities
     assert bar.quantities["length_ft"] == pytest.approx(18.0)
@@ -271,27 +263,110 @@ def test_barrier_is_swept_836_rail_not_a_box():
 
 
 def test_barrier_base_rides_the_sloping_wingwall_top():
-    m = build(_typec_spec(), CTX)
-    zs = [v[2] for sol in m.element("HWC headwall barrier rail").geometry.body_solids()
+    m = build(_barrier_spec(), CTX)
+    zs = [v[2] for sol in m.element("HWB headwall barrier rail").geometry.body_solids()
           for v in sol["verts"]]
-    # top at the headwall corner = wall.H + 3.0; the base rides the wall top down
-    # to h_far=1.0 at the free end, and the haunch (1 ft vertical + a 1:1 soffit
-    # to the wall) drops below that.
-    assert max(zs) == pytest.approx(6.0 + 3.0, abs=1e-6)
+    # top at the headwall corner = design H + the 1'-0" parapet + 3.0; the
+    # base rides the wall top down to h_far=1.0 at the free end, and the
+    # haunch (1 ft vertical + a 1:1 soffit to the wall) drops below that.
+    assert max(zs) == pytest.approx(6.0 + 1.0 + 3.0, abs=1e-6)
     assert min(zs) < 1.0                                    # haunch drops below the free-end base
 
 
-def test_type_c_barrier_missing_source_still_raises():
-    d90 = {"schedule": SCHED,   # no type_c_barrier
-           "wingwalls": {"C": {"angle_deg": 30.0, "length_ft": 8.0,
-                               "h_far_ft": 1.0, "t_ft": 1.0}}}
-    spec = {"tables": {"type_1_case_1": B3["type_1_case_1"], "d90": d90},
-            "structures": [{"name": "HWC", "kind": "headwall", "design_h_ft": 6.0,
-                            "length_ft": 10.0,
-                            "pipe": {"dia_ft": 3.0, "center_ft": 5.0,
-                                     "material": "rc"},
-                            "wingwalls": [{"type": "C", "side": "left"}]}]}
-    with pytest.raises(ValueError, match="Type C wall requires a barrier"):
+def test_a_barrier_asked_for_without_its_section_raises():
+    # With NEITHER a per-wingwall barrier dict NOR a d90.barrier catalog
+    # entry, the family must fail loud rather than silently drop the
+    # barrier concrete.
+    spec = _barrier_spec()
+    del spec["tables"]["d90"]["barrier"]
+    with pytest.raises(ValueError, match="barrier asked for"):
+        build(spec, CTX)
+
+
+def test_no_barrier_unless_asked_for():
+    """D90 Note 2: the barrier is an option, not a Type B or C rule."""
+    spec = _barrier_spec()
+    del spec["structures"][0]["barrier"]
+    names = {e.name for e in build(spec, CTX).elements}
+    assert not any("barrier" in n for n in names)
+
+
+@pytest.mark.parametrize("change, why", [
+    ({"loading_case": 2, "slope_rise_ft": 2.0}, "case 2"),
+    ({"wingwalls": [{"type": "A", "side": "left"}]}, "wings ['A']"),
+    ({"wingwalls": []}, "wings []"),
+])
+def test_the_barrier_is_type_b_case_1_only(change, why):
+    spec = _barrier_spec()
+    spec["tables"]["d90"]["wingwalls"]["A"] = SPEC["tables"]["d90"][
+        "wingwalls"]["A"]
+    spec["structures"][0].update(change)
+    with pytest.raises(ValueError, match=r"Type B wall in Case 1 \(.*"
+                       + why.replace("[", r"\[").replace("]", r"\]")):
+        build(spec, CTX)
+
+
+def test_type_c_barrier_is_refused_with_its_new_name():
+    spec = _barrier_spec()
+    spec["tables"]["d90"]["type_c_barrier"] = TCB_836
+    with pytest.raises(ValueError, match="type_c_barrier is now d90.barrier"):
+        build(spec, CTX)
+
+
+def test_type_c_is_not_built():
+    """D90's Type C wall stands 0.6 Dia + 6": the pipe passes above it."""
+    spec = copy.deepcopy(SPEC)
+    spec["tables"]["d90"]["wingwalls"]["C"] = SPEC["tables"]["d90"][
+        "wingwalls"]["A"]
+    spec["structures"][0]["wingwalls"] = [{"type": "C", "side": "left"}]
+    with pytest.raises(ValueError, match="Type C wall is not built"):
+        build(spec, CTX)
+
+
+def test_the_loading_case_is_required():
+    spec = copy.deepcopy(SPEC)
+    del spec["structures"][0]["loading_case"]
+    with pytest.raises(ValueError, match="loading_case missing"):
+        build(spec, CTX)
+
+
+def test_a_slope_case_reads_its_own_b3_table():
+    """B3-1B: the 2:1 backslope's row, its rise held to 40'-0"."""
+    row = {"W_ft": 7.0, "C_ft": 2.0, "B_ft": 5.0, "T_ft": 1.0, "F_ft": 1.5,
+           "batter": "NONE"}
+    spec = copy.deepcopy(SPEC)
+    spec["tables"]["type_1_case_2"] = {"max_slope_rise_ft": 40.0,
+                                       "table": {"6": row}}
+    spec["structures"][0].update(loading_case=2, slope_rise_ft=10.0)
+    foot = build(spec, CTX).element("HW1 footing")
+    assert foot.geometry.thickness == pytest.approx(1.5)
+    spec["structures"][0]["slope_rise_ft"] = 41.0
+    with pytest.raises(ValueError, match="past the case's 40 ft"):
+        build(spec, CTX)
+
+
+def _max_z(el):
+    return max(v[2] for sol in el.geometry.body_solids() for v in sol["verts"])
+
+
+def test_the_panel_stands_the_parapet_above_design_h():
+    """D90 Section B-B: design H to FG, the parapet 1'-0" Min above it."""
+    m = build(SPEC, CTX)
+    assert _max_z(m.element("HW1 headwall panel")) == pytest.approx(7.0)
+    spec = copy.deepcopy(SPEC)
+    spec["structures"][0]["parapet_ft"] = 1.5
+    assert _max_z(build(spec, CTX).element("HW1 headwall panel")) == \
+        pytest.approx(7.5)
+    for bad in (0.5, True, "1"):
+        spec["structures"][0]["parapet_ft"] = bad
+        with pytest.raises(ValueError, match="parapet_ft must be at least 1"):
+            build(spec, CTX)
+
+
+def test_design_h_is_held_to_21_ft():
+    spec = copy.deepcopy(SPEC)
+    spec["structures"][0]["design_h_ft"] = 21.5
+    with pytest.raises(ValueError, match="past D90's 21 ft"):
         build(spec, CTX)
 
 
@@ -300,30 +375,13 @@ def test_barrier_concrete_and_steel_classify_correctly():
     from bimforge.author import paycodes as pc_mod
     p = (Path(__file__).resolve().parents[1]
          / "examples" / "caltrans-d90-headwall.paycodes.yaml")
-    m = build(_typec_spec(), CTX)
+    m = build(_barrier_spec(), CTX)
     pc_mod.apply(m, pc_mod.load(p))
-    assert m.element("HWC headwall barrier rail").classifications == ["STRUCT-CONC-HW"]
+    assert m.element("HWB headwall barrier rail").classifications == ["STRUCT-CONC-HW"]
     tie = next(e for e in m.elements if " tie #" in e.name)
     assert tie.classifications == ["BAR-STEEL-HW"]
     dowel = next(e for e in m.elements if "haunch_dowel" in e.name)
     assert dowel.classifications == ["BAR-STEEL-HW"]
-
-
-def test_type_c_barrier_missing_source_raises():
-    # Type C's rule is barrier: required. With NEITHER a per-wingwall barrier
-    # dict NOR a d90.type_c_barrier catalog entry, the family must fail loud
-    # rather than silently drop the barrier concrete.
-    d90 = {"schedule": SCHED,  # no 'type_c_barrier' key
-           "wingwalls": {"C": {"angle_deg": 30.0, "length_ft": 8.0,
-                               "h_far_ft": 1.0, "t_ft": 1.0}}}  # no 'barrier'
-    spec = {"tables": {"type_1_case_1": B3["type_1_case_1"], "d90": d90},
-            "structures": [
-                {"name": "HWC", "kind": "headwall", "design_h_ft": 6.0,
-                 "length_ft": 10.0,
-                 "pipe": {"dia_ft": 3.0, "center_ft": 5.0, "material": "rc"},
-                 "wingwalls": [{"type": "C", "side": "left"}]}]}
-    with pytest.raises(ValueError, match="Type C wall requires a barrier"):
-        build(spec, CTX)
 
 
 def test_footing_self_intersection_raises():
@@ -341,7 +399,7 @@ def test_footing_self_intersection_raises():
                                "wingwalls": {"A": {"angle_deg": 60.0,
                                                    "length_ft": 2.0,
                                                    "h_far_ft": 1.0, "t_ft": 1.0}}}},
-            "structures": [{"name": "HW1", "kind": "headwall", "design_h_ft": 6.0,
+            "structures": [{"name": "HW1", "kind": "headwall", "loading_case": 1, "design_h_ft": 6.0,
                             "length_ft": 10.0,
                             "pipe": {"dia_ft": 3.0, "center_ft": 5.0,
                                      "material": "rc"},
@@ -573,7 +631,7 @@ def test_putting_the_batter_on_the_right_face_kept_the_top_of_wall():
         free = (free[0] + n_earth[0] * T, free[1] + n_earth[1] * T)
         lol = [free, earth_corner] if side == "left" else [earth_corner, free]
         top = [(p[0], e) for p, e in zip(lol, (
-            (1.0, 6.0) if side == "left" else (6.0, 1.0)))]
+            (1.0, 7.0) if side == "left" else (7.0, 1.0)))]
         nb = (earth_corner[0] + (1.0 if side == "left" else -1.0), 0.0)
         was = BatteredWall(
             "pre-#314", lol=lol, top_profile=top, key_index=0, base_el=0.0,
@@ -596,7 +654,8 @@ def test_the_panel_batters_toward_the_earth_with_its_creek_face_plumb():
     v = panel.body_solids()[0]["verts"]
     assert {round(p[1], 9) for p in v if p[1] > 0.5} == {1.0}        # plumb, y = T
     base_earth = min(p[1] for p in v if p[2] == 0.0)
-    assert base_earth == pytest.approx(-6.0 * 0.5 / 12.0)            # -H*batter
+    # the batter over the whole panel, design H + the 1'-0" parapet
+    assert base_earth == pytest.approx(-7.0 * 0.5 / 12.0)
 
 
 @pytest.mark.parametrize("batter", ["NONE", "0.5:12"])
