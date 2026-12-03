@@ -1778,6 +1778,14 @@
    "build"
   ]
  },
+ "pset|BIMForge_Dimensions|LoadingCase": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BIMForge_Dimensions|MaxDepth": {
   "IFC4": [
    "build"
@@ -1835,6 +1843,14 @@
   ]
  },
  "pset|BIMForge_Dimensions|SlopeRatio": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Dimensions|SlopeRise": {
   "IFC4": [
    "build"
   ],

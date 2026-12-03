@@ -126,8 +126,8 @@ def _dimensions(cls, ws, h) -> dict:
 
 
 #: The section attributes each element of a slice is built from (M.9)
-_STEM_PARTS = ("T", "batter")
-_FOOTING_PARTS = ("W", "C", "B", "F")
+_STEM_PARTS = ("T", "batter", "slope")
+_FOOTING_PARTS = ("W", "C", "B", "F", "slope")
 
 
 def _table_reads(cls, ws, parts) -> dict:

@@ -483,6 +483,8 @@ class WallSection:
     GRACE_FT = 0.5
     ROUNDING_FT = 0.001
     NO_GRACE = ("6a", "6b")
+    #: a slope case's limits on its slope, at least one per group
+    LIMITS = ("max_slope_rise_ft", "max_retained_height_ft")
     #: the loading cases each type's sheets define
     CASES = {"1": (1, 2, 3), "1a": (1, 2), "5": (1, 2, 3), "6a": (1, 2),
              "6b": (1, 2)}
@@ -582,6 +584,9 @@ class WallSection:
         if self.C < 0.0:
             raise ValueError(f"{tkey} row {k}: W {self.W} is narrower than "
                              f"the stem and heel {self.B}")
+        # the slope's limit admits the whole section: a project's change to
+        # it routes the elements as modified like any value they read
+        src["slope"] = [(tkey, n) for n in self.LIMITS if n in tt]
         self.front = "vertical"          # every type's exposed face
         #: {section attribute: [table paths it was read from]} (M.9): which
         #: of the project's changes to the tables reach which part
@@ -623,6 +628,11 @@ class WallSection:
                              f"above the gutter or toe of slope, ft >= 0, not "
                              f"{rise!r}")
         rise = float(rise)
+        if not any(n in tt for n in self.LIMITS):
+            raise ValueError(
+                f"{tkey}: Case {self.case} tables give no limit on the slope "
+                f"({' or '.join(self.LIMITS)}), so the rise cannot be held "
+                f"to the sheet's")
         top = tt.get("max_slope_rise_ft")
         if top is not None and rise > top + 1e-9:
             raise ValueError(f"{tkey}: a slope rising {rise:g} ft is past the "

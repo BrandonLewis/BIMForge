@@ -167,7 +167,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 
 | Set | Properties | Applied to | Written by | Schema |
 |---|---|---|---|---|
-| BIMForge_Dimensions | Batter, DesignHeight, EndStation, EndStationText, EndWidth, HeelWidth, MaxDepth, MeanDepth, Offset, PathLength, PostSpacing, RailHeight, RockDepth, SlopeRatio, StartStation, StartStationText, StartWidth, StemBaseThickness, StemThickness, Thickness, ToeWidth, Width | IfcBuildingElementProxy, IfcCourse, IfcEarthworksCut, IfcEarthworksFill, IfcFooting, IfcRailing, IfcWall | build | both |
+| BIMForge_Dimensions | Batter, DesignHeight, EndStation, EndStationText, EndWidth, HeelWidth, LoadingCase, MaxDepth, MeanDepth, Offset, PathLength, PostSpacing, RailHeight, RockDepth, SlopeRatio, SlopeRise, StartStation, StartStationText, StartWidth, StemBaseThickness, StemThickness, Thickness, ToeWidth, Width | IfcBuildingElementProxy, IfcCourse, IfcEarthworksCut, IfcEarthworksFill, IfcFooting, IfcRailing, IfcWall | build | both |
 | BIMForge_Guardrail | AGTTransitions, Anchors, EndTreatment, PostCount, StartTreatment, Terminals | IfcRailing | build | both |
 | BIMForge_LinearReference | Alignment, OffsetLeftMax, OffsetLeftMin, OffsetText, StationEnd, StationEndText, StationStart, StationStartText, StationUnit | IfcBeam, IfcColumn, IfcCourse, IfcEarthworksCut, IfcEarthworksFill, IfcGeographicElement, IfcPlate, IfcRailing, IfcSlab, IfcWall | build | IFC4X3 |
 | BIMForge_MassHaul | CumulativeVolume, EndStation, EndStationText, StartStation, StartStationText | IfcBuildingElementProxy, IfcEarthworksCut, IfcEarthworksFill | build | both |

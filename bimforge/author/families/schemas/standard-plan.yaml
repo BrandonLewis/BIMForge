@@ -288,6 +288,10 @@ tables:
     type_1_case_2: &type_1_slope
       type: object
       required: [table]
+      # WallSection._slope_rise refuses a slope case without a limit
+      anyOf: &limit
+        - required: [max_slope_rise_ft]
+        - required: [max_retained_height_ft]
       properties:
         sheet: *sheet
         slope: &slope {type: string, description: "the backslope, run:rise"}
@@ -320,6 +324,7 @@ tables:
       type: object
       # B3-3B: the 1'-0" stem; the footing's F tabulated per row
       required: [table, stem_thickness_ft]
+      anyOf: *limit
       properties:
         sheet: *sheet
         slope: *slope
@@ -361,6 +366,7 @@ tables:
     type_5_case_2: &type_5_slope
       type: object
       required: [table, stem_top_thickness_ft]
+      anyOf: *limit
       properties:
         sheet: *sheet
         slope: *slope

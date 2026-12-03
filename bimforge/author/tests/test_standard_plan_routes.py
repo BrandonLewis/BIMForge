@@ -38,7 +38,9 @@ def test_a_slope_case_reads_its_own_group():
     ws = WallSection(5, 8.0, _tables(), 2, 6.0)
     row = ("type_5_case_2", "table", 8)
     assert ws.sources["F"] == [row + ("F_ft",)]
+    assert ws.sources["slope"] == [("type_5_case_2", "max_retained_height_ft")]
     assert ws.rows == {("type_5_case_2", "table"): (8.0, 8)}
+    assert WallSection(1, 8.0, _tables(), 1).sources["slope"] == []
 
 
 def test_the_stem_and_footing_read_their_own_fields():
@@ -91,6 +93,27 @@ def _modified_spec(tmp_path, gate: str = ""):
         "guid_ns: 3b7a5c2e-0000-4000-8000-0000000000b3}\n"
         + gate, encoding="utf-8")
     return path
+
+
+def test_a_changed_slope_limit_modifies_the_wall(tmp_path, capsys):
+    """B3-1B holds the slope to 40'-0": a project that raises it to 50 to
+    build a 45-ft slope has modified the wall, stem and footing."""
+    import yaml
+
+    from bimforge.author.families.registry import build_from_spec
+    path = _modified_spec(tmp_path)
+    pack = _tables()
+    pack["type_1_case_2"]["max_slope_rise_ft"] = 50.0
+    (tmp_path / "t.yaml").write_text(yaml.safe_dump(pack), "utf-8")
+    path.write_text(path.read_text("utf-8").replace(
+        "loading_case: 1,", "loading_case: 2, slope_rise_ft: 45.0,"), "utf-8")
+    assert build_from_spec(str(path), check_only=True) == 0
+    err = capsys.readouterr().err
+    assert "tables: type_1_case_2.max_slope_rise_ft 40 -> 50 " in err
+    for cls in ("retaining-wall-b3-type-1-case-2",
+                "retaining-wall-b3-type-1-case-2-footing"):
+        assert (f"modified-by-value of {cls}: max_slope_rise_ft 40 -> 50"
+                in err), err
 
 
 def test_a_changed_row_modifies_only_the_elements_that_read_it(tmp_path, capsys):

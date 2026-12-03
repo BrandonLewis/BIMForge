@@ -467,6 +467,19 @@ def test_wallsection_slope_rise_is_held_to_the_case():
         WallSection("1a", 8.0, tables, 2, 27.5)
 
 
+def test_wallsection_refuses_a_slope_case_without_its_limit():
+    """A tables_file is not merged over the pack: a slope group that gives
+    no limit would hold the rise to nothing."""
+    tables = _fixture_tables()
+    for g in ("type_1_case_3", "type_1a_case_2"):
+        tables[g] = {k: v for k, v in tables[g].items()
+                     if k not in WallSection.LIMITS}
+    with pytest.raises(ValueError, match="give no limit on the slope"):
+        WallSection(1, 8.0, tables, 3, 100.0)
+    with pytest.raises(ValueError, match="give no limit on the slope"):
+        WallSection("1a", 8.0, tables, 2, 1.0)
+
+
 def test_row_key_gives_each_type_its_grace():
     t = {4.0: {}, 6.0: {}}
     assert WallSection.row_key(("type_1_case_2", "table"), t, 4.4) == 4.0
