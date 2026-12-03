@@ -43,6 +43,165 @@
    "build"
   ]
  },
+ "applies|pset|BIMForge_Fingerprint|IfcBeam": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcBuildingElementProxy": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcColumn": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcCourse": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcCovering": {
+  "IFC4": [
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "dxf2bim"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcDiscreteAccessory": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcEarthworksCut": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcEarthworksFill": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcElementAssembly": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcFooting": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcGeographicElement": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcMechanicalFastener": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcMember": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcOpeningElement": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcPipeSegment": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcPlate": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcRailing": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcReinforcingBar": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcSlab": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "applies|pset|BIMForge_Fingerprint|IfcWall": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
  "applies|pset|BIMForge_Guardrail|IfcRailing": {
   "IFC4": [
    "build"
@@ -1920,6 +2079,76 @@
   ],
   "IFC4X3": [
    "build"
+  ]
+ },
+ "pset|BIMForge_Fingerprint": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "pset|BIMForge_Fingerprint|Attributes": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "pset|BIMForge_Fingerprint|Covers": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "pset|BIMForge_Fingerprint|Method": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "pset|BIMForge_Fingerprint|Placement": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "pset|BIMForge_Fingerprint|Sets": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
+  ]
+ },
+ "pset|BIMForge_Fingerprint|Shape": {
+  "IFC4": [
+   "build",
+   "dxf2bim"
+  ],
+  "IFC4X3": [
+   "build",
+   "dxf2bim"
   ]
  },
  "pset|BIMForge_Guardrail": {

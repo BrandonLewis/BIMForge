@@ -487,14 +487,35 @@ def _report_carry(carried, out: str, path: str | None) -> None:
             ("addition(s) lost a target", carried.vanished),
             ("of our entities were changed in the returned file and are "
              "rebuilt from the source", carried.modified),
+            ("element(s) proposed as pieces of ours, held back until the "
+             "spec takes the edit (M.16, M.18)", carried.proposed),
+            ("of our elements are not in the returned file: deleted "
+             "downstream, or new in the source since the issue",
+             carried.not_returned),
             ("of our tasks no downstream task is tied to", carried.uncovered_tasks),
             ("element(s) our tasks build that no downstream task does",
              carried.uncovered_elements)):
         if rows:
             print(f"\nReview: {len(rows)} {label}:", file=sys.stderr)
             for r in rows[:20]:
-                print(f"  ! {r['class']} {r.get('name') or ''} {r['global_id']}",
-                      file=sys.stderr)
+                print(f"  ! {r['class']} {r.get('name') or ''} {r['global_id']}"
+                      f"{_carry_detail(r)}", file=sys.stderr)
+    if carried.unchecked:
+        print(f"\nNote: {carried.unchecked} of our element(s) carry no "
+              "fingerprint (a file from before C.16), so an edit to them "
+              "cannot be seen.", file=sys.stderr)
+
+
+def _carry_detail(row: dict) -> str:
+    """What a report row adds to its label: what changed on an element of
+    ours, or a held piece's parent and stations."""
+    if row.get("changed"):
+        return " (" + ", ".join(row["changed"]).lower() + ")"
+    if row.get("parent"):
+        sta = [str(row[k]) for k in ("station_start", "station_end") if k in row]
+        at = f" stations {' to '.join(sta)}" if sta else ""
+        return f" piece of {row['parent']['global_id']}{at}"
+    return ""
 
 
 def _run_schedule(args) -> int:

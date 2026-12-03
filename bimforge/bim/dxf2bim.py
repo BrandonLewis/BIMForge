@@ -426,6 +426,16 @@ def build_ifc(features: list[Feature], config: dict, out_path: str,
 
         made += 1
 
+    # each element's fingerprint (C.16), keyed as the elements are: a
+    # returned file then shows by itself which of ours another tool changed
+    from bimforge.bim import fingerprint
+    ns = proj_cfg.get("guid_ns")
+    for element in model.by_type("IfcElement"):
+        fingerprint.write(model, element, (
+            (lambda k: ifcopenshell.guid.compress(
+                uuid.uuid5(uuid.UUID(str(ns)), k).hex)) if ns
+            else (lambda k: ifcopenshell.guid.new())))
+
     from bimforge.bim import model_identity
     model_identity.write(model, model_identity.features_source(features, config),
                          source_name)

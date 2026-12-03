@@ -125,8 +125,8 @@ def test_emit_ifc_bent_bar_is_one_swept_disk_not_a_mesh(tmp_path):
     assert rep.RepresentationType == "AdvancedSweptSolid"
     # the whole point: a bent bar costs a handful of entities, not thousands
     # (the georeference's MapUnit, #58, is 3 of them; the model's identity,
-    # M.6, 6)
-    assert len(list(f)) < 70
+    # M.6, 6; the bar's fingerprint, C.16, 8)
+    assert len(list(f)) < 80
 
 
 def test_emit_ifc_bent_bar_is_byte_deterministic(tmp_path):

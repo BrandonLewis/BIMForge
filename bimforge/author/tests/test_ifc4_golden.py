@@ -50,13 +50,13 @@ RECORDED_WITH = "0.9.0.post1"
 
 GOLDEN = {
     "ifc4_single":
-        "d3613905b49df4dc93951bf5c945c2b60ce4c873710ab02e57f695c8d06c85fe",
+        "4b82e1ca11d7b402634a35919b6dc26ebfcb234bee489550e9e3f970f6909466",
     "ifc4_combined":
-        "fdcc9564cc0e791808ff33525e56d44e94bfdf5e8fd07efadfb100c7221519d9",
+        "14d59f7d07d4216c9ec56f850b22f6f4645d0422cca99a7dc3411eb12785343f",
     "ifc4x3_no_facility":
-        "c6cc48d8d803d473a372f67e6c511cee2a2ebcc4343d5d5d3c9ddbff51950235",
+        "637ac0e24f976942dcd9f9864e09bc71e6d55a237c2c9162f229bd5d1d92715d",
     "ifc4_federated":
-        "6f0c32188fceea481da63be20f73d93d5afe19d7780fa6e20bab6ce0ed5e6a02",
+        "3f10b443dc4fbb8402aadd8eeb2b48cd102aac5c0fb7f44aa6e5721a4d087dd7",
 }
 
 
