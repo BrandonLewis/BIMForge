@@ -16,12 +16,17 @@ run = ifcopenshell.api.run
 
 
 def _walls(name_suffix=""):
-    """Three walls, each placed, with a box body and a set of ours, each
+    """Three walls of one type, each placed, with a box body, a set of ours
+    of two properties and a second set whose name has a comma, each
     fingerprinted as the build does it."""
     f = _wall_file()
     ctx = run("context.add_context", f, context_type="Model")
     body = run("context.add_context", f, context_type="Model",
                context_identifier="Body", target_view="MODEL_VIEW", parent=ctx)
+    wtype = run("root.create_entity", f, ifc_class="IfcWallType",
+                name="CIP wall", predefined_type="SOLIDWALL")
+    tset = run("pset.add_pset", f, product=wtype, name="BIMForge_Type")
+    run("pset.edit_pset", f, pset=tset, properties={"Grade": "4000 psi"})
     for i, w in enumerate(f.by_type("IfcWall")):
         w.Name += name_suffix
         w.ObjectPlacement = f.createIfcLocalPlacement(
@@ -31,8 +36,12 @@ def _walls(name_suffix=""):
                     length=10.0, height=3.0, thickness=0.3)
         run("geometry.assign_representation", f, product=w,
             representation=shape)
+        run("type.assign_type", f, related_objects=[w], relating_type=wtype)
         pset = run("pset.add_pset", f, product=w, name="BIMForge_Dimensions")
-        run("pset.edit_pset", f, pset=pset, properties={"Height": 3.0})
+        run("pset.edit_pset", f, pset=pset,
+            properties={"Height": 3.0, "Width": 0.3})
+        pset = run("pset.add_pset", f, product=w, name="Inspection, phase 1")
+        run("pset.edit_pset", f, pset=pset, properties={"Passed": True})
     for w in f.by_type("IfcWall"):
         fingerprint.write(f, w, lambda key: stable_id(f, key))
     return f
@@ -52,7 +61,8 @@ def test_a_written_and_reread_file_keeps_every_fingerprint(tmp_path):
     f = _reread(_walls(), tmp_path)
     assert [fingerprint.changes(w) for w in f.by_type("IfcWall")] == [[]] * 3
     stored = fingerprint.read(_wall(f))
-    assert stored["Covers"] == ["BIMForge_Dimensions"]
+    # a set name may hold a comma: the list is JSON
+    assert stored["Covers"] == ["BIMForge_Dimensions", "Inspection, phase 1"]
     assert stored["Method"] == fingerprint.METHOD
 
 
@@ -185,3 +195,81 @@ def test_a_piece_naming_no_element_of_ours_is_carried():
     report = carry_forward(returned, rebuilt)
     assert not report.proposed
     assert rebuilt.by_guid("1PCloose00000000000000") is not None
+
+
+def test_a_reordered_set_is_not_an_edit():
+    f = _walls()
+    w = _wall(f)
+    import ifcopenshell.util.element
+    pset = f.by_id(ifcopenshell.util.element.get_psets(w)
+                   ["BIMForge_Dimensions"]["id"])
+    pset.HasProperties = tuple(reversed(pset.HasProperties))
+    assert fingerprint.changes(w) == []
+
+
+def test_an_edit_to_the_type_is_an_edit_to_its_occurrences():
+    f = _walls()
+    wtype = f.by_type("IfcWallType")[0]
+    wtype.PredefinedType = "PARAPET"
+    assert fingerprint.changes(_wall(f)) == ["Attributes"]
+    f = _walls()
+    import ifcopenshell.util.element
+    tset = f.by_id(ifcopenshell.util.element.get_psets(
+        f.by_type("IfcWallType")[0])["BIMForge_Type"]["id"])
+    run("pset.edit_pset", f, pset=tset, properties={"Grade": "5000 psi"})
+    assert fingerprint.changes(_wall(f)) == ["Attributes"]
+
+
+def test_an_editor_stamping_our_element_does_not_hide_its_edit():
+    """An editor that keeps our GlobalId and fingerprint but stamps the
+    element with its own OwnerHistory: the edit is still reported, and the
+    element is not carried as an addition."""
+    returned, rebuilt = _walls(), _walls()
+    w = _wall(returned, 1)
+    w.OwnerHistory = _stamp(returned, "MODIFIED")
+    w.ObjectPlacement.RelativePlacement.Location.Coordinates = (99.0, 0.0,
+                                                                0.0)
+    report = carry_forward(returned, rebuilt)
+    assert [(m["name"], m["changed"]) for m in report.modified] == [
+        ("wall 1", ["Placement"])]
+    assert len(rebuilt.by_type("IfcWall")) == 3 and not report.proposed
+
+
+def test_pieces_are_held_when_the_split_deleted_the_whole():
+    returned, rebuilt = _walls(), _walls()
+    _split(returned)
+    run("root.remove_product", returned, product=_wall(returned, 0))
+    report = carry_forward(returned, rebuilt)
+    assert [p["name"] for p in report.proposed] == ["pipe 0", "pipe 1"]
+    assert [p["parent"]["name"] for p in report.proposed] == ["wall 0"] * 2
+    assert len(rebuilt.by_type("IfcWall")) == 3
+    assert [r["name"] for r in report.not_returned] == ["wall 0"]
+
+
+def test_a_held_pieces_type_is_not_brought_back_by_its_declaration():
+    returned, rebuilt = _walls(), _walls()
+    pieces = _split(returned)
+    oh = pieces[0].OwnerHistory
+    ptype = returned.createIfcWallType("1PCtype000000000000000", oh,
+                                       "pipe type")
+    returned.createIfcRelDefinesByType("1PCtyped00000000000000", oh, None,
+                                       None, pieces, ptype)
+    returned.createIfcRelDeclares("1PCdeclares00000000000", oh, None, None,
+                                  returned.by_type("IfcProject")[0], [ptype])
+    report = carry_forward(returned, rebuilt)
+    for gid in ("1PCtype000000000000000", "1PCtyped00000000000000",
+                "1PCdeclares00000000000"):
+        with pytest.raises(RuntimeError):
+            rebuilt.by_guid(gid)
+    assert [d["global_id"] for d in report.dropped] == ["1PCapprove000000000000"]
+
+
+def test_refresh_takes_the_fingerprint_again():
+    f = _walls()
+    w = _wall(f)
+    w.Name = "renamed by a later writer"
+    assert fingerprint.changes(w) == ["Attributes"]
+    assert fingerprint.refresh(f, lambda key: stable_id(f, key)) == 3
+    assert [fingerprint.changes(x) for x in f.by_type("IfcWall")] == [[]] * 3
+    assert len([d for d in f.by_type("IfcPropertySet")
+                if d.Name == fingerprint.PSET]) == 3

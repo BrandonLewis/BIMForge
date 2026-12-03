@@ -925,6 +925,10 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
     # after the dedupe, so the declaration's id is not re-keyed with the rest
     _declare_types(f)
     result.merged_contexts = _unify_contexts(f, model_ctx, body_ctx)
+    # the sources' fingerprints (C.16) hashed their own ids and placements,
+    # which namespacing and containment changed: take them again here
+    from bimforge.bim import fingerprint
+    fingerprint.refresh(f, ctx.guid)
     # ifcopenshell.api's aggregate/containment usecases merge members through
     # Python set unions, so relationship member order is run-dependent; sort
     # them by GlobalId exactly as emit_ifc does (#318: byte-deterministic).

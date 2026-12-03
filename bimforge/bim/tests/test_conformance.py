@@ -556,6 +556,11 @@ def test_federating_two_examples_is_conformant(built, tmp_path, schema):
     f = ifcopenshell.open(str(out))
     assert f.schema == _schema_of(schema)
     _clean(f, _label("federated-headwalls", schema))
+    # C.16: federation renames ids and moves placements, then takes the
+    # fingerprints again, so an untouched federated file reads unedited
+    from bimforge.bim import fingerprint
+    assert {e.Name: fingerprint.changes(e) for e in f.by_type("IfcElement")
+            if fingerprint.changes(e) != []} == {}
 
 
 def _downstream_update(f) -> None:

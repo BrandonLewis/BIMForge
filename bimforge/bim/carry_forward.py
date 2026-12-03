@@ -217,8 +217,10 @@ def carry_forward(returned, rebuilt) -> CarryReport:
     added = [e for e in returned.by_type("IfcRoot") if foreign(e)]
     report.applications = sorted({_app(e) for e in added})
     copier = _Copier(returned, rebuilt)
-    pieces, held = _held(returned, added, report)
-    copier.held = {e.id() for e in pieces}
+    pieces, held = _held(returned, rebuilt, added, report)
+    # all of it, so a reference from something carried (a type's
+    # IfcRelDeclares) cannot bring a held definition back
+    copier.held = held
     added = [e for e in added if e.id() not in held]
 
     def present(ent) -> bool:
@@ -267,9 +269,22 @@ def carry_forward(returned, rebuilt) -> CarryReport:
     return report
 
 
-def _parent(piece, returned):
+def _ours(ent, rebuilt) -> bool:
+    """An entity of ours: unstamped, or stamped by an editor that kept our
+    GlobalId (the rebuild has it) and our fingerprint."""
+    if not foreign(ent):
+        return True
+    try:
+        rebuilt.by_guid(ent.GlobalId)
+    except RuntimeError:
+        return False
+    return fingerprint.read(ent) is not None
+
+
+def _parent(piece, returned, rebuilt):
     """(parent, set, props) when a set on `piece` names one of our entities
-    in `returned` as its ParentGlobalId, else None."""
+    as its ParentGlobalId, else None. The parent is looked for in `returned`,
+    then in `rebuilt`: a split may delete the whole it was cut from."""
     for rel in piece.IsDefinedBy or ():
         if not rel.is_a("IfcRelDefinesByProperties"):
             continue
@@ -283,24 +298,25 @@ def _parent(piece, returned):
         gid = props.get(PARENT)
         if not gid:
             continue
-        try:
-            parent = returned.by_guid(str(gid))
-        except RuntimeError:
-            continue
-        if parent is not None and not foreign(parent):
-            return parent, d.Name, props
+        for f in (returned, rebuilt):
+            try:
+                parent = f.by_guid(str(gid))
+            except RuntimeError:
+                continue
+            if parent is not None and _ours(parent, rebuilt):
+                return parent, d.Name, props
     return None
 
 
-def _held(returned, added, report: CarryReport):
+def _held(returned, rebuilt, added, report: CarryReport):
     """The pieces held back (elements another tool added naming one of ours
     as parent) and every id held with them: their own sets, types and
     relationships. Each piece is reported in `report.proposed`."""
     pieces = []
     for ent in added:
-        if not ent.is_a("IfcElement"):
+        if not ent.is_a("IfcElement") or _ours(ent, rebuilt):
             continue
-        hit = _parent(ent, returned)
+        hit = _parent(ent, returned, rebuilt)
         if hit is None:
             continue
         parent, set_name, props = hit
@@ -327,6 +343,15 @@ def _held(returned, added, report: CarryReport):
             for r in relating:
                 if foreign(r) and _only_for(r, ids):
                     held.add(r.id())
+    # a relationship that only relates what is held with the pieces (an
+    # IfcRelDeclares of their types) goes with them too; one on a piece
+    # itself (an approval) does not, and is reported dropped
+    parts = held - ids
+    for rel in added:
+        if rel.is_a("IfcRelationship") and rel.id() not in held:
+            related = _ends(rel)[1]
+            if related and all(r.id() in parts for r in related):
+                held.add(rel.id())
     return pieces, held
 
 
@@ -343,11 +368,12 @@ def _elements(returned, rebuilt, report: CarryReport) -> None:
     """Our elements another tool changed, by their fingerprint (C.16), and
     ours the rebuild has that the returned file does not."""
     for ent in returned.by_type("IfcElement"):
-        if foreign(ent):
+        if not _ours(ent, rebuilt):
             continue
         changed = fingerprint.changes(ent)
         stamped = (ent.OwnerHistory is not None
-                   and ent.OwnerHistory.ChangeAction == "MODIFIED")
+                   and ent.OwnerHistory.ChangeAction in ("MODIFIED",
+                                                         "MODIFIEDADDED"))
         if changed is None:
             report.unchecked += 1
             changed = []

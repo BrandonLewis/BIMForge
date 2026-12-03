@@ -7,14 +7,15 @@ a rebuild cannot: a spec changed since the file was issued changes the
 rebuild too, and would read as a downstream edit.
 
 - `Attributes`: the element's own attributes (Name, ObjectType, Tag,
-  PredefinedType, ...) and the types it is typed by;
+  PredefinedType, ...) and the types it is typed by, each by its contents
+  and its property sets (an edit to a type is an edit to its occurrences);
 - `Placement`: its object placement, down to the placement of the product
   it is placed relative to (that product's GlobalId, not its placement, so
   moving a storey changes nothing below it);
 - `Shape`: its representation, every item by value;
 - `Sets`: the property and quantity sets named in `Covers`, by value;
 - `Covers`: the names of the sets of ours the element had when the
-  fingerprint was written. A set one of our later steps adds (the stations'
+  fingerprint was written, as a JSON list. A set one of our later steps adds (the stations'
   `BIMForge_LinearReference`) or another tool adds is not covered, so
   adding one is not an edit; changing or removing a covered one is;
 - `Method`: how the hashes are taken, so a reader can refuse a method it
@@ -22,13 +23,16 @@ rebuild too, and would read as a downstream edit.
 
 Each hash is the first 16 hex digits of a sha256 over the canonical text of
 the entities, GlobalIds standing for rooted entities, OwnerHistory left out,
-a representation context by its type and identifier, and every real rounded
-to 6 decimals, so a file written and read back by another IFC tool keeps its
-fingerprint.
+a representation context by its type and identifier, the members of an
+unordered aggregate (a SET or BAG: a set's properties) in sorted order, and
+every real rounded to 6 decimals, so a file written and read back by another
+IFC tool keeps its fingerprint.
 """
 from __future__ import annotations
 
 import hashlib
+import json
+from functools import lru_cache
 
 PSET = "BIMForge_Fingerprint"
 METHOD = "bimforge-fingerprint/1"
@@ -40,6 +44,23 @@ def _real(v: float) -> str:
     return repr(round(v, 6) + 0.0)                # + 0.0: no "-0.0"
 
 
+@lru_cache(maxsize=None)
+def _unordered(schema: str, cls: str) -> frozenset:
+    """The attributes of `cls` that are a SET or a BAG: their order means
+    nothing, so another writer may reorder them."""
+    import ifcopenshell.ifcopenshell_wrapper as w
+    try:
+        decl = w.schema_by_name(schema).declaration_by_name(cls)
+    except (RuntimeError, IndexError):
+        return frozenset()
+    out = set()
+    for a in decl.all_attributes():
+        ag = a.type_of_attribute().as_aggregation_type()
+        if ag and ag.type_of_aggregation_string() in ("set", "bag"):
+            out.add(a.name())
+    return frozenset(out)
+
+
 class _Canon:
     """Canonical text of entity graphs, each entity's digest kept so a
     shared point or profile is taken once."""
@@ -47,7 +68,7 @@ class _Canon:
     def __init__(self):
         self.memo: dict[int, str] = {}
 
-    def value(self, v) -> str:
+    def value(self, v, unordered: bool = False) -> str:
         import ifcopenshell
         if isinstance(v, ifcopenshell.entity_instance):
             if v.id() == 0:                       # a typed value in a select
@@ -62,7 +83,8 @@ class _Canon:
                     return "at#" + owner[0].GlobalId
             return self.entity(v)
         if isinstance(v, (tuple, list)):
-            return "(" + ",".join(self.value(x) for x in v) + ")"
+            items = [self.value(x) for x in v]
+            return "(" + ",".join(sorted(items) if unordered else items) + ")"
         if isinstance(v, float):
             return _real(v)
         if v is None:
@@ -76,11 +98,12 @@ class _Canon:
         if skip is None:
             self.memo[key] = "@cycle"
         parts = [ent.is_a()]
+        loose = _unordered(ent.is_a(True).split(".")[0], ent.is_a())
         for i in range(len(ent)):
             name = ent.attribute_name(i)
             if name == "OwnerHistory" or (skip and name in skip):
                 continue
-            parts.append(f"{name}={self.value(ent[i])}")
+            parts.append(f"{name}={self.value(ent[i], name in loose)}")
         text = _digest("|".join(parts))
         if skip is None:
             self.memo[key] = text
@@ -112,6 +135,14 @@ def _set_body(canon: _Canon, d) -> str:
     return canon.entity(d, skip={"GlobalId"})
 
 
+def _type_body(canon: _Canon, t) -> str:
+    """A type by its id, its contents and its property sets' contents."""
+    sets = sorted((d.Name or "", _set_body(canon, d))
+                  for d in getattr(t, "HasPropertySets", None) or ())
+    return (t.GlobalId + ":" + canon.entity(t, skip={"GlobalId"}) + ":"
+            + ",".join(f"{n}={b}" for n, b in sets))
+
+
 def compute(product, covers: list[str] | None = None) -> dict:
     """The fingerprint's parts for `product`, over the sets named in
     `covers` (all of ours when None). A covered set the product no longer
@@ -119,7 +150,7 @@ def compute(product, covers: list[str] | None = None) -> dict:
     canon = _Canon()
     sets = _sets(product)
     names = sorted(sets) if covers is None else list(covers)
-    types = sorted(r.RelatingType.GlobalId
+    types = sorted(_type_body(canon, r.RelatingType)
                    for r in getattr(product, "IsTypedBy", None) or ()
                    if r.RelatingType is not None)
     shape, place = product.Representation, product.ObjectPlacement
@@ -142,7 +173,7 @@ def write(f, product, guid) -> None:
     import ifcopenshell.api
     fp = compute(product)
     props = {p: f.create_entity("IfcIdentifier", fp[p]) for p in PARTS}
-    props["Covers"] = f.create_entity("IfcText", ",".join(fp["Covers"]))
+    props["Covers"] = f.create_entity("IfcText", json.dumps(fp["Covers"]))
     props["Method"] = f.create_entity("IfcLabel", METHOD)
     pset = ifcopenshell.api.run("pset.add_pset", f, product=product, name=PSET)
     ifcopenshell.api.run("pset.edit_pset", f, pset=pset, properties=props)
@@ -162,8 +193,11 @@ def read(product) -> dict | None:
         out = {p.Name: getattr(p.NominalValue, "wrappedValue", None)
                for p in d.HasProperties
                if p.is_a("IfcPropertySingleValue")}
-        covers = out.get("Covers") or ""
-        out["Covers"] = [c for c in covers.split(",") if c]
+        try:
+            covers = json.loads(out.get("Covers") or "[]")
+        except ValueError:
+            covers = None
+        out["Covers"] = covers if isinstance(covers, list) else None
         return out
     return None
 
@@ -173,7 +207,25 @@ def changes(product) -> list[str] | None:
     of PARTS names (empty when nothing did), or None when it has no
     fingerprint or one taken by a method this bimforge does not know."""
     stored = read(product)
-    if stored is None or stored.get("Method") != METHOD:
+    if (stored is None or stored.get("Method") != METHOD
+            or stored["Covers"] is None):
         return None
     now = compute(product, stored["Covers"])
     return [p for p in PARTS if stored.get(p) != now[p]]
+
+
+def refresh(f, guid) -> int:
+    """Take every element's fingerprint again, replacing the one it has: for
+    a writer that changes ids or placements after the elements were written
+    (federate). Returns how many were written."""
+    import ifcopenshell.api
+    n = 0
+    for product in f.by_type("IfcElement"):
+        for rel in list(getattr(product, "IsDefinedBy", None) or ()):
+            d = getattr(rel, "RelatingPropertyDefinition", None)
+            if getattr(d, "Name", None) == PSET:
+                ifcopenshell.api.run("pset.remove_pset", f, product=product,
+                                     pset=d)
+        write(f, product, guid)
+        n += 1
+    return n
