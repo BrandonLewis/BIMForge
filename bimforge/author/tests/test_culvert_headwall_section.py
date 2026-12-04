@@ -114,7 +114,7 @@ def _type_836_section():
     from bimforge.author.tests._tables import require_caltrans_table
     cat = yaml.safe_load(
         require_caltrans_table("caltrans-d90-headwall.yaml").read_text(encoding="utf-8"))
-    tcb = cat["d90"]["type_c_barrier"]
+    tcb = cat["d90"]["barrier"]
     table = {"barriers": {tcb["barrier_type"]:
                           {"shape": tcb["shape"],
                            "variants": {str(tcb["h_ft"]): tcb}}}}

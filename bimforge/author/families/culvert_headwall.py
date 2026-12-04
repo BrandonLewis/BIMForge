@@ -24,11 +24,25 @@ descent) or "stepped" (level runs snapped to the B3-5 step rise). The single
 and each stem (as its `base_profile`) so the footing top and the stem base stay
 bit-for-bit identical. The mitred footing and battered stems are irregular
 prisms -- they carry length + volume only (no L x W x H, per the box-culvert
-precedent). The Type-C barrier is the REAL swept Type 836 section (Caltrans
-Standard Plans sheet 440 / B11-80): a `wingwall_barrier` solid lofted between
-the headwall corner and the wingwall free end, its base riding the sloping
-wingwall top, fed by a `BarrierSection` built from the catalog's
-`d90.type_c_barrier` row (explicit profile or parametric dims).
+precedent).
+
+The wall is the B3 Type 1 section of the structure's loading case (D90's
+table of design loading cases: Types A and B B3-1A/1B/1C, Type C B3-1B/1C
+only, its Note 3), design H at most 21'-0" (Section B-B). Design H runs from
+the top of footing to finished grade; the parapet stands `parapet_ft` above
+it, 1'-0" Min, so the panel and the wings' corner tops are H + parapet.
+
+A Type C wall is not built (`NOT_BUILT`): it is D90's wall for a pipe
+60 in or larger, its design H 0.6 Dia + 6" (the TYPE C WALL detail and
+Section F-F), so the pipe passes above the wall's top, where this family
+cuts the pipe as an opening inside the panel. The Type 836 barrier is not
+Type C's either: D90 Note 2 makes it an option on a Type B wall in Case 1,
+"installed on top of the headwall and wingwall". A structure asks for it with
+`barrier: true`; it is the REAL swept Type 836 section (Caltrans Standard
+Plans sheet 440 / B11-80), ONE rail lofted across the headwall and every
+wing, its base riding the sloping wingwall tops, fed by a `BarrierSection`
+built from the catalog's `d90.barrier` row (explicit profile or parametric
+dims), or a wing's own `d90.wingwalls.B.barrier`.
 """
 from __future__ import annotations
 
@@ -48,6 +62,74 @@ from bimforge.author.sweep import to_model_elev
 from bimforge.author.type_836_section import type_836_section
 
 REQUIRED = ("tables", "structures")
+
+#: Section B-B: Design "H" = 21'-0" Max, Retaining Wall Type 1
+MAX_DESIGN_H_FT = 21.0
+#: Section B-B and the loading-case detail: the parapet 1'-0" Min above FG
+MIN_PARAPET_FT = 1.0
+#: why a wall type D90 defines is not built
+NOT_BUILT = {
+    "C": "D90's Type C wall is for a pipe 60 in or larger, its design H "
+         "0.6 Dia + 6\" (the TYPE C WALL detail), so the pipe passes above "
+         "the wall's top; this family cuts the pipe as an opening inside the "
+         "panel",
+}
+
+
+def _loading_case(s) -> int:
+    """The structure's loading case, which the spec must name, as the
+    standard-plan family's walls do: Case 1 is not assumed."""
+    if s.get("loading_case") is None:
+        raise ValueError(
+            f"{s['name']}: loading_case missing -- 1 (level ground), 2 (2:1 "
+            f"backslope) or 3 (1-1/2:1 backslope); Case 1 is not assumed")
+    return WallSection.loading_case(s["loading_case"])
+
+
+def _parapet(s) -> float:
+    """The parapet above design H, ft: 1'-0" unless the spec says more."""
+    p = s.get("parapet_ft", MIN_PARAPET_FT)
+    if isinstance(p, bool) or not isinstance(p, (int, float)) \
+            or not p >= MIN_PARAPET_FT:
+        raise ValueError(f"{s['name']}: parapet_ft must be at least "
+                         f"{MIN_PARAPET_FT:g} ft (D90 Section B-B: 1'-0\" "
+                         f"Min above FG), not {p!r}")
+    return float(p)
+
+
+def _check_base(name, wall, top_h) -> None:
+    """The battered back face leaves the top `wall.batter` per ft of height,
+    so the base of a wall `top_h` tall stands that far behind the LOL, which
+    the heel must still reach (it ends `wall.B` behind the LOL). B3 sizes the
+    heel for design H, and D90 gives the parapet a minimum and no maximum, so
+    a parapet tall enough to stand the base off the heel is refused rather
+    than built hanging past the footing."""
+    back = wall.batter * top_h
+    if back > wall.B + 1e-9:
+        raise ValueError(
+            f"{name}: a {top_h:g} ft wall (design H {wall.H:g} + parapet "
+            f"{top_h - wall.H:g}) batters its base {back:.3f} ft behind the "
+            f"top, past the B3 heel's {wall.B:g} ft; the parapet can be at "
+            f"most {wall.B / wall.batter - wall.H:.3f} ft")
+
+
+def _check_d90(name, s, case, wing_types) -> None:
+    """D90's rules on the wall type, design H and barrier. Types A and B
+    take every B3 case (D90's table of design loading cases: B3-1A/1B/1C),
+    so the case needs no check of its own here."""
+    for typ in sorted(set(wing_types) & set(NOT_BUILT)):
+        raise ValueError(f"{name}: a Type {typ} wall is not built: "
+                         f"{NOT_BUILT[typ]}")
+    H = float(s["design_h_ft"])
+    if H > MAX_DESIGN_H_FT:
+        raise ValueError(f"{name}: design H {H:g} ft is past D90's "
+                         f"{MAX_DESIGN_H_FT:g} ft (Section B-B)")
+    if s.get("barrier"):
+        if case != 1 or not wing_types or set(wing_types) != {"B"}:
+            raise ValueError(
+                f"{name}: the Type 836 barrier is D90 Note 2's option for a "
+                f"Type B wall in Case 1 (wings {sorted(wing_types)}, case "
+                f"{case})")
 
 
 def _emit_bars(model, sname, bars):
@@ -190,11 +272,16 @@ def build(params: dict, ctx) -> StructureModel:
         raise ValueError(f"culvert-headwall params missing {missing}")
     tables = params["tables"]
     # The project's tables_file merges the committed fixed-rules D90 catalog
-    # (wingwall_types, type_c_barrier, pipe, design) with the project-supplied
+    # (wingwall_types, barrier, pipe, design) with the project-supplied
     # field-varied wingwalls + schedule -- both halves are expected here.
     d90 = tables.get("d90") or {}
     wing_cat = d90.get("wingwalls") or {}
     sched = d90.get("schedule") or {}
+    if "type_c_barrier" in d90:
+        raise ValueError(
+            "culvert-headwall: d90.type_c_barrier is now d90.barrier -- the "
+            "Type 836 barrier is D90 Note 2's option on a Type B wall in "
+            "Case 1, not Type C's")
     if params["structures"] and not sched:
         raise ValueError(
             "culvert-headwall: no d90.schedule in tables -- a D90 headwall "
@@ -208,9 +295,15 @@ def build(params: dict, ctx) -> StructureModel:
             raise ValueError(f"{s['name']}: kind must be headwall|endwall")
         start = len(model.elements)               # elements added for THIS structure
         name, L = s["name"], float(s["length_ft"])
-        # B3 Type 1, Case 1 (level ground): the headwall's loading case is
-        # P.13's next step (D90 builds Types A and B to B3-1A/1B/1C)
-        wall = WallSection("1", float(s["design_h_ft"]), tables, 1)
+        # B3 Type 1 in the structure's loading case (B3-1A/1B/1C); the
+        # panel stands the parapet above design H
+        case = _loading_case(s)
+        _check_d90(name, s, case,
+                   [ww.get("type") for ww in s.get("wingwalls", [])])
+        wall = WallSection("1", float(s["design_h_ft"]), tables, case,
+                           s.get("slope_rise_ft"))
+        top_h = wall.H + _parapet(s)
+        _check_base(name, wall, top_h)
         rise = step_rise_ft(wall.H)
 
         # --- gather wingwalls per side (catalog dims + field grade/mode) ------
@@ -290,11 +383,11 @@ def build(params: dict, ctx) -> StructureModel:
             h_far = float(wc["h_far_ft"])
             if side == "left":
                 leg_lol = [free, (0.0, 0.0)]
-                top_prof = [(free[0], h_far), (0.0, wall.H)]
+                top_prof = [(free[0], h_far), (0.0, top_h)]
                 lo, hi = free[0], 0.0
             else:
                 leg_lol = [(L, 0.0), free]
-                top_prof = [(L, wall.H), (free[0], h_far)]
+                top_prof = [(L, top_h), (free[0], h_far)]
                 lo, hi = L, free[0]
             if w["mode"] == "flat":
                 base_prof = None                        # flat base at base_el=0
@@ -373,34 +466,35 @@ def build(params: dict, ctx) -> StructureModel:
         # --- headwall panel ---------------------------------------------------
         stem = headwall_stem(f"{name} headwall panel", wall, L, s["pipe"],
                              skew_deg=float(s.get("skew_deg", 0.0)),
-                             end_slopes=tuple(end_slopes))
+                             end_slopes=tuple(end_slopes), height=top_h)
         model.add(Element.from_geometry(
             stem.name, stem, ifc_class="IfcWall", layer="S-CONC",
             quantities={"length_ft": L, "volume_cf": stem.volume_cf}))
 
-        # --- Type 836 barrier: ONE continuous rail across the Type-C wings AND
-        #     the headwall, battered face to the earth/roadway side ------------
+        # --- Type 836 barrier (D90 Note 2, a Type B wall in Case 1, asked
+        #     for): ONE continuous rail across the headwall AND its wings,
+        #     battered face to the earth/roadway side ------------------------
         barrier_reinf = []
-        typec = [side for side in ("left", "right")
-                 if side in wings and wings[side]["typ"] == "C"]
-        if typec:
-            tcb = d90.get("type_c_barrier") or {}
-            wcb = wings[typec[0]]["wc"].get("barrier")
-            row = wcb if (isinstance(wcb, dict) and wcb.get("shape")) else tcb
+        typeb = [side for side in ("left", "right") if side in wings]
+        if s.get("barrier"):
+            wcb = wings[typeb[0]]["wc"].get("barrier")
+            row = (wcb if (isinstance(wcb, dict) and wcb.get("shape"))
+                   else d90.get("barrier") or {})
             if not row.get("shape"):
                 raise ValueError(
-                    f"{name}: Type C wall requires a barrier -- supply a "
-                    f"d90.type_c_barrier section (shape + profile/dims)")
+                    f"{name}: barrier asked for -- supply a d90.barrier "
+                    f"section (shape + profile/dims)")
             section = type_836_section(row)
-            # rail LOL: cross the headwall (0,0)->(L,0), extend onto each Type-C
-            # wing; top rides wall.H at the corners, h_far at the free ends.
+            # rail LOL: cross the headwall (0,0)->(L,0), extend onto each
+            # wing; top rides the panel top at the corners, h_far at the
+            # free ends.
             rail_lol = [(0.0, 0.0), (L, 0.0)]
-            top = [(0.0, wall.H), (L, wall.H)]
-            if "left" in typec:
+            top = [(0.0, top_h), (L, top_h)]
+            if "left" in typeb:
                 lf = wings["left"]["free"]
                 rail_lol.insert(0, lf)
                 top.append((lf[0], float(wings["left"]["wc"]["h_far_ft"])))
-            if "right" in typec:
+            if "right" in typeb:
                 rf = wings["right"]["free"]
                 rail_lol.append(rf)
                 top.append((rf[0], float(wings["right"]["wc"]["h_far_ft"])))
@@ -418,7 +512,7 @@ def build(params: dict, ctx) -> StructureModel:
         # sched is guaranteed present (checked up front): a D90 headwall always
         # carries wall/footing reinforcing, so emit unconditionally.
         _emit_bars(model, name, headwall_bars(
-            wall_length=L, design_h=wall.H, footing_w=wall.W,
+            wall_length=L, wall_h=top_h, footing_w=wall.W,
             pipe=s["pipe"], wingwalls=wws, schedule=sched,
             cover_in=float(s.get("cover_in", 2.0))) + barrier_reinf)
 

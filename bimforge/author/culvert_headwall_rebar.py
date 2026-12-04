@@ -24,7 +24,7 @@ def _straight_bar(rb: RebarBuilder, mark: str, host: str, length: float,
     return rb.bar(mark, host, [(0.0, 0.0, 0.0), (0.0, 0.0, length)], shape)
 
 
-def headwall_bars(wall_length: float, design_h: float, footing_w: float,
+def headwall_bars(wall_length: float, wall_h: float, footing_w: float,
                   pipe: dict, wingwalls: list, schedule: dict,
                   cover_in: float = 2.0) -> list:
     """All reinforcing bars for a D90 headwall + its wingwalls.
@@ -33,14 +33,15 @@ def headwall_bars(wall_length: float, design_h: float, footing_w: float,
     footing, so the reinforcing covers the wingwall footings and the corner
     joints as well.
 
-    Marks: `wall_vert` (panel verticals @spacing, length = H + hook),
+    Marks: `wall_vert` (panel verticals @spacing, length = `wall_h`, top of
+    footing to top of wall, + hook),
     `footing` (transverse bars @spacing, full footing width `footing_w`, run
     under the headwall AND stationed along each wingwall leg so the whole
     continuous footing is covered -- size/spacing from `schedule["footing"]`),
     `pipe_dist` (distribution bars -- #6 typical, schedule-driven -- around an
     RC pipe opening, exactly `count` of them, ZERO for a metal/CMP pipe which
     uses manufacturer hook bolts), `wing_vert` (one set of verticals per
-    wingwall, length = H + hook), `corner` (top & bottom bars at each
+    wingwall, length = `wall_h` + hook), `corner` (top & bottom bars at each
     headwall<->wingwall footing joint -- exactly 4 per corner (2 top + 2
     bottom), one corner per wingwall, `schedule["footing"]` size, each
     developed across the footing width so length = `footing_w`), and
@@ -59,7 +60,7 @@ def headwall_bars(wall_length: float, design_h: float, footing_w: float,
     r = RebarBuilder(size=int(wv["size"]), cover_in=cover_in,
                      spacing_in=float(wv["spacing_in"]))
     for _ in bar_stations(0.0, wall_length, float(wv["spacing_in"]) / 12.0):
-        _straight_bar(r, "wall_vert", "headwall panel", design_h + r.hook, "L")
+        _straight_bar(r, "wall_vert", "headwall panel", wall_h + r.hook, "L")
     out += r.bars
 
     # footing transverse bars -- under the headwall AND along each wingwall leg
@@ -113,7 +114,7 @@ def headwall_bars(wall_length: float, design_h: float, footing_w: float,
         for _ in bar_stations(0.0, float(ww["length_ft"]),
                               float(wg["spacing_in"]) / 12.0):
             _straight_bar(rw, "wing_vert", f"wingwall {i}",
-                          design_h + rw.hook, "L")
+                          wall_h + rw.hook, "L")
         out += rw.bars
 
     # wall dowels -- wall/wingwall verticals hooked into the footing. Sized like

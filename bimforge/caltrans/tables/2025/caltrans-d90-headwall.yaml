@@ -8,6 +8,15 @@
 # (B3-1A/1B/1C). This catalog therefore encodes ONLY the sheet-FIXED rules;
 # wingwall geometry and the bar schedule are supplied per-structure in the
 # project spec (field-varied).
+#
+# Read 2026-12-02 off the 2025 Standard Plans book (D90, sheet 249), and held
+# by families/culvert_headwall.py: the table of design loading cases (Types
+# A and B B3-1A/1B/1C; Type C B3-1B/1C, Note 3); Section B-B, Design "H" =
+# 21'-0" Max, the parapet 1'-0" Min above FG; the TYPE C WALL detail, Dia =
+# 60" or greater, Design "H" = 0.6 Dia + 6"; and Note 2, "For Case 1 in Type
+# B wall, concrete barrier can be installed on top of the headwall and
+# wingwall as an option" (Optional Section C-C: Type 836, B11-80). Type C
+# carries no barrier.
 d90:
   wingwall_types:
     A:
@@ -29,7 +38,7 @@ d90:
       b3_plans:
       - B3-1B
       - B3-1C
-      barrier: required
+      barrier: none
   loading_cases:
   - '1'
   - '2'
@@ -47,7 +56,8 @@ d90:
         bars bent into the footing, equivalent to half of the cut-off main bars by
         the pipe (see Section C-C / D-D).'
     metal: hook_bolts
-  type_c_barrier:
+  # D90 Note 2's optional barrier on a Type B wall in Case 1
+  barrier:
     barrier_type: '836'
     h_ft: 3.0
     per_standard_plan: B11-80

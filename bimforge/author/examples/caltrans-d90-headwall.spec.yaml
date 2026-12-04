@@ -1,12 +1,15 @@
 # Worked culvert-headwall run. --check-only writes nothing (CI fixture).
 # A headwall with a 3 ft RC pipe and Type A wingwalls, plus an endwall with
-# Type C (barrier-topped) wingwalls. Fictitious -- nothing here is a project.
+# Type B wingwalls carrying D90 Note 2's optional Type 836 barrier (Case 1).
+# Each panel stands the 1'-0" parapet above design H. Fictitious -- nothing
+# here is a project.
 family: culvert-headwall
 params:
   tables_file: ./caltrans-d90-headwall-tables.example.yaml
   structures:
     - name: HWIN                       # inlet headwall, Type A wingwalls
       kind: headwall
+      loading_case: 1
       design_h_ft: 6.0
       length_ft: 10.0
       skew_deg: 15.0                    # pipe crosses the wall at 15-deg skew
@@ -17,8 +20,10 @@ params:
       wingwalls:
         - {type: A, side: left,  base_drop_ft: 3.0, footing: swept}
         - {type: A, side: right, base_drop_ft: 3.0, footing: swept}
-    - name: EWOUT                      # outlet endwall, Type C wingwalls
+    - name: EWOUT                      # outlet endwall, Type B wingwalls
       kind: endwall
+      loading_case: 1
+      barrier: true                     # D90 Note 2: Type B, Case 1
       design_h_ft: 6.0
       length_ft: 10.0
       skew_deg: 0.0                     # square outlet
@@ -27,8 +32,8 @@ params:
       position_ft: [0.0, 40.0]         # placed 40 ft downstream
       pipe: {dia_ft: 3.0, center_ft: 5.0, material: metal}
       wingwalls:
-        - {type: C, side: left,  base_drop_ft: 3.0, footing: stepped}
-        - {type: C, side: right, base_drop_ft: 3.0, footing: stepped}
+        - {type: B, side: left,  base_drop_ft: 3.0, footing: stepped}
+        - {type: B, side: right, base_drop_ft: 3.0, footing: stepped}
 paycodes: ./caltrans-d90-headwall.paycodes.yaml
 outputs:
   dxf: out/caltrans-d90-headwall.dxf

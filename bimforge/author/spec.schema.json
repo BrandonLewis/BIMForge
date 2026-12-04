@@ -2027,7 +2027,91 @@
         "structures": {
           "items": {
             "additionalProperties": false,
+            "allOf": [
+              {
+                "else": {
+                  "not": {
+                    "required": [
+                      "slope_rise_ft"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            2,
+                            3
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*[23]\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "loading_case"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "slope_rise_ft"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "barrier": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "barrier"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            1
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*1\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "wingwalls": {
+                      "items": {
+                        "properties": {
+                          "type": {
+                            "const": "B"
+                          }
+                        }
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "wingwalls"
+                  ]
+                }
+              }
+            ],
             "properties": {
+              "barrier": {
+                "default": false,
+                "description": "the Type 836 barrier (B11-80) across the headwall and its wings: D90 Note 2's option on a Type B wall in Case 1",
+                "type": "boolean"
+              },
               "bearing_deg": {
                 "default": 0,
                 "description": "plan rotation of the structure, deg",
@@ -2040,8 +2124,9 @@
                 "type": "number"
               },
               "design_h_ft": {
-                "description": "design H of the headwall panel, ft: the wall and footing are the B3 Type-1 row of the smallest tabulated H at or above it, with WallSection._lookup_key's 0.5 ft grace (B3; D84 note 5)",
+                "description": "design H, ft, top of footing to finished grade, 21'-0\" Max (D90 Section B-B): the wall and footing are the B3 Type-1 row of the loading case's smallest tabulated H at or above it, with WallSection._lookup_key's 0.5 ft grace (B3; D90 Note 5)",
                 "exclusiveMinimum": 0,
+                "maximum": 21,
                 "type": "number"
               },
               "fl_elev_ft": {
@@ -2061,9 +2146,32 @@
                 "exclusiveMinimum": 0,
                 "type": "number"
               },
+              "loading_case": {
+                "description": "the B3 loading case of the wall (D90's table of design loading cases): 1, level ground with the live load surcharge (B3-1A); 2, a 2:1 backslope (B3-1B); 3, a 1-1/2:1 backslope (B3-1C). Required: no case is assumed",
+                "oneOf": [
+                  {
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^\\s*[123]\\s*(?![\\s\\S])",
+                    "type": "string"
+                  }
+                ]
+              },
               "name": {
                 "minLength": 1,
                 "type": "string"
+              },
+              "parapet_ft": {
+                "default": 1,
+                "description": "the parapet above design H, ft (D90 Section B-B: 1'-0\" Min above FG): the panel and the wings' corner tops stand design H plus it",
+                "minimum": 1,
+                "type": "number"
               },
               "pipe": {
                 "additionalProperties": false,
@@ -2114,6 +2222,11 @@
                 "exclusiveMinimum": -85,
                 "type": "number"
               },
+              "slope_rise_ft": {
+                "description": "cases 2 and 3: the backslope's rise above finished grade at the wall, ft, held to the case's limit (B3-1B 40'-0\" Max, B3-1C 5'-0\" Max)",
+                "minimum": 0,
+                "type": "number"
+              },
               "wingwalls": {
                 "description": "at most one per side",
                 "items": {
@@ -2142,8 +2255,11 @@
                       ]
                     },
                     "type": {
-                      "description": "a key of the project's d90.wingwalls catalog (A, B, C); a Type C wing carries the Type 836 barrier",
+                      "description": "a key of the project's d90.wingwalls catalog: D90's wall type A or B (the barrier is Type B's); Type C is not built",
                       "minLength": 1,
+                      "not": {
+                        "const": "C"
+                      },
                       "type": "string"
                     }
                   },
@@ -2158,6 +2274,7 @@
             },
             "required": [
               "name",
+              "loading_case",
               "design_h_ft",
               "length_ft",
               "pipe"
