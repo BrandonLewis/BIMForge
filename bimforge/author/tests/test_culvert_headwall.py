@@ -363,6 +363,32 @@ def test_the_panel_stands_the_parapet_above_design_h():
             build(spec, CTX)
 
 
+def test_a_parapet_that_stands_the_base_off_the_heel_is_refused():
+    """The panel and the wings' corners stand design H + the parapet, their
+    back faces battered the whole way, but B3 sizes the heel for design H:
+    at 0.5:12 and a 3.5 ft heel the base reaches the heel's edge at 84 ft."""
+    spec = _battered_spec()
+
+    def back_and_heel(parapet):
+        spec["structures"][0]["parapet_ft"] = parapet
+        m = build(spec, CTX)
+        panel = [v for so in m.element("HW1 headwall panel").geometry
+                 .body_solids() for v in so["verts"]]
+        foot = [v for so in m.element("HW1 footing").geometry.body_solids()
+                for v in so["verts"]]
+        return (min(p[1] for p in panel if abs(p[2]) < 1e-9),
+                min(p[1] for p in foot))
+
+    back, heel = back_and_heel(78.0)               # 84 ft: on the edge
+    assert heel == pytest.approx(-3.5) and back == pytest.approx(heel)
+    for bad in (78.5, 120.0):
+        spec["structures"][0]["parapet_ft"] = bad
+        with pytest.raises(ValueError,
+                           match=r"past the B3 heel's 3\.5 ft; the parapet "
+                                 r"can be at most 78\.000 ft"):
+            build(spec, CTX)
+
+
 def test_design_h_is_held_to_21_ft():
     spec = copy.deepcopy(SPEC)
     spec["structures"][0]["design_h_ft"] = 21.5

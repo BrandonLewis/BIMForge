@@ -97,6 +97,22 @@ def _parapet(s) -> float:
     return float(p)
 
 
+def _check_base(name, wall, top_h) -> None:
+    """The battered back face leaves the top `wall.batter` per ft of height,
+    so the base of a wall `top_h` tall stands that far behind the LOL, which
+    the heel must still reach (it ends `wall.B` behind the LOL). B3 sizes the
+    heel for design H, and D90 gives the parapet a minimum and no maximum, so
+    a parapet tall enough to stand the base off the heel is refused rather
+    than built hanging past the footing."""
+    back = wall.batter * top_h
+    if back > wall.B + 1e-9:
+        raise ValueError(
+            f"{name}: a {top_h:g} ft wall (design H {wall.H:g} + parapet "
+            f"{top_h - wall.H:g}) batters its base {back:.3f} ft behind the "
+            f"top, past the B3 heel's {wall.B:g} ft; the parapet can be at "
+            f"most {wall.B / wall.batter - wall.H:.3f} ft")
+
+
 def _check_d90(name, s, case, wing_types) -> None:
     """D90's rules on the wall type, design H and barrier. Types A and B
     take every B3 case (D90's table of design loading cases: B3-1A/1B/1C),
@@ -287,6 +303,7 @@ def build(params: dict, ctx) -> StructureModel:
         wall = WallSection("1", float(s["design_h_ft"]), tables, case,
                            s.get("slope_rise_ft"))
         top_h = wall.H + _parapet(s)
+        _check_base(name, wall, top_h)
         rise = step_rise_ft(wall.H)
 
         # --- gather wingwalls per side (catalog dims + field grade/mode) ------
