@@ -463,6 +463,13 @@ def test_the_opening_is_the_pipes_outside_and_the_flow_line_its_inside():
         lifts.append(m.element("HW1 headwall panel").z_ft)
     # the flow line is the inside invert, center_z - dia / 2, wall or none
     assert lifts == [pytest.approx(100.0 - 0.25)] * 2
+    # the RC distribution bars span the outside: each 2 x 0.25 ft longer,
+    # as many of them
+    bars = [m.element("HW1 headwall reinforcing pipe_dist #6").quantities
+            for m in (bare, walled)]
+    assert bars[1]["count"] == bars[0]["count"] == 2
+    assert (bars[1]["length_ft"] - bars[0]["length_ft"]) / bars[0]["count"] \
+        == pytest.approx(0.5)
 
 
 @pytest.mark.parametrize("bad", [-0.1, True, "0.25"])
