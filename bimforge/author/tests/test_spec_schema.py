@@ -1007,6 +1007,10 @@ def test_type_c_is_refused_and_a_lower_case_c_is_not_type_c(tmp_path):
     ("dia_ft: 5.0, center_ft: 5.0, material: rc",
      "dia_ft: 15.5, center_ft: 5.0, material: rc",
      "params.structures[0].pipe.dia_ft"),
+    # a wall thickness is 0 or more
+    ("dia_ft: 5.0, center_ft: 5.0, material: rc",
+     "dia_ft: 5.0, wall_t_ft: -0.25, center_ft: 5.0, material: rc",
+     "params.structures[0].pipe.wall_t_ft"),
     # a slope case takes its rise, level ground none
     ("loading_case: 1\n      design_h_ft",
      "loading_case: 3\n      design_h_ft",

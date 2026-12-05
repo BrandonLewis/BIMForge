@@ -33,9 +33,13 @@ the top of footing to finished grade; the parapet stands `parapet_ft` above
 it, 1'-0" Min, so the panel and the wings' corner tops are H + parapet.
 
 The Type A and B elevation holds the pipe: "Dia = 5'-0" Min, 15'-0" Max",
-and "1'-0" Min, 4'-0" Max" from FG down to the pipe. The family knows one
-diameter, `pipe.dia_ft`, the opening it cuts, so both are read on it: the
-cover is design H less the crown, `center_z_ft + dia_ft / 2`.
+and "1'-0" Min, 4'-0" Max" from FG down to the pipe, the dimension ending on
+its outside surface. `pipe.dia_ft` is that Dia, the pipe's inside diameter,
+and `pipe.wall_t_ft` (optional, 0 when not given, never assumed per pipe
+type) its wall: the panel's opening and the distribution bars over it take
+the outside diameter, dia_ft + 2 wall_t_ft, and the cover is design H less
+the outside crown, `center_z_ft + dia_ft / 2 + wall_t_ft`. The flow line
+stays the inside invert, `center_z_ft - dia_ft / 2`.
 
 A Type C wall is not built (`NOT_BUILT`): it is D90's wall for a pipe
 60 in or larger, its design H 0.6 Dia + 6" (the TYPE C WALL detail and
@@ -122,6 +126,24 @@ def _check_base(name, wall, top_h) -> None:
             f"most {wall.B / wall.batter - wall.H:.3f} ft")
 
 
+def _wall_t(name, pipe) -> float:
+    """The pipe's wall thickness, ft: 0 unless the spec gives it."""
+    t = pipe.get("wall_t_ft", 0.0)
+    if isinstance(t, bool) or not isinstance(t, (int, float)) or not t >= 0:
+        raise ValueError(f"{name}: pipe wall_t_ft must be a thickness of 0 "
+                         f"or more, ft, not {t!r}")
+    return float(t)
+
+
+def _opening(name, pipe) -> dict:
+    """The pipe as the panel cuts it: the outside diameter about the same
+    center, its center_z_ft made explicit (the default reads the inside
+    radius, which the outside diameter would change)."""
+    dia = float(pipe["dia_ft"])
+    return {**pipe, "dia_ft": dia + 2.0 * _wall_t(name, pipe),
+            "center_z_ft": float(pipe.get("center_z_ft", dia / 2.0 + 0.5))}
+
+
 def _check_d90(name, s, case, wing_types) -> None:
     """D90's rules on the wall type, design H, pipe and barrier. Types A and B
     take every B3 case (D90's table of design loading cases: B3-1A/1B/1C),
@@ -140,12 +162,14 @@ def _check_d90(name, s, case, wing_types) -> None:
         raise ValueError(
             f"{name}: pipe dia {dia:g} ft is outside D90's Type A and B "
             f"elevation, \"Dia = 5'-0\" Min, 15'-0\" Max\"")
-    crown = float(pipe.get("center_z_ft", dia / 2.0 + 0.5)) + dia / 2.0
+    opening = _opening(name, pipe)
+    crown = opening["center_z_ft"] + opening["dia_ft"] / 2.0
     cover = H - crown
     lo, hi = PIPE_COVER_FT
     if not lo - 1e-9 <= cover <= hi + 1e-9:
         raise ValueError(
-            f"{name}: the pipe's crown at {crown:g} ft stands {cover:g} ft "
+            f"{name}: the pipe's outside crown at {crown:g} ft stands "
+            f"{cover:g} ft "
             f"below FG (design H {H:g}), outside D90's Type A and B "
             f"elevation, \"1'-0\" Min, 4'-0\" Max\" from FG to the pipe")
     if s.get("barrier"):
@@ -488,7 +512,8 @@ def build(params: dict, ctx) -> StructureModel:
             wws.append({"length_ft": wl})
 
         # --- headwall panel ---------------------------------------------------
-        stem = headwall_stem(f"{name} headwall panel", wall, L, s["pipe"],
+        opening = _opening(name, s["pipe"])
+        stem = headwall_stem(f"{name} headwall panel", wall, L, opening,
                              skew_deg=float(s.get("skew_deg", 0.0)),
                              end_slopes=tuple(end_slopes), height=top_h)
         model.add(Element.from_geometry(
@@ -537,7 +562,7 @@ def build(params: dict, ctx) -> StructureModel:
         # carries wall/footing reinforcing, so emit unconditionally.
         _emit_bars(model, name, headwall_bars(
             wall_length=L, wall_h=top_h, footing_w=wall.W,
-            pipe=s["pipe"], wingwalls=wws, schedule=sched,
+            pipe=opening, wingwalls=wws, schedule=sched,
             cover_in=float(s.get("cover_in", 2.0))) + barrier_reinf)
 
         # --- per-structure placement: bearing (rotate about Z) + planar

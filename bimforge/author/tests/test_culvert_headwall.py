@@ -429,6 +429,48 @@ def test_the_cover_to_the_crown_is_held_to_1_to_4_ft(center_z, ok):
             build(spec, CTX)
 
 
+def _walled(wall_t, h=6.5, center_z=2.75):
+    """SPEC's 5 ft pipe with a wall, its center up so the outside clears the
+    footing."""
+    spec = copy.deepcopy(SPEC)
+    s = spec["structures"][0]
+    s["design_h_ft"] = h
+    s["pipe"].update(center_z_ft=center_z, wall_t_ft=wall_t)
+    return spec
+
+
+def test_the_cover_runs_to_the_pipes_outside_crown():
+    """D90 dimensions the cover to the pipe's outside surface: a 3 in wall
+    on the 5 ft pipe takes the crown from 5.25 to 5.5 ft, and the cover
+    from 1.25 to the 1'-0" Min."""
+    build(_walled(0.25), CTX)                    # outside crown 5.5: 1.0 ft
+    with pytest.raises(ValueError, match=r"outside crown at 5\.5 ft stands "
+                                         r"0\.75 ft below FG"):
+        build(_walled(0.25, h=6.25), CTX)
+    build(_walled(0.0, h=6.25), CTX)             # no wall: the crown 5.25
+
+
+def test_the_opening_is_the_pipes_outside_and_the_flow_line_its_inside():
+    bare, walled = build(_walled(0.0), CTX), build(_walled(0.25), CTX)
+    cut = (bare.element("HW1 headwall panel").quantities["volume_cf"]
+           - walled.element("HW1 headwall panel").quantities["volume_cf"])
+    # plumb, square through a 1 ft panel: the ring between r 2.5 and 2.75
+    assert cut == pytest.approx(math.pi * (2.75 ** 2 - 2.5 ** 2) * 1.0)
+    lifts = []
+    for spec in (_walled(0.0), _walled(0.25)):
+        spec["structures"][0]["fl_elev_ft"] = 100.0
+        m = build(spec, CTX)
+        lifts.append(m.element("HW1 headwall panel").z_ft)
+    # the flow line is the inside invert, center_z - dia / 2, wall or none
+    assert lifts == [pytest.approx(100.0 - 0.25)] * 2
+
+
+@pytest.mark.parametrize("bad", [-0.1, True, "0.25"])
+def test_a_wall_thickness_is_a_number_of_0_or_more(bad):
+    with pytest.raises(ValueError, match="wall_t_ft must be a thickness"):
+        build(_walled(bad), CTX)
+
+
 def test_the_cover_max_is_4_ft():
     spec = copy.deepcopy(SPEC)
     s = spec["structures"][0]

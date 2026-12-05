@@ -2181,11 +2181,11 @@
                     "type": "number"
                   },
                   "center_z_ft": {
-                    "description": "pipe center above the top of footing, ft (default dia_ft / 2 + 0.5: the invert 6 in up)",
+                    "description": "pipe center above the top of footing, ft (default dia_ft / 2 + 0.5: the inside invert, the flow line, 6 in up)",
                     "type": "number"
                   },
                   "dia_ft": {
-                    "description": "pipe diameter, ft, the opening the panel cuts: \"Dia = 5'-0\" Min, 15'-0\" Max\" (D90's Type A and B elevation)",
+                    "description": "the pipe's inside diameter, ft, D90's Dia: \"Dia = 5'-0\" Min, 15'-0\" Max\" (the Type A and B elevation)",
                     "maximum": 15,
                     "minimum": 5,
                     "type": "number"
@@ -2195,6 +2195,12 @@
                     "description": "rc, rcp or concrete takes the D90 Note 6 distribution bars (d90.schedule.pipe_dist); metal, cmp or steel takes hook bolts, no bars; any case",
                     "pattern": "^\\s*([Rr][Cc][Pp]?|[Cc][Oo][Nn][Cc][Rr][Ee][Tt][Ee]|[Mm][Ee][Tt][Aa][Ll]|[Cc][Mm][Pp]|[Ss][Tt][Ee][Ee][Ll])\\s*$",
                     "type": "string"
+                  },
+                  "wall_t_ft": {
+                    "default": 0,
+                    "description": "the pipe's wall thickness, ft: the panel's opening is dia_ft + 2 wall_t_ft, and the cover runs to the outside crown. 0 when not given; no thickness is assumed per pipe type",
+                    "minimum": 0,
+                    "type": "number"
                   }
                 },
                 "required": [
