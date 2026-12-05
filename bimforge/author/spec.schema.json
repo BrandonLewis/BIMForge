@@ -2185,8 +2185,9 @@
                     "type": "number"
                   },
                   "dia_ft": {
-                    "description": "pipe diameter, ft",
-                    "exclusiveMinimum": 0,
+                    "description": "pipe diameter, ft, the opening the panel cuts: \"Dia = 5'-0\" Min, 15'-0\" Max\" (D90's Type A and B elevation)",
+                    "maximum": 15,
+                    "minimum": 5,
                     "type": "number"
                   },
                   "material": {

@@ -26,6 +26,11 @@ def test_d90_catalog_fixed_rules_present():
     assert pipe["distribution"]["material"] == "rc_only"
     assert 6 in pipe["distribution"]["sizes"]
     assert pipe["metal"] == "hook_bolts"
+    # The Type A and B elevation, which the family holds the pipe to.
+    from bimforge.author.families.culvert_headwall import (PIPE_COVER_FT,
+                                                           PIPE_DIA_FT)
+    assert (pipe["dia_min_ft"], pipe["dia_max_ft"]) == PIPE_DIA_FT == (5.0, 15.0)
+    assert (pipe["cover_above_min_ft"], pipe["cover_above_max_ft"]) ==         PIPE_COVER_FT == (1.0, 4.0)
 
     # The barrier is Caltrans Type 836 (36in = 3.0 ft) per B11-80.
     tcb = d90["barrier"]

@@ -1,8 +1,10 @@
 # Worked culvert-headwall run. --check-only writes nothing (CI fixture).
-# A headwall with a 3 ft RC pipe and Type A wingwalls, plus an endwall with
+# A headwall with a 5 ft RC pipe and Type A wingwalls, plus an endwall with
 # Type B wingwalls carrying D90 Note 2's optional Type 836 barrier (Case 1).
-# Each panel stands the 1'-0" parapet above design H. Fictitious -- nothing
-# here is a project.
+# Each panel stands the 1'-0" parapet above design H. Both pipes are D90's
+# smallest, Dia 5'-0", their invert 6 in up, so a design H of 6'-6" (the B3
+# row 6 with its 6 in grace) leaves the 1'-0" Min cover. Fictitious --
+# nothing here is a project.
 family: culvert-headwall
 params:
   tables_file: ./caltrans-d90-headwall-tables.example.yaml
@@ -10,13 +12,13 @@ params:
     - name: HWIN                       # inlet headwall, Type A wingwalls
       kind: headwall
       loading_case: 1
-      design_h_ft: 6.0
+      design_h_ft: 6.5
       length_ft: 10.0
       skew_deg: 15.0                    # pipe crosses the wall at 15-deg skew
       fl_elev_ft: 100.0                 # inlet flow line
       bearing_deg: 0.0
       position_ft: [0.0, 0.0]
-      pipe: {dia_ft: 3.0, center_ft: 5.0, material: rc}
+      pipe: {dia_ft: 5.0, center_ft: 5.0, material: rc}
       wingwalls:
         - {type: A, side: left,  base_drop_ft: 3.0, footing: swept}
         - {type: A, side: right, base_drop_ft: 3.0, footing: swept}
@@ -24,13 +26,13 @@ params:
       kind: endwall
       loading_case: 1
       barrier: true                     # D90 Note 2: Type B, Case 1
-      design_h_ft: 6.0
+      design_h_ft: 6.5
       length_ft: 10.0
       skew_deg: 0.0                     # square outlet
       fl_elev_ft: 96.0                  # outlet FL <= inlet FL (water runs downhill)
       bearing_deg: 180.0               # faces the opposite way
       position_ft: [0.0, 40.0]         # placed 40 ft downstream
-      pipe: {dia_ft: 3.0, center_ft: 5.0, material: metal}
+      pipe: {dia_ft: 5.0, center_ft: 5.0, material: metal}
       wingwalls:
         - {type: B, side: left,  base_drop_ft: 3.0, footing: stepped}
         - {type: B, side: right, base_drop_ft: 3.0, footing: stepped}

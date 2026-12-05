@@ -32,6 +32,11 @@ only, its Note 3), design H at most 21'-0" (Section B-B). Design H runs from
 the top of footing to finished grade; the parapet stands `parapet_ft` above
 it, 1'-0" Min, so the panel and the wings' corner tops are H + parapet.
 
+The Type A and B elevation holds the pipe: "Dia = 5'-0" Min, 15'-0" Max",
+and "1'-0" Min, 4'-0" Max" from FG down to the pipe. The family knows one
+diameter, `pipe.dia_ft`, the opening it cuts, so both are read on it: the
+cover is design H less the crown, `center_z_ft + dia_ft / 2`.
+
 A Type C wall is not built (`NOT_BUILT`): it is D90's wall for a pipe
 60 in or larger, its design H 0.6 Dia + 6" (the TYPE C WALL detail and
 Section F-F), so the pipe passes above the wall's top, where this family
@@ -67,6 +72,10 @@ REQUIRED = ("tables", "structures")
 MAX_DESIGN_H_FT = 21.0
 #: Section B-B and the loading-case detail: the parapet 1'-0" Min above FG
 MIN_PARAPET_FT = 1.0
+#: the Type A and B elevation: "Dia = 5'-0" Min, 15'-0" Max"
+PIPE_DIA_FT = (5.0, 15.0)
+#: the same elevation, FG to the pipe: "1'-0" Min, 4'-0" Max"
+PIPE_COVER_FT = (1.0, 4.0)
 #: why a wall type D90 defines is not built
 NOT_BUILT = {
     "C": "D90's Type C wall is for a pipe 60 in or larger, its design H "
@@ -114,7 +123,7 @@ def _check_base(name, wall, top_h) -> None:
 
 
 def _check_d90(name, s, case, wing_types) -> None:
-    """D90's rules on the wall type, design H and barrier. Types A and B
+    """D90's rules on the wall type, design H, pipe and barrier. Types A and B
     take every B3 case (D90's table of design loading cases: B3-1A/1B/1C),
     so the case needs no check of its own here."""
     for typ in sorted(set(wing_types) & set(NOT_BUILT)):
@@ -124,6 +133,21 @@ def _check_d90(name, s, case, wing_types) -> None:
     if H > MAX_DESIGN_H_FT:
         raise ValueError(f"{name}: design H {H:g} ft is past D90's "
                          f"{MAX_DESIGN_H_FT:g} ft (Section B-B)")
+    pipe = s["pipe"]
+    dia = float(pipe["dia_ft"])
+    lo, hi = PIPE_DIA_FT
+    if not lo <= dia <= hi:
+        raise ValueError(
+            f"{name}: pipe dia {dia:g} ft is outside D90's Type A and B "
+            f"elevation, \"Dia = 5'-0\" Min, 15'-0\" Max\"")
+    crown = float(pipe.get("center_z_ft", dia / 2.0 + 0.5)) + dia / 2.0
+    cover = H - crown
+    lo, hi = PIPE_COVER_FT
+    if not lo - 1e-9 <= cover <= hi + 1e-9:
+        raise ValueError(
+            f"{name}: the pipe's crown at {crown:g} ft stands {cover:g} ft "
+            f"below FG (design H {H:g}), outside D90's Type A and B "
+            f"elevation, \"1'-0\" Min, 4'-0\" Max\" from FG to the pipe")
     if s.get("barrier"):
         if case != 1 or not wing_types or set(wing_types) != {"B"}:
             raise ValueError(

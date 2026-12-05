@@ -19,7 +19,9 @@
 # whole of the build's checks. Not repeated here, met only on building:
 # the pipe opening must fit inside the panel (culvert_headwall_section's
 # containment guard, skew and end mitres included); the footing must not
-# self-intersect in plan (a skew or flare too extreme); an endwall's flow
+# self-intersect in plan (a skew or flare too extreme); the pipe's crown
+# 1'-0" Min, 4'-0" Max below FG (D90's Type A and B elevation, read on
+# design H, center_z_ft and dia_ft); an endwall's flow
 # line may not sit above a headwall's; a slope case's rise is held to its
 # group's limit (WallSection._slope_rise); a tables d90 that
 # still says type_c_barrier is refused; the Type 836 section must be one
@@ -144,8 +146,11 @@ params:
             required: [dia_ft, center_ft]
             additionalProperties: false
             properties:
-              dia_ft: {type: number, exclusiveMinimum: 0,
-                       description: "pipe diameter, ft"}
+              # culvert_headwall.PIPE_DIA_FT: D90's Type A and B elevation
+              dia_ft: {type: number, minimum: 5, maximum: 15,
+                       description: "pipe diameter, ft, the opening the
+                         panel cuts: \"Dia = 5'-0\" Min, 15'-0\" Max\"
+                         (D90's Type A and B elevation)"}
               center_ft: {type: number,
                           description: "pipe center along the panel, ft"}
               center_z_ft: {type: number,
