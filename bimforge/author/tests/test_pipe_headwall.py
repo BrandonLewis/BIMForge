@@ -49,11 +49,20 @@ def test_straight_stem_and_footing_volumes():
     assert run_pre(m).passed
 
 
-def test_straight_reinforcing_weight():
+def _steel(m, name):
+    return [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"
+            and e.name.startswith(f"{name} headwall reinforcing ")]
+
+
+def test_each_bar_is_drawn_one_element_a_mark_and_size():
     m = build(PARAMS, CTX)
-    steel = m.element("HW1 headwall reinforcing")
-    assert steel.ifc_class == "IfcReinforcingBar"
-    assert steel.quantities["weight_lb"] == pytest.approx(37.0 * 8.0)
+    bars = {e.name for e in _steel(m, "HW1")}
+    # 4-8: "c" #4 @ 12, "d" #5 @ 8
+    for mark in ("c #4", "front_vert #4", "horizontal #4", "top_long #5",
+                 "footing_bottom #4", "d #5", "footing_top_long #4",
+                 "note4_vert #4", "note4_horiz #4", "diagonal #4", "hoop #6"):
+        assert f"HW1 headwall reinforcing {mark}" in bars, mark
+    assert all(e.bar_size and e.quantities["count"] > 0 for e in _steel(m, "HW1"))
     assert run_pre(m).passed
 
 
@@ -81,8 +90,14 @@ def test_L_return_adds_leg_and_reinf():
     T, Hs, W, F, RL = 0.8333, 5.6667, 5.3333, 1.0, 7.0
     assert rstem.quantities["volume_cf"] == pytest.approx(RL * T * Hs, abs=0.1)
     assert rfoot.quantities["volume_cf"] == pytest.approx(RL * W * F, abs=0.05)
-    steel = m.element("HWL headwall reinforcing")
-    assert steel.quantities["weight_lb"] == pytest.approx(37.0 * (8.0 + 7.0))
+    # the return leg's bars, its corner bars among them, no opening's
+    corner = m.element("HWL headwall reinforcing corner #4").quantities
+    assert corner["count"] == 6                  # a row: 2 in to 5'-6" at 12
+    assert corner["length_ft"] == pytest.approx(6 * 4.0)
+    straight = build({**params, "headwalls": [
+        {**params["headwalls"][0], "form": "straight"}]}, CTX)
+    assert sum(e.quantities["weight_lb"] for e in _steel(m, "HWL")) > \
+        sum(e.quantities["weight_lb"] for e in _steel(straight, "HWL"))
     assert run_pre(m).passed
 
 
@@ -96,7 +111,8 @@ def test_headwall_paycodes_classify():
     pc_mod.apply(m, pc)
     assert m.element("HW1 headwall stem").classifications == ["STRUCT-CONC-HW"]
     assert m.element("HW1 headwall footing").classifications == ["STRUCT-CONC-HW"]
-    assert m.element("HW1 headwall reinforcing").classifications == ["BAR-STEEL-HW"]
+    for e in _steel(m, "HW1"):
+        assert e.classifications == ["BAR-STEEL-HW"], e.name
 
 
 def test_headwall_example_spec_builds_check_only():

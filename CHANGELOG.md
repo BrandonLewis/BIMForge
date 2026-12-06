@@ -4,6 +4,24 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For BidSheet.ai and every takeoff reader: D89 and D90 headwalls draw each
+bar, cut at the pipe opening (P.13).** D89 (`pipe-headwall`) wrote its
+steel as one element a headwall, the sheet's Reinf LB/LF times the length;
+the sheet says that figure leaves out the added diagonals and makes no
+deduction for the pipe. It now draws each bar the sheet shows, one element
+a mark and size (`<name> headwall reinforcing <mark> #<size>`), cut at the
+opening less cover, with Note 4's replacement bars, the diagonals and the
+hoops round the opening; a plain wall comes within a few percent of the
+sheet's LB/LF on every row. D90 (`culvert-headwall`) cuts its wall
+verticals at the opening and adds the bars the sheet draws round it (Note 6,
+Sections C-C and D-D); its `pipe_dist` bars are now the "2-#6 O" hoops. D89
+also gains D89B (Cases II and III) and a required `loading_case`; its
+example's headwalls are Case I. GlobalIds: the D89 example's three
+`HWn headwall reinforcing` elements are retired (each split into its marks,
+new elements to BidSheet); its other elements and every D90 element keep
+their ids. The two examples' file-order relationship and property-set ids
+renumber (re-recorded in `example_globalids.json`).
+
 **For every IFC reader: each element now carries `BIMForge_Fingerprint`
 (C.16).** `build` and `dxf2bim` write it on every IfcElement: a hash each of
 the element's attributes, placement, shape and property sets, the names of

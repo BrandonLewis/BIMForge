@@ -119,10 +119,16 @@ tables:
           C_ft: {type: number, minimum: 0}
           B_ft: {type: number, exclusiveMinimum: 0}
           F_ft: {type: number, exclusiveMinimum: 0}
-          c: {type: string, description: "bar mark c, size@spacing"}
-          d: {type: string, description: "bar mark d, size@spacing"}
+          c: {type: string, description: "bar mark c, size@spacing: the
+                                          earth face's verticals"}
+          d: {type: string, description: "bar mark d, size@spacing: the
+                                          footing's top transverse bars"}
           conc_cy_lf: {type: number, exclusiveMinimum: 0}
-          reinf_lb_lf: {type: number, minimum: 0}
+          # pipe_headwall_rebar draws each bar; the tests hold a plain wall
+          # to this
+          reinf_lb_lf: {type: number, minimum: 0,
+                        description: "the sheet's approximate Reinf LB/LF,
+                          a check on the drawn bars, not the quantity"}
     # D89B, Cases II and III: written as D89A's
     headwall_case_2_3: *rows
 selectors:
