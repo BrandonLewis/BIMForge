@@ -79,7 +79,8 @@ from collections import defaultdict
 from bimforge.author.alignment import WallSection
 from bimforge.author.barrier_rebar import barrier_bars
 from bimforge.author.culvert_headwall_rebar import cutoff_bars, headwall_bars
-from bimforge.author.culvert_headwall_section import headwall_stem
+from bimforge.author.culvert_headwall_section import _skew_widen, headwall_stem
+from bimforge.author.opening_cut import Opening
 from bimforge.author.culvert_headwall_wingwall import rail_barrier
 from bimforge.author.footing_run import FootingRun, step_rise_ft
 from bimforge.author.model import Element, StructureModel
@@ -663,10 +664,17 @@ def build(params: dict, ctx) -> StructureModel:
             barrier_reinf += cutoff_bars(
                 L, CUTOFF_W_FT, CUTOFF_DEPTH_FT,
                 cover_in=float(s.get("cover_in", 2.0)))
+        r_out = float(opening["dia_ft"]) / 2.0
         _emit_bars(model, name, headwall_bars(
             wall_length=L, wall_h=top_h, footing_w=wall.W,
             pipe=opening, wingwalls=wws, schedule=sched,
-            cover_in=float(s.get("cover_in", 2.0))) + barrier_reinf)
+            cover_in=float(s.get("cover_in", 2.0)),
+            opening=Opening(float(opening["center_ft"]),
+                            float(opening["center_z_ft"]),
+                            _skew_widen(r_out, float(s.get("skew_deg", 0.0))),
+                            r_out),
+            wall_t=wall.T, footing_t=wall.F, type_c=type_c,
+            wing_ends=("left" in wings, "right" in wings)) + barrier_reinf)
 
         # --- per-structure placement: bearing (rotate about Z) + planar
         # offset + flow-line elevation -------------------------------------

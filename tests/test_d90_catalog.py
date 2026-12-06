@@ -40,4 +40,7 @@ def test_d90_catalog_fixed_rules_present():
     # Design material properties transcribed from the sheet.
     dz = d90["design"]
     assert dz["fc_psi"] == 3600 and dz["fy_psi"] == 60000
+    # the hoops' lap is computed from the same two
+    from bimforge.author.culvert_headwall_rebar import FC_PSI, FY_PSI
+    assert (FC_PSI, FY_PSI) == (dz["fc_psi"], dz["fy_psi"])
     assert dz["soil_unit_weight_pcf"] == 120 and dz["soil_phi_deg"] == 34
