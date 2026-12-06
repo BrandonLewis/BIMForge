@@ -5457,6 +5457,14 @@
             },
             {
               "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "kind": {
+                    "pattern": "^[Bb][Uu][Ii][Ll][Dd][Ii][Nn][Gg](?![\\s\\S])",
+                    "type": "string"
+                  }
+                }
+              },
               "properties": {
                 "kind": {
                   "description": "a facility kind, any case (bridge, road, railway, marine, facility, site, building)",
@@ -5479,6 +5487,30 @@
               "required": [
                 "kind"
               ],
+              "then": {
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "const": ""
+                      }
+                    ]
+                  },
+                  "predefined_type": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "const": ""
+                      }
+                    ]
+                  }
+                }
+              },
               "type": "object"
             }
           ],

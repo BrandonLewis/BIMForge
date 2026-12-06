@@ -41,12 +41,12 @@ def build(params, ctx, ...):
 
 All in `registry.build_from_spec`, which is the only path that knows the family. A model built in Python and passed to `emit_ifc` stays opt-in, exactly as today.
 
-1. Right after `pc_mod.apply` (one helper, `registry.apply_facility_default`), if `ctx.facility is None`, the schema has facilities (`schema_has_facilities`) and the family declares a default, set `model.ctx.facility = Facility(kind, name=None, predefined_type=...)`. The name defaults to the model's name, as it does today.
+1. Before the family builds (`registry.facility_default_ctx`), if `ctx.facility is None`, the schema has facilities (`schema_has_facilities`) and the family declares a default, the context the family is built with gets `Facility(kind, name=None, predefined_type=...)`. The name defaults to the model's name, as it does today. It is set before the build, not after, so the geometry a family sweeps with `origin=ctx` and the alignments it declares hold one context (`emit_alignment` keys alignments on it; a context replaced after the build would write an alignment twice, #166 review).
 2. Parts, first source wins. Each step fills only elements with no `spatial_part` yet, as `apply_spatial_parts` already does:
    1. the family setting `Element.spatial_part` itself;
    2. the spec's `spatial_parts` (already applied before `pc_mod.apply`);
    3. the paycodes' `spatial_parts` (inside `pc_mod.apply`);
-   4. **new:** the family default's `parts`, applied in the same helper, and only when step 1 set the facility. A spec that declares its own facility, even of the same kind, gets no default parts. It is taking the tree into its own hands, and a bridge's part types mean nothing under an IfcRoad.
+   4. **new:** the family default's `parts`, applied right after `pc_mod.apply` (`registry.apply_facility_default`) to wholes only (not `Element.part_of` members, which are contained through their whole), and only when step 1 set the facility. A spec that declares its own facility, even of the same kind, gets no default parts. It is taking the tree into its own hands, and a bridge's part types mean nothing under an IfcRoad.
 3. A spec on IFC4 is untouched. `_effective_facilities` would ignore the default anyway, and setting none keeps the IFC4 note from firing on every IFC4 build.
 
 `build_from_spec` logs one line to stderr when it applies a default, e.g. `note: no project.facility; family bridge-standard writes IfcBridge GIRDER (set project.facility: building for the IfcBuilding tree)`. This is the only notice a user with an existing spec gets that their tree changed.

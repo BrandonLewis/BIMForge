@@ -191,6 +191,36 @@ def test_a_declared_facility_is_not_replaced(tmp_path, family_dir):
     assert "note: no project.facility" not in err
 
 
+_SEEING = '''
+from bimforge.author.families import demo_box
+from bimforge.author.spatial import facility_default
+
+SEEN = []
+
+
+@facility_default("road")
+def build(params, ctx):
+    SEEN.append(ctx.facility)
+    return demo_box.build(params, ctx)
+
+
+FAMILIES = {"c13-seeing-box": build}
+'''
+
+
+def test_the_family_builds_in_its_default_facility(tmp_path):
+    # set before the build, not after: geometry a family sweeps with
+    # origin=ctx and the alignments it declares must hold one context, or
+    # emit_alignment writes the alignment twice
+    d = tmp_path / "families"
+    d.mkdir()
+    (d / "c13_seeing_box.py").write_text(_SEEING, "utf-8")
+    build_example(tmp_path / "b", "demo-box", without_facility,
+                  family_paths=[d], family="c13-seeing-box")
+    import c13_seeing_box
+    assert [f.kind for f in c13_seeing_box.SEEN] == ["road"]
+
+
 def test_the_default_fills_what_the_spec_leaves(tmp_path, family_dir):
     rule = ('spatial_parts:\n  - {match: "^DB-1 ", part: {name: Custom, '
             'predefined_type: USERDEFINED}}\n')
@@ -283,12 +313,26 @@ def test_the_bridge_default_parts_follow_its_supports():
             "Substructure", "SUBSTRUCTURE")
 
 
+def test_a_wingwall_name_may_have_spaces():
+    parts = _parts_of("culvert-wingwall", _named(
+        "West wingwall footing", "West wingwall stem",
+        "West wall wingwall footing", "West wall wingwall stem"))
+    assert {n: p.name for n, p in parts.items()} == {
+        "West wingwall footing": "Wingwall West",
+        "West wingwall stem": "Wingwall West",
+        "West wall wingwall footing": "Wingwall West wall",
+        "West wall wingwall stem": "Wingwall West wall"}
+
+
 def test_each_wingwall_gets_its_own_default_part():
     parts = _parts_of("culvert-wingwall", _named(
-        "WW1 wingwall stem", "WWE wingwall footing",
-        "WWE wingwall reinforcing L 12", "WWW wingwall toe cutoff"))
+        "WW1 wingwall stem", "WW1 wingwall footing",
+        "WWE wingwall footing", "WWE wingwall reinforcing L 12",
+        "WWW wingwall footing", "WWW wingwall toe cutoff"))
     assert {n: p.name for n, p in parts.items()} == {
         "WW1 wingwall stem": "Wingwall WW1",
+        "WW1 wingwall footing": "Wingwall WW1",
+        "WWW wingwall footing": "Wingwall WWW",
         "WWE wingwall footing": "Wingwall WWE",
         "WWE wingwall reinforcing L 12": "Wingwall WWE",
         "WWW wingwall toe cutoff": "Wingwall WWW"}

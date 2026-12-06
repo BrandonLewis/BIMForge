@@ -139,18 +139,18 @@ def _warped(model: StructureModel, hw: dict) -> float:
 
 
 def _default_parts(model) -> list[dict]:
-    """One part per wingwall the family built (C.13), `Wingwall <tag>`
-    (ABUTMENT), from its members' `<tag> wingwall ...` names. As the
+    """One part per wingwall the family built (C.13), `Wingwall <name>`
+    (ABUTMENT), its members named `<name> wingwall ...`. Every wall has one
+    `<name> wingwall footing`, which gives the names, spaces and all;
+    longest first, so `West` never takes `West wall`'s members. As the
     example's own spatial_parts read."""
-    tags = []
-    for el in model.elements:
-        m = re.match(r"(\S+) wingwall\b", el.name)
-        if m and m.group(1) not in tags:
-            tags.append(m.group(1))
-    return [{"match": f"^{re.escape(tag)} ",
-             "part": {"name": f"Wingwall {tag}",
+    suffix = " wingwall footing"
+    names = {el.name[:-len(suffix)] for el in model.elements
+             if el.name.endswith(suffix)}
+    return [{"match": f"^{re.escape(name)} wingwall\\b",
+             "part": {"name": f"Wingwall {name}",
                       "predefined_type": "ABUTMENT"}}
-            for tag in tags]
+            for name in sorted(names, key=lambda n: (-len(n), n))]
 
 
 @facility_default("bridge", predefined_type="CULVERT", parts=_default_parts)
