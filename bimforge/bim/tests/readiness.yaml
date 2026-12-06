@@ -225,6 +225,21 @@ specs:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
+  d90-headwall-pipe-wall:
+    elements: 4
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: all
+    why:
+      typed: 'X.6: the walls and footings have no type; the bars, not
+        counted here, do'
+      class: 'M.1: the class reference rides on X.6''s types'
+      dimensions: 'M.2: as the family is typed'
+      formulas: 'M.3: as the family is typed'
+      route: 'M.8: the family writes no route'
   caltrans-b9-approach-slab:
     grid: Approach slab (B9)
     elements: 1

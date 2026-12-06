@@ -16,7 +16,9 @@
 # 60" or greater, Design "H" = 0.6 Dia + 6"; and Note 2, "For Case 1 in Type
 # B wall, concrete barrier can be installed on top of the headwall and
 # wingwall as an option" (Optional Section C-C: Type 836, B11-80). Type C
-# carries no barrier.
+# carries no barrier. Read again 2026-12-05: the Type A and B elevation gives
+# the pipe "Dia = 5'-0" Min, 15'-0" Max" and "1'-0" Min, 4'-0" Max" from FG
+# to the pipe (d90.pipe below).
 d90:
   wingwall_types:
     A:
@@ -44,6 +46,8 @@ d90:
   - '2'
   - '3'
   pipe:
+    dia_min_ft: 5.0
+    dia_max_ft: 15.0
     cover_above_min_ft: 1.0
     cover_above_max_ft: 4.0
     end_fillet_r_in: 3.0

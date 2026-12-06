@@ -1,0 +1,37 @@
+# Conformance spec: the D90 headwall example's inlet with a pipe wall
+# (`pipe.wall_t_ft`, which the example leaves off), so the panel's opening
+# and its distribution bars take the outside diameter. Its tables and
+# paycodes are the example's: the suite stages the examples and the
+# conformance specs in one directory. Values from the shipped example; not
+# a project or a bid.
+family: culvert-headwall
+params:
+  tables_file: ./caltrans-d90-headwall-tables.example.yaml
+  structures:
+    - name: HWIN
+      kind: headwall
+      loading_case: 1
+      design_h_ft: 6.5
+      length_ft: 10.0
+      skew_deg: 15.0
+      fl_elev_ft: 100.0
+      # a 3 in wall: the outside, 5.5 ft, sits on the top of footing, and
+      # its crown, 5.5 ft, 1'-0" below FG
+      pipe: {dia_ft: 5.0, wall_t_ft: 0.25, center_ft: 5.0, center_z_ft: 2.75,
+             material: rc}
+      wingwalls:
+        - {type: A, side: left,  base_drop_ft: 3.0, footing: swept}
+        - {type: A, side: right, base_drop_ft: 3.0, footing: swept}
+paycodes: ./caltrans-d90-headwall.paycodes.yaml
+outputs:
+  dxf: out/d90-headwall-pipe-wall.dxf
+  ifc: out/d90-headwall-pipe-wall.ifc
+  takeoff_map: out/d90-headwall-pipe-wall-takeoff-map.yaml
+project:
+  name: "Caltrans D90 Culvert Headwall (pipe wall)"
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 100.0]
+  guid_ns: "3b7a5c2e-0000-4000-8000-00000c110009"
+  facility: {kind: road, name: "D90 Culvert Headwall"}
+spatial_parts:
+  - {match: ".", part: {name: Roadside, predefined_type: ROADSIDE, usage_type: LATERAL}}

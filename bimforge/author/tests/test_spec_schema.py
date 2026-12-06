@@ -997,9 +997,20 @@ def test_type_c_is_refused_and_a_lower_case_c_is_not_type_c(tmp_path):
      "loading_case: 2\n      slope_rise_ft: 2.0\n      barrier: true",
      "params.structures[1].loading_case"),
     # Section B-B: Design "H" = 21'-0" Max
-    ("design_h_ft: 6.0\n      length_ft: 10.0\n      skew_deg: 15.0",
+    ("design_h_ft: 6.5\n      length_ft: 10.0\n      skew_deg: 15.0",
      "design_h_ft: 21.5\n      length_ft: 10.0\n      skew_deg: 15.0",
      "params.structures[0].design_h_ft"),
+    # the Type A and B elevation: Dia = 5'-0" Min, 15'-0" Max
+    ("dia_ft: 5.0, center_ft: 5.0, material: rc",
+     "dia_ft: 4.5, center_ft: 5.0, material: rc",
+     "params.structures[0].pipe.dia_ft"),
+    ("dia_ft: 5.0, center_ft: 5.0, material: rc",
+     "dia_ft: 15.5, center_ft: 5.0, material: rc",
+     "params.structures[0].pipe.dia_ft"),
+    # a wall thickness is 0 or more
+    ("dia_ft: 5.0, center_ft: 5.0, material: rc",
+     "dia_ft: 5.0, wall_t_ft: -0.25, center_ft: 5.0, material: rc",
+     "params.structures[0].pipe.wall_t_ft"),
     # a slope case takes its rise, level ground none
     ("loading_case: 1\n      design_h_ft",
      "loading_case: 3\n      design_h_ft",
