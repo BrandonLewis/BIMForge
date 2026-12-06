@@ -14,6 +14,8 @@ SCHED = {"wall_vert": {"size": 5, "spacing_in": 12},
          "footing": {"size": 5, "spacing_in": 12},
          "pipe_dist": {"size": 6, "count": 2},
          "wing_vert": {"size": 4, "spacing_in": 12}}
+# D90's smallest pipe, Dia 5'-0", its invert on the top of footing so the
+# 6 ft design H leaves the 1'-0" Min cover to its crown
 SPEC = {"tables": {"type_1_case_1": B3["type_1_case_1"],
                    "d90": {"schedule": SCHED,
                            "wingwalls": {"A": {"angle_deg": 30.0, "length_ft": 8.0,
@@ -21,7 +23,7 @@ SPEC = {"tables": {"type_1_case_1": B3["type_1_case_1"],
         "structures": [
             {"name": "HW1", "kind": "headwall", "loading_case": 1, "design_h_ft": 6.0,
              "length_ft": 10.0,
-             "pipe": {"dia_ft": 3.0, "center_ft": 5.0, "material": "rc"},
+             "pipe": {"dia_ft": 5.0, "center_ft": 5.0, "center_z_ft": 2.5, "material": "rc"},
              "wingwalls": [{"type": "A", "side": "left"},
                            {"type": "A", "side": "right"}]}]}
 
@@ -49,7 +51,7 @@ def _barrier_spec(sides=("left",)):
             "structures": [{"name": "HWB", "kind": "headwall",
                             "loading_case": 1, "barrier": True,
                             "design_h_ft": 6.0, "length_ft": 10.0,
-                            "pipe": {"dia_ft": 3.0, "center_ft": 5.0,
+                            "pipe": {"dia_ft": 5.0, "center_ft": 5.0, "center_z_ft": 2.5,
                                      "material": "rc"},
                             "wingwalls": [{"type": "B", "side": sd}
                                           for sd in sides]}]}
@@ -66,7 +68,7 @@ def test_missing_schedule_raises():
     spec = {"tables": {"type_1_case_1": B3["type_1_case_1"], "d90": {}},
             "structures": [{"name": "HW1", "kind": "headwall",
                             "loading_case": 1, "design_h_ft": 6.0, "length_ft": 10.0,
-                            "pipe": {"dia_ft": 3.0, "center_ft": 5.0,
+                            "pipe": {"dia_ft": 5.0, "center_ft": 5.0, "center_z_ft": 2.5,
                                      "material": "rc"},
                             "wingwalls": []}]}
     with pytest.raises(ValueError, match="schedule"):
@@ -389,6 +391,104 @@ def test_a_parapet_that_stands_the_base_off_the_heel_is_refused():
             build(spec, CTX)
 
 
+@pytest.mark.parametrize("dia, ok", [
+    (4.9, False), (5.0, True), (15.0, True), (15.1, False)])
+def test_the_pipe_dia_is_held_to_5_to_15_ft(dia, ok):
+    """D90's Type A and B elevation: "Dia = 5'-0" Min, 15'-0" Max". The
+    panel is sized round each pipe, the cover held at 1'-0"."""
+    spec = copy.deepcopy(SPEC)
+    s = spec["structures"][0]
+    s.update(design_h_ft=dia + 1.0, length_ft=dia + 4.0,
+             pipe={**s["pipe"], "dia_ft": dia, "center_ft": dia / 2 + 2.0,
+                   "center_z_ft": dia / 2})
+    table = spec["tables"]["type_1_case_1"]["table"]
+    table["16"] = table["6"]
+    if ok:
+        build(spec, CTX)
+    else:
+        with pytest.raises(ValueError, match=r"pipe dia .* \"Dia = 5'-0\" "
+                                             r"Min, 15'-0\" Max\""):
+            build(spec, CTX)
+
+
+@pytest.mark.parametrize("center_z, ok", [
+    (2.5, True),          # crown 5.0: 1'-0" below FG, the Min
+    (2.6, False),         # crown 5.1: 0.9 ft
+])
+def test_the_cover_to_the_crown_is_held_to_1_to_4_ft(center_z, ok):
+    """D90's Type A and B elevation: "1'-0" Min, 4'-0" Max" from FG to the
+    pipe, FG at design H, the crown at center_z_ft + dia_ft / 2."""
+    spec = copy.deepcopy(SPEC)
+    spec["structures"][0]["pipe"]["center_z_ft"] = center_z
+    if ok:
+        build(spec, CTX)
+    else:
+        with pytest.raises(ValueError, match=r"below FG \(design H 6\), "
+                                             r"outside D90's Type A and B "
+                                             r"elevation"):
+            build(spec, CTX)
+
+
+def _walled(wall_t, h=6.5, center_z=2.75):
+    """SPEC's 5 ft pipe with a wall, its center up so the outside clears the
+    footing."""
+    spec = copy.deepcopy(SPEC)
+    s = spec["structures"][0]
+    s["design_h_ft"] = h
+    s["pipe"].update(center_z_ft=center_z, wall_t_ft=wall_t)
+    return spec
+
+
+def test_the_cover_runs_to_the_pipes_outside_crown():
+    """D90 dimensions the cover to the pipe's outside surface: a 3 in wall
+    on the 5 ft pipe takes the crown from 5.25 to 5.5 ft, and the cover
+    from 1.25 to the 1'-0" Min."""
+    build(_walled(0.25), CTX)                    # outside crown 5.5: 1.0 ft
+    with pytest.raises(ValueError, match=r"outside crown at 5\.5 ft stands "
+                                         r"0\.75 ft below FG"):
+        build(_walled(0.25, h=6.25), CTX)
+    build(_walled(0.0, h=6.25), CTX)             # no wall: the crown 5.25
+
+
+def test_the_opening_is_the_pipes_outside_and_the_flow_line_its_inside():
+    bare, walled = build(_walled(0.0), CTX), build(_walled(0.25), CTX)
+    cut = (bare.element("HW1 headwall panel").quantities["volume_cf"]
+           - walled.element("HW1 headwall panel").quantities["volume_cf"])
+    # plumb, square through a 1 ft panel: the ring between r 2.5 and 2.75
+    assert cut == pytest.approx(math.pi * (2.75 ** 2 - 2.5 ** 2) * 1.0)
+    lifts = []
+    for spec in (_walled(0.0), _walled(0.25)):
+        spec["structures"][0]["fl_elev_ft"] = 100.0
+        m = build(spec, CTX)
+        lifts.append(m.element("HW1 headwall panel").z_ft)
+    # the flow line is the inside invert, center_z - dia / 2, wall or none
+    assert lifts == [pytest.approx(100.0 - 0.25)] * 2
+    # the RC distribution bars span the outside: each 2 x 0.25 ft longer,
+    # as many of them
+    bars = [m.element("HW1 headwall reinforcing pipe_dist #6").quantities
+            for m in (bare, walled)]
+    assert bars[1]["count"] == bars[0]["count"] == 2
+    assert (bars[1]["length_ft"] - bars[0]["length_ft"]) / bars[0]["count"] \
+        == pytest.approx(0.5)
+
+
+@pytest.mark.parametrize("bad", [-0.1, True, "0.25"])
+def test_a_wall_thickness_is_a_number_of_0_or_more(bad):
+    with pytest.raises(ValueError, match="wall_t_ft must be a thickness"):
+        build(_walled(bad), CTX)
+
+
+def test_the_cover_max_is_4_ft():
+    spec = copy.deepcopy(SPEC)
+    s = spec["structures"][0]
+    s["design_h_ft"] = 9.0           # crown 5.0: 4'-0" below FG, the Max
+    spec["tables"]["type_1_case_1"]["table"]["9"] =         spec["tables"]["type_1_case_1"]["table"]["6"]
+    build(spec, CTX)
+    s["design_h_ft"] = 9.25          # 4.25 ft: past the Max
+    with pytest.raises(ValueError, match="stands 4.25 ft below FG"):
+        build(spec, CTX)
+
+
 def test_design_h_is_held_to_21_ft():
     spec = copy.deepcopy(SPEC)
     spec["structures"][0]["design_h_ft"] = 21.5
@@ -427,7 +527,7 @@ def test_footing_self_intersection_raises():
                                                    "h_far_ft": 1.0, "t_ft": 1.0}}}},
             "structures": [{"name": "HW1", "kind": "headwall", "loading_case": 1, "design_h_ft": 6.0,
                             "length_ft": 10.0,
-                            "pipe": {"dia_ft": 3.0, "center_ft": 5.0,
+                            "pipe": {"dia_ft": 5.0, "center_ft": 5.0, "center_z_ft": 2.5,
                                      "material": "rc"},
                             "wingwalls": [{"type": "A", "side": "left"},
                                           {"type": "A", "side": "right"}]}]}
@@ -467,18 +567,26 @@ def test_wingwall_stems_are_battered_lofts_inboard():
         assert max(ys) > 1e-9 and min(ys) >= -1e-9        # inboard +Y
 
 
+def _default_invert(s):
+    """SPEC's structure with its pipe's invert at the default 6 in up, the
+    design H raised 6 in (the B3 row's grace) to keep the 1'-0" cover."""
+    pipe = {k: v for k, v in s["pipe"].items() if k != "center_z_ft"}
+    return {**s, "design_h_ft": 6.5, "pipe": pipe}
+
+
 def test_fl_places_pipe_invert_at_flowline():
-    # FL = pipe invert. center_z defaults to r + 0.5 (r=1.5 -> invert sits 0.5 ft
+    # FL = pipe invert. center_z defaults to r + 0.5 (r=2.5 -> invert sits 0.5 ft
     # above the local datum), so the structure lifts by fl - 0.5 and the EMITTED
     # invert (z_ft + invert_local) lands EXACTLY at fl_elev_ft. Bearing/offset
     # are still set; the two structures are opposites, placed apart.
+    s0 = _default_invert(SPEC["structures"][0])
     spec = {**SPEC, "structures": [
-        {**SPEC["structures"][0], "name": "HWIN", "kind": "headwall",
+        {**s0, "name": "HWIN", "kind": "headwall",
          "fl_elev_ft": 100.0, "bearing_deg": 0.0, "position_ft": [0.0, 0.0]},
-        {**SPEC["structures"][0], "name": "EWOUT", "kind": "endwall",
+        {**s0, "name": "EWOUT", "kind": "endwall",
          "fl_elev_ft": 96.0, "bearing_deg": 180.0, "position_ft": [0.0, 40.0]}]}
     m = build(spec, CTX)
-    invert_local = (1.5 + 0.5) - 1.5                 # center_z(default) - r = 0.5
+    invert_local = (2.5 + 0.5) - 2.5                 # center_z(default) - r = 0.5
     hw = [e for e in m.elements if e.name.startswith("HWIN ")]
     ew = [e for e in m.elements if e.name.startswith("EWOUT ")]
     assert hw and ew
@@ -498,10 +606,10 @@ def test_fl_is_model_z_relative_to_base_h():
     # structure base_h ft above its flow line in every consumer).
     ctx = ProjectContext(name="hw", guid_ns=uuid.UUID(int=90), base_h=90.0)
     spec = {**SPEC, "structures": [
-        {**SPEC["structures"][0], "name": "HWIN", "kind": "headwall",
-         "fl_elev_ft": 100.0}]}
+        {**_default_invert(SPEC["structures"][0]), "name": "HWIN",
+         "kind": "headwall", "fl_elev_ft": 100.0}]}
     m = build(spec, ctx)
-    invert_local = (1.5 + 0.5) - 1.5
+    invert_local = (2.5 + 0.5) - 2.5
     hw = [e for e in m.elements if e.name.startswith("HWIN ")]
     assert hw and all(e.z_ft + invert_local == pytest.approx(10.0) for e in hw)
 

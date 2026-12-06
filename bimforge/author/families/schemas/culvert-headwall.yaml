@@ -19,7 +19,9 @@
 # whole of the build's checks. Not repeated here, met only on building:
 # the pipe opening must fit inside the panel (culvert_headwall_section's
 # containment guard, skew and end mitres included); the footing must not
-# self-intersect in plan (a skew or flare too extreme); an endwall's flow
+# self-intersect in plan (a skew or flare too extreme); the pipe's outside
+# crown 1'-0" Min, 4'-0" Max below FG (D90's Type A and B elevation, read
+# on design H, center_z_ft, dia_ft and wall_t_ft); an endwall's flow
 # line may not sit above a headwall's; a slope case's rise is held to its
 # group's limit (WallSection._slope_rise); a tables d90 that
 # still says type_c_barrier is refused; the Type 836 section must be one
@@ -144,14 +146,23 @@ params:
             required: [dia_ft, center_ft]
             additionalProperties: false
             properties:
-              dia_ft: {type: number, exclusiveMinimum: 0,
-                       description: "pipe diameter, ft"}
+              # culvert_headwall.PIPE_DIA_FT: D90's Type A and B elevation
+              dia_ft: {type: number, minimum: 5, maximum: 15,
+                       description: "the pipe's inside diameter, ft, D90's
+                         Dia: \"Dia = 5'-0\" Min, 15'-0\" Max\" (the Type A
+                         and B elevation)"}
+              # culvert_headwall._wall_t: a number, 0 or more
+              wall_t_ft: {type: number, minimum: 0, default: 0,
+                          description: "the pipe's wall thickness, ft: the
+                            panel's opening is dia_ft + 2 wall_t_ft, and the
+                            cover runs to the outside crown. 0 when not
+                            given; no thickness is assumed per pipe type"}
               center_ft: {type: number,
                           description: "pipe center along the panel, ft"}
               center_z_ft: {type: number,
                             description: "pipe center above the top of
                               footing, ft (default dia_ft / 2 + 0.5: the
-                              invert 6 in up)"}
+                              inside invert, the flow line, 6 in up)"}
               # culvert_headwall_rebar's RC and METAL sets, matched as it
               # normalises (str(v).strip().lower()); letter classes, since
               # ECMA-262 regex has no (?i)
