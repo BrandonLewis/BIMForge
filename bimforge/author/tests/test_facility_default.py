@@ -79,3 +79,42 @@ def test_the_decorator_refuses_a_kind(kind):
 def test_a_bad_rule_list_is_refused_when_declared():
     with pytest.raises(ValueError, match="needs 'match' and 'part'"):
         facility_default("road", parts=[{"match": "."}])
+
+
+# ------------------------------------------------------------------ builds
+from bimforge.author.tests._facility import (as_building, build_example,
+                                             on_ifc4, without_facility)
+
+
+def _ifc(path):
+    ifcopenshell = pytest.importorskip("ifcopenshell")
+    return ifcopenshell.open(str(path))
+
+
+def _roots(path) -> set:
+    return {(e.GlobalId, e.is_a()) for e in _ifc(path).by_type("IfcRoot")}
+
+
+def _civil(f) -> list:
+    """The file's facilities that are not buildings."""
+    return [x for x in f.by_type("IfcFacility") if not x.is_a("IfcBuilding")]
+
+
+def test_facility_building_writes_the_old_tree(tmp_path, monkeypatch):
+    from bimforge.author.families import registry
+    # the tree a spec with no facility wrote before families had defaults
+    monkeypatch.setattr(registry, "facility_default", lambda builder: None,
+                        raising=False)
+    built, _ = build_example(tmp_path / "building", "demo-box", as_building)
+    plain, _ = build_example(tmp_path / "plain", "demo-box", without_facility)
+    f = _ifc(built)
+    assert f.by_type("IfcBuilding") and f.by_type("IfcBuildingStorey")
+    assert not _civil(f)
+    assert _roots(built) == _roots(plain)
+
+
+def test_facility_building_on_ifc4_prints_no_note(tmp_path):
+    built, err = build_example(tmp_path, "demo-box",
+                               lambda t: on_ifc4(as_building(t)))
+    assert _ifc(built).by_type("IfcBuildingStorey")
+    assert "project.facility" not in err
