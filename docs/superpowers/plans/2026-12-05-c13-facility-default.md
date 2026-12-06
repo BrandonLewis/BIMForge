@@ -69,6 +69,7 @@ IfcBuilding > IfcBuildingStorey tree by name; IFC4 is unchanged.
 """
 from __future__ import annotations
 
+import re
 from types import SimpleNamespace
 
 import pytest
@@ -1038,7 +1039,8 @@ def test_a_paycodes_rule_beats_the_default(tmp_path):
 def test_a_declared_facility_gets_no_default_parts(tmp_path):
     def edit(text):
         text = without_facility(text)
-        return text.replace("project:\n", "project:\n  facility: bridge\n", 1)
+        return re.sub(r"(?m)^project:\n", "project:\n  facility: bridge\n",
+                      text)
     ifc, err = build_example(tmp_path, "tubular-handrail", edit)
     f = _ifc(ifc)
     assert f.by_type("IfcBridge") and not f.by_type("IfcFacilityPart")
