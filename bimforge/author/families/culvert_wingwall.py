@@ -9,6 +9,7 @@ IfcReinforcingBar per mark; the straight kinds keep a supplied explicit
 """
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 
 from bimforge.author.model import Element, StructureModel
@@ -16,6 +17,7 @@ from bimforge.author.primitives import Prism, bar_role
 from bimforge.author.wingwall_rebar import wingwall_bars
 from bimforge.author.wingwall_section import (
     WarpedStem, stiffening_beam_prism, taper_footing_prism, taper_stem_prism)
+from bimforge.author.spatial import facility_default
 from bimforge.author.wingwall_steel import WingwallSteel
 
 REQUIRED = ("wingwalls",)
@@ -136,6 +138,22 @@ def _warped(model: StructureModel, hw: dict) -> float:
     return L
 
 
+def _default_parts(model) -> list[dict]:
+    """One part per wingwall the family built (C.13), `Wingwall <tag>`
+    (ABUTMENT), from its members' `<tag> wingwall ...` names. As the
+    example's own spatial_parts read."""
+    tags = []
+    for el in model.elements:
+        m = re.match(r"(\S+) wingwall\b", el.name)
+        if m and m.group(1) not in tags:
+            tags.append(m.group(1))
+    return [{"match": f"^{re.escape(tag)} ",
+             "part": {"name": f"Wingwall {tag}",
+                      "predefined_type": "ABUTMENT"}}
+            for tag in tags]
+
+
+@facility_default("bridge", predefined_type="CULVERT", parts=_default_parts)
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

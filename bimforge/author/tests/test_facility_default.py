@@ -238,3 +238,59 @@ def test_the_shipped_family_declares_its_default(family):
     assert d is not None, family
     assert (d.kind, d.predefined_type) == (kind, pdt)
     assert [r.part.name for r in d.rules(model=None)] == parts
+
+
+def _named(*names):
+    return SimpleNamespace(elements=[SimpleNamespace(name=n) for n in names])
+
+
+def _parts_of(family, model) -> dict:
+    """{element name: its part} under the family's default rules."""
+    from bimforge.author.families import registry
+    rules = registry.facility_default(registry._shipped()[family]).rules(model)
+    out = {}
+    for el in model.elements:
+        rule = next((r for r in rules if r.matches(el.name, "")), None)
+        out[el.name] = rule.part if rule else None
+    return out
+
+
+def test_the_bridge_default_parts_follow_its_supports():
+    parts = _parts_of("bridge-standard", _named(
+        "span 1 superstructure", "A1 abutment stem", "B2 column 1",
+        "B2 diaphragm cell 1", "B3 bent cap", "A4 abutment backwall"))
+    assert parts["span 1 superstructure"].name == "Superstructure"
+    assert parts["span 1 superstructure"].predefined_type == "SUPERSTRUCTURE"
+    assert parts["B2 diaphragm cell 1"].name == "Superstructure"
+    for el, name, pdt in [("A1 abutment stem", "Abutment 1", "ABUTMENT"),
+                          ("B2 column 1", "Bent 2", "PIER"),
+                          ("B3 bent cap", "Bent 3", "PIER"),
+                          ("A4 abutment backwall", "Abutment 4", "ABUTMENT")]:
+        part = parts[el]
+        assert (part.name, part.predefined_type) == (name, pdt), el
+        assert (part.parent.name, part.parent.predefined_type) == (
+            "Substructure", "SUBSTRUCTURE")
+
+
+def test_each_wingwall_gets_its_own_default_part():
+    parts = _parts_of("culvert-wingwall", _named(
+        "WW1 wingwall stem", "WWE wingwall footing",
+        "WWE wingwall reinforcing L 12", "WWW wingwall toe cutoff"))
+    assert {n: p.name for n, p in parts.items()} == {
+        "WW1 wingwall stem": "Wingwall WW1",
+        "WWE wingwall footing": "Wingwall WWE",
+        "WWE wingwall reinforcing L 12": "Wingwall WWE",
+        "WWW wingwall toe cutoff": "Wingwall WWW"}
+    assert {p.predefined_type for p in parts.values()} == {"ABUTMENT"}
+
+
+def test_every_shipped_family_declares_a_default():
+    from bimforge.author.families import registry
+    computed = {"bridge-standard": ("bridge", "GIRDER"),
+                "culvert-wingwall": ("bridge", "CULVERT")}
+    shipped = registry._shipped()
+    assert sorted(shipped) == sorted(set(DEFAULTS) | set(computed))
+    for family, want in computed.items():
+        d = registry.facility_default(shipped[family])
+        assert (d.kind, d.predefined_type) == want
+        assert callable(d.parts)
