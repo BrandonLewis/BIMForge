@@ -210,3 +210,31 @@ def test_the_default_moves_no_element_globalid(tmp_path, family_dir):
                             family="c13-roadside-box")
     ids = lambda p: {e.Name: e.GlobalId for e in _ifc(p).by_type("IfcElement")}
     assert ids(road) == ids(plain)
+
+
+#: family -> (default kind, facility predefined type, its parts' names)
+DEFAULTS = {
+    "approach-slab": ("bridge", None, ["Abutment 1"]),
+    "box-culvert": ("bridge", "CULVERT", []),
+    "tubular-handrail": ("bridge", None, ["Surface structure"]),
+    "concrete-barrier-842": ("bridge", None, ["Surface structure"]),
+    "concrete-barrier-732sw": ("road", None, ["Roadside"]),
+    "standard-plan": ("road", None, ["Roadside"]),
+    "culvert-headwall": ("road", None, ["Roadside"]),
+    "pipe-headwall": ("road", None, ["Roadside"]),
+    "headwall-926": ("road", None, ["Roadside"]),
+    "road-corridor": ("road", None, []),
+    "demo-box": ("facility", None, []),
+    "pipe-supports": ("facility", None, []),
+    "spillway": ("facility", None, []),
+}
+
+
+@pytest.mark.parametrize("family", sorted(DEFAULTS))
+def test_the_shipped_family_declares_its_default(family):
+    from bimforge.author.families import registry
+    d = registry.facility_default(registry._shipped()[family])
+    kind, pdt, parts = DEFAULTS[family]
+    assert d is not None, family
+    assert (d.kind, d.predefined_type) == (kind, pdt)
+    assert [r.part.name for r in d.rules(model=None)] == parts

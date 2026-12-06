@@ -8,6 +8,8 @@ from __future__ import annotations
 from bimforge.author import rail_run
 from bimforge.author import rail_section as rs
 from bimforge.author.model import StructureModel
+from bimforge.author.spatial import (
+    SURFACE_STRUCTURE_PARTS, facility_default)
 
 
 def _as_list(val, field: str, name: str) -> list:
@@ -21,6 +23,7 @@ def _as_list(val, field: str, name: str) -> list:
     return list(val)
 
 
+@facility_default("bridge", parts=SURFACE_STRUCTURE_PARTS)
 def build(params: dict, ctx) -> StructureModel:
     runs = params.get("runs")
     if not runs:

@@ -16,6 +16,7 @@ from bimforge.author.approach_slab_rebar import (
 from bimforge.author.approach_slab_section import ApproachSlabSection
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism, bar_role
+from bimforge.author.spatial import facility_default
 from bimforge.author.sweep import to_model, to_model_elev
 
 REQUIRED = ("alignment", "tables", "slabs")
@@ -102,6 +103,10 @@ def _add_joint_and_drainage(model, tag, s, sec, width, skew):
             layer="S-DRAIN", description="3-inch slotted plastic pipe (B9-6)"))
 
 
+@facility_default("bridge", parts=[{
+    "match": ".",
+    "part": {"name": "Abutment 1", "predefined_type": "ABUTMENT"},
+}])
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

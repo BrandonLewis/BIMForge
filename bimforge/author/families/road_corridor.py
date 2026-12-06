@@ -32,6 +32,7 @@ from bimforge.author.corridor.frame import (  # noqa: F401
     STATION_TOL_FT, geometry_stations, merge_stations)
 from bimforge.author.corridor.section import TURN_GAP_FT  # noqa: F401
 from bimforge.author.corridor.section import in_lead_in as _in_lead_in
+from bimforge.author.spatial import facility_default
 
 REQUIRED = ("alignment", "profile", "ground", "section")
 LAYER = "C-ROAD"
@@ -826,6 +827,7 @@ def add_own(model, c, o, ground, ctx, log, runs: list, host) -> list:
                                        lambda t: ground.z(*survey(t, 0.0, 0.0)[:2]))
 
 
+@facility_default("road")
 def build(params: dict, ctx) -> "StructureModel":
     from bimforge.author.alignment import Alignment, Profile, sta
     from bimforge.author.corridor import dimensions as dims

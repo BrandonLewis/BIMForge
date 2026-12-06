@@ -11,6 +11,7 @@ import math
 from bimforge.author.headwall_section import HeadwallSection
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism, SectionPrism, circle_poly
+from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 
 REQUIRED = ("tables", "headwalls")
 
@@ -132,6 +133,7 @@ def _return_leg(model: StructureModel, name: str, sec: HeadwallSection,
                     "height_ft": sec.F, "volume_cf": rfoot.volume_cf}))
 
 
+@facility_default("road", parts=ROADSIDE_PARTS)
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

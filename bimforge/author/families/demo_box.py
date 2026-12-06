@@ -9,10 +9,12 @@ from __future__ import annotations
 
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism
+from bimforge.author.spatial import facility_default
 
 REQUIRED = ("count", "size_ft", "depth_ft", "spacing_ft")
 
 
+@facility_default("facility")
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:
