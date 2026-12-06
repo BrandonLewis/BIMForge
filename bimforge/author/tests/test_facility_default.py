@@ -294,3 +294,52 @@ def test_every_shipped_family_declares_a_default():
         d = registry.facility_default(shipped[family])
         assert (d.kind, d.predefined_type) == want
         assert callable(d.parts)
+
+
+# the example's rails, posts, mortar and dowels are aggregated parts of one
+# "<run> handrail run" whole and follow its container, so a rule that named
+# only some elements would leave the default's part empty (the post-emit gate
+# refuses that); the rule names every element, and the default gets none
+_RUN = ('  - {match: ".", part: {name: Run, '
+        'predefined_type: USERDEFINED}}\n')
+
+
+def _homes(path) -> dict:
+    import ifcopenshell.util.element as E
+    f = _ifc(path)      # held: the entities die with the file object
+    return {el.Name: E.get_container(el).Name
+            for el in f.by_type("IfcElement")
+            if E.get_container(el) is not None}
+
+
+def _check_run_part(homes):
+    assert any("mortar" in n.lower() for n in homes)
+    assert set(homes.values()) == {"Run"}
+
+
+def test_a_spec_rule_beats_the_default(tmp_path):
+    ifc, _ = build_example(
+        tmp_path, "tubular-handrail",
+        lambda t: without_facility(t) + "spatial_parts:\n" + _RUN)
+    _check_run_part(_homes(ifc))
+
+
+def test_a_paycodes_rule_beats_the_default(tmp_path):
+    def edit(text):
+        pc = tmp_path / "tubular-handrail.paycodes.yaml"
+        pc.write_text(pc.read_text("utf-8") + "\nspatial_parts:\n" + _RUN,
+                      "utf-8")
+        return without_facility(text)
+    ifc, _ = build_example(tmp_path, "tubular-handrail", edit)
+    _check_run_part(_homes(ifc))
+
+
+def test_a_declared_facility_gets_no_default_parts(tmp_path):
+    def edit(text):
+        text = without_facility(text)
+        return re.sub(r"(?m)^project:\n", "project:\n  facility: bridge\n",
+                      text)
+    ifc, err = build_example(tmp_path, "tubular-handrail", edit)
+    f = _ifc(ifc)
+    assert f.by_type("IfcBridge") and not f.by_type("IfcFacilityPart")
+    assert "note: no project.facility" not in err
