@@ -41,12 +41,12 @@ def build(params, ctx, ...):
 
 All in `registry.build_from_spec`, which is the only path that knows the family. A model built in Python and passed to `emit_ifc` stays opt-in, exactly as today.
 
-1. After the family builds the model, if `ctx.facility is None`, the schema has facilities (`schema_has_facilities`) and the family declares a default, set `model.ctx.facility = Facility(kind, name=None, predefined_type=...)`. The name defaults to the model's name, as it does today.
+1. Right after `pc_mod.apply` (one helper, `registry.apply_facility_default`), if `ctx.facility is None`, the schema has facilities (`schema_has_facilities`) and the family declares a default, set `model.ctx.facility = Facility(kind, name=None, predefined_type=...)`. The name defaults to the model's name, as it does today.
 2. Parts, first source wins. Each step fills only elements with no `spatial_part` yet, as `apply_spatial_parts` already does:
    1. the family setting `Element.spatial_part` itself;
    2. the spec's `spatial_parts` (already applied before `pc_mod.apply`);
    3. the paycodes' `spatial_parts` (inside `pc_mod.apply`);
-   4. **new:** the family default's `parts`, applied right after `pc_mod.apply`, and only when step 1 set the facility. A spec that declares its own facility, even of the same kind, gets no default parts. It is taking the tree into its own hands, and a bridge's part types mean nothing under an IfcRoad.
+   4. **new:** the family default's `parts`, applied in the same helper, and only when step 1 set the facility. A spec that declares its own facility, even of the same kind, gets no default parts. It is taking the tree into its own hands, and a bridge's part types mean nothing under an IfcRoad.
 3. A spec on IFC4 is untouched. `_effective_facilities` would ignore the default anyway, and setting none keeps the IFC4 note from firing on every IFC4 build.
 
 `build_from_spec` logs one line to stderr when it applies a default, e.g. `note: no project.facility; family bridge-standard writes IfcBridge GIRDER (set project.facility: building for the IfcBuilding tree)`. This is the only notice a user with an existing spec gets that their tree changed.
@@ -62,8 +62,7 @@ Taken from what the shipped examples declare today, so an example built without 
 | `culvert-wingwall` | bridge, CULVERT | computed: one `Wingwall <tag>` part (ABUTMENT) per wingwall tag the model built |
 | `box-culvert` | bridge, CULVERT | none |
 | `tubular-handrail`, `concrete-barrier-842` | bridge | Surface structure (SURFACESTRUCTURE), all elements |
-| `concrete-barrier-732sw` | road | Surface structure (SURFACESTRUCTURE), all elements |
-| `standard-plan`, `culvert-headwall`, `pipe-headwall`, `headwall-926` | road | Roadside (ROADSIDE, usage LATERAL), all elements |
+| `standard-plan`, `culvert-headwall`, `pipe-headwall`, `headwall-926`, `concrete-barrier-732sw` | road | Roadside (ROADSIDE, usage LATERAL), all elements |
 | `road-corridor` | road | none |
 | `demo-box`, `pipe-supports`, `spillway` | facility | none |
 
@@ -80,8 +79,8 @@ Before touching `culvert-headwall` (D90), message a-10, who is working in that f
 ## 6. Testing
 
 - `spatial`: `building` is a kind. `Facility.from_spec("building")` builds one, and with `name` or `predefined_type` it is refused. The decorator refuses an unknown kind and `building`. `parts` accepts a list or a callable.
-- `facility: building` on IFC4X3 writes Site > Building > Storey, byte-identical to a no-facility build of the same model before this change. Build one example both ways and compare spatial classes and element GlobalIds.
-- For every shipped example: built with its `project.facility` removed on IFC4X3, the file's spatial tree (classes, PredefinedTypes, part names, nesting, and each element's container) equals the tree built with it. This is the test that the defaults table matches the examples. It covers the computed parts for bridge-standard and culvert-wingwall.
+- `facility: building` on IFC4X3 writes Site > Building > Storey with every root's GlobalId and class the same as a no-facility build of the same example with no family default (the old behaviour).
+- For every shipped example: built with its `project.facility` removed on IFC4X3, the file's spatial tree (classes, PredefinedTypes, part names and usage types, nesting, and each element's container, by element GlobalId) equals the tree built with it. The facility's own Name is not compared: the example names it, the default takes the model's name. This is the test that the defaults table matches the examples. It covers the computed parts for bridge-standard and culvert-wingwall.
 - Precedence:
   - a spec `spatial_parts` rule beats the default for the elements it matches, and the default fills the rest;
   - a paycodes rule does the same;
