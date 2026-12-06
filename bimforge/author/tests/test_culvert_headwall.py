@@ -315,14 +315,204 @@ def test_type_c_barrier_is_refused_with_its_new_name():
         build(spec, CTX)
 
 
-def test_type_c_is_not_built():
-    """D90's Type C wall stands 0.6 Dia + 6": the pipe passes above it."""
+# D90's Type C wall on a B3-1B row (fixture values, plumb so the panel is a
+# straight extrusion): a 5 ft pipe, design H 0.6 x 5 + 0.5 = 3.5 ft, the
+# smallest row at or above it the "4"
+TC_ROW = {"W_ft": 6.5, "C_ft": 2.25, "B_ft": 4.25, "T_ft": 1.0, "F_ft": 1.5,
+          "batter": "NONE"}
+TYPE_C = {"tables": {"type_1_case_2": {
+              "max_slope_rise_ft": 40.0,
+              "table": {h: TC_ROW for h in ("4", "6", "8", "10", "12")}},
+              "d90": {"schedule": SCHED}},
+          "structures": [
+              {"name": "C1", "wall_type": "C", "loading_case": 2,
+               "slope_rise_ft": 6.0, "design_h_ft": 3.5, "length_ft": 12.0,
+               "pipe": {"dia_ft": 5.0, "center_ft": 6.0, "material": "rc"}}]}
+
+
+def _type_c(pipe=None, **change):
+    spec = copy.deepcopy(TYPE_C)
+    s = spec["structures"][0]
+    s.update(change)
+    s["pipe"].update(pipe or {})
+    return spec
+
+
+def _below(r, cz, top, a=None):
+    """The true area of an ellipse (semi-axes a along u, r up; a = r for a
+    circle) below a line `top` over its center."""
+    a = r if a is None else a
+    d = top - cz
+    return (a / r) * (r * r * (math.pi - math.acos(d / r))
+                      + d * math.sqrt(r * r - d * d))
+
+
+def test_a_type_c_wall_is_notched_round_its_pipe():
+    """The TYPE C WALL detail: the wall's top 0.6 Dia over the inside invert,
+    which is 6" over the top of footing, so the pipe passes above the wall
+    and the panel is the wall less the pipe's ellipse below its top."""
+    m = build(_type_c(fl_elev_ft=100.0), CTX)
+    names = [e.name for e in m.elements]
+    assert not [n for n in names if "wingwall" in n]
+    panel = m.element("C1 headwall panel")
+    face = 12.0 * 3.5 - _below(2.5, 3.0, 3.5)
+    # 64 chords inscribed in the arc: a hair more concrete than the curve
+    assert panel.quantities["volume_cf"] == pytest.approx(face * 1.0, rel=1e-3)
+    assert panel.quantities["volume_cf"] > face * 1.0
+    # the flow line is the inside invert, 6" over the top of footing
+    assert panel.z_ft == pytest.approx(100.0 - 0.5)
+    assert run_pre(m).passed
+
+
+def test_a_type_c_notch_widens_with_skew():
+    m = build(_type_c(skew_deg=30.0), CTX)
+    a = 2.5 / math.cos(math.radians(30.0))
+    face = 12.0 * 3.5 - _below(2.5, 3.0, 3.5, a)
+    assert m.element("C1 headwall panel").quantities["volume_cf"] == \
+        pytest.approx(face, rel=1e-3)
+
+
+def test_a_type_c_pipe_wall_widens_the_notch_about_the_same_center():
+    m = build(_type_c(pipe={"wall_t_ft": 0.25}), CTX)
+    face = 12.0 * 3.5 - _below(2.75, 3.0, 3.5)
+    assert m.element("C1 headwall panel").quantities["volume_cf"] == \
+        pytest.approx(face, rel=1e-3)
+
+
+@pytest.mark.parametrize("dia, h", [(5.0, 3.5), (7.5, 5.0), (16.0, 10.1)])
+def test_a_type_c_walls_design_h_is_0_6_dia_plus_6_in(dia, h):
+    """Section F-F, Design "H" = 0.6 Dia + 6", for any pipe 60 in or larger:
+    the Type A and B elevation's 15'-0" Max is not Type C's."""
+    m = build(_type_c(design_h_ft=h, pipe={"dia_ft": dia,
+                                          "center_ft": dia / 2 + 1.0},
+                      length_ft=dia + 2.0), CTX)
+    assert m.element("C1 headwall panel").quantities["volume_cf"] > 0
+    with pytest.raises(ValueError, match=r'0\.6 Dia \+ 6" \(Section F-F\), '
+                                         r'.* not '):
+        build(_type_c(design_h_ft=h + 0.25,
+                      pipe={"dia_ft": dia, "center_ft": dia / 2 + 1.0},
+                      length_ft=dia + 2.0), CTX)
+
+
+def test_a_type_c_pipe_is_60_in_or_larger():
+    with pytest.raises(ValueError, match=r"under D90's Type C wall, "
+                                         r"\"Dia=60\" OR GREATER\""):
+        build(_type_c(design_h_ft=0.6 * 4.9 + 0.5, pipe={"dia_ft": 4.9}), CTX)
+
+
+def test_a_type_c_wall_is_case_2_or_3():
+    spec = _type_c(loading_case=1)
+    del spec["structures"][0]["slope_rise_ft"]
+    with pytest.raises(ValueError, match="B3-1B or B3-1C .*not 1"):
+        build(spec, CTX)
+
+
+@pytest.mark.parametrize("change, what", [
+    ({"wingwalls": [{"type": "A", "side": "left"}]}, "wingwalls"),
+    ({"parapet_ft": 1.0}, "parapet"),
+    ({"barrier": True}, "barrier"),
+])
+def test_a_type_c_wall_has_no_wings_parapet_or_barrier(change, what):
+    with pytest.raises(ValueError, match=f"Type C wall carries no {what}"):
+        build(_type_c(**change), CTX)
+
+
+@pytest.mark.parametrize("pipe, why", [
+    ({"center_z_ft": 3.1}, "center_z_ft is 3, not 3.1"),
+    ({"wall_t_ft": 0.6}, "below the top of footing"),
+])
+def test_a_type_c_pipes_invert_is_6_in_over_the_footing(pipe, why):
+    build(_type_c(pipe={"center_z_ft": 3.0, "wall_t_ft": 0.5}), CTX)
+    with pytest.raises(ValueError, match=why):
+        build(_type_c(pipe=pipe), CTX)
+
+
+@pytest.mark.parametrize("bad", ["c", "A", "B"])
+def test_the_wall_type_is_c_or_absent(bad):
+    with pytest.raises(ValueError, match="wall_type is C"):
+        build(_type_c(wall_type=bad), CTX)
+
+
+def test_a_wing_typed_c_points_to_the_wall_type():
     spec = copy.deepcopy(SPEC)
     spec["tables"]["d90"]["wingwalls"]["C"] = SPEC["tables"]["d90"][
         "wingwalls"]["A"]
     spec["structures"][0]["wingwalls"] = [{"type": "C", "side": "left"}]
-    with pytest.raises(ValueError, match="Type C wall is not built"):
+    with pytest.raises(ValueError, match="ask for it with wall_type: C"):
         build(spec, CTX)
+
+
+def test_the_cutoff_wall_is_section_f_fs():
+    """1'-0" wide under the toe edge, to 4'-0" below the top of footing: on
+    the 1.5 ft footing, 2.5 ft of it below the footing."""
+    m = build(_type_c(cutoff_wall=True), CTX)
+    cut = m.element("C1 headwall cutoff wall")
+    assert cut.ifc_class == "IfcFooting"
+    q = cut.quantities
+    assert (q["length_ft"], q["width_ft"], q["height_ft"]) == (12.0, 1.0, 2.5)
+    assert q["volume_cf"] == pytest.approx(12.0 * 1.0 * 2.5)
+    assert "C1 headwall cutoff wall" not in [
+        e.name for e in build(_type_c(), CTX).elements]
+    assert run_pre(m).passed
+
+
+@pytest.mark.parametrize("cover_in", [2.0, 3.0])
+def test_the_cutoff_walls_bars_are_drawn(cover_in):
+    """Section F-F's #4 U @ 12 and six additional #4s, their lengths the
+    drawn shape held to cover: a U's legs from c under the top of footing to
+    c over the cutoff's bottom, 4'-0" down, its base the 1'-0" width less
+    2c; the longitudinals the wall's 12 ft less c each end."""
+    m = build(_type_c(cutoff_wall=True, cover_in=cover_in), CTX)
+    c = cover_in / 12.0
+    u = m.element("C1 headwall reinforcing cutoff_stirrup #4")
+    assert u.predefined_type == "LIGATURE"
+    assert u.quantities["count"] == 13          # 0 to 12 ft at 12 in
+    assert u.quantities["length_ft"] == pytest.approx(
+        13 * (2 * (4.0 - 2 * c) + (1.0 - 2 * c)))
+    long = m.element("C1 headwall reinforcing cutoff_long #4")
+    assert long.quantities["count"] == 6
+    assert long.quantities["length_ft"] == pytest.approx(6 * (12.0 - 2 * c))
+    # #4: 0.668 lb/ft
+    assert long.quantities["weight_lb"] == pytest.approx(
+        long.quantities["length_ft"] * 0.668)
+    assert not [e for e in build(_type_c(), CTX).elements
+                if "cutoff" in e.name]
+
+
+def test_a_type_c_panel_says_its_design_h():
+    m = build(_type_c(), CTX)
+    assert m.element("C1 headwall panel").description == (
+        "D90 Type C wall, design H 0.6 Dia + 6\" = 3.5 ft")
+    assert build(copy.deepcopy(SPEC), CTX).element(
+        "HW1 headwall panel").description is None
+
+
+def test_the_cutoff_wall_is_the_type_c_walls():
+    spec = copy.deepcopy(SPEC)
+    spec["structures"][0]["cutoff_wall"] = True
+    with pytest.raises(ValueError, match="the Type C wall's"):
+        build(spec, CTX)
+
+
+def test_a_footing_as_deep_as_the_cutoff_is_refused():
+    spec = _type_c(cutoff_wall=True)
+    for row in spec["tables"]["type_1_case_2"]["table"].values():
+        row["F_ft"] = 4.0
+    with pytest.raises(ValueError, match="reaches the cutoff wall's 4 ft"):
+        build(spec, CTX)
+
+
+def test_the_d90_pack_records_the_type_c_wall():
+    from bimforge import caltrans
+    from bimforge.author.families import culvert_headwall as ch
+    c = caltrans.load_table("d90-headwall")["d90"]["wingwall_types"]["C"]
+    assert c["dia_min_ft"] == ch.TYPE_C_DIA_MIN_FT == 5.0
+    assert (c["design_h"]["per_dia"], c["design_h"]["plus_ft"]) == (
+        ch.TYPE_C_H_PER_DIA, ch.TYPE_C_H_PLUS_FT) == (0.6, 0.5)
+    cw = c["cutoff_wall"]
+    assert (cw["width_ft"], cw["depth_below_top_of_footing_ft"]) == (
+        ch.CUTOFF_W_FT, ch.CUTOFF_DEPTH_FT) == (1.0, 4.0)
+    assert c["b3_plans"] == ["B3-1B", "B3-1C"] and c["barrier"] == "none"
 
 
 def test_the_loading_case_is_required():

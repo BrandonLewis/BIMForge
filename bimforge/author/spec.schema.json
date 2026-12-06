@@ -2030,6 +2030,63 @@
             "allOf": [
               {
                 "else": {
+                  "properties": {
+                    "cutoff_wall": {
+                      "const": false
+                    },
+                    "pipe": {
+                      "properties": {
+                        "dia_ft": {
+                          "maximum": 15
+                        }
+                      }
+                    }
+                  }
+                },
+                "if": {
+                  "required": [
+                    "wall_type"
+                  ]
+                },
+                "then": {
+                  "not": {
+                    "required": [
+                      "parapet_ft"
+                    ]
+                  },
+                  "properties": {
+                    "barrier": {
+                      "const": false
+                    },
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            2,
+                            3
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*[23]\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "pipe": {
+                      "properties": {
+                        "wall_t_ft": {
+                          "maximum": 0.5
+                        }
+                      }
+                    },
+                    "wingwalls": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              },
+              {
+                "else": {
                   "not": {
                     "required": [
                       "slope_rise_ft"
@@ -2123,8 +2180,13 @@
                 "minimum": 0,
                 "type": "number"
               },
+              "cutoff_wall": {
+                "default": false,
+                "description": "Section F-F's cutoff wall, \"if required and as directed by the Engineer\", a Type C wall's: 1'-0\" wide under the footing's toe edge, to 4'-0\" below the top of footing",
+                "type": "boolean"
+              },
               "design_h_ft": {
-                "description": "design H, ft, top of footing to finished grade, 21'-0\" Max (D90 Section B-B): the wall and footing are the B3 Type-1 row of the loading case's smallest tabulated H at or above it, with WallSection._lookup_key's 0.5 ft grace (B3; D90 Note 5)",
+                "description": "design H, ft, top of footing to finished grade, 21'-0\" Max (D90 Section B-B): the wall and footing are the B3 Type-1 row of the loading case's smallest tabulated H at or above it, with WallSection._lookup_key's 0.5 ft grace (B3; D90 Note 5). A Type C wall's is 0.6 Dia + 6\" (Section F-F), to its top",
                 "exclusiveMinimum": 0,
                 "maximum": 21,
                 "type": "number"
@@ -2185,8 +2247,7 @@
                     "type": "number"
                   },
                   "dia_ft": {
-                    "description": "the pipe's inside diameter, ft, D90's Dia: \"Dia = 5'-0\" Min, 15'-0\" Max\" (the Type A and B elevation)",
-                    "maximum": 15,
+                    "description": "the pipe's inside diameter, ft, D90's Dia: \"Dia = 5'-0\" Min, 15'-0\" Max\" (the Type A and B elevation); a Type C wall's \"Dia=60\" OR GREATER\"",
                     "minimum": 5,
                     "type": "number"
                   },
@@ -2234,6 +2295,10 @@
                 "minimum": 0,
                 "type": "number"
               },
+              "wall_type": {
+                "const": "C",
+                "description": "D90's Type C wall (the TYPE C WALL detail, Section F-F): a straight wall, no wingwalls, its design H 0.6 Dia + 6\" to a top 0.6 Dia over the pipe's inside invert, so the pipe's crown passes above it; B3-1B or B3-1C (Note 3). Absent: Types A and B, which the wings name"
+              },
               "wingwalls": {
                 "description": "at most one per side",
                 "items": {
@@ -2262,7 +2327,7 @@
                       ]
                     },
                     "type": {
-                      "description": "a key of the project's d90.wingwalls catalog: D90's wall type A or B (the barrier is Type B's); Type C is not built",
+                      "description": "a key of the project's d90.wingwalls catalog: D90's wall type A or B (the barrier is Type B's); Type C is wall_type: C, no wings",
                       "minLength": 1,
                       "not": {
                         "const": "C"

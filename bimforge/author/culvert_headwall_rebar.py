@@ -133,3 +133,36 @@ def headwall_bars(wall_length: float, wall_h: float, footing_w: float,
     out += rd.bars
 
     return out
+
+
+#: D90 Section F-F: the cutoff wall's "#4 U @ 12" and "ADDITIONAL #4 BARS"
+CUTOFF_BAR_SIZE, CUTOFF_U_SPACING_IN = 4, 12.0
+#: the additional #4s: three levels, each face (the elevation's #4 leader
+#: on three lines; F-F's six dots, two inside the footing)
+CUTOFF_LONG_COUNT = 6
+
+
+def cutoff_bars(wall_length: float, width: float, depth: float,
+                cover_in: float = 2.0) -> list:
+    """Section F-F's cutoff wall bars, "in addition to regular wall Reinf".
+
+    Neither bar is dimensioned, so each length is the drawn shape held to
+    cover `c`: the U's legs run from c under the top of footing to c over the
+    cutoff's bottom (`depth` below the top of footing, 4'-0"), straight, no
+    hook drawn, and its base across the cutoff's `width` less 2c, so a U is
+    2 (depth - 2c) + (width - 2c), one per 12 in station along the wall; the
+    six additional #4s run the wall's length less c at each end."""
+    c = cover_in / 12.0
+    out: list = []
+    ru = RebarBuilder(size=CUTOFF_BAR_SIZE, cover_in=cover_in,
+                      spacing_in=CUTOFF_U_SPACING_IN)
+    u = 2.0 * (depth - 2.0 * c) + (width - 2.0 * c)
+    for _ in bar_stations(0.0, wall_length, CUTOFF_U_SPACING_IN / 12.0):
+        _straight_bar(ru, "cutoff_stirrup", "cutoff wall", u, "U")
+    out += ru.bars
+    rl = RebarBuilder(size=CUTOFF_BAR_SIZE, cover_in=cover_in,
+                      spacing_in=CUTOFF_U_SPACING_IN)
+    for _ in range(CUTOFF_LONG_COUNT):
+        _straight_bar(rl, "cutoff_long", "cutoff wall", wall_length - 2.0 * c)
+    out += rl.bars
+    return out

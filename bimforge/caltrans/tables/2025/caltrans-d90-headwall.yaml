@@ -18,7 +18,16 @@
 # wingwall as an option" (Optional Section C-C: Type 836, B11-80). Type C
 # carries no barrier. Read again 2026-12-05: the Type A and B elevation gives
 # the pipe "Dia = 5'-0" Min, 15'-0" Max" and "1'-0" Min, 4'-0" Max" from FG
-# to the pipe (d90.pipe below).
+# to the pipe (d90.pipe below). Read again 2026-12-06 for the Type C wall
+# (wingwall_types.C below): a straight wall, no wingwalls drawn; its flat top
+# 0.6 Dia over the pipe's inside invert and Design "H" = 0.6 Dia + 6" from
+# the top of footing (Section F-F), so the invert sits 6" over the footing
+# and the crown passes above the wall; Section F-F's cutoff wall, "if
+# required and as directed by the Engineer", 1'-0" wide, 4'-0" below the
+# top of footing, under the toe edge. F-F's 6" is the spacing of the hook
+# bolts' line (staggered, metal pipe) from the #6 bars' (concrete pipe
+# only, Tot 2 on the elevation), not a dimension of the wall. The cutoff's
+# #4 U @ 12 and additional #4 bars are drawn without lengths.
 d90:
   wingwall_types:
     A:
@@ -41,6 +50,11 @@ d90:
       - B3-1B
       - B3-1C
       barrier: none
+      # the TYPE C WALL detail and Section F-F (culvert_headwall's TYPE_C_*
+      # and CUTOFF_* constants)
+      dia_min_ft: 5.0
+      design_h: {per_dia: 0.6, plus_ft: 0.5}
+      cutoff_wall: {width_ft: 1.0, depth_below_top_of_footing_ft: 4.0}
   loading_cases:
   - '1'
   - '2'

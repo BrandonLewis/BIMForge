@@ -41,11 +41,29 @@ the outside diameter, dia_ft + 2 wall_t_ft, and the cover is design H less
 the outside crown, `center_z_ft + dia_ft / 2 + wall_t_ft`. The flow line
 stays the inside invert, `center_z_ft - dia_ft / 2`.
 
-A Type C wall is not built (`NOT_BUILT`): it is D90's wall for a pipe
-60 in or larger, its design H 0.6 Dia + 6" (the TYPE C WALL detail and
-Section F-F), so the pipe passes above the wall's top, where this family
-cuts the pipe as an opening inside the panel. The Type 836 barrier is not
-Type C's either: D90 Note 2 makes it an option on a Type B wall in Case 1,
+A Type C wall (`wall_type: C`; read 2026-12-06 off the TYPE C WALL detail
+and Section F-F) is D90's wall for a pipe "Dia=60" OR GREATER": a straight
+wall, no wingwalls drawn, its Design "H" = 0.6 Dia + 6" from the top of
+footing to its flat top, which stands 0.6 Dia over the pipe's inside
+invert. So the invert sits 6" over the top of footing (the default
+center_z_ft) and the pipe's crown passes above the wall: the panel is
+notched round the pipe (`headwall_stem(notched=True)`), not voided. Its B3
+table is B3-1B or B3-1C only (Note 3: Cases 2 and 3), it carries no
+parapet (the wall's top is Design H) and no barrier, and the Type A and B
+elevation's Dia max and cover do not apply. `design_h_ft` is still given
+(the B3 row is looked up from it) and must equal 0.6 Dia + 6". Section
+F-F's cutoff wall, "if required and as directed by the Engineer", is
+built when `cutoff_wall: true`: 1'-0" wide, its creek face on the
+footing's toe edge, down to 4'-0" below the top of footing, with its
+#4 U @ 12 and six additional #4s, lengths derived from the drawn shape and
+cover (culvert_headwall_rebar.cutoff_bars). The panel's description
+carries the derived design H.
+F-F's 6" is the spacing of the hook bolts' line from the #6 bars' (RC pipe
+only, Tot 2: the schedule's pipe_dist), and the outline over Design H the
+pipe's, not the wall's.
+
+The Type 836 barrier is not
+Type C's: D90 Note 2 makes it an option on a Type B wall in Case 1,
 "installed on top of the headwall and wingwall". A structure asks for it with
 `barrier: true`; it is the REAL swept Type 836 section (Caltrans Standard
 Plans sheet 440 / B11-80), ONE rail lofted across the headwall and every
@@ -60,13 +78,13 @@ from collections import defaultdict
 
 from bimforge.author.alignment import WallSection
 from bimforge.author.barrier_rebar import barrier_bars
-from bimforge.author.culvert_headwall_rebar import headwall_bars
+from bimforge.author.culvert_headwall_rebar import cutoff_bars, headwall_bars
 from bimforge.author.culvert_headwall_section import headwall_stem
 from bimforge.author.culvert_headwall_wingwall import rail_barrier
 from bimforge.author.footing_run import FootingRun, step_rise_ft
 from bimforge.author.model import Element, StructureModel
-from bimforge.author.primitives import (BatteredWall, bar_role, mitre_offset,
-                                       outward_normals)
+from bimforge.author.primitives import (BatteredWall, Prism, bar_role,
+                                       mitre_offset, outward_normals)
 from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 from bimforge.author.sweep import to_model_elev
 from bimforge.author.type_836_section import type_836_section
@@ -81,13 +99,12 @@ MIN_PARAPET_FT = 1.0
 PIPE_DIA_FT = (5.0, 15.0)
 #: the same elevation, FG to the pipe: "1'-0" Min, 4'-0" Max"
 PIPE_COVER_FT = (1.0, 4.0)
-#: why a wall type D90 defines is not built
-NOT_BUILT = {
-    "C": "D90's Type C wall is for a pipe 60 in or larger, its design H "
-         "0.6 Dia + 6\" (the TYPE C WALL detail), so the pipe passes above "
-         "the wall's top; this family cuts the pipe as an opening inside the "
-         "panel",
-}
+#: the TYPE C WALL detail: "Dia=60" OR GREATER"
+TYPE_C_DIA_MIN_FT = 5.0
+#: Section F-F: Design "H" = 0.6 Dia + 6" (H_PER_DIA x Dia + H_PLUS_FT)
+TYPE_C_H_PER_DIA, TYPE_C_H_PLUS_FT = 0.6, 0.5
+#: Section F-F's cutoff wall: 1'-0" wide, 4'-0" below the top of footing
+CUTOFF_W_FT, CUTOFF_DEPTH_FT = 1.0, 4.0
 
 
 def _loading_case(s) -> int:
@@ -145,13 +162,65 @@ def _opening(name, pipe) -> dict:
             "center_z_ft": float(pipe.get("center_z_ft", dia / 2.0 + 0.5))}
 
 
+def _wall_type(s):
+    """"C" for D90's Type C wall; None for Types A and B, which their wings
+    name."""
+    t = s.get("wall_type")
+    if t is not None and t != "C":
+        raise ValueError(f"{s['name']}: wall_type is C (D90's Type C wall), "
+                         f"or absent for Types A and B, not {t!r}")
+    return t
+
+
+def _check_type_c(name, s, case) -> None:
+    """The TYPE C WALL detail and Section F-F: a pipe 60 in or larger, its
+    inside invert 6" over the top of footing, design H 0.6 Dia + 6", B3-1B
+    or B3-1C (Note 3), no wingwalls, parapet or barrier."""
+    if case == 1:
+        raise ValueError(f"{name}: a Type C wall is B3-1B or B3-1C (D90 Note "
+                         f"3): loading case 2 or 3, not 1")
+    for key, what in (("wingwalls", "wingwalls"),
+                      ("parapet_ft", "parapet (its top is Design H)"),
+                      ("barrier", "barrier")):
+        if s.get(key):
+            raise ValueError(f"{name}: D90's Type C wall carries no {what}")
+    pipe = s["pipe"]
+    dia = float(pipe["dia_ft"])
+    if not dia >= TYPE_C_DIA_MIN_FT:
+        raise ValueError(f"{name}: pipe dia {dia:g} ft is under D90's Type C "
+                         f"wall, \"Dia=60\" OR GREATER\"")
+    cz = float(pipe.get("center_z_ft", dia / 2.0 + TYPE_C_H_PLUS_FT))
+    if abs(cz - (dia / 2.0 + TYPE_C_H_PLUS_FT)) > 1e-9:
+        raise ValueError(
+            f"{name}: a Type C wall's pipe has its inside invert 6\" over the "
+            f"top of footing (design H 0.6 Dia + 6\" to a top 0.6 Dia over "
+            f"the invert), so center_z_ft is {dia / 2.0 + 0.5:g}, not {cz:g}")
+    if _wall_t(name, pipe) > TYPE_C_H_PLUS_FT + 1e-9:
+        raise ValueError(
+            f"{name}: a {_wall_t(name, pipe):g} ft pipe wall stands the "
+            f"pipe's outside below the top of footing (the inside invert is "
+            f"6\" over it)")
+    H = float(s["design_h_ft"])
+    want = TYPE_C_H_PER_DIA * dia + TYPE_C_H_PLUS_FT
+    if abs(H - want) > 1e-9:
+        raise ValueError(
+            f"{name}: a Type C wall's design H is 0.6 Dia + 6\" (Section "
+            f"F-F), {want:g} ft for a {dia:g} ft pipe, not {H:g}")
+    if H > MAX_DESIGN_H_FT:
+        raise ValueError(f"{name}: design H {H:g} ft is past D90's "
+                         f"{MAX_DESIGN_H_FT:g} ft (Section B-B)")
+
+
 def _check_d90(name, s, case, wing_types) -> None:
     """D90's rules on the wall type, design H, pipe and barrier. Types A and B
     take every B3 case (D90's table of design loading cases: B3-1A/1B/1C),
     so the case needs no check of its own here."""
-    for typ in sorted(set(wing_types) & set(NOT_BUILT)):
-        raise ValueError(f"{name}: a Type {typ} wall is not built: "
-                         f"{NOT_BUILT[typ]}")
+    if "C" in wing_types:
+        raise ValueError(f"{name}: D90's Type C wall has no wingwalls: ask "
+                         f"for it with wall_type: C")
+    if s.get("cutoff_wall"):
+        raise ValueError(f"{name}: the cutoff wall is Section F-F's, the Type "
+                         f"C wall's (wall_type: C)")
     H = float(s["design_h_ft"])
     if H > MAX_DESIGN_H_FT:
         raise ValueError(f"{name}: design H {H:g} ft is past D90's "
@@ -348,11 +417,15 @@ def build(params: dict, ctx) -> StructureModel:
         # B3 Type 1 in the structure's loading case (B3-1A/1B/1C); the
         # panel stands the parapet above design H
         case = _loading_case(s)
-        _check_d90(name, s, case,
-                   [ww.get("type") for ww in s.get("wingwalls", [])])
+        type_c = _wall_type(s) == "C"
+        if type_c:
+            _check_type_c(name, s, case)
+        else:
+            _check_d90(name, s, case,
+                       [ww.get("type") for ww in s.get("wingwalls", [])])
         wall = WallSection("1", float(s["design_h_ft"]), tables, case,
                            s.get("slope_rise_ft"))
-        top_h = wall.H + _parapet(s)
+        top_h = wall.H if type_c else wall.H + _parapet(s)
         _check_base(name, wall, top_h)
         rise = step_rise_ft(wall.H)
 
@@ -421,6 +494,27 @@ def build(params: dict, ctx) -> StructureModel:
             predefined_type="STRIP_FOOTING",
             quantities={"length_ft": _lol_length(lol),
                         "volume_cf": fr.volume_cf}))
+        if s.get("cutoff_wall"):
+            # Section F-F: under the footing, its creek face on the toe edge
+            # (y = C), down to 4'-0" below the top of footing; a key below a
+            # footing is the footing's, as D84's toe cutoff; "headwall" in
+            # its name pays it with the headwall's concrete
+            if CUTOFF_DEPTH_FT <= wall.F:
+                raise ValueError(
+                    f"{name}: the {wall.F:g} ft footing reaches the cutoff "
+                    f"wall's {CUTOFF_DEPTH_FT:g} ft below its top")
+            cut = Prism(f"{name} headwall cutoff wall",
+                        [(0.0, wall.C - CUTOFF_W_FT), (L, wall.C - CUTOFF_W_FT),
+                         (L, wall.C), (0.0, wall.C)],
+                        z_bot=-CUTOFF_DEPTH_FT, z_top=-wall.F,
+                        dims_ft=(L, CUTOFF_W_FT), ifc="IfcFooting",
+                        layer="S-CONC")
+            model.add(Element.from_geometry(
+                cut.name, cut, ifc_class="IfcFooting", layer="S-CONC",
+                predefined_type="STRIP_FOOTING",
+                quantities={"length_ft": L, "width_ft": CUTOFF_W_FT,
+                            "height_ft": CUTOFF_DEPTH_FT - wall.F,
+                            "volume_cf": cut.volume_cf}))
 
         # --- wingwall stems (BatteredWall lofted along each leg) -------------
         wws = []
@@ -517,10 +611,13 @@ def build(params: dict, ctx) -> StructureModel:
         opening = _opening(name, s["pipe"])
         stem = headwall_stem(f"{name} headwall panel", wall, L, opening,
                              skew_deg=float(s.get("skew_deg", 0.0)),
-                             end_slopes=tuple(end_slopes), height=top_h)
+                             end_slopes=tuple(end_slopes), height=top_h,
+                             notched=type_c)
         model.add(Element.from_geometry(
             stem.name, stem, ifc_class="IfcWall", layer="S-CONC",
-            quantities={"length_ft": L, "volume_cf": stem.volume_cf}))
+            quantities={"length_ft": L, "volume_cf": stem.volume_cf},
+            **({"description": f"D90 Type C wall, design H 0.6 Dia + 6\" = "
+                               f"{wall.H:g} ft"} if type_c else {})))
 
         # --- Type 836 barrier (D90 Note 2, a Type B wall in Case 1, asked
         #     for): ONE continuous rail across the headwall AND its wings,
@@ -562,6 +659,10 @@ def build(params: dict, ctx) -> StructureModel:
 
         # sched is guaranteed present (checked up front): a D90 headwall always
         # carries wall/footing reinforcing, so emit unconditionally.
+        if s.get("cutoff_wall"):
+            barrier_reinf += cutoff_bars(
+                L, CUTOFF_W_FT, CUTOFF_DEPTH_FT,
+                cover_in=float(s.get("cover_in", 2.0)))
         _emit_bars(model, name, headwall_bars(
             wall_length=L, wall_h=top_h, footing_w=wall.W,
             pipe=opening, wingwalls=wws, schedule=sched,

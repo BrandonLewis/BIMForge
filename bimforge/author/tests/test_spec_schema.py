@@ -975,8 +975,9 @@ def _d90_text(path, old, new):
 
 
 def test_type_c_is_refused_and_a_lower_case_c_is_not_type_c(tmp_path):
-    # the build's Type C test is exact (NOT_BUILT["C"]): a catalog key c
-    # and type c wings are a project's own type, built
+    # the build's Type C test is exact (_check_d90's "C" in wing types: D90's
+    # Type C is wall_type: C, no wings): a catalog key c and type c wings
+    # are a project's own type, built
     def lower_c(t):
         d90 = t["d90"]
         d90["wingwalls"]["c"] = d90["wingwalls"].pop("C")
@@ -1031,6 +1032,73 @@ def test_d90_rules_are_in_the_schema(tmp_path, old, new, where):
     _d90_text(path, old, new)
     probs = ss.failing(ss.check_spec(path))
     assert any(p.path == where for p in probs), probs
+
+
+def _d90_type_c(tmp_path, change, pipe=None):
+    """The D90 example with its inlet made D90's Type C wall on a B3-1B row
+    (the B3 pack's), then `change` (and `pipe`) applied to it."""
+    def case_2(t):
+        from bimforge import caltrans
+        t["type_1_case_2"] = caltrans.load_table(
+            "b3-retaining-wall")["type_1_case_2"]
+    path = _d90_spec(tmp_path, case_2)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    s = doc["params"]["structures"][0]
+    for k in ("wingwalls", "skew_deg"):
+        s.pop(k)
+    s.update(wall_type="C", loading_case=2, slope_rise_ft=6.0,
+             design_h_ft=3.5, length_ft=12.0,
+             pipe={"dia_ft": 5.0, "center_ft": 6.0, "material": "rc"})
+    s.update(change)
+    s["pipe"].update(pipe or {})
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+def test_a_type_c_wall_passes_the_schema(tmp_path):
+    assert ss.check_spec(_d90_type_c(tmp_path, {"cutoff_wall": True})) == []
+    # the Type A and B elevation's 15'-0" Max is not Type C's
+    assert ss.check_spec(_d90_type_c(
+        tmp_path, {"design_h_ft": 10.1, "length_ft": 18.0},
+        {"dia_ft": 16.0, "center_ft": 9.0})) == []
+
+
+@pytest.mark.parametrize("change, pipe, where", [
+    # D90 Note 3: B3-1B or B3-1C
+    ({"loading_case": 1, "slope_rise_ft": None}, None,
+     "params.structures[0].loading_case"),
+    ({"wingwalls": [{"type": "A", "side": "left"}]}, None,
+     "params.structures[0].wingwalls"),
+    ({"barrier": True}, None, "params.structures[0].barrier"),
+    ({"parapet_ft": 1.0}, None, "params.structures[0]"),
+    # the inside invert 6" over the top of footing, the outside not below it
+    ({}, {"wall_t_ft": 0.75}, "params.structures[0].pipe.wall_t_ft"),
+    # exactly C, or absent
+    ({"wall_type": "c"}, None, "params.structures[0].wall_type"),
+    # "Dia=60" OR GREATER"
+    ({}, {"dia_ft": 4.5}, "params.structures[0].pipe.dia_ft"),
+])
+def test_type_c_rules_are_in_the_schema(tmp_path, change, pipe, where):
+    drop = [k for k, v in change.items() if v is None]
+    path = _d90_type_c(tmp_path, {k: v for k, v in change.items()
+                                  if v is not None}, pipe)
+    if drop:
+        doc = yaml.safe_load(path.read_text("utf-8"))
+        for k in drop:
+            doc["params"]["structures"][0].pop(k)
+        path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    probs = ss.failing(ss.check_spec(path))
+    assert any(p.path == where for p in probs), probs
+
+
+def test_the_cutoff_wall_is_the_type_c_walls_in_the_schema(tmp_path):
+    path = _d90_spec(tmp_path, lambda t: None)
+    _d90_text(path, "design_h_ft: 6.5\n      length_ft: 10.0\n      skew_deg: 15.0",
+              "design_h_ft: 6.5\n      cutoff_wall: true\n      length_ft: 10.0\n"
+              "      skew_deg: 15.0")
+    probs = ss.failing(ss.check_spec(path))
+    assert any(p.path == "params.structures[0].cutoff_wall" for p in probs), \
+        probs
 
 
 PIPE_SUPPORTS = EXAMPLES / "pipe-supports.spec.yaml"
