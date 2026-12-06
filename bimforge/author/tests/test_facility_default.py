@@ -118,3 +118,95 @@ def test_facility_building_on_ifc4_prints_no_note(tmp_path):
                                lambda t: on_ifc4(as_building(t)))
     assert _ifc(built).by_type("IfcBuildingStorey")
     assert "project.facility" not in err
+
+
+_PLAIN = '''
+from bimforge.author.families import demo_box
+
+
+def build(params, ctx):
+    return demo_box.build(params, ctx)
+
+
+FAMILIES = {"c13-plain-box": build}
+'''
+
+_ROADSIDE = '''
+from bimforge.author.families import demo_box
+from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
+
+
+@facility_default("road", parts=ROADSIDE_PARTS)
+def build(params, ctx):
+    return demo_box.build(params, ctx)
+
+
+FAMILIES = {"c13-roadside-box": build}
+'''
+
+
+@pytest.fixture
+def family_dir(tmp_path):
+    d = tmp_path / "families"
+    d.mkdir()
+    (d / "c13_plain_box.py").write_text(_PLAIN, "utf-8")
+    (d / "c13_roadside_box.py").write_text(_ROADSIDE, "utf-8")
+    return d
+
+
+def test_a_family_with_no_default_keeps_the_building_tree(tmp_path,
+                                                          family_dir):
+    built, err = build_example(tmp_path / "b", "demo-box", without_facility,
+                               family_paths=[family_dir],
+                               family="c13-plain-box")
+    f = _ifc(built)
+    assert f.by_type("IfcBuildingStorey") and not _civil(f)
+    assert "note: no project.facility" not in err
+
+
+def test_a_spec_with_no_facility_gets_the_familys(tmp_path, family_dir):
+    built, err = build_example(tmp_path / "b", "demo-box", without_facility,
+                               family_paths=[family_dir],
+                               family="c13-roadside-box")
+    f = _ifc(built)
+    assert not f.by_type("IfcBuilding") and not f.by_type("IfcBuildingStorey")
+    (road,) = f.by_type("IfcRoad")
+    assert road.Name == "demo-box"                 # the model's name
+    (part,) = f.by_type("IfcRoadPart")
+    assert (part.Name, part.PredefinedType, part.UsageType) == (
+        "Roadside", "ROADSIDE", "LATERAL")
+    assert err.count("note: no project.facility") == 1
+    assert ("family c13-roadside-box writes IfcRoad (set project.facility: "
+            "building for the IfcBuilding tree)") in err
+
+
+def test_a_declared_facility_is_not_replaced(tmp_path, family_dir):
+    built, err = build_example(tmp_path / "b", "demo-box",
+                               family_paths=[family_dir],
+                               family="c13-roadside-box")
+    f = _ifc(built)
+    assert not f.by_type("IfcRoad")
+    assert [x.is_a() for x in _civil(f)] == ["IfcFacility"]
+    assert not f.by_type("IfcFacilityPart")         # no default parts
+    assert "note: no project.facility" not in err
+
+
+def test_ifc4_is_untouched(tmp_path, family_dir):
+    built, err = build_example(tmp_path / "b", "demo-box",
+                               lambda t: on_ifc4(without_facility(t)),
+                               family_paths=[family_dir],
+                               family="c13-roadside-box")
+    assert _ifc(built).by_type("IfcBuildingStorey")
+    assert "project.facility" not in err
+    assert "spatial_part" not in err               # no parts were set
+
+
+def test_the_default_moves_no_element_globalid(tmp_path, family_dir):
+    plain, _ = build_example(tmp_path / "p", "demo-box", without_facility,
+                             family_paths=[family_dir],
+                             family="c13-plain-box")
+    road, _ = build_example(tmp_path / "r", "demo-box", without_facility,
+                            family_paths=[family_dir],
+                            family="c13-roadside-box")
+    ids = lambda p: {e.Name: e.GlobalId for e in _ifc(p).by_type("IfcElement")}
+    assert ids(road) == ids(plain)

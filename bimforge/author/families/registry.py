@@ -27,6 +27,7 @@ The spec file:
     project: {name: "...", epsg: 2226, base: [.., ..], guid_ns: "<uuid>",
               schema: IFC4X3_ADD2,                       # optional (#318:
               facility: {kind: bridge, predefined_type: GIRDER}}  # 4X3 only)
+                                 # none: the family's own (C.13); building: IfcBuilding tree
     spatial_parts:          # optional: element-name regex -> facility part
       - {match: "(?i)abut", part: ABUTMENT}
     gate: {solid_bodies: warn,   # optional: warn (default) | error | off
@@ -181,6 +182,37 @@ TABLE_PACKS = {"caltrans": "bimforge.caltrans"}
 # `tables_pack` is compared with these (M.9), so a project's `tables_file`
 # that copies them reports nothing and one that changes a value says so.
 DEFAULT_TABLES_PACKS = {"standard-plan": "caltrans/b3-retaining-wall"}
+
+
+def facility_default(builder):
+    """The facility a family declares it is built as
+    (`spatial.facility_default`), or None: a family that declares none keeps
+    the building tree."""
+    return getattr(builder, "facility_default", None)
+
+
+def apply_facility_default(model, builder, family: str, log=None) -> bool:
+    """C.13: a spec that names no facility, built on IFC4X3, is written as
+    its family's facility, and the family's default parts go to the
+    elements that no family, spec or paycodes rule placed. A declared
+    facility (`building` included) and IFC4 are left alone. Prints one note
+    when it applies; returns whether it did."""
+    import dataclasses
+
+    from bimforge.author.spatial import (Facility, apply_spatial_parts,
+                                         schema_has_facilities)
+    default = facility_default(builder)
+    if (default is None or model.ctx.facility is not None
+            or not schema_has_facilities(model.ctx.schema)):
+        return False
+    fac = Facility(default.kind, predefined_type=default.predefined_type)
+    model.ctx = dataclasses.replace(model.ctx, facility=fac)
+    apply_spatial_parts(model, default.rules(model))
+    what = " ".join(filter(None, (fac.facility_class, fac.predefined_type)))
+    (log or (lambda m: print(m, file=sys.stderr)))(
+        f"note: no project.facility; family {family} writes {what} (set "
+        f"project.facility: building for the IfcBuilding tree)")
+    return True
 
 
 def _pack_label(ref) -> str:
@@ -588,6 +620,10 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         add_spec_terrain(model, ctx, terrain,
                          log=lambda m: print(m, file=sys.stderr))
     pc_mod.apply(model, pc)
+    # C.13: the family's facility when the spec names none; its default
+    # parts last, after the spec's and the paycodes' rules
+    apply_facility_default(model, builder, spec["family"],
+                           log=lambda m: print(m, file=sys.stderr))
     gate.configure_solid_bodies(model, spec)
     if "ifc_instancing" in spec["outputs"]:         # overrides the family
         model.instancing = bool(spec["outputs"]["ifc_instancing"])
