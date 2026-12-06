@@ -207,7 +207,10 @@ def apply_facility_default(model, builder, family: str, log=None) -> bool:
         return False
     fac = Facility(default.kind, predefined_type=default.predefined_type)
     model.ctx = dataclasses.replace(model.ctx, facility=fac)
-    apply_spatial_parts(model, default.rules(model))
+    # wholes only: a member is contained through its whole, so a default
+    # part that only members carried (the spec placed their whole) would be
+    # written empty, and the gate refuses an empty part
+    apply_spatial_parts(model, default.rules(model), wholes_only=True)
     what = " ".join(filter(None, (fac.facility_class, fac.predefined_type)))
     (log or (lambda m: print(m, file=sys.stderr)))(
         f"note: no project.facility; family {family} writes {what} (set "

@@ -324,6 +324,18 @@ def test_a_spec_rule_beats_the_default(tmp_path):
     _check_run_part(_homes(ifc))
 
 
+def test_a_rule_on_a_whole_leaves_the_default_part_unwritten(tmp_path):
+    # every handrail member is part_of its run: placing the run alone used
+    # to leave the default part with members only, written empty
+    whole = ('  - {match: "^NB handrail run$", part: {name: Run, '
+             'predefined_type: USERDEFINED}}\n')
+    ifc, _ = build_example(
+        tmp_path, "tubular-handrail",
+        lambda t: without_facility(t) + "spatial_parts:\n" + whole)
+    _check_run_part(_homes(ifc))
+    assert [p.Name for p in _ifc(ifc).by_type("IfcFacilityPart")] == ["Run"]
+
+
 def test_a_paycodes_rule_beats_the_default(tmp_path):
     def edit(text):
         pc = tmp_path / "tubular-handrail.paycodes.yaml"

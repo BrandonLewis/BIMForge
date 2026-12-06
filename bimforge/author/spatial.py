@@ -240,14 +240,16 @@ def parse_rules(data, where: str = "spatial_parts") -> list[SpatialPartRule]:
     return rules
 
 
-def apply_spatial_parts(model, rules) -> int:
+def apply_spatial_parts(model, rules, wholes_only: bool = False) -> int:
     """Assign a part to every element that has none, by first-match rule.
 
     Elements that already carry a `spatial_part` are left alone (a family or
-    bespoke script may place them explicitly). Returns the number assigned."""
+    bespoke script may place them explicitly). `wholes_only` skips the
+    members of a whole (`Element.part_of`), which are contained through
+    their whole. Returns the number assigned."""
     n = 0
     for el in model.elements:
-        if el.spatial_part:
+        if el.spatial_part or (wholes_only and el.part_of):
             continue
         for rule in rules or ():
             if rule.matches(el.name, el.ifc_class):
