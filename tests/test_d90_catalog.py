@@ -1,14 +1,13 @@
-from pathlib import Path
-import yaml
 import pytest
 
-CAT = (Path(__file__).resolve().parents[1] / "data" / "caltrans-2025"
-       / "tables" / "caltrans-d90-headwall.yaml")
+from bimforge import caltrans
 
 
-@pytest.mark.skipif(not CAT.exists(), reason="real D90 catalog not built")
 def test_d90_catalog_fixed_rules_present():
-    d90 = yaml.safe_load(CAT.read_text())["d90"]
+    # the shipped pack (bimforge/caltrans/tables/2025): an old git-ignored
+    # copy under data/ was read here, so the test skipped wherever it was
+    # missing, CI included
+    d90 = caltrans.load_table("d90-headwall")["d90"]
 
     # Wingwall types A/B/C: A/B straight, C is a wall. The barrier is Note
     # 2's option on Type B in Case 1; A and C carry none.
@@ -30,7 +29,8 @@ def test_d90_catalog_fixed_rules_present():
     from bimforge.author.families.culvert_headwall import (PIPE_COVER_FT,
                                                            PIPE_DIA_FT)
     assert (pipe["dia_min_ft"], pipe["dia_max_ft"]) == PIPE_DIA_FT == (5.0, 15.0)
-    assert (pipe["cover_above_min_ft"], pipe["cover_above_max_ft"]) ==         PIPE_COVER_FT == (1.0, 4.0)
+    assert (pipe["cover_above_min_ft"], pipe["cover_above_max_ft"]) == \
+        PIPE_COVER_FT == (1.0, 4.0)
 
     # The barrier is Caltrans Type 836 (36in = 3.0 ft) per B11-80.
     tcb = d90["barrier"]
