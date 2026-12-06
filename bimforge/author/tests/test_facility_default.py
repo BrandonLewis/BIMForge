@@ -191,6 +191,17 @@ def test_a_declared_facility_is_not_replaced(tmp_path, family_dir):
     assert "note: no project.facility" not in err
 
 
+def test_the_default_fills_what_the_spec_leaves(tmp_path, family_dir):
+    rule = ('spatial_parts:\n  - {match: "^DB-1 ", part: {name: Custom, '
+            'predefined_type: USERDEFINED}}\n')
+    built, _ = build_example(tmp_path / "b", "demo-box",
+                             lambda t: without_facility(t) + rule,
+                             family_paths=[family_dir],
+                             family="c13-roadside-box")
+    assert _homes(built) == {"DB-1 demo footing": "Custom",
+                             "DB-2 demo footing": "Roadside"}
+
+
 def test_ifc4_is_untouched(tmp_path, family_dir):
     built, err = build_example(tmp_path / "b", "demo-box",
                                lambda t: on_ifc4(without_facility(t)),

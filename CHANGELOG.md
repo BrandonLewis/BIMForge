@@ -19,7 +19,7 @@ it is built as, and its parts:
 
 - the bridge: an IfcBridge GIRDER (Superstructure; Substructure > each
   abutment and bent);
-- the culverts: an IfcBridge CULVERT;
+- the culverts: an IfcBridge CULVERT (the wingwall with a part per wall);
 - the walls, headwalls and 732SW barrier: an IfcRoad with a Roadside part;
 - the deck-mounted barrier and the handrail: an IfcBridge's Surface
   structure;
@@ -40,7 +40,10 @@ write `project.facility: building` (new). Nothing changes for:
 
 A family declares its default with `bimforge.author.spatial.facility_default`.
 The spec's and the paycodes' `spatial_parts:` still win over the default
-parts.
+parts. Such rules on a spec with no facility used to be ignored with a
+note; on IFC4X3 they now apply, and a rule that leaves a part with nothing
+contained in it (one that places only the members of a handrail or barrier
+run) fails the build's empty-part check.
 
 ### Fixed
 

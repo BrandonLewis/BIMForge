@@ -14,10 +14,10 @@ from collections import defaultdict
 
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism, bar_role
+from bimforge.author.spatial import facility_default
 from bimforge.author.wingwall_rebar import wingwall_bars
 from bimforge.author.wingwall_section import (
     WarpedStem, stiffening_beam_prism, taper_footing_prism, taper_stem_prism)
-from bimforge.author.spatial import facility_default
 from bimforge.author.wingwall_steel import WingwallSteel
 
 REQUIRED = ("wingwalls",)
