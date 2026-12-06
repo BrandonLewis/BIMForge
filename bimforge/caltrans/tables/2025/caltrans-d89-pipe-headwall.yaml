@@ -1,3 +1,16 @@
+# Caltrans 2025 Standard Plans D89A and D89B -- Pipe Culvert Headwalls,
+# Straight and "L" (sheets 247 and 248), the tables keyed by design H.
+# headwall is D89A, Case I (level ground, the live load surcharge 1'-0" Min
+# back); headwall_case_2_3 is D89B, Cases II (a 2:1 slope, unlimited) and
+# III (a 1-1/2:1 slope rising 5'-0" Max, the surcharge 1'-0" Min back of
+# it), which share one table and differ only in the bearing rows (not
+# carried here). Read 2026-12-06 from the Standard Plans book, the PDF's
+# text layer and its image agreeing; the D89A rows were checked against it
+# the same day. Each sheet: "Quantities include 1'-0" extension above the
+# design "H" limit" and "do not include added diagonals and do not consider
+# pipe occupancy" (Note 5: "No deduction is made for pipe or arch
+# occupancy"), so conc_cy_lf and reinf_lb_lf are the sheet's approximate
+# per-foot figures, a check on the model, not its quantity.
 headwall:
   3-11:
     B_ft: 3.8333
@@ -129,3 +142,158 @@ headwall:
     conc_cy_lf: 0.53
     d: '#6@6'
     reinf_lb_lf: 58
+# D89B: Cases II and III
+headwall_case_2_3:
+  2-8:
+    B_ft: 1.75
+    C_ft: 0.5
+    F_ft: 1.0
+    T_ft: 0.8333
+    W_ft: 2.25
+    c: '#4@12'
+    conc_cy_lf: 0.20
+    d: '#4@12'
+    reinf_lb_lf: 19
+  2-11:
+    B_ft: 1.75
+    C_ft: 0.5
+    F_ft: 1.0
+    T_ft: 0.8333
+    W_ft: 2.25
+    c: '#4@12'
+    conc_cy_lf: 0.20
+    d: '#4@12'
+    reinf_lb_lf: 20
+  3-2:
+    B_ft: 1.75
+    C_ft: 0.5
+    F_ft: 1.0
+    T_ft: 0.8333
+    W_ft: 2.25
+    c: '#4@12'
+    conc_cy_lf: 0.21
+    d: '#4@12'
+    reinf_lb_lf: 21
+  3-5:
+    B_ft: 2.0
+    C_ft: 0.5
+    F_ft: 1.0
+    T_ft: 0.8333
+    W_ft: 2.5
+    c: '#4@12'
+    conc_cy_lf: 0.23
+    d: '#4@12'
+    reinf_lb_lf: 22
+  3-8:
+    B_ft: 2.0
+    C_ft: 0.5
+    F_ft: 1.0
+    T_ft: 0.8333
+    W_ft: 2.5
+    c: '#4@12'
+    conc_cy_lf: 0.24
+    d: '#5@12'
+    reinf_lb_lf: 24
+  3-11:
+    B_ft: 2.0
+    C_ft: 0.5
+    F_ft: 1.1667
+    T_ft: 0.8333
+    W_ft: 2.5
+    c: '#4@12'
+    conc_cy_lf: 0.26
+    d: '#5@12'
+    reinf_lb_lf: 24
+  4-2:
+    B_ft: 2.25
+    C_ft: 0.75
+    F_ft: 1.1667
+    T_ft: 0.8333
+    W_ft: 3.0
+    c: '#4@12'
+    conc_cy_lf: 0.29
+    d: '#5@12'
+    reinf_lb_lf: 27
+  4-8:
+    B_ft: 2.25
+    C_ft: 0.75
+    F_ft: 1.1667
+    T_ft: 0.8333
+    W_ft: 3.0
+    c: '#5@12'
+    conc_cy_lf: 0.30
+    d: '#5@9'
+    reinf_lb_lf: 32
+  4-11:
+    # as printed: W 3'-3" though C 9" + B 2'-3" is 3'-0"; the Conc CY/LF
+    # (0.32) is T (H + 1) + W F with W 3'-3" (0.31 with 3'-0"), so W
+    # stands and C or B is 3" short; the family reads W and C
+    B_ft: 2.25
+    C_ft: 0.75
+    F_ft: 1.1667
+    T_ft: 0.8333
+    W_ft: 3.25
+    c: '#5@12'
+    conc_cy_lf: 0.32
+    d: '#5@9'
+    reinf_lb_lf: 33
+  5-2:
+    B_ft: 2.75
+    C_ft: 1.0
+    F_ft: 1.1667
+    T_ft: 0.8333
+    W_ft: 3.75
+    c: '#5@12'
+    conc_cy_lf: 0.35
+    d: '#5@9'
+    reinf_lb_lf: 36
+  5-5:
+    B_ft: 3.0
+    C_ft: 1.0
+    F_ft: 1.1667
+    T_ft: 0.8333
+    W_ft: 4.0
+    c: '#5@12'
+    conc_cy_lf: 0.37
+    d: '#5@9'
+    reinf_lb_lf: 38
+  5-8:
+    B_ft: 3.1667
+    C_ft: 1.0
+    F_ft: 1.1667
+    T_ft: 0.8333
+    W_ft: 4.1667
+    c: '#5@12'
+    conc_cy_lf: 0.39
+    d: '#6@12'
+    reinf_lb_lf: 39
+  5-11:
+    B_ft: 3.1667
+    C_ft: 1.0
+    F_ft: 1.1667
+    T_ft: 1.0
+    W_ft: 4.1667
+    c: '#5@9'
+    conc_cy_lf: 0.44
+    d: '#6@9'
+    reinf_lb_lf: 43
+  6-2:
+    B_ft: 3.5
+    C_ft: 1.0
+    F_ft: 1.1667
+    T_ft: 1.0
+    W_ft: 4.5
+    c: '#5@9'
+    conc_cy_lf: 0.46
+    d: '#6@9'
+    reinf_lb_lf: 47
+  6-5:
+    B_ft: 3.5
+    C_ft: 1.25
+    F_ft: 1.1667
+    T_ft: 1.0
+    W_ft: 4.75
+    c: '#5@9'
+    conc_cy_lf: 0.48
+    d: '#6@9'
+    reinf_lb_lf: 49

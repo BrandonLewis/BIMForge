@@ -2845,6 +2845,42 @@
         "headwalls": {
           "items": {
             "additionalProperties": false,
+            "allOf": [
+              {
+                "else": {
+                  "not": {
+                    "required": [
+                      "slope_rise_ft"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            3
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*3\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "loading_case"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "slope_rise_ft"
+                  ]
+                }
+              }
+            ],
             "properties": {
               "design_h_ft": {
                 "description": "design H, ft: the row is the smallest tabulated H that covers it",
@@ -2862,6 +2898,23 @@
               "length_ft": {
                 "exclusiveMinimum": 0,
                 "type": "number"
+              },
+              "loading_case": {
+                "description": "the design loading case (D89's DETAIL OF DESIGN LOADING CASES): 1, level ground with the live load surcharge (D89A); 2, a 2:1 slope, unlimited (D89B); 3, a 1-1/2:1 slope rising slope_rise_ft (D89B). Required: no case is assumed",
+                "oneOf": [
+                  {
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^\\s*[123]\\s*(?![\\s\\S])",
+                    "type": "string"
+                  }
+                ]
               },
               "name": {
                 "minLength": 1,
@@ -2952,10 +3005,17 @@
                 "description": "an L headwall's return leg, ft",
                 "exclusiveMinimum": 0,
                 "type": "number"
+              },
+              "slope_rise_ft": {
+                "description": "Case III: the 1-1/2:1 slope's rise above the inside ground line, ft (D89B: 5'-0\" Max)",
+                "maximum": 5,
+                "minimum": 0,
+                "type": "number"
               }
             },
             "required": [
               "name",
+              "loading_case",
               "design_h_ft",
               "length_ft"
             ],

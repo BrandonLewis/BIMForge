@@ -3,12 +3,19 @@ single/double, circular / CMP round / CMP arch). A HeadwallSection (design-H
 cantilever wall) assembled into a stem (SectionPrism, openings cut) + footing
 (Prism) main leg, plus an optional perpendicular "L" return leg; concrete by
 geometry (CY) and reinforcing by tabulated LB/LF.
+
+Each headwall names its design loading case (`loading_case`, required: no
+case is assumed): Case I, level ground with the live load surcharge, takes
+D89A's table; Cases II (a 2:1 slope, unlimited) and III (a 1-1/2:1 slope
+rising `slope_rise_ft`, 5'-0" Max) take D89B's.
 """
 from __future__ import annotations
 
 import math
 
-from bimforge.author.headwall_section import HeadwallSection
+from bimforge.author.alignment import WallSection
+from bimforge.author.headwall_section import (CASE_3_MAX_SLOPE_RISE_FT,
+                                              HeadwallSection)
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism, SectionPrism, circle_poly
 from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
@@ -133,6 +140,31 @@ def _return_leg(model: StructureModel, name: str, sec: HeadwallSection,
                     "height_ft": sec.F, "volume_cf": rfoot.volume_cf}))
 
 
+def _loading_case(hw) -> int:
+    """The headwall's design loading case, which the spec must name; Case
+    III's slope rise held to D89B's 5'-0" Max, and no rise on the others."""
+    name = hw["name"]
+    if hw.get("loading_case") is None:
+        raise ValueError(
+            f"{name}: loading_case missing -- 1 (level ground with the live "
+            f"load surcharge, D89A), 2 (a 2:1 slope, D89B) or 3 (a 1-1/2:1 "
+            f"slope rising 5'-0\" Max, D89B); Case I is not assumed")
+    case = WallSection.loading_case(hw["loading_case"])
+    rise = hw.get("slope_rise_ft")
+    if case == 3:
+        if isinstance(rise, bool) or not isinstance(rise, (int, float)) \
+                or not 0 <= rise <= CASE_3_MAX_SLOPE_RISE_FT:
+            raise ValueError(
+                f"{name}: Case III's 1-1/2:1 slope rises slope_rise_ft, 0 to "
+                f"{CASE_3_MAX_SLOPE_RISE_FT:g} ft (D89B: \"5'-0\", Max\"), "
+                f"not {rise!r}")
+    elif rise is not None:
+        raise ValueError(
+            f"{name}: slope_rise_ft is Case III's (D89B); Case {case} "
+            f"{'is level' if case == 1 else 'has an unlimited 2:1 slope'}")
+    return case
+
+
 @facility_default("road", parts=ROADSIDE_PARTS)
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
@@ -142,7 +174,7 @@ def build(params: dict, ctx) -> StructureModel:
     model = StructureModel("pipe-headwall", ctx)
     for hw in params["headwalls"]:
         name = hw["name"]
-        sec = HeadwallSection(hw["design_h_ft"], table)
+        sec = HeadwallSection(hw["design_h_ft"], table, _loading_case(hw))
         length = float(hw["length_ft"])
         _main_leg(model, name, sec, length, hw.get("openings", []))
         total_len = length
