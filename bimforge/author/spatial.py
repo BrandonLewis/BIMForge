@@ -57,6 +57,9 @@ FACILITY_KINDS = {
     # instantiable part of a generic IfcFacility.
     "facility": ("IfcFacility", "IfcFacilityPartCommon"),
     "site": (None, None),
+    # the IfcBuilding > IfcBuildingStorey tree, by name (C.13): what a spec
+    # with no facility wrote before families declared their own
+    "building": (None, None),
 }
 
 #: IfcFacilityPart.UsageType is REQUIRED (not optional) in IFC4X3_ADD2.
@@ -82,6 +85,18 @@ class Facility:
             raise ValueError(
                 f"project.facility: unknown kind {self.kind!r} "
                 f"(choices: {', '.join(FACILITY_KINDS)})")
+        if self.kind == "building":
+            for key in ("name", "predefined_type"):
+                if getattr(self, key):
+                    raise ValueError(
+                        f"project.facility: kind building takes no {key} (the "
+                        f"building is named for the structure and has no "
+                        f"type here); write facility: building")
+
+    @property
+    def is_building(self) -> bool:
+        """`facility: building`: the IfcBuilding > IfcBuildingStorey tree."""
+        return self.kind == "building"
 
     @property
     def facility_class(self) -> str | None:
@@ -237,6 +252,61 @@ def apply_spatial_parts(model, rules) -> int:
                 n += 1
                 break
     return n
+
+
+# ------------------------------------------------------- family defaults
+#: The parts most families default to (C.13): a structure beside a road is
+#: the road's ROADSIDE; one mounted on a bridge deck, the bridge's surface
+#: structure.
+ROADSIDE_PARTS = [{"match": ".", "part": {"name": "Roadside",
+                                          "predefined_type": "ROADSIDE",
+                                          "usage_type": "LATERAL"}}]
+SURFACE_STRUCTURE_PARTS = [{"match": ".", "part": {
+    "name": "Surface structure", "predefined_type": "SURFACESTRUCTURE"}}]
+
+
+@dataclass(frozen=True)
+class FacilityDefault:
+    """The facility a family is built as when the spec names none (C.13):
+    its kind, the facility's predefined type, and its parts as
+    `spatial_parts:` rules, or a callable `parts(model) -> rules` for parts
+    that follow what the family built."""
+
+    kind: str
+    predefined_type: str | None = None
+    parts: object = None
+
+    def rules(self, model) -> list[SpatialPartRule]:
+        parts = self.parts(model) if callable(self.parts) else self.parts
+        return parse_rules(parts, "facility_default parts")
+
+
+def facility_default(kind: str, *, predefined_type: str | None = None,
+                     parts=None):
+    """Declare on a family's builder the facility it is built as when a
+    spec names none:
+
+        @facility_default("bridge", predefined_type="GIRDER", parts=...)
+        def build(params, ctx): ...
+
+    `est-bim build` writes it on IFC4X3 (`registry.apply_facility_default`).
+    A family that declares none keeps the building tree, so `building` is
+    refused here. A rule list is checked now; a callable when it runs."""
+    kind = str(kind).lower()
+    if kind == "building" or kind not in FACILITY_KINDS:
+        choices = ", ".join(k for k in FACILITY_KINDS if k != "building")
+        raise ValueError(
+            f"facility_default: kind {kind!r} is not a facility a family can "
+            f"declare (choices: {choices}; a family that declares none "
+            f"keeps the building tree)")
+    if parts is not None and not callable(parts):
+        parse_rules(parts, "facility_default parts")
+    default = FacilityDefault(kind, predefined_type, parts)
+
+    def mark(builder):
+        builder.facility_default = default
+        return builder
+    return mark
 
 
 # ----------------------------------------------------------- enum resolution

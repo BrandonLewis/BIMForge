@@ -1,0 +1,81 @@
+"""C.13: a family's facility by default, and `project.facility: building`.
+
+A spec that names no facility, built on IFC4X3, is written as its family's
+facility with the family's default parts; `facility: building` asks for the
+IfcBuilding > IfcBuildingStorey tree by name; IFC4 is unchanged.
+"""
+from __future__ import annotations
+
+import re
+from types import SimpleNamespace
+
+import pytest
+
+from bimforge.author.spatial import (FACILITY_KINDS, Facility,
+                                     facility_default)
+
+
+def test_building_is_a_kind():
+    assert "building" in FACILITY_KINDS
+    fac = Facility.from_spec("building")
+    assert fac.is_building
+    assert fac.facility_class is None and fac.part_class is None
+    assert not Facility.from_spec("site").is_building
+    assert not Facility.from_spec("bridge").is_building
+
+
+@pytest.mark.parametrize("key", ["name", "predefined_type"])
+def test_building_takes_no_name_or_type(key):
+    with pytest.raises(ValueError, match=key):
+        Facility.from_spec({"kind": "building", key: "X"})
+
+
+def test_the_decorator_records_the_default():
+    rules = [{"match": ".", "part": {"name": "Roadside",
+                                     "predefined_type": "ROADSIDE",
+                                     "usage_type": "LATERAL"}}]
+
+    @facility_default("road", parts=rules)
+    def build(params, ctx):
+        return None
+
+    d = build.facility_default
+    assert (d.kind, d.predefined_type) == ("road", None)
+    (rule,) = d.rules(model=None)
+    assert (rule.pattern, rule.part.name, rule.part.usage_type) == (
+        ".", "Roadside", "LATERAL")
+    assert build(None, None) is None              # still the builder
+
+
+def test_the_parts_may_follow_the_model():
+    model = SimpleNamespace(elements=[SimpleNamespace(name="A1 stem")])
+
+    @facility_default("bridge", predefined_type="GIRDER",
+                      parts=lambda m: [{"match": "^A1 ",
+                                        "part": m.elements[0].name[:2]}])
+    def build(params, ctx):
+        return None
+
+    d = build.facility_default
+    assert (d.kind, d.predefined_type) == ("bridge", "GIRDER")
+    (rule,) = d.rules(model)
+    assert rule.part.name == "A1"
+
+
+def test_a_default_with_no_parts_has_no_rules():
+    @facility_default("facility")
+    def build(params, ctx):
+        return None
+
+    assert build.facility_default.rules(model=None) == []
+
+
+@pytest.mark.parametrize("kind", ["building", "tunnel"])
+def test_the_decorator_refuses_a_kind(kind):
+    with pytest.raises(ValueError, match=kind):
+        facility_default(kind)
+
+
+def test_a_bad_rule_list_is_refused_when_declared():
+    with pytest.raises(ValueError, match="needs 'match' and 'part'"):
+        facility_default("road", parts=[{"match": "."}])
