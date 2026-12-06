@@ -1,10 +1,13 @@
 """IFC4X3 facility spatial tree: `project.facility`, `Element.spatial_part`, and
 the `spatial_parts:` rule list (issue #318).
 
-Opt-in and IFC4X3-only. Under IFC4 (opt-in, see ProjectContext.schema) and
-under IFC4X3 with no facility, emit_ifc writes the historical
-Project > Site > Building > Storey tree byte-for-byte. With a facility under
-IFC4X3 a structure is written the way 4X3-aware viewers navigate it instead:
+IFC4X3-only. Under IFC4 (opt-in, see ProjectContext.schema) emit_ifc writes
+the historical Project > Site > Building > Storey tree byte-for-byte, as it
+does under IFC4X3 for `facility: building`. Under IFC4X3 a spec with no
+facility is written as its family's (`facility_default`, C.13), and a
+family that declares none, or a model built in Python with none, keeps the
+building tree. With a facility under IFC4X3 a structure is written the way
+4X3-aware viewers navigate it instead:
 
     IfcSite
      +- IfcBridge (or IfcRoad / IfcRailway / IfcMarineFacility / IfcFacility)
