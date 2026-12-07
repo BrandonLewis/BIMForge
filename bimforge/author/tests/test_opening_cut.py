@@ -6,13 +6,20 @@ from bimforge.author.opening_cut import (Opening, class_b_lap_ft, cut_run,
                                          ellipse_perimeter)
 
 
+def _same_pieces(got, want):
+    """pytest.approx takes no nested structures: each piece in turn."""
+    assert len(got) == len(want)
+    for g, w in zip(got, want):
+        assert g == pytest.approx(w)
+
+
 def test_a_vertical_stops_at_a_circle_less_cover():
     o = Opening(cu=5.0, cz=3.0, a=2.5, b=2.5)
     # through the center: 3 - 2.5 - 1/6 and 3 + 2.5 + 1/6
     lo, hi = o.z_span(5.0, grow=1 / 6)
     assert (lo, hi) == pytest.approx((3.0 - 2.5 - 1 / 6, 3.0 + 2.5 + 1 / 6))
-    assert cut_run(0.0, 7.5, [o.z_span(5.0, 1 / 6)]) == pytest.approx(
-        [(0.0, lo), (hi, 7.5)])
+    _same_pieces(cut_run(0.0, 7.5, [o.z_span(5.0, 1 / 6)]),
+                 [(0.0, lo), (hi, 7.5)])
     # 2 ft off center: the chord of the grown circle
     r = 2.5 + 1 / 6
     lo, hi = o.z_span(7.0, 1 / 6)
@@ -47,8 +54,8 @@ def test_a_notch_leaves_only_the_lower_piece():
 def test_two_openings_cut_one_run():
     a = Opening(3.0, 2.0, 1.0, 1.0)
     b = Opening(9.0, 2.0, 1.0, 1.0)
-    assert cut_run(0.0, 12.0, [a.u_span(2.0), b.u_span(2.0)]) == \
-        pytest.approx([(0.0, 2.0), (4.0, 8.0), (10.0, 12.0)])
+    _same_pieces(cut_run(0.0, 12.0, [a.u_span(2.0), b.u_span(2.0)]),
+                 [(0.0, 2.0), (4.0, 8.0), (10.0, 12.0)])
 
 
 def test_the_aci_class_b_lap():

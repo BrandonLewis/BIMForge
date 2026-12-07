@@ -163,6 +163,28 @@ def test_the_run_laps_into_a_wing_or_stops_short_of_a_bare_end():
     assert p6 == pytest.approx(6.0 - C)              # the #6s do not lap
 
 
+@pytest.mark.parametrize("wing_ends, p8, p6", [
+    # bare ends: the panel's 10 ft less cover each end, 9'-8"
+    ((False, False), 10.0 - 2 * C, 10.0 - 2 * C),
+    # wings at both ends: the #8s lap 18 in into each, 13 ft; the #6s
+    # run to the panel's ends
+    ((True, True), 10.0 + 2 * 1.5, 10.0),
+])
+def test_a_run_landing_on_the_panels_end_is_clipped_there(wing_ends, p8, p6):
+    """A 5 ft pipe centred on a 10 ft panel: half its outside diameter past
+    each side puts the run's ends exactly on the panel's ends, which clip
+    it as one past them would, and the stirrups stay inside cover."""
+    on_end = Opening(cu=5.0, cz=3.0, a=2.5, b=2.5)
+    bars = _bars(opening=on_end, wall_length=10.0, wall_h=7.5,
+                 wing_ends=wing_ends)
+    assert {round(b.length, 9) for b in _by(bars, "pipe_top_long", 8)} == {
+        round(p8, 9)}
+    assert {round(b.length, 9) for b in _by(bars, "pipe_top_long", 6)} == {
+        round(p6, 9)}
+    # 10 ft less cover each end at 12 in: 10 stirrups, 0.5 to 9.5 ft
+    assert len(_by(bars, "pipe_top_stirrup")) == 10
+
+
 def test_section_d_d_puts_rows_under_a_raised_pipe():
     # the invert 3.5 ft up: rows at 12 in from c to 3.5 - c, each face
     raised = Opening(cu=5.0, cz=5.0, a=1.5, b=1.5)

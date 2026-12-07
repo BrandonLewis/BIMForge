@@ -32,8 +32,9 @@ At each opening (the main leg's):
 - the `c`, `front_vert` and `horizontal` bars it crosses (grown by 2") are
   cut there, every piece its own bar.
 - `note4_vert`, `note4_horiz` (Note 4: "additional reinforcement equivalent
-  to half the interrupted main reinforcement", each side, bundled): half
-  the cut bars of each set (rounded up) each side, each a full replacement
+  to half the interrupted main reinforcement", each side, bundled): at each
+  opening, half the bars of each set it cuts (rounded up) each side of it,
+  each a full replacement
   (the user) for the bar it stands in for: a `c` or a front #4 the full
   height, a horizontal the leg's full length.
 - `diagonal` ("4-#4 bars Ea face"): the sides of a diamond standing 1'-0"
@@ -127,15 +128,16 @@ def leg_bars(length: float, sec, openings=(), *, main: bool = True) -> list:
     def u_spans(z):
         return [o.u_span(z, c) for o in openings]
 
-    # verticals: the earth face's "c", the front's #4, cut at the openings
-    cut = {"c": 0, "front_vert": 0}
+    # verticals: the earth face's "c", the front's #4, cut at the openings;
+    # each opening's count of the bars it cuts, for its Note 4 bars
+    cut = {"c": [0] * len(openings), "front_vert": [0] * len(openings)}
     for mark, size, sp in (("c", c_size, c_sp), ("front_vert", BAR4, SP12)):
         rb = _builder(size, sp)
         for u in bar_stations(c, length - c, sp):
             spans = z_spans(u)
-            if any(s is not None and s[0] < Hs - c and s[1] > -foot_drop
-                   for s in spans):
-                cut[mark] += 1
+            for i, s in enumerate(spans):
+                if s is not None and s[0] < Hs - c and s[1] > -foot_drop:
+                    cut[mark][i] += 1
             for lo, hi in cut_run(-foot_drop, Hs - c, spans):
                 foot = toe_leg if (mark == "c" and lo <= -foot_drop) else 0.0
                 _bar(rb, mark, hi - lo + foot, "L" if foot else "straight")
@@ -143,12 +145,12 @@ def leg_bars(length: float, sec, openings=(), *, main: bool = True) -> list:
     # horizontals, each face, cut at the openings
     rh = _builder(BAR4)
     rows = bar_stations(c, Hs - c, SP12)
-    cut_rows = 0
+    cut_rows = [0] * len(openings)
     for z in rows:
         spans = u_spans(z)
-        if any(s is not None and s[0] < length - c and s[1] > c
-               for s in spans):
-            cut_rows += 1
+        for i, s in enumerate(spans):
+            if s is not None and s[0] < length - c and s[1] > c:
+                cut_rows[i] += 1
         for _ in range(2):
             for lo, hi in cut_run(c, length - c, spans):
                 _bar(rh, "horizontal", hi - lo)
@@ -182,17 +184,22 @@ def leg_bars(length: float, sec, openings=(), *, main: bool = True) -> list:
     out += rl.bars
     if not openings:
         return out
-    # Note 4: half the cut bars of each set each side, full replacements
+    # Note 4: at each opening, half the bars of each set it cuts each side
+    # of it, full replacements
     full_c = (Hs - c) + foot_drop + toe_leg
     full_front = (Hs - c) + foot_drop
+
+    def each_side(counts):
+        return sum(2 * math.ceil(n / 2) for n in counts)
+
     rn = _builder(c_size, c_sp)
-    for _ in range(2 * math.ceil(cut["c"] / 2)):
+    for _ in range(each_side(cut["c"])):
         _bar(rn, "note4_vert", full_c, "L")
     out += rn.bars
     rn4 = _builder(BAR4)
-    for _ in range(2 * math.ceil(cut["front_vert"] / 2)):
+    for _ in range(each_side(cut["front_vert"])):
         _bar(rn4, "note4_vert", full_front)
-    for _ in range(2 * 2 * math.ceil(cut_rows / 2)):      # each face
+    for _ in range(2 * each_side(cut_rows)):               # each face
         _bar(rn4, "note4_horiz", along)
     out += rn4.bars
     # each opening's diagonals and hoops

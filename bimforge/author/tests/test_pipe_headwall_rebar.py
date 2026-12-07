@@ -79,6 +79,21 @@ def test_note_4_replaces_half_the_cut_bars_each_side_full_length():
     assert {round(b.length, 9) for b in n4h} == {round(10.0 - 2 * C, 9)}
 
 
+def test_note_4_counts_each_openings_cut_bars():
+    """Two 2 ft pipes at one elevation, 6 ft apart on a 14 ft wall: each
+    cuts two of each vertical set and the same two rows, so each takes its
+    own Note 4 bars, twice one opening's, not the one opening's count."""
+    sec = _sec()
+    one = Opening(cu=5.0, cz=1.5, a=1.0, b=1.0)
+    two = [Opening(cu=4.0, cz=1.5, a=1.0, b=1.0),
+           Opening(cu=10.0, cz=1.5, a=1.0, b=1.0)]
+    single = Counter(b.mark for b in leg_bars(10.0, sec, [one]))
+    double = Counter(b.mark for b in leg_bars(14.0, sec, two))
+    assert single["note4_vert"] == 4 and single["note4_horiz"] == 4
+    assert double["note4_vert"] == 2 * single["note4_vert"]
+    assert double["note4_horiz"] == 2 * single["note4_horiz"]
+
+
 def test_the_diagonals_and_hoops_round_a_circle():
     o = Opening(cu=5.0, cz=1.5, a=1.0, b=1.0)
     bars = leg_bars(10.0, _sec(), [o])

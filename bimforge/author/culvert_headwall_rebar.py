@@ -220,17 +220,18 @@ def _over_and_under(opening, wall_length, wall_h, wall_t, c, cover_in,
     half = opening.b                        # half the outside diameter
     lo = opening.cu - opening.a - half
     hi = opening.cu + opening.a + half
-    run_lo, run_hi = max(lo, 0.0), min(hi, wall_length)
+    # an end that reaches the panel's end, or comes within cover of it,
+    # is clipped there: it laps into a wing, else stops cover short of the
+    # panel's end (a run landing exactly on the end is clipped too)
+    clip_lo, clip_hi = lo <= c, hi >= wall_length - c
 
     def run(lap_ft):
-        """The run's length: an end clipped at the panel laps into a wing
-        there, else stops cover short of the panel's end."""
-        length = run_hi - run_lo
-        for clipped, wing in ((lo < 0.0, wing_ends[0]),
-                              (hi > wall_length, wing_ends[1])):
-            if clipped:
-                length += lap_ft if wing else -c
-        return length
+        """The run's length, each clipped end lapping `lap_ft` into its
+        wing or held to cover at a bare end."""
+        a = (-lap_ft if wing_ends[0] else c) if clip_lo else lo
+        b = (wall_length + lap_ft if wing_ends[1] else wall_length - c) \
+            if clip_hi else hi
+        return b - a
 
     out: list = []
     for (size, count), lap in zip(PIPE_TOP_LONG, (PIPE_TOP_LAP_FT, 0.0)):
@@ -241,7 +242,9 @@ def _over_and_under(opening, wall_length, wall_h, wall_t, c, cover_in,
     size, sp_in = PIPE_TOP_STIRRUP
     band = wall_h - (opening.cz + opening.b)
     rs = RebarBuilder(size=size, cover_in=cover_in, spacing_in=sp_in)
-    for _ in bar_stations(run_lo, run_hi, sp_in / 12.0):
+    # the stirrups stay in the panel, inside cover at either end
+    for _ in bar_stations(max(lo, c), min(hi, wall_length - c),
+                          sp_in / 12.0):
         _straight_bar(rs, "pipe_top_stirrup", "over pipe",
                       2.0 * (band - 2.0 * c) + (wall_t - 2.0 * c), "U")
     out += rs.bars
