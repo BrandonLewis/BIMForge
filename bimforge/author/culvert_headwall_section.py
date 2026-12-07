@@ -97,7 +97,9 @@ def headwall_stem(name: str, wall, length: float, pipe: dict,
 
     `notched`: the panel's top crosses the pipe above its center (D90's
     Type C wall), so the ellipse is cut down from the top edge, not voided;
-    the pipe must still clear the ends and sit on or above the footing."""
+    the pipe must still clear the ends and sit above the footing (a pipe
+    whose outside touches the footing would close the notch on the panel's
+    bottom edge, an outline touching itself)."""
     H, T = (wall.H if height is None else float(height)), wall.T
     dia = float(pipe["dia_ft"])
     r = dia / 2.0
@@ -114,7 +116,7 @@ def headwall_stem(name: str, wall, length: float, pipe: dict,
     lo = max(0.0, end_slopes[0] * T)
     hi = length + min(0.0, end_slopes[1] * T)
     if notched:
-        if not (lo + a <= cu <= hi - a and r <= cz < H < cz + r):
+        if not (lo + a <= cu <= hi - a and r < cz < H < cz + r):
             raise ValueError(
                 f"pipe (dia {dia}, center u={cu}, z={cz}, skew {skew_deg}) "
                 f"does not sit in a notch of the {length} x {H} ft headwall "

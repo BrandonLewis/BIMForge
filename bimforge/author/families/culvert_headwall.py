@@ -55,8 +55,9 @@ elevation's Dia max and cover do not apply. `design_h_ft` is still given
 F-F's cutoff wall, "if required and as directed by the Engineer", is
 built when `cutoff_wall: true`: 1'-0" wide, its creek face on the
 footing's toe edge, down to 4'-0" below the top of footing, with its
-#4 U @ 12 and six additional #4s, lengths derived from the drawn shape and
-cover (culvert_headwall_rebar.cutoff_bars). The panel's description
+#4 U @ 12 and six additional #4s, each bar placed as F-F draws it and held
+to cover (culvert_headwall_rebar.cutoff_bars), the U's legs up through the
+footing to just under its top. The panel's description
 carries the derived design H.
 F-F's 6" is the spacing of the hook bolts' line from the #6 bars' (RC pipe
 only, Tot 2: the schedule's pipe_dist), and the outline over Design H the
@@ -196,11 +197,12 @@ def _check_type_c(name, s, case) -> None:
             f"{name}: a Type C wall's pipe has its inside invert 6\" over the "
             f"top of footing (design H 0.6 Dia + 6\" to a top 0.6 Dia over "
             f"the invert), so center_z_ft is {dia / 2.0 + 0.5:g}, not {cz:g}")
-    if _wall_t(name, pipe) > TYPE_C_H_PLUS_FT + 1e-9:
+    if _wall_t(name, pipe) >= TYPE_C_H_PLUS_FT - 1e-9:
         raise ValueError(
             f"{name}: a {_wall_t(name, pipe):g} ft pipe wall stands the "
-            f"pipe's outside below the top of footing (the inside invert is "
-            f"6\" over it)")
+            f"pipe's outside on or below the top of footing (the inside "
+            f"invert is 6\" over it): the notch would close on the panel's "
+            f"bottom edge, so the wall must be under 6\"")
     H = float(s["design_h_ft"])
     want = TYPE_C_H_PER_DIA * dia + TYPE_C_H_PLUS_FT
     if abs(H - want) > 1e-9:
@@ -263,6 +265,22 @@ def _emit_bars(model, sname, bars):
                         "weight_lb": sum(b.weight for b in bs)},
             layer="S-REBAR", description=f"#{size} {mark}",
             predefined_type=bar_role(mark), bar_size=size))
+
+
+def _emit_placed_bars(model, sname, bars):
+    """One IfcReinforcingBar a bar, its body the bar swept along its
+    placed centreline: `<sname> headwall reinforcing <mark> #<size> <n>`,
+    numbered along the mark."""
+    seen = defaultdict(int)
+    for b in bars:
+        seen[(b.mark, b.size)] += 1
+        model.add(Element(
+            f"{sname} headwall reinforcing {b.mark} #{b.size} "
+            f"{seen[(b.mark, b.size)]}", "IfcReinforcingBar", geometry=b,
+            quantities={"count": 1, "length_ft": b.length,
+                        "weight_lb": b.weight},
+            layer="S-REBAR", description=f"#{b.size} {b.mark}",
+            predefined_type=bar_role(b.mark), bar_size=b.size))
 
 
 def _lol_length(lol: list) -> float:
@@ -661,9 +679,9 @@ def build(params: dict, ctx) -> StructureModel:
         # sched is guaranteed present (checked up front): a D90 headwall always
         # carries wall/footing reinforcing, so emit unconditionally.
         if s.get("cutoff_wall"):
-            barrier_reinf += cutoff_bars(
-                L, CUTOFF_W_FT, CUTOFF_DEPTH_FT,
-                cover_in=float(s.get("cover_in", 2.0)))
+            _emit_placed_bars(model, name, cutoff_bars(
+                L, wall.C - CUTOFF_W_FT, wall.C, wall.F, CUTOFF_DEPTH_FT,
+                cover_in=float(s.get("cover_in", 2.0))))
         r_out = float(opening["dia_ft"]) / 2.0
         _emit_bars(model, name, headwall_bars(
             wall_length=L, wall_h=top_h, footing_w=wall.W,

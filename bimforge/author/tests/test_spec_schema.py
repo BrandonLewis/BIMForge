@@ -1072,8 +1072,10 @@ def test_a_type_c_wall_passes_the_schema(tmp_path):
      "params.structures[0].wingwalls"),
     ({"barrier": True}, None, "params.structures[0].barrier"),
     ({"parapet_ft": 1.0}, None, "params.structures[0]"),
-    # the inside invert 6" over the top of footing, the outside not below it
+    # the inside invert 6" over the top of footing, the outside above it
     ({}, {"wall_t_ft": 0.75}, "params.structures[0].pipe.wall_t_ft"),
+    # at 6" the outside touches the footing and the notch the panel's bottom
+    ({}, {"wall_t_ft": 0.5}, "params.structures[0].pipe.wall_t_ft"),
     # exactly C, or absent
     ({"wall_type": "c"}, None, "params.structures[0].wall_type"),
     # "Dia=60" OR GREATER"
