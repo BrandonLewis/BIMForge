@@ -64,8 +64,11 @@ def test_a_numeric_delta_is_decimal_degrees():
     n, e = _end(1e-05)
     assert n == pytest.approx(100.0 + 1000.0 * math.sin(math.radians(1e-05)))
     assert e == pytest.approx(1000.0 * (1 - math.cos(math.radians(1e-05))), abs=1e-12)
-    # a negative numeric delta also builds
-    assert _end(-1.5) is not None
+
+
+def test_a_negative_numeric_delta_is_rejected():
+    with pytest.raises(ValueError, match=r"delta -1\.5 is negative.*turn"):
+        _end(-1.5)
 
 
 def test_a_string_delta_still_goes_through_dms():

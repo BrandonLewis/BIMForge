@@ -4,7 +4,7 @@ from bimforge.author.alignment import Profile
 
 P = [{"sta": 0.0, "elev": 100.0, "curve_length": None},
      {"sta": 100.0, "elev": 102.0, "curve_length": None},     # angle point: +2% then -1%
-     {"sta": 300.0, "elev": 100.0, "curve_length": 200.0},    # sag-free crest: -1% then +1%
+     {"sta": 300.0, "elev": 100.0, "curve_length": 200.0},    # sag: -1% then +1%
      {"sta": 500.0, "elev": 102.0, "curve_length": None}]
 
 
@@ -29,4 +29,4 @@ def test_two_pvis_are_a_single_grade():
 
 
 def test_a_zero_length_curve_does_not_divide_by_zero():
-    assert Profile.from_pvis(P).grade(100.0) in (pytest.approx(0.02), pytest.approx(-0.01))
+    assert Profile.from_pvis(P).grade(100.0) == pytest.approx(0.02)

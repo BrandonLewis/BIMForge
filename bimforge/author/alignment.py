@@ -112,6 +112,11 @@ class Alignment:
             d = seg["delta"]
             # a number is decimal degrees; a string is 'D-M-S'
             delta = float(d) if isinstance(d, (int, float)) else parse_dms(d)
+            if isinstance(d, (int, float)) and delta < 0:
+                raise ValueError(
+                    f"curve {seg.get('no') or len(self.segments) + 1} in alignment {name}: "
+                    f"delta {d} is negative; direction comes from turn (R or L), "
+                    "so give delta as a positive angle")
             sign = 1.0 if seg.get("turn", "R") == "R" else -1.0
             cn, ce = fwd(n, e, az + sign * 90.0, seg["radius"])
             radial0 = math.degrees(math.atan2(e - ce, n - cn))   # centre -> BC
@@ -341,7 +346,8 @@ class Profile:
         """Profile from PVIs ``{"sta", "elev", "curve_length"}`` (increasing
         stations, at least two). ``curve_length`` None or 0 is an angle point:
         a zero-length curve at the PVI. The end PVIs take the adjacent tangent
-        grade on both sides."""
+        grade on both sides. The first and last PVI are always angle points: a
+        ``curve_length`` there is ignored (no tangent lies beyond them)."""
         if len(pvis) < 2:
             raise ValueError("a profile needs at least two PVIs")
         g = []                                   # tangent grades, ft/ft
