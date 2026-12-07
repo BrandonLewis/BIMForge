@@ -1882,12 +1882,17 @@ class _Home:
 
 
 def _effective_facilities(models, schema):
-    """Per model, its ctx.facility if the schema can express it, else None."""
+    """Per model, its ctx.facility if the schema can express it, else None
+    (the building tree). `facility: building` is None on every schema."""
     from bimforge.author.spatial import schema_has_facilities
     out = []
     for m in models:
         fac = getattr(m.ctx, "facility", None)
-        if fac is not None and not schema_has_facilities(schema):
+        if fac is not None and fac.is_building:
+            # facility: building asks for the building tree by name (C.13),
+            # which is what IFC4 writes anyway: no note
+            fac = None
+        elif fac is not None and not schema_has_facilities(schema):
             print(f"note: {m.name!r}: project.facility ({fac.kind}) is ignored "
                   f"under schema {schema}; the facility tree is IFC4X3-only. "
                   "Set project.schema: IFC4X3_ADD2 to write it (most viewers "

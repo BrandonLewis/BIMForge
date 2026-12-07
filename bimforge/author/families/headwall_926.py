@@ -31,6 +31,7 @@ from bimforge.author import family_dictionary as fd
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import (
     IN3_PER_CF, STEEL_LB_PER_IN3, Prism, Tube, equal_area_polygon_radius)
+from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 from bimforge.author.sweep import to_model_elev
 
 REQUIRED = ("pipe_dia_ft", "wall_t_ft", "hw_int_w_ft", "hw_height_ft",
@@ -38,6 +39,7 @@ REQUIRED = ("pipe_dia_ft", "wall_t_ft", "hw_int_w_ft", "hw_height_ft",
             "el_top_hw", "el_invert")
 
 
+@facility_default("road", parts=ROADSIDE_PARTS)
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

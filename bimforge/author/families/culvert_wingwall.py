@@ -9,10 +9,12 @@ IfcReinforcingBar per mark; the straight kinds keep a supplied explicit
 """
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism, bar_role
+from bimforge.author.spatial import facility_default
 from bimforge.author.wingwall_rebar import wingwall_bars
 from bimforge.author.wingwall_section import (
     WarpedStem, stiffening_beam_prism, taper_footing_prism, taper_stem_prism)
@@ -136,6 +138,22 @@ def _warped(model: StructureModel, hw: dict) -> float:
     return L
 
 
+def _default_parts(model) -> list[dict]:
+    """One part per wingwall the family built (C.13), `Wingwall <name>`
+    (ABUTMENT), its members named `<name> wingwall ...`. Every wall has one
+    `<name> wingwall footing`, which gives the names, spaces and all;
+    longest first, so `West` never takes `West wall`'s members. As the
+    example's own spatial_parts read."""
+    suffix = " wingwall footing"
+    names = {el.name[:-len(suffix)] for el in model.elements
+             if el.name.endswith(suffix)}
+    return [{"match": f"^{re.escape(name)} wingwall\\b",
+             "part": {"name": f"Wingwall {name}",
+                      "predefined_type": "ABUTMENT"}}
+            for name in sorted(names, key=lambda n: (-len(n), n))]
+
+
+@facility_default("bridge", predefined_type="CULVERT", parts=_default_parts)
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

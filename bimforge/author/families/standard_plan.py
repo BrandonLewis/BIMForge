@@ -30,6 +30,7 @@ from bimforge.author.alignment import (Alignment, WallSection, _resolve_pob,
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.modified import FIELD_DIMENSIONS
 from bimforge.author.primitives import Prism
+from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 from bimforge.author.sweep import to_model, to_model_elev
 
 REQUIRED = ("alignment", "tables", "walls")
@@ -172,6 +173,7 @@ def _loading_case(w):
     return WallSection.loading_case(w["loading_case"])
 
 
+@facility_default("road", parts=ROADSIDE_PARTS)
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

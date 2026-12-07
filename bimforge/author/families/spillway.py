@@ -45,6 +45,7 @@ from bimforge.author.alignment import poly_area
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import (
     BatteredWall, Prism, SectionPrism, place_exact)
+from bimforge.author.spatial import facility_default
 
 REQUIRED_COMMON = ("wall_top_thickness_ft", "wall_batter_run_over_rise",
                    "cutoff_wall_thickness_ft")
@@ -377,6 +378,7 @@ def _build_auxiliary(m: StructureModel, A: dict, common: dict, ctx) -> None:
 
 
 # -------------------------------------------------------------------- build
+@facility_default("facility")
 def build(params: dict, ctx) -> StructureModel:
     common = params.get("common") or {}
     missing = [k for k in REQUIRED_COMMON if common.get(k) is None]

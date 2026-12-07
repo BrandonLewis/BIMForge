@@ -114,7 +114,9 @@ class ProjectContext:
         geodetic_datum, vertical_datum, long_name, site_name, site_desc,
         unit ('us-survey-ft' default | 'ft'; 'm' is refused, see below),
         facility ({kind: bridge|road|railway|marine|facility|site, name?,
-        predefined_type?} — IFC4X3 only, see bimforge.author.spatial),
+        predefined_type?} — IFC4X3 only; or `building` for the IfcBuilding
+        tree on any schema; with none, the family's own default on IFC4X3,
+        see bimforge.author.spatial),
         allow_zero_origin (false default; see below).
         """
         if not spec.get("name"):

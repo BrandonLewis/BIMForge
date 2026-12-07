@@ -5451,16 +5451,24 @@
               "type": "null"
             },
             {
-              "description": "a facility kind, any case (bridge, road, railway, marine, facility, site)",
-              "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee])(?![\\s\\S])",
+              "description": "a facility kind, any case (bridge, road, railway, marine, facility, site, building)",
+              "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee]|[Bb][Uu][Ii][Ll][Dd][Ii][Nn][Gg])(?![\\s\\S])",
               "type": "string"
             },
             {
               "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "kind": {
+                    "pattern": "^[Bb][Uu][Ii][Ll][Dd][Ii][Nn][Gg](?![\\s\\S])",
+                    "type": "string"
+                  }
+                }
+              },
               "properties": {
                 "kind": {
-                  "description": "a facility kind, any case (bridge, road, railway, marine, facility, site)",
-                  "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee])(?![\\s\\S])",
+                  "description": "a facility kind, any case (bridge, road, railway, marine, facility, site, building)",
+                  "pattern": "^([Bb][Rr][Ii][Dd][Gg][Ee]|[Rr][Oo][Aa][Dd]|[Rr][Aa][Ii][Ll][Ww][Aa][Yy]|[Mm][Aa][Rr][Ii][Nn][Ee]|[Ff][Aa][Cc][Ii][Ll][Ii][Tt][Yy]|[Ss][Ii][Tt][Ee]|[Bb][Uu][Ii][Ll][Dd][Ii][Nn][Gg])(?![\\s\\S])",
                   "type": "string"
                 },
                 "name": {
@@ -5479,6 +5487,30 @@
               "required": [
                 "kind"
               ],
+              "then": {
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "const": ""
+                      }
+                    ]
+                  },
+                  "predefined_type": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "const": ""
+                      }
+                    ]
+                  }
+                }
+              },
               "type": "object"
             }
           ],

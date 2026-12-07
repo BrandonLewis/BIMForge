@@ -27,6 +27,7 @@ The spec file:
     project: {name: "...", epsg: 2226, base: [.., ..], guid_ns: "<uuid>",
               schema: IFC4X3_ADD2,                       # optional (#318:
               facility: {kind: bridge, predefined_type: GIRDER}}  # 4X3 only)
+                                 # none: the family's own (C.13); building: IfcBuilding tree
     spatial_parts:          # optional: element-name regex -> facility part
       - {match: "(?i)abut", part: ABUTMENT}
     gate: {solid_bodies: warn,   # optional: warn (default) | error | off
@@ -64,6 +65,7 @@ pre (refuse-to-write; --check-only stops here) -> emitters -> gate post
 from __future__ import annotations
 
 import copy
+import dataclasses
 import importlib
 import sys
 from pathlib import Path
@@ -181,6 +183,45 @@ TABLE_PACKS = {"caltrans": "bimforge.caltrans"}
 # `tables_pack` is compared with these (M.9), so a project's `tables_file`
 # that copies them reports nothing and one that changes a value says so.
 DEFAULT_TABLES_PACKS = {"standard-plan": "caltrans/b3-retaining-wall"}
+
+
+def facility_default(builder):
+    """The facility a family declares it is built as
+    (`spatial.facility_default`), or None: a family that declares none keeps
+    the building tree."""
+    return getattr(builder, "facility_default", None)
+
+
+def facility_default_ctx(ctx, builder):
+    """C.13, before the family builds: a spec that names no facility, built
+    on IFC4X3, is written as its family's facility. Returns (the context,
+    with that facility, and the family's default), or (ctx, None) for a
+    declared facility (`building` included), IFC4, or a family that
+    declares none. Set before the build, so the geometry the family sweeps
+    and the alignments it declares hold one context."""
+    from bimforge.author.spatial import Facility, schema_has_facilities
+    default = facility_default(builder)
+    if (default is None or ctx.facility is not None
+            or not schema_has_facilities(ctx.schema)):
+        return ctx, None
+    fac = Facility(default.kind, predefined_type=default.predefined_type)
+    return dataclasses.replace(ctx, facility=fac), default
+
+
+def apply_facility_default(model, default, family: str, log=None) -> None:
+    """C.13, after the paycodes: the default's parts go to the elements that
+    no family, spec or paycodes rule placed, and one note says what the
+    build writes. `default` is what `facility_default_ctx` returned."""
+    from bimforge.author.spatial import apply_spatial_parts
+    # wholes only: a member is contained through its whole, so a default
+    # part that only members carried (the spec placed their whole) would be
+    # written empty, and the gate refuses an empty part
+    apply_spatial_parts(model, default.rules(model), wholes_only=True)
+    fac = model.ctx.facility
+    what = " ".join(filter(None, (fac.facility_class, fac.predefined_type)))
+    (log or (lambda m: print(m, file=sys.stderr)))(
+        f"note: no project.facility; family {family} writes {what} (set "
+        f"project.facility: building for the IfcBuilding tree)")
 
 
 def _pack_label(ref) -> str:
@@ -546,6 +587,9 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         params["terrain"] = terrain
     if unread != "off":
         params = TrackedParams(params)
+    # C.13: the family's facility when the spec names none, before the
+    # build (its parts come after the spec's and the paycodes' rules)
+    ctx, default = facility_default_ctx(ctx, builder)
     model = builder(params, ctx)
     # the project's changes to the packaged tables, then the route of every
     # element its family checks (M.8, M.9), before anything reads them
@@ -588,6 +632,9 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         add_spec_terrain(model, ctx, terrain,
                          log=lambda m: print(m, file=sys.stderr))
     pc_mod.apply(model, pc)
+    if default is not None:                         # C.13, parts last
+        apply_facility_default(model, default, spec["family"],
+                               log=lambda m: print(m, file=sys.stderr))
     gate.configure_solid_bodies(model, spec)
     if "ifc_instancing" in spec["outputs"]:         # overrides the family
         model.instancing = bool(spec["outputs"]["ifc_instancing"])

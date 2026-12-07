@@ -158,3 +158,64 @@ def test_each_wingwall_is_its_own_part(built):
         assert home == f"Wingwall {name.split()[0]}", name
     assert set(homes.values()) == {
         "Wingwall WW1", "Wingwall WWE", "Wingwall WWW"}
+
+
+@pytest.fixture(scope="module")
+def built_default(tmp_path_factory) -> dict:
+    """The examples again, their project.facility and spatial_parts removed:
+    what each family writes for a spec that names no facility (C.13)."""
+    from bimforge.author.tests._facility import build_example, without_facility
+    tmp = tmp_path_factory.mktemp("defaults")
+    out = {}
+    for name in BUILT:
+        def edit(text):
+            text = without_facility(text)
+            spec = yaml.safe_load(text)
+            assert "facility" not in spec["project"], name
+            assert "spatial_parts" not in spec, name
+            return text
+        ifc, err = build_example(tmp / name, name, edit)
+        assert "note: no project.facility" in err, name
+        out[name] = ifcopenshell.open(str(ifc))
+    return out
+
+
+def _path(ent) -> tuple:
+    """An entity's place in the spatial tree under the IfcSite, outermost
+    first: each facility by class and type (not name, which the example
+    sets and a default takes from the model), each part by class, name,
+    type and usage."""
+    out = []
+    while ent is not None and not ent.is_a("IfcSite"):
+        if ent.is_a("IfcFacilityPart"):
+            out.append((ent.is_a(), ent.Name, ent.PredefinedType,
+                        ent.UsageType))
+        else:
+            out.append((ent.is_a(), getattr(ent, "PredefinedType", None)))
+        ent = ent.Decomposes[0].RelatingObject if ent.Decomposes else None
+    return tuple(reversed(out))
+
+
+def _tree(f) -> dict:
+    """{element GlobalId: its container's path} and the set of part paths."""
+    import ifcopenshell.util.element as E
+    tree = {el.GlobalId: _path(E.get_container(el))
+            for el in f.by_type("IfcElement")
+            if E.get_container(el) is not None}
+    tree["parts"] = {_path(p) for p in f.by_type("IfcFacilityPart")}
+    return tree
+
+
+@pytest.mark.parametrize("example", BUILT)
+def test_the_family_default_is_the_examples_tree(built, built_default,
+                                                 example):
+    assert _tree(built_default[example]) == _tree(built[example])
+
+
+def test_the_default_bridge_is_positioned_on_its_alignment(built,
+                                                           built_default):
+    for f in (built["bridge-standard"], built_default["bridge-standard"]):
+        (bridge,) = f.by_type("IfcBridge")
+        on = {p.id() for rel in f.by_type("IfcRelPositions")
+              for p in rel.RelatedProducts}
+        assert bridge.id() in on

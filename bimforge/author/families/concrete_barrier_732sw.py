@@ -25,6 +25,7 @@ from bimforge.author.barrier_custom import custom_rings
 from bimforge.author.barrier_section import BarrierSection, type_732sw_profile
 from bimforge.author.barrier_template import BarrierTemplate, bar_elements, build_barrier
 from bimforge.author.model import Element
+from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 
 #: Type 732SW governing section dims (feet); run-overridable.
 SECTION_DEFAULTS = {
@@ -183,5 +184,6 @@ def template() -> BarrierTemplate:
     return _TEMPLATE
 
 
+@facility_default("road", parts=ROADSIDE_PARTS)
 def build(params: dict, ctx):
     return build_barrier(_TEMPLATE, params, ctx)
