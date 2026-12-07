@@ -85,9 +85,12 @@ def _ft5(x: float) -> str:
 class Alignment:
     """Tangent/curve traverse with exact station-offset resolution."""
 
-    def __init__(self, pob: dict, run: list[dict], name: str = "P") -> None:
+    def __init__(self, pob: dict, run: list[dict], name: str = "P",
+                 equations: list[dict] | None = None) -> None:
         self.name = name
         self.pob = pob
+        # station equations: [{"sta_internal", "sta_back", "sta_ahead"}], increasing
+        self.equations: list[dict] = list(equations or [])
         self.segments: list[dict] = []
         n, e = pob["northing"], pob["easting"]
         station = pob["station"]
@@ -95,7 +98,7 @@ class Alignment:
 
         for seg in run:
             if seg["kind"] == "tangent":
-                az = parse_bearing(seg["bearing"])
+                az = seg["azimuth"] if "azimuth" in seg else parse_bearing(seg["bearing"])
                 end_n, end_e = fwd(n, e, az, seg["length"])
                 self.segments.append({
                     "kind": "tangent", "s0": station, "s1": station + seg["length"],
@@ -106,7 +109,9 @@ class Alignment:
 
             if az is None:
                 raise ValueError("curve before any tangent - no incoming azimuth")
-            delta = parse_dms(seg["delta"])
+            d = seg["delta"]
+            # a number is decimal degrees; a string is 'D-M-S'
+            delta = float(d) if isinstance(d, (int, float)) else parse_dms(d)
             sign = 1.0 if seg.get("turn", "R") == "R" else -1.0
             cn, ce = fwd(n, e, az + sign * 90.0, seg["radius"])
             radial0 = math.degrees(math.atan2(e - ce, n - cn))   # centre -> BC
@@ -123,6 +128,46 @@ class Alignment:
         self.s_start = pob["station"]
         self.s_end = station
         self.end_point = (n, e)
+
+    # -- station equations ----------------------------------------------------
+    def _regions(self) -> list[tuple[float, float, float]]:
+        """(internal start, internal end, printed start) per region; region 0
+        is before the first equation, region k >= 1 is after equation k-1."""
+        eqs = self.equations
+        out = []
+        starts = [self.s_start] + [e["sta_internal"] for e in eqs]
+        ends = [e["sta_internal"] for e in eqs] + [self.s_end]
+        for k, (a, b) in enumerate(zip(starts, ends)):
+            printed0 = a if k == 0 else eqs[k - 1]["sta_ahead"]
+            out.append((a, b, printed0))
+        return out
+
+    def to_internal(self, printed: float, region: int | None = None) -> float:
+        """Internal station for a printed one. Equations can skip stations
+        (not on the alignment) or repeat them (pass ``region`` to choose)."""
+        hits = []
+        for k, (a, b, p0) in enumerate(self._regions()):
+            if region is not None and k != region:
+                continue
+            if p0 - 1e-9 <= printed <= p0 + (b - a) + 1e-9:
+                hits.append(a + (printed - p0))
+        if not hits:
+            raise ValueError(f"station {sta(printed)} is not on alignment {self.name}")
+        if len(hits) > 1:
+            raise ValueError(f"station {sta(printed)} is ambiguous on alignment "
+                             f"{self.name}: pass region")
+        return hits[0]
+
+    def to_printed(self, internal: float) -> tuple[float, int]:
+        """(printed station, region index) for an internal station."""
+        k = 0
+        for i, e in enumerate(self.equations):
+            if internal >= e["sta_internal"]:
+                k = i + 1
+        if k == 0:
+            return internal, 0
+        eq = self.equations[k - 1]
+        return eq["sta_ahead"] + (internal - eq["sta_internal"]), k
 
     def curve_length_notes(self, tol_ft: float = CURVE_END_TOL_FT) -> list[str]:
         """A line for each curve whose length is not its radius times its
@@ -297,7 +342,7 @@ class Profile:
                 x = station - c["bvc_station"]
                 g1 = c["g_in_pct"] / 100.0
                 g2 = c["g_out_pct"] / 100.0
-                r = (g2 - g1) / c["length_ft"]
+                r = (g2 - g1) / c["length_ft"] if c["length_ft"] else 0.0
                 return c["bvc_elev"] + g1 * x + 0.5 * r * x * x
 
         first, last = self.curves[0], self.curves[-1]
@@ -320,6 +365,8 @@ class Profile:
                 x = station - c["bvc_station"]
                 g1 = c["g_in_pct"] / 100.0
                 g2 = c["g_out_pct"] / 100.0
+                if not c["length_ft"]:
+                    return g1
                 return g1 + (g2 - g1) * x / c["length_ft"]
         first, last = self.curves[0], self.curves[-1]
         if station < first["bvc_station"]:
