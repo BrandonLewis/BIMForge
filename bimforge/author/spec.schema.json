@@ -2075,7 +2075,7 @@
                     "pipe": {
                       "properties": {
                         "wall_t_ft": {
-                          "maximum": 0.5
+                          "exclusiveMaximum": 0.5
                         }
                       }
                     },

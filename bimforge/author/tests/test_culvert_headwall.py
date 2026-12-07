@@ -419,10 +419,13 @@ def test_a_type_c_wall_has_no_wings_parapet_or_barrier(change, what):
 
 @pytest.mark.parametrize("pipe, why", [
     ({"center_z_ft": 3.1}, "center_z_ft is 3, not 3.1"),
-    ({"wall_t_ft": 0.6}, "below the top of footing"),
+    ({"wall_t_ft": 0.6}, "on or below the top of footing"),
+    # at 6" the outside touches the footing: the notch closes on the
+    # panel's bottom edge, an outline touching itself
+    ({"wall_t_ft": 0.5}, "on or below the top of footing"),
 ])
 def test_a_type_c_pipes_invert_is_6_in_over_the_footing(pipe, why):
-    build(_type_c(pipe={"center_z_ft": 3.0, "wall_t_ft": 0.5}), CTX)
+    build(_type_c(pipe={"center_z_ft": 3.0, "wall_t_ft": 0.45}), CTX)
     with pytest.raises(ValueError, match=why):
         build(_type_c(pipe=pipe), CTX)
 
@@ -456,27 +459,83 @@ def test_the_cutoff_wall_is_section_f_fs():
     assert run_pre(m).passed
 
 
+def _cutoff(m, mark):
+    return [e for e in m.elements
+            if e.name.startswith(f"C1 headwall reinforcing {mark} #4 ")]
+
+
 @pytest.mark.parametrize("cover_in", [2.0, 3.0])
 def test_the_cutoff_walls_bars_are_drawn(cover_in):
-    """Section F-F's #4 U @ 12 and six additional #4s, their lengths the
-    drawn shape held to cover: a U's legs from c under the top of footing to
-    c over the cutoff's bottom, 4'-0" down, its base the 1'-0" width less
-    2c; the longitudinals the wall's 12 ft less c each end."""
+    """Section F-F's #4 U @ 12 and six additional #4s, each its own bar
+    placed in the headwall's frame and held to cover. F-F draws the U's legs
+    up through the 1.5 ft footing to just under its top: each U runs from c
+    under the top of footing down the cutoff's faces (its 1'-0" under the
+    toe edge, y C - 1 to C) and across its bottom, 4'-0" down, at 12 in
+    stations spread between the bars' covered limits along the 12 ft wall.
+    The longitudinals run the wall less c each end, inside the U's legs at
+    three levels: the U's bottom corners, one cover over the footing's
+    bottom, and midway."""
     m = build(_type_c(cutoff_wall=True, cover_in=cover_in), CTX)
     c = cover_in / 12.0
-    u = m.element("C1 headwall reinforcing cutoff_stirrup #4")
-    assert u.predefined_type == "LIGATURE"
-    assert u.quantities["count"] == 13          # 0 to 12 ft at 12 in
-    assert u.quantities["length_ft"] == pytest.approx(
-        13 * (2 * (4.0 - 2 * c) + (1.0 - 2 * c)))
-    long = m.element("C1 headwall reinforcing cutoff_long #4")
-    assert long.quantities["count"] == 6
-    assert long.quantities["length_ft"] == pytest.approx(6 * (12.0 - 2 * c))
+    a = c + 0.5 / 24.0                         # #4: 0.5 in, its axis
+    us = _cutoff(m, "cutoff_stirrup")
+    assert {e.predefined_type for e in us} == {"LIGATURE"}
+    # 12 ft less an axis each end, at 12 in: 12 stations (11.67 or 11.5 ft)
+    xs = [e.geometry.pts[0][0] for e in us]
+    assert len(us) == 12 and xs[0] >= a and xs[-1] <= 12.0 - a
+    assert xs[1] - xs[0] == pytest.approx(1.0)
+    y1 = max(y for _, y in m.element("C1 headwall cutoff wall").geometry.base)
+    y0 = y1 - 1.0
+    for got, want in zip(us[0].geometry.pts,
+                         [(xs[0], y0 + a, -c), (xs[0], y0 + a, -4.0 + a),
+                          (xs[0], y1 - a, -4.0 + a), (xs[0], y1 - a, -c)]):
+        assert got == pytest.approx(want)
+    for e in us:
+        assert e.quantities == {"count": 1, "length_ft": e.geometry.length,
+                                "weight_lb": e.geometry.weight}
+        # the U's legs on their axes, less what its two bends (centreline
+        # radius 3.5 db) round off: 2r - pi r / 2 each
+        r = 3.5 * 0.5 / 12.0
+        assert e.geometry.length == pytest.approx(
+            2 * (4.0 - c - a) + (1.0 - 2 * a) - 2 * r * (2 - math.pi / 2))
+    longs = _cutoff(m, "cutoff_long")
+    assert len(longs) == 6
+    assert {round(e.geometry.length, 9) for e in longs} == {
+        round(12.0 - 2 * c, 9)}
+    zs = sorted({round(e.geometry.pts[0][2], 9) for e in longs})
+    inset = 0.5 / 12.0                          # inside the U, touching it
+    assert zs == pytest.approx([-4.0 + a + inset,
+                                (-4.0 + a + inset - 1.5 + a) / 2.0,
+                                -1.5 + a])
     # #4: 0.668 lb/ft
-    assert long.quantities["weight_lb"] == pytest.approx(
-        long.quantities["length_ft"] * 0.668)
+    assert longs[0].quantities["weight_lb"] == pytest.approx(
+        (12.0 - 2 * c) * 0.668)
     assert not [e for e in build(_type_c(), CTX).elements
                 if "cutoff" in e.name]
+
+
+def test_a_type_c_wall_and_its_cutoff_bars_emit_closed_solids(tmp_path):
+    """The notched panel and every placed cutoff bar emit as closed solids:
+    a 5 ft pipe in a 0.45 ft wall clears the footing by 0.05 ft, so the
+    notch stays off the panel's bottom edge (at 0.5 ft it touched it and
+    the outline touched itself), and each bar is its swept centreline."""
+    pytest.importorskip("ifcopenshell")
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.gate import _ifc_solid_body_check
+    m = build(_type_c(cutoff_wall=True, pipe={"wall_t_ft": 0.45}), CTX)
+    panel = m.element("C1 headwall panel").geometry
+    assert min(z for _, z in panel.profile if z > 0.0) == pytest.approx(
+        0.05, abs=1e-6)
+    assert run_pre(m).passed
+    out = tmp_path / "type_c.ifc"
+    emit_ifc(m, str(out), allow_local=True)
+    assert _ifc_solid_body_check(m, str(out)) == []
+    import ifcopenshell
+    f = ifcopenshell.open(str(out))
+    bars = [b for b in f.by_type("IfcReinforcingBar") if "cutoff" in b.Name]
+    assert len(bars) == 12 + 6
+    assert {b.Representation.Representations[0].Items[0].is_a()
+            for b in bars} == {"IfcSweptDiskSolid"}
 
 
 def test_a_type_c_panel_says_its_design_h():

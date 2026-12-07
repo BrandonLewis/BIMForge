@@ -71,8 +71,9 @@ params:
                 wingwalls: {maxItems: 0}
                 barrier: {const: false}
                 # culvert_headwall._check_type_c: the inside invert 6" over
-                # the top of footing, the outside not below it
-                pipe: {properties: {wall_t_ft: {maximum: 0.5}}}
+                # the top of footing, the outside above it (at 6" the notch
+                # closes on the panel's bottom edge)
+                pipe: {properties: {wall_t_ft: {exclusiveMaximum: 0.5}}}
               not: {required: [parapet_ft]}
             else:
               properties:
