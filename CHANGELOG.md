@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.137 — 2026-12-07
 
 **For every IFC reader: each element now carries `BIMForge_Fingerprint`
 (C.16).** `build` and `dxf2bim` write it on every IfcElement: a hash each of
@@ -10,6 +10,18 @@ the element's attributes, placement, shape and property sets, the names of
 the sets covered, and the method. It adds one property set per element and
 moves no GlobalId; ignore it if you don't need it. A tool that edits a
 model of ours leaves it alone.
+
+**Alignments take station equations, azimuth tangents and profiles from
+PVIs; all three are additive.** `Alignment(..., equations=[{"sta_internal",
+"sta_back", "sta_ahead"}, ...])` carries station equations, with
+`to_internal(printed, region=None)` and `to_printed(internal)` going between
+printed and internal stations; every existing station argument stays
+internal. A run tangent may give `"azimuth"` (degrees clockwise from north)
+in place of `"bearing"`. A numeric curve `delta` is decimal degrees, and a
+negative one is refused: the direction comes from `turn`. `Profile.from_pvis`
+builds a profile from `{"sta", "elev", "curve_length"}` PVIs, with a PVI
+that has no vertical curve as an angle point, and `Profile.elev` and
+`Profile.grade` no longer divide by zero on a zero-length curve.
 
 ### Fixed
 
