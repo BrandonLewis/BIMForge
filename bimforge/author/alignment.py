@@ -336,6 +336,34 @@ class Profile:
     def __init__(self, curves: list[dict]) -> None:
         self.curves = curves
 
+    @classmethod
+    def from_pvis(cls, pvis: list[dict]) -> "Profile":
+        """Profile from PVIs ``{"sta", "elev", "curve_length"}`` (increasing
+        stations, at least two). ``curve_length`` None or 0 is an angle point:
+        a zero-length curve at the PVI. The end PVIs take the adjacent tangent
+        grade on both sides."""
+        if len(pvis) < 2:
+            raise ValueError("a profile needs at least two PVIs")
+        g = []                                   # tangent grades, ft/ft
+        for a, b in zip(pvis, pvis[1:]):
+            if b["sta"] <= a["sta"]:
+                raise ValueError("PVI stations must increase")
+            g.append((b["elev"] - a["elev"]) / (b["sta"] - a["sta"]))
+        curves = []
+        for i, v in enumerate(pvis):
+            g_in = g[i - 1] if i > 0 else g[0]
+            g_out = g[i] if i < len(g) else g[-1]
+            half = (v.get("curve_length") or 0.0) / 2.0
+            if i in (0, len(pvis) - 1):
+                half = 0.0
+            curves.append({
+                "bvc_station": v["sta"] - half, "evc_station": v["sta"] + half,
+                "bvc_elev": v["elev"] - g_in * half, "evc_elev": v["elev"] + g_out * half,
+                "g_in_pct": g_in * 100.0, "g_out_pct": g_out * 100.0,
+                "length_ft": 2.0 * half,
+            })
+        return cls(curves)
+
     def elev(self, station: float) -> float:
         for c in self.curves:
             if c["bvc_station"] <= station <= c["evc_station"]:
