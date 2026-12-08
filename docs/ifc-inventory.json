@@ -1124,9 +1124,11 @@
  },
  "entity|IfcIndexedPolyCurve": {
   "IFC4": [
+   "build",
    "dxf2bim"
   ],
   "IFC4X3": [
+   "build",
    "dxf2bim"
   ]
  },
@@ -1773,6 +1775,14 @@
   ]
  },
  "entity|IfcSurfaceStyleShading": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "entity|IfcSweptDiskSolid": {
   "IFC4": [
    "build"
   ],
