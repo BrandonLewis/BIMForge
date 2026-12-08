@@ -204,7 +204,10 @@ def facility_default_ctx(ctx, builder):
     if (default is None or ctx.facility is not None
             or not schema_has_facilities(ctx.schema)):
         return ctx, None
-    fac = Facility(default.kind, predefined_type=default.predefined_type)
+    # named for the project, as a declared facility with no name is not:
+    # the project is what a reader looks for, the family id is ours
+    fac = Facility(default.kind, name=ctx.name,
+                   predefined_type=default.predefined_type)
     return dataclasses.replace(ctx, facility=fac), default
 
 

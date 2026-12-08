@@ -27,8 +27,9 @@ it is built as, and its parts:
 - the road corridor: an IfcRoad;
 - the demo box, spillway and pipe supports: an IfcFacility.
 
-The build prints a one-line note when it does this. In such a file the
-IfcBuilding and IfcBuildingStorey are gone and the facility and its parts
+The default facility is named for the project (`project.name`), not the
+family. The build prints a one-line note when it does this. In such a file
+the IfcBuilding and IfcBuildingStorey are gone and the facility and its parts
 are new. The relationships and other roots after them in the file may take
 new GlobalIds, but **no element's GlobalId changes**. To keep the old tree,
 write `project.facility: building` (new). Nothing changes for:
