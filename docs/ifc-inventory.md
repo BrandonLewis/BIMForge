@@ -74,7 +74,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcGeometricRepresentationContext | build, dxf2bim | both |
 | IfcGeometricRepresentationSubContext | build, dxf2bim | both |
 | IfcGradientCurve | build | IFC4X3 |
-| IfcIndexedPolyCurve | dxf2bim | both |
+| IfcIndexedPolyCurve | build, dxf2bim | both |
 | IfcLaborResource | estimate-model, schedule + cost5d | both |
 | IfcLine | build | IFC4X3 |
 | IfcLinearPlacement | build | IFC4X3 |
@@ -152,6 +152,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcSurfaceStyle | build | both |
 | IfcSurfaceStyleRendering | build | both |
 | IfcSurfaceStyleShading | build | both |
+| IfcSweptDiskSolid | build | both |
 | IfcTask | estimate-model, schedule + cost5d, schedule --returned | both |
 | IfcTaskTime | estimate-model, schedule + cost5d, schedule --returned | both |
 | IfcTriangulatedFaceSet | build | both |
