@@ -38455,6 +38455,10 @@
       "ClassRelations": [
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b9-structure-approach"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b9-4-structure-approach-type-eq-10"
         }
       ]
@@ -38509,6 +38513,10 @@
       "ClassRelations": [
         {
           "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b9-structure-approach"
+        },
+        {
+          "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b9-1-structure-approach-type-n-30"
         }
       ]
@@ -38561,6 +38569,10 @@
         }
       ],
       "ClassRelations": [
+        {
+          "RelationType": "HasReference",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b9-structure-approach"
+        },
         {
           "RelationType": "HasReference",
           "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/caltrans-2025/0.1/class/b9-2-structure-approach-type-r-30"

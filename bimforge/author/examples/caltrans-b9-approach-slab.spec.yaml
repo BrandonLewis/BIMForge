@@ -1,8 +1,10 @@
-# Worked Caltrans B9 structure approach slab: one Type N (30 ft) slab
-# ahead of a seat abutment on a tangent, its alignment at the project base.
-# The type rows (thickness, bars, dowels) are the family's test fixture
-# values, not transcribed from the B9 sheets: replace them from the sheets
-# for a bid. Fictitious -- nothing here is a project.
+# Worked Caltrans B9 structure approach slab: one Type N (30) slab ahead
+# of a seat abutment (MR <= 2", the sealed joint) on a tangent, its
+# alignment at the project base, a Type E-1 edge on the left (on the
+# wingwall), a Type E-2 edge on the right and B9-5's drill-and-bond
+# longitudinal joint. The row is the Caltrans pack's B9-1 (tables_pack),
+# every bar of its sheet placed. The other types are
+# caltrans-b9-approach-slab-types. Fictitious -- nothing here is a project.
 #
 # IFC4X3: the slab is the bridge's, held by its abutment part.
 # buildingSMART defines IfcSlab APPROACH_SLAB as "part of bridge abutment
@@ -13,30 +15,12 @@ params:
     pob: {station: 0.0, northing: 1943000.0, easting: 6594000.0}
     run:
     - {kind: tangent, bearing: N 0-0-0 E, length: 400.0}
-  tables:
-    type_n_30:
-      length_ft: 30.0
-      thickness_ft: 1.25
-      design_span_ft: 24.5
-      bars:
-        bottom_main: '#10@6'
-        bottom_transverse: '#6@12'
-        top_mat: '#5@18'
-        edge_cont: {size: 5, count: 4}
-      dowels: {seat: '#5@12', seat_len_ft: 2.0, diaphragm: '#5@9', diaphragm_len_ft: 2.667}
-    type_eq_10:
-      length_ft: 10.0
-      thickness_ft: 1.0
-      design_span_ft: 7.83
-      bars:
-        bottom_main: '#7@6'
-        bottom_transverse: '#6@12'
-        top_mat: '#5@18'
-        edge_cont: {size: 5, count: 2}
-      dowels: {seat: '#5@12', seat_len_ft: 2.0, diaphragm: '#5@9', diaphragm_len_ft: 2.667}
+  tables_pack: caltrans/2025/b9-structure-approach
   slabs:
   - {name: Abut 1, slab_type: type_n_30, station: 100.0, skew_deg: 0.0, width_ft: 44.0, approach: ahead,
-    abutment_type: seat, joint: false, drainage: false, soffit_elev_ft: 310.0}
+    abutment_type: seat, movement_rating_in: 1.0, joint: false, drainage: false, soffit_elev_ft: 310.0,
+    edges: {left: E-1, right: E-2},
+    longitudinal_joint: {offset_ft: -4.0, stage1: left, alternative: drill_bond}}
 paycodes: ./caltrans-b9-approach-slab.paycodes.yaml
 outputs: {dxf: out/caltrans-b9-approach-slab.dxf, ifc: out/caltrans-b9-approach-slab.ifc,
   takeoff_map: out/caltrans-b9-approach-slab-takeoff-map.yaml}

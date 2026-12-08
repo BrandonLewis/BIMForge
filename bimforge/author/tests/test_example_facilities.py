@@ -24,6 +24,7 @@ FACILITIES = {
     "bridge-standard": ("IfcBridge", "GIRDER",
                         {"SUPERSTRUCTURE", "SUBSTRUCTURE", "ABUTMENT", "PIER"}),
     "caltrans-b9-approach-slab": ("IfcBridge", None, {"ABUTMENT"}),
+    "caltrans-b9-approach-slab-types": ("IfcBridge", None, {"ABUTMENT"}),
     "caltrans-box-culvert": ("IfcBridge", "CULVERT", set()),
     "caltrans-culvert-wingwall": ("IfcBridge", "CULVERT", {"ABUTMENT"}),
     "caltrans-b3-retaining-wall": ("IfcRoad", None, {"ROADSIDE"}),

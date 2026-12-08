@@ -243,18 +243,30 @@ specs:
   caltrans-b9-approach-slab:
     grid: Approach slab (B9)
     elements: 1
-    typed: none
-    class: none
-    dimensions: none
-    formulas: none
-    route: none
+    typed: all
+    class: all
+    dimensions: all
+    formulas: all
+    route: all
     standard_qto: all
+  caltrans-b9-approach-slab-types:
+    elements: 360
+    typed: 3
+    class: 3
+    dimensions: 3
+    formulas: 3
+    route: 3
+    standard_qto: 42
     why:
-      typed: 'X.6: the slab has no type; the bars, not counted here, do'
-      class: 'M.1: the class reference rides on X.6''s types'
-      dimensions: 'M.2: as the family is typed'
-      formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      typed: 'X.6: the three slabs are typed; their diaphragm ties'' rods,
+        bolts, nuts, sleeves and plates, the joint''s bolts and rods and
+        Detail B''s plate and bars (357 pieces) have no dictionary class yet'
+      class: 'M.1: as typed: the hardware has no class'
+      dimensions: 'M.2: as typed: the hardware has no class to declare any'
+      formulas: 'M.3: as typed: the hardware''s quantities are its solids'''
+      route: 'M.8: as typed: the hardware reads no table row'
+      standard_qto: 'M.17: the plates carry Qto_PlateBaseQuantities; IFC has
+        no standard set for a mechanical fastener or a discrete accessory'
   spillway:
     grid: Spillway
     elements: 17

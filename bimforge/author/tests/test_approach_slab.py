@@ -1,40 +1,65 @@
 import math
 import uuid
+from collections import Counter
+
 import pytest
+
+from bimforge import caltrans
+from bimforge.author.approach_slab_rebar import fit_bend_r, standard_bend_r
 from bimforge.author.families.approach_slab import build
 from bimforge.author.gate import run_pre
 from bimforge.author.model import Element
+from bimforge.author.primitives import bar_stations
 from bimforge.author.project import ProjectContext
 
 CTX = ProjectContext(name="b9", guid_ns=uuid.UUID(int=7))
 
-TABLE = {
-    "type_n_30": {"length_ft": 30.0, "thickness_ft": 1.25, "design_span_ft": 24.5,
-                  "bars": {"bottom_main": "#10@6", "bottom_transverse": "#6@12",
-                           "top_mat": "#5@18", "edge_cont": {"size": 5, "count": 4}},
-                  "dowels": {"seat": "#5@12", "seat_len_ft": 2.0,
-                             "diaphragm": "#5@9", "diaphragm_len_ft": 2.667}},
-    "type_eq_10": {"length_ft": 10.0, "thickness_ft": 1.0, "design_span_ft": 7.83,
-                   "bars": {"bottom_main": "#7@6", "bottom_transverse": "#6@12",
-                            "top_mat": "#5@18", "edge_cont": {"size": 5, "count": 2}},
-                   "dowels": {"seat": "#5@12", "seat_len_ft": 2.0,
-                              "diaphragm": "#5@9", "diaphragm_len_ft": 2.667}},
-}
+TABLE = caltrans.load_table("b9-structure-approach")
 ALIGN = {"pob": {"station": 0.0, "northing": 0.0, "easting": 0.0},
          "run": [{"kind": "tangent", "bearing": "N 0-0-0 E", "length": 400.0}]}
+C = 2.0 / 12.0                                   # the pack's 2 in. covers
 
 
 def _params(**over):
     slab = {"name": "Abut 1", "slab_type": "type_n_30", "station": 100.0,
             "skew_deg": 0.0, "width_ft": 44.0, "approach": "ahead",
-            "abutment_type": "seat", "joint": False, "drainage": False}
+            "abutment_type": "seat", "movement_rating_in": 1.0,
+            "joint": False, "drainage": False}
     slab.update(over)
     return {"alignment": ALIGN, "tables": TABLE, "slabs": [slab]}
+
+
+def _bars(m, part=""):
+    return [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"
+            and part in e.name]
+
+
+def _marks(m, group="slab reinforcing"):
+    return Counter(e.name.split(f"approach {group} ")[1].rsplit(" ", 1)[0]
+                   for e in m.elements if e.ifc_class == "IfcReinforcingBar"
+                   and f"approach {group} " in e.name)
 
 
 def test_missing_params_raises():
     with pytest.raises(ValueError, match="missing"):
         build({"tables": TABLE}, CTX)
+
+
+def test_the_pack_carries_each_types_sheet():
+    """Section A-A of each sheet: the slab's depth and mats, and B9-5's
+    design span L1."""
+    rows = TABLE["b9"]["types"]
+    want = {"type_n_30": ("B9-1", 1.25, 24.5, 10, 6, 5, 6),
+            "type_r_30": ("B9-2", 1.25, 24.5, 10, 6, 5, 6),
+            "type_r_10": ("B9-3", 1.0, 7.83, 7, 6, 6, 12),
+            "type_eq_10": ("B9-4", 1.0, 7.83, 7, 6, 6, 12)}
+    for key, (sheet, t, span, bl, bls, bt, bts) in want.items():
+        r = rows[key]
+        assert (r["sheet"], r["thickness_ft"], r["design_span_ft"]) == (sheet, t, span)
+        assert r["mats"]["bottom_long"] == {"size": bl, "spacing_in": bls}
+        assert r["mats"]["bottom_tran"] == {"size": bt, "spacing_in": bts}
+        assert r["mats"]["top_long"] == r["mats"]["top_tran"] == {
+            "size": 5, "spacing_in": 18}
 
 
 def test_slab_concrete_volume():
@@ -43,6 +68,23 @@ def test_slab_concrete_volume():
     assert slab.ifc_class == "IfcSlab"
     assert slab.quantities["volume_cf"] == pytest.approx(30.0 * 44.0 * 1.25)
     assert run_pre(m).passed
+
+
+def test_the_slab_is_its_types_class():
+    """X.6, M.1, M.2: the slab is typed late as its B9 sheet's class, with
+    the sheet as its Reference and its dimensions."""
+    m = build(_params(movement_rating_in=1.5), CTX)
+    slab = m.element("Abut 1 approach slab type_n_30")
+    assert slab.family_class == "approach-slab-b9-type-n-30"
+    assert slab.type_name == "Structure approach slab Type N (30)"
+    assert slab.typed_late and slab.volume_formula == "box"
+    assert slab.psets == {"Pset_SlabCommon": {"Reference": "B9-1"}}
+    assert slab.dimensions == {"DesignSpan": 24.5, "AbutmentType": "seat",
+                               "MovementRating": pytest.approx(1.5 / 12.0)}
+    eq = build(_params(slab_type="type_eq_10", abutment_type="diaphragm",
+                       movement_rating_in=None), CTX)
+    s = eq.element("Abut 1 approach slab type_eq_10")
+    assert s.dimensions == {"DesignSpan": 7.83, "AbutmentType": "diaphragm"}
 
 
 def test_slab_sits_in_the_model_frame_relative_to_the_base():
@@ -62,6 +104,14 @@ def test_slab_sits_in_the_model_frame_relative_to_the_base():
     xs, ys = [c[0] for c in g.base], [c[1] for c in g.base]
     assert (min(xs), max(xs)) == (pytest.approx(-22.0), pytest.approx(22.0))
     assert (min(ys), max(ys)) == (pytest.approx(100.0), pytest.approx(130.0))
+    # every bar of the mats lies in the slab's plan and depth (the ties
+    # reach into the seat and backwall, drawn so)
+    for b in _bars(m, "slab reinforcing ") + _bars(m, "bar chair"):
+        if "ties" in b.name:
+            continue
+        for x, y, z in b.geometry.pts:
+            assert -22.0 < x < 22.0 and 100.0 < y < 130.0, b.name
+            assert 10.0 < z < 11.25, b.name
     assert run_pre(m).passed
 
 
@@ -72,182 +122,295 @@ def test_a_local_pob_with_a_real_base_is_refused():
         build(_params(), ctx)
 
 
-def test_slab_area_is_length_times_width():
-    m = build(_params(), CTX)
-    slab = m.element("Abut 1 approach slab type_n_30")
-    assert slab.quantities["area_sf"] == pytest.approx(30.0 * 44.0)
+def test_skew_preserves_volume_and_shears_the_footprint():
+    v = {}
+    for skew in (0.0, 30.0):
+        g = build(_params(skew_deg=skew), CTX).element(
+            "Abut 1 approach slab type_n_30")
+        v[skew] = g.quantities["volume_cf"]
+        seat = sorted(g.geometry.base, key=lambda c: c[1])[:2]
+        if skew:
+            # the seat's two corners no longer share a station
+            assert abs(seat[0][1] - seat[1][1]) == pytest.approx(
+                44.0 * math.tan(math.radians(30.0)), abs=1e-6)
+    assert v[30.0] == pytest.approx(v[0.0])
 
 
-def test_skew_preserves_volume():
-    m0 = build(_params(skew_deg=0.0), CTX)
-    m30 = build(_params(skew_deg=30.0), CTX)
-    v0 = m0.element("Abut 1 approach slab type_n_30").quantities["volume_cf"]
-    v30 = m30.element("Abut 1 approach slab type_n_30").quantities["volume_cf"]
-    assert v30 == pytest.approx(v0)  # shear preserves area
+@pytest.mark.parametrize("over, message", [
+    ({"width_ft": 0.0}, "width_ft must be positive"),
+    ({"approach": "sideways"}, "ahead"),
+    ({"skew_deg": 88.0}, "skew_deg"),
+    ({"movement_rating_in": None}, "movement_rating_in"),
+    ({"abutment_type": "Seat"}, "seat or diaphragm"),
+    ({"abutment_type": "diaphragm", "movement_rating_in": 1.0}, "1/2"),
+    ({"length_ft": 29.0}, "minimum"),
+    ({"slab_type": "type_eq_10", "length_ft": 12.0}, "10 ft long"),
+    ({"slab_type": "type_r_30", "abutment_type": "diaphragm",
+      "movement_rating_in": None}, "paving_notch_in"),
+    ({"edges": {"left": "E-1"}, "slab_type": "type_eq_10"}, "no Type E-1"),
+    ({"edges": {"left": "E-3"}}, "E-1, E-2 or none"),
+    ({"edges": {"left": "E-2"}, "detail_b": {"side": "right", "form": "plate",
+                                             "end_ft": 20.0}}, "E-2"),
+    ({"edges": {"left": "E-2"}, "detail_b": {"side": "left", "form": "plate"}},
+     "end_ft"),
+    ({"slab_type": "type_r_10", "end_stagger_lane_lines_ft": [0.0]},
+     "end_stagger"),
+    ({"longitudinal_joint": {"offset_ft": 0.0, "stage1": "left",
+                             "alternative": "lap"}}, "bottom_lap_in"),
+])
+def test_a_slab_is_refused_by_name(over, message):
+    with pytest.raises(ValueError, match=message):
+        build(_params(**over), CTX)
 
 
-def test_skew_shears_the_footprint():
-    from bimforge.author.families.approach_slab import _slab_corners
-
-    class _A:  # minimal stand-in for Alignment at a point
-        def point_az(self, s): return (0.0, 0.0, 0.0)   # (n, e, az) heading due north
-        def left_normal(self, s): return (0.0, -1.0)     # unit left-normal
-
-    sq = _slab_corners(_A(), 0.0, 0.0, 30.0, 44.0, "ahead")
-    sk = _slab_corners(_A(), 0.0, 30.0, 30.0, 44.0, "ahead")
-    # square slab: seat edge is perpendicular to travel -> both seat corners at n==0
-    assert sq[0][0] == pytest.approx(0.0) and sq[3][0] == pytest.approx(0.0)
-    # skewed slab: seat edge is sheared -> the two seat corners no longer share n
-    assert abs(sk[0][0] - sk[3][0]) == pytest.approx(
-        44.0 * math.tan(math.radians(30.0)), abs=1e-6)
-
-
-def test_nonpositive_width_raises():
-    with pytest.raises(ValueError, match="width_ft must be positive"):
-        build(_params(width_ft=0.0), CTX)
-
-
-def test_bad_approach_raises():
-    with pytest.raises(ValueError, match="ahead"):
-        build(_params(approach="sideways"), CTX)
-
-
-def test_extreme_skew_raises():
-    # skew near 90 deg makes width/cos(skew) blow up -- fail loud instead.
-    with pytest.raises(ValueError, match="skew_deg"):
-        build(_params(skew_deg=88.0), CTX)
-    # the boundary (85) is still allowed
+def test_the_extreme_skew_is_still_built():
     assert build(_params(skew_deg=85.0), CTX).elements
 
 
-def test_reinforcing_present_and_weighed():
+def test_each_bar_is_its_own_element():
+    """Model each bar: one IfcReinforcingBar a bar, its body the bar."""
     m = build(_params(), CTX)
-    bars = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
-    assert bars, "expected reinforcing elements"
+    bars = _bars(m)
+    assert len(bars) > 400
     for b in bars:
-        assert b.layer == "S-REBAR"
-        assert b.quantities["count"] >= 1
-        assert b.quantities["weight_lb"] > 0.0
-        assert b.description and b.description.startswith("#")
-    total = sum(b.quantities["weight_lb"] for b in bars)
-    assert total > 0.0
+        assert b.quantities["count"] == 1
+        assert b.layer == "S-REBAR" and b.description.startswith("#")
+        assert b.quantities["length_ft"] == pytest.approx(b.geometry.length)
+        assert b.quantities["weight_lb"] == pytest.approx(b.geometry.weight)
     assert run_pre(m).passed
 
 
-def test_transverse_bars_longer_under_skew():
-    # Isolate the transverse-mark bars: their count is skew-invariant (spaced
-    # along the slab length), so their weight rises ONLY via width/cos(skew).
-    # This fails if transverse bars used plain width instead of the skewed span.
-    def tran_weight(skew):
-        m = build(_params(skew_deg=skew), CTX)
-        return sum(e.quantities["weight_lb"] for e in m.elements
-                   if e.ifc_class == "IfcReinforcingBar"
-                   and ("bottom_transverse" in e.name or "top_tran" in e.name))
-    w0 = tran_weight(0.0)
-    w30 = tran_weight(30.0)
-    assert w0 > 0.0
-    # 30-deg skew stretches transverse bars by ~1/cos(30) ~ 1.1547. The fixed
-    # -2*cover in the per-bar length does not scale, so the true ratio is a hair
-    # above 1/cos; rel=2e-3 admits that yet still rejects the plain-width
-    # mutation (which leaves w30 == w0, a ~13% miss).
-    assert w30 == pytest.approx(w0 / math.cos(math.radians(30.0)), rel=2e-3)
+def test_the_mats_are_spaced_and_cut_to_the_slab():
+    """Section A-A on a 44 ft Type N: #10 @ 6 and #5 @ 18 along the lane
+    lines across the width inside cover, the #5 @ 6 and #5 @ 18 normal to
+    them along the 30 ft."""
+    m = build(_params(), CTX)
+    marks = _marks(m)
+    across = lambda sp: len(bar_stations(-22.0 + C, 22.0 - C, sp))
+    along = lambda sp: len(bar_stations(C, 30.0 - C, sp))
+    assert marks["bottom_long #10"] == across(0.5)
+    assert marks["top_long #5"] == across(1.5)
+    assert marks["bottom_tran #5"] == along(0.5)
+    assert marks["top_tran #5"] == along(1.5)
+    long = [b for b in _bars(m, "bottom_long")]
+    assert {round(b.quantities["length_ft"], 9) for b in long} == {
+        round(30.0 - 2 * C, 9)}
 
 
-def test_longitudinal_steel_is_skew_invariant():
-    # bottom_main (#10) runs parallel to travel, spaced across the perpendicular
-    # roadway width -> both count and length are skew-invariant, so its total
-    # weight must not change with skew. (Fails if distributed across skew_w.)
-    def main_weight(skew):
-        m = build(_params(skew_deg=skew), CTX)
-        return sum(e.quantities["weight_lb"] for e in m.elements
-                   if e.ifc_class == "IfcReinforcingBar" and "bottom_main" in e.name)
-    w0 = main_weight(0.0)
-    assert w0 > 0.0
-    assert main_weight(30.0) == pytest.approx(w0)
+def test_skew_cuts_the_transverse_bars_and_keeps_the_long_ones():
+    """Normal to the lane lines, a transverse bar of a skewed slab is cut by
+    its skewed ends: the acute corners take short bars, and none leaves the
+    parallelogram. The long bars keep their length."""
+    m0, m30 = build(_params(), CTX), build(_params(skew_deg=30.0), CTX)
+    long = lambda m: sum(b.quantities["weight_lb"] for b in _bars(m, "bottom_long"))
+    assert long(m30) == pytest.approx(long(m0))
+    k = math.tan(math.radians(30.0))
+    for b in _bars(m30, "_tran"):
+        for x, y, z in b.geometry.pts:
+            # along the line from the seat: on N 0 E the slab's left is -x
+            a = y - 100.0 + k * x
+            assert C - 1e-6 <= a <= 30.0 - C + 1e-6
+            assert abs(x) <= 22.0 - C + 1e-6
+    tran = [b.quantities["length_ft"] for b in _bars(m30, "bottom_tran")]
+    assert min(tran) < 44.0 - 2 * C - 1.0 and max(tran) == pytest.approx(44.0 - 2 * C)
+    # Note 4's option: parallel to BB, each the skewed width
+    bb = build(_params(skew_deg=30.0, transverse="bb"), CTX)
+    lengths = {round(b.quantities["length_ft"], 6) for b in _bars(bb, "bottom_tran")}
+    assert lengths == {round((44.0 - 2 * C) / math.cos(math.radians(30.0)), 6)}
 
 
-def test_dowels_follow_abutment_type():
-    seat = build(_params(abutment_type="seat"), CTX)
-    dia = build(_params(abutment_type="diaphragm"), CTX)
-    seat_dowel = seat.element("Abut 1 approach dowels")
-    dia_dowel = dia.element("Abut 1 approach dowels")
-    assert (dia_dowel.quantities["weight_lb"] / dia_dowel.quantities["count"]
-            > seat_dowel.quantities["weight_lb"] / seat_dowel.quantities["count"])
+def test_the_seat_ties_follow_the_movement_rating():
+    """B9-1: MR <= 2" the sealed joint's #5 U @ 6 and dowels @ 12, the
+    #5 Cont Tot 2; MR > 2" the joint seal assembly's two bars @ 9, its
+    dowels @ 9 and #5 Cont Tot 4."""
+    sealed = _marks(build(_params(movement_rating_in=2.0), CTX),
+                    "slab reinforcing ties")
+    jsa = _marks(build(_params(movement_rating_in=2.5), CTX),
+                 "slab reinforcing ties")
+    across = lambda sp: len(bar_stations(-22.0 + C, 22.0 - C, sp))
+    assert sealed == {"tie_u #5": across(0.5), "tie_dowel #5": across(1.0),
+                      "tie_cont #5": 2}
+    assert jsa == {"tie_hook #5": across(0.75), "tie_l #5": across(0.75),
+                   "tie_dowel #5": across(0.75), "tie_cont #5": 4}
+
+
+def test_a_ties_drawn_legs_and_bends_make_its_length():
+    """The 2'-6" U: 30 in. legs out to out on a 10 in. leg, less the bend
+    deduction of its two 90 deg bends at 3.5 db (ACI 318: 6 db inside)."""
+    m = build(_params(), CTX)
+    (u,) = {round(b.quantities["length_ft"], 9) for b in _bars(m, "tie_u")}
+    r = standard_bend_r(5)
+    assert u == pytest.approx((30 + 10 + 30) / 12.0 - 2 * (2 * r - math.pi * r / 2))
+    (d,) = {b.quantities["length_ft"] for b in _bars(m, "tie_dowel")}
+    assert d == pytest.approx(2.0)               # "#5 x 2'-0""
+
+
+def test_a_leg_too_short_for_two_bends_bends_on_its_half():
+    """B9-3's 9" paving notch draws its U on a 3 3/4 in. leg: two standard
+    #5 bends need 4 3/8, so each bends on half the leg."""
+    pts = [(20 / 12, 0, 8.75 / 12), (2 / 12, 0, 8.75 / 12),
+           (2 / 12, 0, 5 / 12), (20 / 12, 0, 5 / 12)]
+    assert fit_bend_r(pts, standard_bend_r(5)) == pytest.approx(
+        0.999 * 3.75 / 12 / 2)
+    assert fit_bend_r(pts[:2], 1.0) == 1.0
+
+
+def test_normal_ties_run_normal_to_bb_and_stay_in_the_slab():
+    """B9-1 Note 1: at MR > 2" the ties are normal to BB or EB; on a skew
+    those the skew would push past the slab's side are left out."""
+    m = build(_params(movement_rating_in=3.0, skew_deg=30.0), CTX)
+    # BB's direction: on N 0 E the slab's left is -x, its seat tan(30) on
+    bb = (-math.cos(math.radians(30.0)), math.sin(math.radians(30.0)))
+    hooks = _bars(m, "tie_hook")
+    assert hooks
+    for b in hooks:
+        (x0, y0, _), (x1, y1, _) = b.geometry.pts[:2]
+        assert abs((x1 - x0) * bb[0] + (y1 - y0) * bb[1]) < 1e-9
+        assert all(abs(x) <= 22.0 - C + 1e-9 for x, _, _ in b.geometry.pts)
+
+
+def test_the_diaphragm_ties_and_their_hardware():
+    """B9-1's diaphragm: the U @ 6, Cont Tot 2, and at each 3/4" rod @ 24
+    its bolt, coupling nut, conduit, plate and nut, each its own element."""
+    m = build(_params(abutment_type="diaphragm", movement_rating_in=None), CTX)
+    across = lambda sp: len(bar_stations(-22.0 + C, 22.0 - C, sp))
+    assert _marks(m, "slab reinforcing ties") == {"tie_u #5": across(0.5),
+                                                  "tie_cont #5": 2}
+    n = across(2.0)
+    kinds = Counter((e.ifc_class, e.predefined_type, e.object_type)
+                    for e in m.elements if e.layer == "S-STEEL")
+    assert kinds == {("IfcMechanicalFastener", None, "TIE_ROD"): n,
+                     ("IfcMechanicalFastener", "BOLT", None): n,
+                     ("IfcMechanicalFastener", "COUPLER", None): n,
+                     ("IfcDiscreteAccessory", None, "SLEEVE"): n,
+                     ("IfcPlate", None, "ANCHOR_PLATE"): n,
+                     ("IfcMechanicalFastener", None, "NUT"): n}
+    sleeve = next(e for e in m.elements if e.object_type == "SLEEVE")
+    assert sleeve.quantities["length_ft"] == pytest.approx(28.0 / 12.0)
+    bolt = next(e for e in m.elements if e.predefined_type == "BOLT")
+    assert bolt.quantities["length_ft"] == pytest.approx(8.0 / 12.0)
+    assert run_pre(m).passed
+
+
+@pytest.mark.parametrize("key, notch, ext, want", [
+    ("type_r_30", 12, False, {"tie_u", "tie_bent", "tie_cont", "tie_dowel"}),
+    ("type_r_30", 9, True, {"tie_u", "tie_bent", "tie_cont", "tie_dowel",
+                            "tie_notch"}),
+    ("type_r_10", 12, True, {"tie_u", "tie_cont", "tie_dowel", "tie_notch"}),
+    ("type_r_10", 9, False, {"tie_u", "tie_bent", "tie_cont", "tie_par_bb",
+                             "tie_dowel"}),
+])
+def test_a_type_r_diaphragm_picks_its_paving_notch(key, notch, ext, want):
+    m = build(_params(slab_type=key, abutment_type="diaphragm",
+                      movement_rating_in=None, paving_notch_in=notch,
+                      notch_extension=ext), CTX)
+    got = {k.split()[0] for k in _marks(m, "slab reinforcing ties")}
+    assert got == want
+
+
+def test_the_edges():
+    """B9-5 X-1 (Type E-1, Type N): #5 Cont Tot 5 and the #8 x 8'-0" @ 9
+    and #5 x 4'-0" @ 18 normal to the lane lines the slab's length; X-2
+    (Type E-2): #10 @ 6 Tot 5 and five bundles of two in place of the mats'
+    long bars near the edge."""
+    plain = build(_params(), CTX)
+    m = build(_params(edges={"left": "E-1", "right": "E-2"}), CTX)
+    edges = _marks(m, "slab reinforcing edges")
+    along = lambda sp: len(bar_stations(C, 30.0 - C, sp))
+    assert edges == {"edge_cont #5": 5, "edge_tran #8": along(0.75),
+                     "edge_tran #5": along(1.5), "edge_cont #10": 15}
+    eight = _bars(m, "edge_tran #8")
+    assert {round(b.quantities["length_ft"], 9) for b in eight} == {8.0}
+    # E-2 stands in for the long bars within its zone of the right edge
+    zone = 29.75 / 12.0
+    lost = lambda name: (_marks(plain)[name] - _marks(m)[name])
+    ys = bar_stations(-22.0 + C, 22.0 - C, 0.5)
+    assert lost("bottom_long #10") == sum(1 for y in ys if y + 22.0 < zone)
+    assert run_pre(m).passed
+
+
+def test_detail_b_on_the_low_side():
+    m = build(_params(edges={"left": "E-2"},
+                      detail_b={"side": "left", "form": "angle", "end_ft": 20.0}),
+              CTX)
+    (angle,) = [e for e in m.elements if e.object_type == "EDGE_ANGLE"]
+    assert angle.ifc_class == "IfcMember"
+    assert angle.quantities["length_ft"] == pytest.approx(20.0 - 0.5)
+    bars = [e for e in m.elements if e.predefined_type == "SHEARCONNECTOR"]
+    assert len(bars) == len(bar_stations(0.5, 20.0, 1.0))
+    assert run_pre(m).passed
+
+
+def test_the_end_stagger_and_chairs():
+    m = build(_params(skew_deg=30.0, end_stagger_lane_lines_ft=[-6.0, 6.0]), CTX)
+    st = _bars(m, "end stagger")
+    assert len(st) == 2 * 6                       # "Tot 6" at each lane line
+    assert {round(b.quantities["length_ft"], 9) for b in st} == {8.0}
+    chairs = _bars(m, "bar chair")
+    assert chairs and all(b.size == 5 for b in (c.geometry for c in chairs))
+
+
+@pytest.mark.parametrize("alternative, extra", [
+    ("drill_bond", {}), ("threaded_rod", {}), ("lap", {"bottom_lap_in": 30.0})])
+def test_the_longitudinal_joint(alternative, extra):
+    """B9-5 X-3: the transverse bars stop at the joint, or lap past it; the
+    tie across it is the drilled #5, the threaded rod or the lap."""
+    joint = {"offset_ft": 2.0, "stage1": "left", "alternative": alternative,
+             **extra}
+    m = build(_params(longitudinal_joint=joint), CTX)
+    along = len(bar_stations(C, 30.0 - C, 0.5))
+    assert _marks(m)["bottom_tran #5"] == 2 * along
+    if alternative == "drill_bond":
+        d = _bars(m, "joint_dowel")
+        assert d and {round(b.quantities["length_ft"], 9) for b in d} == {1.75}
+    if alternative == "threaded_rod":
+        assert [e for e in m.elements if e.object_type == "THREADED_ROD"]
+    if alternative == "lap":
+        top = {round(b.quantities["length_ft"], 9) for b in _bars(m, "top_tran")}
+        # the first stage (left of the joint 2 ft left of the line) laps its
+        # bars 2'-0" past the joint; the second's stop cover short of it
+        assert top == {round(22.0 - C - (2.0 - 2.0), 9),
+                       round(2.0 - C - (-22.0 + C), 9)}
+    assert run_pre(m).passed
 
 
 def test_joint_and_drainage_default_on():
-    # _params() sets joint/drainage False; use a slab that omits the keys.
-    p = {"alignment": ALIGN, "tables": TABLE,
-         "slabs": [{"name": "A", "slab_type": "type_n_30", "station": 100.0,
-                    "skew_deg": 0.0, "width_ft": 44.0}]}
+    p = _params()
+    for k in ("joint", "drainage"):
+        del p["slabs"][0][k]
     m = build(p, CTX)
     names = {e.name for e in m.elements}
-    assert "A approach joint" in names
-    assert "A approach drainage TPB" in names
-    assert "A approach drainage pipe" in names
+    assert {"Abut 1 approach joint", "Abut 1 approach drainage TPB",
+            "Abut 1 approach drainage pipe"} <= names
     assert run_pre(m).passed
 
 
-def test_joint_off_drainage_on():
-    m = build(_params(joint=False, drainage=True), CTX)
-    names = {e.name for e in m.elements}
-    assert "Abut 1 approach joint" not in names
-    assert "Abut 1 approach drainage TPB" in names
-
-
 def test_joint_and_pipe_length_follow_skew():
-    # joint + slotted pipe run along the skewed abutment edge -> width/cos(skew).
-    # (Fails if they used plain width.)
     m = build(_params(joint=True, drainage=True, skew_deg=30.0), CTX)
     expect = 44.0 / math.cos(math.radians(30.0))
-    jt = m.element("Abut 1 approach joint")
-    pipe = m.element("Abut 1 approach drainage pipe")
-    assert jt.quantities["length_ft"] == pytest.approx(expect, rel=1e-6)
-    assert pipe.quantities["length_ft"] == pytest.approx(expect, rel=1e-6)
-    assert jt.ifc_class != "IfcSlab"
-
-
-def test_drainage_tpb_area_matches_footprint():
-    m = build(_params(joint=False, drainage=True), CTX)
-    tpb = m.element("Abut 1 approach drainage TPB")
-    assert tpb.quantities["area_sf"] == pytest.approx(30.0 * 44.0)
-    assert tpb.ifc_class != "IfcSlab"
+    assert m.element("Abut 1 approach joint").quantities["length_ft"] == \
+        pytest.approx(expect)
+    assert m.element("Abut 1 approach drainage pipe").quantities["length_ft"] == \
+        pytest.approx(expect)
+    assert m.element("Abut 1 approach drainage TPB").quantities["area_sf"] == \
+        pytest.approx(30.0 * 44.0)
 
 
 def test_length_vs_type_key_check_fails_on_mismatch():
-    bad_table = {"type_n_30": {**TABLE["type_n_30"], "length_ft": 10.0}}  # 10 on a _30 row
-    p = {"alignment": ALIGN, "tables": bad_table,
-         "slabs": [{"name": "A", "slab_type": "type_n_30", "station": 100.0,
-                    "width_ft": 44.0, "joint": False, "drainage": False}]}
+    import copy
+    bad = copy.deepcopy(TABLE)
+    bad["b9"]["types"]["type_n_30"]["length_ft"] = 10.0
+    p = _params(length_ft=30.0)
+    p["tables"] = bad
     rep = run_pre(build(p, CTX))
     assert not rep.passed
     assert any("type key" in f.lower() for f in rep.failures)
 
 
-def test_pay_isolation_check_passes_on_clean_model():
-    m = build(_params(joint=True, drainage=True), CTX)
-    slabs = [e for e in m.elements if e.ifc_class == "IfcSlab"]
-    assert len(slabs) == 1                       # only the slab prism
-    assert run_pre(m).passed
-
-
-def test_only_one_ifcslab_per_slab():
-    p = {"alignment": ALIGN, "tables": TABLE,
-         "slabs": [{"name": "A", "slab_type": "type_n_30", "station": 100.0,
-                    "width_ft": 44.0, "joint": True, "drainage": True},
-                   {"name": "B", "slab_type": "type_eq_10", "station": 300.0,
-                    "width_ft": 40.0, "joint": True, "drainage": True}]}
-    m = build(p, CTX)
-    assert sum(1 for e in m.elements if e.ifc_class == "IfcSlab") == 2
-    assert run_pre(m).passed
-
-
 def test_pay_isolation_check_fires_on_stray_ifcslab():
-    # A non-slab element mislabeled into the IfcSlab concrete pay class must
-    # trip the pay-isolation gate. (Guards _check_pay_isolation against being
-    # silently broken -- without this, the check could return [] and every
-    # other test would still pass.)
-    m = build(_params(joint=False, drainage=False), CTX)
+    m = build(_params(joint=True, drainage=True), CTX)
+    assert sum(1 for e in m.elements if e.ifc_class == "IfcSlab") == 1
+    assert run_pre(m).passed
     m.add(Element("bogus curb", "IfcSlab", quantities={}))
     rep = run_pre(m)
     assert not rep.passed
@@ -260,63 +423,23 @@ def test_registered_in_family_registry():
 
 
 def test_multi_type_concrete_routes_per_type():
-    # The whole point of the type-encoded slab name: a mixed N+EQ model must
-    # route its two concrete slabs to DISTINCT per-type pay codes off the
-    # SHIPPED paycodes file (guards against a single-code regression).
+    """The shipped paycodes route each type's concrete to its own item, and
+    every bar but the chairs to the bar reinforcing steel."""
     from pathlib import Path
     from bimforge.author import paycodes as pc_mod
     shipped = (Path(__file__).resolve().parent.parent / "examples"
                / "caltrans-b9-approach-slab.paycodes.yaml")
-    p = {"alignment": ALIGN, "tables": TABLE,
-         "slabs": [{"name": "A", "slab_type": "type_n_30", "station": 100.0,
-                    "width_ft": 44.0, "joint": False, "drainage": False},
-                   {"name": "B", "slab_type": "type_eq_10", "station": 300.0,
-                    "width_ft": 40.0, "joint": False, "drainage": False}]}
+    p = _params()
+    p["slabs"].append({"name": "B", "slab_type": "type_eq_10", "station": 300.0,
+                       "width_ft": 40.0, "abutment_type": "seat",
+                       "movement_rating_in": 1.0, "joint": False,
+                       "drainage": False})
     m = build(p, CTX)
-    pc = pc_mod.load(str(shipped))
-    pc_mod.apply(m, pc)
-    n_slab = m.element("A approach slab type_n_30")
-    eq_slab = m.element("B approach slab type_eq_10")
-    assert n_slab.classifications == ["STRUCT-CONC-AS-N"]
-    assert eq_slab.classifications == ["STRUCT-CONC-AS-EQ"]
-    assert n_slab.classifications != eq_slab.classifications
-
-
-def test_build_from_spec_end_to_end(tmp_path):
-    import shutil
-    from pathlib import Path
-    import yaml
-    from bimforge.author.families.registry import build_from_spec
-    tables = {"type_n_30": TABLE["type_n_30"]}
-    (tmp_path / "tables.yaml").write_text(yaml.safe_dump(tables), encoding="utf-8")
-    # Exercise the SHIPPED example paycodes end-to-end (not an inline dict), so
-    # a mis-keyed shipped file cannot ship green.
-    examples = Path(__file__).resolve().parent.parent / "examples"
-    shutil.copy(examples / "caltrans-b9-approach-slab.paycodes.yaml",
-                tmp_path / "paycodes.yaml")
-    spec = {
-        "family": "approach-slab",
-        "params": {
-            "alignment": ALIGN,
-            "tables_file": "tables.yaml",
-            "slabs": [{"name": "Abut 1", "slab_type": "type_n_30",
-                       "station": 100.0, "skew_deg": 20.0, "width_ft": 44.0,
-                       "abutment_type": "seat"}],
-        },
-        "paycodes": "paycodes.yaml",
-        "outputs": {"dxf": "out.dxf", "ifc": "out.ifc",
-                    "takeoff_map": "out-takeoff-map.yaml", "ifc_allow_local": True},
-        "project": {"name": "b9smoke", "guid_ns": "00000000-0000-0000-0000-000000000009"},
-    }
-    (tmp_path / "spec.yaml").write_text(yaml.safe_dump(spec), encoding="utf-8")
-    rc = build_from_spec(tmp_path / "spec.yaml")
-    assert rc == 0
-    assert (tmp_path / "out.dxf").exists()
-    assert (tmp_path / "out.ifc").exists()
-    assert (tmp_path / "out-takeoff-map.yaml").exists()
-    # Assert the takeoff map carries the SHIPPED file's pay codes with the
-    # right units -- an empty/mis-keyed map would slip past a bare exists().
-    tmap = yaml.safe_load((tmp_path / "out-takeoff-map.yaml").read_text(encoding="utf-8"))
-    codes = tmap["codes"]
-    assert codes["STRUCT-CONC-AS-N"]["unit"] == "CY"
-    assert codes["BAR-STEEL-AS"]["unit"] == "LB"
+    pc_mod.apply(m, pc_mod.load(str(shipped)))
+    assert m.element("Abut 1 approach slab type_n_30").classifications == [
+        "STRUCT-CONC-AS-N"]
+    assert m.element("B approach slab type_eq_10").classifications == [
+        "STRUCT-CONC-AS-EQ"]
+    for b in _bars(m):
+        want = [] if "bar chair" in b.name else ["BAR-STEEL-AS"]
+        assert b.classifications == want, b.name

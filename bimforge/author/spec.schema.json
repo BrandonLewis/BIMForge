@@ -72,11 +72,62 @@
         "slabs": {
           "items": {
             "additionalProperties": false,
+            "allOf": [
+              {
+                "else": {
+                  "required": [
+                    "movement_rating_in"
+                  ]
+                },
+                "if": {
+                  "properties": {
+                    "abutment_type": {
+                      "const": "diaphragm"
+                    }
+                  },
+                  "required": [
+                    "abutment_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "movement_rating_in": {
+                      "maximum": 0.5
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "abutment_type": {
+                      "const": "diaphragm"
+                    },
+                    "slab_type": {
+                      "pattern": "^type_r_"
+                    }
+                  },
+                  "required": [
+                    "abutment_type",
+                    "slab_type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "paving_notch_in",
+                    "notch_extension"
+                  ]
+                }
+              }
+            ],
             "properties": {
               "abutment_type": {
                 "default": "seat",
-                "description": "seat or diaphragm: a value starting with d (any case) takes the row's diaphragm dowels, any other the seat dowels",
-                "type": "string"
+                "description": "seat or diaphragm: the abutment the slab bears on, which picks its ties",
+                "enum": [
+                  "seat",
+                  "diaphragm"
+                ]
               },
               "approach": {
                 "default": "ahead",
@@ -84,9 +135,74 @@
                 "pattern": "^([Aa][Hh][Ee][Aa][Dd]|[Bb][Aa][Cc][Kk])(?![\\s\\S])",
                 "type": "string"
               },
+              "detail_b": {
+                "additionalProperties": false,
+                "description": "B9-5 Detail B on the low side's Type E-2 edge",
+                "properties": {
+                  "end_ft": {
+                    "description": "where the plate ends, ft along the edge from BB or EB (Note 1: the barrier transition, the wingwall's end or the slab's end)",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "form": {
+                    "description": "plate (BENT PL 1/4 x 6) or angle (Note A: L3 x 3 x 1/4, for a barrier or curb with a vertical face)",
+                    "enum": [
+                      "plate",
+                      "angle"
+                    ]
+                  },
+                  "side": {
+                    "enum": [
+                      "left",
+                      "right"
+                    ]
+                  }
+                },
+                "required": [
+                  "side",
+                  "form",
+                  "end_ft"
+                ],
+                "type": "object"
+              },
               "drainage": {
                 "default": true,
                 "description": "model the B9-6 treated permeable base and slotted pipe",
+                "type": "boolean"
+              },
+              "edges": {
+                "additionalProperties": false,
+                "description": "the edge detail each side (left, right of the alignment): E-1 (B9-5 X-1, Type N), E-2 (X-2) or none",
+                "properties": {
+                  "left": {
+                    "default": "none",
+                    "enum": [
+                      "E-1",
+                      "E-2",
+                      "none"
+                    ]
+                  },
+                  "right": {
+                    "default": "none",
+                    "enum": [
+                      "E-1",
+                      "E-2",
+                      "none"
+                    ]
+                  }
+                },
+                "type": "object"
+              },
+              "end_stagger_lane_lines_ft": {
+                "description": "B9-1, B9-2 END STAGGER DETAIL: the lane lines the far end staggers at, ft left of the alignment",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "freeze_thaw": {
+                "default": false,
+                "description": "a Freeze-Thaw Area: 2 1/2\" top mat cover, the 3'-6\" bottom lap",
                 "type": "boolean"
               },
               "joint": {
@@ -94,9 +210,65 @@
                 "description": "model the transverse joint (LF)",
                 "type": "boolean"
               },
+              "length_ft": {
+                "description": "the slab's length along the lane lines, ft: the row's (B9-3, B9-4: 10'-0\"), or more where the sheet says \"30'-0\" Min & VARIES\" (B9-1, B9-2); the row's when left out",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "longitudinal_joint": {
+                "additionalProperties": false,
+                "description": "B9-5 Detail X-3, the optional longitudinal construction joint",
+                "properties": {
+                  "alternative": {
+                    "enum": [
+                      "drill_bond",
+                      "threaded_rod",
+                      "lap"
+                    ]
+                  },
+                  "bottom_lap_in": {
+                    "description": "a lapped joint's bottom lap, in. (\"Min LAP\"; the pack's 3'-6\" in a Freeze-Thaw Area)",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "offset_ft": {
+                    "description": "the joint, ft left of the alignment",
+                    "type": "number"
+                  },
+                  "stage1": {
+                    "description": "the side placed first",
+                    "enum": [
+                      "left",
+                      "right"
+                    ]
+                  }
+                },
+                "required": [
+                  "offset_ft",
+                  "stage1",
+                  "alternative"
+                ],
+                "type": "object"
+              },
+              "movement_rating_in": {
+                "description": "the joint's movement rating (MR), in.: at a seat, 2 or less takes the sealed joint, more the joint seal assembly; at a diaphragm, 1/2 or less (B9). Required at a seat",
+                "minimum": 0,
+                "type": "number"
+              },
               "name": {
                 "minLength": 1,
                 "type": "string"
+              },
+              "notch_extension": {
+                "description": "a Type R slab at an existing diaphragm: whether the existing paving notch takes B9's paving notch extension (its \"#5 Tot 2\")",
+                "type": "boolean"
+              },
+              "paving_notch_in": {
+                "description": "a Type R slab at an existing diaphragm: the existing paving notch, in. (B9-3: 12\" or 9\")",
+                "enum": [
+                  12,
+                  9
+                ]
               },
               "skew_deg": {
                 "default": 0,
@@ -106,7 +278,7 @@
                 "type": "number"
               },
               "slab_type": {
-                "description": "the row's key in params.tables, exactly (type_n_30)",
+                "description": "the row's key in tables b9.types, exactly (type_n_30)",
                 "minLength": 1,
                 "type": "string"
               },
@@ -119,8 +291,16 @@
                 "description": "the abutment seat's station on the alignment, ft",
                 "type": "number"
               },
+              "transverse": {
+                "default": "normal",
+                "description": "the transverse bars normal to the lane lines, or parallel to BB or EB (B9-1 Note 4, the Contractor's option)",
+                "enum": [
+                  "normal",
+                  "bb"
+                ]
+              },
               "width_ft": {
-                "description": "roadway width across the slab, ft, perpendicular to travel",
+                "description": "the slab's width across the roadway, ft, perpendicular to travel",
                 "exclusiveMinimum": 0,
                 "type": "number"
               }

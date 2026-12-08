@@ -1365,6 +1365,178 @@
       ]
     },
     {
+      "Code": "approach-slab-b9-type-n-30",
+      "Name": "Structure approach slab Type N (30)",
+      "ClassType": "Class",
+      "Definition": "A Caltrans Type N structure approach slab: a 1'-3\" reinforced concrete slab, 30'-0\" or longer, at a seat or diaphragm abutment.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabAPPROACH_SLAB"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B9-1",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "B9-1",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignSpan",
+          "PropertyCode": "DesignSpan",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "AbutmentType",
+          "PropertyCode": "AbutmentType",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "MovementRating",
+          "PropertyCode": "MovementRating",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": false,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "approach-slab-b9-type-r-30",
+      "Name": "Structure approach slab Type R (30)",
+      "ClassType": "Class",
+      "Definition": "A Caltrans Type R (30) structure approach slab: a 1'-3\" reinforced concrete slab, 30'-0\" or longer, at an existing bridge's seat or diaphragm abutment, as the sheet draws it.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabAPPROACH_SLAB"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B9-2",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "B9-2",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignSpan",
+          "PropertyCode": "DesignSpan",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "AbutmentType",
+          "PropertyCode": "AbutmentType",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "MovementRating",
+          "PropertyCode": "MovementRating",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": false,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "approach-slab-b9-type-r-10",
+      "Name": "Structure approach slab Type R (10)",
+      "ClassType": "Class",
+      "Definition": "A Caltrans Type R (10) structure approach slab: a 1'-0\" reinforced concrete slab, 10'-0\" long, at an existing bridge's seat or diaphragm abutment, as the sheet draws it.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabAPPROACH_SLAB"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B9-3",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "B9-3",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignSpan",
+          "PropertyCode": "DesignSpan",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "AbutmentType",
+          "PropertyCode": "AbutmentType",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "MovementRating",
+          "PropertyCode": "MovementRating",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": false,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "approach-slab-b9-type-eq-10",
+      "Name": "Structure approach slab Type EQ (10)",
+      "ClassType": "Class",
+      "Definition": "A Caltrans Type EQ (10) structure approach slab: a 1'-0\" reinforced concrete slab, 10'-0\" long, at a seat or diaphragm abutment.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabAPPROACH_SLAB"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan B9-4",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "B9-4",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignSpan",
+          "PropertyCode": "DesignSpan",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "AbutmentType",
+          "PropertyCode": "AbutmentType",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "MovementRating",
+          "PropertyCode": "MovementRating",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": false,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
       "Code": "reinforcing-bar",
       "Name": "Reinforcing bar",
       "ClassType": "Class",
@@ -2179,6 +2351,37 @@
         "m"
       ],
       "Definition": "Guardrail post spacing, centre to centre.",
+      "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities. Measured in the project length unit."
+    },
+    {
+      "Code": "DesignSpan",
+      "Name": "DesignSpan",
+      "DataType": "Real",
+      "Dimension": "1 0 0 0 0 0 0",
+      "PhysicalQuantity": "length",
+      "Units": [
+        "m"
+      ],
+      "Definition": "The span a slab is designed for, as its standard plan's design notes give it: on Caltrans B9-5, the slab span L1 (24.5 ft for a 30 ft approach slab, 7.83 ft for a 10 ft one).",
+      "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities. Measured in the project length unit."
+    },
+    {
+      "Code": "AbutmentType",
+      "Name": "AbutmentType",
+      "DataType": "String",
+      "Definition": "The abutment an approach slab bears on, which picks its abutment ties on the Caltrans B9 sheets: seat or diaphragm.",
+      "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities."
+    },
+    {
+      "Code": "MovementRating",
+      "Name": "MovementRating",
+      "DataType": "Real",
+      "Dimension": "1 0 0 0 0 0 0",
+      "PhysicalQuantity": "length",
+      "Units": [
+        "m"
+      ],
+      "Definition": "The movement rating (MR) of the joint at the abutment: on the Caltrans B9 sheets, MR of 2 in. or less takes a sealed joint, more the joint seal assembly; a diaphragm abutment's joint seal is for MR of 1/2 in. or less.",
       "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities. Measured in the project length unit."
     }
   ]

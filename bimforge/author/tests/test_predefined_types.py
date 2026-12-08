@@ -48,7 +48,7 @@ EXPECTED = {
     ("concrete-barrier-732sw", r"reinforcing eb-tie #\d+$"): "LIGATURE",
     ("concrete-barrier-732sw", r"reinforcing vert-face #\d+$"): "MAIN",
     ("caltrans-culvert-wingwall", r"reinforcing front #\d+$"): "MAIN",
-    ("approach-slab", r"bottom_main #\d+$"): "MAIN",
+    ("approach-slab", r"bottom_long #\d+ \d+$"): "MAIN",
     ("pipe-supports", r"footing rebar"): "MAIN",
 }
 
