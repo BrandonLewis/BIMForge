@@ -254,6 +254,10 @@ def _facility() -> dict:
                        + r")(?![\s\S])",
             "description": f"a facility kind, any case "
                            f"({', '.join(FACILITY_KINDS)})"}
+    # kind building takes no name or type (an empty one it skips)
+    empty = {"anyOf": [{"type": "null"}, {"const": ""}]}
+    building = {"type": "string",
+                "pattern": "^" + _letters("building") + r"(?![\s\S])"}
     return {"description": "bimforge.author.spatial.Facility.from_spec",
             "anyOf": [
                 {"type": "null"},
@@ -262,7 +266,10 @@ def _facility() -> dict:
                  "additionalProperties": False,
                  "properties": {"kind": kind,
                                 "name": _str_or_null(),
-                                "predefined_type": _str_or_null()}}]}
+                                "predefined_type": _str_or_null()},
+                 "if": {"properties": {"kind": building}},
+                 "then": {"properties": {"name": empty,
+                                         "predefined_type": empty}}}]}
 
 
 def _top_level() -> dict:

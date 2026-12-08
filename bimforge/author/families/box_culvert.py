@@ -15,10 +15,12 @@ from __future__ import annotations
 from bimforge.author.box_section import BoxCulvertSection
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import SectionPrism
+from bimforge.author.spatial import facility_default
 
 REQUIRED = ("tables", "culverts")
 
 
+@facility_default("bridge", predefined_type="CULVERT")
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

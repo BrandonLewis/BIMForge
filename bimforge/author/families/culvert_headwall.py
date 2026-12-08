@@ -67,6 +67,7 @@ from bimforge.author.footing_run import FootingRun, step_rise_ft
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import (BatteredWall, bar_role, mitre_offset,
                                        outward_normals)
+from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 from bimforge.author.sweep import to_model_elev
 from bimforge.author.type_836_section import type_836_section
 
@@ -314,6 +315,7 @@ def _place(elements, bearing_deg: float, dx: float, dy: float,
         e.z_ft = zlift
 
 
+@facility_default("road", parts=ROADSIDE_PARTS)
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

@@ -1554,6 +1554,10 @@ def test_a_family_without_a_schema_builds_with_no_notice(capsys):
     ("bridge", True), ("Road", True), (None, True),
     ({"kind": "bridge", "name": "B1"}, True),
     ({"kind": "Marine", "predefined_type": "x", "name": None}, True),
+    ("building", True), ({"kind": "Building"}, True),
+    ({"kind": "building", "name": "", "predefined_type": None}, True),
+    ({"kind": "building", "name": "B1"}, False),
+    ({"kind": "BUILDING", "predefined_type": "x"}, False),
     ("bridges", False), ("bridge\n", False),
     ({"name": "B1"}, False), ({"kind": "bridge", "nme": "B1"}, False),
     ({"kind": None}, False)])

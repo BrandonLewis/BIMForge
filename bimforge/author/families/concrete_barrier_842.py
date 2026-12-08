@@ -25,6 +25,8 @@ from bimforge.author.barrier_section import BarrierSection
 from bimforge.author.barrier_template import (
     BarrierTemplate, bar_elements, build_barrier, _path_total_length)
 from bimforge.author.model import Element
+from bimforge.author.spatial import (
+    SURFACE_STRUCTURE_PARTS, facility_default)
 from bimforge.author.type_842_profile import STANDARD_DIMS, type_842_profile
 
 _TRENCH_MIN_LEN = 40.0                 # B11-82 Note 8
@@ -155,5 +157,6 @@ def template() -> BarrierTemplate:
     return _TEMPLATE
 
 
+@facility_default("bridge", parts=SURFACE_STRUCTURE_PARTS)
 def build(params: dict, ctx):
     return build_barrier(_TEMPLATE, params, ctx)

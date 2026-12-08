@@ -18,6 +18,7 @@ from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import (
     ARC_SEGMENTS, IN3_PER_CF, ArcBand, Bolt, Plate, ShapedStiffener,
     equal_area_polygon_radius)
+from bimforge.author.spatial import facility_default
 
 REQUIRED = ("supports", "span", "footing", "grout", "rebar", "saddle",
             "reference", "assumptions", "validation")
@@ -279,6 +280,7 @@ def steel_plate_lb(m: dict) -> float:
 
 
 # ---------------------------------------------------------- (d) element schedule
+@facility_default("facility")
 def build(params: dict, ctx) -> StructureModel:
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:

@@ -9,6 +9,9 @@ bridge-design.md section 4.
 from __future__ import annotations
 
 import math
+import re
+
+from bimforge.author.spatial import facility_default
 
 REQUIRED = ("alignment", "section", "supports")
 
@@ -250,6 +253,31 @@ def diaphragm_elements(tag: str, sup: dict, section, alignment, profile,
     return out
 
 
+def _default_parts(model) -> list[dict]:
+    """The bridge's parts from what it built (C.13): spans and diaphragms in
+    the Superstructure; each support's members, by their tag (`A1 `, `B2 `),
+    in its Abutment i or Bent i under the Substructure. As the example's
+    own spatial_parts read."""
+    sub = {"name": "Substructure", "predefined_type": "SUBSTRUCTURE"}
+    rules = [{"match": "superstructure|diaphragm",
+              "part": {"name": "Superstructure",
+                       "predefined_type": "SUPERSTRUCTURE"}}]
+    tags = []
+    for el in model.elements:
+        m = re.match(r"([AB])(\d+) ", el.name)
+        if m and m.group(0) not in tags:
+            tags.append(m.group(0))
+    for tag in tags:
+        n = tag[1:].strip()
+        name, pdt = ((f"Abutment {n}", "ABUTMENT") if tag[0] == "A"
+                     else (f"Bent {n}", "PIER"))
+        rules.append({"match": f"^{tag}",
+                      "part": {"name": name, "predefined_type": pdt,
+                               "parent": sub}})
+    return rules
+
+
+@facility_default("bridge", predefined_type="GIRDER", parts=_default_parts)
 def build(params: dict, ctx) -> "StructureModel":
     """Assemble the whole bridge: one swept span per bearing interval, then
     each support's substructure and its optional diaphragms."""

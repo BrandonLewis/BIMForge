@@ -11,6 +11,40 @@ the sets covered, and the method. It adds one property set per element and
 moves no GlobalId; ignore it if you don't need it. A tool that edits a
 model of ours leaves it alone.
 
+**For every IFC reader: a spec with no `project.facility` is now written in
+its family's IFC4X3 facility tree (C.13).** On IFC4X3, `est-bim build`
+used to write a spec that names no facility as IfcSite > IfcBuilding >
+IfcBuildingStorey, even for a bridge. Each family now declares the facility
+it is built as, and its parts:
+
+- the bridge: an IfcBridge GIRDER (Superstructure; Substructure > each
+  abutment and bent);
+- the culverts: an IfcBridge CULVERT (the wingwall with a part per wall);
+- the walls, headwalls and 732SW barrier: an IfcRoad with a Roadside part;
+- the deck-mounted barrier and the handrail: an IfcBridge's Surface
+  structure;
+- the approach slab: an IfcBridge's Abutment 1;
+- the road corridor: an IfcRoad;
+- the demo box, spillway and pipe supports: an IfcFacility.
+
+The build prints a one-line note when it does this. In such a file the
+IfcBuilding and IfcBuildingStorey are gone and the facility and its parts
+are new. The relationships and other roots after them in the file may take
+new GlobalIds, but **no element's GlobalId changes**. To keep the old tree,
+write `project.facility: building` (new). Nothing changes for:
+
+- a spec that declares its facility (every shipped example does);
+- an IFC4 build;
+- a family from outside the package that declares no default;
+- a model built in Python.
+
+A family declares its default with `bimforge.author.spatial.facility_default`.
+The spec's and the paycodes' `spatial_parts:` still win over the default
+parts. Such rules on a spec with no facility used to be ignored with a
+note; on IFC4X3 they now apply, and a rule that leaves a part with nothing
+contained in it (one that places only the members of a handrail or barrier
+run) fails the build's empty-part check.
+
 **Alignments take station equations, azimuth tangents and profiles from
 PVIs; all three are additive.** `Alignment(..., equations=[{"sta_internal",
 "sta_back", "sta_ahead"}, ...])` carries station equations, with
