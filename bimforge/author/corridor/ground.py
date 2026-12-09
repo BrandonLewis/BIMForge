@@ -9,11 +9,14 @@ network; with a `terrain:` block the corridor still measures against the
 plane, and the TERRAIN element is the fetched ground. `3dep` (0.1.132) is
 read as a `terrain:` block of its own `cache`, `spacing_m`, `margin_ft` and
 `vshift_m`. A ground answers `z(northing, easting)` in the project's
-vertical datum, feet.
+vertical datum, feet. `TinGround`: a triangulated surface (a LandXML TIN,
+stored as .npz), read exactly on its triangles.
 """
 from __future__ import annotations
 
 import math
+
+import numpy as np
 
 
 class PlaneGround:
@@ -58,6 +61,111 @@ class GridGround:
     def spacing_ft(self) -> float:
         """The grid's cell size, model feet."""
         return self.grid.spacing_m / self.crs_per_ft
+
+
+class TinGround:
+    """A triangulated ground: `points` N x 3 (northing, easting, elevation)
+    and `faces` M x 3 row indices into it. `z` interpolates exactly on the
+    triangle containing the point; where no triangle does (outside the TIN,
+    or a hole) it raises, as GridGround does. Where triangles overlap, the
+    first in face order wins. Zero-area faces are dropped. Plan lookup is a
+    uniform grid of faces (CSR), numpy only."""
+
+    _TOL = -1e-9  # barycentric slack so edges and vertices count as inside
+
+    def __init__(self, points, faces) -> None:
+        pts = np.asarray(points, dtype=np.float64).reshape(-1, 3)
+        fc = np.asarray(faces, dtype=np.int64).reshape(-1, 3)
+        tri = pts[fc]  # M x 3 x 3
+        edges = np.linalg.norm(tri[:, [1, 2, 0], :2] - tri[:, :, :2], axis=2)
+        med = float(np.median(edges)) if len(fc) else 0.0
+        v1 = tri[:, 1, :2] - tri[:, 0, :2]
+        v2 = tri[:, 2, :2] - tri[:, 0, :2]
+        det = v1[:, 0] * v2[:, 1] - v2[:, 0] * v1[:, 1]
+        keep = np.abs(det) / 2.0 >= 1e-12 * med * med
+        if not keep.any():
+            raise ValueError("ground: the TIN has no faces with area")
+        tri, edges, det = tri[keep], edges[keep], det[keep]
+        self.face_count = int(len(tri))
+        self.spacing_ft = float(np.median(edges))
+        self._p0 = tri[:, 0, :]
+        self._v1 = tri[:, 1, :] - tri[:, 0, :]
+        self._v2 = tri[:, 2, :] - tri[:, 0, :]
+        self._det = det
+        self._bin(tri[:, :, :2])
+
+    def _bin(self, xy) -> None:
+        lo, hi = xy.min(axis=1), xy.max(axis=1)  # per-face bbox, M x 2
+        self._origin = lo.min(axis=0)
+        span = hi.max(axis=0) - self._origin
+        cell = max(2.0 * float(np.median((hi - lo).max(axis=1))),
+                   float(span.max()) / 2000.0, 1e-9)
+        self._cell = cell
+        self._ncell = np.floor(span / cell).astype(np.int64) + 1
+        i0 = np.floor((lo - self._origin) / cell).astype(np.int64)
+        i1 = np.floor((hi - self._origin) / cell).astype(np.int64)
+        w = i1 - i0 + 1
+        per = w[:, 0] * w[:, 1]
+        face = np.repeat(np.arange(len(per)), per)
+        k = np.arange(len(face)) - np.repeat(np.cumsum(per) - per, per)
+        cx = i0[face, 0] + k % w[face, 0]
+        cy = i0[face, 1] + k // w[face, 0]
+        cid = cx * self._ncell[1] + cy
+        order = np.argsort(cid, kind="stable")  # faces stay in face order
+        self._flat = face[order]
+        counts = np.bincount(cid, minlength=int(self._ncell.prod()))
+        self._start = np.concatenate([[0], np.cumsum(counts)])
+        self._max_per_cell = int(counts.max())
+
+    def z_many(self, n, e) -> np.ndarray:
+        """Elevations at the points, NaN where the TIN has no ground."""
+        n = np.asarray(n, dtype=np.float64)
+        e = np.asarray(e, dtype=np.float64)
+        shape = np.broadcast(n, e).shape
+        n, e = np.broadcast_to(n, shape).ravel(), np.broadcast_to(e, shape).ravel()
+        out = np.full(n.shape, np.nan)
+        with np.errstate(invalid="ignore"):
+            ix = np.floor((n - self._origin[0]) / self._cell)
+            iy = np.floor((e - self._origin[1]) / self._cell)
+        ok = (ix >= 0) & (ix < self._ncell[0]) & (iy >= 0) & (iy < self._ncell[1])
+        idx = np.nonzero(ok)[0]
+        cid = ix[idx].astype(np.int64) * self._ncell[1] + iy[idx].astype(np.int64)
+        lo, cnt = self._start[cid], self._start[cid + 1] - self._start[cid]
+        for r in range(self._max_per_cell):
+            live = cnt > r
+            if not live.any():
+                break
+            idx, lo, cnt = idx[live], lo[live], cnt[live]
+            f = self._flat[lo + r]
+            dn, de = n[idx] - self._p0[f, 0], e[idx] - self._p0[f, 1]
+            a, b = self._v1[f], self._v2[f]
+            u = (dn * b[:, 1] - b[:, 0] * de) / self._det[f]
+            v = (a[:, 0] * de - dn * a[:, 1]) / self._det[f]
+            hit = (u >= self._TOL) & (v >= self._TOL) & (1.0 - u - v >= self._TOL)
+            out[idx[hit]] = (self._p0[f[hit], 2] + u[hit] * a[hit, 2]
+                             + v[hit] * b[hit, 2])
+            idx, lo, cnt = idx[~hit], lo[~hit], cnt[~hit]
+        return out.reshape(shape)
+
+    def z(self, n: float, e: float) -> float:
+        zv = float(self.z_many(np.array([n]), np.array([e]))[0])
+        if math.isnan(zv):
+            raise ValueError(f"ground: no ground at N {n:.1f} E {e:.1f}: the "
+                             f"TIN does not cover it")
+        return zv
+
+    @classmethod
+    def from_npz(cls, path) -> "TinGround":
+        """Load a stored surface: `points`, `faces` and an `info` JSON string
+        whose `axes` must be "NEZ". `path` is a filesystem path or a binary
+        file object."""
+        import json
+        with np.load(path, allow_pickle=False) as d:
+            info = json.loads(str(d["info"]))
+            if info.get("axes") != "NEZ":
+                raise ValueError(f"ground: TIN axes are {info.get('axes')!r}, "
+                                 f"expected 'NEZ' (northing, easting, elevation)")
+            return cls(d["points"], d["faces"])
 
 
 def footprint(alignment, reach: float) -> tuple:
