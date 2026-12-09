@@ -242,7 +242,7 @@ specs:
       route: 'M.8: the family writes no route'
   caltrans-b9-approach-slab:
     grid: Approach slab (B9)
-    elements: 1
+    elements: 2
     typed: all
     class: all
     dimensions: all
@@ -250,17 +250,18 @@ specs:
     route: all
     standard_qto: all
   caltrans-b9-approach-slab-types:
-    elements: 360
-    typed: 3
-    class: 3
-    dimensions: 3
-    formulas: 3
-    route: 3
-    standard_qto: 42
+    elements: 368
+    typed: 5
+    class: 5
+    dimensions: 5
+    formulas: 5
+    route: 5
+    standard_qto: 44
     why:
-      typed: 'X.6: the three slabs are typed; their diaphragm ties'' rods,
-        bolts, nuts, sleeves and plates, the joint''s bolts and rods and
-        Detail B''s plate and bars (357 pieces) have no dictionary class yet'
+      typed: 'X.6: the five slabs are typed (three slabs, two of them placed
+        in two stages); their diaphragm ties'' rods, bolts, nuts, sleeves and
+        plates, the joint''s bolts and rods and Detail B''s plate and bars (363
+        pieces) have no dictionary class yet'
       class: 'M.1: as typed: the hardware has no class'
       dimensions: 'M.2: as typed: the hardware has no class to declare any'
       formulas: 'M.3: as typed: the hardware''s quantities are its solids'''

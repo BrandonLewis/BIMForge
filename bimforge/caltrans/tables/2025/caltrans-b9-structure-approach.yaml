@@ -27,6 +27,17 @@
 # undimensioned corner is the drawn bar's corner at that scale, rounded to
 # the 1/4 inch: where a drawn bar meets a labelled dimension, the
 # dimension holds. A continuous bar is the drawn dot's centre.
+#
+# The bars are drawn; the build places them to the cover (cover_in): a leg
+# along a face that the drawing puts inside the cover moves in, the least,
+# to hold it (approach_slab_rebar.hold_cover).
+#
+# A `seat_end` is the slab's concrete at the seat end, per abutment detail,
+# read off the detail's outline the same way: an `outline` of (u, z) corners
+# from the top of the end face down and along the bottom to where the plain
+# soffit starts; or, for a Type R slab in an existing paving notch,
+# `paving_notch_to_in`, the slab's end paving_notch_in deep (the spec's) to
+# that far off the end face.
 b9:
   types:
     type_n_30:
@@ -68,6 +79,15 @@ b9:
         diaphragm:
           - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[20.0, 13.0], [2.0, 13.0], [2.0, 2.0], [20.0, 2.0]]}
           - {mark: tie_cont, size: 5, at: [[2.5, 2.5], [2.5, 12.25]]}
+      # The sealed joint and the diaphragm: a plain end. MR > 2": the
+      # blockout for the joint seal assembly (10 in. deep, to 2'-1 1/2"
+      # off BB or EB), the slab's end face at 1'-1 1/2" from the blockout
+      # down "1'-0" Min" to its lip on the backwall, the lip 1:1 up to the
+      # soffit at 3'-1 1/2"
+      seat_end:
+        seat_sealed: {outline: [[0.0, 15.0], [0.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 15.0], [0.0, 5.0], [13.5, 5.0], [13.5, -7.0], [30.5, -7.0], [37.5, 0.0]]}
+        diaphragm: {outline: [[0.0, 15.0], [0.0, 0.0]]}
       # B9-5 Detail X-1, Type E-1 (Type N only): the slab on the wingwall
       # seat. "#5 Cont, Tot 5"; "#8 x 8'-0" @ 9" and "#5 x 4'-0" @ 18",
       # normal to the lane lines, from the deck joint end to the slab's
@@ -132,6 +152,14 @@ b9:
         # Tot 2"
         notch_extension:
           - {mark: tie_notch, size: 5, at: [[8.0, -10.5], [8.0, -2.75]]}
+      # SEALED JOINT: the slab's end down 3" on the existing backwall,
+      # 1'-0" long, a 3" chamfer up to the soffit. JOINT SEAL ASSEMBLY:
+      # B9-1's. DIAPHRAGM: the slab's end "9" TO 1'-0"+/-" deep (the
+      # existing paving notch, the spec's paving_notch_in) to 1'-1 1/2"
+      seat_end:
+        seat_sealed: {outline: [[0.0, 15.0], [0.0, -3.0], [12.0, -3.0], [15.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 15.0], [0.0, 5.0], [13.5, 5.0], [13.5, -7.0], [30.5, -7.0], [37.5, 0.0]]}
+        diaphragm: {paving_notch_to_in: 13.5}
       edges:
         E-2:
           zone_in: 29.75
@@ -191,6 +219,15 @@ b9:
         # two bars, at the same depth under the 9 in. notch's soffit
         notch_extension_9:
           - {mark: tie_notch, size: 5, at: [[8.0, -10.5], [8.0, -2.75]]}
+      # B9-2's seat ends on the 12 in. slab: the joint seal assembly's
+      # blockout 10 in. deep as on B9-1, its lip "1'-0" Min" under it; the
+      # 12" paving notch the slab's full depth, the 9" notch 9 in. deep (its
+      # soffit 3 in. up) to 1'-1 1/2"
+      seat_end:
+        seat_sealed: {outline: [[0.0, 12.0], [0.0, -3.0], [12.0, -3.0], [15.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 12.0], [0.0, 2.0], [13.5, 2.0], [13.5, -10.0], [27.5, -10.0], [37.5, 0.0]]}
+        diaphragm_12: {paving_notch_to_in: 13.5}
+        diaphragm_9: {paving_notch_to_in: 13.5}
       # X-2, TYPE R (10) AND EQ: no added bars; Detail B, low side
       edges:
         E-2: {detail_b: true}
@@ -223,8 +260,21 @@ b9:
         diaphragm:
           - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[20.0, 10.0], [2.0, 10.0], [2.0, 2.0], [20.0, 2.0]]}
           - {mark: tie_cont, size: 5, at: [[2.5, 2.5], [2.5, 9.25]]}
+      seat_end:
+        seat_sealed: {outline: [[0.0, 12.0], [0.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 12.0], [0.0, 2.0], [13.5, 2.0], [13.5, -10.0], [27.5, -10.0], [37.5, 0.0]]}
+        diaphragm: {outline: [[0.0, 12.0], [0.0, 0.0]]}
       edges:
         E-2: {detail_b: true}
+  # B9-2, B9-3 PAVING NOTCH EXTENSION (Note 6): "6"" wide, 5 1/2" to
+  # 11 1/2" off the end face, down "6" + 9" + 3"" under the slab's end in
+  # the notch
+  paving_notch_extension: {from_in: 5.5, to_in: 11.5, depth_in: 18.0}
+  # B9-5 Detail X-1, TYPE E-1: the slab on the wingwall, past the wall's
+  # inside face the 2" geocomposite drain, then the haunch "2'-0"" wide,
+  # "4"" + "1"" deep at the drain, up to the soffit. The overhang ("9"
+  # Max", its depth "MATCH DECK OVERHANG") and the wall are the site's
+  wingwall_seat: {drain_in: 2.0, haunch_width_in: 24.0, haunch_depth_in: 5.0}
   # B9-5 Detail X-4, BAR CHAIR DETAIL: "#5 @ 3'-0"+/- TRANSVERSELY AND
   # 4'-0"+/- LONGITUDINALLY"; 4" feet each way, legs 1:4, a 2 1/2" top,
   # standing on the bottom mat and carrying the top mat
@@ -258,14 +308,21 @@ b9:
   # HOLE"; "3/4"0 x 1'-0" @ 12 THREADED ROD", "3/4"0 x 3" COUPLING NUT",
   # "3/4"0 x 8" BOLT"; a lap of the transverse bars, "2'-0" Min LAP" on
   # top, "Min LAP*" on the bottom (3'-6" in a Freeze-Thaw Area). The bars
-  # nearest the joint are "3" Typ" off it; the ties sit at mid-depth
+  # nearest the joint are "3" Typ" off it; the ties sit at mid-depth. The
+  # drill-and-bond and threaded-rod joints have "1 1/2" x 3 1/2" CONTINUOUS
+  # RECESSED KEY" in the first stage's face, drawn at mid-depth
   longitudinal_joint:
     long_bar_offset_in: 3.0
+    key: {depth_in: 1.5, height_in: 3.5}
     drill_bond: {size: 5, spacing_in: 12, stage1_in: 6.0, stage2_in: 15.0}
     threaded_rod: {spacing_in: 12, rod: {dia_in: 0.75, length_in: 12.0}, coupler: {dia_in: 1.75, length_in: 3.0},
                    bolt: {dia_in: 0.75, length_in: 8.0}}
     lap: {top_in: 24.0, bottom_freeze_thaw_in: 42.0}
   # Section A-A: "2"* Clr" over the top mat; "*" minimum top mat cover
-  # 2 1/2" in Freeze-Thaw Area. The bottom mat sits 2 in. clear of the
-  # soffit, as drawn
-  cover_in: {top: 2.0, top_freeze_thaw: 2.5, bottom: 2.0, sides: 2.0}
+  # 2 1/2" in Freeze-Thaw Area. The user's rule for the rest: "3 inches
+  # ground side 2 inches top": 3 in. off every other face, those against
+  # concrete included (the backwall, the joint, the existing diaphragm, the
+  # seat lip, the notch's ledge). The one exception, the user's ruling: the
+  # paving notch extension is 6" wide, so its two #5 sit 2 in. off its side
+  # against the existing diaphragm and 3 in. off its earth side, as drawn
+  cover_in: {top: 2.0, top_freeze_thaw: 2.5, ground: 3.0, notch_extension_diaphragm: 2.0}

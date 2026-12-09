@@ -1,9 +1,13 @@
 """approach-slab -- Caltrans B9 structure approach slabs (Types N (30), R
-(30), R (10), EQ (10)): a constant-thickness skewed RC slab placed at a
-bridge abutment by station, skew and roadway width, every bar of its sheet
-placed: the mats, the chosen abutment detail's ties, B9-5's chairs, the edge
-details, the end stagger and the longitudinal joint, with the hardware they
-call for. Concrete pays by CY per type; the bars by weight.
+(30), R (10), EQ (10)): a skewed RC slab placed at a bridge abutment by
+station, skew and roadway width, its concrete shaped as its sheet draws it
+(approach_slab_concrete: the seat end of its abutment detail, X-1's overhang
+and haunch, X-3's key, the end stagger) and every bar of its sheet placed in
+it, holding its cover: the mats, the chosen abutment detail's ties, B9-5's
+chairs, the edge details, the end stagger and the longitudinal joint, with
+the hardware they call for. A slab with X-3's longitudinal joint is placed
+in two stages, an IfcSlab each. Concrete pays by CY per type; the bars by
+weight.
 
 The rows ship in the Caltrans pack (caltrans/2025/b9-structure-approach); a
 project's tables merge over them. A slab picks its abutment detail by what
@@ -18,15 +22,18 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
+from collections.abc import Mapping
 
 from bimforge.author import family_dictionary as fd
 from bimforge.author.alignment import Alignment, _resolve_pob, check_pob_survey
+from bimforge.author.approach_slab_concrete import (DIAPHRAGM, GROUND, TOP, E1,
+                                                    SlabConcrete, seat_outline)
 from bimforge.author.approach_slab_rebar import (
     Opts, SlabGeom, chair_bars, detail_b, diaphragm_tie, edge_bars,
     joint_bars, joint_hardware, mat_bars, stagger_bars, tie_bars)
 from bimforge.author.approach_slab_section import ApproachSlabSection
 from bimforge.author.model import Element, StructureModel
-from bimforge.author.primitives import Bar, Prism, bar_role
+from bimforge.author.primitives import Bar, bar_role
 from bimforge.author.spatial import facility_default
 from bimforge.author.sweep import to_model, to_model_elev
 
@@ -56,6 +63,15 @@ def _slab_element_name(name: str, type_key: str) -> str:
     paycodes route concrete CY per slab type (Structural Concrete, Approach
     Slab (Type __))."""
     return f"{name} approach slab {type_key}"
+
+
+def _stage_names(s) -> list:
+    """The names a slab's concrete is placed under: its own, or one a
+    stage where B9-5 X-3's longitudinal joint places it in two."""
+    tag = s["name"]
+    if s.get("longitudinal_joint"):
+        return [f"{tag} stage 1", f"{tag} stage 2"]
+    return [tag]
 
 
 class _Frame:
@@ -308,6 +324,95 @@ def _slab_length(s, sec) -> float:
     return want
 
 
+def _e1(s, sec, sides) -> list:
+    """Each E-1 edge's X-1 geometry: the spec's overhang and wingwall (the
+    site's: "9" Max", "MATCH DECK OVERHANG"), the pack's drain and haunch."""
+    out = []
+    ws = s.get("wingwall_seat") or {}
+    for name in ws:
+        if sides.get({"left": 1.0, "right": -1.0}.get(name)) != "E-1":
+            raise ValueError(f"{s['name']}: wingwall_seat.{name} is for a Type "
+                             f"E-1 edge (B9-5 X-1), and edges.{name} is not E-1")
+    for side, kind in sides.items():
+        if kind != "E-1":
+            continue
+        name = "left" if side > 0 else "right"
+        site = ws.get(name)
+        need = ("overhang_in", "overhang_depth_in", "wall_in")
+        if not isinstance(site, Mapping) or any(site.get(k) is None for k in need):
+            raise ValueError(
+                f"{s['name']}: a Type E-1 edge needs wingwall_seat.{name} "
+                f"{{overhang_in, overhang_depth_in, wall_in}} (B9-5 X-1: the "
+                f"overhang \"9\" Max\", its depth \"MATCH DECK OVERHANG\", the "
+                f"wingwall's thickness): site facts, no default")
+        x1 = sec.need("wingwall_seat (B9-5 X-1)", sec.wingwall_seat)
+        out.append(E1(side=side, overhang=float(site["overhang_in"]) / 12.0,
+                      overhang_depth=float(site["overhang_depth_in"]) / 12.0,
+                      wall=float(site["wall_in"]) / 12.0,
+                      drain=float(x1["drain_in"]) / 12.0,
+                      haunch_w=float(x1["haunch_width_in"]) / 12.0,
+                      haunch_d=float(x1["haunch_depth_in"]) / 12.0))
+    return out
+
+
+def _concrete(s, sec, tie_key, ext_key, length, width, k, sides, joint, o):
+    """The slab's shaped concrete: the seat end the abutment detail draws,
+    the E-1 overhang and haunch, X-3's key, the end stagger."""
+    outline = seat_outline(sec, tie_key, s.get("paving_notch_in"),
+                           extension=bool(ext_key))
+    key = None
+    if joint and joint["alternative"] in ("drill_bond", "threaded_rod"):
+        kj = sec.need("longitudinal_joint.key (B9-5 X-3)",
+                      (sec.longitudinal_joint or {}).get("key"))
+        h = float(kj["height_in"]) / 12.0
+        key = {"depth": float(kj["depth_in"]) / 12.0,
+               "bottom": sec.thickness_ft / 2.0 - h / 2.0,
+               "top": sec.thickness_ft / 2.0 + h / 2.0}
+    return SlabConcrete(
+        outline, length, width, sec.thickness_ft, k, e1=_e1(s, sec, sides),
+        joint=joint, key=key,
+        stagger=[float(y) for y in s.get("end_stagger_lane_lines_ft") or ()],
+        cover={TOP: o.top_in / 12.0, GROUND: o.ground_in / 12.0,
+               DIAPHRAGM: o.diaphragm_in / 12.0})
+
+
+def _emit_slab(model, frame, s, sec, conc) -> None:
+    """The slab's concrete: one IfcSlab, or one a stage where X-3 places it
+    in two, its body the shells of its bands."""
+    tag = s["name"]
+    shells = conc.shells()
+    stages = sorted({st for st, *_ in shells})
+    cls = CLASSES.get(sec.type_key)
+    for stage in stages:
+        mine = [sh for sh in shells if sh[0] == stage]
+        geoms = []
+        for _st, verts, tris, _vol, plan in mine:
+            geoms.append({"kind": "mesh", "units": "ft",
+                          "verts": [frame.world(v) for v in verts],
+                          "tris": [list(t) for t in tris],
+                          "plan": [[frame.plan(x, y) for x, y in quad]
+                                   for quad in plan]})
+        vol = sum(sh[3] for sh in mine)
+        area = conc.plan_area(stage)
+        typed = {}
+        if cls and fd.has_class(cls):
+            path = ("b9", "types", sec.type_key)
+            typed = dict(
+                type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
+                family_class=cls, typed_late=True,
+                dimensions=_dimensions(cls, sec, s), volume_formula="box",
+                table_reads={path + ("length_ft",): "length_ft",
+                             path + ("thickness_ft",): "thickness_ft",
+                             path + ("design_span_ft",): "DesignSpan"})
+        name = _stage_names(s)[stage - 1] if stage else tag
+        model.add(Element(
+            _slab_element_name(name, sec.type_key), "IfcSlab", geometry=geoms,
+            layer="S-CONC-OTLN", predefined_type="APPROACH_SLAB", **typed,
+            quantities={"length_ft": conc.L, "width_ft": area / conc.L,
+                        "height_ft": vol / area, "area_sf": area,
+                        "volume_cf": vol}))
+
+
 @facility_default("bridge", parts=[{
     "match": ".",
     "part": {"name": "Abutment 1", "predefined_type": "ABUTMENT"},
@@ -340,31 +445,6 @@ def build(params: dict, ctx) -> StructureModel:
         frame = _Frame(align, ctx, float(s["station"]),
                        s.get("approach", "ahead"), z0)
         k = frame.sign * math.tan(math.radians(skew))
-        g = SlabGeom(L=length, W=width, T=sec.thickness_ft, k=k)
-        half = width / 2.0
-        corners = [frame.plan(k * y + a, y) for a, y in
-                   ((0.0, -half), (length, -half), (length, half), (0.0, half))]
-        cls = CLASSES.get(sec.type_key)
-        typed = {}
-        if cls and fd.has_class(cls):
-            path = ("b9", "types", sec.type_key)
-            typed = dict(
-                type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
-                family_class=cls, typed_late=True,
-                dimensions=_dimensions(cls, sec, s), volume_formula="box",
-                table_reads={path + ("length_ft",): "length_ft",
-                             path + ("thickness_ft",): "thickness_ft",
-                             path + ("design_span_ft",): "DesignSpan"})
-        p = Prism(_slab_element_name(tag, sec.type_key), corners, z0,
-                  z0 + sec.thickness_ft, dims_ft=(length, width), ifc="IfcSlab",
-                  layer="S-CONC-OTLN")
-        model.add(Element.from_geometry(
-            p.name, p, ifc_class="IfcSlab", layer="S-CONC-OTLN",
-            predefined_type="APPROACH_SLAB", **typed,
-            quantities={"length_ft": length, "width_ft": width,
-                        "height_ft": sec.thickness_ft, "area_sf": p.area_sf,
-                        "volume_cf": p.volume_cf}))
-
         tie_key, ext_key, tie_rod = _tie_key(s, sec)
         ft = bool(s.get("freeze_thaw", False))
         transverse = s.get("transverse", "normal")
@@ -372,12 +452,23 @@ def build(params: dict, ctx) -> StructureModel:
             raise ValueError(f"{tag}: transverse must be normal (to the lane "
                              f"lines) or bb (parallel to BB or EB, Note 4)")
         sides = _sides(s)
-        zones = {side: float(sec.edges[kind].get("zone_in", 0.0)) / 12.0
-                 for side, kind in sides.items()
-                 if kind in sec.edges and sec.edges[kind].get("zone_in")}
-        o = Opts(top_in=sec.cover("top", ft), bottom_in=sec.cover("bottom"),
-                 sides_in=sec.cover("sides"), transverse=transverse,
-                 joint=_joint(s), edge_zones=zones)
+        for side, kind in sides.items():
+            if kind not in sec.edges:
+                raise ValueError(f"{tag}: {sec.type_key} ({sec.sheet}) has no "
+                                 f"Type {kind} edge (have {sorted(sec.edges)})")
+        joint = _joint(s)
+        o = Opts(top_in=sec.cover("top", ft), ground_in=sec.cover("ground"),
+                 diaphragm_in=sec.cover("notch_extension_diaphragm"),
+                 transverse=transverse,
+                 joint=joint, edge_zones={
+                     side: float(sec.edges[kind].get("zone_in", 0.0)) / 12.0
+                     for side, kind in sides.items()
+                     if kind in sec.edges and sec.edges[kind].get("zone_in")})
+        conc = _concrete(s, sec, tie_key, ext_key, length, width, k, sides,
+                         joint, o)
+        g = SlabGeom(L=length, W=width, T=sec.thickness_ft, k=k, conc=conc)
+        _emit_slab(model, frame, s, sec, conc)
+
         for group, bars in _slab_bars(s, sec, g, o, tie_key, ext_key).items():
             _emit_bars(model, frame, tag, group, bars)
         _emit_pieces(model, frame, tag,
@@ -404,7 +495,8 @@ def _check_length_vs_type_key(params):
 
 def _check_pay_isolation(params):
     def check(model):
-        slab_names = {_slab_element_name(s["name"], s["slab_type"]) for s in params["slabs"]}
+        slab_names = {_slab_element_name(n, s["slab_type"])
+                      for s in params["slabs"] for n in _stage_names(s)}
         fail = []
         for e in model.elements:
             if e.ifc_class == "IfcSlab" and e.name not in slab_names:

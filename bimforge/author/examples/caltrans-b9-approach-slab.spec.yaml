@@ -1,8 +1,9 @@
 # Worked Caltrans B9 structure approach slab: one Type N (30) slab ahead
 # of a seat abutment (MR <= 2", the sealed joint) on a tangent, its
 # alignment at the project base, a Type E-1 edge on the left (on the
-# wingwall), a Type E-2 edge on the right and B9-5's drill-and-bond
-# longitudinal joint. The row is the Caltrans pack's B9-1 (tables_pack),
+# wingwall: its overhang, overhang depth and wall as X-1 draws them, 9",
+# 7" and 12"), a Type E-2 edge on the right and B9-5's drill-and-bond
+# longitudinal joint, the slab placed in two stages. The row is the Caltrans pack's B9-1 (tables_pack),
 # every bar of its sheet placed. The other types are
 # caltrans-b9-approach-slab-types. Fictitious -- nothing here is a project.
 #
@@ -20,6 +21,7 @@ params:
   - {name: Abut 1, slab_type: type_n_30, station: 100.0, skew_deg: 0.0, width_ft: 44.0, approach: ahead,
     abutment_type: seat, movement_rating_in: 1.0, joint: false, drainage: false, soffit_elev_ft: 310.0,
     edges: {left: E-1, right: E-2},
+    wingwall_seat: {left: {overhang_in: 9.0, overhang_depth_in: 7.0, wall_in: 12.0}},
     longitudinal_joint: {offset_ft: -4.0, stage1: left, alternative: drill_bond}}
 paycodes: ./caltrans-b9-approach-slab.paycodes.yaml
 outputs: {dxf: out/caltrans-b9-approach-slab.dxf, ifc: out/caltrans-b9-approach-slab.ifc,

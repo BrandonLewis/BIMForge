@@ -303,6 +303,61 @@
                 "description": "the slab's width across the roadway, ft, perpendicular to travel",
                 "exclusiveMinimum": 0,
                 "type": "number"
+              },
+              "wingwall_seat": {
+                "additionalProperties": false,
+                "description": "B9-5 X-1 at a Type E-1 edge, the site's: the slab's overhang past the wingwall (\"9\" Max\"), its depth (\"MATCH DECK OVERHANG\") and the wingwall's thickness, in.; required for each E-1 edge, no default",
+                "properties": {
+                  "left": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "overhang_depth_in": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      },
+                      "overhang_in": {
+                        "maximum": 9,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "wall_in": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "overhang_in",
+                      "overhang_depth_in",
+                      "wall_in"
+                    ],
+                    "type": "object"
+                  },
+                  "right": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "overhang_depth_in": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      },
+                      "overhang_in": {
+                        "maximum": 9,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "wall_in": {
+                        "exclusiveMinimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "overhang_in",
+                      "overhang_depth_in",
+                      "wall_in"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "object"
               }
             },
             "required": [

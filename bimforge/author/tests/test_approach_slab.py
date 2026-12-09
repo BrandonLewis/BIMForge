@@ -15,9 +15,14 @@ from bimforge.author.project import ProjectContext
 CTX = ProjectContext(name="b9", guid_ns=uuid.UUID(int=7))
 
 TABLE = caltrans.load_table("b9-structure-approach")
+#: X-1 as drawn: the overhang 9" ("9" Max"), 7" deep, on a 12" wingwall
+E1 = {"left": {"overhang_in": 9.0, "overhang_depth_in": 7.0, "wall_in": 12.0}}
 ALIGN = {"pob": {"station": 0.0, "northing": 0.0, "easting": 0.0},
          "run": [{"kind": "tangent", "bearing": "N 0-0-0 E", "length": 400.0}]}
-C = 2.0 / 12.0                                   # the pack's 2 in. covers
+C = 3.0 / 12.0                                   # the ground cover
+E = 3.0 / 12.0                                   # the end face's cover
+TP = 2.0 / 12.0                                  # the top's cover
+R5, R10 = 0.625 / 24.0, 1.27 / 24.0              # #5, #10 radii, ft
 
 
 def _params(**over):
@@ -32,6 +37,23 @@ def _params(**over):
 def _bars(m, part=""):
     return [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"
             and part in e.name]
+
+
+def _across(sp, rb=0.0, w=44.0):
+    """The stations across a w ft slab of bars of radius rb."""
+    return len(bar_stations(-w / 2 + C + rb, w / 2 - C - rb, sp))
+
+
+def _along(sp, rb, L=30.0, end=E, far=C):
+    """The stations along an unskewed L ft slab of bars of radius rb
+    normal to the lane lines: spaced over the slab, held off the end face
+    and the far end."""
+    return sum(1 for x in bar_stations(0.0, L, sp)
+               if end + rb - 1e-9 <= x <= L - far - rb + 1e-9)
+
+
+def _verts(m, name):
+    return [v for d in m.element(name).geometry for v in d["verts"]]
 
 
 def _marks(m, group="slab reinforcing"):
@@ -98,10 +120,9 @@ def test_slab_sits_in_the_model_frame_relative_to_the_base():
     p["alignment"] = {**ALIGN, "pob": {"station": 0.0, "northing": 1943000.0,
                                        "easting": 6594000.0}}
     m = build(p, ctx)
-    g = m.element("Abut 1 approach slab type_n_30").geometry
-    assert g.z_bot == pytest.approx(10.0)
-    assert g.z_top == pytest.approx(11.25)
-    xs, ys = [c[0] for c in g.base], [c[1] for c in g.base]
+    v = _verts(m, "Abut 1 approach slab type_n_30")
+    xs, ys, zs = zip(*v)
+    assert (min(zs), max(zs)) == (pytest.approx(10.0), pytest.approx(11.25))
     assert (min(xs), max(xs)) == (pytest.approx(-22.0), pytest.approx(22.0))
     assert (min(ys), max(ys)) == (pytest.approx(100.0), pytest.approx(130.0))
     # every bar of the mats lies in the slab's plan and depth (the ties
@@ -125,10 +146,11 @@ def test_a_local_pob_with_a_real_base_is_refused():
 def test_skew_preserves_volume_and_shears_the_footprint():
     v = {}
     for skew in (0.0, 30.0):
-        g = build(_params(skew_deg=skew), CTX).element(
-            "Abut 1 approach slab type_n_30")
-        v[skew] = g.quantities["volume_cf"]
-        seat = sorted(g.geometry.base, key=lambda c: c[1])[:2]
+        m = build(_params(skew_deg=skew), CTX)
+        v[skew] = m.element("Abut 1 approach slab type_n_30").quantities["volume_cf"]
+        seat = sorted({(round(x, 9), round(y, 9))
+                       for x, y, _ in _verts(m, "Abut 1 approach slab type_n_30")},
+                      key=lambda c: c[1])[:2]
         if skew:
             # the seat's two corners no longer share a station
             assert abs(seat[0][1] - seat[1][1]) == pytest.approx(
@@ -148,6 +170,8 @@ def test_skew_preserves_volume_and_shears_the_footprint():
     ({"slab_type": "type_r_30", "abutment_type": "diaphragm",
       "movement_rating_in": None}, "paving_notch_in"),
     ({"edges": {"left": "E-1"}, "slab_type": "type_eq_10"}, "no Type E-1"),
+    ({"edges": {"left": "E-1"}}, "wingwall_seat.left"),
+    ({"edges": {"left": "E-2"}, "wingwall_seat": E1}, "edges.left is not E-1"),
     ({"edges": {"left": "E-3"}}, "E-1, E-2 or none"),
     ({"edges": {"left": "E-2"}, "detail_b": {"side": "right", "form": "plate",
                                              "end_ft": 20.0}}, "E-2"),
@@ -182,34 +206,44 @@ def test_each_bar_is_its_own_element():
 
 def test_the_mats_are_spaced_and_cut_to_the_slab():
     """Section A-A on a 44 ft Type N: #10 @ 6 and #5 @ 18 along the lane
-    lines across the width inside cover, the #5 @ 6 and #5 @ 18 normal to
-    them along the 30 ft."""
+    lines across the width, each 3" plus its radius off the sides, the #5 @ 6
+    and #5 @ 18 normal to them along the 30 ft; the long bars run from 3"
+    off the end face to 3" off the far end, 3" over the soffit and 2" under
+    the top."""
     m = build(_params(), CTX)
     marks = _marks(m)
-    across = lambda sp: len(bar_stations(-22.0 + C, 22.0 - C, sp))
-    along = lambda sp: len(bar_stations(C, 30.0 - C, sp))
-    assert marks["bottom_long #10"] == across(0.5)
-    assert marks["top_long #5"] == across(1.5)
-    assert marks["bottom_tran #5"] == along(0.5)
-    assert marks["top_tran #5"] == along(1.5)
+    assert marks["bottom_long #10"] == _across(0.5, R10)
+    assert marks["top_long #5"] == _across(1.5, R5)
+    assert marks["bottom_tran #5"] == _along(0.5, R5)
+    assert marks["top_tran #5"] == _along(1.5, R5)
     long = [b for b in _bars(m, "bottom_long")]
     assert {round(b.quantities["length_ft"], 9) for b in long} == {
-        round(30.0 - 2 * C, 9)}
+        round(30.0 - E - C, 9)}
+    assert {round(b.geometry.pts[0][2], 9) for b in long} == {round(C + R10, 9)}
+    top = [b for b in _bars(m, "top_long")]
+    assert {round(b.geometry.pts[0][2], 9) for b in top} == {round(1.25 - TP - R5, 9)}
 
 
 def test_skew_cuts_the_transverse_bars_and_keeps_the_long_ones():
     """Normal to the lane lines, a transverse bar of a skewed slab is cut by
     its skewed ends: the acute corners take short bars, and none leaves the
-    parallelogram. The long bars keep their length."""
+    parallelogram. The long bars all keep one length, their cover held
+    normal to the skewed ends: 2" and 3", each plus the reach of the bar's
+    end, rb * sin(skew), stretched along the lane lines by 1/cos(skew)."""
     m0, m30 = build(_params(), CTX), build(_params(skew_deg=30.0), CTX)
-    long = lambda m: sum(b.quantities["weight_lb"] for b in _bars(m, "bottom_long"))
-    assert long(m30) == pytest.approx(long(m0))
+    s30, c30 = math.sin(math.radians(30.0)), math.cos(math.radians(30.0))
+    want = 30.0 - (E + C + 2 * R10 * s30) / c30
+    lengths = {round(b.quantities["length_ft"], 9) for b in _bars(m30, "bottom_long")}
+    assert lengths == {round(want, 9)}
+    assert len(_bars(m30, "bottom_long")) == len(_bars(m0, "bottom_long"))
     k = math.tan(math.radians(30.0))
+    root = math.sqrt(1.0 + k * k)
     for b in _bars(m30, "_tran"):
         for x, y, z in b.geometry.pts:
-            # along the line from the seat: on N 0 E the slab's left is -x
-            a = y - 100.0 + k * x
-            assert C - 1e-6 <= a <= 30.0 - C + 1e-6
+            # off BB: on N 0 E the slab's left is -x; the faces run with BB,
+            # so their cover is measured normal to it
+            a = (y - 100.0 + k * x) / root
+            assert E + R5 - 1e-6 <= a <= 30.0 / root - C - R5 + 1e-6
             assert abs(x) <= 22.0 - C + 1e-6
     tran = [b.quantities["length_ft"] for b in _bars(m30, "bottom_tran")]
     assert min(tran) < 44.0 - 2 * C - 1.0 and max(tran) == pytest.approx(44.0 - 2 * C)
@@ -227,20 +261,27 @@ def test_the_seat_ties_follow_the_movement_rating():
                     "slab reinforcing ties")
     jsa = _marks(build(_params(movement_rating_in=2.5), CTX),
                  "slab reinforcing ties")
-    across = lambda sp: len(bar_stations(-22.0 + C, 22.0 - C, sp))
-    assert sealed == {"tie_u #5": across(0.5), "tie_dowel #5": across(1.0),
+    assert sealed == {"tie_u #5": _across(0.5, R5), "tie_dowel #5": _across(1.0, R5),
                       "tie_cont #5": 2}
-    assert jsa == {"tie_hook #5": across(0.75), "tie_l #5": across(0.75),
-                   "tie_dowel #5": across(0.75), "tie_cont #5": 4}
+    assert jsa == {"tie_hook #5": _across(0.75, R5), "tie_l #5": _across(0.75, R5),
+                   "tie_dowel #5": _across(0.75, R5), "tie_cont #5": 4}
 
 
 def test_a_ties_drawn_legs_and_bends_make_its_length():
-    """The 2'-6" U: 30 in. legs out to out on a 10 in. leg, less the bend
-    deduction of its two 90 deg bends at 3.5 db (ACI 318: 6 db inside)."""
+    """The 2'-6" U, drawn 2" off the end face and 2 1/2" up, held to the
+    cover: its upright leg 3" clear of the end face (its axis 3 5/16" off),
+    its bottom leg 3" clear of the soffit, so its legs, their free ends where
+    drawn, are 2'-5" out to out on a 9 3/16" upright, less the bend deduction of its two 90 deg
+    bends at 3.5 db (ACI 318: 6 db inside)."""
     m = build(_params(), CTX)
     (u,) = {round(b.quantities["length_ft"], 9) for b in _bars(m, "tie_u")}
+    corner = _bars(m, "tie_u")[0].geometry.pts[2]
+    assert corner[1] - 100.0 == pytest.approx((3.0 + 0.3125) / 12.0)
+    assert corner[2] == pytest.approx((3.0 + 0.3125) / 12.0)
     r = standard_bend_r(5)
-    assert u == pytest.approx((30 + 10 + 30) / 12.0 - 2 * (2 * r - math.pi * r / 2))
+    legs = 32.0 - 3.3125
+    assert u == pytest.approx((legs + (12.5 - 3.3125) + legs) / 12.0
+                              - 2 * (2 * r - math.pi * r / 2))
     (d,) = {b.quantities["length_ft"] for b in _bars(m, "tie_dowel")}
     assert d == pytest.approx(2.0)               # "#5 x 2'-0""
 
@@ -273,10 +314,9 @@ def test_the_diaphragm_ties_and_their_hardware():
     """B9-1's diaphragm: the U @ 6, Cont Tot 2, and at each 3/4" rod @ 24
     its bolt, coupling nut, conduit, plate and nut, each its own element."""
     m = build(_params(abutment_type="diaphragm", movement_rating_in=None), CTX)
-    across = lambda sp: len(bar_stations(-22.0 + C, 22.0 - C, sp))
-    assert _marks(m, "slab reinforcing ties") == {"tie_u #5": across(0.5),
+    assert _marks(m, "slab reinforcing ties") == {"tie_u #5": _across(0.5, R5),
                                                   "tie_cont #5": 2}
-    n = across(2.0)
+    n = _across(2.0)
     kinds = Counter((e.ifc_class, e.predefined_type, e.object_type)
                     for e in m.elements if e.layer == "S-STEEL")
     assert kinds == {("IfcMechanicalFastener", None, "TIE_ROD"): n,
@@ -314,18 +354,21 @@ def test_the_edges():
     (Type E-2): #10 @ 6 Tot 5 and five bundles of two in place of the mats'
     long bars near the edge."""
     plain = build(_params(), CTX)
-    m = build(_params(edges={"left": "E-1", "right": "E-2"}), CTX)
+    m = build(_params(edges={"left": "E-1", "right": "E-2"}, wingwall_seat=E1), CTX)
     edges = _marks(m, "slab reinforcing edges")
-    along = lambda sp: len(bar_stations(C, 30.0 - C, sp))
-    assert edges == {"edge_cont #5": 5, "edge_tran #8": along(0.75),
-                     "edge_tran #5": along(1.5), "edge_cont #10": 15}
+    assert edges == {"edge_cont #5": 5, "edge_tran #8": _along(0.75, 0.5 / 12.0),
+                     "edge_tran #5": _along(1.5, R5), "edge_cont #10": 15}
     eight = _bars(m, "edge_tran #8")
     assert {round(b.quantities["length_ft"], 9) for b in eight} == {8.0}
     # E-2 stands in for the long bars within its zone of the right edge
     zone = 29.75 / 12.0
     lost = lambda name: (_marks(plain)[name] - _marks(m)[name])
-    ys = bar_stations(-22.0 + C, 22.0 - C, 0.5)
-    assert lost("bottom_long #10") == sum(1 for y in ys if y + 22.0 < zone)
+    ys = bar_stations(-22.0 + C + R10, 22.0 - C - R10, 0.5)
+    right = sum(1 for y in ys if y + 22.0 < zone)
+    # E-1's overhang (9" wide, 7" deep) holds no bottom bar, nor does its
+    # 3" cover plus a bar's radius off the overhang's step
+    left = sum(1 for y in ys if 22.0 - y < (9.0 + 3.0) / 12.0 + R10)
+    assert lost("bottom_long #10") == right + left
     assert run_pre(m).passed
 
 
@@ -358,8 +401,7 @@ def test_the_longitudinal_joint(alternative, extra):
     joint = {"offset_ft": 2.0, "stage1": "left", "alternative": alternative,
              **extra}
     m = build(_params(longitudinal_joint=joint), CTX)
-    along = len(bar_stations(C, 30.0 - C, 0.5))
-    assert _marks(m)["bottom_tran #5"] == 2 * along
+    assert _marks(m)["bottom_tran #5"] == 2 * _along(0.5, R5)
     if alternative == "drill_bond":
         d = _bars(m, "joint_dowel")
         assert d and {round(b.quantities["length_ft"], 9) for b in d} == {1.75}

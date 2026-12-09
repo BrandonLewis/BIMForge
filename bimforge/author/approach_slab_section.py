@@ -17,11 +17,15 @@ caltrans/2025/b9-structure-approach`, transcribed from B9-1 to B9-5); a project'
             ties: {seat_sealed: [...], seat_jsa: [...], diaphragm: [...]}
             edges: {E-1: {...}, E-2: {...}}
             end_stagger: {size: 6, length_in: 96.0, each_mat: 3, ...}
+            seat_end: {seat_sealed: {outline: [[0, 15], [0, 0]]}, ...}
         chair: {...}
         diaphragm_tie: {...}
         detail_b: {...}
         longitudinal_joint: {...}
-        cover_in: {top: 2.0, top_freeze_thaw: 2.5, bottom: 2.0, sides: 2.0}
+        paving_notch_extension: {from_in: 5.5, to_in: 11.5, depth_in: 18}
+        wingwall_seat: {drain_in: 2, haunch_width_in: 24, haunch_depth_in: 5}
+        cover_in: {top: 2.0, top_freeze_thaw: 2.5, ground: 3.0,
+                   notch_extension_diaphragm: 2.0}
 
 The pack's header says how each value was read. Nothing here is a value of
 its own: a row missing what a slab picks fails loud, naming it.
@@ -97,6 +101,9 @@ class ApproachSlabSection:
         self.detail_b = b9.get("detail_b")
         self.longitudinal_joint = b9.get("longitudinal_joint")
         self.cover_in = dict(b9.get("cover_in") or {})
+        self.seat_ends = dict(row.get("seat_end") or {})
+        self.notch_extension = b9.get("paving_notch_extension")
+        self.wingwall_seat = b9.get("wingwall_seat")
 
     @property
     def key_length_ft(self) -> float:
@@ -119,7 +126,17 @@ class ApproachSlabSection:
                 f"detail (have {sorted(self.ties)})")
         return list(self.ties[key])
 
+    def seat_end(self, key: str) -> dict:
+        """The slab's concrete at the seat end for one abutment detail."""
+        if key not in self.seat_ends:
+            raise ValueError(
+                f"{self.type_key} ({self.sheet}) has no seat_end for its "
+                f"{key!r} abutment detail (have {sorted(self.seat_ends)})")
+        return dict(self.seat_ends[key])
+
     def cover(self, face: str, freeze_thaw: bool = False) -> float:
-        """Clear cover, inches, at the top, bottom or sides."""
+        """Clear cover, inches, under the top, off every other face
+        (`ground`) or off the notch extension's side against the existing
+        diaphragm."""
         key = "top_freeze_thaw" if face == "top" and freeze_thaw else face
         return float(self.need(f"cover_in.{key}", self.cover_in.get(key)))
