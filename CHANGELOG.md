@@ -2,6 +2,21 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## 0.1.138 — 2026-12-08
+
+**`TinGround`: ground elevation on a TIN.** A corridor ground beside
+`PlaneGround` and `GridGround`, from points (northing, easting, elevation) and
+faces into them. `z(n, e)` interpolates exactly within the containing triangle
+and raises off the TIN or in a hole; `z_many` gives NaN there. Zero-area faces
+are dropped; where triangles overlap, the first in face order wins. Plan
+lookup is a grid sized from the ordinary faces; faces whose box spans many of
+its cells (the hull triangles of a TIN without a boundary) go in a coarser
+grid of their own, so a TIN without a boundary stays cheap to build and a
+single `z` stays well under a millisecond (0.14 ms on a 2.57M-face highway
+surface with 10,864 such faces). `from_npz` reads a surface file (`points`,
+`faces`, `info` with `"axes": "NEZ"`) from a path or file object; a file numpy
+cannot read (truncated, corrupt) raises ValueError, as a malformed one does.
+
 ## 0.1.137 — 2026-12-07
 
 **For BidSheet.ai and every takeoff reader: D89 and D90 headwalls draw each
