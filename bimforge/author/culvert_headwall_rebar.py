@@ -133,3 +133,50 @@ def headwall_bars(wall_length: float, wall_h: float, footing_w: float,
     out += rd.bars
 
     return out
+
+
+#: D90 Section F-F: the cutoff wall's "#4 U @ 12" and "ADDITIONAL #4 BARS"
+CUTOFF_BAR_SIZE, CUTOFF_U_SPACING_IN = 4, 12.0
+#: the additional #4s: three levels, each face (the elevation's #4 leader
+#: on three lines; F-F's six dots, two inside the footing)
+CUTOFF_LONG_COUNT = 6
+
+
+def cutoff_bars(wall_length: float, y0: float, y1: float, footing_t: float,
+                depth: float, cover_in: float = 2.0) -> list:
+    """Section F-F's cutoff wall bars, "in addition to regular wall Reinf",
+    each placed in the headwall's frame (x along the wall, y across it, z up
+    from the top of footing): the cutoff runs y0 to y1 under the footing,
+    its bottom `depth` (4'-0") below the top of footing.
+
+    Neither bar is dimensioned, so each is the drawn shape held to cover
+    `c`. F-F draws the U's legs up through the footing to just under its
+    top, so a U runs from c under the top of footing, down each face of the
+    cutoff, across its bottom: one at each 12 in station along the wall,
+    the stations spread between the bars' covered limits. The six
+    additional #4s run the wall's length less c each end, inside the U's
+    legs at F-F's three levels: in the U's bottom corners, one cover over
+    the footing's bottom (the pair F-F draws inside the footing), and
+    midway between."""
+    c = cover_in / 12.0
+    out: list = []
+    ru = RebarBuilder(size=CUTOFF_BAR_SIZE, cover_in=cover_in,
+                      spacing_in=CUTOFF_U_SPACING_IN)
+    a = ru.axis_drop
+    ya, yb, zb = y0 + a, y1 - a, -depth + a
+    for x in bar_stations(a, wall_length - a, CUTOFF_U_SPACING_IN / 12.0):
+        ru.bar("cutoff_stirrup", "cutoff wall",
+               [(x, ya, -c), (x, ya, zb), (x, yb, zb), (x, yb, -c)], "U")
+    out += ru.bars
+    rl = RebarBuilder(size=CUTOFF_BAR_SIZE, cover_in=cover_in,
+                      spacing_in=CUTOFF_U_SPACING_IN)
+    inset = (ru.db + rl.db) / 2.0             # inside the U, touching it
+    z_low = zb + inset
+    z_high = -footing_t + c + rl.db / 2.0
+    levels = (z_low, (z_low + z_high) / 2.0, z_high)
+    for z in levels:
+        for y in (ya + inset, yb - inset):
+            rl.bar("cutoff_long", "cutoff wall",
+                   [(c, y, z), (wall_length - c, y, z)], "straight")
+    out += rl.bars
+    return out

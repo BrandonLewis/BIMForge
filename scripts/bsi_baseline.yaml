@@ -51,6 +51,8 @@ accepted:
       - concrete-barrier-842-ifc4
       - d90-headwall-pipe-wall
       - d90-headwall-pipe-wall-ifc4
+      - d90-headwall-type-c
+      - d90-headwall-type-c-ifc4
       - demo-box
       - demo-box-facility-part
       - demo-box-facility-part-ifc4
