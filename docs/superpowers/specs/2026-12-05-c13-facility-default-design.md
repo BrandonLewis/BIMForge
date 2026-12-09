@@ -41,7 +41,7 @@ def build(params, ctx, ...):
 
 All in `registry.build_from_spec`, which is the only path that knows the family. A model built in Python and passed to `emit_ifc` stays opt-in, exactly as today.
 
-1. Before the family builds (`registry.facility_default_ctx`), if `ctx.facility is None`, the schema has facilities (`schema_has_facilities`) and the family declares a default, the context the family is built with gets `Facility(kind, name=None, predefined_type=...)`. The name defaults to the model's name, as it does today. It is set before the build, not after, so the geometry a family sweeps with `origin=ctx` and the alignments it declares hold one context (`emit_alignment` keys alignments on it; a context replaced after the build would write an alignment twice, #166 review).
+1. Before the family builds (`registry.facility_default_ctx`), if `ctx.facility is None`, the schema has facilities (`schema_has_facilities`) and the family declares a default, the context the family is built with gets `Facility(kind, name=ctx.name, predefined_type=...)`: the facility is named for the project, not the family (the user's call after #166; a declared facility with no name still takes the model's). It is set before the build, not after, so the geometry a family sweeps with `origin=ctx` and the alignments it declares hold one context (`emit_alignment` keys alignments on it; a context replaced after the build would write an alignment twice, #166 review).
 2. Parts, first source wins. Each step fills only elements with no `spatial_part` yet, as `apply_spatial_parts` already does:
    1. the family setting `Element.spatial_part` itself;
    2. the spec's `spatial_parts` (already applied before `pc_mod.apply`);
@@ -80,7 +80,7 @@ Before touching `culvert-headwall` (D90), message a-10, who is working in that f
 
 - `spatial`: `building` is a kind. `Facility.from_spec("building")` builds one, and with `name` or `predefined_type` it is refused. The decorator refuses an unknown kind and `building`. `parts` accepts a list or a callable.
 - `facility: building` on IFC4X3 writes Site > Building > Storey with every root's GlobalId and class the same as a no-facility build of the same example with no family default (the old behaviour).
-- For every shipped example: built with its `project.facility` removed on IFC4X3, the file's spatial tree (classes, PredefinedTypes, part names and usage types, nesting, and each element's container, by element GlobalId) equals the tree built with it. The facility's own Name is not compared: the example names it, the default takes the model's name. This is the test that the defaults table matches the examples. It covers the computed parts for bridge-standard and culvert-wingwall.
+- For every shipped example: built with its `project.facility` removed on IFC4X3, the file's spatial tree (classes, PredefinedTypes, part names and usage types, nesting, and each element's container, by element GlobalId) equals the tree built with it. The facility's own Name is not compared: the example names it, the default takes the project's name. This is the test that the defaults table matches the examples. It covers the computed parts for bridge-standard and culvert-wingwall.
 - Precedence:
   - a spec `spatial_parts` rule beats the default for the elements it matches, and the default fills the rest;
   - a paycodes rule does the same;

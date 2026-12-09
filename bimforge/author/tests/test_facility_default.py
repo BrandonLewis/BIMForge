@@ -171,7 +171,7 @@ def test_a_spec_with_no_facility_gets_the_familys(tmp_path, family_dir):
     f = _ifc(built)
     assert not f.by_type("IfcBuilding") and not f.by_type("IfcBuildingStorey")
     (road,) = f.by_type("IfcRoad")
-    assert road.Name == "demo-box"                 # the model's name
+    assert road.Name == "Demo Box Structure"       # the project's name
     (part,) = f.by_type("IfcRoadPart")
     assert (part.Name, part.PredefinedType, part.UsageType) == (
         "Roadside", "ROADSIDE", "LATERAL")
@@ -189,6 +189,17 @@ def test_a_declared_facility_is_not_replaced(tmp_path, family_dir):
     assert [x.is_a() for x in _civil(f)] == ["IfcFacility"]
     assert not f.by_type("IfcFacilityPart")         # no default parts
     assert "note: no project.facility" not in err
+
+
+def test_a_declared_facility_with_no_name_keeps_the_models(tmp_path):
+    # the default takes the project's name; a declared facility's is the
+    # spec's own, and with none it is still the model's
+    built, _ = build_example(
+        tmp_path / "b", "demo-box",
+        lambda t: without_facility(t).replace(
+            "  guid_ns:", "  facility: {kind: road}\n  guid_ns:"))
+    (road,) = _ifc(built).by_type("IfcRoad")
+    assert road.Name == "demo-box"
 
 
 _SEEING = '''

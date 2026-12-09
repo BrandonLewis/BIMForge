@@ -1,6 +1,6 @@
 # culvert-headwall: Caltrans D90 pipe-culvert headwalls (inlet) and
-# endwalls (outlet) with Type A/B/C flared wingwalls on one continuous
-# B3 Type-1 footing (families/culvert_headwall.py, with
+# endwalls (outlet) with Type A/B flared wingwalls on one continuous
+# B3 Type-1 footing, or D90's Type C wall (wall_type: C) (families/culvert_headwall.py, with
 # culvert_headwall_section.py, culvert_headwall_wingwall.py and
 # culvert_headwall_rebar.py).
 #
@@ -17,11 +17,15 @@
 # spec_schema's docstring records (stricter JSON types; input physically
 # impossible or silently lost, said at its rule). spec-check is not the
 # whole of the build's checks. Not repeated here, met only on building:
-# the pipe opening must fit inside the panel (culvert_headwall_section's
-# containment guard, skew and end mitres included); the footing must not
-# self-intersect in plan (a skew or flare too extreme); the pipe's outside
-# crown 1'-0" Min, 4'-0" Max below FG (D90's Type A and B elevation, read
-# on design H, center_z_ft, dia_ft and wall_t_ft); an endwall's flow
+# the pipe opening must fit inside the panel, or a Type C wall's notch
+# clear its ends (culvert_headwall_section's containment guard, skew and
+# end mitres included); the footing must not self-intersect in plan (a
+# skew or flare too extreme); the pipe's outside crown 1'-0" Min, 4'-0" Max
+# below FG (D90's Type A and B elevation, read on design H, center_z_ft,
+# dia_ft and wall_t_ft); a Type C wall's design H 0.6 Dia + 6" and its
+# pipe's center_z_ft dia_ft / 2 + 0.5 (Section F-F, each read on dia_ft);
+# a cutoff wall deeper than the footing (Section F-F's 4'-0", read on the
+# B3 row's F); an endwall's flow
 # line may not sit above a headwall's; a slope case's rise is held to its
 # group's limit (WallSection._slope_rise); a tables d90 that
 # still says type_c_barrier is refused; the Type 836 section must be one
@@ -51,9 +55,31 @@ params:
         additionalProperties: false
         # culvert_headwall: a slope case takes the slope's rise, level
         # ground none (WallSection._slope_rise); the barrier is D90 Note 2's
-        # option on a Type B wall in Case 1. A wing type is matched exactly,
-        # as the build tests it
+        # option on a Type B wall in Case 1; a Type C wall (_check_type_c) is
+        # B3-1B or B3-1C with no wings, parapet or barrier, and Section F-F's
+        # cutoff wall is its alone. A wing type is matched exactly, as the
+        # build tests it
         allOf:
+          - if:
+              required: [wall_type]
+            then:
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [2, 3]}
+                    - {type: string, pattern: '^\s*[23]\s*(?![\s\S])'}
+                wingwalls: {maxItems: 0}
+                barrier: {const: false}
+                # culvert_headwall._check_type_c: the inside invert 6" over
+                # the top of footing, the outside above it (at 6" the notch
+                # closes on the panel's bottom edge)
+                pipe: {properties: {wall_t_ft: {exclusiveMaximum: 0.5}}}
+              not: {required: [parapet_ft]}
+            else:
+              properties:
+                cutoff_wall: {const: false}
+                # culvert_headwall.PIPE_DIA_FT: the Type A and B elevation
+                pipe: {properties: {dia_ft: {maximum: 15}}}
           - if:
               required: [loading_case]
               properties:
@@ -106,6 +132,20 @@ params:
             default: false
             description: "the Type 836 barrier (B11-80) across the headwall
               and its wings: D90 Note 2's option on a Type B wall in Case 1"
+          # culvert_headwall._wall_type: exactly C, or absent
+          wall_type:
+            const: C
+            description: "D90's Type C wall (the TYPE C WALL detail,
+              Section F-F): a straight wall, no wingwalls, its design H
+              0.6 Dia + 6\" to a top 0.6 Dia over the pipe's inside invert,
+              so the pipe's crown passes above it; B3-1B or B3-1C (Note 3).
+              Absent: Types A and B, which the wings name"
+          cutoff_wall:
+            type: boolean
+            default: false
+            description: "Section F-F's cutoff wall, \"if required and as
+              directed by the Engineer\", a Type C wall's: 1'-0\" wide under
+              the footing's toe edge, to 4'-0\" below the top of footing"
           kind: {enum: [headwall, endwall], default: headwall,
                  description: "headwall: the inlet; endwall: the outlet,
                    whose flow line may not sit above an inlet's"}
@@ -116,7 +156,8 @@ params:
                           wall and footing are the B3 Type-1 row of the
                           loading case's smallest tabulated H at or above
                           it, with WallSection._lookup_key's 0.5 ft grace
-                          (B3; D90 Note 5)"}
+                          (B3; D90 Note 5). A Type C wall's is 0.6 Dia +
+                          6\" (Section F-F), to its top"}
           length_ft: {type: number, exclusiveMinimum: 0,
                       description: "headwall panel length, ft"}
           # culvert_headwall_section._MAX_SKEW_DEG: the build refuses
@@ -146,11 +187,13 @@ params:
             required: [dia_ft, center_ft]
             additionalProperties: false
             properties:
-              # culvert_headwall.PIPE_DIA_FT: D90's Type A and B elevation
-              dia_ft: {type: number, minimum: 5, maximum: 15,
+              # culvert_headwall.PIPE_DIA_FT and TYPE_C_DIA_MIN_FT; the
+              # maximum is the Type A and B elevation's (allOf above)
+              dia_ft: {type: number, minimum: 5,
                        description: "the pipe's inside diameter, ft, D90's
                          Dia: \"Dia = 5'-0\" Min, 15'-0\" Max\" (the Type A
-                         and B elevation)"}
+                         and B elevation); a Type C wall's \"Dia=60\" OR
+                         GREATER\""}
               # culvert_headwall._wall_t: a number, 0 or more
               wall_t_ft: {type: number, minimum: 0, default: 0,
                           description: "the pipe's wall thickness, ft: the
@@ -170,9 +213,11 @@ params:
                 type: string
                 pattern: '^\s*([Rr][Cc][Pp]?|[Cc][Oo][Nn][Cc][Rr][Ee][Tt][Ee]|[Mm][Ee][Tt][Aa][Ll]|[Cc][Mm][Pp]|[Ss][Tt][Ee][Ee][Ll])\s*$'
                 default: rc
-                description: "rc, rcp or concrete takes the D90 Note 6
-                  distribution bars (d90.schedule.pipe_dist); metal, cmp
-                  or steel takes hook bolts, no bars; any case"
+                description: "rc, rcp or concrete takes the bars
+                  d90.schedule.pipe_dist sizes and counts (Types A and B,
+                  the \"2-#6 O\" hoops round the opening; Type C, its
+                  \"#6 BARS FOR RC PIPES\" beside the pipe); metal, cmp or
+                  steel takes hook bolts, no bars; any case"
           wingwalls:
             type: array
             # exception 2: the build keeps one wing per side, a later one
@@ -185,12 +230,12 @@ params:
               required: [type]
               additionalProperties: false
               properties:
-                # culvert_headwall.NOT_BUILT: D90's Type C wall stands
-                # below the pipe's crown, which the panel's opening cannot
+                # culvert_headwall._check_d90: D90's Type C wall has no
+                # wings; it is wall_type: C
                 type: {type: string, minLength: 1, not: {const: C},
                        description: "a key of the project's d90.wingwalls
                          catalog: D90's wall type A or B (the barrier is
-                         Type B's); Type C is not built"}
+                         Type B's); Type C is wall_type: C, no wings"}
                 side: {enum: [left, right], default: left}
                 footing: {enum: [flat, swept, stepped], default: flat,
                           description: "the wing's top of footing: level,

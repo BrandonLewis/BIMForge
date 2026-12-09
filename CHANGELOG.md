@@ -2,7 +2,25 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.137 — 2026-12-07
+
+**For BidSheet.ai and every takeoff reader: D89 and D90 headwalls draw each
+bar, cut at the pipe opening (P.13).** D89 (`pipe-headwall`) wrote its
+steel as one element a headwall, the sheet's Reinf LB/LF times the length;
+the sheet says that figure leaves out the added diagonals and makes no
+deduction for the pipe. It now draws each bar the sheet shows, one element
+a mark and size (`<name> headwall reinforcing <mark> #<size>`), cut at the
+opening less cover, with Note 4's replacement bars, the diagonals and the
+hoops round the opening; a plain wall comes within a few percent of the
+sheet's LB/LF on every row. D90 (`culvert-headwall`) cuts its wall
+verticals at the opening and adds the bars the sheet draws round it (Note 6,
+Sections C-C and D-D); its `pipe_dist` bars are now the "2-#6 O" hoops. D89
+also gains D89B (Cases II and III) and a required `loading_case`; its
+example's headwalls are Case I. GlobalIds: the D89 example's three
+`HWn headwall reinforcing` elements are retired (each split into its marks,
+new elements to BidSheet); its other elements and every D90 element keep
+their ids. The two examples' file-order relationship and property-set ids
+renumber (re-recorded in `example_globalids.json`).
 
 **For every IFC reader: each element now carries `BIMForge_Fingerprint`
 (C.16).** `build` and `dxf2bim` write it on every IfcElement: a hash each of
@@ -27,8 +45,9 @@ it is built as, and its parts:
 - the road corridor: an IfcRoad;
 - the demo box, spillway and pipe supports: an IfcFacility.
 
-The build prints a one-line note when it does this. In such a file the
-IfcBuilding and IfcBuildingStorey are gone and the facility and its parts
+The default facility is named for the project (`project.name`), not the
+family. The build prints a one-line note when it does this. In such a file
+the IfcBuilding and IfcBuildingStorey are gone and the facility and its parts
 are new. The relationships and other roots after them in the file may take
 new GlobalIds, but **no element's GlobalId changes**. To keep the old tree,
 write `project.facility: building` (new). Nothing changes for:
@@ -44,6 +63,18 @@ parts. Such rules on a spec with no facility used to be ignored with a
 note; on IFC4X3 they now apply, and a rule that leaves a part with nothing
 contained in it (one that places only the members of a handrail or barrier
 run) fails the build's empty-part check.
+
+**Alignments take station equations, azimuth tangents and profiles from
+PVIs; all three are additive.** `Alignment(..., equations=[{"sta_internal",
+"sta_back", "sta_ahead"}, ...])` carries station equations, with
+`to_internal(printed, region=None)` and `to_printed(internal)` going between
+printed and internal stations; every existing station argument stays
+internal. A run tangent may give `"azimuth"` (degrees clockwise from north)
+in place of `"bearing"`. A numeric curve `delta` is decimal degrees, and a
+negative one is refused: the direction comes from `turn`. `Profile.from_pvis`
+builds a profile from `{"sta", "elev", "curve_length"}` PVIs, with a PVI
+that has no vertical curve as an angle point, and `Profile.elev` and
+`Profile.grade` no longer divide by zero on a zero-length curve.
 
 ### Fixed
 

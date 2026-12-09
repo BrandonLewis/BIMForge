@@ -38,7 +38,15 @@ def test_spec_schema_for_one_family_with_a_pack(capsys):
                  "caltrans/2025/d89-pipe-headwall"]) == 0
     out = json.loads(capsys.readouterr().out)
     h = out["properties"]["headwalls"]["items"]["properties"]["design_h_ft"]
-    assert "maximum" in h
+    # D89's H is looked up in the loading case's table (D89A Case I, D89B
+    # Cases II and III): no one maximum holds every item, so each table is
+    # named for the items it checks, and spec-check holds them to it
+    lines = h["description"].split("\n")
+    for table in ("headwall", "headwall_case_2_3"):
+        assert any(f": {table} > the smallest row covering design_h_ft, "
+                   f"for items with loading_case as listed" in line
+                   for line in lines), table
+    assert "maximum" not in h
 
 
 def test_spec_schema_for_an_undeclared_family(capsys):

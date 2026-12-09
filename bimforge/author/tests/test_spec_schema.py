@@ -1,6 +1,7 @@
 """The spec's published schema (W.14): bimforge.author.spec_schema."""
 from __future__ import annotations
 
+import copy
 import json
 import shutil
 import sys
@@ -975,8 +976,9 @@ def _d90_text(path, old, new):
 
 
 def test_type_c_is_refused_and_a_lower_case_c_is_not_type_c(tmp_path):
-    # the build's Type C test is exact (NOT_BUILT["C"]): a catalog key c
-    # and type c wings are a project's own type, built
+    # the build's Type C test is exact (_check_d90's "C" in wing types: D90's
+    # Type C is wall_type: C, no wings): a catalog key c and type c wings
+    # are a project's own type, built
     def lower_c(t):
         d90 = t["d90"]
         d90["wingwalls"]["c"] = d90["wingwalls"].pop("C")
@@ -1031,6 +1033,75 @@ def test_d90_rules_are_in_the_schema(tmp_path, old, new, where):
     _d90_text(path, old, new)
     probs = ss.failing(ss.check_spec(path))
     assert any(p.path == where for p in probs), probs
+
+
+def _d90_type_c(tmp_path, change, pipe=None):
+    """The D90 example with its inlet made D90's Type C wall on a B3-1B row
+    (the B3 pack's), then `change` (and `pipe`) applied to it."""
+    def case_2(t):
+        from bimforge import caltrans
+        t["type_1_case_2"] = caltrans.load_table(
+            "b3-retaining-wall")["type_1_case_2"]
+    path = _d90_spec(tmp_path, case_2)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    s = doc["params"]["structures"][0]
+    for k in ("wingwalls", "skew_deg"):
+        s.pop(k)
+    s.update(wall_type="C", loading_case=2, slope_rise_ft=6.0,
+             design_h_ft=3.5, length_ft=12.0,
+             pipe={"dia_ft": 5.0, "center_ft": 6.0, "material": "rc"})
+    s.update(change)
+    s["pipe"].update(pipe or {})
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    return path
+
+
+def test_a_type_c_wall_passes_the_schema(tmp_path):
+    assert ss.check_spec(_d90_type_c(tmp_path, {"cutoff_wall": True})) == []
+    # the Type A and B elevation's 15'-0" Max is not Type C's
+    assert ss.check_spec(_d90_type_c(
+        tmp_path, {"design_h_ft": 10.1, "length_ft": 18.0},
+        {"dia_ft": 16.0, "center_ft": 9.0})) == []
+
+
+@pytest.mark.parametrize("change, pipe, where", [
+    # D90 Note 3: B3-1B or B3-1C
+    ({"loading_case": 1, "slope_rise_ft": None}, None,
+     "params.structures[0].loading_case"),
+    ({"wingwalls": [{"type": "A", "side": "left"}]}, None,
+     "params.structures[0].wingwalls"),
+    ({"barrier": True}, None, "params.structures[0].barrier"),
+    ({"parapet_ft": 1.0}, None, "params.structures[0]"),
+    # the inside invert 6" over the top of footing, the outside above it
+    ({}, {"wall_t_ft": 0.75}, "params.structures[0].pipe.wall_t_ft"),
+    # at 6" the outside touches the footing and the notch the panel's bottom
+    ({}, {"wall_t_ft": 0.5}, "params.structures[0].pipe.wall_t_ft"),
+    # exactly C, or absent
+    ({"wall_type": "c"}, None, "params.structures[0].wall_type"),
+    # "Dia=60" OR GREATER"
+    ({}, {"dia_ft": 4.5}, "params.structures[0].pipe.dia_ft"),
+])
+def test_type_c_rules_are_in_the_schema(tmp_path, change, pipe, where):
+    drop = [k for k, v in change.items() if v is None]
+    path = _d90_type_c(tmp_path, {k: v for k, v in change.items()
+                                  if v is not None}, pipe)
+    if drop:
+        doc = yaml.safe_load(path.read_text("utf-8"))
+        for k in drop:
+            doc["params"]["structures"][0].pop(k)
+        path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    probs = ss.failing(ss.check_spec(path))
+    assert any(p.path == where for p in probs), probs
+
+
+def test_the_cutoff_wall_is_the_type_c_walls_in_the_schema(tmp_path):
+    path = _d90_spec(tmp_path, lambda t: None)
+    _d90_text(path, "design_h_ft: 6.5\n      length_ft: 10.0\n      skew_deg: 15.0",
+              "design_h_ft: 6.5\n      cutoff_wall: true\n      length_ft: 10.0\n"
+              "      skew_deg: 15.0")
+    probs = ss.failing(ss.check_spec(path))
+    assert any(p.path == "params.structures[0].cutoff_wall" for p in probs), \
+        probs
 
 
 PIPE_SUPPORTS = EXAMPLES / "pipe-supports.spec.yaml"
@@ -1282,14 +1353,26 @@ def _nodes(node, key):
             yield from _nodes(v, key)
 
 
+def _one_table_d89():
+    """pipe-headwall's schema with one selector, D89A's table for every
+    headwall (as it was before D89B): the static bound's subject on real
+    rows, since the shipped family picks its table by loading case."""
+    doc = copy.deepcopy(ss._schema_doc("pipe-headwall"))
+    doc["selectors"] = [{"each": "headwalls[]", "steps": [
+        {"into": "headwall"}, {"round_up": "design_h_ft",
+                               "keys": "feet_inches"}]}]
+    return doc
+
+
 def test_specialise_puts_a_pack_s_rows_in_the_schema():
-    sch = ss.specialise("pipe-headwall", ["caltrans/2025/d89-pipe-headwall"])
+    from bimforge import caltrans
+    tables = caltrans.load_table("d89-pipe-headwall")
+    sch = ss._standalone(ss._specialised(
+        _one_table_d89(), tables, "caltrans/2025/d89-pipe-headwall"))
     h = (sch["properties"]["headwalls"]["items"]["properties"]
          ["design_h_ft"])
-    from bimforge import caltrans
-    rows = caltrans.load_table("d89-pipe-headwall")["headwall"]
     assert h["maximum"] == pytest.approx(
-        max(ss._key_value(k, "feet_inches") for k in rows))
+        max(ss._key_value(k, "feet_inches") for k in tables["headwall"]))
     assert "caltrans/2025/d89-pipe-headwall" in h["description"]
     # the static description is kept, the pack's line added under it
     assert h["description"].startswith(
@@ -1298,10 +1381,23 @@ def test_specialise_puts_a_pack_s_rows_in_the_schema():
     jsonschema.Draft202012Validator.check_schema(sch)
     # a spec's design H past the last row is refused by the schema itself
     v = jsonschema.Draft202012Validator(sch)
-    item = {"name": "HW1", "design_h_ft": h["maximum"] + 0.1,
-            "length_ft": 10.0}
+    item = {"name": "HW1", "loading_case": 1,
+            "design_h_ft": h["maximum"] + 0.1, "length_ft": 10.0}
     assert any(e.validator == "maximum" for e in v.iter_errors(
         {"headwalls": [item]}))
+
+
+def test_specialise_names_d89s_table_per_loading_case():
+    # D89A for Case I, D89B for Cases II and III: a bound per case, so no
+    # maximum, a line per table
+    sch = ss.specialise("pipe-headwall", ["caltrans/2025/d89-pipe-headwall"])
+    h = (sch["properties"]["headwalls"]["items"]["properties"]
+         ["design_h_ft"])
+    assert "maximum" not in h
+    for table in ("headwall >", "headwall_case_2_3 >"):
+        assert f"caltrans/2025/d89-pipe-headwall: {table}" in \
+            h["description"], table
+    jsonschema.Draft202012Validator.check_schema(sch)
 
 
 def test_specialise_takes_a_ref_without_its_edition():
@@ -1408,12 +1504,11 @@ def test_specialise_names_the_tables_a_group_picks_among():
     assert "(+0.001 grace)" in wall_type["description"]
 
 
-#: the packs each bounded family is specialised against in the test below
-#: (culvert-headwall's selectors are one per loading case, behind a where,
-#: so it carries no table bound: its design H is D90's 21 ft, in its schema)
-_BOUND_PACKS = {
-    "pipe-headwall": ["caltrans/2025/d89-pipe-headwall"],
-}
+#: the packs each bounded family is specialised against in the test below.
+#: None today: culvert-headwall's and pipe-headwall's selectors are one per
+#: loading case, behind a where, so they carry no table bound (D90's design
+#: H is its 21 ft, in its schema); the test runs _one_table_d89 instead
+_BOUND_PACKS: dict = {}
 
 
 def _nest(each: str, item: dict) -> dict:
@@ -1428,32 +1523,36 @@ def test_a_specialised_bound_agrees_with_check_spec_to_the_last_float():
     from bimforge.author.families.registry import (_load_tables_pack,
                                                    _merge_tables)
     import math
+    # (name, selector, packs, schema doc or None for the shipped one)
+    cases = [(name, sel, _BOUND_PACKS[name], None)
+             for name in sorted(ss.declared_families()) if name in _BOUND_PACKS
+             for sel in ss.selectors(name)]
+    one = _one_table_d89()
+    cases.append(("one-table d89", one["selectors"][0],
+                  ["caltrans/2025/d89-pipe-headwall"], one))
     seen = set()
-    for name in sorted(ss.declared_families()):
-        for sel in ss.selectors(name):
-            refs = _BOUND_PACKS.get(name)
-            if not refs:
-                continue
-            tables: dict = {}
-            for ref in refs:
-                _merge_tables(tables, _load_tables_pack(name, ref))
-            if ss._bound(sel, tables, "t") is None:
-                continue
-            seen.add(name)
-            param = ss._round_up_names(sel["steps"][-1])[0]
-            sch = ss.specialise(name, refs)
-            node = ss._param_node(ss._param_node(sch, sel["each"]), param)
-            top = node["maximum"]
-            v = jsonschema.Draft202012Validator(node)
-            for x, ok in ((math.nextafter(top, -math.inf), True),
-                          (top, True),
-                          (math.nextafter(top, math.inf), False)):
-                params = _nest(sel["each"], {param: x})
-                passes = not ss._check_selector(sel, params, tables, "t")
-                assert passes is ok, (name, x)
-                assert v.is_valid(x) is ok, (name, x)
-    # every bounded selector shipped today
-    assert seen == set(_BOUND_PACKS)
+    for name, sel, refs, doc in cases:
+        tables: dict = {}
+        for ref in refs:
+            _merge_tables(tables, _load_tables_pack("pipe-headwall", ref))
+        if ss._bound(sel, tables, "t") is None:
+            continue
+        seen.add(name)
+        param = ss._round_up_names(sel["steps"][-1])[0]
+        sch = (ss.specialise(name, refs) if doc is None else
+               ss._standalone(ss._specialised(doc, tables, refs[0])))
+        node = ss._param_node(ss._param_node(sch, sel["each"]), param)
+        top = node["maximum"]
+        v = jsonschema.Draft202012Validator(node)
+        for x, ok in ((math.nextafter(top, -math.inf), True),
+                      (top, True),
+                      (math.nextafter(top, math.inf), False)):
+            params = _nest(sel["each"], {param: x})
+            passes = not ss._check_selector(sel, params, tables, "t")
+            assert passes is ok, (name, x)
+            assert v.is_valid(x) is ok, (name, x)
+    # every bounded selector shipped today, and the one-table D89
+    assert seen == set(_BOUND_PACKS) | {"one-table d89"}
 
 
 def test_build_warns_on_a_schema_problem_and_builds(tmp_path, capsys):

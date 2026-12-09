@@ -50,10 +50,16 @@ def test_headwall_production_catalog_if_present():
     from bimforge.author.tests._tables import require_caltrans_table
     cat = require_caltrans_table("caltrans-d89-pipe-headwall.yaml")
     t = yaml.safe_load(cat.read_text(encoding="utf-8"))
-    for key, row in t["headwall"].items():
-        assert row["W_ft"] == pytest.approx(row["C_ft"] + row["B_ft"], abs=0.02), key
-        for m in ("c", "d"):
-            parse_bar_spec(row[m])
-        s = HeadwallSection(_parse_h_key(key), t)
-        assert s.section_area_sf == pytest.approx(row["conc_cy_lf"] * 27.0,
-                                                  abs=0.2), key
+    for group, case in (("headwall", 1), ("headwall_case_2_3", 2)):
+        for key, row in t[group].items():
+            # D89B's 4'-11" prints W 3'-3" over C 9" + B 2'-3" (the pack
+            # says why W stands: its concrete is the table's)
+            if (group, key) != ("headwall_case_2_3", "4-11"):
+                assert row["W_ft"] == pytest.approx(
+                    row["C_ft"] + row["B_ft"], abs=0.02), key
+            for m in ("c", "d"):
+                parse_bar_spec(row[m])
+            s = HeadwallSection(_parse_h_key(key), t, case)
+            assert s.section_area_sf == pytest.approx(
+                row["conc_cy_lf"] * 27.0, abs=0.2), (group, key)
+    assert len(t["headwall"]) == 13 and len(t["headwall_case_2_3"]) == 15

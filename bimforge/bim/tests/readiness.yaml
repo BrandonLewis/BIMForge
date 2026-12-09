@@ -209,6 +209,34 @@ specs:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
+  d89b-pipe-headwall-case-2:
+    elements: 2
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: all
+    why:
+      typed: 'X.6: the family emits no types yet'
+      class: 'M.1: the class reference rides on X.6''s types'
+      dimensions: 'M.2: as the family is typed'
+      formulas: 'M.3: as the family is typed'
+      route: 'M.8: the family writes no route'
+  d89b-pipe-headwall-case-3:
+    elements: 4
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: all
+    why:
+      typed: 'X.6: the family emits no types yet'
+      class: 'M.1: the class reference rides on X.6''s types'
+      dimensions: 'M.2: as the family is typed'
+      formulas: 'M.3: as the family is typed'
+      route: 'M.8: the family writes no route'
   caltrans-d90-headwall:
     grid: Culvert headwall (D90)
     elements: 9
@@ -227,6 +255,21 @@ specs:
       route: 'M.8: the family writes no route'
   d90-headwall-pipe-wall:
     elements: 4
+    typed: none
+    class: none
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: all
+    why:
+      typed: 'X.6: the walls and footings have no type; the bars, not
+        counted here, do'
+      class: 'M.1: the class reference rides on X.6''s types'
+      dimensions: 'M.2: as the family is typed'
+      formulas: 'M.3: as the family is typed'
+      route: 'M.8: the family writes no route'
+  d90-headwall-type-c:
+    elements: 3
     typed: none
     class: none
     dimensions: none

@@ -10,6 +10,13 @@ from __future__ import annotations
 
 from bimforge.author.box_section import parse_bar_spec  # noqa: F401 (re-exported)
 
+#: the table of each design loading case: D89A for Case I (level ground,
+#: the live load surcharge), D89B for Cases II (a 2:1 slope, unlimited) and
+#: III (a 1-1/2:1 slope rising 5'-0" Max), which share one table
+CASE_TABLES = {1: "headwall", 2: "headwall_case_2_3", 3: "headwall_case_2_3"}
+#: D89B's DETAIL OF DESIGN LOADING CASES: Case III's slope "5'-0", Max"
+CASE_3_MAX_SLOPE_RISE_FT = 5.0
+
 
 def _parse_h_key(key) -> float:
     """'4-8' -> 4.6667 ft; '5' -> 5.0."""
@@ -23,9 +30,15 @@ def _parse_h_key(key) -> float:
 class HeadwallSection:
     BAR_MARKS = ("c", "d")
 
-    def __init__(self, design_h_ft, table) -> None:
+    def __init__(self, design_h_ft, table, case: int = 1) -> None:
         self.design_h = float(design_h_ft)
-        group = table["headwall"]
+        self.case = case
+        key = CASE_TABLES[case]
+        if key not in table:
+            raise ValueError(
+                f"loading case {case} reads the {key} table (D89"
+                f"{'A' if case == 1 else 'B'}), which the tables do not carry")
+        group = table[key]
         self.H_key, row = self._lookup(group, self.design_h)
         self.H = _parse_h_key(self.H_key)
         self.T = row["T_ft"]

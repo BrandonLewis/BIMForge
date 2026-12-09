@@ -12,6 +12,10 @@ on its earth face (-Y), its creek face (+Y) plumb, the same faces as the
 wingwalls (#24), and its ends may be mitred into the wingwalls that meet it. A
 voided panel carries length + net volume only (the gate's LxWxH invariant
 applies to solid prisms only).
+
+D90's Type C wall stands 0.6 Dia over the pipe's invert, below its crown, so
+the pipe is not a void in it: `notched=True` cuts the same ellipse down from
+the panel's top edge instead (`notch_arc`), a face no void can draw.
 """
 from __future__ import annotations
 
@@ -53,10 +57,34 @@ def elliptical_void(dia: float, skew_deg: float, cu: float, cz: float,
     return out
 
 
+def notch_arc(dia: float, skew_deg: float, cu: float, cz: float,
+              top: float, n: int = 64) -> list:
+    """The pipe's ellipse (as `elliptical_void` draws it) below a wall top
+    `top` that crosses it above its center: (u, z) points from where it meets
+    the top on the +u side, down round the invert, to where it meets the top
+    on the -u side. `n` chords inscribed in the arc: the notch is part of the
+    panel's outline, so the face is measured as drawn (64 chords take a
+    5 ft pipe's notch to within 0.1% of the true ellipse's area)."""
+    r = dia / 2.0
+    a = _skew_widen(r, skew_deg)
+    s = (top - cz) / r
+    if not 0.0 < s < 1.0:
+        raise ValueError(
+            f"a wall top at {top:g} ft does not cross the pipe (center "
+            f"{cz:g}, r {r:g}) above its center")
+    t0 = math.asin(s)
+    span = math.pi + 2.0 * t0
+    pts = [(cu + a * math.cos(t0 - span * i / n),
+            cz + r * math.sin(t0 - span * i / n)) for i in range(n + 1)]
+    pts[0], pts[-1] = (pts[0][0], top), (pts[-1][0], top)
+    return pts
+
+
 def headwall_stem(name: str, wall, length: float, pipe: dict,
                   skew_deg: float = 0.0,
                   end_slopes: tuple = (0.0, 0.0),
-                  height: float | None = None) -> SectionPrism:
+                  height: float | None = None,
+                  notched: bool = False) -> SectionPrism:
     """Headwall panel: length x `height` elevation (top of footing to top of
     wall: design H plus the parapet; `wall.H` when not given), thickness T
     at the top battering
@@ -65,7 +93,13 @@ def headwall_stem(name: str, wall, length: float, pipe: dict,
 
     `end_slopes = (k0, k1)`: the ends cut on the vertical planes
     x = k0*y and x = length + k1*y (the mitres the wingwalls close on), as
-    `SectionPrism` takes them."""
+    `SectionPrism` takes them.
+
+    `notched`: the panel's top crosses the pipe above its center (D90's
+    Type C wall), so the ellipse is cut down from the top edge, not voided;
+    the pipe must still clear the ends and sit above the footing (a pipe
+    whose outside touches the footing would close the notch on the panel's
+    bottom edge, an outline touching itself)."""
     H, T = (wall.H if height is None else float(height)), wall.T
     dia = float(pipe["dia_ft"])
     r = dia / 2.0
@@ -81,6 +115,19 @@ def headwall_stem(name: str, wall, length: float, pipe: dict,
     # clear the panel where it is shortest
     lo = max(0.0, end_slopes[0] * T)
     hi = length + min(0.0, end_slopes[1] * T)
+    if notched:
+        if not (lo + a <= cu <= hi - a and r < cz < H < cz + r):
+            raise ValueError(
+                f"pipe (dia {dia}, center u={cu}, z={cz}, skew {skew_deg}) "
+                f"does not sit in a notch of the {length} x {H} ft headwall "
+                f"panel: it must clear the ends and the footing, the top "
+                f"crossing it above its center")
+        face = [(0.0, 0.0), (length, 0.0), (length, H),
+                *notch_arc(dia, skew_deg, cu, cz, H), (0.0, H)]
+        return SectionPrism(name, face, T, y0=0.0,
+                            ifc="IfcWall", layer="S-CONC",
+                            batter=float(getattr(wall, "batter", 0.0) or 0.0),
+                            end_slopes=end_slopes)
     if not (lo + a <= cu <= hi - a and r <= cz <= H - r):
         raise ValueError(
             f"pipe (dia {dia}, center u={cu}, z={cz}, skew {skew_deg}) "
