@@ -73,9 +73,21 @@ class TinGround:
 
     _TOL = -1e-9  # barycentric slack so edges and vertices count as inside
 
+    #: a face whose bounding box spans more cells than this (a hull triangle)
+    #: is tested on every query instead of binned, so bin memory stays linear
+    _MAX_CELLS_PER_FACE = 64
+
     def __init__(self, points, faces) -> None:
-        pts = np.asarray(points, dtype=np.float64).reshape(-1, 3)
-        fc = np.asarray(faces, dtype=np.int64).reshape(-1, 3)
+        pts = np.asarray(points, dtype=np.float64)
+        fc = np.asarray(faces, dtype=np.int64)
+        if pts.ndim != 2 or pts.shape[1] != 3:
+            raise ValueError(f"ground: TIN points must be N x 3, got shape {pts.shape}")
+        if fc.ndim != 2 or fc.shape[1] != 3:
+            raise ValueError(f"ground: TIN faces must be M x 3, got shape {fc.shape}")
+        bad = np.nonzero(((fc < 0) | (fc >= len(pts))).any(axis=1))[0]
+        if len(bad):
+            raise ValueError(f"ground: TIN face {int(bad[0])} {fc[bad[0]].tolist()} "
+                             f"indexes outside the {len(pts)} points")
         tri = pts[fc]  # M x 3 x 3
         edges = np.linalg.norm(tri[:, [1, 2, 0], :2] - tri[:, :, :2], axis=2)
         med = float(np.median(edges)) if len(fc) else 0.0
@@ -106,24 +118,39 @@ class TinGround:
         i1 = np.floor((hi - self._origin) / cell).astype(np.int64)
         w = i1 - i0 + 1
         per = w[:, 0] * w[:, 1]
-        face = np.repeat(np.arange(len(per)), per)
-        k = np.arange(len(face)) - np.repeat(np.cumsum(per) - per, per)
-        cx = i0[face, 0] + k % w[face, 0]
-        cy = i0[face, 1] + k // w[face, 0]
+        big = per > self._MAX_CELLS_PER_FACE
+        self._overflow = np.nonzero(big)[0]  # ascending face order
+        binned = np.nonzero(~big)[0]
+        w, i0, per = w[binned], i0[binned], per[binned]
+        pos = np.repeat(np.arange(len(per)), per)
+        face = binned[pos]
+        k = np.arange(len(pos)) - np.repeat(np.cumsum(per) - per, per)
+        cx = i0[pos, 0] + k % w[pos, 0]
+        cy = i0[pos, 1] + k // w[pos, 0]
         cid = cx * self._ncell[1] + cy
         order = np.argsort(cid, kind="stable")  # faces stay in face order
         self._flat = face[order]
+        self.bin_entries = int(len(self._flat))
         counts = np.bincount(cid, minlength=int(self._ncell.prod()))
         self._start = np.concatenate([[0], np.cumsum(counts)])
-        self._max_per_cell = int(counts.max())
+        self._max_per_cell = int(counts.max()) if len(counts) else 0
+
+    def _contains(self, f, n, e):
+        """Barycentric (u, v) of the points in faces f, and whether inside."""
+        dn, de = n - self._p0[f, 0], e - self._p0[f, 1]
+        a, b, det = self._v1[f], self._v2[f], self._det[f]
+        u = (dn * b[:, 1] - b[:, 0] * de) / det
+        v = (a[:, 0] * de - dn * a[:, 1]) / det
+        return u, v, (u >= self._TOL) & (v >= self._TOL) & (1.0 - u - v >= self._TOL)
 
     def z_many(self, n, e) -> np.ndarray:
-        """Elevations at the points, NaN where the TIN has no ground."""
+        """Elevations at the points, NaN where the TIN has no ground. Where
+        faces overlap, the lowest-numbered face containing the point wins."""
         n = np.asarray(n, dtype=np.float64)
         e = np.asarray(e, dtype=np.float64)
         shape = np.broadcast(n, e).shape
         n, e = np.broadcast_to(n, shape).ravel(), np.broadcast_to(e, shape).ravel()
-        out = np.full(n.shape, np.nan)
+        win = np.full(n.shape, -1, dtype=np.int64)
         with np.errstate(invalid="ignore"):
             ix = np.floor((n - self._origin[0]) / self._cell)
             iy = np.floor((e - self._origin[1]) / self._cell)
@@ -137,14 +164,21 @@ class TinGround:
                 break
             idx, lo, cnt = idx[live], lo[live], cnt[live]
             f = self._flat[lo + r]
-            dn, de = n[idx] - self._p0[f, 0], e[idx] - self._p0[f, 1]
-            a, b = self._v1[f], self._v2[f]
-            u = (dn * b[:, 1] - b[:, 0] * de) / self._det[f]
-            v = (a[:, 0] * de - dn * a[:, 1]) / self._det[f]
-            hit = (u >= self._TOL) & (v >= self._TOL) & (1.0 - u - v >= self._TOL)
-            out[idx[hit]] = (self._p0[f[hit], 2] + u[hit] * a[hit, 2]
-                             + v[hit] * b[hit, 2])
+            hit = self._contains(f, n[idx], e[idx])[2]
+            win[idx[hit]] = f[hit]
             idx, lo, cnt = idx[~hit], lo[~hit], cnt[~hit]
+        finite = np.isfinite(n) & np.isfinite(e)
+        for f in self._overflow:  # ascending, so the first hit is the lowest
+            todo = np.nonzero(finite & ((win < 0) | (win > f)))[0]
+            if not len(todo):
+                continue
+            hit = self._contains(np.full(len(todo), f), n[todo], e[todo])[2]
+            win[todo[hit]] = f
+        out = np.full(n.shape, np.nan)
+        got = np.nonzero(win >= 0)[0]
+        f = win[got]
+        u, v, _ = self._contains(f, n[got], e[got])
+        out[got] = (self._p0[f, 2] + u * self._v1[f, 2] + v * self._v2[f, 2])
         return out.reshape(shape)
 
     def z(self, n: float, e: float) -> float:
@@ -156,12 +190,20 @@ class TinGround:
 
     @classmethod
     def from_npz(cls, path) -> "TinGround":
-        """Load a stored surface: `points`, `faces` and an `info` JSON string
+        """Load a stored surface: `points`, `faces` and an `info` JSON object
         whose `axes` must be "NEZ". `path` is a filesystem path or a binary
         file object."""
         import json
         with np.load(path, allow_pickle=False) as d:
-            info = json.loads(str(d["info"]))
+            for key in ("points", "faces", "info"):
+                if key not in d.files:
+                    raise ValueError(f"ground: TIN file has no {key!r} array")
+            try:
+                info = json.loads(str(d["info"]))
+            except ValueError as exc:
+                raise ValueError(f"ground: TIN info is not valid JSON: {exc}") from exc
+            if not isinstance(info, dict):
+                raise ValueError("ground: TIN info must be a JSON object")
             if info.get("axes") != "NEZ":
                 raise ValueError(f"ground: TIN axes are {info.get('axes')!r}, "
                                  f"expected 'NEZ' (northing, easting, elevation)")

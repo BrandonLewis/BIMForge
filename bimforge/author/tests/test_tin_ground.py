@@ -90,4 +90,74 @@ def test_large_tin_performance():
     rng = np.random.default_rng(1)
     t0 = time.perf_counter()
     g.z_many(rng.uniform(0, 3580, 10_000), rng.uniform(0, 3580, 10_000))
-    assert built < 5.0 and time.perf_counter() - t0 < 2.0
+    queried = time.perf_counter() - t0
+    assert built < 5.0, f"build took {built:.2f}s"
+    assert queried < 2.0, f"10k queries took {queried:.2f}s"
+
+
+def test_hull_triangles_stay_out_of_the_grid():
+    pts, faces = _grid_tin(101, 101, step=3.0)  # 20,000 fine faces over 300 ft
+    nf = len(faces)
+    far = 6000.0
+    hull_pts = np.array([[-far, -far, 50.0], [far, -far, 50.0], [0.0, far, 50.0]])
+    allpts = np.vstack([pts, hull_pts])
+    h = len(pts)
+    hull = np.array([[h, h + 1, h + 2]] * 50)
+    t0 = time.perf_counter()
+    g = TinGround(allpts, np.vstack([faces, hull]))
+    assert time.perf_counter() - t0 < 1.0
+    assert g.bin_entries < 10 * nf
+    # a point covered only by a hull triangle
+    assert g.z(-1000.0, 1000.0) == pytest.approx(50.0)
+    # fine faces still answer, and win over the later hull faces
+    assert g.z(150.0, 150.0) == pytest.approx(100 + 0.02 * 150 - 0.03 * 150)
+
+
+def test_lower_index_hull_face_wins_over_grid_face():
+    pts, faces = _grid_tin(21, 21, step=3.0)
+    h = len(pts)
+    allpts = np.vstack([pts, [[-5000.0, -5000.0, 7.0], [5000.0, -5000.0, 7.0], [0.0, 5000.0, 7.0]]])
+    hull = np.array([[h, h + 1, h + 2]])
+    g = TinGround(allpts, np.vstack([hull, faces]))
+    assert g.z(30.0, 30.0) == pytest.approx(7.0)
+
+
+def test_state_plane_magnitudes_exact():
+    n0, e0 = 2_000_123.0, 6_000_456.0
+    pts = np.array([[n0, e0, 10.0], [n0 + 3, e0, 13.0], [n0, e0 + 3, 16.0], [n0 + 3, e0 + 3, 19.0]])
+    g = TinGround(pts, np.array([[0, 1, 3], [0, 3, 2]]))
+    assert g.z(n0 + 3, e0 + 3) == pytest.approx(19.0, abs=1e-9)
+    assert g.z(n0 + 1.5, e0 + 1.5) == pytest.approx(14.5, abs=1e-9)  # shared edge midpoint
+
+
+def test_bad_face_indices_and_shapes_rejected():
+    pts, faces = _grid_tin(3, 3)
+    with pytest.raises(ValueError, match="face 1"):
+        TinGround(pts, np.vstack([faces[:1], [[0, 1, -1]]]))
+    with pytest.raises(ValueError, match="face 0"):
+        TinGround(pts, np.array([[0, 1, len(pts)]]))
+    with pytest.raises(ValueError, match="N x 3"):
+        TinGround(pts[:, :2], faces)
+    with pytest.raises(ValueError, match="M x 3"):
+        TinGround(pts, faces.ravel())
+
+
+def test_from_npz_malformed(tmp_path):
+    pts, faces = _grid_tin(3, 3)
+    f32 = faces.astype(np.int32)
+    p = tmp_path / "s.npz"
+    np.savez(p, points=pts, faces=f32)
+    with pytest.raises(ValueError, match="'info'"):
+        TinGround.from_npz(p)
+    np.savez(p, faces=f32, info=json.dumps({"axes": "NEZ"}))
+    with pytest.raises(ValueError, match="'points'"):
+        TinGround.from_npz(p)
+    np.savez(p, points=pts, info=json.dumps({"axes": "NEZ"}))
+    with pytest.raises(ValueError, match="'faces'"):
+        TinGround.from_npz(p)
+    np.savez(p, points=pts, faces=f32, info=json.dumps([1, 2]))
+    with pytest.raises(ValueError, match="JSON object"):
+        TinGround.from_npz(p)
+    np.savez(p, points=pts, faces=f32, info="not json")
+    with pytest.raises(ValueError, match="valid JSON"):
+        TinGround.from_npz(p)
