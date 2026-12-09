@@ -63,19 +63,81 @@ class GridGround:
         return self.grid.spacing_m / self.crs_per_ft
 
 
+class _Bins:
+    """Faces binned by their plan bounding boxes into a uniform grid of
+    `cell`-sized squares from `origin` (CSR: `flat[start[c]:start[c+1]]` are
+    the faces touching cell c, in ascending face order)."""
+
+    def __init__(self, lo, hi, faces, origin, ncell, cell) -> None:
+        self.origin, self.ncell, self.cell = origin, ncell, cell
+        i0, i1 = self._index(lo, hi)
+        w = i1 - i0 + 1
+        per = w[:, 0] * w[:, 1]
+        total = int(per.sum())
+        # int32 indices wherever they fit: halves the build's peak memory
+        dt = np.int32 if max(total, int(ncell.prod()), len(per)) < 2**31 else np.int64
+        i0, w, per = i0.astype(dt), w.astype(dt), per.astype(dt)
+        pos = np.repeat(np.arange(len(per), dtype=dt), per)
+        k = np.arange(total, dtype=dt) - np.repeat(np.cumsum(per, dtype=dt) - per, per)
+        wp = w[pos, 0]
+        cid = (i0[pos, 0] + k % wp) * dt(ncell[1]) + i0[pos, 1] + k // wp
+        del k, wp
+        order = np.argsort(cid, kind="stable")  # faces stay in face order
+        self.flat = np.asarray(faces).astype(dt)[pos[order]]
+        del pos
+        counts = np.bincount(cid, minlength=int(ncell.prod()))
+        del cid, order
+        self.max_per_cell = int(counts.max()) if len(counts) else 0
+        self.start = np.concatenate([[0], np.cumsum(counts)]).astype(dt)
+
+    def _index(self, lo, hi):
+        top = self.ncell - 1
+        i0 = np.clip(np.floor((lo - self.origin) / self.cell).astype(np.int64), 0, top)
+        i1 = np.clip(np.floor((hi - self.origin) / self.cell).astype(np.int64), 0, top)
+        return i0, i1
+
+    @staticmethod
+    def cells_spanned(lo, hi, origin, cell):
+        w = (np.floor((hi - origin) / cell) - np.floor((lo - origin) / cell) + 1)
+        return w[:, 0] * w[:, 1]
+
+    def ranges(self, n, e):
+        """(points with a cell, their first CSR position, their count)."""
+        with np.errstate(invalid="ignore"):
+            ix = np.floor((n - self.origin[0]) / self.cell)
+            iy = np.floor((e - self.origin[1]) / self.cell)
+        ok = (ix >= 0) & (ix < self.ncell[0]) & (iy >= 0) & (iy < self.ncell[1])
+        idx = np.nonzero(ok)[0]
+        cid = ix[idx].astype(np.int64) * self.ncell[1] + iy[idx].astype(np.int64)
+        lo = self.start[cid]
+        return idx, lo, self.start[cid + 1] - lo
+
+
 class TinGround:
     """A triangulated ground: `points` N x 3 (northing, easting, elevation)
     and `faces` M x 3 row indices into it. `z` interpolates exactly on the
     triangle containing the point; where no triangle does (outside the TIN,
     or a hole) it raises, as GridGround does. Where triangles overlap, the
     first in face order wins. Zero-area faces are dropped. Plan lookup is a
-    uniform grid of faces (CSR), numpy only."""
+    uniform grid of faces (CSR), numpy only, sized from the ordinary faces;
+    faces too big for it (the hull triangles of a TIN without a boundary)
+    go in a second, coarser grid of their own."""
 
     _TOL = -1e-9  # barycentric slack so edges and vertices count as inside
 
     #: a face whose bounding box spans more cells than this (a hull triangle)
-    #: is tested on every query instead of binned, so bin memory stays linear
+    #: goes in the coarse overflow grid, so bin memory stays linear
     _MAX_CELLS_PER_FACE = 64
+
+    #: most cells in the fine grid (a long corridor TIN is mostly empty
+    #: cells, so this is a total, not a side); most cells on a side of the
+    #: overflow grid, and most entries it holds
+    _MAX_CELLS = 8_000_000
+    _MAX_OVERFLOW_SIDE = 2000
+    _MAX_OVERFLOW_ENTRIES = 4_000_000
+
+    #: candidate (point, face) pairs tested at once in z_many
+    _PAIR_CHUNK = 1 << 20
 
     def __init__(self, points, faces) -> None:
         pts = np.asarray(points, dtype=np.float64)
@@ -108,32 +170,37 @@ class TinGround:
 
     def _bin(self, xy) -> None:
         lo, hi = xy.min(axis=1), xy.max(axis=1)  # per-face bbox, M x 2
-        self._origin = lo.min(axis=0)
-        span = hi.max(axis=0) - self._origin
-        cell = max(2.0 * float(np.median((hi - lo).max(axis=1))),
-                   float(span.max()) / 2000.0, 1e-9)
+        ext = (hi - lo).max(axis=1)
+        # the fine grid: cell twice the median face, over the faces that fit
+        # it (a hull face's span must not coarsen the cell for the rest)
+        cell = max(2.0 * float(np.median(ext)), 1e-9)
+        fits = _Bins.cells_spanned(lo, hi, lo.min(axis=0), cell) <= self._MAX_CELLS_PER_FACE
+        origin = lo[fits].min(axis=0)
+        span = hi[fits].max(axis=0) - origin
+        cell = max(cell, math.sqrt(float(span[0] * span[1]) / self._MAX_CELLS),
+                   float(span.max()) / self._MAX_CELLS ** 0.5 / 4.0)
+        fits &= _Bins.cells_spanned(lo, hi, origin, cell) <= self._MAX_CELLS_PER_FACE
+        binned = np.nonzero(fits)[0]
         self._cell = cell
-        self._ncell = np.floor(span / cell).astype(np.int64) + 1
-        i0 = np.floor((lo - self._origin) / cell).astype(np.int64)
-        i1 = np.floor((hi - self._origin) / cell).astype(np.int64)
-        w = i1 - i0 + 1
-        per = w[:, 0] * w[:, 1]
-        big = per > self._MAX_CELLS_PER_FACE
-        self._overflow = np.nonzero(big)[0]  # ascending face order
-        binned = np.nonzero(~big)[0]
-        w, i0, per = w[binned], i0[binned], per[binned]
-        pos = np.repeat(np.arange(len(per)), per)
-        face = binned[pos]
-        k = np.arange(len(pos)) - np.repeat(np.cumsum(per) - per, per)
-        cx = i0[pos, 0] + k % w[pos, 0]
-        cy = i0[pos, 1] + k // w[pos, 0]
-        cid = cx * self._ncell[1] + cy
-        order = np.argsort(cid, kind="stable")  # faces stay in face order
-        self._flat = face[order]
-        self.bin_entries = int(len(self._flat))
-        counts = np.bincount(cid, minlength=int(self._ncell.prod()))
-        self._start = np.concatenate([[0], np.cumsum(counts)])
-        self._max_per_cell = int(counts.max()) if len(counts) else 0
+        self._grid = _Bins(lo[binned], hi[binned], binned, origin,
+                           np.floor(span / cell).astype(np.int64) + 1, cell)
+        self.bin_entries = int(len(self._grid.flat))
+        self._max_per_cell = self._grid.max_per_cell
+        # the overflow grid: cell the median overflow face, grown until the
+        # entries fit the budget
+        self._overflow = np.nonzero(~fits)[0]  # ascending face order
+        self._ogrid = None
+        if len(self._overflow):
+            olo, ohi = lo[self._overflow], hi[self._overflow]
+            oorigin = olo.min(axis=0)
+            ospan = ohi.max(axis=0) - oorigin
+            ocell = max(float(np.median(ext[self._overflow])),
+                        float(ospan.max()) / self._MAX_OVERFLOW_SIDE, 1e-9)
+            while (_Bins.cells_spanned(olo, ohi, oorigin, ocell).sum()
+                   > self._MAX_OVERFLOW_ENTRIES):
+                ocell *= 2.0
+            self._ogrid = _Bins(olo, ohi, self._overflow, oorigin,
+                                np.floor(ospan / ocell).astype(np.int64) + 1, ocell)
 
     def _contains(self, f, n, e):
         """Barycentric (u, v) of the points in faces f, and whether inside."""
@@ -143,6 +210,31 @@ class TinGround:
         v = (a[:, 0] * de - dn * a[:, 1]) / det
         return u, v, (u >= self._TOL) & (v >= self._TOL) & (1.0 - u - v >= self._TOL)
 
+    def _first_hits(self, bins, n, e, sel, win) -> None:
+        """Lower win[sel] to the lowest face of `bins` containing each point:
+        every candidate (point, face) pair of a chunk is tested at once."""
+        idx, lo, cnt = bins.ranges(n[sel], e[sel])
+        idx = sel[idx]
+        if not len(idx):
+            return
+        ends = np.cumsum(cnt)
+        cuts = np.searchsorted(ends, np.arange(self._PAIR_CHUNK, int(ends[-1]),
+                                               self._PAIR_CHUNK), side="right")
+        for a, b in zip(np.concatenate([[0], cuts]), np.concatenate([cuts, [len(idx)]])):
+            if a == b:
+                continue
+            c = cnt[a:b]
+            pt = np.repeat(idx[a:b], c)
+            k = np.arange(len(pt)) - np.repeat(np.cumsum(c) - c, c)
+            f = bins.flat[np.repeat(lo[a:b], c) + k]
+            hit = self._contains(f, n[pt], e[pt])[2]
+            pt, f = pt[hit], f[hit]
+            # pairs run point by point, faces ascending: the first is lowest
+            p, first = np.unique(pt, return_index=True)
+            f = f[first]
+            cur = win[p]
+            win[p] = np.where((cur < 0) | (f < cur), f, cur)
+
     def z_many(self, n, e) -> np.ndarray:
         """Elevations at the points, NaN where the TIN has no ground. Where
         faces overlap, the lowest-numbered face containing the point wins."""
@@ -151,29 +243,10 @@ class TinGround:
         shape = np.broadcast(n, e).shape
         n, e = np.broadcast_to(n, shape).ravel(), np.broadcast_to(e, shape).ravel()
         win = np.full(n.shape, -1, dtype=np.int64)
-        with np.errstate(invalid="ignore"):
-            ix = np.floor((n - self._origin[0]) / self._cell)
-            iy = np.floor((e - self._origin[1]) / self._cell)
-        ok = (ix >= 0) & (ix < self._ncell[0]) & (iy >= 0) & (iy < self._ncell[1])
-        idx = np.nonzero(ok)[0]
-        cid = ix[idx].astype(np.int64) * self._ncell[1] + iy[idx].astype(np.int64)
-        lo, cnt = self._start[cid], self._start[cid + 1] - self._start[cid]
-        for r in range(self._max_per_cell):
-            live = cnt > r
-            if not live.any():
-                break
-            idx, lo, cnt = idx[live], lo[live], cnt[live]
-            f = self._flat[lo + r]
-            hit = self._contains(f, n[idx], e[idx])[2]
-            win[idx[hit]] = f[hit]
-            idx, lo, cnt = idx[~hit], lo[~hit], cnt[~hit]
-        finite = np.isfinite(n) & np.isfinite(e)
-        for f in self._overflow:  # ascending, so the first hit is the lowest
-            todo = np.nonzero(finite & ((win < 0) | (win > f)))[0]
-            if not len(todo):
-                continue
-            hit = self._contains(np.full(len(todo), f), n[todo], e[todo])[2]
-            win[todo[hit]] = f
+        self._first_hits(self._grid, n, e, np.arange(len(n)), win)
+        if self._ogrid is not None:
+            sel = np.nonzero((win < 0) | (win > self._overflow[0]))[0]
+            self._first_hits(self._ogrid, n, e, sel, win)
         out = np.full(n.shape, np.nan)
         got = np.nonzero(win >= 0)[0]
         f = win[got]
@@ -192,14 +265,28 @@ class TinGround:
     def from_npz(cls, path) -> "TinGround":
         """Load a stored surface: `points`, `faces` and an `info` JSON object
         whose `axes` must be "NEZ". `path` is a filesystem path or a binary
-        file object."""
+        file object. A file numpy cannot read (truncated, not an npz) raises
+        ValueError, as a malformed one does."""
         import json
-        with np.load(path, allow_pickle=False) as d:
+        import zipfile
+        import zlib
+        unreadable = (zipfile.BadZipFile, zlib.error, EOFError, OSError)
+        try:
+            d = np.load(path, allow_pickle=False)
+        except unreadable as exc:
+            raise ValueError(f"ground: cannot read the TIN file: {exc}") from exc
+        if not isinstance(d, np.lib.npyio.NpzFile):
+            raise ValueError("ground: cannot read the TIN file: not an npz archive")
+        with d:
             for key in ("points", "faces", "info"):
                 if key not in d.files:
                     raise ValueError(f"ground: TIN file has no {key!r} array")
             try:
-                info = json.loads(str(d["info"]))
+                info_s, points, faces = str(d["info"]), d["points"], d["faces"]
+            except unreadable as exc:
+                raise ValueError(f"ground: cannot read the TIN file: {exc}") from exc
+            try:
+                info = json.loads(info_s)
             except ValueError as exc:
                 raise ValueError(f"ground: TIN info is not valid JSON: {exc}") from exc
             if not isinstance(info, dict):
@@ -207,7 +294,7 @@ class TinGround:
             if info.get("axes") != "NEZ":
                 raise ValueError(f"ground: TIN axes are {info.get('axes')!r}, "
                                  f"expected 'NEZ' (northing, easting, elevation)")
-            return cls(d["points"], d["faces"])
+            return cls(points, faces)
 
 
 def footprint(alignment, reach: float) -> tuple:
