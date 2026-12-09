@@ -1,0 +1,33 @@
+# Conformance spec: D89B's Case III, an "L" pipe headwall under a 1-1/2:1
+# slope rising 4 ft (loading_case: 3; D89B: "5'-0" Max"), its wall and
+# footing the pack's D89B row (headwall_case_2_3), with a CMP arch, each
+# bar drawn and cut at the opening. Values from the shipped pack and the
+# D89 example's paycodes (the suite stages the examples and the
+# conformance specs in one directory). Not a project or a bid.
+family: pipe-headwall
+params:
+  tables_pack: caltrans/d89-pipe-headwall
+  headwalls:
+    - name: HW1
+      form: L
+      loading_case: 3
+      slope_rise_ft: 4.0
+      # the 5'-8" row of D89B
+      design_h_ft: 5.6
+      length_ft: 9.0
+      return_len_ft: 6.0
+      openings:
+        - {shape: cmp_arch, span_ft: 4.5, rise_ft: 3.1, center_ft: 4.5}
+paycodes: ./caltrans-pipe-headwall.paycodes.yaml
+outputs:
+  dxf: out/d89b-pipe-headwall-case-3.dxf
+  ifc: out/d89b-pipe-headwall-case-3.ifc
+  takeoff_map: out/d89b-pipe-headwall-case-3-takeoff-map.yaml
+project:
+  name: "Caltrans D89B Pipe Headwall (Case III)"
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 100.0]
+  guid_ns: "3b7a5c2e-0000-4000-8000-00000c11000c"
+  facility: {kind: road, name: "D89B Pipe Headwall"}
+spatial_parts:
+  - {match: ".", part: {name: Roadside, predefined_type: ROADSIDE, usage_type: LATERAL}}

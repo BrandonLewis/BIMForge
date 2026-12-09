@@ -213,9 +213,11 @@ params:
                 type: string
                 pattern: '^\s*([Rr][Cc][Pp]?|[Cc][Oo][Nn][Cc][Rr][Ee][Tt][Ee]|[Mm][Ee][Tt][Aa][Ll]|[Cc][Mm][Pp]|[Ss][Tt][Ee][Ee][Ll])\s*$'
                 default: rc
-                description: "rc, rcp or concrete takes the D90 Note 6
-                  distribution bars (d90.schedule.pipe_dist); metal, cmp
-                  or steel takes hook bolts, no bars; any case"
+                description: "rc, rcp or concrete takes the bars
+                  d90.schedule.pipe_dist sizes and counts (Types A and B,
+                  the \"2-#6 O\" hoops round the opening; Type C, its
+                  \"#6 BARS FOR RC PIPES\" beside the pipe); metal, cmp or
+                  steel takes hook bolts, no bars; any case"
           wingwalls:
             type: array
             # exception 2: the build keeps one wing per side, a later one

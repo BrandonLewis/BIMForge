@@ -6,13 +6,16 @@
 #                   item, per common Caltrans practice; a project's bid item
 #                   list governs. The code stays as a tracking quantity (LB),
 #                   the way the barrier and handrail examples keep theirs.
+# Rules are ordered, first-match per element (paycodes.group_of). The steel
+# rule MUST come first: a bar is named "<name> headwall reinforcing <mark>
+# #<size>", and a mark such as footing_bottom also matches the footing rule.
 rules:
+  - match: "(?i)headwall reinforcing"    # FIRST: one element a mark and size
+    group: hw_steel
   - match: "(?i)headwall.*stem"          # main + "return" stem
     group: hw_concrete
   - match: "(?i)headwall.*footing"       # main + "return" footing
     group: hw_concrete
-  - match: "(?i)headwall reinforcing"
-    group: hw_steel
 groups:
   hw_concrete: {measure: GrossVolume}
   hw_steel: {measure: Weight}

@@ -10,6 +10,9 @@
 # (_check_openings: clear of the footing, the top of wall and the wall
 # ends, a comparison of values with the row's dimensions, which a schema
 # cannot say); and the pre-emit gate's geometry and quantity checks.
+#
+# A headwall's loading case picks its table: Case I D89A's headwall, Cases
+# II and III D89B's headwall_case_2_3 (headwall_section.CASE_TABLES).
 family: pipe-headwall
 params:
   type: object
@@ -30,11 +33,37 @@ params:
       minItems: 1
       items:
         type: object
-        required: [name, design_h_ft, length_ft]
+        required: [name, loading_case, design_h_ft, length_ft]
         additionalProperties: false
+        # pipe_headwall._loading_case: Case III's rise, 5'-0" Max; none on
+        # the others (Case I level, Case II's 2:1 unlimited)
+        allOf:
+          - if:
+              required: [loading_case]
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [3]}
+                    - {type: string, pattern: '^\s*3\s*(?![\s\S])'}
+            then: {required: [slope_rise_ft]}
+            else: {not: {required: [slope_rise_ft]}}
         properties:
           name: {type: string, minLength: 1}
           form: {enum: [straight, L, l], default: straight}
+          # WallSection.loading_case: 1, 2 or 3, or its string
+          loading_case:
+            description: "the design loading case (D89's DETAIL OF DESIGN
+              LOADING CASES): 1, level ground with the live load surcharge
+              (D89A); 2, a 2:1 slope, unlimited (D89B); 3, a 1-1/2:1 slope
+              rising slope_rise_ft (D89B). Required: no case is assumed"
+            oneOf:
+              - {type: integer, enum: [1, 2, 3]}
+              - {type: string, pattern: '^\s*[123]\s*(?![\s\S])'}
+          # headwall_section.CASE_3_MAX_SLOPE_RISE_FT
+          slope_rise_ft: {type: number, minimum: 0, maximum: 5,
+                          description: "Case III: the 1-1/2:1 slope's rise
+                            above the inside ground line, ft (D89B: 5'-0\"
+                            Max)"}
           design_h_ft: {type: number, exclusiveMinimum: 0,
                         description: "design H, ft: the row is the smallest tabulated H that covers it"}
           length_ft: {type: number, exclusiveMinimum: 0}
@@ -69,9 +98,13 @@ params:
 # headwall that picks it.
 tables:
   type: object
-  required: [headwall]
+  # the build reads the table of a headwall's case (the selectors below
+  # find the one it needs missing)
+  anyOf:
+    - required: [headwall]
+    - required: [headwall_case_2_3]
   properties:
-    headwall:
+    headwall: &rows
       type: object
       minProperties: 1
       # keys: design H, feet-inches (3-11) or feet (5, 5.0). No pattern
@@ -86,12 +119,27 @@ tables:
           C_ft: {type: number, minimum: 0}
           B_ft: {type: number, exclusiveMinimum: 0}
           F_ft: {type: number, exclusiveMinimum: 0}
-          c: {type: string, description: "bar mark c, size@spacing"}
-          d: {type: string, description: "bar mark d, size@spacing"}
+          c: {type: string, description: "bar mark c, size@spacing: the
+                                          earth face's verticals"}
+          d: {type: string, description: "bar mark d, size@spacing: the
+                                          footing's top transverse bars"}
           conc_cy_lf: {type: number, exclusiveMinimum: 0}
-          reinf_lb_lf: {type: number, minimum: 0}
+          # pipe_headwall_rebar draws each bar; the tests hold a plain wall
+          # to this
+          reinf_lb_lf: {type: number, minimum: 0,
+                        description: "the sheet's approximate Reinf LB/LF,
+                          a check on the drawn bars, not the quantity"}
+    # D89B, Cases II and III: written as D89A's
+    headwall_case_2_3: *rows
 selectors:
+  # one per case, matched as WallSection.loading_case reads it
   - each: "headwalls[]"
+    where: {loading_case: {in: ["1"], norm: lower}}
     steps:
       - into: headwall
+      - {round_up: design_h_ft, keys: feet_inches}
+  - each: "headwalls[]"
+    where: {loading_case: {in: ["2", "3"], norm: lower}}
+    steps:
+      - into: headwall_case_2_3
       - {round_up: design_h_ft, keys: feet_inches}

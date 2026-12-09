@@ -13,7 +13,7 @@ TABLE = {"headwall": {
             "F_ft": 1.0, "c": "#4@12", "d": "#5@8",
             "conc_cy_lf": 0.37, "reinf_lb_lf": 37}}}
 PARAMS = {"tables": TABLE, "headwalls": [
-    {"name": "HW1", "form": "straight", "design_h_ft": 4.6, "length_ft": 8.0,
+    {"name": "HW1", "form": "straight", "loading_case": 1, "design_h_ft": 4.6, "length_ft": 8.0,
      "openings": [{"shape": "circular", "dia_ft": 2.0, "center_ft": 4.0}]}]}
 
 
@@ -49,17 +49,26 @@ def test_straight_stem_and_footing_volumes():
     assert run_pre(m).passed
 
 
-def test_straight_reinforcing_weight():
+def _steel(m, name):
+    return [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"
+            and e.name.startswith(f"{name} headwall reinforcing ")]
+
+
+def test_each_bar_is_drawn_one_element_a_mark_and_size():
     m = build(PARAMS, CTX)
-    steel = m.element("HW1 headwall reinforcing")
-    assert steel.ifc_class == "IfcReinforcingBar"
-    assert steel.quantities["weight_lb"] == pytest.approx(37.0 * 8.0)
+    bars = {e.name for e in _steel(m, "HW1")}
+    # 4-8: "c" #4 @ 12, "d" #5 @ 8
+    for mark in ("c #4", "front_vert #4", "horizontal #4", "top_long #5",
+                 "footing_bottom #4", "d #5", "footing_top_long #4",
+                 "note4_vert #4", "note4_horiz #4", "diagonal #4", "hoop #6"):
+        assert f"HW1 headwall reinforcing {mark}" in bars, mark
+    assert all(e.bar_size and e.quantities["count"] > 0 for e in _steel(m, "HW1"))
     assert run_pre(m).passed
 
 
 def test_double_opening_two_holes():
     params = {"tables": TABLE, "headwalls": [
-        {"name": "HW2", "form": "straight", "design_h_ft": 4.6, "length_ft": 12.0,
+        {"name": "HW2", "form": "straight", "loading_case": 1, "design_h_ft": 4.6, "length_ft": 12.0,
          "openings": [{"shape": "circular", "dia_ft": 2.0, "center_ft": 3.0},
                       {"shape": "circular", "dia_ft": 2.0, "center_ft": 9.0}]}]}
     m = build(params, CTX)
@@ -72,7 +81,7 @@ def test_double_opening_two_holes():
 
 def test_L_return_adds_leg_and_reinf():
     params = {"tables": TABLE, "headwalls": [
-        {"name": "HWL", "form": "L", "design_h_ft": 4.6, "length_ft": 8.0,
+        {"name": "HWL", "form": "L", "loading_case": 1, "design_h_ft": 4.6, "length_ft": 8.0,
          "return_len_ft": 7.0,
          "openings": [{"shape": "circular", "dia_ft": 2.0, "center_ft": 4.0}]}]}
     m = build(params, CTX)
@@ -81,8 +90,14 @@ def test_L_return_adds_leg_and_reinf():
     T, Hs, W, F, RL = 0.8333, 5.6667, 5.3333, 1.0, 7.0
     assert rstem.quantities["volume_cf"] == pytest.approx(RL * T * Hs, abs=0.1)
     assert rfoot.quantities["volume_cf"] == pytest.approx(RL * W * F, abs=0.05)
-    steel = m.element("HWL headwall reinforcing")
-    assert steel.quantities["weight_lb"] == pytest.approx(37.0 * (8.0 + 7.0))
+    # the return leg's bars, its corner bars among them, no opening's
+    corner = m.element("HWL headwall reinforcing corner #4").quantities
+    assert corner["count"] == 6                  # a row: 2 in to 5'-6" at 12
+    assert corner["length_ft"] == pytest.approx(6 * 4.0)
+    straight = build({**params, "headwalls": [
+        {**params["headwalls"][0], "form": "straight"}]}, CTX)
+    assert sum(e.quantities["weight_lb"] for e in _steel(m, "HWL")) > \
+        sum(e.quantities["weight_lb"] for e in _steel(straight, "HWL"))
     assert run_pre(m).passed
 
 
@@ -96,7 +111,8 @@ def test_headwall_paycodes_classify():
     pc_mod.apply(m, pc)
     assert m.element("HW1 headwall stem").classifications == ["STRUCT-CONC-HW"]
     assert m.element("HW1 headwall footing").classifications == ["STRUCT-CONC-HW"]
-    assert m.element("HW1 headwall reinforcing").classifications == ["BAR-STEEL-HW"]
+    for e in _steel(m, "HW1"):
+        assert e.classifications == ["BAR-STEEL-HW"], e.name
 
 
 def test_headwall_example_spec_builds_check_only():
@@ -182,3 +198,63 @@ def test_an_opening_that_does_not_fit_the_stem_is_refused():
             dict({"shape": "circular", "dia_ft": 2.0, "center_ft": 4.0}, **o)])]}
         with pytest.raises(ValueError, match=msg):
             build(p, CTX)
+
+
+def _cased(**change):
+    import copy
+    from bimforge import caltrans
+    params = copy.deepcopy(PARAMS)
+    params["tables"] = caltrans.load_table("d89-pipe-headwall")
+    hw = params["headwalls"][0]
+    hw.update(change)
+    for k in [k for k, v in hw.items() if v is None]:
+        del hw[k]
+    return params
+
+
+def test_the_loading_case_is_required():
+    with pytest.raises(ValueError, match="loading_case missing.*Case I is "
+                                         "not assumed"):
+        build(_cased(loading_case=None), CTX)
+
+
+@pytest.mark.parametrize("case, rise, h_key", [
+    (1, None, "4-8"),        # D89A: 3'-11" to 6'-11"
+    (2, None, "4-8"),        # D89B: 2'-8" to 6'-5"
+    (3, 5.0, "4-8"),
+])
+def test_the_case_picks_d89a_or_d89b(case, rise, h_key):
+    from bimforge.author.headwall_section import HeadwallSection
+    from bimforge import caltrans
+    t = caltrans.load_table("d89-pipe-headwall")
+    m = build(_cased(loading_case=case, slope_rise_ft=rise), CTX)
+    footing = m.element("HW1 headwall footing")
+    row = t["headwall" if case == 1 else "headwall_case_2_3"][h_key]
+    assert footing.quantities["width_ft"] == pytest.approx(row["W_ft"])
+    assert HeadwallSection(4.6, t, case).H_key == h_key
+
+
+def test_a_low_wall_is_d89bs_alone():
+    # D89B starts at 2'-8", D89A at 3'-11"
+    build(_cased(loading_case=2, design_h_ft=2.6), CTX)
+    with pytest.raises(ValueError, match="exceeds|covers|tabulated"):
+        build(_cased(loading_case=1, design_h_ft=7.5), CTX)
+
+
+@pytest.mark.parametrize("case, rise, why", [
+    (3, None, "Case III's 1-1/2:1 slope rises slope_rise_ft"),
+    (3, 5.25, r"0 to 5 ft .*not 5\.25"),
+    (1, 2.0, "slope_rise_ft is Case III's .*Case 1 is level"),
+    (2, 2.0, "Case 2 has an unlimited 2:1 slope"),
+])
+def test_only_case_iii_takes_a_slope_rise_held_to_5_ft(case, rise, why):
+    with pytest.raises(ValueError, match=why):
+        build(_cased(loading_case=case, slope_rise_ft=rise), CTX)
+
+
+def test_a_case_needs_its_table():
+    params = _cased(loading_case=2)
+    del params["tables"]["headwall_case_2_3"]
+    with pytest.raises(ValueError, match="headwall_case_2_3 table \\(D89B\\)"):
+        build(params, CTX)
+
