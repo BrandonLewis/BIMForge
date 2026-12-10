@@ -12,7 +12,9 @@ before the Phase 1 typing work (C.4), and re-recorded for every example but
 the road corridor when the examples declared their IFC4X3 facilities (the
 facility tree drops the building and storey and renumbers the file-order
 ids of four examples; no element's id changed). The road corridor's block
-was last re-recorded for its V1.1 and path changes. The old generic
+was last re-recorded for its V1.1 and path changes; the culvert
+wingwall's when its D85 Type E (WWE) was rebuilt as the sheet draws it (its
+elements all new; WW1's and WWW's kept their ids). The old generic
 Qto_BaseQuantities' own roots (each set and its rel) left every block in
 0.1.136, when the build stopped writing them; the build holds their places
 in the GlobalId sweep, so no other root moved. A writer change may ADD

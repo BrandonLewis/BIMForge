@@ -2,6 +2,30 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For culvert-wingwall specs and IFC readers: D85 Type E is built as the
+sheet draws it.** A `stepped` wingwall was a cantilever on a footing with a
+k run per step, straight L bars and D86A's dowels and spacers. It is now
+both walls on the box's invert extended as an apron (T3 + 1"), stepped at
+1 1/2:1 (a 1'-0" to 1'-6" rise), with the 1'-0" by 4'-0" cutoff across the
+end and back 2 steps; no footing, dowels or spacers. Every bar is placed,
+one IfcReinforcingBar each: k (box end to the cutoff, a U into the apron),
+#4 @ 12 +/- over the cutoff, e, L and the #5 along the top (along the slope,
+the 1'-6" leg, the upper end through the D82 parapet), the horizontals and
+invert bars (3'-0" into the box where drawn), n (a U), and the cutoff's
+hoops, hairpins and longitudinals. The spec takes `box` (S, H, T1, T2, T3,
+a and e, as the box's D80 row reads), `top_h_ft`, `rise_ft`, `n_steps`, and,
+with no defaults since D85 does not dimension them, `k_embed_ft`,
+`k_leg_ft`, `L_spacing_in`, `n_leg_ft` and `hairpin_leg_ft`; it no longer
+takes `steps`, `stem_t_ft`, `toe_ft`, `heel_ft` or `foot_t_ft`. Cover is 2"
+on the walls (D80 Note 9) and 3" under the apron and round the cutoff. The
+"b" bars are not placed yet. The example's WWE elements are all new
+GlobalIds; WW1's and WWW's keep theirs.
+
+**Faster post-emit check:** the STEP true-volume check builds only the
+elements it compares (those with a volume), not every bar.
+
 ## 0.1.138 — 2026-12-08
 
 **`TinGround`: ground elevation on a TIN.** A corridor ground beside
