@@ -57,8 +57,8 @@ params:
           - if: {required: [kind], properties: {kind: {const: stepped}}}
             then:
               # D85 dimensions none of these (wingwall_type_e: no defaults)
-              required: [box, top_h_ft, rise_ft, n_steps, cover_in,
-                         k_embed_ft, k_leg_ft, L_spacing_in]
+              required: [box, top_h_ft, rise_ft, n_steps, k_embed_ft,
+                         k_leg_ft, L_spacing_in, n_leg_ft, hairpin_leg_ft]
           - if: {required: [kind], properties: {kind: {const: warped}}}
             then:
               required: [length_ft, wall_h_ft, min_h_ft, stem_t_ft, toe_ft,
@@ -149,13 +149,20 @@ params:
                          description: "between the L bars, and between the
                            two #5 along the top, square to the slope, in;
                            D85 does not dimension it"}
+          n_leg_ft: {type: number, exclusiveMinimum: 0,
+                     description: "the n bars' turn-up into each wall, ft up
+                       from their axis; D85 does not dimension it"}
+          hairpin_leg_ft: {type: number, exclusiveMinimum: 0,
+                           description: "the cutoff's 2-#4 hairpins' legs,
+                             ft down from their top; D85 does not dimension
+                             them"}
           # exception 2: a negative cover is physically impossible (the
           # build accepts it)
           cover_in: {type: number, minimum: 0, default: 2.0,
-                     description: "reinforcement cover, in. Warped: 2.0
-                       when absent. Stepped: required, the wall faces and
-                       the apron top (the apron bottom and the cutoff take
-                       D85's 3\" Clr)"}
+                     description: "reinforcement cover, in (warped). A
+                       stepped wall does not read it: 2\" on its walls
+                       and the apron's top (D80 Note 9), 3\" under the
+                       apron and round the cutoff (D85)"}
           batter_toe: {type: number, default: 0.0,
                        description: "a warped face's batter at the toe,
                          run per unit rise (0.125 is 1.5:12)"}

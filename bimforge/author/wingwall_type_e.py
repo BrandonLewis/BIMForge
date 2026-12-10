@@ -21,9 +21,15 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
   through the D82 parapet (1'-0" wide at the box end, "h = s/a, 1'-0" Min")
   to its far face less cover, then a standard 90 hook down (D85 Note 3: "For
   parapet details not shown, see Standard Plan D82");
-- the spacing between the L bars across the slope is a spec input
-  (`L_spacing_in`), as the sheet draws the lines without a dimension.
-Nothing is measured off the sheet at scale (D85 is marked NO SCALE).
+- the spacing between the L bars across the slope (`L_spacing_in`), the n
+  bars' turn-up into each wall (`n_leg_ft`) and the cutoff's hairpin legs
+  (`hairpin_leg_ft`) are spec inputs, as the sheet draws them without a
+  dimension;
+- D85 gives no wall-face cover: the walls and the apron's top take D80 Note
+  9's "2" concrete cover are typical except as shown", the box's own; the
+  apron's bottom and the cutoff take D85's "3" Clr".
+Nothing is measured off the sheet at scale (D85 is marked NO SCALE). The
+"b" bars are not placed: open (see the PR).
 """
 from __future__ import annotations
 
@@ -44,6 +50,7 @@ CUTOFF_D = 4.0              # "CUTOFF WALL 4'-0"", from the apron top (A-A)
 CUTOFF_STEPS = 2            # "EXTEND CUTOFF BACK 2 STEPS"
 APRON_EXTRA = 1.0 * _IN     # "T3 + 1""
 EARTH_CLR_IN = 3.0          # "3" Clr" under the apron (A-A)
+WALL_CLR_IN = 2.0           # D80 Note 9: "2" concrete cover are typical"
 LAP_INTO_BOX = 3.0          # "3'-0"": horizontals and the bottom invert #4
 L_LEG = 1.5                 # "1'-6"" leg at the L bars' low end
 E_STEPS = 2                 # "IN FIRST TWO STEPS ... AT SAME SPACING"
@@ -67,10 +74,11 @@ class TypeE:
     top_h: float            # first step's top above the apron top
     rise: float
     n_steps: int
-    cover_in: float         # wall and apron-top faces
     k_embed: float          # k U bottom, below the apron top (bar axis)
     k_leg: float            # k U second leg, up from the U bottom
     L_spacing_in: float     # between L bars, square to the slope
+    n_leg: float            # n turn-up into each wall, up from its axis
+    hairpin_leg: float      # cutoff hairpin legs, down from its top
     k_bar: str              # D85 table row, keyed by H
     L_bar: str
     L_count: int            # "NUMBER EACH WALL"
@@ -78,8 +86,9 @@ class TypeE:
     @classmethod
     def from_params(cls, hw: dict, row: dict) -> "TypeE":
         box = hw["box"]
-        need = [k for k in ("top_h_ft", "rise_ft", "n_steps", "cover_in",
-                            "k_embed_ft", "k_leg_ft", "L_spacing_in")
+        need = [k for k in ("top_h_ft", "rise_ft", "n_steps", "k_embed_ft",
+                            "k_leg_ft", "L_spacing_in", "n_leg_ft",
+                            "hairpin_leg_ft")
                 if hw.get(k) is None]
         need += [f"box.{k}" for k in ("span_ft", "height_ft", "roof_t_ft",
                                       "wall_t_ft", "invert_t_ft", "a_bar",
@@ -92,8 +101,9 @@ class TypeE:
                  float(box["invert_t_ft"]), str(box["a_bar"]),
                  str(box["e_bar"]), float(hw["top_h_ft"]),
                  float(hw["rise_ft"]), int(hw["n_steps"]),
-                 float(hw["cover_in"]), float(hw["k_embed_ft"]),
+                 float(hw["k_embed_ft"]),
                  float(hw["k_leg_ft"]), float(hw["L_spacing_in"]),
+                 float(hw["n_leg_ft"]), float(hw["hairpin_leg_ft"]),
                  str(row["k_bar"]), str(row["L_bar"]), int(row["L_each_wall"]))
         te.check()
         return te
@@ -122,7 +132,7 @@ class TypeE:
 
     @property
     def c(self) -> float:
-        return self.cover_in * _IN
+        return WALL_CLR_IN * _IN
 
     @property
     def ce(self) -> float:
@@ -200,9 +210,9 @@ class TypeE:
         Y = lambda y: self._y(side, y)          # noqa: E731
         k_size, k_sp = parse_bar_spec(self.k_bar)
         e_size, e_sp = parse_bar_spec(self.e_bar)
-        rk = RebarBuilder(size=k_size, cover_in=self.cover_in, spacing_in=k_sp)
-        r4 = RebarBuilder(size=4, cover_in=self.cover_in, spacing_in=MAX_SP_IN)
-        re_ = RebarBuilder(size=e_size, cover_in=self.cover_in, spacing_in=e_sp)
+        rk = RebarBuilder(size=k_size, cover_in=WALL_CLR_IN, spacing_in=k_sp)
+        r4 = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
+        re_ = RebarBuilder(size=e_size, cover_in=WALL_CLR_IN, spacing_in=e_sp)
         y_out = c + rk.db / 2
         y_in = self.T2 - c - re_.db / 2
 
@@ -239,7 +249,7 @@ class TypeE:
 
         # horizontals: #4 @ 12 up both faces, from 3'-0" inside the box to
         # the riser of the last step tall enough
-        rh = RebarBuilder(size=4, cover_in=self.cover_in, spacing_in=MAX_SP_IN)
+        rh = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
         for mark, y in (("outside horizontal", y_out + rk.db / 2 + rh.db / 2),
                         ("inside horizontal", y_in - re_.db / 2 - rh.db / 2)):
             j = 1
@@ -254,9 +264,9 @@ class TypeE:
 
         # L along the slope (inside) and #5 along the top (outside)
         L_size = parse_bar_size(self.L_bar)
-        rL = RebarBuilder(size=L_size, cover_in=self.cover_in,
+        rL = RebarBuilder(size=L_size, cover_in=WALL_CLR_IN,
                           spacing_in=self.L_spacing_in)
-        r5 = RebarBuilder(size=5, cover_in=self.cover_in,
+        r5 = RebarBuilder(size=5, cover_in=WALL_CLR_IN,
                           spacing_in=self.L_spacing_in)
         for rb, mark, count, y in (
                 (rL, "L", self.L_count,
@@ -291,11 +301,20 @@ class TypeE:
         host = f"{n} wingwall apron"
         a_size, a_sp = parse_bar_spec(self.a_bar)
         n_sp = a_sp / 2 if self.S >= N_HALF_SPAN - 1e-9 else a_sp
-        rn = RebarBuilder(size=a_size, cover_in=self.cover_in, spacing_in=n_sp)
-        r4 = RebarBuilder(size=4, cover_in=self.cover_in, spacing_in=MAX_SP_IN)
+        rn = RebarBuilder(size=a_size, cover_in=WALL_CLR_IN, spacing_in=n_sp)
+        r4 = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
         zn = -c - rn.db / 2
+        # the turn-up stands inside each wall's k (A-A), n_leg up
+        k_db = RebarBuilder(size=parse_bar_spec(self.k_bar)[0],
+                            cover_in=WALL_CLR_IN, spacing_in=12.0).db
+        yn = c + k_db + rn.db / 2
         for x in bar_stations(0.0, L - ce, n_sp * _IN):
-            rn.bar("n", host, [(x, c, zn), (x, W - c, zn)], "straight")
+            if zn + self.n_leg + rn.db / 2 > self.top_at(x) - c + 1e-9:
+                raise ValueError(f"{n}: n_leg_ft {self.n_leg} rises out of "
+                                 f"the wall's top at x = {x:.3f} ft")
+            rn.bar("n", host, [(x, yn, zn + self.n_leg), (x, yn, zn),
+                               (x, W - yn, zn), (x, W - yn, zn + self.n_leg)],
+                   "U")
         ys = bar_stations(c, W - c, MAX_SP_IN * _IN)
         z_top = zn - rn.db / 2 - r4.db / 2
         z_bot = -self.apron_t + ce + r4.db / 2
@@ -308,7 +327,9 @@ class TypeE:
 
     def _cutoff_bars(self) -> list:
         """#4 hoops @ 12 Max round the cutoff's section, along the end wall
-        and both returns, and #4 @ 12 Max down each face, run along it."""
+        and both returns; at each hoop, "2-#4 [hairpin] @ 12 Max", one each
+        side of it, their legs `hairpin_leg` down inside the longitudinals;
+        and #4 @ 12 Max down each face, run along it."""
         n, ce, L, W = self.name, self.ce, self.L, self.W
         host = f"{n} wingwall cutoff"
         rh = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
@@ -324,15 +345,35 @@ class TypeE:
             tail = pt(a_lo, z_hi - rh.hook)
             return ring + [tail]
 
-        for y in bar_stations(ce, W - ce, MAX_SP_IN * _IN):          # end wall
+        rl = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
+        rp = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
+        p_lo = a_lo + rh.db / 2 + rl.db + rp.db / 2   # inside the longitudinals
+        p_hi = a_hi - rh.db / 2 - rl.db - rp.db / 2
+        p_bot = z_hi - self.hairpin_leg
+        if p_bot - rp.db / 2 < -CUTOFF_D + ce - 1e-9:
+            raise ValueError(f"{n}: hairpin_leg_ft {self.hairpin_leg} runs "
+                             f"out of the cutoff's bottom")
+        off = rh.db / 2 + rp.db / 2                   # beside the hoop
+        m = ce + off + rp.db / 2         # a station's hairpins inside cover
+
+        def hairpins(pt, s):
+            for ds in (-off, off):
+                rp.bar("hairpin", host, [pt(p_lo, p_bot, s + ds),
+                                         pt(p_lo, z_hi, s + ds),
+                                         pt(p_hi, z_hi, s + ds),
+                                         pt(p_hi, p_bot, s + ds)], "U")
+
+        for y in bar_stations(m, W - m, MAX_SP_IN * _IN):            # end wall
             rh.bar("hoop", host, hoop(lambda u, z: (L - CUTOFF_T + u, y, z)),
                    "profiled")
-        for x in bar_stations(self.x_cut + ce, L - CUTOFF_T, MAX_SP_IN * _IN):
+            hairpins(lambda u, z, s: (L - CUTOFF_T + u, s, z), y)
+        for x in bar_stations(self.x_cut + m, L - CUTOFF_T, MAX_SP_IN * _IN):
             for side in ("left", "right"):                            # returns
                 rh.bar("hoop", host, hoop(
                     lambda u, z: (x, self._y(side, u), z)), "profiled")
+                hairpins(lambda u, z, s, side=side: (s, self._y(side, u), z),
+                         x)
 
-        rl = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
         span = z_hi - z_lo
         nz = math.ceil(span / (MAX_SP_IN * _IN) - 1e-9) + 1
         zs = [z_lo + i * span / (nz - 1) for i in range(nz)]
@@ -347,7 +388,7 @@ class TypeE:
                     rl.bar("cutoff longitudinal", host,
                            [(self.x_cut + ce, y, z), (L - ce, y, z)],
                            "straight")
-        return rh.bars + rl.bars
+        return rh.bars + rp.bars + rl.bars
 
 
 def type_e(hw: dict, row: dict) -> tuple[TypeE, list, list]:

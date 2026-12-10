@@ -2,8 +2,10 @@
 
 The wall: a single box S = 8', H = 8', T1 = 9", T2 = 1'-0", T3 = 9", its
 a bars #5 @ 4 1/2 and e bars #4 @ 6; the type_e row #5 @ 8 k, 3 #7 L;
-first step 8'-0" over the apron, 7 steps of 1'-0" rise; cover 2"; the k U
-6" down with a 1'-0" second leg; L bars 6" apart.
+first step 8'-0" over the apron, 7 steps of 1'-0" rise; the k U 6" down
+with a 1'-0" second leg; L bars 6" apart; the n turn-up 1'-0"; the cutoff
+hairpins' legs 2'-0". Cover: 2" on the walls and the apron's top (D80 Note
+9), 3" under the apron and round the cutoff (D85).
 
     run   = 1.5 x 1.0                = 1.5 ft
     L     = 7 x 1.5                  = 10.5 ft
@@ -27,8 +29,9 @@ HW = {"name": "WWE", "kind": "stepped",
       "box": {"span_ft": 8.0, "height_ft": 8.0, "roof_t_ft": 0.75,
               "wall_t_ft": 1.0, "invert_t_ft": 0.75,
               "a_bar": "#5@4.5", "e_bar": "#4@6"},
-      "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7, "cover_in": 2.0,
-      "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0}
+      "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
+      "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0,
+      "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}
 ROW = {"k_bar": "#5@8", "L_bar": "#7", "L_each_wall": 3}
 
 C = 2 / 12
@@ -155,9 +158,14 @@ def test_apron_n_and_invert_bars():
     bars = _build()[2]
     n = _mark(bars, "n")
     # spans under 10': the a spacing, 4 1/2" (0.375), over 0 .. 10.25
-    # (L less 3"): 10.25 / 0.375 = 27.33 -> 28; across W less 2c = 9.6667
+    # (L less 3"): 10.25 / 0.375 = 27.33 -> 28
     assert len(n) == 28 and n[0].size == 5
-    assert n[0].length == pytest.approx(9.66667, abs=1e-4)
+    # a U: its turn-ups inside each wall's #5 k, c + 0.625/12 + 0.625/24 =
+    # 0.24479 off each outside face, so 10 - 2 x 0.24479 = 9.51042 across;
+    # 1'-0" up each side; two 90 bends at r = 3.5 x 0.625/12
+    r = 3.5 * 0.625 / 12
+    assert n[0].length == pytest.approx(
+        9.51042 + 2 * 1.0 - 2 * r * NINETY, abs=1e-4)
     top, bot = _mark(bars, "invert top"), _mark(bars, "invert bottom")
     # across 0.1667 .. 9.8333 @ 12: span 9.6667 -> 10 a layer
     assert len(top) == len(bot) == 10
@@ -168,7 +176,9 @@ def test_apron_n_and_invert_bars():
 def test_cutoff_hoops_and_longitudinals():
     bars = _build()[2]
     hoops = _mark(bars, "hoop")
-    # end wall: 0.25 .. 9.75 @ 12 -> 10; each return 7.75 .. 9.5 -> 2
+    # a station keeps its two hairpins, a #4 either side of the hoop, inside
+    # the 3": 0.25 + 0.5/12 + 0.5/24 = 0.3125 off a face. End wall: 0.3125
+    # .. 9.6875 @ 12, span 9.375 -> 10; each return 7.8125 .. 9.5 -> 2
     assert len(hoops) == 10 + 2 * 2
     # inside 3" all round (axis 3.25" in): 0.4583 across, from -0.1875
     # (c + db/2 under the apron top) to -3.7292: 3.5417 deep. Perimeter
@@ -181,6 +191,14 @@ def test_cutoff_hoops_and_longitudinals():
     # the end wall and 2 along each return
     assert len(lon) == 5 * (2 + 2 * 2)
     assert sorted({round(b.length, 4) for b in lon}) == [2.5, 9.5]
+    pins = _mark(bars, "hairpin")
+    assert len(pins) == 2 * len(hoops)
+    # inside the hoop and the longitudinals: 0.27083 + 0.5/24 + 0.5/12 +
+    # 0.5/24 = 0.35417 off each face, so 1.0 - 2 x 0.35417 = 0.29167
+    # across; 2'-0" legs; two 90 bends at r = 3.5 x 0.5/12
+    r = 3.5 * 0.5 / 12
+    assert pins[0].length == pytest.approx(
+        2.0 + 0.29167 + 2.0 - 2 * r * NINETY, abs=1e-4)
 
 
 def test_no_dowels_no_spacers_no_footing():
@@ -203,14 +221,16 @@ def test_every_bar_point_is_inside_the_concrete():
     ("n_steps", 2, "at least 3"),
     ("top_h_ft", 9.0, "above the box roof"),
     ("k_embed_ft", 0.7, "3\" under the k U"),
+    ("n_leg_ft", 2.5, "rises out of the wall's top"),
+    ("hairpin_leg_ft", 3.6, "out of the cutoff's bottom"),
 ])
 def test_refuses_what_d85_does_not_allow(key, value, match):
     with pytest.raises(ValueError, match=match):
         type_e(dict(HW, **{key: value}), ROW)
 
 
-@pytest.mark.parametrize("key", ["cover_in", "k_embed_ft", "k_leg_ft",
-                                 "L_spacing_in", "top_h_ft"])
+@pytest.mark.parametrize("key", ["k_embed_ft", "k_leg_ft", "L_spacing_in",
+                                 "n_leg_ft", "hairpin_leg_ft", "top_h_ft"])
 def test_no_defaults_for_what_d85_does_not_dimension(key):
     hw = {k: v for k, v in HW.items() if k != key}
     with pytest.raises(ValueError, match=key):

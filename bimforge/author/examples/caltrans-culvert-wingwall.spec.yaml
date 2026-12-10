@@ -27,10 +27,11 @@ params:
       rise_ft: 1.0                     # D85: 1'-0" to 1'-6", run 1.5 x
       n_steps: 7                       # 10.5 ft; the cutoff back the last 2
       # D85 does not dimension these; this example's inputs, not the sheet's
-      cover_in: 2.0
       k_embed_ft: 0.5
       k_leg_ft: 1.0
       L_spacing_in: 6.0
+      n_leg_ft: 1.0
+      hairpin_leg_ft: 2.0
     - name: WWW                        # D86 warped
       kind: warped
       wall_h_ft: 8.0

@@ -43,8 +43,9 @@ STEPPED = {"tables": {"steel": {"type_e": {
      "box": {"span_ft": 8.0, "height_ft": 7.5,     # H 7.5 -> type_e "8"
              "roof_t_ft": 0.75, "wall_t_ft": 1.0, "invert_t_ft": 0.75,
              "a_bar": "#5@4.5", "e_bar": "#4@6"},
-     "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7, "cover_in": 2.0,
-     "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0}]}
+     "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
+     "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0,
+     "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}]}
 
 
 def test_stepped_steps_are_clean_boxes_on_the_apron():

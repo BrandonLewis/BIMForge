@@ -23,14 +23,18 @@
 # two steps, then 12), L and the #5 along the top (along the slope, with the
 # 1'-6" leg), the horizontals and the bottom invert #4 lapped 3'-0" into
 # the box as drawn, the extended invert top #4, n (the box's a spacing, half
-# it for spans 10' and over), and the cutoff's hoops and #4 @ 12 Max.
+# it for spans 10' and over, turned up into each wall), and the cutoff's
+# hoops, 2-#4 hairpins and #4 @ 12 Max. The "b" bars are not placed yet.
 # Nothing on D85 is measured at scale (the sheet is NO SCALE). What D85
-# does not dimension is either a spec input with no default (the k U's
-# embed and second leg, the L bars' spacing across the slope, the wall-face
-# cover) or taken from 2025 Standard Plans D82, which D85 Note 3 names:
-# the L bars' upper end runs through D82's parapet (1'-0" wide, h = s/a,
-# 1'-0" Min) to its far face less cover, then a standard 90 hook down.
-# The apron bottom and the cutoff take D85's 3" Clr.
+# does not dimension is a spec input with no default (the k U's embed and
+# second leg, the L bars' spacing across the slope, the n bars' turn-up,
+# the hairpins' legs), or taken from the standard plan that gives it: the
+# walls and the apron's top take 2025 Standard Plans D80 Note 9's "2"
+# concrete cover are typical except as shown" (D85 says S, T2 and T3 are
+# the box's); the L bars' upper end runs through 2025 Standard Plans D82's
+# parapet (1'-0" wide, h = s/a, 1'-0" Min), which D85 Note 3 names, to its
+# far face less cover, then a standard 90 hook down. The apron's bottom and
+# the cutoff take D85's 3" Clr.
 steel:
   type_e:
     '10':
