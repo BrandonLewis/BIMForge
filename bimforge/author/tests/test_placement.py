@@ -58,7 +58,9 @@ def test_refs_resolve_to_the_family_shapes(tmp_path):
     p = resolve_refs({"alignment": {"ref": "ML"}, "profile": {"ref": "ML"},
                       "span_ft": 40}, a)
     assert p["alignment"]["name"] == "ML" and p["alignment"]["pob"] == POB
-    assert p["profile"] == {"curves": PROFILE} and p["span_ft"] == 40
+    assert p["profile"] == {"curves": PROFILE, "_object": a["ML"].profile}
+    assert p["alignment"]["_object"] is a["ML"].alignment
+    assert p["span_ft"] == 40
     with pytest.raises(ValueError, match="no alignment 'X'"):
         resolve_refs({"alignment": {"ref": "X"}}, a)
 
@@ -230,6 +232,64 @@ def test_est_bim_build_reads_a_line_native_familys_alignment_by_ref(tmp_path):
     doc["params"]["profile"] = {"ref": "BR"}
     spec_path.write_text(yaml.safe_dump(doc), encoding="utf-8")
     assert reg.build_from_spec(spec_path, check_only=True) == 0
+
+
+def _by_ref(tmp_path, stem):
+    """The example with its line moved to alignments.yaml and read back by
+    `{ref: NAME}`, as a project that shares its line writes it."""
+    spec_path, doc = _copy_example(tmp_path, stem)
+    name = doc["params"]["alignment"].get("name", "P")
+    (tmp_path / "alignments.yaml").write_text(yaml.safe_dump({"alignments": {name: {
+        "pob": doc["params"]["alignment"]["pob"],
+        "run": doc["params"]["alignment"]["run"],
+        "profile": doc["params"]["profile"]["curves"]}}}), encoding="utf-8")
+    doc["project"]["alignments"] = "alignments.yaml"
+    doc["params"]["alignment"] = {"ref": name}
+    doc["params"]["profile"] = {"ref": name}
+    return spec_path, doc, name
+
+
+@pytest.mark.parametrize("stem", ["bridge-standard", "road-corridor"])
+def test_a_line_native_family_sweeps_on_the_shared_line(tmp_path, stem):
+    """The shared objects `resolve_refs` hands over, not a copy built from
+    the same pob and run: a copy is a second line to emit_alignment."""
+    from bimforge.author.emit_alignment import model_alignments
+    from bimforge.author.families import registry as reg
+    _spec, doc, name = _by_ref(tmp_path, stem)
+    shared = load_alignments(tmp_path / "alignments.yaml")[name]
+    params = resolve_refs(doc["params"], {name: shared})
+    model = reg.get(doc["family"])(params, ProjectContext.from_spec(doc["project"]))
+    found = [(al, prof) for al, prof, _o in model_alignments([model])
+             if al.name == name]
+    assert found and all(al is shared.alignment and prof is shared.profile
+                         for al, prof in found)
+
+
+def test_a_placed_item_on_a_line_native_family_writes_one_alignment(tmp_path):
+    ifcopenshell = pytest.importorskip("ifcopenshell")
+    from bimforge.author.families import registry as reg
+    spec_path, doc, name = _by_ref(tmp_path, "bridge-standard")
+    doc["placement"] = {"alignment": name, "items": [{
+        "match": "^A1 abutment stem$", "station": 150.0, "offset": 0.0,
+        "anchor": [0, 0, 0], "grade": 0.0}]}
+    spec_path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    assert reg.build_from_spec(spec_path) == 0
+    f = ifcopenshell.open(str(tmp_path / doc["outputs"]["ifc"]))
+    assert [a.Name for a in f.by_type("IfcAlignment")] == [name]
+
+
+def test_a_line_read_by_ref_is_not_an_unread_param(tmp_path, capsys):
+    """What `resolve_refs` writes under a ref is the loader's, not the
+    spec's: the spec declared only the ref."""
+    from bimforge.author.families import registry as reg
+    spec_path, doc, _name = _by_ref(tmp_path, "bridge-standard")
+    doc.setdefault("gate", {})["unread_params"] = "warn"
+    spec_path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    assert reg.build_from_spec(spec_path, check_only=True) == 0
+    unread = [ln for ln in capsys.readouterr().err.splitlines()
+              if "never reads it" in ln]
+    assert not [ln for ln in unread
+                if "'alignment." in ln or "'profile." in ln], unread
 
 
 def test_placement_needs_the_alignments_file(tmp_path):

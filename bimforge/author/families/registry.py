@@ -579,6 +579,10 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
             return 1
     unread = str(gate_cfg.get("unread_params", unread_params)).lower()
     ignore = tuple(gate_cfg.get("ignore") or ())
+    if alignments:
+        # the spec declared the ref, not the line resolve_refs wrote for it
+        from bimforge.author.placement import ref_keys
+        ignore += ref_keys(spec["params"])
     params = spec_params(spec, alignments)
     terrain = spec.get("_terrain")
     for note in spec.get("_notes") or ():
