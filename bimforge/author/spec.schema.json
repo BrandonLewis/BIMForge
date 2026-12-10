@@ -118,6 +118,68 @@
                     "notch_extension"
                   ]
                 }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "edges": {
+                      "properties": {
+                        "left": {
+                          "const": "E-1"
+                        }
+                      },
+                      "required": [
+                        "left"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "edges"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "wingwall_seat": {
+                      "required": [
+                        "left"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "wingwall_seat"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "edges": {
+                      "properties": {
+                        "right": {
+                          "const": "E-1"
+                        }
+                      },
+                      "required": [
+                        "right"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "edges"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "wingwall_seat": {
+                      "required": [
+                        "right"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "wingwall_seat"
+                  ]
+                }
               }
             ],
             "properties": {

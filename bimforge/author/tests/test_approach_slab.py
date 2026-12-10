@@ -409,10 +409,13 @@ def test_the_longitudinal_joint(alternative, extra):
         assert [e for e in m.elements if e.object_type == "THREADED_ROD"]
     if alternative == "lap":
         top = {round(b.quantities["length_ft"], 9) for b in _bars(m, "top_tran")}
-        # the first stage (left of the joint 2 ft left of the line) laps its
-        # bars 2'-0" past the joint; the second's stop cover short of it
-        assert top == {round(22.0 - C - (2.0 - 2.0), 9),
-                       round(2.0 - C - (-22.0 + C), 9)}
+        # the joint is 2 ft left of the line. The second stage's bars stop
+        # cover short of it: -22 + C .. 2 - C, 24 - 2C long. The first
+        # stage's reach the Min LAP (2'-0") past that: 2 - C - 2 = -C .. 22
+        # - C, 22.0 long. They overlap -C .. 2 - C: 2'-0", the lap itself
+        one, two = 22.0, 2.0 - C - (-22.0 + C)
+        assert top == {round(one, 9), round(two, 9)}
+        assert one + two - (44.0 - 2 * C) == pytest.approx(2.0)
     assert run_pre(m).passed
 
 
@@ -436,6 +439,42 @@ def test_joint_and_pipe_length_follow_skew():
         pytest.approx(expect)
     assert m.element("Abut 1 approach drainage TPB").quantities["area_sf"] == \
         pytest.approx(30.0 * 44.0)
+
+
+def _signed_volume(g):
+    """A mesh's volume by the divergence theorem: positive when its
+    triangles wind outward."""
+    v = g["verts"]
+    tot = 0.0
+    for i, j, k in g["tris"]:
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = v[i], v[j], v[k]
+        tot += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx)
+                + az * (bx * cy - by * cx)) / 6.0
+    return tot
+
+
+@pytest.mark.parametrize("approach", ["ahead", "back"])
+def test_every_mesh_winds_outward_either_way(approach):
+    # back mirrors the frame's X: unreversed, every shell faces inward
+    m = build(_params(approach=approach, abutment_type="diaphragm",
+                      movement_rating_in=None), CTX)
+    meshes = [g for e in m.elements
+              for g in (e.geometry if isinstance(e.geometry, list)
+                        else [e.geometry])
+              if isinstance(g, dict) and g.get("kind") == "mesh"]
+    assert meshes
+    assert all(_signed_volume(g) > 0 for g in meshes)
+
+
+def test_the_drainage_pad_is_the_staggered_slab_s_plan_area():
+    # END STAGGER DETAIL at 25 deg, the stagger on the centre lane line: two
+    # 20 ft groups, each a trapezoid 30 ft at its short side and
+    # 20 tan 25 = 9.326 ft longer at its long one:
+    # 2 x (30 + 9.326/2) x 20 = 1386.5 sf, not 30 x 40 = 1200
+    m = build(_params(drainage=True, skew_deg=25.0, width_ft=40.0,
+                      end_stagger_lane_lines_ft=[0.0]), CTX)
+    dk = 20.0 * math.tan(math.radians(25.0))
+    assert m.element("Abut 1 approach drainage TPB").quantities["area_sf"] ==         pytest.approx(2 * (30.0 + dk / 2) * 20.0)
 
 
 def test_length_vs_type_key_check_fails_on_mismatch():
@@ -462,6 +501,36 @@ def test_pay_isolation_check_fires_on_stray_ifcslab():
 def test_registered_in_family_registry():
     from bimforge.author.families.registry import available
     assert "approach-slab" in available()
+
+
+@pytest.mark.parametrize("path, value, route", [
+    # X-1's haunch, which an E-1 slab's concrete is shaped by
+    (("b9", "wingwall_seat", "haunch_depth_in"), 9.0, "modified-by-value"),
+    # the row's own mat
+    (("b9", "types", "type_n_30", "mats", "top_long", "spacing_in"), 12,
+     "modified-by-value"),
+    # X-3, which a slab with no longitudinal joint does not read
+    (("b9", "longitudinal_joint", "long_bar_offset_in"), 4.0, "standard"),
+    # the joint seal assembly's ties, which an MR 1 slab does not pick
+    (("b9", "types", "type_n_30", "ties", "seat_jsa"), [], "standard"),
+])
+def test_a_project_change_to_what_the_slab_reads_routes_it(path, value,
+                                                           route):
+    import copy
+    from bimforge.author import modified
+    tables = copy.deepcopy(TABLE)
+    node = tables
+    for k in path[:-1]:
+        node = node[k]
+    node[path[-1]] = value
+    p = _params(edges={"left": "E-1"}, wingwall_seat=E1)
+    p["tables"] = tables
+    m = build(p, CTX)
+    modified.assign_routes(m, modified.table_differences(TABLE, tables),
+                           "caltrans/2025")
+    slab = next(e for e in m.elements if e.ifc_class == "IfcSlab")
+    assert slab.route == route
+    assert run_pre(m).passed
 
 
 def test_multi_type_concrete_routes_per_type():

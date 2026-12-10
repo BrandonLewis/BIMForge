@@ -187,6 +187,55 @@ def test_the_e1_overhang_and_haunch():
     assert _vol(conc) == pytest.approx(30 * 44 * 1.25 + (haunch - overhang) / 144 * 30)
 
 
+def test_every_bar_clears_the_haunch_square_to_its_slope():
+    """X-1's haunch slopes across the roadway, 4" + 1" over 2'-0": a bar
+    over it is nearer its soffit than its height above it says. With a 9"
+    overhang, 7" deep, on a 10" wall, the haunch runs from 9 + 10 + 2 = 21"
+    inside the left edge (5" down) to 45" (flush): every bar there keeps 3"
+    clear, measured square to that slope."""
+    seat = {"left": {"overhang_in": 9.0, "overhang_depth_in": 7.0,
+                     "wall_in": 10.0}}
+    _conc, groups = _slab(_case(edges={"left": "E-1"}, wingwall_seat=seat))
+    y0, z0 = 22.0 - 21.0 * IN, -5.0 * IN          # the deep end
+    y1, z1 = 22.0 - 45.0 * IN, 0.0                # the flush end
+    ly, lz = y1 - y0, z1 - z0
+    Ls = math.hypot(ly, lz)
+    worst = None
+    for bars in groups.values():
+        for b in bars:
+            if b.mark == "tie_dowel":          # drawn into the seat
+                continue
+            rb = db_ft(b.size) / 2.0
+            for p, q in zip(b.pts, b.pts[1:]):
+                n = max(2, int(math.dist(p, q) / (0.25 * IN)))
+                for i in range(n + 1):
+                    y = p[1] + (q[1] - p[1]) * i / n
+                    z = p[2] + (q[2] - p[2]) * i / n
+                    t = ((y - y0) * ly + (z - z0) * lz) / Ls ** 2
+                    if not 0.0 <= t <= 1.0:
+                        continue
+                    # above the slope: its square distance less the radius
+                    clear = ((y - y0) * lz - (z - z0) * ly) / Ls - rb
+                    if worst is None or clear < worst[0]:
+                        worst = (clear, b.mark)
+    assert worst is not None
+    assert worst[0] >= 3.0 * IN - 1e-6, (round(worst[0] * 12, 3), worst[1])
+
+
+def test_a_long_bar_keeps_3_in_clear_of_the_joint():
+    """X-3's "3" Typ" off the joint, held as the 3" ground cover: a #10's
+    axis 3" + 1.27"/2 = 3.635" off it each side, not 3" (2.365" clear)."""
+    from types import SimpleNamespace
+    from bimforge.author.approach_slab_rebar import long_spans
+    o = Opts(top_in=2.0, ground_in=3.0, diaphragm_in=2.0,
+             joint={"offset_ft": -4.0, "stage1": "left",
+                    "alternative": "drill_bond"})
+    rb = db_ft(10) / 2.0
+    (_a, b), (c, _d) = long_spans(SimpleNamespace(W=44.0), o, 3.0 * IN, rb)
+    assert -4.0 - b == pytest.approx((3.0 + 1.27 / 2) * IN)
+    assert c + 4.0 == pytest.approx((3.0 + 1.27 / 2) * IN)
+
+
 def test_the_key_is_the_second_stages():
     """X-3: the 1 1/2" x 3 1/2" key at mid-depth, recessed in the first
     stage, filled by the second; the two stages make the slab."""

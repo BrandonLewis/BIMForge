@@ -15,7 +15,9 @@ ids of four examples; no element's id changed). The road corridor's block
 was last re-recorded for its V1.1 and path changes, the B9 approach
 slab's when it placed each bar as its own element and shaped its concrete
 (P.16): a slab with B9-5's longitudinal joint is now one element a stage,
-each new; a slab without one kept its id. The old generic
+each new; a slab without one kept its id. Both B9 blocks were re-recorded
+again when the ties stopped standing on X-3's joint: six bars dropped, and
+every element left kept its id. The old generic
 Qto_BaseQuantities' own roots (each set and its rel) left every block in
 0.1.136, when the build stopped writing them; the build holds their places
 in the GlobalId sweep, so no other root moved. A writer change may ADD

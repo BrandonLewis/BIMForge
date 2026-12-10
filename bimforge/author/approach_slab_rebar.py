@@ -152,14 +152,16 @@ def _joint_y(o: Opts):
 
 def long_spans(g: SlabGeom, o: Opts, joint_off_ft: float, rb: float = 0.0) -> list:
     """The Y spans the axes of long bars of radius rb are spaced over: the
-    width inside the side cover, split at a longitudinal joint
-    `joint_off_ft` off it each side."""
+    width inside the side cover, split at a longitudinal joint, each bar
+    `joint_off_ft` clear of it (X-3's "3" Typ", the ground cover) each
+    side."""
     c = o.ground_in * _IN + rb
     lo, hi = -g.W / 2.0 + c, g.W / 2.0 - c
     yj = _joint_y(o)
     if yj is None:
         return [(lo, hi)]
-    return [(lo, yj - joint_off_ft), (yj + joint_off_ft, hi)]
+    off = max(joint_off_ft, o.ground_in * _IN) + rb
+    return [(lo, yj - off), (yj + off, hi)]
 
 
 def _in_zone(y: float, g: SlabGeom, o: Opts) -> bool:
@@ -183,7 +185,9 @@ def tran_span(g: SlabGeom, o: Opts, layer: str, lap: dict) -> list:
         return [(lo, hi)]
     s1 = 1.0 if o.joint["stage1"] == "left" else -1.0
     if o.joint["alternative"] == "lap":
-        reach = lap[layer] * _IN
+        # stage 2 stops its cover short of the joint: stage 1 reaches the
+        # Min LAP past that, so the two overlap by the lap itself
+        reach = lap[layer] * _IN + c
         one = (yj - s1 * reach, hi) if s1 > 0 else (lo, yj - s1 * reach)
         two = (lo, yj - c) if s1 > 0 else (yj + c, hi)
         return [one, two]
@@ -548,6 +552,10 @@ def tie_bars(entries, g: SlabGeom, o: Opts) -> list:
             cache[key] = place_detail(entries, ring, g.conc, f)
         return cache[key]
 
+    # each stage's own: a tie keeps the ground cover off X-3's joint too
+    yj = _joint_y(o)
+    ranges = ([(lo + rmax, hi - rmax)] if yj is None else
+              [(lo + rmax, yj - c - rmax), (yj + c + rmax, hi - rmax)])
     out = []
     # the continuous bars parallel to BB or EB, held in the section at the
     # centreline, each as long as the strips let it hold its cover
@@ -570,7 +578,8 @@ def tie_bars(entries, g: SlabGeom, o: Opts) -> list:
         sp = float(e["spacing_in"]) * _IN
         if e.get("along") == "normal":
             n = (1.0 / g.root, -g.k / g.root)
-            for s in bar_stations((lo + rmax) * g.root, (hi - rmax) * g.root, sp):
+            for s in (s for a, b in ranges
+                      for s in bar_stations(a * g.root, b * g.root, sp)):
                 y0 = s / g.root
                 d = detail_at(y0)
                 if d is None:
@@ -579,7 +588,7 @@ def tie_bars(entries, g: SlabGeom, o: Opts) -> list:
                 if all(lo - 1e-9 <= p[1] <= hi + 1e-9 for p in p3):
                     out.append(make_bar(e["mark"], size, p3))
         else:
-            for y in bar_stations(lo + rmax, hi - rmax, sp):
+            for y in (y for a, b in ranges for y in bar_stations(a, b, sp)):
                 d = detail_at(y)
                 if d is None:
                     continue

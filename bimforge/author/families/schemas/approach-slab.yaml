@@ -74,6 +74,21 @@ params:
                 slab_type: {pattern: '^type_r_'}
             then:
               required: [paving_notch_in, notch_extension]
+          # _e1: an E-1 edge reads its side's wingwall_seat, no default
+          - if:
+              required: [edges]
+              properties:
+                edges: {required: [left], properties: {left: {const: E-1}}}
+            then:
+              required: [wingwall_seat]
+              properties: {wingwall_seat: {required: [left]}}
+          - if:
+              required: [edges]
+              properties:
+                edges: {required: [right], properties: {right: {const: E-1}}}
+            then:
+              required: [wingwall_seat]
+              properties: {wingwall_seat: {required: [right]}}
         properties:
           name: {type: string, minLength: 1}
           slab_type: {type: string, minLength: 1,
@@ -140,8 +155,8 @@ params:
             properties:
               left: &edge {enum: [E-1, E-2, none], default: none}
               right: *edge
-          # _e1: an E-1 edge needs its side's entry (the build refuses
-          # one missing)
+          # _e1: an E-1 edge needs its side's entry (the allOf above, and
+          # the build refuses one missing)
           wingwall_seat:
             type: object
             additionalProperties: false

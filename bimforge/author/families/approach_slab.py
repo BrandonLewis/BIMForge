@@ -99,6 +99,11 @@ class _Frame:
         x, y = self.plan(p[0], p[1])
         return (x, y, self.z0 + p[2])
 
+    def tris(self, tris):
+        """A mesh's triangles, wound outward in the world: `back` mirrors X,
+        which turns every triangle inside out unless it is reversed."""
+        return [list(t) if self.sign > 0 else list(t)[::-1] for t in tris]
+
 
 def _place_bar(frame, b: Bar) -> Bar:
     return Bar(mark=b.mark, host=b.host, size=b.size,
@@ -137,7 +142,7 @@ def _emit_pieces(model, frame, tag: str, pieces: list) -> None:
         else:
             geom = {"kind": "mesh", "units": "ft",
                     "verts": [frame.world(v) for v in s["verts"]],
-                    "tris": [list(t) for t in s["tris"]]}
+                    "tris": frame.tris(s["tris"])}
         model.add(Element(
             f"{tag} approach {p.group} {seen[p.group]}", p.ifc_class,
             geometry=geom, quantities=dict(p.quantities),
@@ -177,6 +182,50 @@ def _tie_key(s, sec) -> tuple:
         return (f"diaphragm_{notch}",
                 f"notch_extension_{notch}" if ext else None, True)
     return "diaphragm", None, True
+
+
+def _leaves(node, path: tuple):
+    """(path, value) of every leaf under `node`, a list a leaf, as
+    modified.table_differences compares them."""
+    if not isinstance(node, Mapping):
+        yield path, node
+        return
+    for k, v in node.items():
+        yield from _leaves(v, path + (k,))
+
+
+def _slab_reads(s, sec, tables, tie_key, ext_key, sides, joint,
+                tie_rod) -> dict:
+    """Every table path the slab's concrete, bars and hardware read, each
+    named by its path past `b9` (past the type row for the row's own): the
+    row, less the abutment details and edges it did not pick, and the B9
+    details it shares that this slab uses. A project's change to any of them
+    routes the slab modified-by-value."""
+    b9 = tables["b9"]
+    base = ("b9", "types", sec.type_key)
+    picked = {"ties": {tie_key, ext_key}, "seat_end": {tie_key},
+              "edges": set(sides.values())}
+    reads = {}
+    for k, v in b9["types"][sec.type_key].items():
+        if k in picked:
+            v = {kk: vv for kk, vv in v.items() if kk in picked[k]}
+        elif k == "end_stagger" and not s.get("end_stagger_lane_lines_ft"):
+            continue
+        for p, _ in _leaves(v, (k,)):
+            reads[base + p] = ".".join(map(str, p))
+    shared = ["cover_in", "chair"]
+    shared += ["diaphragm_tie"] if tie_rod else []
+    shared += ["paving_notch_extension"] if ext_key else []
+    shared += ["longitudinal_joint"] if joint else []
+    shared += ["wingwall_seat"] if "E-1" in sides.values() else []
+    shared += ["detail_b"] if s.get("detail_b") else []
+    for key in shared:
+        for p, _ in _leaves(b9.get(key) or {}, (key,)):
+            reads[("b9",) + p] = ".".join(map(str, p))
+    reads.update({base + ("length_ft",): "length_ft",
+                  base + ("thickness_ft",): "thickness_ft",
+                  base + ("design_span_ft",): "DesignSpan"})
+    return reads
 
 
 def _sides(s) -> dict:
@@ -280,13 +329,14 @@ def _dimensions(cls, sec, s) -> dict:
     return {code: have[code] for code in fd.dimensions(cls) if code in have}
 
 
-def _add_joint_and_drainage(model, tag, s, length, width, skew):
+def _add_joint_and_drainage(model, tag, s, width, skew, area):
     """Optional transverse joint (LF) and under-slab drainage (TPB area + pipe
     LF) -- each toggleable (default on), each on its own layer/ifc class so it
     never folds into the concrete CY pay line. The joint and slotted pipe run
     parallel to BB/EB along the skewed abutment edge, so their LF stretches by
-    1/cos(skew) -- the same factor the transverse rebar uses. The TPB pad is a
-    plan-area quantity, which is skew-invariant (parallelogram)."""
+    1/cos(skew) -- the same factor the transverse rebar uses. The TPB pad is
+    the slab's plan area, `area`, as its concrete is shaped (an end stagger
+    grows it past length x width)."""
     skew_w = float(width) / math.cos(math.radians(skew))
     if s.get("joint", True):
         # a thin ribbon across the roadway (transverse) end of the slab
@@ -297,7 +347,6 @@ def _add_joint_and_drainage(model, tag, s, length, width, skew):
             description="expansion joint filler + seal (B9)"))
     if s.get("drainage", True):
         # TPB pad = slab footprint area; slotted pipe = one run across the width
-        area = float(length) * float(width)
         model.add(Element(
             f"{tag} approach drainage TPB", "IfcBuildingElementProxy",
             object_type="TREATED_PERMEABLE_BASE", quantities={"area_sf": area},
@@ -376,7 +425,7 @@ def _concrete(s, sec, tie_key, ext_key, length, width, k, sides, joint, o):
                DIAPHRAGM: o.diaphragm_in / 12.0})
 
 
-def _emit_slab(model, frame, s, sec, conc) -> None:
+def _emit_slab(model, frame, s, sec, conc, reads: dict) -> None:
     """The slab's concrete: one IfcSlab, or one a stage where X-3 places it
     in two, its body the shells of its bands."""
     tag = s["name"]
@@ -389,21 +438,18 @@ def _emit_slab(model, frame, s, sec, conc) -> None:
         for _st, verts, tris, _vol, plan in mine:
             geoms.append({"kind": "mesh", "units": "ft",
                           "verts": [frame.world(v) for v in verts],
-                          "tris": [list(t) for t in tris],
+                          "tris": frame.tris(tris),
                           "plan": [[frame.plan(x, y) for x, y in quad]
                                    for quad in plan]})
         vol = sum(sh[3] for sh in mine)
         area = conc.plan_area(stage)
         typed = {}
         if cls and fd.has_class(cls):
-            path = ("b9", "types", sec.type_key)
             typed = dict(
                 type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
                 family_class=cls, typed_late=True,
                 dimensions=_dimensions(cls, sec, s), volume_formula="box",
-                table_reads={path + ("length_ft",): "length_ft",
-                             path + ("thickness_ft",): "thickness_ft",
-                             path + ("design_span_ft",): "DesignSpan"})
+                table_reads=reads)
         name = _stage_names(s)[stage - 1] if stage else tag
         model.add(Element(
             _slab_element_name(name, sec.type_key), "IfcSlab", geometry=geoms,
@@ -467,13 +513,14 @@ def build(params: dict, ctx) -> StructureModel:
         conc = _concrete(s, sec, tie_key, ext_key, length, width, k, sides,
                          joint, o)
         g = SlabGeom(L=length, W=width, T=sec.thickness_ft, k=k, conc=conc)
-        _emit_slab(model, frame, s, sec, conc)
+        _emit_slab(model, frame, s, sec, conc, _slab_reads(
+            s, sec, tables, tie_key, ext_key, sides, joint, tie_rod))
 
         for group, bars in _slab_bars(s, sec, g, o, tie_key, ext_key).items():
             _emit_bars(model, frame, tag, group, bars)
         _emit_pieces(model, frame, tag,
                      _hardware(s, sec, g, o, tie_rod, sec.thickness_ft))
-        _add_joint_and_drainage(model, tag, s, length, width, skew)
+        _add_joint_and_drainage(model, tag, s, width, skew, conc.plan_area())
     model.checks.append(_check_length_vs_type_key(params))
     model.checks.append(_check_pay_isolation(params))
     return model

@@ -40,6 +40,9 @@ _EPS = 1e-9
 _FAR = 1e6
 
 TOP, GROUND, DIAPHRAGM, JOINT = "top", "ground", "diaphragm", "joint"
+#: X-1's haunch soffit: the ground cover, held square to its slope across
+#: the roadway, which a section at one y shows only as a height
+HAUNCH = "haunch"
 
 
 def edge_class(p, q) -> str:
@@ -203,7 +206,13 @@ class SlabConcrete:
         self.cover = dict(cover or {TOP: 2.0 * _IN, GROUND: 3.0 * _IN,
                                     DIAPHRAGM: 2.0 * _IN})
         self.cover.setdefault(JOINT, 0.0)
+        self.cover.setdefault(HAUNCH, self.cover[GROUND])
         self.e1 = list(e1)
+        # the haunch's slope across the roadway: its soffit's normal leans
+        # off the vertical by atan(depth / width)
+        self.haunch_lean = max((math.atan2(e.haunch_d, e.haunch_w)
+                                for e in self.e1 if e.haunch_w > 0),
+                               default=0.0)
         self.joint = joint
         self.bands = self._bands(joint, key, list(stagger))
 
@@ -296,6 +305,11 @@ class SlabConcrete:
             r.append((far if "far" in tag else u,
                       z + h if "soffit" in tag else z, tag))
         r = classed(r)
+        if abs(band.haunch[1] - band.haunch[0]) > _EPS:
+            n = len(self.ring)
+            r = [(u, z, HAUNCH if c == GROUND and "soffit" in self.ring[i][2]
+                  and "soffit" in self.ring[(i + 1) % n][2] else c)
+                 for i, (u, z, c) in enumerate(r)]
         return clip_ring(r, band.lo, band.hi, band.lo_cls, band.hi_cls)
 
     def section_at(self, y: float) -> list:
@@ -471,7 +485,22 @@ class SlabConcrete:
 
     # --- cover
     def req(self, cls: str, extra: float) -> float:
+        if cls == HAUNCH:          # a height over the slope: over cos(lean)
+            return (self.cover[HAUNCH] + extra) / math.cos(self.haunch_lean)
         return self.cover[cls] + extra
+
+    def _haunch_req(self, rb, along):
+        """The height a bar of radius rb keeps over the haunch's soffit: its
+        cover plus its reach toward that soffit, square to the slope, over
+        cos(lean). Its normal leans in y, so a bar along u reaches rb, an
+        upright one rb sin(lean), one with a y run all of rb."""
+        a = self.haunch_lean
+        if along is None or abs(along[1]) > 1e-9:
+            reach = rb
+        else:
+            nt = math.cos(a) * along[2]
+            reach = rb * math.sqrt(max(0.0, 1.0 - nt * nt))
+        return self.req(HAUNCH, reach)
 
     def _req(self, rb, along):
         """The distance a bar of radius rb keeps off a face: its cover plus
@@ -485,6 +514,8 @@ class SlabConcrete:
             along = (0.0, 0.0, 1.0)
 
         def f(c, nu, nz):
+            if c == HAUNCH:
+                return self._haunch_req(rb, along)
             if along is None:
                 return self.req(c, rb)
             # the face's normal in the frame: u_n runs (1, -k) / root in plan
@@ -496,12 +527,15 @@ class SlabConcrete:
     def ok(self, x, y, z, rb: float, along=None, ry=None) -> bool:
         """Whether a bar's axis at (x, y, z), radius rb, holds its cover: in
         the section at y (along: as `_req` takes it), off a staggered far
-        end, and with
+        end, off X-3's joint (a bar along it: `ry` None), and with
         concrete `ry` (default the ground cover + rb) to each side across
         the roadway."""
         r = self.section_at(y)
         if r is None or not section_ok(r, self.u_n(x, y), z, self._req(rb, along)):
             return False
+        if ry is None and self.joint and abs(
+                y - float(self.joint["offset_ft"])) < self.cover[GROUND] + rb - 1e-9:
+            return False        # each stage's face at X-3's joint, along it
         ry = self.cover[GROUND] + rb if ry is None else ry
         xe = self.x_end_at(y, ry)
         if xe is not None and x > xe - self.cover[GROUND] - (0.0 if along in ("u", (1.0, 0.0, 0.0)) else rb) + 1e-6:

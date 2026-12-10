@@ -307,7 +307,7 @@ specs:
         pieces) have no dictionary class yet'
       class: 'M.1: as typed: the hardware has no class'
       dimensions: 'M.2: as typed: the hardware has no class to declare any'
-      formulas: 'M.3: as typed: the hardware''s quantities are its solids'''
+      formulas: 'M.3: as typed: the hardware''s quantities are its solids'
       route: 'M.8: as typed: the hardware reads no table row'
       standard_qto: 'M.17: the plates carry Qto_PlateBaseQuantities; IFC has
         no standard set for a mechanical fastener or a discrete accessory'

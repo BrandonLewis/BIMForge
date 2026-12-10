@@ -31,17 +31,26 @@ The bars were one element per mark; they are now one per bar, its body the
 bar, so the file has hundreds more elements. Every bar but the
 drill-and-bond dowels is placed to hold the cover: 2" under the top (2 1/2"
 in a Freeze-Thaw Area), 3" off every other face, and 2" off the paving notch
-extension's side against the existing diaphragm. A drawn tie moves in the
-least to hold it, and one that cannot fails the build. The slab is typed
+extension's side against the existing diaphragm. X-1's haunch holds its
+cover square to its slope, and X-3's joint 3" each side (the long bars and
+the ties), and a lapped joint's stages overlap by the full Min LAP. A drawn
+tie moves in the least to hold it, and one that cannot fails the build. The slab is typed
 late as one of four classes (B9-1 to B9-4), with Pset_SlabCommon.Reference,
 BIMForge_Dimensions (DesignSpan, AbutmentType, MovementRating), a box
-formula and BIMForge_Route. The diaphragm tie's rods, bolts, coupling nuts
+formula and BIMForge_Route; the route reads every table value the slab
+does, so a project's change to the seat, X-3, the cover or a mat routes it
+modified-by-value. The drainage pad's area is the shaped slab's (an end
+stagger adds to it), and an `approach: back` slab's meshes face outward.
+A new schema rule asks for `wingwall_seat.<side>` on each E-1 edge. The
+diaphragm tie's rods, bolts, coupling nuts
 and nuts (IfcMechanicalFastener), its plates (IfcPlate) and sleeves
 (IfcDiscreteAccessory), Detail B's plate or angle and bars, and X-3's bolts
 and rods are new elements on layer S-STEEL, mapped to no pay item; the X-4
 chairs map to none either. The B9 example's GlobalIds change: its slab is
 now one element per stage, each with a new id; and the new
-`caltrans-b9-approach-slab-types` example is recorded as it ships.
+`caltrans-b9-approach-slab-types` example is recorded as it ships. The
+ties no longer stand on X-3's joint, so 1 bar of the B9 example and 5 of
+the types example are gone; every element left keeps its id.
 
 **Faster post-emit check:** the STEP true-volume check builds only the
 elements it compares (those with a volume), not every bar.
