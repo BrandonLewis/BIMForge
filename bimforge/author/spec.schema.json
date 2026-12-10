@@ -2428,11 +2428,14 @@
                 },
                 "then": {
                   "required": [
-                    "steps",
-                    "stem_t_ft",
-                    "toe_ft",
-                    "heel_ft",
-                    "foot_t_ft"
+                    "box",
+                    "top_h_ft",
+                    "rise_ft",
+                    "n_steps",
+                    "cover_in",
+                    "k_embed_ft",
+                    "k_leg_ft",
+                    "L_spacing_in"
                   ]
                 }
               },
@@ -2462,14 +2465,68 @@
               }
             ],
             "properties": {
+              "L_spacing_in": {
+                "description": "between the L bars, and between the two #5 along the top, square to the slope, in; D85 does not dimension it",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
               "batter_toe": {
                 "default": 0.0,
                 "description": "a warped face's batter at the toe, run per unit rise (0.125 is 1.5:12)",
                 "type": "number"
               },
+              "box": {
+                "additionalProperties": false,
+                "description": "the adjacent single box, as its D80 row reads (D85: S and T3 same as the RCB, T2 same as the RCB, 8\" Min)",
+                "properties": {
+                  "a_bar": {
+                    "pattern": "^\\s*#0*([3-9]|1[01])\\s*@\\s*(?=[.0-9]*[1-9])([0-9]+\\.?[0-9]*|\\.[0-9]+)\\s*$",
+                    "type": "string"
+                  },
+                  "e_bar": {
+                    "pattern": "^\\s*#0*([3-9]|1[01])\\s*@\\s*(?=[.0-9]*[1-9])([0-9]+\\.?[0-9]*|\\.[0-9]+)\\s*$",
+                    "type": "string"
+                  },
+                  "height_ft": {
+                    "description": "H, ft: picks the type_e row, rounded up",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "invert_t_ft": {
+                    "description": "T3, ft: the apron is T3 + 1\"",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "roof_t_ft": {
+                    "description": "T1, ft",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "span_ft": {
+                    "description": "S, ft: n bars at the a spacing, half it for spans 10' and over",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "wall_t_ft": {
+                    "description": "T2, ft: the wingwall's thickness",
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "span_ft",
+                  "height_ft",
+                  "roof_t_ft",
+                  "wall_t_ft",
+                  "invert_t_ft",
+                  "a_bar",
+                  "e_bar"
+                ],
+                "type": "object"
+              },
               "cover_in": {
                 "default": 2.0,
-                "description": "reinforcement cover, in (stepped, warped)",
+                "description": "reinforcement cover, in. Warped: 2.0 when absent. Stepped: required, the wall faces and the apron top (the apron bottom and the cutoff take D85's 3\" Clr)",
                 "minimum": 0,
                 "type": "number"
               },
@@ -2496,6 +2553,16 @@
                   "null"
                 ]
               },
+              "k_embed_ft": {
+                "description": "the k U's bottom below the apron top, ft (bar axis); D85 does not dimension it",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "k_leg_ft": {
+                "description": "the k U's second leg up from its bottom, ft; D85 does not dimension it",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
               "kind": {
                 "default": "straight",
                 "description": "straight: D84 A/B/C, D85 D (sloped-top stem); stepped: D85 E; warped: D86",
@@ -2506,7 +2573,7 @@
                 ]
               },
               "length_ft": {
-                "description": "wall length from the culvert to the toe, ft (straight, warped; a warped wall's length picks its stiffening-beam column in warped.beam.by_l, rounded up). On a stepped wall it is optional and, when given, sets the run of the dowels and spacers in place of the steps' summed length",
+                "description": "wall length from the culvert to the toe, ft (straight, warped; a warped wall's length picks its stiffening-beam column in warped.beam.by_l, rounded up)",
                 "exclusiveMinimum": 0,
                 "type": "number"
               },
@@ -2514,6 +2581,11 @@
                 "description": "stem height at the toe, ft",
                 "minimum": 0,
                 "type": "number"
+              },
+              "n_steps": {
+                "description": "steps; the cutoff runs back the last 2",
+                "minimum": 3,
+                "type": "integer"
               },
               "name": {
                 "minLength": 1,
@@ -2527,34 +2599,16 @@
                   "null"
                 ]
               },
+              "rise_ft": {
+                "description": "each step's rise, ft; its run is 1.5 x",
+                "maximum": 1.5,
+                "minimum": 1.0,
+                "type": "number"
+              },
               "stem_t_ft": {
                 "description": "stem thickness, ft (B3-1, T)",
                 "exclusiveMinimum": 0,
                 "type": "number"
-              },
-              "steps": {
-                "description": "a stepped wall's stem, culvert end first",
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "h_ft": {
-                      "description": "stem height of the step, ft: the highest picks the type_e row, rounded up",
-                      "exclusiveMinimum": 0,
-                      "type": "number"
-                    },
-                    "length_ft": {
-                      "exclusiveMinimum": 0,
-                      "type": "number"
-                    }
-                  },
-                  "required": [
-                    "length_ft",
-                    "h_ft"
-                  ],
-                  "type": "object"
-                },
-                "minItems": 1,
-                "type": "array"
               },
               "stiffening_beam": {
                 "additionalProperties": false,
@@ -2613,6 +2667,11 @@
               "toe_ft": {
                 "description": "footing toe, ft (B3-1, C)",
                 "minimum": 0,
+                "type": "number"
+              },
+              "top_h_ft": {
+                "description": "the first step's top above the apron top, ft, at most the box roof's top (H + T1)",
+                "exclusiveMinimum": 0,
                 "type": "number"
               },
               "wall_h_ft": {

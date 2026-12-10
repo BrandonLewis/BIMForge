@@ -6,15 +6,17 @@
 #   STRUCT-CONC-WW  510090 STRUCTURAL CONCRETE, BOX CULVERT (CY, 51-1.04)
 #   BAR-STEEL-WW    520107 BAR REINFORCING STEEL (BOX CULVERT) (LB, 52-1.04)
 rules:
-  - match: "(?i)wingwall reinforcing"    # FIRST: per-mark bar elements (k/L/front/rear/beam/dowel/spacer)
+  - match: "(?i)wingwall reinforcing"    # FIRST: bar elements (k/L/e/n/hoop/... and front/rear/beam/dowel/spacer)
     group: ww_steel                      # -- so the "beam" mark is not caught by the concrete beam rule below
-  - match: "(?i)wingwall.*stem"          # straight/warped stem + stepped "stem step N"
+  - match: "(?i)wingwall.*stem"          # straight/warped stem + stepped "<side> stem step N"
     group: ww_concrete
   - match: "(?i)wingwall.*footing"
     group: ww_concrete
   - match: "(?i)wingwall.*beam"          # D86 stiffening beam (concrete)
     group: ww_concrete
-  - match: "(?i)wingwall.*cutoff"        # D86 toe cutoff
+  - match: "(?i)wingwall.*cutoff"        # D86 toe cutoff, D85 Type E cutoff
+    group: ww_concrete
+  - match: "(?i)wingwall.*apron"         # D85 Type E: the invert extended
     group: ww_concrete
 groups:
   ww_concrete: {measure: GrossVolume}

@@ -967,7 +967,9 @@ def _round_up(step, item, where, level, at, label):
     if listy:
         groups = [[pv] for pv in _walk(item, names[0], where)]
     else:
-        groups = [[(f"{where}.{n}", item.get(n)) for n in names]]
+        # a dotted param (box.height_ft) reads down the item
+        groups = [[(_walk(item, n, where) or [(f"{where}.{n}", None)])[0]
+                   for n in names]]
     out, pick = [], None
     for group in groups:
         vals = [_num(v) for _, v in group]
