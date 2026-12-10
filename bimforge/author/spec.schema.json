@@ -2432,10 +2432,11 @@
                     "top_h_ft",
                     "rise_ft",
                     "n_steps",
-                    "cover_in",
                     "k_embed_ft",
                     "k_leg_ft",
-                    "L_spacing_in"
+                    "L_spacing_in",
+                    "n_leg_ft",
+                    "hairpin_leg_ft"
                   ]
                 }
               },
@@ -2526,7 +2527,7 @@
               },
               "cover_in": {
                 "default": 2.0,
-                "description": "reinforcement cover, in. Warped: 2.0 when absent. Stepped: required, the wall faces and the apron top (the apron bottom and the cutoff take D85's 3\" Clr)",
+                "description": "reinforcement cover, in (warped). A stepped wall does not read it: 2\" on its walls and the apron's top (D80 Note 9), 3\" under the apron and round the cutoff (D85)",
                 "minimum": 0,
                 "type": "number"
               },
@@ -2537,6 +2538,11 @@
               },
               "foot_t_ft": {
                 "description": "footing thickness, ft (B3-1, F)",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "hairpin_leg_ft": {
+                "description": "the cutoff's 2-#4 hairpins' legs, ft down from their top; D85 does not dimension them",
                 "exclusiveMinimum": 0,
                 "type": "number"
               },
@@ -2580,6 +2586,11 @@
               "min_h_ft": {
                 "description": "stem height at the toe, ft",
                 "minimum": 0,
+                "type": "number"
+              },
+              "n_leg_ft": {
+                "description": "the n bars' turn-up into each wall, ft up from their axis; D85 does not dimension it",
+                "exclusiveMinimum": 0,
                 "type": "number"
               },
               "n_steps": {
