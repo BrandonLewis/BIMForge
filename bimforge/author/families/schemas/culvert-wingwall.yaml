@@ -57,8 +57,8 @@ params:
           - if: {required: [kind], properties: {kind: {const: stepped}}}
             then:
               # D85 dimensions none of these (wingwall_type_e: no defaults)
-              required: [box, top_h_ft, rise_ft, n_steps, k_embed_ft,
-                         k_leg_ft, L_spacing_in, n_leg_ft, hairpin_leg_ft]
+              required: [box, top_h_ft, rise_ft, n_steps, L_spacing_in,
+                         n_leg_ft, hairpin_leg_ft]
           - if: {required: [kind], properties: {kind: {const: warped}}}
             then:
               required: [length_ft, wall_h_ft, min_h_ft, stem_t_ft, toe_ft,
@@ -134,8 +134,9 @@ params:
               # BOX AT SAME SPACING; b and k are one bar)
               b_bar: *box_bar
               B_ft: {type: number, exclusiveMinimum: 0,
-                     description: "D80's DIMENSION \"B\", ft: the b's leg
-                       into the apron, off the outside face"}
+                     description: "D80/D81's DIMENSION \"B\", ft: every k's
+                       leg into the apron's bottom mat, off the outside
+                       face"}
               e_bar: *box_bar
           top_h_ft: {type: number, exclusiveMinimum: 0,
                      description: "the first step's top above the apron top,
@@ -145,12 +146,6 @@ params:
                     description: "each step's rise, ft; its run is 1.5 x"}
           n_steps: {type: integer, minimum: 3,
                     description: "steps; the cutoff runs back the last 2"}
-          k_embed_ft: {type: number, exclusiveMinimum: 0,
-                       description: "the k U's bottom below the apron top,
-                         ft (bar axis); D85 does not dimension it"}
-          k_leg_ft: {type: number, exclusiveMinimum: 0,
-                     description: "the k U's second leg up from its bottom,
-                       ft; D85 does not dimension it"}
           L_spacing_in: {type: number, exclusiveMinimum: 0,
                          description: "between the L bars, and between the
                            two #5 along the top, square to the slope, in;

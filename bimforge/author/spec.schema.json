@@ -2432,8 +2432,6 @@
                     "top_h_ft",
                     "rise_ft",
                     "n_steps",
-                    "k_embed_ft",
-                    "k_leg_ft",
                     "L_spacing_in",
                     "n_leg_ft",
                     "hairpin_leg_ft"
@@ -2481,7 +2479,7 @@
                 "description": "the adjacent single box, as its D80 row reads (D85: S and T3 same as the RCB, T2 same as the RCB, 8\" Min)",
                 "properties": {
                   "B_ft": {
-                    "description": "D80's DIMENSION \"B\", ft: the b's leg into the apron, off the outside face",
+                    "description": "D80/D81's DIMENSION \"B\", ft: every k's leg into the apron's bottom mat, off the outside face",
                     "exclusiveMinimum": 0,
                     "type": "number"
                   },
@@ -2569,16 +2567,6 @@
                   "number",
                   "null"
                 ]
-              },
-              "k_embed_ft": {
-                "description": "the k U's bottom below the apron top, ft (bar axis); D85 does not dimension it",
-                "exclusiveMinimum": 0,
-                "type": "number"
-              },
-              "k_leg_ft": {
-                "description": "the k U's second leg up from its bottom, ft; D85 does not dimension it",
-                "exclusiveMinimum": 0,
-                "type": "number"
               },
               "kind": {
                 "default": "straight",

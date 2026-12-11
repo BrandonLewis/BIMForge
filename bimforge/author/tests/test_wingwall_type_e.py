@@ -31,7 +31,7 @@ HW = {"name": "WWE", "kind": "stepped",
               "a_bar": "#5@4.5", "b_bar": "#6@5", "B_ft": 5.75,
               "e_bar": "#4@6"},
       "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
-      "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0,
+      "L_spacing_in": 6.0,
       "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}
 ROW = {"k_bar": "#5@8", "L_bar": "#7", "L_each_wall": 3}
 
@@ -77,21 +77,25 @@ def test_k_run_from_the_box_end_to_the_cutoff():
     k_x = sorted({round(b.pts[0][0], 4) for b in bars if b.size == 5})
     assert len(b_x) == 8 and b_x[-1] == pytest.approx(2.9583, abs=1e-4)
     assert k_x == pytest.approx([3.25 + i * 2 / 3 for i in range(7)], abs=1e-4)
-    # #6 L, D80's b less its roof leg: down the outside face from 7.8333
-    # (8 - c) to the invert bottom #4's top, -0.8333 + 0.25 + 0.5/12 +
-    # 0.75/24 = -0.51042, so 8.34375; then "B" in, from the outside bar
-    # (c + 0.75/24 = 0.19792) to 5.75 off the face = 5.55208. One 90 bend
-    # at r = 3.5 x 0.75/12 = 0.21875
+    # every k an L ("k" BARS, two L's across the apron), its leg in the
+    # apron's bottom mat at 3" clear, out to B = 5.75 off the outside face.
+    # #6 (the box's b) at 0.0417, step 1: down from 7.8333 (8 - c) to
+    # -0.8333 + 0.25 + 0.75/24 = -0.55208, so 8.38542; in from the outside
+    # bar (c + 0.75/24 = 0.19792) to 5.75 = 5.55208; one 90 bend at
+    # r = 3.5 x 0.75/12 = 0.21875
     r = 3.5 * 0.75 / 12
     assert first.length == pytest.approx(
-        8.34375 + 5.55208 - r * NINETY, abs=1e-4)
+        8.38542 + 5.55208 - r * NINETY, abs=1e-4)
     assert first.pts[-1][1] == pytest.approx(5.75)
-    # #5 U at 3.25 (step 3, top 6): 5.8333 + 0.5 = 6.3333 down; across from
-    # c + 0.625/24 = 0.19271 to 0.8125 = 0.61979; up 1.0; r = 0.18229
+    # #5 (the table's k) at 3.25, step 3 (top 6): down from 5.8333 to
+    # -0.8333 + 0.25 + 0.625/24 = -0.55729, so 6.39063; in from c +
+    # 0.625/24 = 0.19271 to 5.75 = 5.55729; r = 3.5 x 0.625/12 = 0.18229
     k = min((b for b in bars if b.size == 5), key=lambda b: b.pts[0][0])
+    assert k.shape == "L"
     r = 3.5 * 0.625 / 12
     assert k.length == pytest.approx(
-        6.33333 + 0.61979 + 1.0 - 2 * r * NINETY, abs=1e-4)
+        6.39063 + 5.55729 - r * NINETY, abs=1e-4)
+    assert k.pts[-1][1] == pytest.approx(5.75)
 
 
 def test_outside_verticals_over_the_cutoff_steps():
@@ -186,6 +190,9 @@ def test_apron_n_and_invert_bars():
     assert len(top) == len(bot) == 10
     assert top[0].length == pytest.approx(10.25)             # 0 .. 10.25
     assert bot[0].length == pytest.approx(13.25)             # -3.0 .. 10.25
+    # the bottom #4 sits on the k legs (the largest, the #6 b): -0.8333 +
+    # 0.25 + 0.75/12 + 0.5/24 = -0.5
+    assert bot[0].pts[0][2] == pytest.approx(-0.5, abs=1e-4)
 
 
 def test_cutoff_hoops_and_longitudinals():
@@ -235,7 +242,6 @@ def test_every_bar_point_is_inside_the_concrete():
     ("rise_ft", 1.75, "1'-0\" to 1'-6\""),
     ("n_steps", 2, "at least 3"),
     ("top_h_ft", 9.0, "above the box roof"),
-    ("k_embed_ft", 0.7, "3\" under the k U"),
     ("n_leg_ft", 2.5, "rises out of the wall's top"),
     ("hairpin_leg_ft", 3.6, "out of the cutoff's bottom"),
 ])
@@ -244,8 +250,8 @@ def test_refuses_what_d85_does_not_allow(key, value, match):
         type_e(dict(HW, **{key: value}), ROW)
 
 
-@pytest.mark.parametrize("key", ["k_embed_ft", "k_leg_ft", "L_spacing_in",
-                                 "n_leg_ft", "hairpin_leg_ft", "top_h_ft"])
+@pytest.mark.parametrize("key", ["L_spacing_in", "n_leg_ft",
+                                 "hairpin_leg_ft", "top_h_ft"])
 def test_no_defaults_for_what_d85_does_not_dimension(key):
     hw = {k: v for k, v in HW.items() if k != key}
     with pytest.raises(ValueError, match=key):

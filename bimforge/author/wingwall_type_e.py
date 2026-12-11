@@ -15,8 +15,6 @@ matches the box's invert ("MATCH INSIDE FACE OF RCB").
 
 Every mark is its own placed bar, on a centreline that stays inside the
 concrete at cover. Each is taken as drawn on D85, with these exceptions:
-- the k U's slab embed and second leg are spec inputs (`k_embed_ft`,
-  `k_leg_ft`), as the sheet dimensions neither;
 - the L bars' and the outside "#5 ALONG TOP OF WALL" bars' upper end runs
   through the D82 parapet (1'-0" wide at the box end, "h = s/a, 1'-0" Min")
   to its far face less cover, then a standard 90 hook down (D85 Note 3: "For
@@ -29,13 +27,16 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
   9's "2" concrete cover are typical except as shown", the box's own; the
   apron's bottom and the cutoff take D85's "3" Clr".
 - the "b" bars are the k bars (the user's reading: D80/D81's outside-face
-  "b" bar, continued into the wall with its top hook cut off). In the first
-  two steps they are the box's b ("IN FIRST TWO STEPS, "b" BARS and "e" BARS
-  CONTINUED FROM BOX AT SAME SPACING"): its size and spacing, and its shape
-  less the roof leg, an L down the outside face with its "B" leg into the
-  apron, B off the outside face (D80's "DIMENSION "B"", a box input), on
-  the invert bottom #4. From there to the cutoff they are the D85 table's
-  k U, 12" or closer on every row ("@ 12 Max").
+  "b" bar, continued into the wall with its top hook cut off). Each is an
+  L ("k" BARS, drawn as two L's meeting across the apron) down the outside
+  face, its leg in the apron's bottom mat under the invert bottom #4,
+  reaching D80/D81's "DIMENSION "B"" off the outside face for development
+  (a box input; D85 gives k no length). In the first two steps they are the
+  box's b in size and spacing ("IN FIRST TWO STEPS, "b" BARS and "e" BARS
+  CONTINUED FROM BOX AT SAME SPACING"); from there to the cutoff, the D85
+  table's k, 12" or closer on every row ("@ 12 Max"). The bottom bar
+  between the two walls' legs (the user's reading: likely a LONG "f" BAR)
+  is not placed: D85 gives no size, spacing or length for it.
 Nothing is measured off the sheet at scale (D85 is marked NO SCALE).
 """
 from __future__ import annotations
@@ -83,8 +84,6 @@ class TypeE:
     top_h: float            # first step's top above the apron top
     rise: float
     n_steps: int
-    k_embed: float          # k U bottom, below the apron top (bar axis)
-    k_leg: float            # k U second leg, up from the U bottom
     L_spacing_in: float     # between L bars, square to the slope
     n_leg: float            # n turn-up into each wall, up from its axis
     hairpin_leg: float      # cutoff hairpin legs, down from its top
@@ -95,8 +94,8 @@ class TypeE:
     @classmethod
     def from_params(cls, hw: dict, row: dict) -> "TypeE":
         box = hw["box"]
-        need = [k for k in ("top_h_ft", "rise_ft", "n_steps", "k_embed_ft",
-                            "k_leg_ft", "L_spacing_in", "n_leg_ft",
+        need = [k for k in ("top_h_ft", "rise_ft", "n_steps",
+                            "L_spacing_in", "n_leg_ft",
                             "hairpin_leg_ft")
                 if hw.get(k) is None]
         need += [f"box.{k}" for k in ("span_ft", "height_ft", "roof_t_ft",
@@ -111,8 +110,7 @@ class TypeE:
                  str(box["b_bar"]), float(box["B_ft"]),
                  str(box["e_bar"]), float(hw["top_h_ft"]),
                  float(hw["rise_ft"]), int(hw["n_steps"]),
-                 float(hw["k_embed_ft"]),
-                 float(hw["k_leg_ft"]), float(hw["L_spacing_in"]),
+                 float(hw["L_spacing_in"]),
                  float(hw["n_leg_ft"]), float(hw["hairpin_leg_ft"]),
                  str(row["k_bar"]), str(row["L_bar"]), int(row["L_each_wall"]))
         te.check()
@@ -232,26 +230,17 @@ class TypeE:
         y_out = c + rk.db / 2
         y_in = self.T2 - c - re_.db / 2
 
-        # k: outside face, box end to the cutoff. The box's b in the first
-        # two steps, an L with its "B" leg on the invert bottom #4; then the
-        # table's k, a U into the apron
+        # k: outside face, box end to the cutoff, an L with its "B" leg in
+        # the apron's bottom mat; the box's b in the first two steps, then
+        # the table's k
         k1 = bar_stations(0.0, E_STEPS * self.run, b_sp * _IN)
         k2 = [x for x in bar_stations(E_STEPS * self.run, self.x_cut,
                                       k_sp * _IN) if x > k1[-1] + 1e-6]
-        zb = -self.k_embed
-        if zb - rk.db / 2 < -self.apron_t + ce - 1e-9:
-            raise ValueError(f"{n}: k_embed_ft {self.k_embed} leaves less "
-                             f"than 3\" under the k U")
-        zB = -self.apron_t + ce + r4.db + rbk.db / 2
-        yo = c + rbk.db / 2
-        for x in k1:
-            rbk.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
-                                (x, Y(yo), zB), (x, Y(self.B), zB)], "L")
-        yo = c + rk.db / 2
-        for x in k2:
-            rk.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
-                               (x, Y(yo), zb), (x, Y(y_in), zb),
-                               (x, Y(y_in), zb + self.k_leg)], "U")
+        for r, xs in ((rbk, k1), (rk, k2)):
+            yo, zB = c + r.db / 2, -self.apron_t + ce + r.db / 2
+            for x in xs:
+                r.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
+                                  (x, Y(yo), zB), (x, Y(self.B), zB)], "L")
         k_x = k1 + k2
 
         # #4 @ 12 +/- : outside face over the cutoff's two steps
@@ -345,7 +334,7 @@ class TypeE:
                    "U")
         ys = bar_stations(c, W - c, MAX_SP_IN * _IN)
         z_top = zn - rn.db / 2 - r4.db / 2
-        z_bot = -self.apron_t + ce + r4.db / 2
+        z_bot = -self.apron_t + ce + k_db + r4.db / 2    # on the k legs
         for y in ys:
             r4.bar("invert top", host, [(0.0, y, z_top), (L - ce, y, z_top)],
                    "straight")

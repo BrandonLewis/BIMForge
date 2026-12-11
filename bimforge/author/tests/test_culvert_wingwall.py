@@ -45,7 +45,7 @@ STEPPED = {"tables": {"steel": {"type_e": {
              "a_bar": "#5@4.5", "b_bar": "#6@5", "B_ft": 5.75,
              "e_bar": "#4@6"},
      "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
-     "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0,
+     "L_spacing_in": 6.0,
      "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}]}
 
 

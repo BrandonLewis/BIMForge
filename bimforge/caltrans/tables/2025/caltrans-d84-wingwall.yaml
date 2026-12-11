@@ -18,19 +18,23 @@
 # as 2025 Standard Plans D85 draws it: both walls on the box's invert
 # extended as an apron (T3 + 1"), stepped at 1 1/2:1 with a 1'-0" to 1'-6"
 # rise, a 1'-0" by 4'-0" cutoff across the end and back 2 steps, and no
-# footing, dowels or spacers. Every mark is placed: k (box end to the
-# cutoff; D80/D81's outside-face "b" continued with its top hook cut off,
-# so the box's b size and spacing in the first two steps, "IN FIRST TWO
-# STEPS, "b" BARS and "e" BARS CONTINUED FROM BOX AT SAME SPACING", then
-# this table's k), #4 @ 12 +/- over the cutoff, e (the box's spacing in the first
+# footing, dowels or spacers. Every mark but one is placed: k (box end to
+# the cutoff; D80/D81's outside-face "b" continued with its top hook cut
+# off, an L, D85's "k" BARS drawn as two L's across the apron, its leg in
+# the apron's bottom mat to D80/D81's "B"; the box's b size and spacing in
+# the first two steps, "IN FIRST TWO STEPS, "b" BARS and "e" BARS
+# CONTINUED FROM BOX AT SAME SPACING", then this table's k), #4 @ 12 +/-
+# over the cutoff, e (the box's spacing in the first
 # two steps, then 12), L and the #5 along the top (along the slope, with the
 # 1'-6" leg), the horizontals and the bottom invert #4 lapped 3'-0" into
 # the box as drawn, the extended invert top #4, n (the box's a spacing, half
 # it for spans 10' and over, turned up into each wall), and the cutoff's
-# hoops, 2-#4 hairpins and #4 @ 12 Max.
+# hoops, 2-#4 hairpins and #4 @ 12 Max. Not placed: the bottom bar
+# between the two walls' k legs (likely a LONG "f" BAR, as on D81), for
+# which D85 gives no size, spacing or length.
 # Nothing on D85 is measured at scale (the sheet is NO SCALE). What D85
-# does not dimension is a spec input with no default (the k U's embed and
-# second leg, the L bars' spacing across the slope, the n bars' turn-up,
+# does not dimension is a spec input with no default (the L bars' spacing
+# across the slope, the n bars' turn-up, the k legs' D80/D81 "B",
 # the hairpins' legs), or taken from the standard plan that gives it: the
 # walls and the apron's top take 2025 Standard Plans D80 Note 9's "2"
 # concrete cover are typical except as shown" (D85 says S, T2 and T3 are
