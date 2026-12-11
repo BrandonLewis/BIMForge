@@ -28,7 +28,8 @@ from bimforge.author.wingwall_type_e import TypeE, type_e
 HW = {"name": "WWE", "kind": "stepped",
       "box": {"span_ft": 8.0, "height_ft": 8.0, "roof_t_ft": 0.75,
               "wall_t_ft": 1.0, "invert_t_ft": 0.75,
-              "a_bar": "#5@4.5", "e_bar": "#4@6"},
+              "a_bar": "#5@4.5", "b_bar": "#6@5", "B_ft": 5.75,
+              "e_bar": "#4@6"},
       "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
       "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0,
       "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}
@@ -64,26 +65,39 @@ def test_concrete_volumes():
 
 def test_k_run_from_the_box_end_to_the_cutoff():
     bars = _mark(_build()[2], "k")
-    # 0 .. 7.5 @ 8" (0.6667): floor(7.5 / 0.6667) + 1 = 11 + 1 = 12 a wall
-    assert len(bars) == 2 * 12
-    first = bars[0]
-    # centred: (7.5 - 11 x 0.6667) / 2 = 0.0833 off the box end, in step 1
-    assert first.pts[0][0] == pytest.approx(0.08333, abs=1e-4)
-    assert max(b.pts[0][0] for b in bars) == pytest.approx(7.41667, abs=1e-4)
-    # U: outside leg 7.8333 (8 - c) down to -0.5 = 8.3333; across from the
-    # outside bar (c + 0.625/24 = 0.19271) to the inside (1 - c - 0.5/24 =
-    # 0.8125) = 0.61979; up 1.0. Out to out 9.95313, two 90 bends at
-    # r = 3.5 x 0.625/12 = 0.18229
-    r = 3.5 * 0.625 / 12
+    # the box's b in the first two steps, 0 .. 3.0 @ 5" (0.41667):
+    # floor(3.0 / 0.41667) + 1 = 7 + 1 = 8, off (3.0 - 7 x 0.41667) / 2 =
+    # 0.04167; then the table's k, 3.0 .. 7.5 @ 8" (0.66667): floor(6.75) +
+    # 1 = 7, off (4.5 - 6 x 0.66667) / 2 = 0.25, from 3.25 to 7.25
+    assert len(bars) == 2 * (8 + 7)
+    first = min(bars, key=lambda b: b.pts[0][0])
+    assert first.pts[0][0] == pytest.approx(0.04167, abs=1e-4)
+    assert first.size == 6 and first.shape == "L"
+    b_x = sorted({round(b.pts[0][0], 4) for b in bars if b.size == 6})
+    k_x = sorted({round(b.pts[0][0], 4) for b in bars if b.size == 5})
+    assert len(b_x) == 8 and b_x[-1] == pytest.approx(2.9583, abs=1e-4)
+    assert k_x == pytest.approx([3.25 + i * 2 / 3 for i in range(7)], abs=1e-4)
+    # #6 L, D80's b less its roof leg: down the outside face from 7.8333
+    # (8 - c) to the invert bottom #4's top, -0.8333 + 0.25 + 0.5/12 +
+    # 0.75/24 = -0.51042, so 8.34375; then "B" in, from the outside bar
+    # (c + 0.75/24 = 0.19792) to 5.75 off the face = 5.55208. One 90 bend
+    # at r = 3.5 x 0.75/12 = 0.21875
+    r = 3.5 * 0.75 / 12
     assert first.length == pytest.approx(
-        8.33333 + 0.61979 + 1.0 - 2 * r * NINETY, abs=1e-4)
-    assert first.size == 5 and first.shape == "U"
+        8.34375 + 5.55208 - r * NINETY, abs=1e-4)
+    assert first.pts[-1][1] == pytest.approx(5.75)
+    # #5 U at 3.25 (step 3, top 6): 5.8333 + 0.5 = 6.3333 down; across from
+    # c + 0.625/24 = 0.19271 to 0.8125 = 0.61979; up 1.0; r = 0.18229
+    k = min((b for b in bars if b.size == 5), key=lambda b: b.pts[0][0])
+    r = 3.5 * 0.625 / 12
+    assert k.length == pytest.approx(
+        6.33333 + 0.61979 + 1.0 - 2 * r * NINETY, abs=1e-4)
 
 
 def test_outside_verticals_over_the_cutoff_steps():
     bars = _mark(_build()[2], "outside vertical")
     # 7.5 .. 10.3333 (end less c) @ 12: span 2.8333 -> 3, off 0.4167:
-    # x = 7.9167, 8.9167, 9.9167, all past the last k (7.4167)
+    # x = 7.9167, 8.9167, 9.9167, all past the last k (7.25)
     assert len(bars) == 2 * 3
     xs = sorted({round(b.pts[0][0], 4) for b in bars})
     assert xs == pytest.approx([7.9167, 8.9167, 9.9167])
@@ -160,12 +174,13 @@ def test_apron_n_and_invert_bars():
     # spans under 10': the a spacing, 4 1/2" (0.375), over 0 .. 10.25
     # (L less 3"): 10.25 / 0.375 = 27.33 -> 28
     assert len(n) == 28 and n[0].size == 5
-    # a U: its turn-ups inside each wall's #5 k, c + 0.625/12 + 0.625/24 =
-    # 0.24479 off each outside face, so 10 - 2 x 0.24479 = 9.51042 across;
+    # a U: its turn-ups inside each wall's largest k, the #6 b-continued
+    # (the turn-up runs the wall's length): c + 0.75/12 + 0.625/24 = 0.25521
+    # off each outside face, so 10 - 2 x 0.25521 = 9.48958 across;
     # 1'-0" up each side; two 90 bends at r = 3.5 x 0.625/12
     r = 3.5 * 0.625 / 12
     assert n[0].length == pytest.approx(
-        9.51042 + 2 * 1.0 - 2 * r * NINETY, abs=1e-4)
+        9.48958 + 2 * 1.0 - 2 * r * NINETY, abs=1e-4)
     top, bot = _mark(bars, "invert top"), _mark(bars, "invert bottom")
     # across 0.1667 .. 9.8333 @ 12: span 9.6667 -> 10 a layer
     assert len(top) == len(bot) == 10
@@ -235,6 +250,20 @@ def test_no_defaults_for_what_d85_does_not_dimension(key):
     hw = {k: v for k, v in HW.items() if k != key}
     with pytest.raises(ValueError, match=key):
         TypeE.from_params(hw, ROW)
+
+
+def test_no_default_for_the_box_s_b():
+    for key in ("b_bar", "B_ft"):
+        hw = dict(HW, box={k: v for k, v in HW["box"].items() if k != key})
+        with pytest.raises(ValueError, match=f"box.{key}"):
+            TypeE.from_params(hw, ROW)
+
+
+@pytest.mark.parametrize("B", [1.0, 9.8])
+def test_the_b_leg_reaches_past_the_wall_inside_the_apron(B):
+    # T2 1.0 < B <= W - 3" = 9.75
+    with pytest.raises(ValueError, match='"B"'):
+        type_e(dict(HW, box=dict(HW["box"], B_ft=B)), ROW)
 
 
 def test_spans_ten_and_over_halve_the_n_spacing():

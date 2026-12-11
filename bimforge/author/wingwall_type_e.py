@@ -28,8 +28,15 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
 - D85 gives no wall-face cover: the walls and the apron's top take D80 Note
   9's "2" concrete cover are typical except as shown", the box's own; the
   apron's bottom and the cutoff take D85's "3" Clr".
-Nothing is measured off the sheet at scale (D85 is marked NO SCALE). The
-"b" bars are not placed: open (see the PR).
+- the "b" bars are the k bars (the user's reading: D80/D81's outside-face
+  "b" bar, continued into the wall with its top hook cut off). In the first
+  two steps they are the box's b ("IN FIRST TWO STEPS, "b" BARS and "e" BARS
+  CONTINUED FROM BOX AT SAME SPACING"): its size and spacing, and its shape
+  less the roof leg, an L down the outside face with its "B" leg into the
+  apron, B off the outside face (D80's "DIMENSION "B"", a box input), on
+  the invert bottom #4. From there to the cutoff they are the D85 table's
+  k U, 12" or closer on every row ("@ 12 Max").
+Nothing is measured off the sheet at scale (D85 is marked NO SCALE).
 """
 from __future__ import annotations
 
@@ -70,6 +77,8 @@ class TypeE:
     T2: float               # box wall = wingwall thickness
     T3: float               # box invert
     a_bar: str              # box "a" callout, for the n bars
+    b_bar: str              # box "b" callout, the k in the first steps
+    B: float                # box "DIMENSION "B"", the b's invert leg
     e_bar: str              # box "e" callout, continued in the first steps
     top_h: float            # first step's top above the apron top
     rise: float
@@ -92,13 +101,14 @@ class TypeE:
                 if hw.get(k) is None]
         need += [f"box.{k}" for k in ("span_ft", "height_ft", "roof_t_ft",
                                       "wall_t_ft", "invert_t_ft", "a_bar",
-                                      "e_bar") if box.get(k) is None]
+                                      "b_bar", "B_ft", "e_bar") if box.get(k) is None]
         if need:
             raise ValueError(f"{hw['name']}: Type E needs {need} (D85 does "
                              f"not dimension them; no defaults)")
         te = cls(hw["name"], float(box["span_ft"]), float(box["height_ft"]),
                  float(box["roof_t_ft"]), float(box["wall_t_ft"]),
                  float(box["invert_t_ft"]), str(box["a_bar"]),
+                 str(box["b_bar"]), float(box["B_ft"]),
                  str(box["e_bar"]), float(hw["top_h_ft"]),
                  float(hw["rise_ft"]), int(hw["n_steps"]),
                  float(hw["k_embed_ft"]),
@@ -166,6 +176,9 @@ class TypeE:
                              f"the box roof ({self.H + self.T1} ft)")
         if self.T2 < 8 * _IN - 1e-9:
             raise ValueError(f"{n}: D85 T2 is 8\" Min")
+        if not self.T2 < self.B <= self.W - self.ce + 1e-9:
+            raise ValueError(f"{n}: the b's \"B\" ({self.B} ft) must reach "
+                             f"past the wall and stay in the apron")
 
     def concrete(self) -> list[Prism]:
         n, W, L, T2 = self.name, self.W, self.L, self.T2
@@ -209,23 +222,37 @@ class TypeE:
         host = f"{n} wingwall {side} stem"
         Y = lambda y: self._y(side, y)          # noqa: E731
         k_size, k_sp = parse_bar_spec(self.k_bar)
+        b_size, b_sp = parse_bar_spec(self.b_bar)
         e_size, e_sp = parse_bar_spec(self.e_bar)
         rk = RebarBuilder(size=k_size, cover_in=WALL_CLR_IN, spacing_in=k_sp)
+        rbk = RebarBuilder(size=b_size, cover_in=WALL_CLR_IN, spacing_in=b_sp)
         r4 = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
         re_ = RebarBuilder(size=e_size, cover_in=WALL_CLR_IN, spacing_in=e_sp)
+        k_db = max(rk.db, rbk.db)           # the outside face's verticals
         y_out = c + rk.db / 2
         y_in = self.T2 - c - re_.db / 2
 
-        # k: outside face, box end to the cutoff, a U into the apron
-        k_x = bar_stations(0.0, self.x_cut, k_sp * _IN)
+        # k: outside face, box end to the cutoff. The box's b in the first
+        # two steps, an L with its "B" leg on the invert bottom #4; then the
+        # table's k, a U into the apron
+        k1 = bar_stations(0.0, E_STEPS * self.run, b_sp * _IN)
+        k2 = [x for x in bar_stations(E_STEPS * self.run, self.x_cut,
+                                      k_sp * _IN) if x > k1[-1] + 1e-6]
         zb = -self.k_embed
         if zb - rk.db / 2 < -self.apron_t + ce - 1e-9:
             raise ValueError(f"{n}: k_embed_ft {self.k_embed} leaves less "
                              f"than 3\" under the k U")
-        for x in k_x:
-            rk.bar("k", host, [(x, Y(y_out), self.top_at(x) - c),
-                               (x, Y(y_out), zb), (x, Y(y_in), zb),
+        zB = -self.apron_t + ce + r4.db + rbk.db / 2
+        yo = c + rbk.db / 2
+        for x in k1:
+            rbk.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
+                                (x, Y(yo), zB), (x, Y(self.B), zB)], "L")
+        yo = c + rk.db / 2
+        for x in k2:
+            rk.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
+                               (x, Y(yo), zb), (x, Y(y_in), zb),
                                (x, Y(y_in), zb + self.k_leg)], "U")
+        k_x = k1 + k2
 
         # #4 @ 12 +/- : outside face over the cutoff's two steps
         bot_cut = -CUTOFF_D + ce
@@ -250,7 +277,7 @@ class TypeE:
         # horizontals: #4 @ 12 up both faces, from 3'-0" inside the box to
         # the riser of the last step tall enough
         rh = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
-        for mark, y in (("outside horizontal", y_out + rk.db / 2 + rh.db / 2),
+        for mark, y in (("outside horizontal", c + k_db + rh.db / 2),
                         ("inside horizontal", y_in - re_.db / 2 - rh.db / 2)):
             j = 1
             while j * MAX_SP_IN * _IN <= self.top_h - c - rh.db / 2 + 1e-9:
@@ -271,10 +298,10 @@ class TypeE:
         for rb, mark, count, y in (
                 (rL, "L", self.L_count,
                  y_in - re_.db / 2 - rh.db - rL.db / 2),
-                (r5, "top", 2, y_out + rk.db / 2 + rh.db + r5.db / 2)):
+                (r5, "top", 2, c + k_db + rh.db + r5.db / 2)):
             for j in range(count):
                 rb.bar(mark, host, self._slope_bar(rb, j, Y(y)), "profiled")
-        return rk.bars + r4.bars + re_.bars + rh.bars + rL.bars + r5.bars
+        return rbk.bars + rk.bars + r4.bars + re_.bars + rh.bars + rL.bars + r5.bars
 
     def _slope_bar(self, rb: RebarBuilder, j: int, y: float) -> list:
         """The j-th bar under the line through the steps' inner corners
@@ -305,8 +332,9 @@ class TypeE:
         r4 = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
         zn = -c - rn.db / 2
         # the turn-up stands inside each wall's k (A-A), n_leg up
-        k_db = RebarBuilder(size=parse_bar_spec(self.k_bar)[0],
-                            cover_in=WALL_CLR_IN, spacing_in=12.0).db
+        k_db = max(RebarBuilder(size=parse_bar_spec(m)[0],
+                                cover_in=WALL_CLR_IN, spacing_in=12.0).db
+                   for m in (self.k_bar, self.b_bar))
         yn = c + k_db + rn.db / 2
         for x in bar_stations(0.0, L - ce, n_sp * _IN):
             if zn + self.n_leg + rn.db / 2 > self.top_at(x) - c + 1e-9:

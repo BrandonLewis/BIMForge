@@ -42,7 +42,8 @@ STEPPED = {"tables": {"steel": {"type_e": {
     {"name": "WWE", "kind": "stepped",
      "box": {"span_ft": 8.0, "height_ft": 7.5,     # H 7.5 -> type_e "8"
              "roof_t_ft": 0.75, "wall_t_ft": 1.0, "invert_t_ft": 0.75,
-             "a_bar": "#5@4.5", "e_bar": "#4@6"},
+             "a_bar": "#5@4.5", "b_bar": "#6@5", "B_ft": 5.75,
+             "e_bar": "#4@6"},
      "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
      "k_embed_ft": 0.5, "k_leg_ft": 1.0, "L_spacing_in": 6.0,
      "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}]}
@@ -70,9 +71,12 @@ def test_stepped_has_no_footing_and_places_each_bar():
     rebar = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
     assert all(e.quantities["count"] == 1 and e.geometry is not None
                for e in rebar)
-    # the "8" row: #5 @ 8 k, 12 a wall (test_wingwall_type_e derives it)
-    ks = [e for e in rebar if e.name.startswith("WWE wingwall reinforcing k #5 ")]
-    assert len(ks) == 24
+    # k: the box's b (#6 @ 5) over the first two steps, 8 a wall, then the
+    # "8" row's #5 @ 8, 7 a wall (test_wingwall_type_e derives both)
+    def ks(size):
+        return [e for e in rebar
+                if e.name.startswith(f"WWE wingwall reinforcing k #{size} ")]
+    assert (len(ks(6)), len(ks(5))) == (16, 14)
     assert not any(" dowel " in e.name or " spacer " in e.name for e in rebar)
     assert run_pre(m).passed
 

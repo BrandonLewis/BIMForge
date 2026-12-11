@@ -22,6 +22,8 @@ params:
         wall_t_ft: 0.9167              # T2 11"
         invert_t_ft: 0.7083            # T3 8 1/2"
         a_bar: "#5@4.5"
+        b_bar: "#9@4.5"
+        B_ft: 5.75                     # DIMENSION "B" 5-9
         e_bar: "#4@5"
       top_h_ft: 8.0                    # first step, under the roof's top (8.75)
       rise_ft: 1.0                     # D85: 1'-0" to 1'-6", run 1.5 x
