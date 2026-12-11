@@ -214,3 +214,22 @@ def test_prismatic_lifts_are_level_sections_less_the_structure():
     w = 20 + 2 * 0.335
     assert els[0].quantities["volume_cf"] == pytest.approx(
         (w * (10 + 2 * 0.335) - 40) * 0.67)
+
+
+def _cube_mesh(x0, y0):
+    """A closed unit cube, indexed: 8 vertices and 12 outward triangles."""
+    v = [(x0 + dx, y0 + dy, dz) for dz in (0, 1) for dy in (0, 1)
+         for dx in (0, 1)]
+    t = [(0, 2, 1), (1, 2, 3), (4, 5, 6), (5, 7, 6), (0, 1, 4), (1, 5, 4),
+         (2, 6, 3), (3, 6, 7), (0, 4, 2), (2, 4, 6), (1, 3, 5), (3, 7, 5)]
+    return v, t
+
+
+def test_a_triangle_soup_is_welded_into_a_solid():
+    # a cube with a vertex per corner: manifold3d 4.0's merge() no longer
+    # joins them, so it closes only once lifts welds it
+    from bimforge.author.lifts import _from_mesh
+    v, t = _cube_mesh(0.0, 0.0)
+    soup = [v[i] for tri in t for i in tri]
+    idx = [(3 * k, 3 * k + 1, 3 * k + 2) for k in range(len(t))]
+    assert _from_mesh(soup, idx).volume() == pytest.approx(1.0)
