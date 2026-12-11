@@ -2,6 +2,17 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**Fixed: earthwork lifts and backfill under manifold3d 4.0.** manifold3d
+4.0.0 dropped `FillRule`, raises `ManifoldError` on a mesh that is not
+closed instead of flagging it, and its `merge()` no longer welds every
+coincident corner. `lifts` now builds an even-odd cross-section with
+`CrossSection.even_odd` (the 3.x call where it still exists), reports an
+open mesh as the same `ValueError` either way, and welds a triangle soup's
+coincident corners itself before it makes a solid. Lifts and backfill come
+out the same under 3.x and 4.0.
+
 ## 0.1.138 — 2026-12-08
 
 **`TinGround`: ground elevation on a TIN.** A corridor ground beside
