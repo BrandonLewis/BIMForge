@@ -579,10 +579,12 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
             return 1
     unread = str(gate_cfg.get("unread_params", unread_params)).lower()
     ignore = tuple(gate_cfg.get("ignore") or ())
+    whole = ()
     if alignments:
-        # the spec declared the ref, not the line resolve_refs wrote for it
+        # the spec declared the ref, not the line resolve_refs wrote for it:
+        # read if the family read the key at all
         from bimforge.author.placement import ref_keys
-        ignore += ref_keys(spec["params"])
+        whole = ref_keys(spec["params"])
     params = spec_params(spec, alignments)
     terrain = spec.get("_terrain")
     for note in spec.get("_notes") or ():
@@ -649,14 +651,15 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
     if "sweeps" in (spec.get("ifc") or {}):
         model.ifc_sweeps = str(spec["ifc"]["sweeps"]).lower()
 
-    extra_pre = [unread_params_check(params, ignore)] if unread == "error" else []
+    extra_pre = ([unread_params_check(params, ignore, whole)]
+                 if unread == "error" else [])
     if modified == "error":
         extra_pre.append(mod.modified_check(model))
     rep = gate.run_pre(model, pc, extra_checks=extra_pre)
     print(rep.format("pre"), file=sys.stderr)
     if unread == "warn":
         # after the gate, so a parameter a check reads lazily counts as read
-        for p in find_unread(params, ignore):
+        for p in find_unread(params, ignore, whole):
             print(f"warning: spec declares {p!r} but the family never reads it",
                   file=sys.stderr)
     if modified == "warn":

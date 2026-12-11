@@ -292,6 +292,25 @@ def test_a_line_read_by_ref_is_not_an_unread_param(tmp_path, capsys):
                 if "'alignment." in ln or "'profile." in ln], unread
 
 
+def test_a_ref_the_family_never_reads_is_still_unread(tmp_path, capsys):
+    """Only what the loader wrote under a ref is excused: a family that never
+    reads the ref'd key itself still has it reported (demo-box sweeps on no
+    profile)."""
+    from bimforge.author.families import registry as reg
+    _by_ref(tmp_path, "bridge-standard")
+    spec_path, doc = _copy_example(tmp_path, "demo-box")
+    name = next(iter(load_alignments(tmp_path / "alignments.yaml")))
+    doc["project"]["alignments"] = "alignments.yaml"
+    doc["params"]["profile"] = {"ref": name}
+    doc.setdefault("gate", {})["unread_params"] = "warn"
+    spec_path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    assert reg.build_from_spec(spec_path, check_only=True) == 0
+    unread = [ln for ln in capsys.readouterr().err.splitlines()
+              if "never reads it" in ln]
+    assert any("'profile'" in ln for ln in unread), unread
+    assert not [ln for ln in unread if "'profile." in ln], unread
+
+
 def test_placement_needs_the_alignments_file(tmp_path):
     from bimforge.author.families import registry as reg
     spec_path, doc = _copy_example(tmp_path, "demo-box")
