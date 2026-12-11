@@ -829,7 +829,7 @@ def add_own(model, c, o, ground, ctx, log, runs: list, host) -> list:
 
 @facility_default("road")
 def build(params: dict, ctx) -> "StructureModel":
-    from bimforge.author.alignment import Alignment, Profile, sta
+    from bimforge.author.alignment import sta
     from bimforge.author.corridor import dimensions as dims
     from bimforge.author.corridor import earthwork, guardrail, masshaul
     from bimforge.author.corridor import walls as auto_walls
@@ -839,13 +839,12 @@ def build(params: dict, ctx) -> "StructureModel":
     from bimforge.author.corridor.params import SIDES, parse
     from bimforge.author.corridor.section import NoDaylight, kind_changes, resolve
     from bimforge.author.model import Element, StructureModel
+    from bimforge.author.placement import family_line
 
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:
         raise ValueError(f"road-corridor params missing {missing}")
-    al_p = params["alignment"]
-    al = Alignment(al_p["pob"], al_p["run"], name=al_p.get("name", "ML"))
-    prof = Profile(params["profile"]["curves"])
+    al, prof = family_line(params, "ML")
     c = parse(params, al.s_start, al.s_end, alignment=al, profile=prof)
     model = StructureModel("road-corridor", ctx)
     def log(msg):
