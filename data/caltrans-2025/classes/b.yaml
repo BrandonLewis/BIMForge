@@ -2160,7 +2160,28 @@
     unit: ft
     values: ['20']
     definition: '"PIPE 2 Std DRAIN @ 20''-0" Max CENTERS ON LOW SIDE OF DECK".'
+- code: b9-structure-approach
+  sheet: B9-1
+  also: [B9-2, B9-3, B9-4, B9-5, B9-6]
+  name: Structure approach
+  definition: >-
+    "STRUCTURE APPROACH": the reinforced concrete approach slab at a bridge abutment, of Types N (30)
+    (B9-1), R (30) (B9-2), R (10) (B9-3) and EQ (10) (B9-4), with the details B9-5 shares and the
+    drainage of B9-6.
+  ifc: [IfcSlab, IfcSlabAPPROACH_SLAB]
+  ifc_reason: >-
+    IfcSlab is a horizontal component; APPROACH_SLAB is the slab that carries the road onto the bridge
+    abutment.
+  pset: Pset_SlabCommon
+  spec_sections: [51, 52]
+  pay_items:
+    '510085': STRUCTURAL CONCRETE, APPROACH SLAB (TYPE EQ) (CY)
+    '510086': STRUCTURAL CONCRETE, APPROACH SLAB (TYPE N) (CY)
+    '510087': STRUCTURAL CONCRETE, APPROACH SLAB (TYPE R) (CY)
+  notes: >-
+    Grouping class; it names the transcribed table caltrans-b9-structure-approach.yaml (B9-1 to B9-5).
 - code: b9-1-structure-approach-type-n-30
+  parent: b9-structure-approach
   sheet: B9-1
   also: [B9-5, B9-6]
   name: Structure approach Type N (30)
@@ -2221,6 +2242,7 @@
     Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
     pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item).
 - code: b9-2-structure-approach-type-r-30
+  parent: b9-structure-approach
   sheet: B9-2
   also: [B9-5]
   name: Structure approach Type R (30)
@@ -2281,6 +2303,7 @@
     Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
     pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item).
 - code: b9-3-structure-approach-type-r-10
+  parent: b9-structure-approach
   sheet: B9-3
   also: [B9-5]
   name: Structure approach Type R (10)
@@ -2339,6 +2362,7 @@
     Which bar reinforcing item pays the slab's epoxy-coated reinforcement is not stated on the sheet (the
     pay limits name only the STRUCTURAL CONCRETE, APPROACH SLAB item).
 - code: b9-4-structure-approach-type-eq-10
+  parent: b9-structure-approach
   sheet: B9-4
   also: [B9-5]
   name: Structure approach Type EQ (10)

@@ -1531,13 +1531,16 @@ def _difference_property(f, ctx, d: dict):
     """One difference {name, standard, actual, source} as an
     IfcComplexProperty: Standard (left out for a value the project added)
     and Actual in the measure `modified.difference_measure` gives the name,
-    a length scaled from feet, text an IfcLabel; Source an IfcLabel."""
+    a length scaled from feet, text (or a list, as written) an IfcLabel;
+    Source an IfcLabel."""
     from bimforge.author import modified as mod
     ifc_type, per_ft = mod.difference_measure(d["name"])
 
     def single(name, value):
         if isinstance(value, str):
             nv = f.create_entity("IfcLabel", value)
+        elif not isinstance(value, (int, float)):     # a list: an outline
+            nv = f.create_entity("IfcLabel", str(value))
         else:
             v = float(value) * (per_ft * ctx.ft_to_m if per_ft else 1.0)
             nv = f.create_entity(ifc_type, round(v, 9))

@@ -10,7 +10,12 @@
 # needs it is an environmental design call, and where it does, the item
 # is 520106 bar reinforcing steel (epoxy coated).
 # The estimator checks them against the bid's item list. Joint/drainage are
-# reference-only here (map bid-side if paid separately).
+# reference-only here (map bid-side if paid separately), as are the B9-5
+# X-4 bar chairs ("approach bar chair": the sheets do not say they pay as
+# bar reinforcing steel) and the hardware on layer S-STEEL (the diaphragm
+# tie's rods, bolts, nuts, plates and sleeves; Detail B; X-3's bolts and
+# rods). Every other bar, the ties and edge bars among them, is
+# "approach slab reinforcing ...".
 rules:
   - match: "(?i)approach slab type_n_30$"
     ifc_class: IfcSlab
@@ -21,7 +26,7 @@ rules:
   - match: "(?i)approach slab type_eq_10$"
     ifc_class: IfcSlab
     group: as_concrete_eq
-  - match: "(?i)approach (slab reinforcing|dowels)"
+  - match: "(?i)approach slab reinforcing"
     ifc_class: IfcReinforcingBar
     group: as_steel
 groups:

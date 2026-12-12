@@ -281,16 +281,13 @@ def _default_parts(model) -> list[dict]:
 def build(params: dict, ctx) -> "StructureModel":
     """Assemble the whole bridge: one swept span per bearing interval, then
     each support's substructure and its optional diaphragms."""
-    from bimforge.author.alignment import Alignment, Profile
     from bimforge.author.box_girder_section import BoxGirderSection
     from bimforge.author.model import Element, StructureModel
+    from bimforge.author.placement import family_line
     missing = [k for k in REQUIRED if params.get(k) is None]
     if missing:
         raise ValueError(f"bridge-standard params missing {missing}")
-    al_p = params["alignment"]
-    al = Alignment(al_p["pob"], al_p["run"], name=al_p.get("name", "P"))
-    prof = (Profile(params["profile"]["curves"])
-            if params.get("profile") else None)
+    al, prof = family_line(params)
     roll = [tuple(r) for r in params["superelevation"]] \
         if params.get("superelevation") else None
     camber = [tuple(c) for c in params["camber"]] \

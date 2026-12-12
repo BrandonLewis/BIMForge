@@ -37,6 +37,8 @@ accepted:
       - caltrans-b3-wall-types-ifc4
       - caltrans-b9-approach-slab
       - caltrans-b9-approach-slab-ifc4
+      - caltrans-b9-approach-slab-types
+      - caltrans-b9-approach-slab-types-ifc4
       - caltrans-box-culvert
       - caltrans-box-culvert-ifc4
       - caltrans-culvert-wingwall

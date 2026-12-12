@@ -21449,6 +21449,76 @@
       ]
     },
     {
+      "Code": "b9-structure-approach",
+      "Name": "Structure approach",
+      "ClassType": "Class",
+      "Definition": "\"STRUCTURE APPROACH\": the reinforced concrete approach slab at a bridge abutment, of Types N (30) (B9-1), R (30) (B9-2), R (10) (B9-3) and EQ (10) (B9-4), with the details B9-5 shares and the drainage of B9-6.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab",
+        "IfcSlabAPPROACH_SLAB"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans 2025 Standard Plans B9-1, B9-2, B9-3, B9-4, B9-5, B9-6",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "B9-1",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "StandardPlan",
+          "PropertyCode": "StandardPlan",
+          "PropertySet": "Caltrans_StandardPlan",
+          "PredefinedValue": "B9-1",
+          "IsRequired": true
+        },
+        {
+          "Code": "SpecificationSection",
+          "PropertyCode": "SpecificationSection",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "51",
+              "Value": "51",
+              "Description": "Section 51 CONCRETE STRUCTURES"
+            },
+            {
+              "Code": "52",
+              "Value": "52",
+              "Description": "Section 52 REINFORCEMENT"
+            }
+          ]
+        },
+        {
+          "Code": "PayItem",
+          "PropertyCode": "PayItem",
+          "PropertySet": "Caltrans_Specification",
+          "IsRequired": false,
+          "AllowedValues": [
+            {
+              "Code": "510085",
+              "Value": "510085",
+              "Description": "STRUCTURAL CONCRETE, APPROACH SLAB (TYPE EQ) (CY)"
+            },
+            {
+              "Code": "510086",
+              "Value": "510086",
+              "Description": "STRUCTURAL CONCRETE, APPROACH SLAB (TYPE N) (CY)"
+            },
+            {
+              "Code": "510087",
+              "Value": "510087",
+              "Description": "STRUCTURAL CONCRETE, APPROACH SLAB (TYPE R) (CY)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "Code": "b9-1-structure-approach-type-n-30",
       "Name": "Structure approach Type N (30)",
       "ClassType": "Class",
@@ -21459,6 +21529,7 @@
       ],
       "CountryOfOrigin": "US",
       "DocumentReference": "Caltrans 2025 Standard Plans B9-1, B9-5, B9-6",
+      "ParentClassCode": "b9-structure-approach",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -21632,6 +21703,7 @@
       ],
       "CountryOfOrigin": "US",
       "DocumentReference": "Caltrans 2025 Standard Plans B9-2, B9-5",
+      "ParentClassCode": "b9-structure-approach",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -21805,6 +21877,7 @@
       ],
       "CountryOfOrigin": "US",
       "DocumentReference": "Caltrans 2025 Standard Plans B9-3, B9-5",
+      "ParentClassCode": "b9-structure-approach",
       "ClassProperties": [
         {
           "Code": "Reference",
@@ -21984,6 +22057,7 @@
       ],
       "CountryOfOrigin": "US",
       "DocumentReference": "Caltrans 2025 Standard Plans B9-4, B9-5",
+      "ParentClassCode": "b9-structure-approach",
       "ClassProperties": [
         {
           "Code": "Reference",

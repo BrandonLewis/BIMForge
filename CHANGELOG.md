@@ -10,21 +10,98 @@ k run per step, straight L bars and D86A's dowels and spacers. It is now
 both walls on the box's invert extended as an apron (T3 + 1"), stepped at
 1 1/2:1 (a 1'-0" to 1'-6" rise), with the 1'-0" by 4'-0" cutoff across the
 end and back 2 steps; no footing, dowels or spacers. Every bar is placed,
-one IfcReinforcingBar each: k (box end to the cutoff, a U into the apron),
-#4 @ 12 +/- over the cutoff, e, L and the #5 along the top (along the slope,
-the 1'-6" leg, the upper end through the D82 parapet), the horizontals and
-invert bars (3'-0" into the box where drawn), n (a U), and the cutoff's
-hoops, hairpins and longitudinals. The spec takes `box` (S, H, T1, T2, T3,
-a and e, as the box's D80 row reads), `top_h_ft`, `rise_ft`, `n_steps`, and,
-with no defaults since D85 does not dimension them, `k_embed_ft`,
-`k_leg_ft`, `L_spacing_in`, `n_leg_ft` and `hairpin_leg_ft`; it no longer
-takes `steps`, `stem_t_ft`, `toe_ft`, `heel_ft` or `foot_t_ft`. Cover is 2"
-on the walls (D80 Note 9) and 3" under the apron and round the cutoff. The
-"b" bars are not placed yet. The example's WWE elements are all new
-GlobalIds; WW1's and WWW's keep theirs.
+one IfcReinforcingBar each. k runs down the outside face from the box end
+to the cutoff, an L whose leg runs D80/D81's "B" into the apron's bottom
+mat: it is the box's outside-face "b" continued with its roof bend cut
+off, at the box's b size and spacing in the first two steps ("b" BARS ...
+CONTINUED FROM BOX AT SAME SPACING) and the D85 table's k from there. The
+two walls' legs lap in contact where they pass mid-apron; with the bottom
+#4 on them they are the bottom mat (a single box has no "f" bar). n
+replaces the box's a in the apron, its size and spacing, with 90 legs
+down inside each wall's k for the a's 180 hooks. Also placed: #4 @ 12 +/-
+over the cutoff, e, L and the #5 along the top (along the slope, the
+1'-6" leg, the upper end through the D82 parapet), the horizontals and
+invert bars (3'-0" into the box where drawn), and the cutoff's hoops,
+hairpins and longitudinals. The spec takes `box` (S, H, T1, T2, T3, a, b,
+B and e, as the box's D80 row reads), `top_h_ft`, `rise_ft`, `n_steps`,
+and, with no defaults since D85 does not dimension them, `L_spacing_in`
+and `hairpin_leg_ft`; it no longer takes `steps`, `stem_t_ft`, `toe_ft`,
+`heel_ft` or `foot_t_ft`. Cover is 2" on the walls (D80 Note 9) and 3"
+under the apron and round the cutoff. The example's WWE elements are all
+new GlobalIds; WW1's and WWW's keep theirs.
+
+**For approach-slab specs: the B9 rows ship in the Caltrans pack, and the
+slab picks its abutment ties (P.16).** `tables_pack:
+caltrans/2025/b9-structure-approach` carries B9-1 to B9-5; the table's format
+changed (`b9.types.<key>`, with mats, ties, seat ends and edges), so a
+project's own B9 rows are rewritten to it. A slab now says what the sheet
+keys its ties on: a seat abutment needs `movement_rating_in` (MR <= 2" the
+sealed joint, more the joint seal assembly), and a Type R slab at an
+existing diaphragm needs `paving_notch_in` (12 or 9) and `notch_extension`;
+there are no defaults. `abutment_type` is `seat` or `diaphragm`, lower
+case. A Type E-1 edge needs `wingwall_seat.<side>` with `overhang_in`,
+`overhang_depth_in` and `wall_in` (B9-5 X-1's overhang, its depth and the
+wingwall's thickness), no defaults. New and optional: `length_ft` (B9-1 and
+B9-2's "30'-0" Min & VARIES"), `edges` (E-1, E-2), `detail_b`,
+`end_stagger_lane_lines_ft`, `longitudinal_joint` (X-3), `freeze_thaw`,
+`transverse` (Note 4).
+
+**For every IFC reader of the approach slab: the concrete is shaped, each
+bar is its own IfcReinforcingBar, and the slab is typed.** The slab was a
+box; it is now the sheets' section: the joint seal assembly's blockout and
+lip, a Type R seat's lip, a Type R slab's end in its existing paving notch
+and the extension, X-1's overhang and haunch, X-3's key and the end
+stagger's square lane-group ends. A slab with X-3's longitudinal joint is
+two IfcSlab elements, "<name> stage 1" and "stage 2", each one closed solid.
+The bars were one element per mark; they are now one per bar, its body the
+bar, so the file has hundreds more elements. Every bar but the
+drill-and-bond dowels is placed to hold the cover: 2" under the top (2 1/2"
+in a Freeze-Thaw Area), 3" off every other face, and 2" off the paving notch
+extension's side against the existing diaphragm. X-1's haunch holds its
+cover square to its slope, and X-3's joint 3" each side (the long bars and
+the ties), and a lapped joint's stages overlap by the full Min LAP. A drawn
+tie moves in the least to hold it, and one that cannot fails the build. The slab is typed
+late as one of four classes (B9-1 to B9-4), with Pset_SlabCommon.Reference,
+BIMForge_Dimensions (DesignSpan, AbutmentType, MovementRating), a box
+formula and BIMForge_Route; the route reads every table value the slab
+does, so a project's change to the seat, X-3, the cover or a mat routes it
+modified-by-value. The drainage pad's area is the shaped slab's (an end
+stagger adds to it), and an `approach: back` slab's meshes face outward.
+A new schema rule asks for `wingwall_seat.<side>` on each E-1 edge. The
+diaphragm tie's rods, bolts, coupling nuts
+and nuts (IfcMechanicalFastener), its plates (IfcPlate) and sleeves
+(IfcDiscreteAccessory), Detail B's plate or angle and bars, and X-3's bolts
+and rods are new elements on layer S-STEEL, mapped to no pay item; the X-4
+chairs map to none either. The B9 example's GlobalIds change: its slab is
+now one element per stage, each with a new id; and the new
+`caltrans-b9-approach-slab-types` example is recorded as it ships. The
+ties no longer stand on X-3's joint, so 1 bar of the B9 example and 5 of
+the types example are gone; every element left keeps its id.
 
 **Faster post-emit check:** the STEP true-volume check builds only the
 elements it compares (those with a volume), not every bar.
+
+**Fixed: earthwork lifts and backfill under manifold3d 4.0.** manifold3d
+4.0.0 dropped `FillRule`, raises `ManifoldError` on a mesh that is not
+closed instead of flagging it, and its `merge()` no longer welds every
+coincident corner. `lifts` now builds an even-odd cross-section with
+`CrossSection.even_odd` (the 3.x call where it still exists), reports an
+open mesh as the same `ValueError` either way, and welds a triangle soup's
+coincident corners itself before it makes a solid. Lifts and backfill come
+out the same under 3.x and 4.0.
+
+### Fixed
+
+- A bridge-standard or road-corridor spec that reads its line by
+  `alignment: {ref: NAME}` and places an item on it (`placement:`) wrote
+  the alignment twice (`NAME` and `NAME (2)`). The family swept on its own
+  copy of the shared line, and the placement declared the shared one. Both
+  families now sweep on the shared line itself, so the file has one
+  IfcAlignment. With `gate.unread_params` on, such a spec no longer reports
+  the line the loader wrote for the ref (`alignment._object`, `pob`, ...)
+  as declared but unread.
+  A ref the family never reads (a `profile: {ref: NAME}` on a family
+  with no profile) is still reported.
 
 ## 0.1.138 — 2026-12-08
 

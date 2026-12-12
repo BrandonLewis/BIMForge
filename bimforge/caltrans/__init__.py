@@ -37,6 +37,7 @@ SOURCE = ("California Department of Transportation, Standard Plans: "
 EDITIONS: dict[str, dict[str, str]] = {
     "2025": {
         "b3-retaining-wall": "caltrans-b3-tables.yaml",
+        "b9-structure-approach": "caltrans-b9-structure-approach.yaml",
         "d80-box-culvert": "caltrans-d80-box-culvert.yaml",
         "d84-wingwall": "caltrans-d84-wingwall.yaml",
         "d89-pipe-headwall": "caltrans-d89-pipe-headwall.yaml",
@@ -49,6 +50,7 @@ EDITION = "2025"    # the edition a call that names none reads
 #: the row format the table is held to, bimforge.author.spec_schema)
 FAMILIES: dict[str, str] = {
     "b3-retaining-wall": "standard-plan",
+    "b9-structure-approach": "approach-slab",
     "d80-box-culvert": "box-culvert",
     "d84-wingwall": "culvert-wingwall",
     "d89-pipe-headwall": "pipe-headwall",

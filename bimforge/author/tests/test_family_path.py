@@ -79,6 +79,15 @@ def test_tracked_params_records_what_was_read():
     assert unread_params(t, ignore=("notes",)) == ["b.c"]
 
 
+def test_a_whole_path_is_read_when_its_key_is():
+    """A `{ref: NAME}` the loader expanded is one value in the spec: read
+    if the family read the key, unread if it never did."""
+    t = TrackedParams({"line": {"pob": 1, "run": [2]}, "prof": {"curves": [3]}})
+    assert t["line"] is not None
+    assert unread_params(t, whole=("line", "prof")) == ["prof"]
+    assert unread_params(t, ignore=("prof",), whole=("line", "prof")) == []
+
+
 def test_unread_params_warn_error_and_off(tmp_path, capsys):
     params = dict(yaml.safe_load((EXAMPLES / "demo-box.spec.yaml").read_text())["params"],
                   skew_deg=12.0)

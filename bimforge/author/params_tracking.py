@@ -87,21 +87,31 @@ def _leaves(data, prefix: str = "") -> set[str]:
     return out
 
 
-def unread_params(tracked: TrackedParams, ignore=()) -> list[str]:
+def _under(p: str, g: str) -> bool:
+    return p == g or p.startswith(g + ".") or p.startswith(g + "[")
+
+
+def unread_params(tracked: TrackedParams, ignore=(), whole=()) -> list[str]:
     """Spec leaves the family never read, ignoring any path that is, or sits
-    under, one of `ignore`."""
+    under, one of `ignore`.
+
+    A path in `whole` is one value in the spec though the loader expanded it
+    (a `{ref: NAME}` line): it is unread only if the family never read the
+    path itself, whatever it read of what the loader wrote under it.
+    """
     declared, seen = tracked.declared(), tracked.seen()
-    return sorted(p for p in declared - seen
-                  if not any(p == g or p.startswith(g + ".") or
-                             p.startswith(g + "[") for g in ignore))
+    out = {p for p in declared - seen
+           if not any(_under(p, w) for w in whole)}
+    out |= {w for w in whole if w not in seen}
+    return sorted(p for p in out if not any(_under(p, g) for g in ignore))
 
 
-def unread_params_check(tracked: TrackedParams, ignore=()):
+def unread_params_check(tracked: TrackedParams, ignore=(), whole=()):
     """`unread_params` as a pre-emit gate check. Appended after the family's
     own checks, so a parameter a check reads lazily has been read by then."""
     def check_unread_params(_model) -> list[str]:
         return [f"spec declares {p!r} but the family never reads it"
-                for p in unread_params(tracked, ignore)]
+                for p in unread_params(tracked, ignore, whole)]
     return check_unread_params
 
 

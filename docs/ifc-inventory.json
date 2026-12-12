@@ -35,6 +35,14 @@
    "build"
   ]
  },
+ "applies|pset|BIMForge_Dimensions|IfcSlab": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|BIMForge_Dimensions|IfcWall": {
   "IFC4": [
    "build"
@@ -293,6 +301,14 @@
    "build"
   ]
  },
+ "applies|pset|BIMForge_Route|IfcSlab": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|BIMForge_Route|IfcWall": {
   "IFC4": [
    "build"
@@ -380,6 +396,14 @@
   ]
  },
  "applies|pset|Pset_RailingCommon|IfcRailing": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|Pset_SlabCommon|IfcSlab": {
   "IFC4": [
    "build"
   ],
@@ -1742,6 +1766,14 @@
    "dxf2bim"
   ]
  },
+ "entity|IfcSlabType": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcStyledItem": {
   "IFC4": [
    "build"
@@ -1899,6 +1931,14 @@
    "build"
   ]
  },
+ "pset|BIMForge_Dimensions|AbutmentType": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BIMForge_Dimensions|Batter": {
   "IFC4": [
    "build"
@@ -1908,6 +1948,14 @@
   ]
  },
  "pset|BIMForge_Dimensions|DesignHeight": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Dimensions|DesignSpan": {
   "IFC4": [
    "build"
   ],
@@ -1964,6 +2012,14 @@
   ]
  },
  "pset|BIMForge_Dimensions|MeanDepth": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Dimensions|MovementRating": {
   "IFC4": [
    "build"
   ],
@@ -2992,6 +3048,22 @@
   ]
  },
  "pset|Pset_RailingCommon|Reference": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|Pset_SlabCommon": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|Pset_SlabCommon|Reference": {
   "IFC4": [
    "build"
   ],

@@ -1,0 +1,328 @@
+# Caltrans 2025 Standard Plans B9-1 to B9-5 -- Structure Approach Slabs,
+# Types N (30), R (30), R (10) and EQ (10). Read 2026-12-07 off the 2025
+# Standard Plans book (B9-1 to B9-5, sheets 403 to 407), and held by
+# families/approach_slab.py. B9-6 (drainage) carries no bars.
+#
+# Each type's row is its sheet: the slab's length and thickness (Section
+# A-A), the design span (B9-5's design notes, L1), the mats (Section A-A),
+# the abutment ties of each abutment detail, the edge details (B9-5, X-1
+# and X-2) and the end stagger. The details every type shares (B9-5's X-3,
+# X-4, Detail B and the diaphragm tie) follow the types.
+#
+# Units: a length named _ft is feet, _in inches. A tie bar's `pts` are its
+# corners in the section along the lane lines: u inches off the slab's end
+# face at BB or EB, into the slab; z inches up from the slab's soffit
+# (negative below it, into the seat or the backwall). `along: lane` places
+# the bar parallel to the lane lines at its spacing across the roadway;
+# `along: normal` places it normal to BB or EB at its spacing along BB or
+# EB (B9-1 Note 1: "For MR > 2", reinforcement must be normal to BB or
+# EB"). A `tie_cont`, `tie_notch` or `tie_par_bb` bar runs parallel to BB
+# or EB, one bar at each listed (u, z).
+#
+# Read, not dimensioned: the details dimension a bar's labelled legs (the
+# U's 2'-6" and 1'-6", a dowel's length and its embedment) and leave the
+# rest to the drawing. The details are drawn to scale (1.407 pt/in, checked
+# against the dimensioned bars: the 2'-8" dowel measures 32.0 in, the
+# 2'-6" U's legs 30.0 in, the slab 15.0 in and 12.0 in deep), so each
+# undimensioned corner is the drawn bar's corner at that scale, rounded to
+# the 1/4 inch: where a drawn bar meets a labelled dimension, the
+# dimension holds. A continuous bar is the drawn dot's centre.
+#
+# The bars are drawn; the build places them to the cover (cover_in): a leg
+# along a face that the drawing puts inside the cover moves in, the least,
+# to hold it (approach_slab_rebar.hold_cover).
+#
+# A `seat_end` is the slab's concrete at the seat end, per abutment detail,
+# read off the detail's outline the same way: an `outline` of (u, z) corners
+# from the top of the end face down and along the bottom to where the plain
+# soffit starts; or, for a Type R slab in an existing paving notch,
+# `paving_notch_to_in`, the slab's end paving_notch_in deep (the spec's) to
+# that far off the end face.
+b9:
+  types:
+    type_n_30:
+      sheet: B9-1
+      title: Structure Approach Slab Type N (30)
+      # "30'-0" Min & VARIES" along CL: the spec's length_ft, this or more
+      length_ft: 30.0
+      length_varies: true
+      thickness_ft: 1.25
+      design_span_ft: 24.5
+      # Section A-A: "#5 @ 18 BOTH WAYS"; bottom "#10 @ 6 PARALLEL TO LANE
+      # LINES", "#5 @ 6 NORMAL TO LANE LINES"
+      mats:
+        top_long: {size: 5, spacing_in: 18}
+        top_tran: {size: 5, spacing_in: 18}
+        bottom_long: {size: 10, spacing_in: 6}
+        bottom_tran: {size: 5, spacing_in: 6}
+      ties:
+        # Seat type abutment, MR <= 2": B6-21 joint seal; "#5 [2'-6" U] @
+        # 6 PARALLEL TO LANE LINES"; "#5 Cont Tot 2 PARALLEL TO BB OR EB";
+        # "#5 x 2'-0" @ 12, 1'-0" INTO Abut BACKWALL"
+        seat_sealed:
+          - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[32.0, 12.5], [2.0, 12.5], [2.0, 2.5], [32.0, 2.5]]}
+          - {mark: tie_cont, size: 5, at: [[2.75, 3.25], [2.75, 11.75]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 12, along: lane, pts: [[6.0, -12.0], [6.0, 12.0]]}
+        # Seat type abutment, MR > 2": blockout for the joint seal
+        # assembly; "#5 [top leg, vertical, bottom leg, 1:1] @ 9"; "#5 [L]
+        # @ 9"; "#5 Cont Tot 4"; "#5 x 2'-8" @ 9, 1'-0" INTO Abut
+        # BACKWALL". The top legs end 1'-0" Min + 1'-0" past the backwall.
+        seat_jsa:
+          - {mark: tie_hook, size: 5, spacing_in: 9, along: normal, pts: [[49.5, 12.0], [16.75, 12.0], [16.75, -5.0], [29.5, -5.0], [44.5, 10.0]]}
+          - {mark: tie_l, size: 5, spacing_in: 9, along: normal, pts: [[14.75, -5.5], [14.75, 7.75], [49.5, 7.75]]}
+          - {mark: tie_cont, size: 5, at: [[16.75, -4.5], [17.0, 12.0], [17.0, 7.5], [29.25, -4.5]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 9, along: normal, pts: [[19.5, -19.0], [19.5, 13.0]]}
+        # Diaphragm type abutment (joint seal, MR <= 1/2"): "#5 [1'-6" U]
+        # @ 6"; "#5 Cont Tot 2"; the 3/4" rod @ 24 (b9.diaphragm_tie).
+        # Drawn on a 12 in. slab (the drawing is B9-4's): the bars measured
+        # from the top are 3 in. higher in this 15 in. slab
+        diaphragm:
+          - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[20.0, 13.0], [2.0, 13.0], [2.0, 2.0], [20.0, 2.0]]}
+          - {mark: tie_cont, size: 5, at: [[2.5, 2.5], [2.5, 12.25]]}
+      # The sealed joint and the diaphragm: a plain end. MR > 2": the
+      # blockout for the joint seal assembly (10 in. deep, to 2'-1 1/2"
+      # off BB or EB), the slab's end face at 1'-1 1/2" from the blockout
+      # down "1'-0" Min" to its lip on the backwall, the lip 1:1 up to the
+      # soffit at 3'-1 1/2"
+      seat_end:
+        seat_sealed: {outline: [[0.0, 15.0], [0.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 15.0], [0.0, 5.0], [13.5, 5.0], [13.5, -7.0], [30.5, -7.0], [37.5, 0.0]]}
+        diaphragm: {outline: [[0.0, 15.0], [0.0, 0.0]]}
+      # B9-5 Detail X-1, Type E-1 (Type N only): the slab on the wingwall
+      # seat. "#5 Cont, Tot 5"; "#8 x 8'-0" @ 9" and "#5 x 4'-0" @ 18",
+      # normal to the lane lines, from the deck joint end to the slab's
+      # far end. offset_in: off the slab's edge
+      edges:
+        E-1:
+          cont: {size: 5, at: [[2.25, 9.75], [6.5, 10.0], [20.75, 10.0], [35.25, 10.0], [49.5, 10.0]]}
+          transverse:
+            - {mark: edge_tran, size: 8, length_in: 96.0, spacing_in: 9, offset_in: 2.0, z_in: 11.25}
+            - {mark: edge_tran, size: 5, length_in: 48.0, spacing_in: 18, offset_in: 2.0, z_in: 9.25}
+        # B9-5 Detail X-2, Type E-2: "#10 @ 6 Tot 5" (top), "#10 BUNDLES @
+        # 6 Tot 10 BARS" (bottom, five bundles of two), in place of the
+        # mats' long bars within zone_in of the edge; Detail B, low side
+        E-2:
+          zone_in: 29.75
+          cont: {size: 10, at: [[2.75, 12.25], [8.75, 12.25], [14.75, 12.25], [20.75, 12.25], [26.75, 12.25],
+                                [2.75, 2.75], [4.25, 2.75], [8.75, 2.75], [10.25, 2.75], [14.75, 2.75],
+                                [16.25, 2.75], [20.75, 2.75], [22.25, 2.75], [26.75, 2.75], [28.25, 2.75]]}
+          detail_b: true
+      # END STAGGER DETAIL (PCC pavement, skew over 20 deg): "#6 x 8'-0"
+      # TOP AND BOTTOM Tot 6", 6" TYP, parallel to BB or EB, across each
+      # lane line where the end staggers
+      end_stagger: {size: 6, length_in: 96.0, each_mat: 3, spacing_in: 6}
+    type_r_30:
+      sheet: B9-2
+      title: Structure Approach Slab Type R (30)
+      length_ft: 30.0
+      length_varies: true
+      thickness_ft: 1.25
+      design_span_ft: 24.5
+      mats:
+        top_long: {size: 5, spacing_in: 18}
+        top_tran: {size: 5, spacing_in: 18}
+        bottom_long: {size: 10, spacing_in: 6}
+        bottom_tran: {size: 5, spacing_in: 6}
+      ties:
+        # Existing seat abutment, SEALED JOINT: "#5 [bent] @ 6 PARALLEL TO
+        # LANE LINES"; "#5 Cont Tot 3"; "DRILL & BOND #5 x 2'-3" @ 12,
+        # 1'-0" INTO Exist Abut BACKWALL"
+        seat_sealed:
+          - {mark: tie_hairpin, size: 5, spacing_in: 6, along: lane, pts: [[22.0, 10.0], [11.25, -1.0], [2.0, -1.0], [2.0, 12.25], [27.0, 12.25]]}
+          - {mark: tie_cont, size: 5, at: [[2.75, -0.25], [2.75, 11.5], [11.0, -0.25]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 12, along: lane, pts: [[6.0, -15.0], [6.0, 12.0]]}
+        # JOINT SEAL ASSEMBLY: B9-1's MR > 2" bars at the same places;
+        # "DRILL & BOND #5 x 2'-8" @ 12, 1'-0" INTO Exist Abut BACKWALL"
+        seat_jsa:
+          - {mark: tie_hook, size: 5, spacing_in: 9, along: normal, pts: [[49.5, 12.0], [16.75, 12.0], [16.75, -5.0], [29.5, -5.0], [44.5, 10.0]]}
+          - {mark: tie_l, size: 5, spacing_in: 9, along: normal, pts: [[14.75, -5.5], [14.75, 7.75], [49.5, 7.75]]}
+          - {mark: tie_cont, size: 5, at: [[16.75, -4.5], [17.0, 12.0], [17.0, 7.5], [29.25, -4.5]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 12, along: normal, pts: [[19.5, -19.0], [19.5, 13.0]]}
+        # EXISTING DIAPHRAGM ABUTMENT ("9" TO 1'-0"+/-" paving notch):
+        # "#5 [1'-6" U] @ 6"; "#5 [bent, 1'-6"] @ 6"; "#5 Cont Tot 4";
+        # "DRILL & BOND #5 [bent] @ 18, 1'-0" INTO Exist DIAPHRAGM" (the
+        # two bars drawn); the rod @ 24 (b9.diaphragm_tie)
+        diaphragm:
+          - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[20.0, 12.25], [2.0, 12.25], [2.0, 4.25], [20.0, 4.25]]}
+          - {mark: tie_bent, size: 5, spacing_in: 6, along: lane, pts: [[3.5, 11.5], [7.5, 11.5], [13.5, 5.75], [31.5, 5.75]]}
+          - {mark: tie_cont, size: 5, at: [[2.75, 5.25], [2.75, 11.5], [14.5, 11.75], [15.25, 5.0]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 18, along: lane, pts: [[-6.0, -6.25], [9.0, -2.25], [9.5, -13.0]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 18, along: lane, pts: [[-6.0, -15.25], [8.75, -11.0], [8.75, 0.5]]}
+        # PAVING NOTCH EXTENSION (an existing paving notch under 6"): "#5
+        # Tot 2"
+        notch_extension:
+          - {mark: tie_notch, size: 5, at: [[8.0, -10.5], [8.0, -2.75]]}
+      # SEALED JOINT: the slab's end down 3" on the existing backwall,
+      # 1'-0" long, a 3" chamfer up to the soffit. JOINT SEAL ASSEMBLY:
+      # B9-1's. DIAPHRAGM: the slab's end "9" TO 1'-0"+/-" deep (the
+      # existing paving notch, the spec's paving_notch_in) to 1'-1 1/2"
+      seat_end:
+        seat_sealed: {outline: [[0.0, 15.0], [0.0, -3.0], [12.0, -3.0], [15.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 15.0], [0.0, 5.0], [13.5, 5.0], [13.5, -7.0], [30.5, -7.0], [37.5, 0.0]]}
+        diaphragm: {paving_notch_to_in: 13.5}
+      edges:
+        E-2:
+          zone_in: 29.75
+          cont: {size: 10, at: [[2.75, 12.25], [8.75, 12.25], [14.75, 12.25], [20.75, 12.25], [26.75, 12.25],
+                                [2.75, 2.75], [4.25, 2.75], [8.75, 2.75], [10.25, 2.75], [14.75, 2.75],
+                                [16.25, 2.75], [20.75, 2.75], [22.25, 2.75], [26.75, 2.75], [28.25, 2.75]]}
+          detail_b: true
+      end_stagger: {size: 6, length_in: 96.0, each_mat: 3, spacing_in: 6}
+    type_r_10:
+      sheet: B9-3
+      title: Structure Approach Slab Type R (10)
+      # "10'-0"": fixed
+      length_ft: 10.0
+      length_varies: false
+      thickness_ft: 1.0
+      design_span_ft: 7.83
+      # Section A-A: "#5 @ 18 BOTH WAYS"; "#7 @ 6 PARALLEL TO LANE LINES";
+      # "#6 @ 12 NORMAL TO LANE LINES"
+      mats:
+        top_long: {size: 5, spacing_in: 18}
+        top_tran: {size: 5, spacing_in: 18}
+        bottom_long: {size: 7, spacing_in: 6}
+        bottom_tran: {size: 6, spacing_in: 12}
+      ties:
+        # SEALED JOINT: "#5 [bent] @ 6"; "#5 Cont Tot 3"; "DRILL & BOND #5 x
+        # 2'-0" @ 12, 1'-0" INTO Exist ABUTMENT BACKWALL"
+        seat_sealed:
+          - {mark: tie_hairpin, size: 5, spacing_in: 6, along: lane, pts: [[22.0, 10.0], [11.25, -1.0], [2.0, -1.0], [2.0, 9.25], [27.0, 9.25]]}
+          - {mark: tie_cont, size: 5, at: [[2.75, -0.25], [2.75, 8.5], [11.0, -0.25]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 12, along: lane, pts: [[6.0, -15.0], [6.0, 9.0]]}
+        # JOINT SEAL ASSEMBLY: the seat is 3 in. deeper under the 12 in.
+        # slab; "DRILL & BOND #5 x 2'-8" @ 12"
+        seat_jsa:
+          - {mark: tie_hook, size: 5, spacing_in: 9, along: normal, pts: [[49.5, 9.0], [16.75, 9.0], [16.75, -8.25], [26.5, -8.25], [44.5, 9.75]]}
+          - {mark: tie_l, size: 5, spacing_in: 9, along: normal, pts: [[15.25, -8.5], [15.25, 4.5], [49.5, 4.5]]}
+          - {mark: tie_cont, size: 5, at: [[17.0, -7.25], [17.0, 4.25], [17.0, 8.75], [26.5, -7.25]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 12, along: normal, pts: [[19.5, -22.0], [19.5, 10.0]]}
+        # EXISTING DIAPHRAGM ABUTMENT, 12" paving notch: "#5 [1'-6" U] @
+        # 6"; "#5 Cont, Tot 2"; "DRILL & BOND #5 [bent] @ 18" (two drawn)
+        diaphragm_12:
+          - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[20.0, 9.25], [2.0, 9.25], [2.0, 1.25], [20.0, 1.25]]}
+          - {mark: tie_cont, size: 5, at: [[2.75, 2.5], [2.75, 8.5]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 18, along: lane, pts: [[-6.0, -9.25], [9.5, -5.25], [9.5, -16.0]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 18, along: lane, pts: [[-6.0, -18.25], [8.75, -14.25], [8.75, -2.5]]}
+        notch_extension_12:
+          - {mark: tie_notch, size: 5, at: [[8.0, -13.5], [8.0, -5.75]]}
+        # 9" PAVING NOTCH: the slab's end 9"+/- deep (its soffit 3 in. up);
+        # "#5 [1'-6" U] @ 6"; "#5 Cont Tot 3"; "#6 PARALLEL TO BB"; "#5
+        # [bent, 1'-6"] @ 6"; the drill and bond bar drawn
+        diaphragm_9:
+          - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[20.0, 8.75], [2.0, 8.75], [2.0, 5.0], [20.0, 5.0]]}
+          - {mark: tie_bent, size: 5, spacing_in: 6, along: lane, pts: [[3.5, 8.75], [10.5, 8.75], [18.0, 1.25], [36.0, 1.25]]}
+          - {mark: tie_cont, size: 5, at: [[2.5, 8.5], [2.75, 6.5], [14.5, 5.5]]}
+          - {mark: tie_par_bb, size: 6, at: [[18.5, 2.25]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 18, along: lane, pts: [[-11.5, 1.0], [-0.5, 4.0], [-0.5, 10.0]]}
+        # "For details not shown, see "12" PAVING NOTCH"": its extension's
+        # two bars, at the same depth under the 9 in. notch's soffit
+        notch_extension_9:
+          - {mark: tie_notch, size: 5, at: [[8.0, -10.5], [8.0, -2.75]]}
+      # B9-2's seat ends on the 12 in. slab: the joint seal assembly's
+      # blockout 10 in. deep as on B9-1, its lip "1'-0" Min" under it; the
+      # 12" paving notch the slab's full depth, the 9" notch 9 in. deep (its
+      # soffit 3 in. up) to 1'-1 1/2"
+      seat_end:
+        seat_sealed: {outline: [[0.0, 12.0], [0.0, -3.0], [12.0, -3.0], [15.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 12.0], [0.0, 2.0], [13.5, 2.0], [13.5, -10.0], [27.5, -10.0], [37.5, 0.0]]}
+        diaphragm_12: {paving_notch_to_in: 13.5}
+        diaphragm_9: {paving_notch_to_in: 13.5}
+      # X-2, TYPE R (10) AND EQ: no added bars; Detail B, low side
+      edges:
+        E-2: {detail_b: true}
+    type_eq_10:
+      sheet: B9-4
+      title: Structure Approach Slab Type EQ (10)
+      length_ft: 10.0
+      length_varies: false
+      thickness_ft: 1.0
+      design_span_ft: 7.83
+      mats:
+        top_long: {size: 5, spacing_in: 18}
+        top_tran: {size: 5, spacing_in: 18}
+        bottom_long: {size: 7, spacing_in: 6}
+        bottom_tran: {size: 6, spacing_in: 12}
+      ties:
+        # MR <= 2": "#5 x 2'-0" @ 12, 1'-3" INTO Abut BACKWALL"
+        seat_sealed:
+          - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[32.0, 9.0], [2.0, 9.0], [2.0, 2.75], [32.0, 2.75]]}
+          - {mark: tie_cont, size: 5, at: [[2.75, 3.25], [2.75, 8.5]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 12, along: lane, pts: [[6.0, -15.0], [6.0, 9.0]]}
+        # MR > 2": "#5 x 2'-8" @ 9, 1'-0" INTO Abut BACKWALL". B9-4 draws
+        # the L's top leg to the break line: it ends with the hook's top
+        # leg, as on B9-1 to B9-3
+        seat_jsa:
+          - {mark: tie_hook, size: 5, spacing_in: 9, along: normal, pts: [[49.5, 9.0], [16.75, 9.0], [16.75, -8.25], [26.5, -8.25], [44.5, 10.0]]}
+          - {mark: tie_l, size: 5, spacing_in: 9, along: normal, pts: [[15.25, -8.5], [15.25, 5.0], [49.5, 5.0]]}
+          - {mark: tie_cont, size: 5, at: [[17.0, -7.25], [17.0, 4.25], [17.0, 8.75], [26.5, -7.25]]}
+          - {mark: tie_dowel, size: 5, spacing_in: 9, along: normal, pts: [[19.5, -22.0], [19.5, 10.0]]}
+        diaphragm:
+          - {mark: tie_u, size: 5, spacing_in: 6, along: lane, pts: [[20.0, 10.0], [2.0, 10.0], [2.0, 2.0], [20.0, 2.0]]}
+          - {mark: tie_cont, size: 5, at: [[2.5, 2.5], [2.5, 9.25]]}
+      seat_end:
+        seat_sealed: {outline: [[0.0, 12.0], [0.0, 0.0]]}
+        seat_jsa: {outline: [[0.0, 12.0], [0.0, 2.0], [13.5, 2.0], [13.5, -10.0], [27.5, -10.0], [37.5, 0.0]]}
+        diaphragm: {outline: [[0.0, 12.0], [0.0, 0.0]]}
+      edges:
+        E-2: {detail_b: true}
+  # B9-2, B9-3 PAVING NOTCH EXTENSION (Note 6): "6"" wide, 5 1/2" to
+  # 11 1/2" off the end face, down "6" + 9" + 3"" under the slab's end in
+  # the notch
+  paving_notch_extension: {from_in: 5.5, to_in: 11.5, depth_in: 18.0}
+  # B9-5 Detail X-1, TYPE E-1: the slab on the wingwall, past the wall's
+  # inside face the 2" geocomposite drain, then the haunch "2'-0"" wide,
+  # "4"" + "1"" deep at the drain, up to the soffit. The overhang ("9"
+  # Max", its depth "MATCH DECK OVERHANG") and the wall are the site's
+  wingwall_seat: {drain_in: 2.0, haunch_width_in: 24.0, haunch_depth_in: 5.0}
+  # B9-5 Detail X-4, BAR CHAIR DETAIL: "#5 @ 3'-0"+/- TRANSVERSELY AND
+  # 4'-0"+/- LONGITUDINALLY"; 4" feet each way, legs 1:4, a 2 1/2" top,
+  # standing on the bottom mat and carrying the top mat
+  chair: {size: 5, tran_ft: 3.0, long_ft: 4.0, foot_in: 4.0, top_in: 2.5, leg_run_per_rise: 0.25}
+  # B9-1 DIAPHRAGM TYPE ABUTMENT (the tie every diaphragm detail names):
+  # "3/4"0 Galv ROD @ 24 WITH NUT AND THREADED ENDS. ROD ENCASED IN 1"0 x
+  # 2'-4" PVC CONDUIT"; "3/4"0 x 8" BOLT"; "3/4" Galv COUPLING NUT"; "PL
+  # 1/4 x 2 1/4 x 2 1/4 WITH 1"0 HOLE"; the bolt "8" Clr" under the top.
+  # u, z_below_top: inches off the end face and down from the slab's top
+  # (read at scale). The rod runs from the coupling nut's middle to past
+  # the plate and its nut: 1.5 + 28.6 drawn + 1/4 plate + nut
+  diaphragm_tie:
+    spacing_in: 24
+    rod: {dia_in: 0.75, start: [-2.25, 8.0], end: [28.75, 5.75]}
+    bolt: {dia_in: 0.75, length_in: 8.0, start: [-10.5, 8.0]}
+    coupler: {dia_in: 1.75, length_in: 3.0, start: [-3.75, 8.0]}
+    conduit: {dia_in: 1.0, length_in: 28.0, start: [-0.5, 8.0]}
+    plate: {thickness_in: 0.25, width_in: 2.25, hole_in: 1.0, at: [27.75, 5.75]}
+    # "WITH NUT": B9 gives no nut; a 3/4 in. hex nut (ASME B18.2.2:
+    # 1 1/8 in. across the flats, 41/64 in. thick), drawn as its circle
+    nut: {dia_in: 1.125, length_in: 0.64, at: [28.0, 5.75]}
+  # B9-5 Detail B and the EDGE ANGLE PLAN (low side only): "BENT PL 1/4 x
+  # 6 (Galv)", or Note A's "L3 x 3 x 1/4 (Galv)"; "BAR 3/4 x 1/4 x 8" @
+  # 12" at 60 deg; the plate starts 6" past BB or EB and ends at the
+  # barrier transition, the wingwall's end or the slab's end (Note 1)
+  detail_b:
+    angle: {leg_in: 3.0, thickness_in: 0.25, start_in: 6.0}
+    bar: {width_in: 0.75, thickness_in: 0.25, length_in: 8.0, spacing_in: 12, angle_deg: 60.0}
+  # B9-5 Detail X-3, LONGITUDINAL CONSTRUCTION JOINT (optional), its
+  # three alternatives: "#5 6" 1'-3" @ 12 DRILL AND BOND INTO 6" DEEP
+  # HOLE"; "3/4"0 x 1'-0" @ 12 THREADED ROD", "3/4"0 x 3" COUPLING NUT",
+  # "3/4"0 x 8" BOLT"; a lap of the transverse bars, "2'-0" Min LAP" on
+  # top, "Min LAP*" on the bottom (3'-6" in a Freeze-Thaw Area). The bars
+  # nearest the joint are "3" Typ" off it; the ties sit at mid-depth. The
+  # drill-and-bond and threaded-rod joints have "1 1/2" x 3 1/2" CONTINUOUS
+  # RECESSED KEY" in the first stage's face, drawn at mid-depth
+  longitudinal_joint:
+    long_bar_offset_in: 3.0
+    key: {depth_in: 1.5, height_in: 3.5}
+    drill_bond: {size: 5, spacing_in: 12, stage1_in: 6.0, stage2_in: 15.0}
+    threaded_rod: {spacing_in: 12, rod: {dia_in: 0.75, length_in: 12.0}, coupler: {dia_in: 1.75, length_in: 3.0},
+                   bolt: {dia_in: 0.75, length_in: 8.0}}
+    lap: {top_in: 24.0, bottom_freeze_thaw_in: 42.0}
+  # Section A-A: "2"* Clr" over the top mat; "*" minimum top mat cover
+  # 2 1/2" in Freeze-Thaw Area. The user's rule for the rest: "3 inches
+  # ground side 2 inches top": 3 in. off every other face, those against
+  # concrete included (the backwall, the joint, the existing diaphragm, the
+  # seat lip, the notch's ledge). The one exception, the user's ruling: the
+  # paving notch extension is 6" wide, so its two #5 sit 2 in. off its side
+  # against the existing diaphragm and 3 in. off its earth side, as drawn
+  cover_in: {top: 2.0, top_freeze_thaw: 2.5, ground: 3.0, notch_extension_diaphragm: 2.0}
