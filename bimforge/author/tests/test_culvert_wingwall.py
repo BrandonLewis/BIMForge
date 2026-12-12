@@ -37,54 +37,47 @@ def test_straight_reinforcing_explicit():
 
 
 STEPPED = {"tables": {"steel": {"type_e": {
-    "10": {"k_bar": "#5@12", "L_bar": "#6", "L_each_wall": 2}}}},
+    "8": {"k_bar": "#5@8", "L_bar": "#7", "L_each_wall": 3}}}},
            "wingwalls": [
-    {"name": "WWE", "kind": "stepped", "stem_t_ft": 0.8333, "toe_ft": 1.0,
-     "heel_ft": 4.0, "foot_t_ft": 1.0,
-     "steps": [{"length_ft": 6.0, "h_ft": 8.5},   # max 8.5 -> type_e "10"
-               {"length_ft": 6.0, "h_ft": 5.0},
-               {"length_ft": 6.0, "h_ft": 2.0}]}]}
+    {"name": "WWE", "kind": "stepped",
+     "box": {"span_ft": 8.0, "height_ft": 7.5,     # H 7.5 -> type_e "8"
+             "roof_t_ft": 0.75, "wall_t_ft": 1.0, "invert_t_ft": 0.75,
+             "a_bar": "#5@4.5", "b_bar": "#6@5", "B_ft": 5.75,
+             "e_bar": "#4@6"},
+     "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
+     "L_spacing_in": 6.0,
+     "hairpin_leg_ft": 2.0}]}
 
 
-def test_stepped_stem_steps_are_clean_boxes():
+def test_stepped_steps_are_clean_boxes_on_the_apron():
     m = build(STEPPED, CTX)
-    T = 0.8333
-    for i, h in enumerate((8.5, 5.0, 2.0), start=1):
-        step = m.element(f"WWE wingwall stem step {i}")
-        assert step.quantities["volume_cf"] == pytest.approx(6.0 * T * h, abs=0.02)
-        # each step is a clean box: L x W x H reproduces the volume (gate check)
-        q = step.quantities
-        assert q["length_ft"] * q["width_ft"] * q["height_ft"] == pytest.approx(
-            q["volume_cf"], abs=1e-6)
-    # steps must be placed in sequence, not stacked at the origin
-    step2 = m.element("WWE wingwall stem step 2")
+    for side in ("left", "right"):
+        for i, h in enumerate((8, 7, 6, 5, 4, 3, 2), start=1):
+            q = m.element(f"WWE wingwall {side} stem step {i}").quantities
+            # 1.5 run x 1.0 thick x the step's top
+            assert q["volume_cf"] == pytest.approx(1.5 * 1.0 * h)
+            assert q["length_ft"] * q["width_ft"] * q["height_ft"] ==                 pytest.approx(q["volume_cf"], abs=1e-6)
+    step2 = m.element("WWE wingwall left stem step 2")
     xs = [p[0] for p in step2.geometry.base]
-    assert min(xs) == pytest.approx(6.0)
-    assert max(xs) == pytest.approx(12.0)
+    assert (min(xs), max(xs)) == pytest.approx((1.5, 3.0))
+    # 10.5 x 10.0 x (0.75 + 1/12)
+    assert m.element("WWE wingwall apron").quantities["volume_cf"] ==         pytest.approx(87.5)
     assert run_pre(m).passed
 
 
-def test_stepped_total_matches_continuous_taper_within_tol():
-    # the stepped stem approximates a continuous taper h_max->h_min over L=18
+def test_stepped_has_no_footing_and_places_each_bar():
     m = build(STEPPED, CTX)
-    T = 0.8333
-    total = sum(m.element(f"WWE wingwall stem step {i}").quantities["volume_cf"]
-                for i in (1, 2, 3))
-    continuous = T * 18.0 * (8.5 + 2.0) / 2.0
-    assert total == pytest.approx(continuous, rel=0.03)
-
-
-def test_stepped_footing_and_per_mark_reinforcing():
-    m = build(STEPPED, CTX)
-    foot = m.element("WWE wingwall footing")
-    assert foot.quantities["volume_cf"] == pytest.approx(18.0 * 5.0 * 1.0, abs=0.05)
-    # per-mark generated reinforcing (k/L + minor dowels/spacers), each a
-    # weight-only IfcReinforcingBar, all positive
+    assert not any("footing" in e.name for e in m.elements)
     rebar = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
-    assert rebar, "expected generated per-mark reinforcing elements"
-    assert all(e.quantities["weight_lb"] > 0 for e in rebar)
-    # k bars are #5 (from the type_e "10" row)
-    assert m.element("WWE wingwall reinforcing k #5").quantities["count"] == 21
+    assert all(e.quantities["count"] == 1 and e.geometry is not None
+               for e in rebar)
+    # k: the box's b (#6 @ 5) over the first two steps, 8 a wall, then the
+    # "8" row's #5 @ 8, 7 a wall (test_wingwall_type_e derives both)
+    def ks(size):
+        return [e for e in rebar
+                if e.name.startswith(f"WWE wingwall reinforcing k #{size} ")]
+    assert (len(ks(6)), len(ks(5))) == (16, 14)
+    assert not any(" dowel " in e.name or " spacer " in e.name for e in rebar)
     assert run_pre(m).passed
 
 
@@ -229,5 +222,5 @@ def test_wingwall_example_full_build_with_bbs(tmp_path):
     rows = list(wb.active.iter_rows(values_only=True))
     assert rows[0] == ("Mark", "Size", "Count", "Length (ft)", "Weight (lb)")
     assert rows[-1][0] == "TOTAL" and rows[-1][4] > 0     # nonzero total steel
-    # several per-mark rows (k/L/front/rear/beam/dowel/spacer across WWE+WWW)
+    # several rows (WWE's placed bars, WWW's per-mark front/rear/beam/...)
     assert len(rows) > 4

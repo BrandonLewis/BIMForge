@@ -1,9 +1,11 @@
 """culvert-wingwall -- Caltrans box-culvert wingwalls (D84 Types A/B/C straight
-flared, D85 Type D straight & Type E stepped, D86 warped). A tapering cantilever
-retaining wall: stem + footing (+ stiffening beam for warped). Concrete is
-geometry-derived (CY); reinforcing for the stepped (D85 Type E) and warped
-(D86) kinds is a generated per-mark bar schedule (wingwall_rebar) whose bar
-lengths come from the wingwall geometry, emitted as one weight-only
+flared, D85 Type D straight & Type E stepped, D86 warped). The straight and
+warped kinds are a tapering cantilever retaining wall: stem + footing (+
+stiffening beam for warped). The stepped kind is D85 Type E as drawn: both
+walls stepped on the box's invert extended as an apron, with the cutoff wall,
+no footing (wingwall_type_e). Concrete is geometry-derived (CY). Type E's
+bars are each placed, one IfcReinforcingBar a bar; the warped kind's are a
+generated per-mark schedule (wingwall_rebar), one weight-only
 IfcReinforcingBar per mark; the straight kinds keep a supplied explicit
 `reinf_lb` (their steel is by-reference to the adjoining box).
 """
@@ -19,6 +21,7 @@ from bimforge.author.wingwall_rebar import wingwall_bars
 from bimforge.author.wingwall_section import (
     WarpedStem, stiffening_beam_prism, taper_footing_prism, taper_stem_prism)
 from bimforge.author.wingwall_steel import WingwallSteel
+from bimforge.author.wingwall_type_e import type_e
 
 REQUIRED = ("wingwalls",)
 
@@ -65,6 +68,22 @@ def _emit_bars(model: StructureModel, hw: dict, bars: list) -> None:
             predefined_type=bar_role(mark), bar_size=size))
 
 
+def _emit_placed_bars(model: StructureModel, hw: dict, bars: list) -> None:
+    """One IfcReinforcingBar a bar, its body the bar swept along its placed
+    centreline: `<name> wingwall reinforcing <mark> #<size> <n>`, numbered
+    along the mark."""
+    seen: dict = defaultdict(int)
+    for b in bars:
+        seen[(b.mark, b.size)] += 1
+        model.add(Element(
+            f"{hw['name']} wingwall reinforcing {b.mark} #{b.size} "
+            f"{seen[(b.mark, b.size)]}", "IfcReinforcingBar", geometry=b,
+            quantities={"count": 1, "length_ft": b.length,
+                        "weight_lb": b.weight},
+            layer="S-REBAR", description=f"#{b.size} {b.mark}",
+            predefined_type=bar_role(b.mark), bar_size=b.size))
+
+
 def _straight(model: StructureModel, hw: dict) -> float:
     """A/B/C/D straight flared wingwall: sloped-top stem + footing. Returns the
     total run length (for reinforcing)."""
@@ -83,26 +102,15 @@ def _straight(model: StructureModel, hw: dict) -> float:
     return L
 
 
-def _stepped(model: StructureModel, hw: dict) -> float:
-    """Type E stepped wingwall: stem as discrete constant-height Prism boxes,
-    footing one clean box over the summed length. Returns the total length."""
-    name = hw["name"]
-    T, C, B, F = (float(hw["stem_t_ft"]), float(hw["toe_ft"]),
-                  float(hw["heel_ft"]), float(hw["foot_t_ft"]))
-    x = 0.0
-    for i, st in enumerate(hw["steps"], start=1):
-        li, h = float(st["length_ft"]), float(st["h_ft"])
-        box = Prism(f"{name} wingwall stem step {i}",
-                    [(x, C), (x + li, C), (x + li, C + T), (x, C + T)],
-                    z_bot=F, z_top=F + h, dims_ft=(li, T),
-                    ifc="IfcWall", layer="S-CONC")
-        _add_geom(model, box, "IfcWall", box=True)
-        x += li
-    total_len = x
-    foot = taper_footing_prism(total_len, C, B, F,
-                               name=f"{name} wingwall footing")
-    _add_geom(model, foot, "IfcFooting", box=True)
-    return total_len
+def _stepped(model: StructureModel, hw: dict, steel) -> None:
+    """D85 Type E: both walls stepped on the box's invert extended as an
+    apron, the cutoff across the end and back two steps; every bar placed
+    (wingwall_type_e). The table row is keyed by the box's H, rounded up."""
+    row = steel.type_e(float(hw["box"]["height_ft"]))
+    _te, prisms, bars = type_e(hw, row)
+    for p in prisms:
+        _add_geom(model, p, p.ifc, box=p.dims_ft is not None)
+    _emit_placed_bars(model, hw, bars)
 
 
 def _warped(model: StructureModel, hw: dict) -> float:
@@ -141,12 +149,12 @@ def _warped(model: StructureModel, hw: dict) -> float:
 def _default_parts(model) -> list[dict]:
     """One part per wingwall the family built (C.13), `Wingwall <name>`
     (ABUTMENT), its members named `<name> wingwall ...`. Every wall has one
-    `<name> wingwall footing`, which gives the names, spaces and all;
-    longest first, so `West` never takes `West wall`'s members. As the
-    example's own spatial_parts read."""
-    suffix = " wingwall footing"
-    names = {el.name[:-len(suffix)] for el in model.elements
-             if el.name.endswith(suffix)}
+    `<name> wingwall footing`, or a Type E one `<name> wingwall apron`,
+    which gives the names, spaces and all; longest first, so `West` never
+    takes `West wall`'s members. As the example's own spatial_parts read."""
+    names = {m.group(1) for el in model.elements
+             if (m := re.fullmatch(r"(.+) wingwall (?:footing|apron)",
+                                   el.name))}
     return [{"match": f"^{re.escape(name)} wingwall\\b",
              "part": {"name": f"Wingwall {name}",
                       "predefined_type": "ABUTMENT"}}
@@ -172,13 +180,16 @@ def build(params: dict, ctx) -> StructureModel:
                                 "weight_lb": float(hw["reinf_lb"])},
                     layer="S-REBAR"))
         elif kind in ("stepped", "warped"):
-            (_stepped if kind == "stepped" else _warped)(model, hw)
             if steel is None:
                 raise ValueError(
                     f"{hw['name']}: {kind} wingwall needs a steel table "
                     f"(params.tables.steel)")
-            _emit_bars(model, hw,
-                       wingwall_bars(hw, steel, float(hw.get("cover_in", 2.0))))
+            if kind == "stepped":
+                _stepped(model, hw, steel)
+            else:
+                _warped(model, hw)
+                _emit_bars(model, hw, wingwall_bars(
+                    hw, steel, float(hw.get("cover_in", 2.0))))
         else:
             raise ValueError(f"{hw['name']}: unknown wingwall kind {kind!r}")
     return model

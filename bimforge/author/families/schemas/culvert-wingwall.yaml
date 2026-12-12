@@ -1,5 +1,6 @@
 # culvert-wingwall: Caltrans box-culvert wingwalls (families/culvert_wingwall.py,
-# with wingwall_section.py, wingwall_steel.py and wingwall_rebar.py): D84
+# with wingwall_section.py, wingwall_steel.py, wingwall_rebar.py and
+# wingwall_type_e.py): D84
 # Types A/B/C and D85 Type D straight flared (kind straight), D85 Type E
 # stepped (kind stepped), D86 warped (kind warped).
 #
@@ -55,7 +56,9 @@ params:
                          heel_ft, foot_t_ft]
           - if: {required: [kind], properties: {kind: {const: stepped}}}
             then:
-              required: [steps, stem_t_ft, toe_ft, heel_ft, foot_t_ft]
+              # D85 dimensions none of these (wingwall_type_e: no defaults)
+              required: [box, top_h_ft, rise_ft, n_steps, L_spacing_in,
+                         hairpin_leg_ft]
           - if: {required: [kind], properties: {kind: {const: warped}}}
             then:
               required: [length_ft, wall_h_ft, min_h_ft, stem_t_ft, toe_ft,
@@ -73,9 +76,7 @@ params:
                       description: "wall length from the culvert to the toe,
                         ft (straight, warped; a warped wall's length picks
                         its stiffening-beam column in warped.beam.by_l,
-                        rounded up). On a stepped wall it is optional and,
-                        when given, sets the run of the dowels and spacers
-                        in place of the steps' summed length"}
+                        rounded up)"}
           wall_h_ft: {type: number, exclusiveMinimum: 0,
                       description: "culvert wall H at the culvert, ft: the
                         stem stands wall_h_ft + 0.5 there (the family's
@@ -104,26 +105,62 @@ params:
             minimum: 0
             description: "a straight wingwall's reinforcement, lb (by
               reference to the adjoining box); none when absent or 0"
-          steps:
-            type: array
-            # wingwall_bars takes max() of the step heights: the build
-            # refuses an empty list
-            minItems: 1
-            description: "a stepped wall's stem, culvert end first"
-            items:
-              type: object
-              required: [length_ft, h_ft]
-              additionalProperties: false
-              properties:
-                length_ft: {type: number, exclusiveMinimum: 0}
-                h_ft: {type: number, exclusiveMinimum: 0,
-                       description: "stem height of the step, ft: the
-                         highest picks the type_e row, rounded up"}
+          # D85 Type E (kind stepped), wingwall_type_e
+          box:
+            type: object
+            additionalProperties: false
+            required: [span_ft, height_ft, roof_t_ft, wall_t_ft, invert_t_ft,
+                       a_bar, b_bar, B_ft, e_bar]
+            description: "the adjacent single box, as its D80 row reads (D85:
+              S and T3 same as the RCB, T2 same as the RCB, 8\" Min)"
+            properties:
+              span_ft: {type: number, exclusiveMinimum: 0,
+                        description: "S, ft: n bars at the a spacing, half
+                          it for spans 10' and over"}
+              height_ft: {type: number, exclusiveMinimum: 0,
+                          description: "H, ft: picks the type_e row,
+                            rounded up"}
+              roof_t_ft: {type: number, exclusiveMinimum: 0,
+                          description: "T1, ft"}
+              # wingwall_type_e refuses under 8"
+              wall_t_ft: {type: number, exclusiveMinimum: 0,
+                          description: "T2, ft: the wingwall's thickness"}
+              invert_t_ft: {type: number, exclusiveMinimum: 0,
+                            description: "T3, ft: the apron is T3 + 1\""}
+              a_bar: &box_bar
+                type: string
+                pattern: '^\s*#0*([3-9]|1[01])\s*@\s*(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)\s*$'
+              # the k in the first two steps (D85: "b" BARS CONTINUED FROM
+              # BOX AT SAME SPACING; b and k are one bar)
+              b_bar: *box_bar
+              B_ft: {type: number, exclusiveMinimum: 0,
+                     description: "D80/D81's DIMENSION \"B\", ft: every k's
+                       leg into the apron's bottom mat, off the outside
+                       face"}
+              e_bar: *box_bar
+          top_h_ft: {type: number, exclusiveMinimum: 0,
+                     description: "the first step's top above the apron top,
+                       ft, at most the box roof's top (H + T1)"}
+          # wingwall_type_e refuses a rise outside 1'-0" to 1'-6"
+          rise_ft: {type: number, minimum: 1.0, maximum: 1.5,
+                    description: "each step's rise, ft; its run is 1.5 x"}
+          n_steps: {type: integer, minimum: 3,
+                    description: "steps; the cutoff runs back the last 2"}
+          L_spacing_in: {type: number, exclusiveMinimum: 0,
+                         description: "between the L bars, and between the
+                           two #5 along the top, square to the slope, in;
+                           D85 does not dimension it"}
+          hairpin_leg_ft: {type: number, exclusiveMinimum: 0,
+                           description: "the cutoff's 2-#4 hairpins' legs,
+                             ft down from their top; D85 does not dimension
+                             them"}
           # exception 2: a negative cover is physically impossible (the
           # build accepts it)
           cover_in: {type: number, minimum: 0, default: 2.0,
-                     description: "reinforcement cover, in (stepped,
-                       warped)"}
+                     description: "reinforcement cover, in (warped). A
+                       stepped wall does not read it: 2\" on its walls
+                       and the apron's top (D80 Note 9), 3\" under the
+                       apron and round the cutoff (D85)"}
           batter_toe: {type: number, default: 0.0,
                        description: "a warped face's batter at the toe,
                          run per unit rise (0.125 is 1.5:12)"}
@@ -179,7 +216,7 @@ tables:
               L_bar:
                 type: string
                 pattern: '^\s*#0*([3-9]|1[01])\s*$'
-              # int() in type_e_bars; exception 2: a negative count
+              # int() in wingwall_type_e; exception 2: a negative count
               L_each_wall: {type: integer, minimum: 0}
         warped:
           type: object
@@ -245,14 +282,14 @@ tables:
 # (culvert_wingwall: "needs a steel table (params.tables.steel)"). The
 # where compares kind exactly, as the build does.
 selectors:
-  # D85 Type E: the highest step picks the row, rounded up ("For H not
-  # shown, use reinforcement for next greater height"); no grace
+  # D85 Type E: the box's H picks the row, rounded up ("For H not shown,
+  # use reinforcement for next greater height"); no grace
   - each: "wingwalls[]"
     where: {kind: [stepped]}
     steps:
       - into: steel
       - into: type_e
-      - {round_up: "steps[].h_ft", keys: number}
+      - {round_up: box.height_ft, keys: number}
   # D86 warped wall: wall_h_ft picks the row, rounded up, then face_slope
   # names its slope exactly (WingwallSteel.warped_wall)
   - each: "wingwalls[]"
