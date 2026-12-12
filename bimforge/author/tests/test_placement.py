@@ -265,13 +265,22 @@ def test_a_line_native_family_sweeps_on_the_shared_line(tmp_path, stem):
                          for al, prof in found)
 
 
-def test_a_placed_item_on_a_line_native_family_writes_one_alignment(tmp_path):
+@pytest.mark.parametrize("profile", ["ref", "inline"])
+def test_a_placed_item_on_a_line_native_family_writes_one_alignment(
+        tmp_path, profile):
+    """One IfcAlignment whether the profile is the shared one by ref or
+    the spec's own inline: placement declares the line the family swept
+    on, not a second (alignment, profile) pair beside it."""
     ifcopenshell = pytest.importorskip("ifcopenshell")
     from bimforge.author.families import registry as reg
     spec_path, doc, name = _by_ref(tmp_path, "bridge-standard")
+    if profile == "inline":
+        doc["params"]["profile"] = {"curves": yaml.safe_load(
+            (tmp_path / "alignments.yaml").read_text(encoding="utf-8")
+        )["alignments"][name]["profile"]}
     doc["placement"] = {"alignment": name, "items": [{
         "match": "^A1 abutment stem$", "station": 150.0, "offset": 0.0,
-        "anchor": [0, 0, 0], "grade": 0.0}]}
+        "anchor": [0, 0, 0], "elevation": 100.0}]}
     spec_path.write_text(yaml.safe_dump(doc), encoding="utf-8")
     assert reg.build_from_spec(spec_path) == 0
     f = ifcopenshell.open(str(tmp_path / doc["outputs"]["ifc"]))
