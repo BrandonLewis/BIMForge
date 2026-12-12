@@ -341,10 +341,11 @@ def apply_placement(model, block: dict, alignments: dict | None) -> list[str]:
                             "anchor": _unplace(el, ex, ey, ez, eb, (ax_, ay_, az_))}
             placed.add(el.name)
         if swept is None:
-            # what the family swept along, once: placing moves elements,
-            # it does not change the line under them
+            # what the family swept along in the model's frame, once:
+            # placing moves elements, it does not change the line under them
             from bimforge.author.emit_alignment import model_alignments
-            swept = {id(a) for a, _p, _o in model_alignments([model])}
+            swept = {id(a) for a, _p, o in model_alignments([model])
+                     if o is model.ctx}
         _declare(model, sa, swept)
         report.append(f"{it['match']}: {len(els)} elements on {sa.name} at "
                       f"{sta:.2f} {abs(off):.2f} {side if off >= 0 else _flip(side)}, "
@@ -454,9 +455,10 @@ def ifc_alignment_problems(model, ifc_path, *, plan_tol_ft: float = 0.005,
 
 def _declare(model, sa: SharedAlignment, swept=frozenset()) -> None:
     """Declare the shared line an item was placed on, unless the model
-    already has it: declared, or swept along (`swept`, ids) with whatever
-    profile the family gave it. A second (alignment, profile) pair for the
-    same line would be a second IfcAlignment (`NAME (2)`)."""
+    already has it: declared, or swept along in the model's frame
+    (`swept`, ids) with whatever profile the family gave it. A second
+    (alignment, profile) pair for the same line would be a second
+    IfcAlignment (`NAME (2)`); a sweep in another frame is another line."""
     als = getattr(model, "alignments", None)
     if als is None or id(sa.alignment) in swept:
         return

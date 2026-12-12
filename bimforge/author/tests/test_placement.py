@@ -97,6 +97,26 @@ def test_an_item_lands_its_anchor_on_the_station_offset(tmp_path):
     assert m.alignments and m.alignments[0][0] is al
 
 
+def test_a_line_swept_in_another_frame_is_still_declared(tmp_path):
+    """Placement skips declaring a line the model already sweeps along only
+    in the model's own frame: the origin places the emitted line, so a
+    sweep on another origin leaves the items' frame without it."""
+    from types import SimpleNamespace
+    a = _file(tmp_path)
+    item = {"alignment": "ML", "items": [{
+        "match": "^HW 1 ", "station": 1200.0, "offset": 30.0, "side": "Rt",
+        "anchor": [0, 0, 0], "elevation": 250.0}]}
+    for origin, declared in ((None, True), ("ctx", False)):
+        m = _headwall_like()
+        m.add(Element.from_geometry("deck", Prism(
+            "deck", [(0, 0), (1, 0), (1, 1), (0, 1)], 0.0, 1.0)))
+        m.elements[-1].geometry = SimpleNamespace(
+            alignment=a["ML"].alignment, profile=None,
+            origin=m.ctx if origin == "ctx" else origin)
+        apply_placement(m, item, a)
+        assert any(al is a["ML"].alignment for al, _p in m.alignments) is declared
+
+
 def test_grade_skew_and_a_mirroring_frame(tmp_path):
     a = _file(tmp_path)
     m = _headwall_like()
