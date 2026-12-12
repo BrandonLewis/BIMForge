@@ -73,8 +73,9 @@ def test_k_run_from_the_box_end_to_the_cutoff():
     first = min(bars, key=lambda b: b.pts[0][0])
     assert first.pts[0][0] == pytest.approx(0.04167, abs=1e-4)
     assert first.size == 6 and first.shape == "L"
-    b_x = sorted({round(b.pts[0][0], 4) for b in bars if b.size == 6})
-    k_x = sorted({round(b.pts[0][0], 4) for b in bars if b.size == 5})
+    left = [b for b in bars if "left" in b.host]
+    b_x = sorted(round(b.pts[0][0], 4) for b in left if b.size == 6)
+    k_x = sorted(round(b.pts[0][0], 4) for b in left if b.size == 5)
     assert len(b_x) == 8 and b_x[-1] == pytest.approx(2.9583, abs=1e-4)
     assert k_x == pytest.approx([3.25 + i * 2 / 3 for i in range(7)], abs=1e-4)
     # every k an L ("k" BARS, two L's across the apron), its leg in the
@@ -96,6 +97,13 @@ def test_k_run_from_the_box_end_to_the_cutoff():
     assert k.length == pytest.approx(
         6.39063 + 5.55729 - r * NINETY, abs=1e-4)
     assert k.pts[-1][1] == pytest.approx(5.75)
+    # the two walls' legs pass each other (5.75 + 5.75 > W = 10), so they
+    # lap in contact: each right-wall bar one bar diameter along from its
+    # left-wall partner, #6 0.0625 and #5 0.05208
+    right = {(b.size, round(b.pts[0][0], 5)) for b in bars
+             if "right" in b.host}
+    for b in left:
+        assert (b.size, round(b.pts[0][0] + b.size / 8 / 12, 5)) in right
 
 
 def test_outside_verticals_over_the_cutoff_steps():

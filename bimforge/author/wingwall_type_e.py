@@ -38,7 +38,8 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
   box's b in size and spacing ("IN FIRST TWO STEPS, "b" BARS and "e" BARS
   CONTINUED FROM BOX AT SAME SPACING"); from there to the cutoff, the D85
   table's k, 12" or closer on every row ("@ 12 Max"). As on D80 (the
-  user's reading), the two walls' legs at B are the bottom mat: a single
+  user's reading), the two walls' legs at B are the bottom mat, lapped in
+  contact where they pass (each right-wall bar one bar along): a single
   box has no "f" bar (LONG and SHORT "f" bars are D81's, multiple box).
 Nothing is measured off the sheet at scale (D85 is marked NO SCALE).
 """
@@ -234,13 +235,15 @@ class TypeE:
 
         # k: outside face, box end to the cutoff, an L with its "B" leg in
         # the apron's bottom mat; the box's b in the first two steps, then
-        # the table's k
+        # the table's k. The two walls' legs pass each other mid-apron, so
+        # they lap: the right wall's bars sit one bar along from the left's
         k1 = bar_stations(0.0, E_STEPS * self.run, b_sp * _IN)
         k2 = [x for x in bar_stations(E_STEPS * self.run, self.x_cut,
                                       k_sp * _IN) if x > k1[-1] + 1e-6]
         for r, xs in ((rbk, k1), (rk, k2)):
             yo, zB = c + r.db / 2, -self.apron_t + ce + r.db / 2
-            for x in xs:
+            lap = r.db if side == "right" else 0.0
+            for x in (x + lap for x in xs):
                 r.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
                                   (x, Y(yo), zB), (x, Y(self.B), zB)], "L")
         k_x = k1 + k2
