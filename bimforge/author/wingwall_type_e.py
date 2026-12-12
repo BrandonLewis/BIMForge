@@ -34,9 +34,9 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
   (a box input; D85 gives k no length). In the first two steps they are the
   box's b in size and spacing ("IN FIRST TWO STEPS, "b" BARS and "e" BARS
   CONTINUED FROM BOX AT SAME SPACING"); from there to the cutoff, the D85
-  table's k, 12" or closer on every row ("@ 12 Max"). The bottom bar
-  between the two walls' legs (the user's reading: likely a LONG "f" BAR)
-  is not placed: D85 gives no size, spacing or length for it.
+  table's k, 12" or closer on every row ("@ 12 Max"). As on D80 (the
+  user's reading), the two walls' legs at B are the bottom mat: a single
+  box has no "f" bar (LONG and SHORT "f" bars are D81's, multiple box).
 Nothing is measured off the sheet at scale (D85 is marked NO SCALE).
 """
 from __future__ import annotations
