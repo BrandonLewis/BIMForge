@@ -183,6 +183,21 @@ def test_fillet_polyline_90_deg_bend_deduction():
         fillet_polyline([(0, 0, 0), (0.5, 0, 0), (0.5, 10, 0)], 1.0)
 
 
+def test_fillet_polyline_u_with_a_two_setback_middle_leg():
+    # A U whose middle leg is exactly 2r: two 90 deg fillets (setback r = 1
+    # each) meet at the leg's midpoint (1, 0, 0), so no straight between them
+    # (a zero-length one fails IFC's GEM112).  Length: legs 10 + 2 + 10 = 22,
+    # less 2 x (2r - r*pi/2) = 22 - 4 + pi.
+    pts = [(0, 10, 0), (0, 0, 0), (2, 0, 0), (2, 10, 0)]
+    verts, segs, length = fillet_polyline(pts, r=1.0)
+    assert [s[0] for s in segs] == ["line", "arc", "arc", "line"]
+    assert segs[1][3] == segs[2][1]          # the second arc starts where
+    assert verts[segs[1][3]] == pytest.approx((1, 0, 0))  # the first ends
+    assert length == pytest.approx(22.0 - 4.0 + math.pi)
+    for a, b in zip(verts, verts[1:]):
+        assert math.dist(a, b) > 1e-9
+
+
 def test_bar_and_builder():
     rb = RebarBuilder(size=5, cover_in=3.0, spacing_in=6.0)
     assert rb.bend_r == pytest.approx(3.5 * 0.625 / 12.0)
