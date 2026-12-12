@@ -165,8 +165,34 @@ def resolve_refs(params: dict, alignments: dict | None) -> dict:
         sa = _shared(alignments, str(out["profile"]["ref"]), "params.profile")
         if sa.profile is None:
             raise ValueError(f"params.profile: alignment {sa.name!r} has no profile")
-        out["profile"] = {"curves": [dict(c) for c in sa.data["profile"]]}
+        out["profile"] = {"curves": [dict(c) for c in sa.data["profile"]],
+                          "_object": sa.profile}
     return out
+
+
+def ref_keys(params: dict) -> tuple:
+    """The params keys (alignment, profile) the spec gives as `{ref: NAME}`:
+    what `resolve_refs` writes under them is the loader's, not the spec's."""
+    return tuple(k for k in ("alignment", "profile") if _is_ref(params.get(k)))
+
+
+def family_line(params: dict, name: str = "P") -> tuple:
+    """(Alignment, Profile or None) a line-native family sweeps on, from
+    `params.alignment` and `params.profile`. Read by `{ref: NAME}`, they are
+    the shared objects `resolve_refs` handed over, not copies built from the
+    same pob and run: emit_alignment writes one IfcAlignment per object, so
+    a copy beside the shared line a `placement:` declares came out twice."""
+    from bimforge.author.alignment import Alignment, Profile
+    al_p, prof_p = params["alignment"], params.get("profile")
+    al = al_p.get("_object")
+    if al is None:
+        al = Alignment(al_p["pob"], al_p["run"], name=al_p.get("name", name))
+    prof = None
+    if prof_p:
+        prof = prof_p.get("_object")
+        if prof is None:
+            prof = Profile(prof_p["curves"])
+    return al, prof
 
 
 # ------------------------------------------------------------- placement

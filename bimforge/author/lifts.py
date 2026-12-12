@@ -85,10 +85,23 @@ def _need_manifold():
 def _from_mesh(verts, tris):
     import numpy as np
     m3 = _need_manifold()
-    mesh = m3.Mesh64(vert_properties=np.asarray(verts, dtype=np.float64),
+    # weld coincident corners: a triangle soup has one vertex per corner,
+    # and 4.0's merge() no longer joins them all
+    weld, keep, remap = {}, [], []
+    for p in verts:
+        key = tuple(round(float(c), 9) for c in p)
+        if key not in weld:
+            weld[key] = len(keep)
+            keep.append(p)
+        remap.append(weld[key])
+    tris = [tuple(remap[i] for i in t) for t in tris]
+    mesh = m3.Mesh64(vert_properties=np.asarray(keep, dtype=np.float64),
                      tri_verts=np.asarray(tris, dtype=np.uint64))
     mesh.merge()
-    solid = m3.Manifold(mesh)
+    try:
+        solid = m3.Manifold(mesh)
+    except getattr(m3, "ManifoldError", ()) as exc:  # 4.0 raises, 3.x flags
+        raise ValueError(f"not a closed manifold mesh ({exc})") from exc
     if solid.status() != m3.Error.NoError:
         raise ValueError(f"not a closed manifold mesh ({solid.status()})")
     return solid
@@ -96,9 +109,12 @@ def _from_mesh(verts, tris):
 
 def _prism(ring, holes, z_bot, z_top):
     m3 = _need_manifold()
-    cs = m3.CrossSection([list(map(tuple, ring))] +
-                         [list(map(tuple, h)) for h in holes or ()],
-                         m3.FillRule.EvenOdd)
+    contours = ([list(map(tuple, ring))] +
+                [list(map(tuple, h)) for h in holes or ()])
+    if hasattr(m3, "FillRule"):                      # manifold3d < 4
+        cs = m3.CrossSection(contours, m3.FillRule.EvenOdd)
+    else:                                            # 4.0 dropped FillRule
+        cs = m3.CrossSection.even_odd(contours)
     return cs.extrude(z_top - z_bot).translate((0.0, 0.0, z_bot))
 
 

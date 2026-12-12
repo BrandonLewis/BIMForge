@@ -55,6 +55,28 @@ the types example are gone; every element left keeps its id.
 **Faster post-emit check:** the STEP true-volume check builds only the
 elements it compares (those with a volume), not every bar.
 
+**Fixed: earthwork lifts and backfill under manifold3d 4.0.** manifold3d
+4.0.0 dropped `FillRule`, raises `ManifoldError` on a mesh that is not
+closed instead of flagging it, and its `merge()` no longer welds every
+coincident corner. `lifts` now builds an even-odd cross-section with
+`CrossSection.even_odd` (the 3.x call where it still exists), reports an
+open mesh as the same `ValueError` either way, and welds a triangle soup's
+coincident corners itself before it makes a solid. Lifts and backfill come
+out the same under 3.x and 4.0.
+
+### Fixed
+
+- A bridge-standard or road-corridor spec that reads its line by
+  `alignment: {ref: NAME}` and places an item on it (`placement:`) wrote
+  the alignment twice (`NAME` and `NAME (2)`). The family swept on its own
+  copy of the shared line, and the placement declared the shared one. Both
+  families now sweep on the shared line itself, so the file has one
+  IfcAlignment. With `gate.unread_params` on, such a spec no longer reports
+  the line the loader wrote for the ref (`alignment._object`, `pob`, ...)
+  as declared but unread.
+  A ref the family never reads (a `profile: {ref: NAME}` on a family
+  with no profile) is still reported.
+
 ## 0.1.138 — 2026-12-08
 
 **`TinGround`: ground elevation on a TIN.** A corridor ground beside
