@@ -66,6 +66,13 @@ out the same under 3.x and 4.0.
 
 ### Fixed
 
+- A spec that reads its alignment by `{ref: NAME}` but gives its own
+  profile inline, and places an item on the line, no longer writes the
+  alignment twice (`NAME`, `NAME (2)`). Placement declared the shared
+  (alignment, profile) pair beside the one the family swept on; it now
+  declares nothing for a line the model already sweeps along in its own
+  frame.
+
 - A bridge-standard or road-corridor spec that reads its line by
   `alignment: {ref: NAME}` and places an item on it (`placement:`) wrote
   the alignment twice (`NAME` and `NAME (2)`). The family swept on its own
