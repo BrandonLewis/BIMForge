@@ -30,7 +30,6 @@ params:
       n_steps: 7                       # 10.5 ft; the cutoff back the last 2
       # D85 does not dimension these; this example's inputs, not the sheet's
       L_spacing_in: 6.0
-      n_leg_ft: 1.0
       hairpin_leg_ft: 2.0
     - name: WWW                        # D86 warped
       kind: warped

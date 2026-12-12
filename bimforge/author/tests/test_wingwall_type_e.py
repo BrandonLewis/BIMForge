@@ -32,7 +32,7 @@ HW = {"name": "WWE", "kind": "stepped",
               "e_bar": "#4@6"},
       "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
       "L_spacing_in": 6.0,
-      "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}
+      "hairpin_leg_ft": 2.0}
 ROW = {"k_bar": "#5@8", "L_bar": "#7", "L_each_wall": 3}
 
 C = 2 / 12
@@ -178,13 +178,16 @@ def test_apron_n_and_invert_bars():
     # spans under 10': the a spacing, 4 1/2" (0.375), over 0 .. 10.25
     # (L less 3"): 10.25 / 0.375 = 27.33 -> 28
     assert len(n) == 28 and n[0].size == 5
-    # a U: its turn-ups inside each wall's largest k, the #6 b-continued
-    # (the turn-up runs the wall's length): c + 0.75/12 + 0.625/24 = 0.25521
-    # off each outside face, so 10 - 2 x 0.25521 = 9.48958 across;
-    # 1'-0" up each side; two 90 bends at r = 3.5 x 0.625/12
+    # the box's a with 90 legs: straight across the top mat, each end down
+    # inside the wall's largest k (the #6 b), c + 0.75/12 + 0.625/24 =
+    # 0.25521 off each outside face, so 10 - 2 x 0.25521 = 9.48958 across;
+    # down from the axis, -c - 0.625/24 = -0.19271, to the #6 k legs' top,
+    # -0.8333 + 0.25 + 0.75/12 + 0.625/24 = -0.49479: 0.30208 each side;
+    # two 90 bends at r = 3.5 x 0.625/12
     r = 3.5 * 0.625 / 12
+    assert n[0].shape == "U" and n[0].pts[0][2] < n[0].pts[1][2]
     assert n[0].length == pytest.approx(
-        9.48958 + 2 * 1.0 - 2 * r * NINETY, abs=1e-4)
+        9.48958 + 2 * 0.30208 - 2 * r * NINETY, abs=1e-4)
     top, bot = _mark(bars, "invert top"), _mark(bars, "invert bottom")
     # across 0.1667 .. 9.8333 @ 12: span 9.6667 -> 10 a layer
     assert len(top) == len(bot) == 10
@@ -242,7 +245,6 @@ def test_every_bar_point_is_inside_the_concrete():
     ("rise_ft", 1.75, "1'-0\" to 1'-6\""),
     ("n_steps", 2, "at least 3"),
     ("top_h_ft", 9.0, "above the box roof"),
-    ("n_leg_ft", 2.5, "rises out of the wall's top"),
     ("hairpin_leg_ft", 3.6, "out of the cutoff's bottom"),
 ])
 def test_refuses_what_d85_does_not_allow(key, value, match):
@@ -250,8 +252,8 @@ def test_refuses_what_d85_does_not_allow(key, value, match):
         type_e(dict(HW, **{key: value}), ROW)
 
 
-@pytest.mark.parametrize("key", ["L_spacing_in", "n_leg_ft",
-                                 "hairpin_leg_ft", "top_h_ft"])
+@pytest.mark.parametrize("key", ["L_spacing_in", "hairpin_leg_ft",
+                                 "top_h_ft"])
 def test_no_defaults_for_what_d85_does_not_dimension(key):
     hw = {k: v for k, v in HW.items() if k != key}
     with pytest.raises(ValueError, match=key):

@@ -58,7 +58,7 @@ params:
             then:
               # D85 dimensions none of these (wingwall_type_e: no defaults)
               required: [box, top_h_ft, rise_ft, n_steps, L_spacing_in,
-                         n_leg_ft, hairpin_leg_ft]
+                         hairpin_leg_ft]
           - if: {required: [kind], properties: {kind: {const: warped}}}
             then:
               required: [length_ft, wall_h_ft, min_h_ft, stem_t_ft, toe_ft,
@@ -150,9 +150,6 @@ params:
                          description: "between the L bars, and between the
                            two #5 along the top, square to the slope, in;
                            D85 does not dimension it"}
-          n_leg_ft: {type: number, exclusiveMinimum: 0,
-                     description: "the n bars' turn-up into each wall, ft up
-                       from their axis; D85 does not dimension it"}
           hairpin_leg_ft: {type: number, exclusiveMinimum: 0,
                            description: "the cutoff's 2-#4 hairpins' legs,
                              ft down from their top; D85 does not dimension

@@ -2433,7 +2433,6 @@
                     "rise_ft",
                     "n_steps",
                     "L_spacing_in",
-                    "n_leg_ft",
                     "hairpin_leg_ft"
                   ]
                 }
@@ -2585,11 +2584,6 @@
               "min_h_ft": {
                 "description": "stem height at the toe, ft",
                 "minimum": 0,
-                "type": "number"
-              },
-              "n_leg_ft": {
-                "description": "the n bars' turn-up into each wall, ft up from their axis; D85 does not dimension it",
-                "exclusiveMinimum": 0,
                 "type": "number"
               },
               "n_steps": {

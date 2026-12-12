@@ -46,7 +46,7 @@ STEPPED = {"tables": {"steel": {"type_e": {
              "e_bar": "#4@6"},
      "top_h_ft": 8.0, "rise_ft": 1.0, "n_steps": 7,
      "L_spacing_in": 6.0,
-     "n_leg_ft": 1.0, "hairpin_leg_ft": 2.0}]}
+     "hairpin_leg_ft": 2.0}]}
 
 
 def test_stepped_steps_are_clean_boxes_on_the_apron():
