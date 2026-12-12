@@ -41,10 +41,12 @@ SECRETS = (
 )
 
 
-#: a pinned GlobalId key (`"3EiRo...": "IfcRelDefinesByProperties"`): 22
-#: random base64 characters, which carry no provenance but can spell a short
-#: project token by chance, so they are left out of the scan
-PINNED_GLOBALID = re.compile(r'"[0-3][0-9A-Za-z_$]{21}"(?=\s*:\s*"Ifc)')
+#: a pinned GlobalId, as a key (`"3EiRo...": "IfcRelDefinesByProperties"`)
+#: or as an element's value (`"Abut 1 stem": "0sYf8..."`): 22 random base64
+#: characters, which carry no provenance but can spell a short project token
+#: by chance, so they are left out of the scan (the element's name is not)
+PINNED_GLOBALID = re.compile(r'"[0-3][0-9A-Za-z_$]{21}"(?=\s*:\s*"Ifc)'
+                             r'|(?<=:\s)"[0-3][0-9A-Za-z_$]{21}"(?=,?\s*$)')
 
 
 def pattern() -> re.Pattern[str]:

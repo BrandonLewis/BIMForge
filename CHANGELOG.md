@@ -4,6 +4,57 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For approach-slab specs: the B9 rows ship in the Caltrans pack, and the
+slab picks its abutment ties (P.16).** `tables_pack:
+caltrans/2025/b9-structure-approach` carries B9-1 to B9-5; the table's format
+changed (`b9.types.<key>`, with mats, ties, seat ends and edges), so a
+project's own B9 rows are rewritten to it. A slab now says what the sheet
+keys its ties on: a seat abutment needs `movement_rating_in` (MR <= 2" the
+sealed joint, more the joint seal assembly), and a Type R slab at an
+existing diaphragm needs `paving_notch_in` (12 or 9) and `notch_extension`;
+there are no defaults. `abutment_type` is `seat` or `diaphragm`, lower
+case. A Type E-1 edge needs `wingwall_seat.<side>` with `overhang_in`,
+`overhang_depth_in` and `wall_in` (B9-5 X-1's overhang, its depth and the
+wingwall's thickness), no defaults. New and optional: `length_ft` (B9-1 and
+B9-2's "30'-0" Min & VARIES"), `edges` (E-1, E-2), `detail_b`,
+`end_stagger_lane_lines_ft`, `longitudinal_joint` (X-3), `freeze_thaw`,
+`transverse` (Note 4).
+
+**For every IFC reader of the approach slab: the concrete is shaped, each
+bar is its own IfcReinforcingBar, and the slab is typed.** The slab was a
+box; it is now the sheets' section: the joint seal assembly's blockout and
+lip, a Type R seat's lip, a Type R slab's end in its existing paving notch
+and the extension, X-1's overhang and haunch, X-3's key and the end
+stagger's square lane-group ends. A slab with X-3's longitudinal joint is
+two IfcSlab elements, "<name> stage 1" and "stage 2", each one closed solid.
+The bars were one element per mark; they are now one per bar, its body the
+bar, so the file has hundreds more elements. Every bar but the
+drill-and-bond dowels is placed to hold the cover: 2" under the top (2 1/2"
+in a Freeze-Thaw Area), 3" off every other face, and 2" off the paving notch
+extension's side against the existing diaphragm. X-1's haunch holds its
+cover square to its slope, and X-3's joint 3" each side (the long bars and
+the ties), and a lapped joint's stages overlap by the full Min LAP. A drawn
+tie moves in the least to hold it, and one that cannot fails the build. The slab is typed
+late as one of four classes (B9-1 to B9-4), with Pset_SlabCommon.Reference,
+BIMForge_Dimensions (DesignSpan, AbutmentType, MovementRating), a box
+formula and BIMForge_Route; the route reads every table value the slab
+does, so a project's change to the seat, X-3, the cover or a mat routes it
+modified-by-value. The drainage pad's area is the shaped slab's (an end
+stagger adds to it), and an `approach: back` slab's meshes face outward.
+A new schema rule asks for `wingwall_seat.<side>` on each E-1 edge. The
+diaphragm tie's rods, bolts, coupling nuts
+and nuts (IfcMechanicalFastener), its plates (IfcPlate) and sleeves
+(IfcDiscreteAccessory), Detail B's plate or angle and bars, and X-3's bolts
+and rods are new elements on layer S-STEEL, mapped to no pay item; the X-4
+chairs map to none either. The B9 example's GlobalIds change: its slab is
+now one element per stage, each with a new id; and the new
+`caltrans-b9-approach-slab-types` example is recorded as it ships. The
+ties no longer stand on X-3's joint, so 1 bar of the B9 example and 5 of
+the types example are gone; every element left keeps its id.
+
+**Faster post-emit check:** the STEP true-volume check builds only the
+elements it compares (those with a volume), not every bar.
+
 **Fixed: earthwork lifts and backfill under manifold3d 4.0.** manifold3d
 4.0.0 dropped `FillRule`, raises `ManifoldError` on a mesh that is not
 closed instead of flagging it, and its `merge()` no longer welds every

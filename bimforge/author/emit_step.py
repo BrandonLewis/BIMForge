@@ -337,17 +337,18 @@ def _placed_parts(b3d, el):
     return [p.located(place * p.location) for p in parts]
 
 
-def build_solids(model):
+def build_solids(model, keep=None):
     """[(element, [Part, ...])] for the whole model, placed at element x/y/z,
     with `model.openings` boolean-SUBTRACTED from their host — the same
     void every consumer's IfcRelVoidsElement/mesh-check already accounts for
     (emit_ifc's IfcOpeningElement feature), so the STEP solid's true volume
-    matches the model's analytic (net-of-opening) volume_cf too."""
+    matches the model's analytic (net-of-opening) volume_cf too. `keep`, a
+    predicate on an element, builds only the elements it keeps."""
     b3d = _require_build123d()
     out = []
     by_index: dict[str, int] = {}
     for el in model.elements:
-        if el.geometry is None:
+        if el.geometry is None or (keep is not None and not keep(el)):
             continue
         by_index[el.name] = len(out)
         out.append((el, _placed_parts(b3d, el)))
@@ -383,10 +384,11 @@ def true_volume_check(model, outputs, tol: float = 0.005):
     """Post-emit gate check: B-rep volumes vs the model's analytic volumes.
     Registered only when build123d imports (see families/registry wiring)."""
     fail = []
-    for el, parts in build_solids(model):
+    # only an element with an analytic volume is compared, so only those
+    # are built: a slab's hundreds of placed bars carry none
+    for el, parts in build_solids(
+            model, keep=lambda el: bool(el.quantities.get("volume_cf"))):
         want = el.quantities.get("volume_cf")
-        if not want:
-            continue
         got = sum(p.volume for p in parts)
         if abs(got - want) / want > tol:
             fail.append(f"{el.name}: STEP true volume {got:.4f} cf is "

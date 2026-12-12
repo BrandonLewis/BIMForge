@@ -1,20 +1,12 @@
-import pytest
-from bimforge.author.approach_slab_section import (
-    ApproachSlabSection, length_from_type_key)
+import copy
 
-# Illustrative rows — real thickness/bars transcribed bid-side from B9-1..B9-5.
-TABLE = {
-    "type_n_30": {"length_ft": 30.0, "thickness_ft": 1.25, "design_span_ft": 24.5,
-                  "bars": {"bottom_main": "#10@6", "bottom_transverse": "#6@12",
-                           "top_mat": "#5@18", "edge_cont": {"size": 5, "count": 4}},
-                  "dowels": {"seat": "#5@12", "seat_len_ft": 2.0,
-                             "diaphragm": "#5@9", "diaphragm_len_ft": 2.667}},
-    "type_eq_10": {"length_ft": 10.0, "thickness_ft": 1.0, "design_span_ft": 7.83,
-                   "bars": {"bottom_main": "#7@6", "bottom_transverse": "#6@12",
-                            "top_mat": "#5@18", "edge_cont": {"size": 5, "count": 2}},
-                   "dowels": {"seat": "#5@12", "seat_len_ft": 2.0,
-                              "diaphragm": "#5@9", "diaphragm_len_ft": 2.667}},
-}
+import pytest
+
+from bimforge import caltrans
+from bimforge.author.approach_slab_section import (ApproachSlabSection,
+                                                   length_from_type_key)
+
+TABLE = caltrans.load_table("b9-structure-approach")
 
 
 def test_length_from_type_key():
@@ -23,58 +15,68 @@ def test_length_from_type_key():
 
 
 def test_length_from_type_key_rejects_unkeyed():
-    with pytest.raises(ValueError, match="must end in"):
-        length_from_type_key("type_weird")
+    with pytest.raises(ValueError, match="_<length_ft>"):
+        length_from_type_key("type_n")
 
 
-def test_section_loads_dims():
-    sec = ApproachSlabSection("type_n_30", TABLE)
-    assert sec.length_ft == 30.0
-    assert sec.thickness_ft == 1.25
-    assert sec.design_span_ft == 24.5
-    assert sec.key_length_ft == 30.0
+def test_section_loads_the_packs_row():
+    sec = ApproachSlabSection("type_r_10", TABLE)
+    assert (sec.sheet, sec.length_ft, sec.length_varies) == ("B9-3", 10.0, False)
+    assert sec.thickness_ft == 1.0 and sec.design_span_ft == 7.83
+    assert sorted(sec.ties) == ["diaphragm_12", "diaphragm_9", "notch_extension_12",
+                                "notch_extension_9", "seat_jsa", "seat_sealed"]
+    assert sec.cover("top") == 2.0 and sec.cover("top", freeze_thaw=True) == 2.5
+    assert ApproachSlabSection("type_n_30", TABLE).length_varies
 
 
 def test_section_unknown_type_raises():
     with pytest.raises(ValueError, match="no approach-slab table row"):
-        ApproachSlabSection("type_missing", TABLE)
+        ApproachSlabSection("type_x_30", TABLE)
 
 
-def test_section_empty_bars_raises():
-    bad = {"type_n_30": {"length_ft": 30.0, "thickness_ft": 1.25, "bars": {}}}
-    with pytest.raises(ValueError, match="bar schedule"):
-        ApproachSlabSection("type_n_30", bad)
+def test_tables_without_b9_name_the_pack():
+    with pytest.raises(ValueError, match="caltrans/2025/b9-structure-approach"):
+        ApproachSlabSection("type_n_30", {"type_n_30": {}})
+
+
+@pytest.mark.parametrize("drop, message", [
+    ("thickness_ft", "thickness_ft is required"),
+    ("mats", "mats is required"),
+    ("ties", "ties is required"),
+])
+def test_a_row_missing_what_the_build_reads_raises(drop, message):
+    t = copy.deepcopy(TABLE)
+    del t["b9"]["types"]["type_n_30"][drop]
+    with pytest.raises(ValueError, match=message):
+        ApproachSlabSection("type_n_30", t)
+
+
+def test_a_missing_mat_or_detail_is_named():
+    t = copy.deepcopy(TABLE)
+    del t["b9"]["types"]["type_n_30"]["mats"]["top_tran"]
+    with pytest.raises(ValueError, match="top_tran"):
+        ApproachSlabSection("type_n_30", t)
+    sec = ApproachSlabSection("type_eq_10", TABLE)
+    with pytest.raises(ValueError, match="no 'diaphragm_9'"):
+        sec.tie_bars("diaphragm_9")
 
 
 def test_section_nonpositive_thickness_raises():
-    bad = {"type_n_30": {"length_ft": 30.0, "thickness_ft": 0.0,
-                         "bars": {"top_mat": "#5@18"}}}
+    t = copy.deepcopy(TABLE)
+    t["b9"]["types"]["type_n_30"]["thickness_ft"] = 0.0
     with pytest.raises(ValueError, match="positive"):
-        ApproachSlabSection("type_n_30", bad)
-
-
-def test_missing_length_raises():
-    bad = {"type_n_30": {"thickness_ft": 1.25, "bars": {"top_mat": "#5@18"}}}
-    with pytest.raises(ValueError, match="required"):
-        ApproachSlabSection("type_n_30", bad)
+        ApproachSlabSection("type_n_30", t)
 
 
 def test_key_length_independent_of_row_length():
-    # key encodes 30, row says 25 — key_length_ft reflects the key, not the row
-    tbl = {"type_n_30": {"length_ft": 25.0, "thickness_ft": 1.25,
-                         "bars": {"top_mat": "#5@18"}}}
-    sec = ApproachSlabSection("type_n_30", tbl)
-    assert sec.length_ft == 25.0
-    assert sec.key_length_ft == 30.0
+    t = copy.deepcopy(TABLE)
+    t["b9"]["types"]["type_n_30"]["length_ft"] = 10.0
+    sec = ApproachSlabSection("type_n_30", t)
+    assert sec.length_ft == 10.0 and sec.key_length_ft == 30.0
 
 
 def test_malformed_type_key_raises_at_construction():
-    # A key with no _<int> suffix must fail loud at construction, NOT later
-    # inside key_length_ft (which runs in a gate check that doesn't catch).
-    bad = {"type_weird": {"length_ft": 30.0, "thickness_ft": 1.25,
-                          "bars": {"top_mat": "#5@18"}}}
-    with pytest.raises(ValueError, match="must end in"):
-        ApproachSlabSection("type_weird", bad)
-    # and once constructed, key_length_ft never raises
-    good = ApproachSlabSection("type_n_30", {"type_n_30": bad["type_weird"]})
-    assert good.key_length_ft == 30.0
+    t = copy.deepcopy(TABLE)
+    t["b9"]["types"]["type_n"] = t["b9"]["types"]["type_n_30"]
+    with pytest.raises(ValueError, match="_<length_ft>"):
+        ApproachSlabSection("type_n", t)

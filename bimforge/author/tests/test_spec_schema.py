@@ -643,6 +643,21 @@ def test_an_alignment_by_pob_or_anchor_passes(tmp_path, alignment):
     assert ss.check_spec(_approach_slab_spec(tmp_path, alignment)) == []
 
 
+@pytest.mark.parametrize("change, at", [
+    (lambda s: s.pop("wingwall_seat"), "params.slabs[0]"),
+    (lambda s: s["edges"].update(right="E-1"),
+     "params.slabs[0].wingwall_seat"),
+], ids=["E-1 left, no seat", "E-1 right, no right seat"])
+def test_an_e1_edge_needs_its_side_s_wingwall_seat(tmp_path, change, at):
+    # _e1 reads wingwall_seat.<side> on an E-1 edge, with no default
+    path = _approach_slab_spec(tmp_path, None)
+    doc = yaml.safe_load(path.read_text("utf-8"))
+    change(doc["params"]["slabs"][0])
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    probs = ss.check_spec(path)
+    assert [(p.layer, p.path) for p in probs] == [("schema", at)]
+
+
 def _with_alignments(path, text):
     """The spec at `path` naming an alignments file of `text` beside it."""
     (path.parent / "lines.yaml").write_text(text, "utf-8")

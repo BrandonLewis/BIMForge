@@ -1,13 +1,14 @@
-# approach-slab: Caltrans B9 structure approach slabs, Types N, R and EQ
-# (families/approach_slab.py, with approach_slab_section.py and
-# approach_slab_rebar.py): a constant-thickness skewed RC slab placed at an
-# abutment by station, skew and roadway width.
+# approach-slab: Caltrans B9 structure approach slabs, Types N (30), R
+# (30), R (10) and EQ (10) (families/approach_slab.py, with
+# approach_slab_section.py, approach_slab_concrete.py and
+# approach_slab_rebar.py): a skewed RC slab placed at an abutment by
+# station, skew and roadway width, its concrete shaped as its sheet draws
+# it and every bar of its sheet placed.
 #
-# The rows are the project's: no tables pack carries B9 (bimforge.caltrans
-# has none), so params.tables is written inline or comes from a
-# tables_file. A row is keyed by slab type, the key ending in the slab
-# length in whole feet (type_n_30, type_eq_10). Nothing here is an
-# agency's value.
+# The rows ship in the Caltrans pack (tables_pack:
+# caltrans/2025/b9-structure-approach, B9-1 to B9-5); a project's tables or
+# tables_file merges over them. A row is keyed by slab type under b9.types,
+# the key ending in the slab's length in whole feet (type_n_30).
 #
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
@@ -16,11 +17,16 @@
 # a run with a pob or an anchor). Not repeated here, met only on building:
 # the run's contents (the alignment module's), a {ref} with no
 # project.alignments to resolve it, a station on the line, a pob checked
-# against the project's survey (check_pob_survey); and the
-# pre-emit gate's checks, among them the family's own: a row's length_ft
-# must equal the length its type key encodes (_check_length_vs_type_key,
-# a key compared with a value, which a schema cannot say) and the slab
-# alone carries IfcSlab (_check_pay_isolation).
+# against the project's survey (check_pob_survey); a length against its
+# row (at least the row's where the sheet says it varies, the row's
+# otherwise); an edge, abutment detail or end stagger the slab's row does
+# not carry; Detail B off a Type E-2 edge; a wingwall_seat side whose
+# edge is not E-1; a seat_end outline that is not one; a tie that cannot
+# hold its cover in the shaped section; and the pre-emit gate's checks,
+# among them the family's own: a row's length_ft must equal the length its
+# type key encodes (_check_length_vs_type_key, a key compared with a value,
+# which a schema cannot say) and the slab alone carries IfcSlab
+# (_check_pay_isolation).
 family: approach-slab
 params:
   type: object
@@ -49,27 +55,68 @@ params:
         type: object
         required: [name, slab_type, station, width_ft]
         additionalProperties: false
+        # _tie_key: a seat abutment (the default) picks its ties by the
+        # movement rating; a Type R slab at a diaphragm by the existing
+        # paving notch and whether it needs the extension
+        allOf:
+          - if:
+              required: [abutment_type]
+              properties: {abutment_type: {const: diaphragm}}
+            then:
+              properties:
+                movement_rating_in: {maximum: 0.5}
+            else:
+              required: [movement_rating_in]
+          - if:
+              required: [abutment_type, slab_type]
+              properties:
+                abutment_type: {const: diaphragm}
+                slab_type: {pattern: '^type_r_'}
+            then:
+              required: [paving_notch_in, notch_extension]
+          # _e1: an E-1 edge reads its side's wingwall_seat, no default
+          - if:
+              required: [edges]
+              properties:
+                edges: {required: [left], properties: {left: {const: E-1}}}
+            then:
+              required: [wingwall_seat]
+              properties: {wingwall_seat: {required: [left]}}
+          - if:
+              required: [edges]
+              properties:
+                edges: {required: [right], properties: {right: {const: E-1}}}
+            then:
+              required: [wingwall_seat]
+              properties: {wingwall_seat: {required: [right]}}
         properties:
           name: {type: string, minLength: 1}
           slab_type: {type: string, minLength: 1,
-                      description: "the row's key in params.tables, exactly
-                        (type_n_30)"}
+                      description: "the row's key in tables b9.types,
+                        exactly (type_n_30)"}
           station: {type: number,
                     description: "the abutment seat's station on the
                       alignment, ft"}
           # the build refuses width_ft <= 0
           width_ft: {type: number, exclusiveMinimum: 0,
-                     description: "roadway width across the slab, ft,
-                       perpendicular to travel"}
+                     description: "the slab's width across the roadway,
+                       ft, perpendicular to travel"}
+          # _slab_length: the row's, or more where the sheet says the
+          # length varies (both refused by the build otherwise)
+          length_ft: {type: number, exclusiveMinimum: 0,
+                      description: "the slab's length along the lane
+                        lines, ft: the row's (B9-3, B9-4: 10'-0\"), or
+                        more where the sheet says \"30'-0\" Min & VARIES\"
+                        (B9-1, B9-2); the row's when left out"}
           # approach_slab._MAX_SKEW_DEG: the build refuses |skew| > 85
           # (width/cos(skew) runs away near 90)
           skew_deg: {type: number, default: 0,
                      minimum: -85, maximum: 85,
                      description: "skew of the abutment, deg: shears both
                        transverse edges"}
-          # _slab_corners: str(approach).lower() in (ahead, back), not
-          # stripped; letter classes, since ECMA-262 regex has no (?i); the
-          # end is (?![\s\S]), not $, which in Python also matches before a
+          # _Frame: str(approach).lower() in (ahead, back), not stripped;
+          # letter classes, since ECMA-262 regex has no (?i); the end is
+          # (?![\s\S]), not $, which in Python also matches before a
           # trailing newline ("ahead\n", which the build refuses)
           approach:
             type: string
@@ -77,14 +124,101 @@ params:
             default: ahead
             description: "ahead or back: which way the slab runs off the
               seat; any case"
-          # approach_dowel_bars: str(v).lower().startswith("d") takes the
-          # diaphragm dowels, anything else the seat dowels
+          # _tie_key: str(v).lower() is seat or diaphragm; the schema says
+          # it in lower case, as the sheets and the dictionary do
           abutment_type:
-            type: string
+            enum: [seat, diaphragm]
             default: seat
-            description: "seat or diaphragm: a value starting with d (any
-              case) takes the row's diaphragm dowels, any other the seat
-              dowels"
+            description: "seat or diaphragm: the abutment the slab bears
+              on, which picks its ties"
+          movement_rating_in:
+            type: number
+            minimum: 0
+            description: "the joint's movement rating (MR), in.: at a
+              seat, 2 or less takes the sealed joint, more the joint seal
+              assembly; at a diaphragm, 1/2 or less (B9). Required at a
+              seat"
+          paving_notch_in:
+            enum: [12, 9]
+            description: "a Type R slab at an existing diaphragm: the
+              existing paving notch, in. (B9-3: 12\" or 9\")"
+          notch_extension:
+            type: boolean
+            description: "a Type R slab at an existing diaphragm: whether
+              the existing paving notch takes B9's paving notch extension
+              (its \"#5 Tot 2\")"
+          edges:
+            type: object
+            additionalProperties: false
+            description: "the edge detail each side (left, right of the
+              alignment): E-1 (B9-5 X-1, Type N), E-2 (X-2) or none"
+            properties:
+              left: &edge {enum: [E-1, E-2, none], default: none}
+              right: *edge
+          # _e1: an E-1 edge needs its side's entry (the allOf above, and
+          # the build refuses one missing)
+          wingwall_seat:
+            type: object
+            additionalProperties: false
+            description: "B9-5 X-1 at a Type E-1 edge, the site's: the slab's
+              overhang past the wingwall (\"9\" Max\"), its depth (\"MATCH
+              DECK OVERHANG\") and the wingwall's thickness, in.; required for
+              each E-1 edge, no default"
+            properties:
+              left: &wingwall
+                type: object
+                additionalProperties: false
+                required: [overhang_in, overhang_depth_in, wall_in]
+                properties:
+                  overhang_in: {type: number, minimum: 0, maximum: 9}
+                  overhang_depth_in: {type: number, exclusiveMinimum: 0}
+                  wall_in: {type: number, exclusiveMinimum: 0}
+              right: *wingwall
+          detail_b:
+            type: object
+            additionalProperties: false
+            required: [side, form, end_ft]
+            description: "B9-5 Detail B on the low side's Type E-2 edge"
+            properties:
+              side: {enum: [left, right]}
+              form: {enum: [plate, angle],
+                     description: "plate (BENT PL 1/4 x 6) or angle (Note
+                       A: L3 x 3 x 1/4, for a barrier or curb with a
+                       vertical face)"}
+              end_ft: {type: number, exclusiveMinimum: 0,
+                       description: "where the plate ends, ft along the
+                         edge from BB or EB (Note 1: the barrier
+                         transition, the wingwall's end or the slab's
+                         end)"}
+          end_stagger_lane_lines_ft:
+            type: array
+            items: {type: number}
+            description: "B9-1, B9-2 END STAGGER DETAIL: the lane lines
+              the far end staggers at, ft left of the alignment"
+          longitudinal_joint:
+            type: object
+            additionalProperties: false
+            required: [offset_ft, stage1, alternative]
+            description: "B9-5 Detail X-3, the optional longitudinal
+              construction joint"
+            properties:
+              offset_ft: {type: number,
+                          description: "the joint, ft left of the
+                            alignment"}
+              stage1: {enum: [left, right],
+                       description: "the side placed first"}
+              alternative: {enum: [drill_bond, threaded_rod, lap]}
+              bottom_lap_in: {type: number, exclusiveMinimum: 0,
+                              description: "a lapped joint's bottom lap,
+                                in. (\"Min LAP\"; the pack's 3'-6\" in a
+                                Freeze-Thaw Area)"}
+          freeze_thaw: {type: boolean, default: false,
+                        description: "a Freeze-Thaw Area: 2 1/2\" top mat
+                          cover, the 3'-6\" bottom lap"}
+          transverse: {enum: [normal, bb], default: normal,
+                       description: "the transverse bars normal to the
+                         lane lines, or parallel to BB or EB (B9-1 Note
+                         4, the Contractor's option)"}
           joint: {type: boolean, default: true,
                   description: "model the transverse joint (LF)"}
           drainage: {type: boolean, default: true,
@@ -92,75 +226,152 @@ params:
                        and slotted pipe"}
           soffit_elev_ft: {type: number, default: 0.0,
                            description: "soffit elevation, ft"}
-# Every row of the tables is held to this format, not only the rows a
-# spec's slabs pick: a partial row is a latent error for the next slab
-# that picks it.
+# The row format the pack's caltrans-b9-approach-slab.yaml is written in
+# (its header says how each value was read). Every row of the tables is
+# held to it, not only the rows a spec's slabs pick: a partial row is a
+# latent error for the next slab that picks it.
 tables:
   type: object
-  # approach_slab_section.length_from_type_key: a key ends in
-  # _<length_ft>, whole feet; a slab_type is a string, so a number key
-  # could never be picked. Its search is r"_(\d+)$", whose Python $ also
-  # matches before one trailing newline: \n? then (?![\s\S]) says the
-  # same in any regex dialect
-  propertyNames:
-    type: string
-    pattern: '_[0-9]+\n?(?![\s\S])'
-  additionalProperties:
-    type: object
-    required: [length_ft, thickness_ft, bars]
-    properties:
-      # ApproachSlabSection refuses either <= 0
-      length_ft: {type: number, exclusiveMinimum: 0,
-                  description: "slab length off the seat, ft: the type
-                    key's length (the gate checks the two agree)"}
-      thickness_ft: {type: number, exclusiveMinimum: 0}
-      # recorded on the section; no quantity reads it
-      design_span_ft: {type: number, default: 0.0}
-      bars:
-        type: object
-        # approach_slab_bars reads all three unconditionally
-        required: [bottom_main, bottom_transverse, top_mat]
-        properties:
-          # box_section.parse_bar_spec: #size@spacing, the size one of
-          # primitives.BAR_PROPS's #3 to #11 (RebarBuilder indexes it), the
-          # spacing a positive number (bar_stations divides by it)
-          bottom_main: &bar_spec
+  required: [b9]
+  properties:
+    b9:
+      type: object
+      required: [types]
+      properties:
+        types:
+          type: object
+          # approach_slab_section.length_from_type_key: a key ends in
+          # _<length_ft>, whole feet; a slab_type is a string, so a number
+          # key could never be picked. Its search is r"_(\d+)$", whose
+          # Python $ also matches before one trailing newline: \n? then
+          # (?![\s\S]) says the same in any regex dialect
+          propertyNames:
             type: string
-            pattern: '^\s*#0*([3-9]|1[01])\s*@\s*(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)\s*$'
-            description: "size@spacing in (#10@6)"
-          bottom_transverse: *bar_spec
-          top_mat: *bar_spec
-          # read only when truthy: {} and null are skipped, as the build
-          # does
-          edge_cont:
-            type: [object, "null"]
-            if: {type: object, minProperties: 1}
-            then: {required: [size, count]}
+            pattern: '_[0-9]+\n?(?![\s\S])'
+          additionalProperties:
+            type: object
+            required: [length_ft, thickness_ft, mats, ties]
             properties:
-              size:
-                # int() then BAR_PROPS
-                enum: [3, 4, 5, 6, 7, 8, 9, 10, 11]
-              # exception 2: a negative count is physically impossible
-              # (range() of it builds no bars)
-              count: {type: integer, minimum: 0}
-      dowels:
-        # dict(row.get("dowels") or {}): null is no dowels
-        type: [object, "null"]
-        properties:
-          # read when the slab's abutment_type picks it, and only when
-          # truthy: an empty string is no dowels
-          seat: &dowel_spec
-            type: [string, "null"]
-            pattern: '^(\s*#0*([3-9]|1[01])\s*@\s*(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)\s*)?$'
-            description: "size@spacing in (#5@12)"
-          diaphragm: *dowel_spec
-          # exception 2: a zero or negative bar length is physically
-          # impossible (the build accepts it)
-          seat_len_ft: {type: number, exclusiveMinimum: 0, default: 2.0}
-          diaphragm_len_ft: {type: number, exclusiveMinimum: 0,
-                             default: 2.0}
+              sheet: {type: string}
+              title: {type: string}
+              # ApproachSlabSection refuses either <= 0
+              length_ft: {type: number, exclusiveMinimum: 0,
+                          description: "the slab's length, ft: the type
+                            key's length (the gate checks the two agree),
+                            the minimum where length_varies"}
+              length_varies: {type: boolean, default: false}
+              thickness_ft: {type: number, exclusiveMinimum: 0}
+              design_span_ft: {type: number, default: 0.0}
+              mats:
+                type: object
+                required: [top_long, top_tran, bottom_long, bottom_tran]
+                additionalProperties: &mat
+                  type: object
+                  required: [size, spacing_in]
+                  properties:
+                    size: &size {enum: [3, 4, 5, 6, 7, 8, 9, 10, 11]}
+                    # bar_stations divides by it
+                    spacing_in: {type: number, exclusiveMinimum: 0}
+              ties:
+                type: object
+                additionalProperties:
+                  type: array
+                  items: &tie
+                    type: object
+                    required: [mark, size]
+                    oneOf:
+                      - required: [at]
+                      - required: [pts, spacing_in, along]
+                    properties:
+                      mark: {type: string, minLength: 1}
+                      size: *size
+                      spacing_in: {type: number, exclusiveMinimum: 0}
+                      along: {enum: [lane, normal]}
+                      at: &points
+                        type: array
+                        minItems: 1
+                        items: {type: array, minItems: 2, maxItems: 2,
+                                items: {type: number}}
+                      # a bar is two corners or more
+                      pts: {type: array, minItems: 2,
+                            items: {type: array, minItems: 2, maxItems: 2,
+                                    items: {type: number}}}
+              edges:
+                type: object
+                additionalProperties:
+                  type: object
+                  properties:
+                    zone_in: {type: number, minimum: 0}
+                    detail_b: {type: boolean}
+                    cont:
+                      type: object
+                      required: [size, at]
+                      properties: {size: *size, at: *points}
+                    transverse:
+                      type: array
+                      items:
+                        type: object
+                        required: [mark, size, length_in, spacing_in,
+                                   offset_in, z_in]
+                        properties:
+                          mark: {type: string}
+                          size: *size
+                          length_in: {type: number, exclusiveMinimum: 0}
+                          spacing_in: {type: number, exclusiveMinimum: 0}
+                          offset_in: {type: number}
+                          z_in: {type: number}
+              # approach_slab_concrete.seat_outline: an outline from (0, top)
+              # to the soffit, or a Type R notch's reach
+              seat_end:
+                type: object
+                additionalProperties:
+                  type: object
+                  oneOf:
+                    - required: [outline]
+                    - required: [paving_notch_to_in]
+                  properties:
+                    outline: {type: array, minItems: 2,
+                              items: {type: array, minItems: 2, maxItems: 2,
+                                      items: {type: number}}}
+                    paving_notch_to_in: {type: number, exclusiveMinimum: 0}
+              end_stagger:
+                type: [object, "null"]
+                required: [size, length_in, each_mat, spacing_in]
+                properties:
+                  size: *size
+                  length_in: {type: number, exclusiveMinimum: 0}
+                  each_mat: {type: integer, minimum: 1}
+                  spacing_in: {type: number, exclusiveMinimum: 0}
+        chair: {type: object}
+        diaphragm_tie: {type: object}
+        detail_b: {type: object}
+        longitudinal_joint: {type: object}
+        paving_notch_extension:
+          type: object
+          required: [from_in, to_in, depth_in]
+          properties:
+            from_in: {type: number}
+            to_in: {type: number}
+            depth_in: {type: number, exclusiveMinimum: 0}
+        wingwall_seat:
+          type: object
+          required: [drain_in, haunch_width_in, haunch_depth_in]
+          properties:
+            drain_in: {type: number, minimum: 0}
+            haunch_width_in: {type: number, exclusiveMinimum: 0}
+            haunch_depth_in: {type: number, minimum: 0}
+        cover_in:
+          type: object
+          properties:
+            top: {type: number, minimum: 0}
+            top_freeze_thaw: {type: number, minimum: 0}
+            ground: {type: number, minimum: 0}
+            notch_extension_diaphragm: {type: number, minimum: 0}
 selectors:
-  # ApproachSlabSection(slab_type, table): the row by its key, exactly
+  # ApproachSlabSection(slab_type, tables): the row under b9.types by its
+  # key, exactly
   - each: "slabs[]"
     steps:
+      - into: b9
+      - into: types
       - group: slab_type

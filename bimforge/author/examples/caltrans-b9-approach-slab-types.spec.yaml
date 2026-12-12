@@ -1,0 +1,45 @@
+# Worked Caltrans B9 structure approach slabs, the types the Type N
+# example (caltrans-b9-approach-slab) does not show, each from the Caltrans
+# pack's row (tables_pack), every bar of its sheet placed:
+#   Abut 2: Type R (30), 32 ft, at an existing diaphragm abutment on a 25
+#     deg skew, its 12" paving notch extended, back of station 300; a Type
+#     E-2 edge on the left with Detail B's bent plate (the low side), the
+#     end staggered at the centreline's lane line, and B9-5's threaded-rod
+#     longitudinal joint;
+#   Abut 3: Type R (10) at a seat abutment's joint seal assembly (MR 3");
+#   Abut 4: Type EQ (10) at a diaphragm abutment (MR 1/2"), in a
+#     Freeze-Thaw Area, its longitudinal joint lapped.
+# Fictitious -- nothing here is a project.
+family: approach-slab
+params:
+  alignment:
+    pob: {station: 0.0, northing: 1943000.0, easting: 6594000.0}
+    run:
+    - {kind: tangent, bearing: N 0-0-0 E, length: 400.0}
+  tables_pack: caltrans/2025/b9-structure-approach
+  slabs:
+  - {name: Abut 2, slab_type: type_r_30, station: 300.0, skew_deg: 25.0, width_ft: 40.0, approach: back,
+    length_ft: 32.0, abutment_type: diaphragm, paving_notch_in: 12, notch_extension: true,
+    edges: {left: E-2}, detail_b: {side: left, form: plate, end_ft: 32.0},
+    end_stagger_lane_lines_ft: [0.0],
+    longitudinal_joint: {offset_ft: 6.0, stage1: right, alternative: threaded_rod},
+    joint: false, drainage: false, soffit_elev_ft: 310.0}
+  - {name: Abut 3, slab_type: type_r_10, station: 50.0, width_ft: 36.0, approach: ahead,
+    abutment_type: seat, movement_rating_in: 3.0, joint: false, drainage: false, soffit_elev_ft: 305.0}
+  - {name: Abut 4, slab_type: type_eq_10, station: 200.0, skew_deg: -10.0, width_ft: 36.0, approach: ahead,
+    abutment_type: diaphragm, movement_rating_in: 0.5, freeze_thaw: true,
+    longitudinal_joint: {offset_ft: 0.0, stage1: left, alternative: lap},
+    joint: false, drainage: false, soffit_elev_ft: 308.0}
+paycodes: ./caltrans-b9-approach-slab.paycodes.yaml
+outputs: {dxf: out/caltrans-b9-approach-slab-types.dxf, ifc: out/caltrans-b9-approach-slab-types.ifc,
+  takeoff_map: out/caltrans-b9-approach-slab-types-takeoff-map.yaml}
+project:
+  name: Caltrans B9 Approach Slab Types (example)
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 300.0]
+  guid_ns: 3b7a5c2e-0000-4000-8000-00000c11000d
+  vertical_datum: NAVD88
+  facility: {kind: bridge, name: Approach Slabs}
+spatial_parts:
+- match: .
+  part: {name: Abutment 1, predefined_type: ABUTMENT}

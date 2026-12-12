@@ -42,3 +42,17 @@ def test_a_pinned_globalid_that_spells_a_project_token_is_not_flagged(
     monkeypatch.setattr(deorg_scan, "ROOT", tmp_path)
     hits = deorg_scan.scan([f], rx)
     assert len(hits) == 1 and "Acme Bridge" in hits[0]
+
+
+def test_a_pinned_element_globalid_that_spells_a_project_token_is_not_flagged(
+        tmp_path, monkeypatch):
+    monkeypatch.setenv("DEORG_EXTRA_PATTERNS", "acme")
+    rx = deorg_scan.pattern()
+    f = tmp_path / "pins.json"
+    f.write_text('{\n  "elements": {\n'
+                 '   "Abut 1 stem": "0sYfAcMeBvPNgIKqQc6ZMW",\n'
+                 '   "Acme wall": "2NZGBKnAnR4vCGWQsh7QrZ"\n  }\n}\n',
+                 encoding="utf-8")
+    monkeypatch.setattr(deorg_scan, "ROOT", tmp_path)
+    hits = deorg_scan.scan([f], rx)
+    assert len(hits) == 1 and "Acme wall" in hits[0]
