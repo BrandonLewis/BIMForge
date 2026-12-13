@@ -45,6 +45,8 @@ rather than silently rescaled.
 from __future__ import annotations
 
 import dataclasses
+import re
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -230,6 +232,8 @@ class FederationResult:
     alignments: int = 0
     #: facilities / parts folded into an earlier one (`merge_facilities`).
     merged_facilities: int = 0
+    #: what the sources say that a reader should check (each also warned)
+    warnings: list = field(default_factory=list)
 
 
 class MixedSchemaError(ValueError):
@@ -322,6 +326,45 @@ def _is_ground_surface(p) -> bool:
     return p.PredefinedType == "TERRAIN" or (
         p.PredefinedType == "USERDEFINED"
         and p.ObjectType in SURFACE_ROLES.values())
+
+
+#: Words that mark a surface as a design grade, not the existing ground: FG
+#: on its own, finish(ed) grade, proposed, design and subgrade, in any case,
+#: spaced, joined or underscored. A field that also says "existing" names the
+#: existing ground ("Existing ground - design plane"), so it is not one.
+_DESIGN_GRADE = re.compile(
+    r"(?<![a-z0-9])fg(?![a-z0-9])"
+    r"|(?<![a-z])(?:finish(?:ed)?[\s_-]*grade|proposed|design|sub[\s_-]*grade)",
+    re.IGNORECASE)
+
+
+def _reads_as_design_grade(text) -> bool:
+    return bool(text) and bool(_DESIGN_GRADE.search(text)) and (
+        "existing" not in text.lower())
+
+
+def _design_grade_terrains(src, label: str) -> list[str]:
+    """A note for each TERRAIN in `src` whose Name, ObjectType or Description
+    reads as a design grade. A reader takes every TERRAIN as the existing
+    ground, so such a surface would be read as the ground before the work.
+    It is said, never retagged: which it is is the source's to say."""
+    from bimforge.terrain.attach import SURFACE_ROLES
+    names = ", ".join(SURFACE_ROLES.values())
+    notes = []
+    for p in src.by_type("IfcGeographicElement"):
+        if p.PredefinedType != "TERRAIN":
+            continue
+        for attr in ("Name", "ObjectType", "Description"):
+            text = getattr(p, attr, None)
+            if _reads_as_design_grade(text):
+                notes.append(
+                    f"{label}: {p.Name!r} is a TERRAIN, which is read as the "
+                    f"existing ground, but its {attr} {text!r} reads as a "
+                    f"design grade. If it is one, write it as an "
+                    f"IfcGeographicElement USERDEFINED with ObjectType one of "
+                    f"{names}; federate leaves it as it is.")
+                break
+    return notes
 
 
 def _uses_facility_tree(src) -> bool:
@@ -823,6 +866,11 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
     name, e.g. a bridge and the bridge's earthwork modelled apart) become one
     facility, their part trees merged by part name, the first source's
     GlobalIds kept. Off: every source's facility is carried as its own.
+
+    A source's TERRAIN whose Name, ObjectType or Description reads as a
+    design grade (FG, finished grade, proposed, design, subgrade) is
+    warned of, and listed in the result's `warnings`: it will be read as
+    the existing ground. It is never retagged.
     """
     import ifcopenshell
 
@@ -831,6 +879,10 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
 
     opened = _open_sources(sources, ctx, unit_check, georef_check)
     identity = _identity(opened, merge_facilities)
+    notes = [n for p, _n, src in opened
+             for n in _design_grade_terrains(src, p.name)]
+    for note in notes:
+        warnings.warn(note, UserWarning, stacklevel=2)
 
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     # the target opens as a plain Site > Building > Storey file: a ctx facility
@@ -850,7 +902,7 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
     body_ctx = next((c for c in f.by_type("IfcGeometricRepresentationSubContext")
                      if c.ContextIdentifier == "Body"), model_ctx)
 
-    result = FederationResult()
+    result = FederationResult(warnings=notes)
     used_facility_path = False
     # one IfcAlignment per line: a source re-carrying a line an earlier one
     # carried (same name, frame and segments) is merged into it
