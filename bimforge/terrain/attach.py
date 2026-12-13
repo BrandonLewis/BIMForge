@@ -155,8 +155,59 @@ def is_terrain(el) -> bool:
             and (el.predefined_type or "").upper() == "TERRAIN")
 
 
+#: A design ground surface's role -> its ObjectType. IFC 4.3 has no design
+#: surface type, so it is an IfcGeographicElement USERDEFINED named by its
+#: ObjectType, as buildingSMART's landscaping sample names its ground (G.10).
+#: The names are the earthwork naming standard agreed with ProjectCommand,
+#: exact (capitals, no space or underscore): the finished grade, the bottom
+#: of a dig, the top of fill as placed, and the top of subgrade under the
+#: pavement courses. A stage is never in the name. The task that makes a
+#: grade has it as its output (IfcRelAssignsToProduct: the task related, the
+#: surface relating, as IfcOpenShell's sequence API writes it); a task that
+#: removes it takes it as an input (IfcRelAssignsToProcess: the surface
+#: related, the task relating). A finished grade or subgrade may come in one
+#: piece per stage, several elements of the one name, each with its own
+#: task (G.10h).
+SURFACE_ROLES = {"finished": "FINISHEDGRADE",
+                 "excavation": "EXCAVATIONGRADE",
+                 "backfill": "BACKFILLGRADE",
+                 "subgrade": "SUBGRADE"}
+
+
+def add_surface(model, name, role, verts, tris, provenance):
+    """Add a design ground surface (a finished, excavation, backfill or
+    subgrade grade): an IfcGeographicElement USERDEFINED whose ObjectType says its
+    role, beside the TERRAIN in the IfcSite. It covers the limits of its
+    work and no more. Like the TERRAIN it is a reference with no pay code or
+    quantities, an open sheet (Element.body "surface"); unlike it, no cut
+    voids it and no corridor measures against it.
+
+    No IfcGeographicElementType is written. If one ever is, the type carries
+    PredefinedType USERDEFINED with the name in its ElementType, and the
+    element's own PredefinedType is left unset."""
+    from bimforge.author.model import Element
+    if role not in SURFACE_ROLES:
+        raise ValueError(f"surface {name!r}: role {role!r} is not one of "
+                         f"{sorted(SURFACE_ROLES)}")
+    return model.add(Element(
+        name, ifc_class="IfcGeographicElement", predefined_type="USERDEFINED",
+        object_type=SURFACE_ROLES[role], classifications=[], quantities={},
+        body="surface",
+        geometry={"kind": "mesh", "verts": verts, "tris": tris,
+                  "units": "ft", "provenance": provenance}))
+
+
+def is_ground_surface(el) -> bool:
+    """The element is a ground surface: the existing ground (TERRAIN) or a
+    design surface add_surface writes. Each is contained in the IfcSite."""
+    return is_terrain(el) or (
+        el.ifc_class == "IfcGeographicElement"
+        and (el.predefined_type or "").upper() == "USERDEFINED"
+        and el.object_type in SURFACE_ROLES.values())
+
+
 def to_model_frame(el, ctx) -> None:
-    """Move a TERRAIN element's mesh, (northing, easting, elevation) in survey
+    """Move a ground surface's mesh, (northing, easting, elevation) in survey
     feet as `attach_terrain` and `add_terrain` mesh it, into the model frame
     every other body is in (x east, y north, local to the project base)."""
     from bimforge.author.sweep import to_model

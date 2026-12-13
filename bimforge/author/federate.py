@@ -313,19 +313,27 @@ def _site_contained_ids(src) -> set:
             for p in rel.RelatedElements}
 
 
-def _is_terrain(p) -> bool:
-    return p.is_a("IfcGeographicElement") and p.PredefinedType == "TERRAIN"
+def _is_ground_surface(p) -> bool:
+    """The existing ground (TERRAIN) or a design surface (attach.add_surface:
+    USERDEFINED, its ObjectType a SURFACE_ROLES value)."""
+    from bimforge.terrain.attach import SURFACE_ROLES
+    if not p.is_a("IfcGeographicElement"):
+        return False
+    return p.PredefinedType == "TERRAIN" or (
+        p.PredefinedType == "USERDEFINED"
+        and p.ObjectType in SURFACE_ROLES.values())
 
 
 def _uses_facility_tree(src) -> bool:
     """A 4X3 source whose products sit in a facility tree or directly in the
-    site (a `site`-kind source) — as opposed to a building/storey tree. The
-    ground (TERRAIN) is in the site on every tree (emit_ifc's _Home), so it
-    does not make a building/storey source a `site`-kind one."""
+    site (a `site`-kind source) — as opposed to a building/storey tree. A
+    ground surface (the TERRAIN, a finished grade) is in the site on every
+    tree (emit_ifc's _Home), so it does not make a building/storey source a
+    `site`-kind one."""
     if not _is_4x3(src):
         return False
     subtree, _roots = _facility_subtree(src)
-    return bool(subtree) or any(not _is_terrain(src.by_id(i))
+    return bool(subtree) or any(not _is_ground_surface(src.by_id(i))
                                 for i in _site_contained_ids(src))
 
 

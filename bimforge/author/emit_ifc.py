@@ -1844,7 +1844,8 @@ class _Home:
     the facility (or, for kind `site`, the IfcSite) plus one part per distinct
     `Element.spatial_part`. `keyed` lists the spatial entities that carry an
     explicit GlobalId, so the deterministic sweep leaves them alone. `site` is
-    the IfcSite: the existing ground (IfcGeographicElement TERRAIN) is always
+    the IfcSite: a ground surface (the existing ground, IfcGeographicElement
+    TERRAIN, or a design surface such as the finished grade) is always
     contained there, whatever the tree, because IFC 4.3 lists IfcSite as
     IfcGeographicElement's spatial container (a storey belongs to a building,
     a road to its road)."""
@@ -1857,8 +1858,8 @@ class _Home:
         self.site = site
 
     def container_for(self, el):
-        from bimforge.terrain.attach import is_terrain
-        if self.site is not None and is_terrain(el):
+        from bimforge.terrain.attach import is_ground_surface
+        if self.site is not None and is_ground_surface(el):
             return self.site
         part = getattr(el, "spatial_part", None)
         if part is not None and part.name in self.parts:

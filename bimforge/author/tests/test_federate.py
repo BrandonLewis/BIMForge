@@ -8,7 +8,7 @@ import pytest
 pytest.importorskip("ifcopenshell")
 
 from bimforge.author.emit_ifc import emit_ifc
-from bimforge.author.federate import federate
+from bimforge.author.federate import _uses_facility_tree, federate
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism
 from bimforge.author.project import ProjectContext
@@ -263,8 +263,9 @@ def test_federate_leaves_no_stranded_placement(tmp_path):
     assert loose == []
 
 
-def _wall_on_ground(path, schema="IFC4X3_ADD2"):
-    """A footing with its existing ground (TERRAIN), on the building path."""
+def _wall_on_ground(path, schema="IFC4X3_ADD2", finished=False):
+    """A footing with its existing ground (TERRAIN), on the building path;
+    `finished` adds a finished grade 1 ft over the ground."""
     import dataclasses
 
     from bimforge.terrain.attach import add_terrain
@@ -275,6 +276,12 @@ def _wall_on_ground(path, schema="IFC4X3_ADD2"):
     add_terrain(m, "Existing ground", [(-9.0, -9.0, -1.0), (9.0, -9.0, -1.0),
                                        (-9.0, 9.0, -1.0), (9.0, 9.0, -1.0)],
                 [(0, 1, 2), (1, 3, 2)], {"Source": "test"})
+    if finished:
+        from bimforge.terrain.attach import add_surface
+        add_surface(m, "Finished grade", "finished",
+                    [(-9.0, -9.0, 0.0), (9.0, -9.0, 0.0),
+                     (-9.0, 9.0, 0.0), (9.0, 9.0, 0.0)],
+                    [(0, 1, 2), (1, 3, 2)], {"Source": "test"})
     emit_ifc(m, str(path))
 
 
@@ -299,3 +306,29 @@ def test_federate_keeps_the_ground_in_the_site(tmp_path, schema):
     assert E.get_container(footing).is_a("IfcBuildingStorey")
     assert E.get_container(footing).Name == "Wall"
     assert res.products == 2 and res.facilities == 0
+
+
+def test_a_finished_grade_in_the_site_keeps_a_building_source(tmp_path):
+    """G.10: a finished grade is a ground surface, contained in the IfcSite
+    as the TERRAIN is, so it does not make a building/storey source read as
+    a `site`-kind one: the footing still goes to the source's storey."""
+    import ifcopenshell
+    import ifcopenshell.util.element as E
+    src = tmp_path / "w.ifc"
+    _wall_on_ground(src, finished=True)
+    s = ifcopenshell.open(str(src))
+    site = s.by_type("IfcSite")[0]
+    assert sorted(g.PredefinedType for g in s.by_type("IfcGeographicElement")
+                  if E.get_container(g) == site) == ["TERRAIN", "USERDEFINED"]
+    assert not _uses_facility_tree(s)
+    out = tmp_path / "fed.ifc"
+    res = federate([(src, "Wall")], str(out), _ctx())
+    f = ifcopenshell.open(str(out))
+    (fg,) = [g for g in f.by_type("IfcGeographicElement")
+             if g.ObjectType == "FINISHEDGRADE"]
+    assert E.get_container(fg) == f.by_type("IfcSite")[0]
+    (footing,) = f.by_type("IfcFooting")
+    assert E.get_container(footing).is_a("IfcBuildingStorey")
+    assert E.get_container(footing).Name == "Wall"
+    # three products, none taken as one the source put in its site
+    assert (res.products, res.facilities, res.site_products) == (3, 0, 0)
