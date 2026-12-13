@@ -1156,6 +1156,14 @@
    "dxf2bim"
   ]
  },
+ "entity|IfcIndexedPolygonalFace": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcLaborResource": {
   "IFC4": [
    "estimate-model",
@@ -1356,6 +1364,14 @@
   ]
  },
  "entity|IfcPolyLoop": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "entity|IfcPolygonalFaceSet": {
   "IFC4": [
    "build"
   ],

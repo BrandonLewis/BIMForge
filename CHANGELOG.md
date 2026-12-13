@@ -24,6 +24,22 @@ GlobalId.
 
 ## 0.1.139 — 2026-12-13
 
+**For IFC readers: a ground surface's flat parts are polygons, and an IFC
+can be written zipped (G.10j).** The TERRAIN and the design grades
+(FINISHEDGRADE and the rest) join their triangles that lie in one plane and
+meet edge to edge into one IfcIndexedPolygonalFace of an
+IfcPolygonalFaceSet, a region with holes an
+IfcIndexedPolygonalFaceWithVoids; a ground where nothing merges is still
+an IfcTriangulatedFaceSet. It is lossless: every point is one of the
+mesh's own, unmoved (a point inside a merged face is no longer written),
+every corner a neighbouring face ends at is kept, so the area and plan
+footprint are the mesh's; only triangles within 1e-7 m of one plane merge.
+A reader that walked `CoordIndex` triples reads `Faces` instead.
+`est-bim build --ifczip`, or any IFC output named `.ifczip` (est-bim's
+writers all take one), writes the model as a zip of one deflated member,
+`<stem>.ifc`, with a fixed timestamp, so an unchanged model writes the
+same bytes.
+
 **For culvert-wingwall specs and IFC readers: D85 Type E is built as the
 sheet draws it.** A `stepped` wingwall was a cantilever on a footing with a
 k run per step, straight L bars and D86A's dowels and spacers. It is now
