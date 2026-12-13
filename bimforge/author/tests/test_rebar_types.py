@@ -27,6 +27,23 @@ from bimforge.author.project import ProjectContext  # noqa: E402
 
 IN = 0.0254
 
+# ASTM A615/A615M Table 1, deformed bar designation -> nominal diameter (in),
+# cross-sectional area (sq in), nominal weight (lb/ft), as the standard
+# prints them; typed in here, not read from BAR_PROPS
+ASTM_A615 = {3: (0.375, 0.11, 0.376), 4: (0.500, 0.20, 0.668),
+             5: (0.625, 0.31, 1.043), 6: (0.750, 0.44, 1.502),
+             7: (0.875, 0.60, 2.044), 8: (1.000, 0.79, 2.670),
+             9: (1.128, 1.00, 3.400), 10: (1.270, 1.27, 4.303),
+             11: (1.410, 1.56, 5.313)}
+
+
+def test_bar_props_are_astm_a615s():
+    """#3 to #11, the sizes the table carries (no #14 or #18). Each value
+    exactly as the standard prints it, so a mistyped digit fails."""
+    assert sorted(BAR_PROPS) == sorted(ASTM_A615)
+    for size, (dia_in, area_in2, plf) in ASTM_A615.items():
+        assert BAR_PROPS[size] == (dia_in, area_in2, plf), size
+
 
 def _model(schema="IFC4X3_ADD2"):
     ctx = ProjectContext(name="Bar Fixture", epsg=2226, schema=schema,
@@ -60,7 +77,7 @@ def test_one_bar_type_per_size_with_its_section(tmp_path, schema):
     assert sorted(types) == ["Reinforcing bar #4", "Reinforcing bar #5"]
     for size in (4, 5):
         t = types[f"Reinforcing bar #{size}"]
-        dia_in, area_in2, _plf = BAR_PROPS[size]
+        dia_in, area_in2, _plf = ASTM_A615[size]
         assert t.NominalDiameter == pytest.approx(dia_in * IN)
         assert t.CrossSectionArea == pytest.approx(area_in2 * IN * IN)
         assert t.BarSurface == "TEXTURED"
