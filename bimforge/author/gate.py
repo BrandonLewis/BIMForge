@@ -1130,6 +1130,44 @@ def _terrain_carve_check(model, tol: float = MESH_TOLERANCE) -> list[str]:
     return fail
 
 
+def _plan_outline(el):
+    """The plan outline of a ground surface's mesh, model frame feet: the
+    union of its triangles seen from above, placed as the element is."""
+    import shapely
+    th = math.radians(el.bearing_deg or 0.0)
+    c, s = math.cos(th), math.sin(th)
+    v = el.geometry["verts"]
+    pts = [(x * c - y * s + el.x_ft, x * s + y * c + el.y_ft)
+           for x, y, _z in v]
+    tris = [shapely.Polygon([pts[a], pts[b], pts[d]])
+            for a, b, d in el.geometry["tris"]]
+    return shapely.union_all([t for t in tris if t.area > 0.0])
+
+
+def _terrain_overlap_notes(model, tol: float = 1e-6) -> list[str]:
+    """Each two TERRAIN elements whose plan outlines overlap, by name. A
+    model may hold several (one per source); they are never merged, so
+    where two cover the same ground a reader sees two existing grounds
+    there. Outlines that only touch along an edge do not overlap; `tol` is
+    the least shared area, square feet, that does."""
+    from bimforge.terrain.attach import is_terrain
+    ground = [el for el in model.elements
+              if is_terrain(el) and isinstance(el.geometry, dict)
+              and el.geometry.get("tris")]
+    if len(ground) < 2:
+        return []
+    outlines = [(el.name, _plan_outline(el)) for el in ground]
+    notes = []
+    for i, (a, pa) in enumerate(outlines):
+        for b, pb in outlines[i + 1:]:
+            shared = pa.intersection(pb).area
+            if shared > tol:
+                notes.append(f"{a!r} and {b!r}: two TERRAIN elements cover "
+                             f"the same ground ({shared:.1f} sq ft in plan); "
+                             "they are not merged")
+    return notes
+
+
 def _terrain_carve_notes(model) -> list[str]:
     """A carve check that did not finish (G.5): the ground ships as it
     always does, unchecked, and the provenance says why."""
@@ -1192,6 +1230,7 @@ def run_post(model, outputs: dict, paycodes=None,
     if any(_terrain_carves(model)):
         _run_contained(rep, _terrain_carve_check, model)
         rep.warnings.extend(_terrain_carve_notes(model))
+    rep.warnings.extend(_terrain_overlap_notes(model))
     if outputs.get("takeoff_map"):
         _run_contained(rep, _map_coverage_check, model, outputs["takeoff_map"])
     if outputs.get("dxf"):
