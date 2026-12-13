@@ -161,8 +161,13 @@ def is_terrain(el) -> bool:
 #: The names are the earthwork naming standard agreed with ProjectCommand,
 #: exact (capitals, no space or underscore): the finished grade, the bottom
 #: of a dig, the top of fill as placed, and the top of subgrade under the
-#: pavement courses. A stage is never in the name: a grade is assigned to
-#: the task that makes it, and to the one that removes it, if any.
+#: pavement courses. A stage is never in the name. The task that makes a
+#: grade has it as its output (IfcRelAssignsToProduct: the task related, the
+#: surface relating, as IfcOpenShell's sequence API writes it); a task that
+#: removes it takes it as an input (IfcRelAssignsToProcess: the surface
+#: related, the task relating). A finished grade or subgrade may come in one
+#: piece per stage, several elements of the one name, each with its own
+#: task (G.10h).
 SURFACE_ROLES = {"finished": "FINISHEDGRADE",
                  "excavation": "EXCAVATIONGRADE",
                  "backfill": "BACKFILLGRADE",
