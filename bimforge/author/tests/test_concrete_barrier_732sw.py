@@ -205,7 +205,12 @@ def test_end_block_concrete_and_rebar_named_for_existing_codes():
     assert all(e.quantities.get("volume_cf", 0.0) > 0.0 for e in blocks)
     eb_bars = [e for e in model.elements
                if "endblock" in e.name and "732sw reinforcing" in e.name]
-    assert eb_bars and all(e.quantities["weight_lb"] > 0.0 for e in eb_bars)
+    # the approach and departure blocks' steel as worked by hand in
+    # test_barrier_732sw_endblock: 203.927 and 179.744 lb
+    ap = sum(e.quantities["weight_lb"] for e in eb_bars if "endblock-ap" in e.name)
+    dp = sum(e.quantities["weight_lb"] for e in eb_bars if "endblock-dp" in e.name)
+    assert ap == pytest.approx(203.927, abs=1e-3)
+    assert dp == pytest.approx(179.744, abs=1e-3)
 
 
 def test_transition_paycodes_present_and_roll_up():

@@ -3,14 +3,15 @@ from collections import Counter
 
 import pytest
 from bimforge.author.culvert_headwall_rebar import headwall_bars
-from bimforge.author.opening_cut import (Opening, class_b_lap_ft,
-                                         ellipse_perimeter)
+from bimforge.author.opening_cut import Opening, class_b_lap_ft
 
 SCHED = {"wall_vert": {"size": 5, "spacing_in": 12},
          "footing": {"size": 5, "spacing_in": 12},
          "pipe_dist": {"size": 6, "count": 2},
          "wing_vert": {"size": 4, "spacing_in": 12}}
 C = 2.0 / 12.0
+# ASTM A615 Table 1 nominal weights, lb/ft
+PLF = {4: 0.668, 5: 1.043, 6: 1.502, 8: 2.670}
 # a 3 ft pipe centred on a 10 ft panel, its invert 6 in over the footing
 PIPE = Opening(cu=5.0, cz=2.0, a=1.5, b=1.5)
 
@@ -30,12 +31,14 @@ def _by(bars, mark, size=None):
             and (size is None or b.size == size)]
 
 
-def test_headwall_bars_marks_and_positive():
+def test_headwall_bars_marks_and_weights():
     bars = _bars(wingwalls=[{"length_ft": 8.0}, {"length_ft": 8.0}],
                  wing_ends=(True, True))
     marks = {b.mark for b in bars}
     assert {"wall_vert", "footing", "pipe_dist", "wing_vert"} <= marks
-    assert all(b.weight > 0 for b in bars)
+    # every bar weighs its length at its size's ASTM A615 weight per foot
+    for b in bars:
+        assert b.weight == pytest.approx(b.length * PLF[b.size]), b.mark
     # pipe distribution bars are #6, count 2 (RC pipe)
     pd = _by(bars, "pipe_dist")
     assert len(pd) == 2 and all(b.size == 6 for b in pd)
@@ -66,11 +69,13 @@ def test_footing_bars_cover_wingwalls_and_corners():
     bars = _bars(wingwalls=[{"length_ft": 8.0}, {"length_ft": 8.0}])
     marks = Counter(b.mark for b in bars)
     assert marks["corner"] == 8                          # 4 per corner x 2 wings
-    assert marks["wall_dowel"] > 0
-    # footing bars now run under the headwall AND both wingwalls: strictly more
-    # than the headwall-only count. Compare against a no-wingwall build.
-    assert marks["footing"] > Counter(b.mark for b in _bars())["footing"]
-    assert all(b.weight > 0 for b in bars)
+    # a dowel at each vertical's station: 10 ft @ 12" is 11, each 8 ft
+    # wingwall @ 12" is 9
+    assert marks["wall_dowel"] == 11 + 9 + 9
+    # footing bars run under the headwall (11) and both wingwalls (9 each);
+    # with no wingwalls, the headwall's 11 alone
+    assert marks["footing"] == 11 + 9 + 9
+    assert Counter(b.mark for b in _bars())["footing"] == 11
 
 
 def test_no_wingwalls_no_corner_or_wingfooting_bars():
@@ -81,18 +86,15 @@ def test_no_wingwalls_no_corner_or_wingfooting_bars():
 
 
 def test_the_verticals_stop_at_the_opening_less_cover():
-    bars = _by(_bars(), "wall_vert")
-    r = 1.5 + C
-    # at 5 ft, through the center: footing to the invert less cover (and its
-    # hook), the crown plus cover to the top
-    hook = bars[0].length - 6.0           # a station clear of the pipe
-    pieces = sorted(round(b.length, 6) for b in bars)
-    assert round((2.0 - r) + hook, 6) in pieces
-    assert round(6.0 - (2.0 + r), 6) in pieces
-    # 1 ft off center: the grown circle's chord
-    h = math.sqrt(r * r - 1.0)
-    assert round((2.0 - h) + hook, 6) in pieces
-    assert round(6.0 - (2.0 + h), 6) in pieces
+    """A #5 vertical is the 6 ft wall plus its 90-degree hook into the
+    footing, 12 db = 12 x 0.625 in = 0.625 ft: 6.625 ft. The 3 ft pipe,
+    centred 2 ft up at 5 ft, grown by the 2" cover to r = 1.6667, cuts the
+    stations at 4, 5 and 6 ft. By hand: through the centre, 2.0 - 1.6667
+    + 0.625 = 0.9583 under it and 6.0 - (2.0 + 1.6667) = 2.3333 over it;
+    1 ft off centre the half chord is sqrt(1.6667^2 - 1) = 1.3333, leaving
+    2.0 - 1.3333 + 0.625 = 1.2917 and 6.0 - 3.3333 = 2.6667."""
+    pieces = Counter(round(b.length, 4) for b in _by(_bars(), "wall_vert"))
+    assert pieces == {6.625: 8, 0.9583: 1, 2.3333: 1, 1.2917: 2, 2.6667: 2}
 
 
 def test_note_6_puts_half_the_cut_verticals_each_side():
@@ -114,8 +116,12 @@ def test_types_a_and_b_hoop_the_pipe_with_a_class_b_lap():
     assert h2.length == h.length
     assert class_b_lap_ft(6, 60000, 3600) == pytest.approx(3.25)
     skew = Opening(cu=5.0, cz=2.0, a=1.5 / math.cos(math.radians(30)), b=1.5)
+    # by hand: the skewed opening grown by cover, a = 1.5 / cos 30 + 0.1667
+    # = 1.8987, b = 1.6667; Ramanujan's second approximation,
+    # h = ((a - b) / (a + b))^2 = 0.0042360,
+    # P = pi (a + b) (1 + 3h / (10 + sqrt(4 - 3h))) = 11.2128, + 3.25 lap
     assert _by(_bars(opening=skew), "pipe_dist")[0].length == pytest.approx(
-        ellipse_perimeter(skew.a + C, 1.5 + C) + 3.25)
+        14.4628, abs=1e-4)
 
 
 def test_type_c_takes_two_verticals_beside_the_pipe():
