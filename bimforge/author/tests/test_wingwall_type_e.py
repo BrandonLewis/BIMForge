@@ -113,12 +113,29 @@ def test_outside_verticals_over_the_cutoff_steps():
     assert len(bars) == 2 * 3
     xs = sorted({round(b.pts[0][0], 4) for b in bars})
     assert xs == pytest.approx([7.9167, 8.9167, 9.9167])
-    # from the cutoff's bottom (-4 + 0.25 = -3.75) to the step top less c:
-    # x 7.9167 is in step 6 (top 3): 3 - 0.1667 + 3.75 = 6.5833
-    # x 9.9167 is in step 7 (top 2): 2 - 0.1667 + 3.75 = 5.5833
+    # a 1-in-6 crank in the apron (the user's ruling) takes the bar from
+    # the wall's line, c + #5 k/2 = 0.19271 in, to 3" clear in the cutoff,
+    # 0.25 + 0.5/24 = 0.27083 in: 0.078125 over a 6 x 0.078125 = 0.46875
+    # rise, done by the cutoff's top (-0.83333), so it starts at -0.36458
+    b = next(b for b in bars if abs(b.pts[0][0] - 7.91667) < 1e-4
+             and "left" in b.host)
+    assert [p[1] for p in b.pts] == pytest.approx(
+        [0.270833, 0.270833, 0.192708, 0.192708], abs=1e-6)
+    assert [p[2] for p in b.pts[:3]] == pytest.approx(
+        [-3.729167, -0.833333, -0.364583], abs=1e-6)
+    # 3" clear over the cutoff's bottom: -4 + 0.25 + 0.5/24 = -3.72917.
+    # x 7.9167 is in step 6 (top 3), so up to 3 - 0.16667 = 2.83333:
+    #   2.89583 (cutoff) + hypot(0.078125, 0.46875) = 0.47522 (crank)
+    #   + 2.83333 + 0.36458 = 3.19792 (wall) = 6.56897, less two bends of
+    #   atan(1/6) at r = 3.5 x 0.5/12: 2 r tan(t/2) - r t each
+    # x 9.9167 is in step 7 (top 2): 1 ft less
+    r, t = 3.5 * 0.5 / 12, math.atan(1 / 6)
+    bend = 2 * r * math.tan(t / 2) - r * t
     by_x = {round(b.pts[0][0], 4): b.length for b in bars}
-    assert by_x[7.9167] == pytest.approx(6.58333, abs=1e-4)
-    assert by_x[9.9167] == pytest.approx(5.58333, abs=1e-4)
+    assert by_x[7.9167] == pytest.approx(
+        2.895833 + math.hypot(0.078125, 0.46875) + 3.197917 - 2 * bend,
+        abs=1e-5)
+    assert by_x[9.9167] == pytest.approx(by_x[7.9167] - 1.0, abs=1e-9)
 
 
 def test_e_bars_box_spacing_in_the_first_two_steps():
@@ -127,11 +144,12 @@ def test_e_bars_box_spacing_in_the_first_two_steps():
     # then 3.0 .. 10.3333 @ 12: span 7.3333 -> 8 (off 0.1667, from 3.1667)
     assert len(bars) == 2 * (7 + 8)
     # the inside face is 0.8333 off the outside, past the 1'-0" return's
-    # 0.75 inside its cover: every e stops 3" over the apron bottom,
-    # -0.8333 + 0.25 = -0.5833. At x = 0 (top 8): 7.8333 + 0.5833 = 8.4167
+    # 0.75 inside its cover: every e stops 3" clear over the apron bottom,
+    # -0.8333 + 0.25 + 0.5/24 = -0.5625. At x = 0 (top 8):
+    # 7.8333 + 0.5625 = 8.3958
     at0 = [b for b in bars if abs(b.pts[0][0]) < 1e-9]
     assert len(at0) == 2
-    assert at0[0].length == pytest.approx(8.41667, abs=1e-4)
+    assert at0[0].length == pytest.approx(8.39583, abs=1e-4)
 
 
 def test_horizontals_lap_three_feet_into_the_box():
@@ -156,23 +174,50 @@ def test_L_bars_along_the_slope_into_the_d82_parapet():
     # the inner-corner line z = 8 - x/1.5; the first L sits c + db/2 =
     # 0.203125 under it, square: z = 8 - 0.203125 x sqrt(3.25)/1.5 - x/1.5
     z0 = 8 - (C + db / 2) * math.sqrt(3.25) / 1.5
-    # upper end: the D82 parapet's far face, 1'-0" into the box, less c
-    x_up = -1.0 + C + db / 2                            # -0.796875
+    # upper end: a standard 90 hook (12 db = 0.875), square to the slope
+    # and turned down, its tail reaching the D82 parapet's far face, 1'-0"
+    # into the box, less c: x_far = -1 + c + db/2 = -0.796875; the tail runs
+    # along (-1, -1.5)/sqrt(3.25), so the corner is 0.875/sqrt(3.25) =
+    # 0.485363 further out, at -0.311512
+    x_far = -1.0 + C + db / 2
+    x_up = x_far + 0.875 / math.sqrt(3.25)
     # low end: the wall's end less c
     x_lo = 10.5 - C - db / 2                            # 10.296875
+    assert b.pts[0][0] == pytest.approx(x_far)
     assert b.pts[1][0] == pytest.approx(x_up)
     assert b.pts[1][2] == pytest.approx(z0 - x_up / 1.5)
     assert b.pts[2][2] == pytest.approx(z0 - x_lo / 1.5)
-    # a 12 db hook (0.875) down at the top, the 1'-6" leg down at the end
-    slope = (x_lo - x_up) * math.sqrt(3.25) / 1.5       # 13.3330
+    # the hook turns 90 degrees: the tail is square to the slope
+    tail = (b.pts[0][0] - b.pts[1][0], b.pts[0][2] - b.pts[1][2])
+    down = (b.pts[2][0] - b.pts[1][0], b.pts[2][2] - b.pts[1][2])
+    assert tail[0] * down[0] + tail[1] * down[1] == pytest.approx(0, abs=1e-9)
+    assert math.hypot(*tail) == pytest.approx(0.875)
+    # the hook, the slope, then the 1'-6" leg down at the end
+    slope = (x_lo - x_up) * math.sqrt(3.25) / 1.5       # 12.7477
     r = 3.5 * db
-    t_top = math.pi - math.atan(1.5)          # up the hook, then down-slope
     t_low = math.atan(1.5)                    # down-slope, then straight down
-    cut = sum(2 * r * math.tan(t / 2) - r * t for t in (t_top, t_low))
+    cut = r * NINETY + 2 * r * math.tan(t_low / 2) - r * t_low
     assert b.length == pytest.approx(0.875 + slope + 1.5 - cut, abs=1e-6)
     # the next L is 6" further under the slope
     assert bars[1].pts[1][2] == pytest.approx(
         b.pts[1][2] - 0.5 * math.sqrt(3.25) / 1.5)
+
+
+def test_a_slope_bar_that_leaves_the_concrete_is_refused():
+    # T2 = 1'-6", L bars 12" apart: W = 11; the L line is y_in - e/2 -
+    # #4 - L/2 = (1.5 - 0.16667 - 0.02083) - 0.02083 - 0.04167 - 0.03646 =
+    # 1.21354 in, its face 1.25 > the return's 1.0 - 0.25: not over it, so
+    # the slope must keep 3" over the apron bottom until 3" (plus db/2)
+    # inside the end wall, x = 9.5 + 0.25 + 0.03646 = 9.78646. The third L
+    # sits 0.20313 + 2 x 1.0 = 2.20313 under the corner line:
+    # z0 = 8 - 2.20313 x sqrt(3.25)/1.5 = 5.35219; z(9.78646) - db/2 =
+    # 5.35219 - 6.52431 - 0.03646 = -1.20857, under -0.83333 + 0.25
+    hw = dict(HW, box=dict(HW["box"], wall_t_ft=1.5), L_spacing_in=12.0)
+    with pytest.raises(ValueError, match="slope bar 3 leaves the concrete"):
+        type_e(hw, ROW)
+    # the second, 1.20313 under: z0 = 6.55402; 6.55402 - 6.52431 - 0.03646
+    # = -0.00675, still over -0.58333; with two L the wall builds
+    type_e(hw, dict(ROW, L_each_wall=2))
 
 
 def test_two_number_five_along_the_top_outside():
@@ -204,6 +249,34 @@ def test_apron_n_and_invert_bars():
     # the bottom #4 sits on the k legs (the largest, the #6 b): -0.8333 +
     # 0.25 + 0.75/12 + 0.5/24 = -0.5
     assert bot[0].pts[0][2] == pytest.approx(-0.5, abs=1e-4)
+
+
+def test_apron_bottom_number_four_laps_the_k_legs():
+    bars = _build()[2]
+    f = _mark(bars, "apron bottom")
+    # #4 @ 12 over the k's run, 0 .. 7.5 (x_cut): 8 stations, off 0.25:
+    # 0.25, 1.25 .. 7.25. Each moves beside its nearest left-wall k, on the
+    # side away from the right-wall partner: the #6 b (k at 0.04167 +
+    # 5/12 i, i = 0..7) less (0.75 + 0.5)/24 = 0.05208; the #5 k (3.25 +
+    # 8/12 i, i = 0..6) less (0.625 + 0.5)/24 = 0.04688. The b at 0.04167
+    # would put the #4 out of the apron (-0.01042), so it is skipped.
+    #   0.25 -> 0.40625; 1.25 -> 1.23958; 2.25 -> 2.07292 (2.48958 is
+    #   further); 3.25 -> 3.20313; 4.25 -> 4.53646 (3.86979 is further);
+    #   5.25 -> 5.20313; 6.25 -> 6.53646; 7.25 -> 7.20313
+    assert [round(b.pts[0][0], 5) for b in f] == pytest.approx(
+        [0.40625, 1.23958, 2.07292, 3.20313, 4.53646, 5.20313, 6.53646,
+         7.20313], abs=1e-5)
+    # cover to cover across: 10 - 2 x 0.25 = 9.5, in the k layer, 3" clear:
+    # -0.83333 + 0.25 + 0.5/24 = -0.5625
+    assert all(b.size == 4 and b.length == pytest.approx(9.5) for b in f)
+    assert all(p[2] == pytest.approx(-0.5625) for b in f for p in b.pts)
+    # each touches its k: (k db + 0.5)/2 apart, and laps both walls' legs
+    k_left = [b for b in _mark(bars, "k") if "left" in b.host]
+    for b in f:
+        k = min(k_left, key=lambda k: abs(k.pts[0][0] - b.pts[0][0]))
+        assert k.pts[0][0] - b.pts[0][0] == pytest.approx(
+            (k.size / 8 + 0.5) / 24)
+        assert b.pts[0][1] < k.pts[2][1] and b.pts[1][1] > 10 - 5.75
 
 
 def test_cutoff_hoops_and_longitudinals():

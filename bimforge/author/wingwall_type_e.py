@@ -17,8 +17,13 @@ Every mark is its own placed bar, on a centreline that stays inside the
 concrete at cover. Each is taken as drawn on D85, with these exceptions:
 - the L bars' and the outside "#5 ALONG TOP OF WALL" bars' upper end runs
   through the D82 parapet (1'-0" wide at the box end, "h = s/a, 1'-0" Min")
-  to its far face less cover, then a standard 90 hook down (D85 Note 3: "For
-  parapet details not shown, see Standard Plan D82");
+  to its far face less cover, ending in a standard 90 hook square to the
+  slope and turned down, its tail at that face (D85 Note 3: "For parapet
+  details not shown, see Standard Plan D82");
+- the #4 outside verticals over the cutoff are cranked 1 in 6 in the
+  apron (the user's ruling, ACI 318-19 10.7.4.1's offset-bar slope), from
+  the wall's line out to 3" clear in the cutoff; they and the e bars stop
+  3" clear over the concrete under them;
 - the spacing between the L bars across the slope (`L_spacing_in`) and the
   cutoff's hairpin legs (`hairpin_leg_ft`) are spec inputs, as the sheet
   draws them without a dimension;
@@ -39,8 +44,13 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
   CONTINUED FROM BOX AT SAME SPACING"); from there to the cutoff, the D85
   table's k, 12" or closer on every row ("@ 12 Max"). As on D80 (the
   user's reading), the two walls' legs at B are the bottom mat, lapped in
-  contact where they pass (each right-wall bar one bar along): a single
-  box has no "f" bar (LONG and SHORT "f" bars are D81's, multiple box).
+  contact where they pass (each right-wall bar one bar along);
+- D85 draws a separate bottom bar across the apron (Half Section A-A past
+  the k leg's break; the multi-box END ELEVATION's "#4 @ 12" under the k
+  L's ends), lapping the two walls' k legs whatever "B" is. The user's
+  ruling: #4 @ 12 cover to cover, in the k layer, each in contact beside
+  its nearest left-wall k. D85 does not call it "f" (D80 has no "f" bar;
+  LONG and SHORT "f" bars are D81's, multiple box).
 Nothing is measured off the sheet at scale (D85 is marked NO SCALE).
 """
 from __future__ import annotations
@@ -218,6 +228,16 @@ class TypeE:
         """A left-wall offset, mirrored for the right wall."""
         return y if side == "left" else self.W - y
 
+    def _k_stations(self) -> list[tuple[float, str]]:
+        """The left wall's k stations, each tagged "b" (the box's b, first
+        two steps) or "k" (the D85 table's, on to the cutoff)."""
+        b_sp = parse_bar_spec(self.b_bar)[1]
+        k_sp = parse_bar_spec(self.k_bar)[1]
+        k1 = bar_stations(0.0, E_STEPS * self.run, b_sp * _IN)
+        k2 = [x for x in bar_stations(E_STEPS * self.run, self.x_cut,
+                                      k_sp * _IN) if x > k1[-1] + 1e-6]
+        return [(x, "b") for x in k1] + [(x, "k") for x in k2]
+
     def _wall_bars(self, side: str) -> list:
         n, c, ce, L = self.name, self.c, self.ce, self.L
         host = f"{n} wingwall {side} stem"
@@ -237,34 +257,40 @@ class TypeE:
         # the apron's bottom mat; the box's b in the first two steps, then
         # the table's k. The two walls' legs pass each other mid-apron, so
         # they lap: the right wall's bars sit one bar along from the left's
-        k1 = bar_stations(0.0, E_STEPS * self.run, b_sp * _IN)
-        k2 = [x for x in bar_stations(E_STEPS * self.run, self.x_cut,
-                                      k_sp * _IN) if x > k1[-1] + 1e-6]
-        for r, xs in ((rbk, k1), (rk, k2)):
+        for x, which in self._k_stations():
+            r = rbk if which == "b" else rk
             yo, zB = c + r.db / 2, -self.apron_t + ce + r.db / 2
-            lap = r.db if side == "right" else 0.0
-            for x in (x + lap for x in xs):
-                r.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
-                                  (x, Y(yo), zB), (x, Y(self.B), zB)], "L")
-        k_x = k1 + k2
+            x += r.db if side == "right" else 0.0
+            r.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
+                              (x, Y(yo), zB), (x, Y(self.B), zB)], "L")
+        k_x = [x for x, _ in self._k_stations()]
 
-        # #4 @ 12 +/- : outside face over the cutoff's two steps
-        bot_cut = -CUTOFF_D + ce
+        # #4 @ 12 +/- : outside face over the cutoff's two steps, cranked
+        # 1 in 6 in the apron (the user's ruling, ACI 318-19 10.7.4.1's
+        # offset-bar slope) from the wall's line out to 3" clear in the
+        # cutoff, the crank done by the cutoff's top
+        y_cut = ce + r4.db / 2
+        rise = 6.0 * (y_cut - y_out)
+        if rise >= self.apron_t - 1e-9:
+            raise ValueError(f"{n}: the outside verticals' 1:6 crank "
+                             f"({rise * 12:.3f}in) does not fit in the apron")
         for x in bar_stations(self.x_cut, L - c, MAX_SP_IN * _IN):
             if k_x and x <= k_x[-1] + 1e-6:
                 continue
             r4.bar("outside vertical", host,
-                   [(x, Y(y_out), bot_cut), (x, Y(y_out), self.top_at(x) - c)],
-                   "straight")
+                   [(x, Y(y_cut), -CUTOFF_D + ce + r4.db / 2),
+                    (x, Y(y_cut), -self.apron_t),
+                    (x, Y(y_out), -self.apron_t + rise),
+                    (x, Y(y_out), self.top_at(x) - c)], "cranked")
 
         # e: inside face, the box's spacing in the first two steps, then 12
         e1 = bar_stations(0.0, E_STEPS * self.run, e_sp * _IN)
         e2 = [x for x in bar_stations(E_STEPS * self.run, L - c,
                                       MAX_SP_IN * _IN) if x > e1[-1] + 1e-6]
         over_return = y_in + re_.db / 2 <= CUTOFF_T - ce + 1e-9
-        for x in e1 + e2:
-            zb_e = (bot_cut if x >= self.x_cut and over_return
-                    else -self.apron_t + ce)
+        for x in e1 + e2:                    # 3" clear under the bar's end
+            zb_e = (-CUTOFF_D if x >= self.x_cut and over_return
+                    else -self.apron_t) + ce + re_.db / 2
             re_.bar("e", host, [(x, Y(y_in), zb_e),
                                 (x, Y(y_in), self.top_at(x) - c)], "straight")
 
@@ -299,22 +325,35 @@ class TypeE:
 
     def _slope_bar(self, rb: RebarBuilder, j: int, y: float) -> list:
         """The j-th bar under the line through the steps' inner corners
-        (z = top_h - x / 1.5), square to it: a 1'-6" leg down at the end, a
-        90 hook down at the D82 parapet's far face."""
+        (z = top_h - x / 1.5), square to it: a 1'-6" leg down at the end,
+        and at the top a standard 90 hook, square to the slope and turned
+        down, its tail reaching the D82 parapet's far face less cover.
+        `y` is the bar's line across, in the wall's frame."""
+        n, ce, db = self.name, self.ce, rb.db
         r = math.hypot(SLOPE, 1.0)
-        off = self.c + rb.db / 2 + j * self.L_spacing_in * _IN
+        off = self.c + db / 2 + j * self.L_spacing_in * _IN
         # the offset line z = z0 - x / SLOPE, moved `off` square below
         z0 = self.top_h - off * r / SLOPE
         z = lambda x: z0 - x / SLOPE             # noqa: E731
-        x_up = -PARAPET_W + self.c + rb.db / 2
-        x_lo = self.L - self.c - rb.db / 2
-        if z(x_up) + rb.db / 2 > self.parapet_top - self.c + 1e-9:
-            raise ValueError(f"{self.name}: the slope bars rise above the D82 "
+        x_far = -PARAPET_W + self.c + db / 2
+        x_up = x_far + rb.hook / r               # the hook's corner
+        x_lo = self.L - self.c - db / 2
+        if z(x_up) + db / 2 > self.parapet_top - self.c + 1e-9:
+            raise ValueError(f"{n}: the slope bars rise above the D82 "
                              f"parapet's top")
-        if z(x_lo) - L_LEG < -CUTOFF_D + self.ce - 1e-9:
-            raise ValueError(f"{self.name}: the 1'-6\" leg runs out of the "
-                             f"cutoff")
-        return [(x_up, y, z(x_up) - rb.hook), (x_up, y, z(x_up)),
+        if z(x_lo) - L_LEG - db / 2 < -CUTOFF_D + ce - 1e-9:
+            raise ValueError(f"{n}: the 1'-6\" leg runs out of the cutoff")
+        # the slope falls as x grows, so its lowest point outside the
+        # cutoff is 3" (plus the bar's radius) inside the cutoff's inner
+        # face: the return's, x_cut, if the bar is over it, else the end
+        # wall's. There it must still be 3" clear over the apron's bottom
+        y_in_wall = min(y, self.W - y)
+        over_return = y_in_wall + db / 2 <= CUTOFF_T - ce + 1e-9
+        x_edge = (self.x_cut if over_return else self.L - CUTOFF_T) + ce + db / 2
+        if x_edge < x_lo and z(x_edge) - db / 2 < -self.apron_t + ce - 1e-9:
+            raise ValueError(f"{n}: slope bar {j + 1} leaves the concrete "
+                             f"under the apron before the cutoff")
+        return [(x_far, y, z(x_up) - SLOPE * rb.hook / r), (x_up, y, z(x_up)),
                 (x_lo, y, z(x_lo)), (x_lo, y, z(x_lo) - L_LEG)]
 
     def _apron_bars(self) -> list:
@@ -343,7 +382,26 @@ class TypeE:
                    "straight")
             r4.bar("invert bottom", host,
                    [(-LAP_INTO_BOX, y, z_bot), (L - ce, y, z_bot)], "straight")
-        return rn.bars + r4.bars
+
+        # D85's apron bottom bar, drawn on both Type E views (A-A past the
+        # k leg's break; the multi-box END ELEVATION's "#4 @ 12" under the
+        # k L's ends), lapping the two walls' k legs whatever "B" is. The
+        # user's ruling: #4 @ 12 across the apron cover to cover, in the k
+        # layer (3" clear), each moved into contact beside its nearest
+        # left-wall k on the side away from that k's right-wall partner
+        rf = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
+        k_db = {w: RebarBuilder(size=parse_bar_spec(m)[0], cover_in=WALL_CLR_IN,
+                                spacing_in=12.0).db
+                for w, m in (("b", self.b_bar), ("k", self.k_bar))}
+        beside = [(x - (k_db[w] + rf.db) / 2) for x, w in self._k_stations()]
+        beside = [x for x in beside if x >= rf.db / 2 - 1e-9]  # in the apron
+        z_f = -self.apron_t + ce + rf.db / 2
+        for x in sorted({min(beside, key=lambda b: abs(b - s))
+                         for s in bar_stations(0.0, self.x_cut,
+                                               MAX_SP_IN * _IN)}):
+            rf.bar("apron bottom", host, [(x, ce, z_f), (x, W - ce, z_f)],
+                   "straight")
+        return rn.bars + r4.bars + rf.bars
 
     def _cutoff_bars(self) -> list:
         """#4 hoops @ 12 Max round the cutoff's section, along the end wall

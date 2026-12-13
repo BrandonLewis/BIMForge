@@ -31,8 +31,9 @@
 # spacing, half it for spans 10' and over; it replaces the a with 90 legs
 # for the a's 180 hooks, down inside each wall's k), and the cutoff's
 # hoops, 2-#4 hairpins and #4 @ 12 Max. As on D80, the two walls' k legs
-# at B are the apron's bottom mat; a single box has no "f" bar (D81's LONG
-# and SHORT "f" bars are multiple box).
+# at B lap in contact, and D85's apron bottom bar (A-A, and the multi-box
+# end elevation's "#4 @ 12") laps them: #4 @ 12 cover to cover in the k
+# layer, beside a k (the user's ruling; D85 does not call it "f").
 # Nothing on D85 is measured at scale (the sheet is NO SCALE). What D85
 # does not dimension is a spec input with no default (the L bars' spacing
 # across the slope, the k legs' D80/D81 "B",
@@ -41,8 +42,9 @@
 # concrete cover are typical except as shown" (D85 says S, T2 and T3 are
 # the box's); the L bars' upper end runs through 2025 Standard Plans D82's
 # parapet (1'-0" wide, h = s/a, 1'-0" Min), which D85 Note 3 names, to its
-# far face less cover, then a standard 90 hook down. The apron's bottom and
-# the cutoff take D85's 3" Clr.
+# far face less cover, ending in a standard 90 hook square to the slope.
+# The apron's bottom and the cutoff take D85's 3" Clr; the outside #4 over
+# the cutoff crank 1 in 6 in the apron to reach it (the user's ruling).
 steel:
   type_e:
     '10':

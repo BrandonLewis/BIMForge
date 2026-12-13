@@ -16,11 +16,14 @@ mat: it is the box's outside-face "b" continued with its roof bend cut
 off, at the box's b size and spacing in the first two steps ("b" BARS ...
 CONTINUED FROM BOX AT SAME SPACING) and the D85 table's k from there. The
 two walls' legs lap in contact where they pass mid-apron; with the bottom
-#4 on them they are the bottom mat (a single box has no "f" bar). n
+#4 on them they are the bottom mat, with D85's apron bottom #4 @ 12
+across them cover to cover. n
 replaces the box's a in the apron, its size and spacing, with 90 legs
 down inside each wall's k for the a's 180 hooks. Also placed: #4 @ 12 +/-
-over the cutoff, e, L and the #5 along the top (along the slope, the
-1'-6" leg, the upper end through the D82 parapet), the horizontals and
+over the cutoff (cranked 1 in 6 in the apron to 3" clear in the
+cutoff), e, L and the #5 along the top (along the slope, the 1'-6" leg,
+the upper end through the D82 parapet to a 90 hook square to the
+slope), the horizontals and
 invert bars (3'-0" into the box where drawn), and the cutoff's hoops,
 hairpins and longitudinals. The spec takes `box` (S, H, T1, T2, T3, a, b,
 B and e, as the box's D80 row reads), `top_h_ft`, `rise_ft`, `n_steps`,
