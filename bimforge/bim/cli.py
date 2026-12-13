@@ -50,6 +50,8 @@ import math
 import os
 import sys
 
+from bimforge.bim.ifczip import write_ifc
+
 EXAMPLES = ("layer_map.example.yaml", "takeoff_map.example.yaml")
 
 
@@ -311,7 +313,7 @@ def _run_check(args) -> int:
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    model.write(args.out)
+    write_ifc(model, args.out)
     print(f"{rec['identifier']}: {rec['status']} — sheet "
           f"{rec['sheet_value']:.6g}, model {rec['model_value']:.6g} "
           f"({rec['value_source']}), in project units"
@@ -551,7 +553,7 @@ def _run_schedule(args) -> int:
         return 1
 
     out = args.out or str(Path(args.ifc).with_suffix(".4d.ifc"))
-    model.write(out)
+    write_ifc(model, out)
     if carried is not None:
         _report_carry(carried, out, args.carry_report)
     print(f"Embedded schedule '{report.schedule_name}': {report.tasks} tasks "
@@ -685,7 +687,7 @@ def _run_cost5d(args) -> int:
         return 1
 
     out = args.out or str(Path(args.ifc).with_suffix(".5d.ifc"))
-    model.write(out)
+    write_ifc(model, out)
     print(f"Embedded 5D '{report.schedule_name}': {report.cost_items} cost "
           f"items (${report.total_cost:,.0f}), {report.resources} labor "
           f"resources ({report.total_labor_hours:,.0f} hr).")
@@ -724,7 +726,7 @@ def _run_estimate5d(args) -> int:
         return 1
 
     out = args.out or str(Path(args.ifc).with_suffix(".est.ifc"))
-    model.write(out)
+    write_ifc(model, out)
     print(f"Embedded {report.schedule_type} '{report.schedule_name}': "
           f"{report.parents} pay item(s), {report.children} element "
           f"child(ren), extended ${report.extended_total:,.2f}.")
@@ -3298,6 +3300,9 @@ def main(argv=None) -> int:
                                 "outputs/project)")
     b.add_argument("--check-only", action="store_true", dest="check_only",
                    help="run the pre-emit validation gate and exit; write nothing")
+    b.add_argument("--ifczip", action="store_true",
+                   help="write the spec's IFC as an .ifczip (one deflated "
+                        "<stem>.ifc); an output named .ifczip is one anyway")
     b.add_argument("--family-path", action="append", default=[], dest="family_paths",
                    metavar="DIR", help="also resolve the spec's family from the modules "
                    "in DIR that export FAMILIES = {name: build}; repeatable")
@@ -3450,7 +3455,8 @@ def main(argv=None) -> int:
             try:
                 return build_from_spec(args.spec, check_only=args.check_only,
                                        family_paths=args.family_paths,
-                                       style_pack=args.style_pack)
+                                       style_pack=args.style_pack,
+                                       ifczip=args.ifczip)
             except (OSError, ValueError, KeyError) as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 return 1
@@ -3573,7 +3579,7 @@ def _run_stations(args) -> int:
         print("error: no IFC4X3 IfcAlignment to station along (or no element "
               "with a body)", file=sys.stderr)
         return 2
-    f.write(args.out or args.ifc)
+    write_ifc(f, args.out or args.ifc)
     print(f"stationed {rep['elements']} elements: "
           + ", ".join(f"{k} ({v})" for k, v in rep["alignments"].items())
           + f" -> {args.out or args.ifc}", file=sys.stderr)
@@ -3612,7 +3618,7 @@ def _run_add_alignments(args) -> int:
         print(f"GATE FAILED - nothing written: {e}", file=sys.stderr)
         return 1
     out = args.out or args.ifc
-    f.write(out)
+    write_ifc(f, out)
     print(f"wrote {out} ({len(reps)} IfcAlignment)", file=sys.stderr)
     return 0
 

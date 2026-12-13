@@ -618,7 +618,8 @@ def embed_estimate_model(ifc, model_json: dict, out_path: str | None = None, *,
 
     stable_ids.key_relationships(model)
     if out_path:
-        model.write(out_path)
+        from bimforge.bim.ifczip import write_ifc
+        write_ifc(model, out_path)
     return {
         "schedule_name": name,
         "tasks": s_report.tasks,

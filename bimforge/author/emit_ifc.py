@@ -509,6 +509,32 @@ def _face_set(f, triangles, closed: bool = False):
         CoordIndex=[tuple(index[p] for p in t) for t in triangles])
 
 
+def _surface_face_set(f, triangles):
+    """A ground surface's face set, lossless (G.10j): its coplanar triangles
+    joined edge to edge as an IfcPolygonalFaceSet (an IfcIndexedPolygonalFace
+    each, with its holes an IfcIndexedPolygonalFaceWithVoids), every point
+    one of the triangles' own; the IfcTriangulatedFaceSet when nothing
+    merges (`bimforge.author.facets.merge_surface_faces`)."""
+    from bimforge.author.facets import merge_surface_faces
+    faces = merge_surface_faces(triangles)
+    if all(len(outer) == 3 and not holes for outer, holes in faces):
+        return _face_set(f, triangles)
+    index: dict = {}
+
+    def ix(ring):
+        return [index.setdefault(p, len(index) + 1) for p in ring]
+
+    rings = [(ix(outer), [ix(h) for h in holes]) for outer, holes in faces]
+    plist = f.create_entity("IfcCartesianPointList3D", CoordList=list(index))
+    return f.create_entity(
+        "IfcPolygonalFaceSet", Coordinates=plist, Closed=False,
+        Faces=[f.create_entity("IfcIndexedPolygonalFaceWithVoids",
+                               CoordIndex=outer, InnerCoordIndices=holes)
+               if holes else
+               f.create_entity("IfcIndexedPolygonalFace", CoordIndex=outer)
+               for outer, holes in rings])
+
+
 def _faceted_brep(f, triangles, merge: bool = True):
     """An IfcFacetedBrep from explicit triangular facets (metres): the
     per-vertex-top Prism taper has no uniform sweep depth, so it cannot be
@@ -878,6 +904,10 @@ def solids_for(f, el, ft_to_m: float, curves=None):
                     closed = _is_closed(tris)
                     if d.get("tessellated"):
                         out.append(_face_set(f, tris, closed=closed))
+                    elif not closed and el.ifc_class == "IfcGeographicElement":
+                        # a ground surface (the TERRAIN, a design grade):
+                        # its flat parts as polygons, losslessly (G.10j)
+                        out.append(_surface_face_set(f, tris))
                     else:
                         out.append(_faceted_brep(f, tris) if closed
                                    else _face_set(f, tris))
@@ -2414,12 +2444,12 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                                     None if direct else m_curves)
                          if el.geometry is not None else [])
             if items:
-                # an open surface (a ribbon or an open mesh ->
-                # IfcTriangulatedFaceSet) cannot share ONE Body representation
+                # an open surface (a ribbon or an open mesh -> a face
+                # set) cannot share ONE Body representation
                 # with solids — the RepresentationType can only name one, and
                 # a mixed list is invalid IFC. Author a surface as its own
                 # element rather than beside solid geometry.
-                face_sets = [i for i in items if i.is_a("IfcTriangulatedFaceSet")]
+                face_sets = [i for i in items if i.is_a("IfcTessellatedFaceSet")]
                 if face_sets and len(face_sets) != len(items):
                     raise ValueError(
                         f"{el.name}: an open surface (a ribbon, or a mesh "
@@ -2701,6 +2731,7 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
         f.header.file_name.originating_system = "bimforge.author.emit_ifc"
     except (AttributeError, TypeError):
         pass
-    f.write(path)
+    from bimforge.bim.ifczip import write_ifc
+    write_ifc(f, path)                     # .ifc, or by its name .ifczip
     total = sum(len(m.elements) for m in models)
     return f"{total} elements written to {path}"

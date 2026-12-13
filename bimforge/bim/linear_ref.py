@@ -336,7 +336,8 @@ def annotate(path_or_file, out: str | None = None, *, anchors: dict | None = Non
                         OwnerHistory=owner, Name=REL_NAME,
                         RelatingPositioningElement=al, RelatedProducts=els)
     if f is not path_or_file:
-        f.write(str(out or path_or_file))
+        from bimforge.bim.ifczip import write_ifc
+        write_ifc(f, out or path_or_file)
     return rep
 
 

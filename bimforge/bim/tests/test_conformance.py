@@ -629,7 +629,10 @@ def test_a_finished_grade_beside_the_ground_is_conformant(built, tmp_path,
                if r.RepresentationIdentifier == "Body"]
     assert body.RepresentationType == "Tessellation"
     (mesh,) = body.Items
-    assert mesh.is_a("IfcTriangulatedFaceSet") and mesh.Closed is False
+    # the offline ground is flat, so each surface's triangles join into one
+    # polygon (G.10j), its rim the grid's edge points
+    assert mesh.is_a("IfcPolygonalFaceSet") and mesh.Closed is False
+    assert len(mesh.Faces) == 1
     # the ground's own points, each 1 ft higher: the project's CRS (EPSG
     # 2226) is in US survey feet, so 1 ft is 1200 / 3937 = 0.3048006 m
     (ground,) = [r for r in eg.Representation.Representations

@@ -304,3 +304,94 @@ def _part_vertices(parts, polys) -> list:
 def merged_face_count(triangles) -> int:
     """How many faces `merge_coplanar_facets` makes of these triangles."""
     return len(merge_coplanar_facets(triangles))
+
+
+def merge_surface_faces(triangles, tol: float = PLANE_TOL) -> list:
+    """[(outer, holes), ...]: an open surface's triangles merged, losslessly,
+    into planar faces (G.10j), for an IfcPolygonalFaceSet.
+
+    Unlike `merge_coplanar_facets` this works on the mesh's own edges, with
+    no polygon union: a face is a region of triangles joined edge to edge
+    whose every corner lies within `tol` of the plane of the region's first
+    triangle (in its order), wound the same way, and its rings are the
+    region's boundary edges walked in their winding. So every point of a
+    face is one of the triangles' own, unmoved (a corner inside a region is
+    no longer referenced), every boundary corner is kept, collinear ones
+    too, so a neighbouring face still meets it, and a face covers exactly
+    its triangles: the surface's area and plan footprint are the mesh's.
+    The outer ring runs counter-clockwise about the triangles' normal and
+    a hole clockwise. An edge on three or more triangles is not crossed. A
+    region whose boundary touches itself at a corner (a hole meeting the
+    rim) is written as its triangles, as is a triangle that merges with
+    nothing. Faces come in first-triangle order.
+    """
+    tris = [tuple(tuple(float(c) for c in p) for p in t) for t in triangles]
+    planes = [facet_plane(t) for t in tris]
+    on_edge: dict = {}
+    for i, t in enumerate(tris):
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            on_edge.setdefault(frozenset((a, b)), []).append(i)
+
+    done = [False] * len(tris)
+    faces = []
+    for seed in range(len(tris)):
+        if done[seed]:
+            continue
+        done[seed] = True
+        region = [seed]
+        if planes[seed] is not None:
+            n, d = planes[seed]
+            k = 0
+            while k < len(region):
+                t = tris[region[k]]
+                k += 1
+                for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+                    users = on_edge[frozenset((a, b))]
+                    if len(users) != 2:
+                        continue
+                    j = users[0] if users[1] == region[k - 1] else users[1]
+                    if done[j] or planes[j] is None:
+                        continue
+                    if _dot(planes[j][0], n) <= 0 or any(
+                            abs(_dot(n, p) - d) > tol for p in tris[j]):
+                        continue
+                    done[j] = True
+                    region.append(j)
+        faces.extend(_region_faces([tris[i] for i in sorted(region)],
+                                   planes[seed]))
+    return faces
+
+
+def _region_faces(tris, plane) -> list:
+    """One region's face, (outer, holes), or its triangles when its
+    boundary cannot be walked as simple rings."""
+    as_tris = [(list(t), []) for t in tris]
+    if len(tris) == 1:
+        return as_tris
+    edges = [(t[i], t[(i + 1) % 3]) for t in tris for i in range(3)]
+    have = set(edges)
+    if len(have) != len(edges):
+        return as_tris                         # an edge twice the same way
+    nxt: dict = {}
+    for a, b in edges:
+        if (b, a) not in have:
+            if a in nxt:
+                return as_tris                 # the boundary touches itself
+            nxt[a] = b
+    n = plane[0]
+    rings, outer = [], []
+    for start in [a for a, b in edges if a in nxt]:
+        if start not in nxt:
+            continue                           # walked already
+        ring, p = [], start
+        while p in nxt:
+            ring.append(p)
+            p = nxt.pop(p)
+        if p != start:
+            return as_tris
+        twice = sum(_dot(n, _cross(q, r))
+                    for q, r in zip(ring, ring[1:] + ring[:1]))
+        (outer if twice > 0 else rings).append(ring)
+    if len(outer) != 1:
+        return as_tris
+    return [(outer[0], rings)]
