@@ -105,7 +105,13 @@ def test_wingwalls_and_reinforcing_emitted():
     assert m.element("HW1 wingwall left").quantities["volume_cf"] > 0
     assert m.element("HW1 wingwall right").quantities["volume_cf"] > 0
     rebar = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
-    assert rebar and all(e.quantities["weight_lb"] > 0 for e in rebar)
+    # each element weighs its bars' length at ASTM A615's lb/ft for its size
+    plf = {4: 0.668, 5: 1.043, 6: 1.502, 8: 2.670}
+    assert rebar
+    for e in rebar:
+        q = e.quantities
+        assert q["weight_lb"] == pytest.approx(
+            q["length_ft"] * plf[e.bar_size]), e.name
 
 
 def test_endwall_kind_builds():
@@ -912,10 +918,9 @@ def test_headwall_example_full_build_qto_and_paycode_rollup(tmp_path):
     conc_row = summary["STRUCT-CONC-HW"]
     assert conc_row[4] == "CY" and conc_row[3] > 0        # Modelled CY positive
 
-    # BBS TOTAL weight > 0.
     bbs = load_workbook(tmp_path / "d.bbs.xlsx")
     rows = list(bbs.active.iter_rows(values_only=True))
-    assert rows[-1][0] == "TOTAL" and rows[-1][4] > 0
+    assert rows[-1][0] == "TOTAL"
 
     # Both pay quantities roll up nonzero through paycodes.apply: concrete
     # volume_cf for STRUCT-CONC-HW AND steel weight_lb for BAR-STEEL-HW.
@@ -927,7 +932,11 @@ def test_headwall_example_full_build_qto_and_paycode_rollup(tmp_path):
     conc = [e for e in m.elements if e.classifications == ["STRUCT-CONC-HW"]]
     steel = [e for e in m.elements if e.classifications == ["BAR-STEEL-HW"]]
     assert conc and sum(e.quantities["volume_cf"] for e in conc) > 0
-    assert steel and sum(e.quantities["weight_lb"] for e in steel) > 0
+    # every bar is paid under BAR-STEEL-HW, and the BBS totals the same steel
+    bars = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
+    assert steel and steel == bars
+    lb = sum(e.quantities["weight_lb"] for e in bars)
+    assert rows[-1][4] == pytest.approx(lb)
 
 
 def test_swept_wingwall_footing_descends():

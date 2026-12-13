@@ -288,7 +288,7 @@ def apply_placement(model, block: dict, alignments: dict | None) -> list[str]:
         return []
     where = "placement"
     default_al = block.get("alignment")
-    report, placed = [], set()
+    report, placed, swept = [], set(), None
     for i, it in enumerate(block.get("items") or [], 1):
         w = f"{where}.items[{i}]"
         name = it.get("alignment", default_al)
@@ -340,7 +340,13 @@ def apply_placement(model, block: dict, alignments: dict | None) -> list[str]:
                             # placement), for the post-emit check
                             "anchor": _unplace(el, ex, ey, ez, eb, (ax_, ay_, az_))}
             placed.add(el.name)
-        _declare(model, sa)
+        if swept is None:
+            # what the family swept along in the model's frame, once:
+            # placing moves elements, it does not change the line under them
+            from bimforge.author.emit_alignment import model_alignments
+            swept = {id(a) for a, _p, o in model_alignments([model])
+                     if o is model.ctx}
+        _declare(model, sa, swept)
         report.append(f"{it['match']}: {len(els)} elements on {sa.name} at "
                       f"{sta:.2f} {abs(off):.2f} {side if off >= 0 else _flip(side)}, "
                       f"El {elev:.2f}")
@@ -447,9 +453,14 @@ def ifc_alignment_problems(model, ifc_path, *, plan_tol_ft: float = 0.005,
     return out
 
 
-def _declare(model, sa: SharedAlignment) -> None:
+def _declare(model, sa: SharedAlignment, swept=frozenset()) -> None:
+    """Declare the shared line an item was placed on, unless the model
+    already has it: declared, or swept along in the model's frame
+    (`swept`, ids) with whatever profile the family gave it. A second
+    (alignment, profile) pair for the same line would be a second
+    IfcAlignment (`NAME (2)`); a sweep in another frame is another line."""
     als = getattr(model, "alignments", None)
-    if als is None:
+    if als is None or id(sa.alignment) in swept:
         return
     if not any(a is sa.alignment for a, _p in als):
         als.append(sa.pair())
