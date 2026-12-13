@@ -683,9 +683,12 @@ def test_emit_ifc_mesh_kind_terrain_reference_element(tmp_path):
     IfcElementQuantity and no classification association, and the
     provenance dict on the mesh rides as BIMForge_Terrain.
 
-    The fixture is an open surface, so it is an IfcTriangulatedFaceSet with
-    Closed=False, not a brep: a closed shell's every edge is used by two
-    faces (bSI's GEM001), and a surface's rim edges are used by one."""
+    The fixture is an open surface, so it is a face set with Closed=False,
+    not a brep: a closed shell's every edge is used by two faces (bSI's
+    GEM001), and a surface's rim edges are used by one. Its two triangles
+    lie in one plane, z = 100 + 0.1 x + 0.2 y ((10, 10): 100 + 1 + 2 =
+    103), so a ground surface writes them as one four-point polygon, an
+    IfcPolygonalFaceSet (G.10j)."""
     import ifcopenshell
     import ifcopenshell.util.element
     m = _terrain_model()
@@ -698,9 +701,10 @@ def test_emit_ifc_mesh_kind_terrain_reference_element(tmp_path):
     (rep,) = geo[0].Representation.Representations
     assert rep.RepresentationType == "Tessellation"
     (face_set,) = rep.Items
-    assert face_set.is_a("IfcTriangulatedFaceSet")
+    assert face_set.is_a("IfcPolygonalFaceSet")
     assert face_set.Closed is False
-    assert len(face_set.CoordIndex) == 2
+    (face,) = face_set.Faces
+    assert len(face.CoordIndex) == 4
     coords = {tuple(c) for c in face_set.Coordinates.CoordList}
     assert len(coords) == 4
     k = m.ctx.ft_to_m

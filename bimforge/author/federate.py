@@ -944,7 +944,8 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
     result.storeys = len(f.by_type("IfcBuildingStorey"))
     from bimforge.bim import model_identity
     model_identity.write(f, identity, " + ".join(p.name for p, _n, _s in opened))
-    f.write(str(out_path))
+    from bimforge.bim.ifczip import write_ifc
+    write_ifc(f, out_path)
     return result
 
 

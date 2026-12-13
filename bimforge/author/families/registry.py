@@ -517,10 +517,13 @@ def spec_stylepack(spec: dict, style_pack: str | None = None):
 
 def build_from_spec(spec_path: Path | str, check_only: bool = False,
                     family_paths=(), unread_params: str = "off",
-                    style_pack: str | None = None) -> int:
+                    style_pack: str | None = None,
+                    ifczip: bool = False) -> int:
     """The est-bim build pipeline. Returns a process exit code.
 
     `style_pack`: the palette to style the IFC with, over the spec's own.
+    `ifczip`: write the spec's IFC output as an .ifczip of that name (G.10j);
+    an output already named .ifczip is one without it.
 
     `family_paths`: directories of extra family modules (`load_family_dirs`).
     `unread_params`: the default for the spec's `gate.unread_params`.
@@ -674,6 +677,9 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         return 0
 
     outs = spec["outputs"]
+    if ifczip and outs.get("ifc"):
+        from bimforge.bim.ifczip import ifczip_name
+        outs = dict(outs, ifc=ifczip_name(outs["ifc"]))
     written = {}
     try:
         if outs.get("dxf"):

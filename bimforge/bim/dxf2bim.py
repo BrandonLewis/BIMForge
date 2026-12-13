@@ -448,5 +448,6 @@ def build_ifc(features: list[Feature], config: dict, out_path: str,
     except (AttributeError, TypeError):
         pass
 
-    model.write(out_path)
+    from bimforge.bim.ifczip import write_ifc
+    write_ifc(model, out_path)
     return f"{made} elements written to {out_path}"
