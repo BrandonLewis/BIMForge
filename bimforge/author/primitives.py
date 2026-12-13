@@ -1724,9 +1724,12 @@ def fillet_polyline(pts: list[tuple[float, float, float]], r: float):
         M = _v_add(C, _v_mul(_v_unit(_v_add(_v_sub(T1, C), _v_sub(T2, C))), r))
 
         i0 = len(verts) - 1                  # the straight that arrives at T1
-        verts.append(T1)
-        segs.append(("line", i0, len(verts) - 1))
-        length += _v_len(_v_sub(T1, verts[i0]))
+        if _v_len(_v_sub(T1, verts[i0])) > 1e-9:
+            verts.append(T1)
+            segs.append(("line", i0, len(verts) - 1))
+            length += _v_len(_v_sub(T1, verts[i0]))
+        # else the last fillet ended at T1 (a leg exactly two setbacks long):
+        # no zero-length straight, which IFC's GEM112 rejects
         verts.append(M)
         verts.append(T2)
         segs.append(("arc", len(verts) - 3, len(verts) - 2, len(verts) - 1))

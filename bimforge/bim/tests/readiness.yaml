@@ -180,7 +180,7 @@ specs:
         only) M.17 does not write'
   caltrans-culvert-wingwall:
     grid: Culvert wingwall (D84)
-    elements: 10
+    elements: 22
     typed: none
     class: none
     dimensions: none
@@ -188,7 +188,8 @@ specs:
     route: none
     standard_qto: all
     why:
-      typed: 'X.6: the stems, footings and stiffening beam have no type;
+      typed: 'X.6: the stems, footings, Type E apron and cutoff and the
+        stiffening beam have no type;
         the bars, not counted here, do (all but WW1''s)'
       class: 'M.1: the class reference rides on X.6''s types'
       dimensions: 'M.2: as the family is typed'

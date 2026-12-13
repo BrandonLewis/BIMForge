@@ -338,14 +338,14 @@ def test_a_wingwall_name_may_have_spaces():
 def test_each_wingwall_gets_its_own_default_part():
     parts = _parts_of("culvert-wingwall", _named(
         "WW1 wingwall stem", "WW1 wingwall footing",
-        "WWE wingwall footing", "WWE wingwall reinforcing L 12",
+        "WWE wingwall apron", "WWE wingwall reinforcing L #7 3",
         "WWW wingwall footing", "WWW wingwall toe cutoff"))
     assert {n: p.name for n, p in parts.items()} == {
         "WW1 wingwall stem": "Wingwall WW1",
         "WW1 wingwall footing": "Wingwall WW1",
         "WWW wingwall footing": "Wingwall WWW",
-        "WWE wingwall footing": "Wingwall WWE",
-        "WWE wingwall reinforcing L 12": "Wingwall WWE",
+        "WWE wingwall apron": "Wingwall WWE",
+        "WWE wingwall reinforcing L #7 3": "Wingwall WWE",
         "WWW wingwall toe cutoff": "Wingwall WWW"}
     assert {p.predefined_type for p in parts.values()} == {"ABUTMENT"}
 

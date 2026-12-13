@@ -13,16 +13,24 @@ params:
       heel_ft: 4.0
       foot_t_ft: 1.0
       reinf_lb: 640                    # straight steel is by-reference to the adjoining box
-    - name: WWE                        # D85 Type E stepped
+    - name: WWE                        # D85 Type E stepped, on the apron
       kind: stepped
-      stem_t_ft: 0.8333
-      toe_ft: 1.0
-      heel_ft: 4.0
-      foot_t_ft: 1.0
-      steps:                           # max step height 8.5 -> type_e "10"
-        - {length_ft: 6.0, h_ft: 8.5}
-        - {length_ft: 6.0, h_ft: 5.0}
-        - {length_ft: 6.0, h_ft: 2.0}
+      box:                             # the D80 single box row 8x8, 10' cover
+        span_ft: 8.0
+        height_ft: 8.0                 # H 8 -> type_e "8"
+        roof_t_ft: 0.75                # T1 9"
+        wall_t_ft: 0.9167              # T2 11"
+        invert_t_ft: 0.7083            # T3 8 1/2"
+        a_bar: "#5@4.5"
+        b_bar: "#9@4.5"
+        B_ft: 5.75                     # DIMENSION "B" 5-9
+        e_bar: "#4@5"
+      top_h_ft: 8.0                    # first step, under the roof's top (8.75)
+      rise_ft: 1.0                     # D85: 1'-0" to 1'-6", run 1.5 x
+      n_steps: 7                       # 10.5 ft; the cutoff back the last 2
+      # D85 does not dimension these; this example's inputs, not the sheet's
+      L_spacing_in: 6.0
+      hairpin_leg_ft: 2.0
     - name: WWW                        # D86 warped
       kind: warped
       wall_h_ft: 8.0
