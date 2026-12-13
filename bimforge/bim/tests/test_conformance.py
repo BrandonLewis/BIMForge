@@ -563,6 +563,94 @@ def test_federating_two_examples_is_conformant(built, tmp_path, schema):
             if fingerprint.changes(e) != []} == {}
 
 
+def _quantities(f) -> dict:
+    """Each element's quantity sets but the ground's, by name, without the
+    file's own entity ids."""
+    import ifcopenshell.util.element as E
+
+    def strip(d):
+        return {k: strip(v) if isinstance(v, dict) else v
+                for k, v in d.items() if k != "id"}
+    return {e.Name: strip(E.get_psets(e, qtos_only=True))
+            for e in f.by_type("IfcElement")
+            if not e.is_a("IfcGeographicElement")}
+
+
+@pytest.mark.parametrize("schema", SCHEMAS)
+def test_a_finished_grade_beside_the_ground_is_conformant(built, tmp_path,
+                                                          monkeypatch, schema):
+    """G.10a: the B3 terrain variant built as a user builds it, with a
+    finished grade 1 ft over its ground. The finished grade is an
+    IfcGeographicElement USERDEFINED, ObjectType FINISHEDGRADE, an open
+    Body Tessellation face set in the IfcSite beside the TERRAIN, with no
+    pay code and no void. The file is clean, and it is written for the
+    normative rules. Nothing else reads it: the takeoff, the readiness row
+    and every other element's quantities (the backfill's among them) are
+    the variant's own."""
+    import ifcopenshell.util.element as E
+    import ifcopenshell.util.unit
+
+    from bimforge.author.families.registry import build_from_spec
+    from bimforge.bim.readiness import measure
+    from bimforge.terrain import spec as terrain_spec
+    from bimforge.terrain.attach import add_surface
+    from bimforge.terrain.testing import offline
+    base = _built_or_skip(built, "b3-terrain", schema)
+    for entry in CONFORMANCE_SPECS.iterdir():
+        if entry.is_file():
+            (tmp_path / entry.name).write_bytes(entry.read_bytes())
+    spec = tmp_path / "b3-terrain.spec.yaml"
+    doc = yaml.safe_load(spec.read_text("utf-8"))
+    if schema != X3:
+        doc.setdefault("project", {})["schema"] = schema
+        spec.write_text(yaml.safe_dump(doc, sort_keys=False), "utf-8")
+    add_ground = terrain_spec.add_spec_terrain
+
+    def with_finished_grade(model, ctx, ts, *, log=print):
+        ground = add_ground(model, ctx, ts, log=log)
+        g = ground.geometry
+        add_surface(model, "Finished grade", "finished",
+                    [(x, y, z + 1.0) for x, y, z in g["verts"]], g["tris"],
+                    {"Source": "conformance fixture"})
+        return ground
+    monkeypatch.setattr(terrain_spec, "add_spec_terrain", with_finished_grade)
+    offline(monkeypatch)
+    assert build_from_spec(str(spec)) == 0
+    f = ifcopenshell.open(str(tmp_path / doc["outputs"]["ifc"]))
+    _clean(f, _label("b3-finished-grade", schema))
+
+    (eg,) = [g for g in f.by_type("IfcGeographicElement")
+             if g.PredefinedType == "TERRAIN"]
+    (fg,) = [g for g in f.by_type("IfcGeographicElement")
+             if g.ObjectType == "FINISHEDGRADE"]
+    assert fg.PredefinedType == "USERDEFINED" and fg.Name == "Finished grade"
+    assert E.get_container(fg) == E.get_container(eg)         == f.by_type("IfcSite")[0]
+    (body,) = [r for r in fg.Representation.Representations
+               if r.RepresentationIdentifier == "Body"]
+    assert body.RepresentationType == "Tessellation"
+    (mesh,) = body.Items
+    assert mesh.is_a("IfcTriangulatedFaceSet") and mesh.Closed is False
+    # the ground's own points, each 1 ft higher: the project's CRS (EPSG
+    # 2226) is in US survey feet, so 1 ft is 1200 / 3937 = 0.3048006 m
+    (ground,) = [r for r in eg.Representation.Representations
+                 if r.RepresentationIdentifier == "Body"][0].Items
+    m = ifcopenshell.util.unit.calculate_unit_scale(f)
+    pairs = list(zip(mesh.Coordinates.CoordList,
+                     ground.Coordinates.CoordList, strict=True))
+    assert all(p[:2] == q[:2] and abs((p[2] - q[2]) * m - 1200 / 3937) < 1e-9
+               for p, q in pairs)
+    assert not [r for r in f.by_type("IfcRelAssociatesClassification")
+                if fg in r.RelatedObjects]
+    assert not fg.HasOpenings
+
+    b = ifcopenshell.open(str(base))
+    tmap = yaml.safe_load(
+        (tmp_path / doc["outputs"]["takeoff_map"]).read_text("utf-8"))
+    assert _pay(f, tmap) == _pay(b, tmap)
+    assert measure(f) == measure(b)
+    assert _quantities(f) == _quantities(b)
+
+
 def _downstream_update(f) -> None:
     """What a downstream tool returns on top of our schedule (#83): its own
     update, a copy of our Build task tied to ours and carrying progress, and
