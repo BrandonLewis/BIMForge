@@ -83,12 +83,21 @@ def test_endblock_body_solids_is_a_mesh():
 def test_approach_endblock_has_heavy_number6_traffic_face():
     bars = endblock_bars(6.0, approach=True)
     assert any(b.size == 6 for b in bars)                 # #6 traffic face
-    assert sum(b.weight for b in bars) > 0.0
+    # by hand, over the 6 ft block, the verticals the approach barrier's
+    # 2'-11" (2025 Standard Plans B11-58, B11-59, B11-59A): 16 #5 longs, 96 ft x 1.043
+    # = 100.128; 13 #6 face bars @ 6", 13 x 2.9167 = 37.917 ft x 1.502
+    # = 56.951; 13 #5 stirrups, 37.917 ft x 1.043 = 39.547; 7 #5 ties @ 12"
+    # of 1 ft, 7 x 1.043 = 7.301; in all 203.927 lb
+    assert sum(b.weight for b in bars) == pytest.approx(203.927, abs=1e-3)
 
 
 def test_departure_endblock_is_all_number5():
     bars = endblock_bars(6.0, approach=False)
     assert bars and all(b.size == 5 for b in bars)        # lighter, no #6
+    # by hand, verticals 2'-8" (2.6667 ft): 100.128 for the longs as on the
+    # approach; 13 #5 face bars and 13 #5 stirrups, 2 x 34.667 ft x 1.043
+    # = 72.315; 7.301 for the ties; in all 179.744 lb
+    assert sum(b.weight for b in bars) == pytest.approx(179.744, abs=1e-3)
 
 
 def test_approach_endblock_is_heavier_than_departure():

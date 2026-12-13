@@ -62,7 +62,12 @@ def test_each_bar_is_drawn_one_element_a_mark_and_size():
                  "footing_bottom #4", "d #5", "footing_top_long #4",
                  "note4_vert #4", "note4_horiz #4", "diagonal #4", "hoop #6"):
         assert f"HW1 headwall reinforcing {mark}" in bars, mark
-    assert all(e.bar_size and e.quantities["count"] > 0 for e in _steel(m, "HW1"))
+    # each element weighs its bars' length at ASTM A615's lb/ft for its size
+    plf = {4: 0.668, 5: 1.043, 6: 1.502}
+    for e in _steel(m, "HW1"):
+        q = e.quantities
+        assert q["weight_lb"] == pytest.approx(
+            q["length_ft"] * plf[e.bar_size]), e.name
     assert run_pre(m).passed
 
 

@@ -66,4 +66,11 @@ def test_trench_endblock_loft_is_watertight():
 def test_endblock_bars_approach_heavier_than_departure():
     ap = endblock_bars(ENDBLOCK_842_LEN, approach=True)
     dp = endblock_bars(ENDBLOCK_842_LEN, approach=False)
-    assert sum(b.weight for b in ap) > sum(b.weight for b in dp) > 0.0
+    # by hand, over the 9'-10" block (9.8333 ft), verticals over the 3'-6"
+    # stem (2025 Standard Plans B11-82A): 16 #5 longs, 157.333 ft x 1.043
+    # = 164.099; 20 verticals @ 6" a set, 20 x 3.5 = 70 ft; a #5 set
+    # 70 x 1.043 = 73.010, a #6 set 70 x 1.502 = 105.140. The approach's
+    # face is #6: 164.099 + 105.140 + 73.010 = 342.249 lb; the departure's
+    # #5: 164.099 + 73.010 + 73.010 = 310.119 lb
+    assert sum(b.weight for b in ap) == pytest.approx(342.249, abs=1e-3)
+    assert sum(b.weight for b in dp) == pytest.approx(310.119, abs=1e-3)
