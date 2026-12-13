@@ -140,13 +140,18 @@ def across_crown(left: list, right: list) -> list:
     return list(left) + list(right[::-1][1:-1])
 
 
-def _terrain(model) -> str | None:
-    """The TERRAIN element's name, when the ground added one."""
+def _terrain(model, since: int = 0) -> str | None:
+    """The name of the TERRAIN element the ground added, when it added one:
+    the TERRAIN among the elements from index `since` on, the model's length
+    before the ground was added. A model may hold several TERRAINs, so the
+    cut voids the one its own ground made, never the first it finds."""
     from bimforge.terrain.attach import is_terrain
-    for el in model.elements:
-        if is_terrain(el):
-            return el.name
-    return None
+    added = [el.name for el in model.elements[since:] if is_terrain(el)]
+    if len(added) > 1:
+        raise ValueError(f"the corridor's ground added {len(added)} TERRAIN "
+                         f"elements ({', '.join(map(repr, added))}); a cut "
+                         f"voids one")
+    return added[0] if added else None
 
 
 def _parts(r: int) -> tuple:
@@ -850,13 +855,15 @@ def build(params: dict, ctx) -> "StructureModel":
     def log(msg):
         print(msg, file=sys.stderr)
 
+    before = len(model.elements)
     ground = from_params(params["ground"], al, ctx, ground_reach(c), model,
                          log=log, terrain=params.get("terrain"))
     divide = per_component(c, ground)
     # a cut is ground taken out of the TERRAIN (emit_ifc #364), when there
     # is one to void and a schema with IfcEarthworksCut to void it with
     from bimforge.author.spatial import schema_has_facilities
-    host = _terrain(model) if schema_has_facilities(ctx.schema) else None
+    host = (_terrain(model, before) if schema_has_facilities(ctx.schema)
+            else None)
 
     def survey(s, u, v):
         return survey_point(al, prof, s, u, v)

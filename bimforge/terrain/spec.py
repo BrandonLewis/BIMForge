@@ -185,8 +185,9 @@ def attach_over(model, ctx, ts: TerrainSpec, bbox_ft, *, log=print) -> tuple:
 
 def add_spec_terrain(model, ctx, ts: TerrainSpec, *, log=print):
     """The spec's ground over the model's footprint, unless the model already
-    has one (a family that calculates against it added it while it built).
-    Returns the TERRAIN element."""
+    has a TERRAIN (a family that calculates against it added it while it
+    built). Returns the TERRAIN added, or the first already there; a model
+    may hold several (G.10i), and none is merged into another."""
     from bimforge.terrain.attach import is_terrain
     for el in model.elements:
         if is_terrain(el):

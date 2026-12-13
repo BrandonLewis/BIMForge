@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.139 — 2026-12-13
 
 **For IFC readers: a ground surface's flat parts are polygons, and an IFC
 can be written zipped (G.10j).** The TERRAIN and the design grades
