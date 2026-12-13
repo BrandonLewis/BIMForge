@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.139 — 2026-12-13
 
 **For culvert-wingwall specs and IFC readers: D85 Type E is built as the
 sheet draws it.** A `stepped` wingwall was a cantilever on a footing with a
