@@ -158,15 +158,28 @@ def is_terrain(el) -> bool:
 #: A design ground surface's role -> its ObjectType. IFC 4.3 has no design
 #: surface type, so it is an IfcGeographicElement USERDEFINED named by its
 #: ObjectType, as buildingSMART's landscaping sample names its ground (G.10).
-SURFACE_ROLES = {"finished": "FINISHEDGRADE", "subgrade": "SUBGRADE"}
+#: The names are the earthwork naming standard agreed with ProjectCommand,
+#: exact (capitals, no space or underscore): the finished grade, the bottom
+#: of a dig, the top of fill as placed, and the top of subgrade under the
+#: pavement courses. A stage is never in the name: a grade is assigned to
+#: the task that makes it, and to the one that removes it, if any.
+SURFACE_ROLES = {"finished": "FINISHEDGRADE",
+                 "excavation": "EXCAVATIONGRADE",
+                 "backfill": "BACKFILLGRADE",
+                 "subgrade": "SUBGRADE"}
 
 
 def add_surface(model, name, role, verts, tris, provenance):
-    """Add a design ground surface (finished grade, subgrade): an
-    IfcGeographicElement USERDEFINED whose ObjectType says its role, beside
-    the TERRAIN in the IfcSite. Like the TERRAIN it is a reference with no
-    pay code or quantities, an open sheet (Element.body "surface"); unlike
-    it, no cut voids it and no corridor measures against it."""
+    """Add a design ground surface (a finished, excavation, backfill or
+    subgrade grade): an IfcGeographicElement USERDEFINED whose ObjectType says its
+    role, beside the TERRAIN in the IfcSite. It covers the limits of its
+    work and no more. Like the TERRAIN it is a reference with no pay code or
+    quantities, an open sheet (Element.body "surface"); unlike it, no cut
+    voids it and no corridor measures against it.
+
+    No IfcGeographicElementType is written. If one ever is, the type carries
+    PredefinedType USERDEFINED with the name in its ElementType, and the
+    element's own PredefinedType is left unset."""
     from bimforge.author.model import Element
     if role not in SURFACE_ROLES:
         raise ValueError(f"surface {name!r}: role {role!r} is not one of "

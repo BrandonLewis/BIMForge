@@ -318,24 +318,38 @@ def test_a_finished_grade_is_a_userdefined_ground_surface():
     assert (el.classifications, el.quantities, el.body) == ([], {}, "surface")
     assert el.geometry["provenance"] == {"Source": "test"}
     assert A.is_ground_surface(el) and not A.is_terrain(el)
-    sg = A.add_surface(m, "Subgrade", "subgrade", [], [], {})
-    assert sg.object_type == "SUBGRADE" and A.is_ground_surface(sg)
+    # the bottom of a dig, the top of fill as placed and the top of
+    # subgrade, by the agreed names
+    assert [A.add_surface(m, r, r, [], [], {}).object_type
+            for r in ("excavation", "backfill", "subgrade")] == [
+        "EXCAVATIONGRADE", "BACKFILLGRADE", "SUBGRADE"]
+    assert all(A.is_ground_surface(e) for e in m.elements)
 
 
 def test_a_surface_names_a_role_it_knows():
+    # the existing ground is the TERRAIN's
     with pytest.raises(ValueError, match="role 'existing'"):
-        A.add_surface(_model(), "EG", "existing", [], [], {})
+        A.add_surface(_model(), "s", "existing", [], [], {})
 
 
-def test_what_is_a_ground_surface():
+@pytest.mark.parametrize("ifc_class, predefined, object_type, ground", [
+    ("IfcGeographicElement", "TERRAIN", None, True),
+    ("IfcGeographicElement", "USERDEFINED", "FINISHEDGRADE", True),
+    ("IfcGeographicElement", "USERDEFINED", "EXCAVATIONGRADE", True),
+    ("IfcGeographicElement", "USERDEFINED", "BACKFILLGRADE", True),
+    ("IfcGeographicElement", "USERDEFINED", "SUBGRADE", True),
+    # the names are exact: capitals, no space or underscore
+    ("IfcGeographicElement", "USERDEFINED", "FinishedGrade", False),
+    ("IfcGeographicElement", "USERDEFINED", "FINISHED_GRADE", False),
+    ("IfcGeographicElement", "USERDEFINED", "FINISHED GRADE", False),
+    ("IfcGeographicElement", "USERDEFINED", "SUB_GRADE", False),
+    # any other kind (a tree), the name without USERDEFINED, not geographic
+    ("IfcGeographicElement", "USERDEFINED", "TREE", False),
+    ("IfcGeographicElement", "NOTDEFINED", "FINISHEDGRADE", False),
+    ("IfcWall", "USERDEFINED", "FINISHEDGRADE", False),
+])
+def test_what_is_a_ground_surface(ifc_class, predefined, object_type, ground):
     from bimforge.author.model import Element
-    assert A.is_ground_surface(A.add_terrain(_model(), "g", [], [], {}))
-    # a USERDEFINED geographic element of any other kind (a tree, a sign)
-    # is not ground, nor is a wall
-    assert not A.is_ground_surface(Element(
-        "tree", ifc_class="IfcGeographicElement",
-        predefined_type="USERDEFINED", object_type="TREE"))
-    assert not A.is_ground_surface(Element(
-        "fg", ifc_class="IfcGeographicElement",
-        predefined_type="NOTDEFINED", object_type="FINISHEDGRADE"))
-    assert not A.is_ground_surface(Element("w", ifc_class="IfcWall"))
+    assert A.is_ground_surface(Element(
+        "e", ifc_class=ifc_class, predefined_type=predefined,
+        object_type=object_type)) is ground
