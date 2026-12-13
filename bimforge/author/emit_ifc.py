@@ -2333,12 +2333,20 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                                                           el.name)
                 if el.ifc_class == "IfcEarthworksCut" and ground:
                     # #59: the hosted cut is the standard form; a 4D viewer
-                    # opens the ground over a pit as it is dug
+                    # opens the ground over a pit as it is dug. A model may
+                    # hold several TERRAINs, and which one a pit is dug from
+                    # is the cut's to name, so none is picked for it
+                    if len(ground) == 1:
+                        hint = (f"{ground[0]!r} is in the model - set voids="
+                                f"{ground[0]!r}")
+                    else:
+                        hint = (f"{', '.join(map(repr, ground))} are in the "
+                                f"model - set voids= to the one it is dug "
+                                f"from")
                     warnings.warn(
                         f"{el.name!r}: an excavation written unhosted while "
-                        f"{ground[0]!r} is in the model - set voids="
-                        f"{ground[0]!r} to write it as an IfcEarthworksCut "
-                        f"voiding the ground", UserWarning, stacklevel=2)
+                        f"{hint} to write it as an IfcEarthworksCut voiding "
+                        f"the ground", UserWarning, stacklevel=2)
             ifc_class = _class_for_schema(ctx.schema, wanted, el.name)
             product = run("root.create_entity", f, ifc_class=ifc_class,
                           name=el.name)
