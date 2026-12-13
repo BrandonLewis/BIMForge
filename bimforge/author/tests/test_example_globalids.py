@@ -19,8 +19,11 @@ each new; a slab without one kept its id. Both B9 blocks were re-recorded
 again when the ties stopped standing on X-3's joint: six bars dropped, and
 every element left kept its id. The culvert wingwall's was re-recorded when
 its D85 Type E (WWE) was rebuilt as the sheet draws it (its elements all
-new; WW1's and WWW's kept their ids), and again when WWE gained D85's
-apron bottom #4 (eight new bars; every element kept its id). The old generic
+new; WW1's and WWW's kept their ids), again when WWE gained D85's
+apron bottom #4 (eight new bars; every element kept its id), and again when
+its bars were laid out clear of each other (28 dropped, 20 of them as the
+cutoff's longitudinals became one U bar a face and level; every element
+left kept its id). The old generic
 Qto_BaseQuantities' own roots (each set and its rel) left every block in
 0.1.136, when the build stopped writing them; the build holds their places
 in the GlobalId sweep, so no other root moved. A writer change may ADD
