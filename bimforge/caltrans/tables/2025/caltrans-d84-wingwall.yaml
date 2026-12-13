@@ -43,8 +43,13 @@
 # the box's); the L bars' upper end runs through 2025 Standard Plans D82's
 # parapet (1'-0" wide, h = s/a, 1'-0" Min), which D85 Note 3 names, to its
 # far face less cover, ending in a standard 90 hook square to the slope.
-# The apron's bottom and the cutoff take D85's 3" Clr; the outside #4 over
-# the cutoff crank 1 in 6 in the apron to reach it (the user's ruling).
+# Every earth face takes D85's 3" Clr (A-A's under the apron; the user's
+# ruling for the cutoff's faces and the end face); the outside #4 over the
+# cutoff crank 1 in 6 in the apron to reach it (the user's ruling). No two
+# bars overlap: the L bars and the #5 along the top turn down side by side
+# as D85's longitudinal section draws them, e stops on the bottom mat, the
+# cutoff's longitudinals run round it as one U bar a face and level, and
+# its hoops stand clear of the bars down through them.
 steel:
   type_e:
     '10':

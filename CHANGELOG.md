@@ -25,7 +25,13 @@ cutoff), e, L and the #5 along the top (along the slope, the 1'-6" leg,
 the upper end through the D82 parapet to a 90 hook square to the
 slope), the horizontals and
 invert bars (3'-0" into the box where drawn), and the cutoff's hoops,
-hairpins and longitudinals. The spec takes `box` (S, H, T1, T2, T3, a, b,
+hairpins and longitudinals. No two bars overlap: the L bars and the #5
+along the top turn down side by side, as D85's longitudinal section draws
+them; e stops on the bottom mat; the n legs come down past the k's bend;
+the cutoff's longitudinals are one U bar a face and level round the end
+wall and both returns, its hoops tuck under the invert top #4, and the
+returns' hoops stand clear of the bars coming down through them. Every
+earth face, the end face included, has 3" clear. The spec takes `box` (S, H, T1, T2, T3, a, b,
 B and e, as the box's D80 row reads), `top_h_ft`, `rise_ft`, `n_steps`,
 and, with no defaults since D85 does not dimension them, `L_spacing_in`
 and `hairpin_leg_ft`; it no longer takes `steps`, `stem_t_ft`, `toe_ft`,

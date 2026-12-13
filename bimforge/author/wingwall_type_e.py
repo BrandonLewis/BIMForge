@@ -32,8 +32,24 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
   end turned down inside the wall's k (Half Section A-A draws it turned
   down at the wall) to the k legs in the bottom mat;
 - D85 gives no wall-face cover: the walls and the apron's top take D80 Note
-  9's "2" concrete cover are typical except as shown", the box's own; the
-  apron's bottom and the cutoff take D85's "3" Clr".
+  9's "2" concrete cover are typical except as shown", the box's own; every
+  earth face takes D85's "3" Clr" (A-A's, under the apron; the user's
+  ruling for the rest): the apron's bottom and sides, the cutoff's faces,
+  and the end face, which the bars reaching into the apron and cutoff
+  keep 3" from.
+- no two bars overlap (D82: "Hooks may be rotated or tilted, as necessary,
+  for clearance"). The L bars and the #5 along the top turn down side by
+  side, as D85's longitudinal section draws them: the highest 3" clear of
+  the end face, each lower one where its line reaches the level the
+  highest turned at. Bars down through the apron's top mat (e, the L and
+  #5 legs) move along the wall, if they must, to pass between the n bars.
+  e stops on the bottom mat, as drawn. The cutoff's longitudinals are one
+  U bar a face and level round the end wall and both returns, inside the
+  hoops' legs, the top and bottom rows where the hoops' bends start; the
+  hoops and hairpins tuck under the apron's invert top #4; the end wall's
+  hoops stand midway between the invert's #4, the returns' each as far as
+  "12 Max" allows while clear of the bars down through them; slope-bar
+  legs and e that reach the cage stand between its longitudinals.
 - the "b" bars are the k bars (the user's reading: D80/D81's outside-face
   "b" bar, continued into the wall with its top hook cut off). Each is an
   L ("k" BARS, drawn as two L's meeting across the apron) down the outside
@@ -50,7 +66,9 @@ concrete at cover. Each is taken as drawn on D85, with these exceptions:
   L's ends), lapping the two walls' k legs whatever "B" is. The user's
   ruling: #4 @ 12 cover to cover, in the k layer, each in contact beside
   its nearest left-wall k. D85 does not call it "f" (D80 has no "f" bar;
-  LONG and SHORT "f" bars are D81's, multiple box).
+  LONG and SHORT "f" bars are D81's, multiple box). The n legs come down
+  past the k's bend, so each ends on a k's leg; the invert #4 lie between
+  the n's bends and clear of the returns' cages.
 Nothing is measured off the sheet at scale (D85 is marked NO SCALE).
 """
 from __future__ import annotations
@@ -81,6 +99,51 @@ N_HALF_SPAN = 10.0          # n bars: half the a spacing for spans 10' thru 14'
 #: D82 PARAPET DETAIL
 PARAPET_W = 1.0             # "1'-0""
 PARAPET_H_MIN = 1.0         # "h = Height, 1'-0" Min"
+
+
+def _clear_x(x: float, obst: list, sense: int = 0) -> float:
+    """The position nearest `x` (at or below it for sense -1, at or above
+    it for +1, either side for 0) at least each obstacle's gap from it;
+    `obst` is [(position, gap)]."""
+    def ok(v):
+        return all(abs(v - u) >= g - 1e-9 for u, g in obst)
+    if ok(x):
+        return x
+    cand = [v for v in (u + s * g for u, g in obst for s in (-1, 1))
+            if ok(v) and sense * (v - x) >= -1e-12]
+    if not cand:
+        raise ValueError(f"no position clear of the bars near {x:.4f} ft")
+    return min(cand, key=lambda v: abs(v - x))
+
+
+def _max_stations(a: float, b: float, sp: float, obst: list,
+                  min_gap: float) -> list[float]:
+    """Stations from `a` until one is within `sp` of `b`, each as far past
+    the last as `sp` ("@ 12 Max") allows while clear of `obst` (as
+    `_clear_x`), and at least `min_gap` past it."""
+    xs = [_clear_x(a, obst, +1)]
+    while xs[-1] + sp < b - 1e-9:
+        x = _clear_x(xs[-1] + sp, obst, -1)
+        if x < xs[-1] + min_gap - 1e-9:
+            raise ValueError(f"no station clear of the bars within "
+                             f"{sp * 12:g}in past {xs[-1]:.4f} ft")
+        xs.append(x)
+    return xs
+
+
+@dataclass(frozen=True)
+class _Cage:
+    """The cutoff's #4 cage across its 1'-0", in the left return's frame
+    (u across from its outside face; the end wall's u is L - x)."""
+    a_lo: float             # the hoops' legs, 3" clear of each face
+    a_hi: float
+    z_hi: float             # hoop and hairpin tops, under the invert top #4
+    z_lo: float             # hoop bottoms, 3" clear of the cutoff's bottom
+    o_out: float            # the longitudinals, inside the hoops' legs
+    o_in: float
+    zs: tuple               # the longitudinals' levels
+    r: float                # a #4's centreline bend radius
+    db: float               # a #4
 
 
 @dataclass(frozen=True)
@@ -217,11 +280,12 @@ class TypeE:
 
     # -------------------------------------------------------------- bars
     def bars(self) -> list:
-        out = []
+        obst: list = []         # (x, radius) of the bars down through the
+        out = []                # returns' cage, for its hoops to clear
         for side in ("left", "right"):
-            out += self._wall_bars(side)
-        out += self._apron_bars()
-        out += self._cutoff_bars()
+            out += self._wall_bars(side, obst)
+        out += self._apron_bars(obst)
+        out += self._cutoff_bars(obst)
         return out
 
     def _y(self, side: str, y: float) -> float:
@@ -230,28 +294,94 @@ class TypeE:
 
     def _k_stations(self) -> list[tuple[float, str]]:
         """The left wall's k stations, each tagged "b" (the box's b, first
-        two steps) or "k" (the D85 table's, on to the cutoff)."""
-        b_sp = parse_bar_spec(self.b_bar)[1]
-        k_sp = parse_bar_spec(self.k_bar)[1]
-        k1 = bar_stations(0.0, E_STEPS * self.run, b_sp * _IN)
+        two steps) or "k" (the D85 table's, on to the cutoff). The first k
+        moves along, if it must, to clear the last b of both walls (the
+        right wall's one bar along)."""
+        rb, rk = self._k_builders()
+        k1 = bar_stations(0.0, E_STEPS * self.run, rb.spacing_in * _IN)
         k2 = [x for x in bar_stations(E_STEPS * self.run, self.x_cut,
-                                      k_sp * _IN) if x > k1[-1] + 1e-6]
+                                      rk.spacing_in * _IN) if x > k1[-1] + 1e-6]
+        if k2:
+            k2[0] = max(k2[0], k1[-1] + rb.db + (rb.db + rk.db) / 2)
         return [(x, "b") for x in k1] + [(x, "k") for x in k2]
 
-    def _wall_bars(self, side: str) -> list:
+    def _k_builders(self) -> tuple[RebarBuilder, RebarBuilder]:
+        """(the box's b, the table's k), both down the outside face."""
+        return tuple(RebarBuilder(size=parse_bar_spec(m)[0],
+                                  cover_in=WALL_CLR_IN,
+                                  spacing_in=parse_bar_spec(m)[1])
+                     for m in (self.b_bar, self.k_bar))
+
+    @property
+    def k_db(self) -> float:
+        """The outside face's verticals: the larger of b and k."""
+        return max(r.db for r in self._k_builders())
+
+    def _n_builder(self) -> RebarBuilder:
+        a_size, a_sp = parse_bar_spec(self.a_bar)
+        n_sp = a_sp / 2 if self.S >= N_HALF_SPAN - 1e-9 else a_sp
+        return RebarBuilder(size=a_size, cover_in=WALL_CLR_IN, spacing_in=n_sp)
+
+    def _n_stations(self) -> list[float]:
+        """The n bars, to 3" clear of the end face (earth, the cutoff's)."""
+        rn = self._n_builder()
+        return bar_stations(0.0, self.L - self.ce - rn.db / 2,
+                            rn.spacing_in * _IN)
+
+    @property
+    def n_y(self) -> float:
+        """The n bars' legs across: inside the outside face's verticals,
+        past their bend, so each leg's end sits on a k's leg where its
+        bend ends."""
+        return max(self.c + r.db / 2 + r.bend_r for r in self._k_builders())
+
+    def _invert_ys(self) -> list[float]:
+        """The apron's invert top and bottom #4 across, @ 12, between the
+        n bars' bends (the top ones under the n's straight) and clear of
+        the returns' cages (the first each side touching the inner legs of
+        its hoops)."""
+        a_hi = CUTOFF_T - self.ce - 4 / 16 * _IN       # a #4 hoop's leg
+        y0 = max(self.n_y + self._n_builder().bend_r, a_hi + 4 / 8 * _IN)
+        return bar_stations(y0, self.W - y0, MAX_SP_IN * _IN)
+
+    def _cage(self) -> _Cage:
+        r4 = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
+        db, h = r4.db, r4.db / 2
+        a_lo = self.ce + h
+        z_top4 = -self.c - self._n_builder().db - h   # invert top, under n
+        z_bot4 = -self.apron_t + self.ce + self.k_db + h  # invert bottom
+        z_hi, z_lo = z_top4 - db, -CUTOFF_D + self.ce + h
+        # the longitudinals: top and bottom rows where the hoops' bends
+        # start, the top one no higher than under the invert bottom
+        top = min(z_hi - r4.bend_r, z_bot4 - db)
+        bot = z_lo + r4.bend_r
+        nz = math.ceil((top - bot) / (MAX_SP_IN * _IN) - 1e-9) + 1
+        zs = tuple(bot + i * (top - bot) / (nz - 1) for i in range(nz))
+        return _Cage(a_lo, CUTOFF_T - a_lo, z_hi, z_lo, a_lo + db,
+                     CUTOFF_T - a_lo - db, zs, r4.bend_r, db)
+
+    def _cage_x_end(self, y: float, db: float) -> float:
+        """The farthest x a bar `db` across, standing at `y` (the left
+        wall's frame) between the cage's longitudinals, can reach: clear of
+        the outer ones' corner bend, centre (L - o_out - r, o_out + r)."""
+        cg = self._cage()
+        need = (cg.db + db) / 2
+        dy = max(0.0, cg.o_out + cg.r - y)
+        return (self.L - cg.o_out - cg.r
+                + math.sqrt((cg.r - need) ** 2 - dy ** 2))
+
+    def _wall_bars(self, side: str, obst: list) -> list:
         n, c, ce, L = self.name, self.c, self.ce, self.L
         host = f"{n} wingwall {side} stem"
         Y = lambda y: self._y(side, y)          # noqa: E731
-        k_size, k_sp = parse_bar_spec(self.k_bar)
-        b_size, b_sp = parse_bar_spec(self.b_bar)
+        rbk, rk = self._k_builders()
         e_size, e_sp = parse_bar_spec(self.e_bar)
-        rk = RebarBuilder(size=k_size, cover_in=WALL_CLR_IN, spacing_in=k_sp)
-        rbk = RebarBuilder(size=b_size, cover_in=WALL_CLR_IN, spacing_in=b_sp)
         r4 = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
         re_ = RebarBuilder(size=e_size, cover_in=WALL_CLR_IN, spacing_in=e_sp)
-        k_db = max(rk.db, rbk.db)           # the outside face's verticals
+        k_db = self.k_db
         y_out = c + rk.db / 2
         y_in = self.T2 - c - re_.db / 2
+        n_db, n_x = self._n_builder().db, self._n_stations()
 
         # k: outside face, box end to the cutoff, an L with its "B" leg in
         # the apron's bottom mat; the box's b in the first two steps, then
@@ -263,36 +393,51 @@ class TypeE:
             x += r.db if side == "right" else 0.0
             r.bar("k", host, [(x, Y(yo), self.top_at(x) - c),
                               (x, Y(yo), zB), (x, Y(self.B), zB)], "L")
-        k_x = [x for x, _ in self._k_stations()]
 
         # #4 @ 12 +/- : outside face over the cutoff's two steps, cranked
         # 1 in 6 in the apron (the user's ruling, ACI 318-19 10.7.4.1's
         # offset-bar slope) from the wall's line out to 3" clear in the
-        # cutoff, the crank done by the cutoff's top
+        # cutoff, the crank done by the cutoff's top; 3" clear of the
+        # return's start and of the end face
         y_cut = ce + r4.db / 2
         rise = 6.0 * (y_cut - y_out)
         if rise >= self.apron_t - 1e-9:
             raise ValueError(f"{n}: the outside verticals' 1:6 crank "
                              f"({rise * 12:.3f}in) does not fit in the apron")
-        for x in bar_stations(self.x_cut, L - c, MAX_SP_IN * _IN):
-            if k_x and x <= k_x[-1] + 1e-6:
-                continue
+        for x in bar_stations(self.x_cut + ce + r4.db / 2,
+                              L - ce - r4.db / 2, MAX_SP_IN * _IN):
             r4.bar("outside vertical", host,
                    [(x, Y(y_cut), -CUTOFF_D + ce + r4.db / 2),
                     (x, Y(y_cut), -self.apron_t),
                     (x, Y(y_out), -self.apron_t + rise),
                     (x, Y(y_out), self.top_at(x) - c)], "cranked")
+            obst.append((x, r4.db / 2))
 
-        # e: inside face, the box's spacing in the first two steps, then 12
+        # e: inside face, the box's spacing in the first two steps, then
+        # 12, to 3" clear of the end face; each moved along the wall, if it
+        # must, to pass between the n bars, and stopped on the bottom mat
+        # (the k legs' level, as D85 draws it), or, where it stands over
+        # the return between the cage's longitudinals, on down to 3" clear
+        # of the cutoff's bottom
+        cg = self._cage()
+        need = (cg.db + re_.db) / 2
+        inside = cg.o_out + need - 1e-9 <= y_in <= cg.o_in - need + 1e-9
+        x_e = L - ce - re_.db / 2
+        if inside:
+            x_e = min(x_e, self._cage_x_end(y_in, re_.db))
         e1 = bar_stations(0.0, E_STEPS * self.run, e_sp * _IN)
-        e2 = [x for x in bar_stations(E_STEPS * self.run, L - c,
+        e2 = [x for x in bar_stations(E_STEPS * self.run, x_e,
                                       MAX_SP_IN * _IN) if x > e1[-1] + 1e-6]
-        over_return = y_in + re_.db / 2 <= CUTOFF_T - ce + 1e-9
-        for x in e1 + e2:                    # 3" clear under the bar's end
-            zb_e = (-CUTOFF_D if x >= self.x_cut and over_return
-                    else -self.apron_t) + ce + re_.db / 2
+        gap_n = [(u, (re_.db + n_db) / 2) for u in n_x]
+        for x in e1 + e2:
+            x = _clear_x(x, gap_n)
+            into = inside and x >= self.x_cut + ce + re_.db / 2 - 1e-9
+            zb_e = (-CUTOFF_D + ce if into
+                    else -self.apron_t + ce + k_db) + re_.db / 2
             re_.bar("e", host, [(x, Y(y_in), zb_e),
                                 (x, Y(y_in), self.top_at(x) - c)], "straight")
+            if x >= self.x_cut and y_in < cg.a_hi + need:   # through hoops
+                obst.append((x, re_.db / 2))
 
         # horizontals: #4 @ 12 up both faces, from 3'-0" inside the box to
         # the riser of the last step tall enough
@@ -319,69 +464,117 @@ class TypeE:
                 (rL, "L", self.L_count,
                  y_in - re_.db / 2 - rh.db - rL.db / 2),
                 (r5, "top", 2, c + k_db + rh.db + r5.db / 2)):
-            for j in range(count):
-                rb.bar(mark, host, self._slope_bar(rb, j, Y(y)), "profiled")
+            for pts in self._slope_bars(rb, count, y, side, obst):
+                rb.bar(mark, host, pts, "profiled")
         return rbk.bars + rk.bars + r4.bars + re_.bars + rh.bars + rL.bars + r5.bars
 
-    def _slope_bar(self, rb: RebarBuilder, j: int, y: float) -> list:
-        """The j-th bar under the line through the steps' inner corners
-        (z = top_h - x / 1.5), square to it: a 1'-6" leg down at the end,
-        and at the top a standard 90 hook, square to the slope and turned
-        down, its tail reaching the D82 parapet's far face less cover.
-        `y` is the bar's line across, in the wall's frame."""
-        n, ce, db = self.name, self.ce, rb.db
+    def _slope_bars(self, rb: RebarBuilder, count: int, y: float, side: str,
+                    obst: list) -> list[list]:
+        """`count` bars under the line through the steps' inner corners
+        (z = top_h - x / 1.5), each square to it and `L_spacing_in` below
+        the last, `y` across in the left wall's frame. At the top, each
+        ends in a standard 90 hook, square to the slope and turned down,
+        its tail at the D82 parapet's far face less cover. At the low end
+        they turn down side by side, as D85's longitudinal section draws
+        them: the first (highest) 3" clear of the end face, each lower one
+        where its line reaches the level the first turned at, each moved
+        back along the wall, if it must, to pass between the n bars; each
+        leg is the sheet's 1'-6". Legs that reach the cutoff's cage stand
+        between its longitudinals, the first clear of their corner bend."""
+        n, ce, db, L = self.name, self.ce, rb.db, self.L
         r = math.hypot(SLOPE, 1.0)
-        off = self.c + db / 2 + j * self.L_spacing_in * _IN
-        # the offset line z = z0 - x / SLOPE, moved `off` square below
-        z0 = self.top_h - off * r / SLOPE
-        z = lambda x: z0 - x / SLOPE             # noqa: E731
-        x_far = -PARAPET_W + self.c + db / 2
-        x_up = x_far + rb.hook / r               # the hook's corner
-        x_lo = self.L - self.c - db / 2
-        if z(x_up) + db / 2 > self.parapet_top - self.c + 1e-9:
-            raise ValueError(f"{n}: the slope bars rise above the D82 "
-                             f"parapet's top")
-        if z(x_lo) - L_LEG - db / 2 < -CUTOFF_D + ce - 1e-9:
-            raise ValueError(f"{n}: the 1'-6\" leg runs out of the cutoff")
-        # the slope falls as x grows, so its lowest point outside the
-        # cutoff is 3" (plus the bar's radius) inside the cutoff's inner
-        # face: the return's, x_cut, if the bar is over it, else the end
-        # wall's. There it must still be 3" clear over the apron's bottom
-        y_in_wall = min(y, self.W - y)
-        over_return = y_in_wall + db / 2 <= CUTOFF_T - ce + 1e-9
-        x_edge = (self.x_cut if over_return else self.L - CUTOFF_T) + ce + db / 2
-        if x_edge < x_lo and z(x_edge) - db / 2 < -self.apron_t + ce - 1e-9:
-            raise ValueError(f"{n}: slope bar {j + 1} leaves the concrete "
-                             f"under the apron before the cutoff")
-        return [(x_far, y, z(x_up) - SLOPE * rb.hook / r), (x_up, y, z(x_up)),
-                (x_lo, y, z(x_lo)), (x_lo, y, z(x_lo) - L_LEG)]
+        # the offset lines z = z0 - x / SLOPE, each moved `off` square below
+        z0 = [self.top_h - (self.c + db / 2 + j * self.L_spacing_in * _IN)
+              * r / SLOPE for j in range(count)]
+        gap_n = [(u, (db + self._n_builder().db) / 2)
+                 for u in self._n_stations()]
 
-    def _apron_bars(self) -> list:
-        n, c, ce, L, W = self.name, self.c, self.ce, self.L, self.W
-        host = f"{n} wingwall apron"
-        a_size, a_sp = parse_bar_spec(self.a_bar)
-        n_sp = a_sp / 2 if self.S >= N_HALF_SPAN - 1e-9 else a_sp
-        rn = RebarBuilder(size=a_size, cover_in=WALL_CLR_IN, spacing_in=n_sp)
+        def legs(x_end: float) -> list[float]:
+            xs = [_clear_x(x_end, gap_n, -1)]
+            z_turn = z0[0] - xs[0] / SLOPE
+            for j in range(1, count):
+                xs.append(_clear_x((z0[j] - z_turn) * SLOPE, gap_n, -1))
+            return xs
+
+        cage = self._cage()
+        need = (cage.db + db) / 2
+        x_end = L - ce - db / 2
+        xs = legs(x_end)
+        low = min(z0[j] - xs[j] / SLOPE for j in range(count)) - L_LEG
+        if low - db / 2 < cage.zs[-1] + cage.db / 2 + 1e-9:
+            # into the longitudinals' levels: between the return's, if over
+            # it, and the end leg between the end wall's, clear of the
+            # outer ones' corner bend
+            if cage.o_out + need > cage.o_in - need + 1e-9:
+                raise ValueError(f"{n}: the cutoff's cage has no room for "
+                                 f"the slope bars' legs")
+            if y < cage.o_in + need - 1e-9:
+                y = min(max(y, cage.o_out + need), cage.o_in - need)
+            xs = legs(min(x_end, self._cage_x_end(y, db)))
+        # down past the hoops' tops: they keep clear
+        through = low - db / 2 < cage.z_hi + cage.db / 2 + 1e-9
+        y_over_return = y + db / 2 <= CUTOFF_T - ce + 1e-9
+        x_far = -PARAPET_W + self.c + db / 2
+        x_up = x_far + rb.hook / r                   # the hook's corner
+        out = []
+        for j in range(count):
+            z = lambda x, j=j: z0[j] - x / SLOPE        # noqa: E731
+            x_lo = xs[j]
+            if z(x_up) + db / 2 > self.parapet_top - self.c + 1e-9:
+                raise ValueError(f"{n}: the slope bars rise above the D82 "
+                                 f"parapet's top")
+            z_leg = z(x_lo) - L_LEG - db / 2
+            if z_leg < -CUTOFF_D + ce - 1e-9:
+                raise ValueError(f"{n}: the 1'-6\" leg runs out of the "
+                                 f"cutoff")
+            over_cut = (x_lo >= L - CUTOFF_T + ce + db / 2 - 1e-9
+                        or (y_over_return
+                            and x_lo >= self.x_cut + ce + db / 2 - 1e-9))
+            if z_leg < -self.apron_t + ce - 1e-9 and not over_cut:
+                raise ValueError(f"{n}: slope bar {j + 1}'s 1'-6\" leg "
+                                 f"leaves the apron's bottom")
+            # the slope falls as x grows, so its lowest point outside the
+            # cutoff is 3" (plus the bar's radius) inside the cutoff's
+            # inner face: the return's, x_cut, if the bar is over it, else
+            # the end wall's. There it must still be 3" clear over the
+            # apron's bottom
+            x_edge = ((self.x_cut if y_over_return else L - CUTOFF_T)
+                      + ce + db / 2)
+            if x_edge < x_lo and z(x_edge) - db / 2 < -self.apron_t + ce - 1e-9:
+                raise ValueError(f"{n}: slope bar {j + 1} leaves the concrete "
+                                 f"under the apron before the cutoff")
+            Y = self._y(side, y)
+            out.append([(x_far, Y, z(x_up) - SLOPE * rb.hook / r),
+                        (x_up, Y, z(x_up)), (x_lo, Y, z(x_lo)),
+                        (x_lo, Y, z(x_lo) - L_LEG)])
+            if through and x_lo >= self.x_cut:
+                obst.append((x_lo, db / 2))
+        return out
+
+    def _apron_bars(self, obst: list) -> list:
+        c, ce, L, W = self.c, self.ce, self.L, self.W
+        host = f"{self.name} wingwall apron"
+        rn = self._n_builder()
         r4 = RebarBuilder(size=4, cover_in=WALL_CLR_IN, spacing_in=MAX_SP_IN)
+        k_db = self.k_db
         zn = -c - rn.db / 2
         # straight across the top mat, a 90 leg down at each wall inside
         # its k, to the k legs in the bottom mat
-        k_db = max(RebarBuilder(size=parse_bar_spec(m)[0],
-                                cover_in=WALL_CLR_IN, spacing_in=12.0).db
-                   for m in (self.k_bar, self.b_bar))
-        yn = c + k_db + rn.db / 2
+        yn = self.n_y
         z_leg = -self.apron_t + ce + k_db + rn.db / 2
-        for x in bar_stations(0.0, L - ce, n_sp * _IN):
+        for x in self._n_stations():
             rn.bar("n", host, [(x, yn, z_leg), (x, yn, zn),
                                (x, W - yn, zn), (x, W - yn, z_leg)], "U")
-        ys = bar_stations(c, W - c, MAX_SP_IN * _IN)
+            if x >= self.x_cut:
+                obst.append((x, rn.db / 2))
         z_top = zn - rn.db / 2 - r4.db / 2
         z_bot = -self.apron_t + ce + k_db + r4.db / 2    # on the k legs
-        for y in ys:
-            r4.bar("invert top", host, [(0.0, y, z_top), (L - ce, y, z_top)],
+        x_end = L - ce - r4.db / 2                       # 3" clear, earth
+        for y in self._invert_ys():
+            r4.bar("invert top", host, [(0.0, y, z_top), (x_end, y, z_top)],
                    "straight")
             r4.bar("invert bottom", host,
-                   [(-LAP_INTO_BOX, y, z_bot), (L - ce, y, z_bot)], "straight")
+                   [(-LAP_INTO_BOX, y, z_bot), (x_end, y, z_bot)], "straight")
 
         # D85's apron bottom bar, drawn on both Type E views (A-A past the
         # k leg's break; the multi-box END ELEVATION's "#4 @ 12" under the
@@ -390,30 +583,36 @@ class TypeE:
         # layer (3" clear), each moved into contact beside its nearest
         # left-wall k on the side away from that k's right-wall partner
         rf = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
-        k_db = {w: RebarBuilder(size=parse_bar_spec(m)[0], cover_in=WALL_CLR_IN,
-                                spacing_in=12.0).db
-                for w, m in (("b", self.b_bar), ("k", self.k_bar))}
-        beside = [(x - (k_db[w] + rf.db) / 2) for x, w in self._k_stations()]
+        k_dbs = {w: r.db for w, r in zip(("b", "k"), self._k_builders())}
+        beside = [(x - (k_dbs[w] + rf.db) / 2) for x, w in self._k_stations()]
         beside = [x for x in beside if x >= rf.db / 2 - 1e-9]  # in the apron
         z_f = -self.apron_t + ce + rf.db / 2
+        y_f = ce + rf.db / 2
         for x in sorted({min(beside, key=lambda b: abs(b - s))
                          for s in bar_stations(0.0, self.x_cut,
                                                MAX_SP_IN * _IN)}):
-            rf.bar("apron bottom", host, [(x, ce, z_f), (x, W - ce, z_f)],
+            rf.bar("apron bottom", host, [(x, y_f, z_f), (x, W - y_f, z_f)],
                    "straight")
         return rn.bars + r4.bars + rf.bars
 
-    def _cutoff_bars(self) -> list:
+    def _cutoff_bars(self, obst: list) -> list:
         """#4 hoops @ 12 Max round the cutoff's section, along the end wall
         and both returns; at each hoop, "2-#4 [hairpin] @ 12 Max", one each
         side of it, their legs `hairpin_leg` down inside the longitudinals;
-        and #4 @ 12 Max down each face, run along it."""
+        and #4 @ 12 Max down each face, one U-shaped bar a face and level
+        round the end wall and both returns. The hoops' and hairpins' tops
+        tuck under the apron's invert top #4; the end wall's hoops stand
+        midway between the invert's #4, the returns' each as far past the
+        last as 12" Max allows while clear of the bars that come down
+        through them (`obst`)."""
         n, ce, L, W = self.name, self.ce, self.L, self.W
         host = f"{n} wingwall cutoff"
+        cg = self._cage()
+        db = cg.db
         rh = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
-        h = rh.db / 2
-        z_hi, z_lo = -self.c - h, -CUTOFF_D + ce + h
-        a_lo, a_hi = ce + h, CUTOFF_T - ce - h   # across the 1'-0", each face
+        rl = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
+        rp = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
+        z_hi, z_lo, a_lo, a_hi = cg.z_hi, cg.z_lo, cg.a_lo, cg.a_hi
 
         def hoop(pt):
             """A closed loop in the section through `pt(u, z)`, its tail one
@@ -423,16 +622,13 @@ class TypeE:
             tail = pt(a_lo, z_hi - rh.hook)
             return ring + [tail]
 
-        rl = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
-        rp = RebarBuilder(size=4, cover_in=EARTH_CLR_IN, spacing_in=MAX_SP_IN)
-        p_lo = a_lo + rh.db / 2 + rl.db + rp.db / 2   # inside the longitudinals
-        p_hi = a_hi - rh.db / 2 - rl.db - rp.db / 2
+        p_lo, p_hi = cg.o_out + db, cg.o_in - db     # inside the longitudinals
         p_bot = z_hi - self.hairpin_leg
-        if p_bot - rp.db / 2 < -CUTOFF_D + ce - 1e-9:
+        if p_bot - db / 2 < -CUTOFF_D + ce - 1e-9:
             raise ValueError(f"{n}: hairpin_leg_ft {self.hairpin_leg} runs "
                              f"out of the cutoff's bottom")
-        off = rh.db / 2 + rp.db / 2                   # beside the hoop
-        m = ce + off + rp.db / 2         # a station's hairpins inside cover
+        off = db                                      # beside the hoop
+        m = ce + off + db / 2            # a station's hairpins inside cover
 
         def hairpins(pt, s):
             for ds in (-off, off):
@@ -441,31 +637,28 @@ class TypeE:
                                          pt(p_hi, z_hi, s + ds),
                                          pt(p_hi, p_bot, s + ds)], "U")
 
-        for y in bar_stations(m, W - m, MAX_SP_IN * _IN):            # end wall
+        ys = self._invert_ys()
+        for y in [(a + b) / 2 for a, b in zip(ys, ys[1:])]:        # end wall
+            if not CUTOFF_T <= y <= W - CUTOFF_T:
+                continue
             rh.bar("hoop", host, hoop(lambda u, z: (L - CUTOFF_T + u, y, z)),
                    "profiled")
             hairpins(lambda u, z, s: (L - CUTOFF_T + u, s, z), y)
-        for x in bar_stations(self.x_cut + m, L - CUTOFF_T, MAX_SP_IN * _IN):
-            for side in ("left", "right"):                            # returns
+        gaps = [(x, off + db / 2 + rad) for x, rad in obst]
+        for x in _max_stations(self.x_cut + m, L - CUTOFF_T,         # returns
+                               MAX_SP_IN * _IN, gaps, 2 * off + db):
+            for side in ("left", "right"):
                 rh.bar("hoop", host, hoop(
                     lambda u, z: (x, self._y(side, u), z)), "profiled")
                 hairpins(lambda u, z, s, side=side: (s, self._y(side, u), z),
                          x)
 
-        span = z_hi - z_lo
-        nz = math.ceil(span / (MAX_SP_IN * _IN) - 1e-9) + 1
-        zs = [z_lo + i * span / (nz - 1) for i in range(nz)]
-        d = rh.db / 2 + rl.db / 2              # inside the hoops
-        for z in zs:
-            for u in (a_lo + d, a_hi - d):
-                x = L - CUTOFF_T + u
+        x_s = self.x_cut + ce + db / 2          # 3" clear of the returns' start
+        for z in cg.zs:
+            for o in (cg.o_out, cg.o_in):
                 rl.bar("cutoff longitudinal", host,
-                       [(x, ce, z), (x, W - ce, z)], "straight")
-                for side in ("left", "right"):
-                    y = self._y(side, u)
-                    rl.bar("cutoff longitudinal", host,
-                           [(self.x_cut + ce, y, z), (L - ce, y, z)],
-                           "straight")
+                       [(x_s, o, z), (L - o, o, z), (L - o, W - o, z),
+                        (x_s, W - o, z)], "U")
         return rh.bars + rp.bars + rl.bars
 
 
