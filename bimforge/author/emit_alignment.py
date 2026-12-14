@@ -227,21 +227,21 @@ def emit_alignments(run, f, models, ctx, site) -> dict:
     return out
 
 
-class _Directrices(dict):
-    """emit_alignments' {sweep_key: IfcCurve}, whose flat gradient curves
-    (alignments with no profile) are written on the first `get`."""
+class _Directrices:
+    """emit_alignments' {sweep_key: IfcCurve}, read with `get` alone: a flat
+    gradient curve (an alignment with no profile) is written on its first
+    `get`. Not a dict, so nothing can count or iterate curves not yet made."""
 
     def __init__(self, f):
-        super().__init__()
-        self.f, self.flat = f, {}
+        self.f, self.curves, self.flat = f, {}, {}
+
+    def __setitem__(self, key, curve):
+        self.curves[key] = curve
 
     def get(self, key, default=None):
         if key in self.flat:
-            self[key] = _flat_gradient_curve(self.f, *self.flat.pop(key))
-        return super().get(key, default)
-
-    def __contains__(self, key):
-        return key in self.flat or super().__contains__(key)
+            self.curves[key] = _flat_gradient_curve(self.f, *self.flat.pop(key))
+        return self.curves.get(key, default)
 
     def __bool__(self):
-        return bool(self.flat) or super().__len__() > 0
+        return bool(self.curves or self.flat)
