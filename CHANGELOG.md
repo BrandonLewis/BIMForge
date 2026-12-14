@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## 0.1.139 — 2026-12-13
+## 0.1.140 — 2026-12-13
 
 **For IFC readers: a ground surface's flat parts are polygons, and an IFC
 can be written zipped (G.10j).** The TERRAIN and the design grades
@@ -19,6 +19,26 @@ A reader that walked `CoordIndex` triples reads `Faces` instead.
 writers all take one), writes the model as a zip of one deflated member,
 `<stem>.ifc`, with a fixed timestamp, so an unchanged model writes the
 same bytes.
+
+**For model writers and IFC readers: a model may hold several existing
+grounds (G.10i).** Each TERRAIN is named for its source and none is merged
+or picked first. A corridor's cuts void the TERRAIN its own ground added,
+and an unhosted excavation beside several TERRAINs is warned without one
+being suggested. The post gate warns, by name, of any two TERRAINs whose
+plan outlines share area, and keeps the outputs.
+
+**For culvert-wingwall specs and IFC readers: no two D85 Type E bars
+overlap.** The L bars and the #5 along the top turn down side by side, as
+D85's longitudinal section draws them; e stops on the bottom mat; the n
+legs come down past the k's bend; the cutoff's longitudinals are one U bar
+a face and level round the end wall and both returns, its hoops tuck under
+the invert top #4, and the returns' hoops stand clear of the bars coming
+down through them. Every earth face, the end face included, has 3" clear.
+On bigger boxes the first table k no longer lands on the last b. The
+example's WWE has 28 fewer bars; every element that remains keeps its
+GlobalId.
+
+## 0.1.139 — 2026-12-13
 
 **For culvert-wingwall specs and IFC readers: D85 Type E is built as the
 sheet draws it.** A `stepped` wingwall was a cantilever on a footing with a
@@ -41,13 +61,7 @@ cutoff), e, L and the #5 along the top (along the slope, the 1'-6" leg,
 the upper end through the D82 parapet to a 90 hook square to the
 slope), the horizontals and
 invert bars (3'-0" into the box where drawn), and the cutoff's hoops,
-hairpins and longitudinals. No two bars overlap: the L bars and the #5
-along the top turn down side by side, as D85's longitudinal section draws
-them; e stops on the bottom mat; the n legs come down past the k's bend;
-the cutoff's longitudinals are one U bar a face and level round the end
-wall and both returns, its hoops tuck under the invert top #4, and the
-returns' hoops stand clear of the bars coming down through them. Every
-earth face, the end face included, has 3" clear. The spec takes `box` (S, H, T1, T2, T3, a, b,
+hairpins and longitudinals. The spec takes `box` (S, H, T1, T2, T3, a, b,
 B and e, as the box's D80 row reads), `top_h_ft`, `rise_ft`, `n_steps`,
 and, with no defaults since D85 does not dimension them, `L_spacing_in`
 and `hairpin_leg_ft`; it no longer takes `steps`, `stem_t_ft`, `toe_ft`,
