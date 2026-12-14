@@ -184,7 +184,10 @@ def emit_alignments(run, f, models, ctx, site) -> dict:
     """Write each swept-along alignment; returns {(id(al), id(profile),
     id(origin)): IfcGradientCurve} for the sweep emitter — the profile's
     gradient curve, or with no profile a flat one over the horizontal
-    composite curve (_flat_gradient_curve).
+    composite curve (_flat_gradient_curve), made the first time a sweep
+    asks for it: an alignment nothing sweeps along (one a model only
+    declares) gets none, which would otherwise be 9 entities no product
+    references (bSI IFC106).
 
     The alignment is aggregated to the IfcProject (IFC4.3 concept template
     4.1.4.1.1, which ifcopenshell.api does) and referenced into the site, so
@@ -200,7 +203,7 @@ def emit_alignments(run, f, models, ctx, site) -> dict:
         return {}
     import ifcopenshell.api.alignment as api
     k = ctx.ft_to_m
-    out = {}
+    out = _Directrices(f)
     names: dict[str, int] = {}
     for al, prof, origin in found:
         n = names[al.name] = names.get(al.name, 0) + 1
@@ -216,7 +219,29 @@ def emit_alignments(run, f, models, ctx, site) -> dict:
         run("spatial.reference_structure", f, products=[ifc_al],
             relating_structure=site)
         curve = api.get_curve(ifc_al)
+        key = (id(al), id(prof), id(origin))
         if prof is None:
-            curve = _flat_gradient_curve(f, curve, (al.s_end - al.s_start) * k)
-        out[(id(al), id(prof), id(origin))] = curve
+            out.flat[key] = (curve, (al.s_end - al.s_start) * k)
+        else:
+            out[key] = curve
     return out
+
+
+class _Directrices(dict):
+    """emit_alignments' {sweep_key: IfcCurve}, whose flat gradient curves
+    (alignments with no profile) are written on the first `get`."""
+
+    def __init__(self, f):
+        super().__init__()
+        self.f, self.flat = f, {}
+
+    def get(self, key, default=None):
+        if key in self.flat:
+            self[key] = _flat_gradient_curve(self.f, *self.flat.pop(key))
+        return super().get(key, default)
+
+    def __contains__(self, key):
+        return key in self.flat or super().__contains__(key)
+
+    def __bool__(self):
+        return bool(self.flat) or super().__len__() > 0
