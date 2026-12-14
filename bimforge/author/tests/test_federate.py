@@ -332,3 +332,70 @@ def test_a_finished_grade_in_the_site_keeps_a_building_source(tmp_path):
     assert E.get_container(footing).Name == "Wall"
     # three products, none taken as one the source put in its site
     assert (res.products, res.facilities, res.site_products) == (3, 0, 0)
+
+
+@pytest.mark.parametrize("text, design", [
+    ("FG", True), ("fg surface", True), ("FG_2024", True), ("Site-FG", True),
+    ("Finished Grade", True), ("finish grade", True), ("FINISHEDGRADE", True),
+    ("Finished_grade", True), ("Proposed surface", True), ("Design TIN", True),
+    ("SUBGRADE", True), ("Sub-grade", True), ("top of sub grade", True),
+    ("Existing ground", False), ("Existing ground - design plane", False),
+    ("EG", False), ("Original ground", False), ("Halfgrade 2", False),
+    ("Undesigned", False), ("LOFG", False), ("", False), (None, False)])
+def test_what_reads_as_a_design_grade(text, design):
+    from bimforge.author.federate import _reads_as_design_grade
+    assert _reads_as_design_grade(text) is design
+
+
+def _ground_reading(path, **attrs):
+    """_wall_on_ground with its TERRAIN's attributes set as another tool
+    might have written them."""
+    import ifcopenshell
+    _wall_on_ground(path)
+    f = ifcopenshell.open(str(path))
+    (g,) = f.by_type("IfcGeographicElement")
+    for k, v in attrs.items():
+        setattr(g, k, v)
+    f.write(str(path))
+
+
+ROLES = "FINISHEDGRADE, EXCAVATIONGRADE, BACKFILLGRADE, SUBGRADE"
+
+
+@pytest.mark.parametrize("attrs, said", [
+    ({"Name": "FG 2024"}, "its Name 'FG 2024'"),
+    ({"ObjectType": "Proposed"}, "its ObjectType 'Proposed'"),
+    ({"Description": "finish grade from the designer"},
+     "its Description 'finish grade from the designer'"),
+])
+def test_a_terrain_read_as_a_design_grade_is_warned_not_retagged(
+        tmp_path, attrs, said):
+    import ifcopenshell
+    src = tmp_path / "s.ifc"
+    _ground_reading(src, **attrs)
+    name = attrs.get("Name", "Existing ground")
+    want = (f"s.ifc: {name!r} is a TERRAIN, which is read as the existing "
+            f"ground, but {said} reads as a design grade. If it is one, "
+            f"write it as an IfcGeographicElement USERDEFINED with ObjectType "
+            f"one of {ROLES}; federate leaves it as it is.")
+    out = tmp_path / "fed.ifc"
+    with pytest.warns(UserWarning) as caught:
+        res = federate([(src, "Wall")], str(out), _ctx())
+    assert [str(w.message) for w in caught
+            if "design grade" in str(w.message)] == [want]
+    assert res.warnings == [want]
+    (g,) = ifcopenshell.open(str(out)).by_type("IfcGeographicElement")
+    assert (g.PredefinedType, g.Name) == ("TERRAIN", name)
+    for k, v in attrs.items():
+        assert getattr(g, k) == v
+
+
+def test_the_existing_ground_and_a_finished_grade_are_not_warned(tmp_path):
+    import warnings
+    src = tmp_path / "s.ifc"
+    _wall_on_ground(src, finished=True)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        res = federate([(src, "Wall")], str(tmp_path / "fed.ifc"), _ctx())
+    assert res.warnings == []
+    assert not [w for w in caught if "design grade" in str(w.message)]
