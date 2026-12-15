@@ -2,6 +2,18 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## 0.1.141 — 2026-12-14
+
+**For IFC readers: an alignment nothing sweeps along writes no gradient
+curve.** An alignment with no vertical profile got a level IfcGradientCurve
+(with its IfcCurveSegment, IfcLine and placement) whether or not a sweep ran
+on it, so a model that only declares its alignments left 9 entities no
+product references per alignment, which buildingSMART's IFC106 flags. The
+curve is now written the first time a sweep needs it; a sweep gets the same
+curve as before (#187).
+
+0.1.140 was never published to PyPI; this release carries its changes too.
+
 ## 0.1.140 — 2026-12-13
 
 **For IFC readers: a ground surface's flat parts are polygons, and an IFC
