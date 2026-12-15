@@ -1,7 +1,12 @@
 """The spec's `terrain:` block (roadmap G.9): a model's one existing ground.
 
 `terrain: {source, cache, margin_ft, spacing_m, vshift_m}` names the USGS
-3DEP ground a model carries as its TERRAIN element, for any family. The
+3DEP ground a model carries as its TERRAIN element, for any family;
+`terrain: {source: landxml, file, surface, margin_ft, vshift_m}` names a
+designer's LandXML TIN instead (G.10e), clipped to the model's footprint
+grown by `margin_ft`, in the project's datum unless `vshift_m` says
+otherwise. A top-level `surfaces:` list adds design grades beside it, each
+`{role, source: landxml, file, surface, name, margin_ft}`. The
 road corridor calculates against the same ground (`ground: {source:
 terrain}`). 3DEP heights are NAVD88; the shift to the project's datum comes
 from `vshift_m`, else from `project.vertical_datum` (`terrain_vshift`).
@@ -15,9 +20,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 #: the keys a `terrain:` block may hold
-KEYS = ("source", "cache", "margin_ft", "spacing_m", "vshift_m")
-#: dem: the 3DEP 1 m DEM; lpc: the lidar point cloud's bare earth
-SOURCES = ("dem", "lpc")
+KEYS = ("source", "cache", "margin_ft", "spacing_m", "vshift_m", "file",
+        "surface")
+#: dem: the 3DEP 1 m DEM; lpc: the lidar point cloud's bare earth;
+#: landxml: a designer's TIN (`file`, `surface`)
+SOURCES = ("dem", "lpc", "landxml")
+#: the keys one `surfaces:` entry may hold
+SURFACE_KEYS = ("role", "source", "file", "surface", "name", "margin_ft",
+                "vshift_m")
 
 
 @dataclass
@@ -33,6 +43,22 @@ class TerrainSpec:
     spacing_m: float = 1.0
     vshift_m: float | None = None
     refresh: bool = False
+    file: str | None = None
+    surface: str | None = None
+
+
+@dataclass
+class SurfaceSpec:
+    """One `surfaces:` entry: a design grade of `role` (attach.SURFACE_ROLES)
+    read from a LandXML `surface`; clipped to the footprint grown by
+    `margin_ft` when given, else whole."""
+
+    role: str
+    file: str
+    surface: str | None = None
+    name: str | None = None
+    margin_ft: float | None = None
+    vshift_m: float | None = None
 
 
 def parse(block, base_dir, where: str = "terrain") -> TerrainSpec:
@@ -46,12 +72,30 @@ def parse(block, base_dir, where: str = "terrain") -> TerrainSpec:
     if unknown:
         raise ValueError(f"{where}: unknown keys {unknown}; it takes "
                          f"{', '.join(KEYS)}")
+    source = str(block.get("source", "dem")).lower()
+    if source not in SOURCES:
+        raise ValueError(f"{where}: source {block['source']!r} is not dem, "
+                         f"lpc or landxml")
+    if source == "landxml":
+        if not block.get("file"):
+            raise ValueError(f"{where}: source landxml needs `file`")
+        for k in ("cache", "spacing_m"):
+            if k in block:
+                raise ValueError(f"{where}: `{k}` is for 3DEP; a landxml "
+                                 f"ground is read whole from its file")
+        vs = block.get("vshift_m")
+        return TerrainSpec(cache="", source=source,
+                           margin_ft=float(block.get("margin_ft", 200.0)),
+                           vshift_m=None if vs is None else float(vs),
+                           file=_resolve(block["file"], base_dir),
+                           surface=(None if block.get("surface") is None
+                                    else str(block["surface"])))
+    for k in ("file", "surface"):
+        if k in block:
+            raise ValueError(f"{where}: `{k}` is for source landxml")
     if not block.get("cache"):
         raise ValueError(f"{where}: needs `cache`, the path stem its "
                          f"downloads are kept under")
-    source = str(block.get("source", "dem")).lower()
-    if source not in SOURCES:
-        raise ValueError(f"{where}: source {block['source']!r} is not dem or lpc")
     cache = Path(str(block["cache"]))
     if base_dir is not None and not cache.is_absolute():
         cache = Path(base_dir) / cache
@@ -60,6 +104,45 @@ def parse(block, base_dir, where: str = "terrain") -> TerrainSpec:
                        margin_ft=float(block.get("margin_ft", 200.0)),
                        spacing_m=float(block.get("spacing_m", 1.0)),
                        vshift_m=None if vs is None else float(vs))
+
+
+def _resolve(path, base_dir) -> str:
+    p = Path(str(path))
+    if base_dir is not None and not p.is_absolute():
+        p = Path(base_dir) / p
+    return str(p)
+
+
+def parse_surfaces(block, base_dir, where: str = "surfaces") -> list:
+    """The `surfaces:` list as SurfaceSpecs."""
+    from bimforge.terrain.attach import SURFACE_ROLES
+    if not isinstance(block, list):
+        raise ValueError(f"{where}: must be a list of {{role, source, file, "  # noqa: TRY004
+                         f"surface, name, margin_ft, vshift_m}}")
+    out = []
+    for i, b in enumerate(block):
+        w = f"{where}[{i}]"
+        if not isinstance(b, dict):
+            raise ValueError(f"{w}: must be a mapping")  # noqa: TRY004
+        unknown = sorted(set(b) - set(SURFACE_KEYS))
+        if unknown:
+            raise ValueError(f"{w}: unknown keys {unknown}; it takes "
+                             f"{', '.join(SURFACE_KEYS)}")
+        if str(b.get("source", "landxml")).lower() != "landxml":
+            raise ValueError(f"{w}: source {b['source']!r}; a design surface "
+                             f"is read from landxml")
+        if b.get("role") not in SURFACE_ROLES:
+            raise ValueError(f"{w}: role {b.get('role')!r} is not one of "
+                             f"{sorted(SURFACE_ROLES)}")
+        if not b.get("file"):
+            raise ValueError(f"{w}: needs `file`")
+        out.append(SurfaceSpec(
+            role=b["role"], file=_resolve(b["file"], base_dir),
+            surface=None if b.get("surface") is None else str(b["surface"]),
+            name=None if b.get("name") is None else str(b["name"]),
+            margin_ft=None if b.get("margin_ft") is None else float(b["margin_ft"]),
+            vshift_m=None if b.get("vshift_m") is None else float(b["vshift_m"])))
+    return out
 
 
 def from_ground(gp: dict, where: str = "ground: source 3dep") -> TerrainSpec:
@@ -162,6 +245,8 @@ def attach_over(model, ctx, ts: TerrainSpec, bbox_ft, *, log=print) -> tuple:
     from bimforge.terrain.attach import attach_terrain, fetch_grid, to_model_frame
     if ctx is None or ctx.epsg is None:
         raise ValueError("terrain: needs project.epsg")
+    if ts.source == "landxml":
+        return _attach_landxml(model, ctx, ts, bbox_ft, log=log)
     c = crs_per_ft(ctx)
     spacing = ts.spacing_m / crs_unit(ctx.epsg)[1]       # in CRS units
     margin = max(ts.margin_ft, 2.0 * ts.spacing_m / ctx.ft_to_m)
@@ -181,6 +266,83 @@ def attach_over(model, ctx, ts: TerrainSpec, bbox_ft, *, log=print) -> tuple:
                         grid=grid, refresh=ts.refresh, log=log)
     to_model_frame(el, ctx)
     return el, grid, shift
+
+
+def _read_tin(ctx, file, surface, bbox_ft, margin_ft, vshift_m, where, log):
+    """A LandXML surface as ((n, e, z) survey-feet verts, tris, provenance,
+    points array), clipped to `bbox_ft` grown by `margin_ft` (no clip when
+    either is None)."""
+    from bimforge.bim.georef import crs_unit
+    from bimforge.terrain import landxml as LX
+    s = LX.read_surface(file, surface)
+    k = LX.to_crs_scale(s.linear_unit, crs_unit(ctx.epsg)[1])   # CRS / file
+    c = crs_per_ft(ctx)                                          # CRS / ft
+    pts = s.points * (k / c)                     # survey feet, z in feet too
+    faces = s.faces
+    if bbox_ft is not None and margin_ft is not None:
+        e0, n0, e1, n1 = bbox_ft
+        m = float(margin_ft)
+        pts, faces = LX.clip(pts, faces, (e0 - m, n0 - m, e1 + m, n1 + m))
+        if not len(faces):
+            raise ValueError(f"{where}: surface {s.name!r} in {s.source_file} "
+                             f"does not reach the model's footprint "
+                             f"(E {e0:,.0f} to {e1:,.0f}, N {n0:,.0f} to "
+                             f"{n1:,.0f}, +{m:g} ft)")
+    shift_m = float(vshift_m or 0.0)
+    if shift_m:
+        pts = pts.copy()
+        pts[:, 2] -= shift_m / ctx.ft_to_m
+    prov = s.provenance()
+    prov.update({"Points": int(len(pts)), "Faces": int(len(faces)),
+                 "AppliedVerticalShift": shift_m,
+                 "VerticalShiftSource": ("spec vshift_m" if shift_m else
+                                         "designer surface: project datum"),
+                 "Clipped": bbox_ft is not None and margin_ft is not None})
+    if prov["Clipped"]:
+        prov["ClipMarginFt"] = float(margin_ft)
+    log(f"{where}: {s.name} from {s.source_file}: {len(pts):,} points, "
+        f"{len(faces):,} faces ({s.linear_unit}, x{k / c:.9g} to survey ft)")
+    verts = [tuple(p) for p in pts.tolist()]
+    return verts, faces.tolist(), prov, pts
+
+
+def _attach_landxml(model, ctx, ts: TerrainSpec, bbox_ft, *, log=print):
+    """The terrain block's LandXML TIN as the TERRAIN element. Returns
+    (element, TinGround, shift_m): the corridor measures on the TIN."""
+    from bimforge.author.corridor.ground import TinGround
+    from bimforge.terrain.attach import add_terrain, to_model_frame
+    verts, tris, prov, pts = _read_tin(ctx, ts.file, ts.surface, bbox_ft,
+                                       ts.margin_ft, ts.vshift_m, "terrain",
+                                       log)
+    el = add_terrain(model, f"Existing ground - {prov['SourceSurface']}",
+                     verts, tris, prov)
+    to_model_frame(el, ctx)
+    return el, TinGround(pts, tris), float(ts.vshift_m or 0.0)
+
+
+def add_spec_surfaces(model, ctx, surfaces, *, log=print) -> list:
+    """The spec's `surfaces:` design grades, each clipped to the model's
+    footprint grown by its `margin_ft` (whole when it gives none). Returns
+    the elements added."""
+    from bimforge.terrain.attach import (SURFACE_ROLES, add_surface,
+                                         to_model_frame)
+    if not surfaces:
+        return []
+    if ctx is None or ctx.epsg is None:
+        raise ValueError("surfaces: needs project.epsg")
+    bbox = None
+    if any(s.margin_ft is not None for s in surfaces):
+        bbox = model_footprint(model, ctx)
+    out = []
+    for i, s in enumerate(surfaces):
+        verts, tris, prov, _pts = _read_tin(
+            ctx, s.file, s.surface, bbox if s.margin_ft is not None else None,
+            s.margin_ft, s.vshift_m, f"surfaces[{i}]", log)
+        name = s.name or f"{SURFACE_ROLES[s.role].title()} - {prov['SourceSurface']}"
+        el = add_surface(model, name, s.role, verts, tris, prov)
+        to_model_frame(el, ctx)
+        out.append(el)
+    return out
 
 
 def add_spec_terrain(model, ctx, ts: TerrainSpec, *, log=print):
@@ -204,6 +366,17 @@ def report_lines(el, ctx, ts: TerrainSpec) -> list:
     y0, y1 = min(p[1] for p in v), max(p[1] for p in v)
     unit = spacing_unit(ctx.epsg) or "CRS units"
     p = el.geometry.get("provenance") or {}
+    if ts.source == "landxml":
+        return [el.name,
+                (f"  footprint: E {(x0 + ctx.base_e) * c:,.1f} to "
+                 f"{(x1 + ctx.base_e) * c:,.1f}, N {(y0 + ctx.base_n) * c:,.1f} "
+                 f"to {(y1 + ctx.base_n) * c:,.1f} {unit} "
+                 f"({x1 - x0:,.0f} x {y1 - y0:,.0f} ft)"),
+                f"  TIN: {p.get('Points', len(v)):,} points, "
+                f"{p.get('Faces', 0):,} faces",
+                f"  source: {p.get('Source', '')} ({p.get('SourceFile', '')})",
+                f"  shift {-float(p.get('AppliedVerticalShift', 0.0)):.3f} m "
+                f"({p.get('VerticalShiftSource', '')})"]
     lines = [
         el.name,
         (f"  footprint: E {(x0 + ctx.base_e) * c:,.1f} to "

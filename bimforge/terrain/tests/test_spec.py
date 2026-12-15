@@ -34,7 +34,7 @@ def test_parse_defaults_and_resolves_the_cache_against_the_spec(tmp_path):
 
 @pytest.mark.parametrize("block, match", [
     ({}, "needs `cache`"),
-    ({"cache": "x", "source": "srtm"}, "not dem or lpc"),
+    ({"cache": "x", "source": "srtm"}, "not dem, lpc or landxml"),
     ({"cache": "x", "bbox": [0, 0, 1, 1]}, r"unknown keys \['bbox'\]"),
     ("dem", "must be a mapping"),
 ])

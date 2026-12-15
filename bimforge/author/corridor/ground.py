@@ -391,6 +391,8 @@ def from_params(gp: dict, alignment, ctx, reach: float, model, log=print,
         target = model if model is not None else StructureModel("ground", ctx)
         _el, grid, shift = attach_over(target, ctx, terrain,
                                        footprint(alignment, reach), log=log)
+        if isinstance(grid, TinGround):     # a landxml terrain (G.10e)
+            return grid
         return GridGround(grid, ctx.ft_to_m, shift, crs_per_ft=crs_per_ft(ctx))
     raise ValueError(f"ground: source {gp.get('source') if gp else None!r} is "
                      f"not plane, terrain or 3dep")

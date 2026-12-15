@@ -2,6 +2,25 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## 0.1.142 — 2026-12-15
+
+**For model writers: a designer's LandXML surface is the ground or a design
+grade (G.10e, first part).** `terrain: {source: landxml, file, surface,
+margin_ft, vshift_m}` reads a LandXML 1.2 `<Surface>` TIN as the model's
+TERRAIN, clipped to the model's footprint grown by `margin_ft` (200 ft by
+default), in the project's datum unless `vshift_m` says otherwise; a road
+corridor's `ground: {source: terrain}` then measures on the TIN itself
+(`TinGround`), not a resampled grid. A new top-level `surfaces:` list adds
+design grades beside it, each `{role, source: landxml, file, surface, name,
+margin_ft, vshift_m}`, written by `attach.add_surface` (role `finished` is
+FINISHEDGRADE), whole unless `margin_ft` is given. `bimforge.terrain.landxml`
+reads the file incrementally: points northing first, faces by point id, a
+hidden face (`i="1"`) left out and counted. A foot file under a foot CRS is
+read in the CRS's own foot whichever foot each names, since Civil 3D labels
+drawing units loosely and a 2 ppm rescale moves a state-plane point feet; a
+metre file under a foot CRS, or the reverse, is scaled. The classifier for
+unlabelled surfaces and the cross-section check points are still to come.
+
 ## 0.1.141 — 2026-12-14
 
 **For IFC readers: an alignment nothing sweeps along writes no gradient
