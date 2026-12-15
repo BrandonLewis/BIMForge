@@ -142,6 +142,22 @@ def test_without_a_profile_the_sweep_runs_on_a_flat_gradient_curve(tmp_path):
     assert gate._ifc_representation_type_check(m, out) == []
 
 
+def test_a_declared_alignment_with_no_profile_writes_no_gradient_curve(tmp_path):
+    """Nothing sweeps along a declared alignment, so its flat directrix would
+    be an orphan resource (bSI IFC106: 9 unreferenced entities per alignment).
+    Only the plan curve is written, and it hangs off the IfcAlignment."""
+    ctx = _model(profile=False)[0].ctx
+    m = StructureModel("declared", ctx)
+    m.alignments.append((Alignment(POB, RUN, name="ML"), None))
+    _out, f = _emit(tmp_path, m)
+    (ifc_al,) = f.by_type("IfcAlignment")
+    assert not f.by_type("IfcGradientCurve")
+    assert f.by_type("IfcCompositeCurve", include_subtypes=False)
+    lg = ifcopenshell.validate.json_logger()
+    ifcopenshell.validate.validate(f, lg)
+    assert lg.statements == []
+
+
 def test_alignment_passes_the_gate_and_validates(tmp_path):
     m, *_ = _model()
     out, f = _emit(tmp_path, m)
