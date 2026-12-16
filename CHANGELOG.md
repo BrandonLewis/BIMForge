@@ -2,6 +2,21 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For IFC readers: ground surfaces are triangles again by default; merged
+faces are opt-in (G.10j).** This changes the default back from 0.1.140 and
+0.1.141, which wrote the TERRAIN and the design grades with their coplanar
+triangles merged into an IfcPolygonalFaceSet. A ground surface is now an
+IfcTriangulatedFaceSet of exactly the points and triangles it was given, in
+their order, none welded, merged or dropped, so a TIN round-trips vertex for
+vertex and a reader that knows only triangles sees the ground and grades.
+`attach.add_terrain` and `attach.add_surface` take `faces="merged"` to get
+the 0.1.140 polygons; `faces="triangles"` is the default, and any other
+value is refused. `.ifczip` output is unchanged.
+
+0.1.140 was published to PyPI after 0.1.141's note said otherwise.
+
 ## 0.1.141 — 2026-12-14
 
 **For IFC readers: an alignment nothing sweeps along writes no gradient
