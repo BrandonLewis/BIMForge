@@ -89,12 +89,15 @@ cached grid that covers the new footprint is used as it is, another
 `--refresh` re-bins the LAZ tiles already on disk, downloading only the ones
 missing (delete the `<cache>-LPC` folder to download them all again).
 
-A ground surface (the TERRAIN, or a design grade) is written losslessly in
-fewer faces: triangles that lie in one plane and meet edge to edge are one
+A ground surface (the TERRAIN, or a design grade) is written as an
+IfcTriangulatedFaceSet of exactly its own points and triangles, in their
+order, so a TIN round-trips vertex for vertex. `attach.add_terrain` and
+`attach.add_surface` with `faces="merged"` write it losslessly in fewer
+faces instead: triangles that lie in one plane and meet edge to edge are one
 IfcIndexedPolygonalFace of an IfcPolygonalFaceSet (with its holes, an
 IfcIndexedPolygonalFaceWithVoids), every point one of the mesh's own,
 unmoved, and every corner a neighbour ends at kept, so the area and plan
-footprint are the mesh's. A ground where nothing merges stays an
+footprint are the mesh's; a ground where nothing merges stays an
 IfcTriangulatedFaceSet. `est-bim build --ifczip`, or any IFC output named
 `.ifczip`, writes buildingSMART's zipped form: one deflated member,
 `<stem>.ifc`, and nothing else.

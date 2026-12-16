@@ -75,7 +75,6 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcGeometricRepresentationSubContext | build, dxf2bim | both |
 | IfcGradientCurve | build | IFC4X3 |
 | IfcIndexedPolyCurve | build, dxf2bim | both |
-| IfcIndexedPolygonalFace | build | both |
 | IfcLaborResource | estimate-model, schedule + cost5d | both |
 | IfcLine | build | IFC4X3 |
 | IfcLinearPlacement | build | IFC4X3 |
@@ -102,7 +101,6 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcPlateType | build | both |
 | IfcPointByDistanceExpression | build | IFC4X3 |
 | IfcPolyLoop | build | both |
-| IfcPolygonalFaceSet | build | both |
 | IfcPolyline | build | both |
 | IfcPolynomialCurve | build | IFC4X3 |
 | IfcPresentationLayerAssignment | build | both |
