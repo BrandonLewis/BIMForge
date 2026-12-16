@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.142 — 2026-12-16
 
 **For IFC readers: ground surfaces are triangles again by default; merged
 faces are opt-in (G.10j).** This changes the default back from 0.1.140 and
