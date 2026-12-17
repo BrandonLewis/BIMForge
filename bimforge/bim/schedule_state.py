@@ -1,9 +1,10 @@
 """What stands on a given day: the 4D state an IFC's embedded schedule gives.
 
 Every IfcTask linked to an element (as an output, IfcRelAssignsToProduct,
-which `est-bim schedule` writes (#60) and Bonsai playback reads, or as an
-input, IfcRelAssignsToProcess, which it wrote before) moves it by the task's
-type:
+which `est-bim schedule` writes for what a task builds (#60) and Bonsai
+playback reads, or as an input, IfcRelAssignsToProcess, which it writes for
+what a removal takes away (#182) and wrote for every link before #60) moves
+it by the task's type:
 
 * CONSTRUCTION / INSTALLATION / NOTDEFINED (and no type): the element
   APPEARS at the task's ScheduleStart;

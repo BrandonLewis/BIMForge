@@ -3,14 +3,16 @@
 Authors one `IfcWorkSchedule` (idempotent by name), an `IfcTask` tree from
 the WBS (`IfcRelNests`), `IfcTaskTime` schedule dates, an `IfcWorkCalendar`
 from the canonical work-week + holidays, `IfcRelSequence` from dependencies
-(with lag), and `IfcRelAssignsToProduct` linking each task to the elements
-whose classification code is in the task's `bid_item_codes` — the same
-classification-code spine `ifc_takeoff` reads (docs/ifc-takeoff-contract.md),
-pointed the other way. The elements are the task's OUTPUTS (#60): what a
-construction task puts in place, or what a DEMOLITION / DISMANTLE / REMOVAL
-task takes away (its PredefinedType says which; `schedule_state`). Never an
-input (IfcRelAssignsToProcess), which IFC, Bonsai and other 4D readers take
-as material the task consumes. The KML/KMZ TimeSpan writer reads these dates.
+(with lag), and a link from each task to the elements whose classification
+code is in the task's `bid_item_codes` — the same classification-code spine
+`ifc_takeoff` reads (docs/ifc-takeoff-contract.md), pointed the other way.
+What a task builds is its OUTPUT (#60): IfcRelAssignsToProduct, the task
+related, the element relating. What a DEMOLITION / DISMANTLE / REMOVAL task
+takes away is its INPUT (#182): IfcRelAssignsToProcess, the element related,
+the task relating, as IFC and the earthwork naming standard have it
+(terrain.attach). An IfcEarthworksCut or IfcEarthworksFill is the work done,
+so it stays an output under any task. `schedule_state` moves each element by
+its task's type either way. The KML/KMZ TimeSpan writer reads these dates.
 
 Issue #335 adds what a re-planning consumer needs back out: each task's
 `Bimforge_Task` (canonical TaskId + Wbs, since Identification carries the
@@ -74,6 +76,13 @@ _MONTH_DAYS = (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)   # leap year
 DAY_START = "08:00:00"
 DAY_FINISH = "17:00:00"
 
+# Task types under which a task takes its elements away, so they are its
+# inputs, not its outputs (#182).
+REMOVAL_TYPES = frozenset({"DEMOLITION", "DISMANTLE", "REMOVAL"})
+
+# What earthwork does, not what it takes away: an output under any task.
+_ALWAYS_OUTPUTS = ("IfcEarthworksCut", "IfcEarthworksFill")
+
 
 @dataclass
 class EmbedReport:
@@ -81,7 +90,8 @@ class EmbedReport:
     tasks: int = 0
     tasks_timed: int = 0
     sequences: int = 0
-    assignments: int = 0                 # task->element output links
+    assignments: int = 0                 # task<->element links, both kinds
+    input_assignments: int = 0           # of those, removals' inputs (#182)
     calendars: int = 0                   # named task calendars authored
     bid_item_links: int = 0              # task->owner bid item references
     assigned_elements: int = 0           # distinct elements assigned
@@ -312,10 +322,93 @@ def _set_global_id(model, ent, gid: str, tid: str) -> None:
     ent.GlobalId = gid
 
 
+def takes_away(task) -> bool:
+    """True when `task` takes its elements away (#182): its PredefinedType,
+    or a USERDEFINED one's ObjectType, is in REMOVAL_TYPES."""
+    kind = getattr(task, "PredefinedType", None)
+    if kind == "USERDEFINED":
+        kind = (task.ObjectType or "").upper()
+    return kind in REMOVAL_TYPES
+
+
+def link_elements(model, pairs) -> int:
+    """Link tasks to their elements, each the way IFC reads it (#182): an
+    input (`link_inputs`) when the task takes the element away, else an
+    output (`link_outputs`). An earthworks cut or fill is always an output.
+
+    `pairs` is (element, task), in link order; returns how many are inputs.
+    """
+    inputs, outputs = [], []
+    for el, task in pairs:
+        removed = takes_away(task) and not any(
+            el.is_a(c) for c in _ALWAYS_OUTPUTS)
+        (inputs if removed else outputs).append((el, task))
+    link_outputs(model, outputs)
+    link_inputs(model, inputs)
+    return len(inputs)
+
+
+def _element_inputs(task):
+    """The task's IfcRelAssignsToProcess that holds elements, not crews.
+
+    cost5d.assign_crew relates a crew (a resource) to the task the same
+    way; that relationship is the crew's, so element inputs never join it
+    and a crew never joins this one. None when the task has no such one.
+    """
+    for rel in getattr(task, "OperatesOn", None) or ():
+        if rel.is_a("IfcRelAssignsToProcess") and not any(
+                o.is_a("IfcResource") for o in rel.RelatedObjects or ()):
+            return rel
+    return None
+
+
+def link_inputs(model, pairs) -> None:
+    """Link tasks to the elements they take away (#182): one
+    IfcRelAssignsToProcess per task, the task relating, every element it
+    removes related.
+
+    `pairs` is (element, task), in link order. The mirror of
+    `link_outputs`, built once per task rather than once per pair as
+    `sequence.assign_process` would (that call would also add the element
+    to whichever relationship the task holds first, a crew's included). A
+    task that already holds an element-input relationship has it extended;
+    an element the task already takes is not added twice.
+    """
+    tasks: dict[int, object] = {}
+    elements_of: dict[int, list] = {}
+    for el, task in pairs:
+        tasks[task.id()] = task
+        elements_of.setdefault(task.id(), []).append(el)
+    for tid, els in elements_of.items():
+        task = tasks[tid]
+        rel = _element_inputs(task)
+        # an element any of the task's input relationships holds (one an
+        # older writer shared with a crew, say) is not added again
+        held = {o.id() for r in getattr(task, "OperatesOn", None) or ()
+                if r.is_a("IfcRelAssignsToProcess")
+                for o in r.RelatedObjects or ()}
+        new = []
+        for el in els:
+            if el.id() not in held:
+                held.add(el.id())
+                new.append(el)
+        if not new:
+            continue
+        if rel:
+            rel.RelatedObjects = list(rel.RelatedObjects) + new
+            owner.update_owner_history(model, element=rel)
+        else:
+            model.create_entity(
+                "IfcRelAssignsToProcess", GlobalId=ifcopenshell.guid.new(),
+                OwnerHistory=owner.create_owner_history(model),
+                RelatedObjects=new, RelatingProcess=task)
+
+
 def link_outputs(model, pairs) -> None:
     """Link tasks to the elements they output (#60): one
-    IfcRelAssignsToProduct per element, relating every task that builds it
-    or takes it away.
+    IfcRelAssignsToProduct per element, relating every task that builds it.
+    What a task takes away is its input instead (`link_inputs`, #182);
+    `link_elements` sends each pair the right way.
 
     `pairs` is (element, task), in the order the links should read. This is
     what `sequence.assign_product` writes, done once per element rather than
@@ -358,7 +451,8 @@ def embed_schedule(model, sched: CanonicalSchedule, *,
     """Author `sched` into the open IFC `model` in place; return an EmbedReport.
 
     The model is mutated (caller writes it). Re-running with the same name
-    replaces the prior schedule. Nothing is dropped silently: task codes
+    replaces the prior schedule, its tasks' input and output links with it
+    (`sequence.remove_task` drops both). Nothing is dropped silently: task codes
     that match no element, and elements no task claims, are both
     reported. The IfcWorkSchedule's PredefinedType (#37) is
     `schedule_type`, else the schedule's own, else PLANNED: a bid-time
@@ -527,7 +621,7 @@ def embed_schedule(model, sched: CanonicalSchedule, *,
     # product assignment: code join (narrowed by the task's filters, #365)
     # OR name-regex OR IFC class (slice 5)
     assigned: set = set()
-    outputs: list = []               # (element, task), in link order
+    pairs: list = []                 # (element, task), in link order
     missing_codes: set = set()
     missing_selectors: list = []
     for t in sched.tasks:
@@ -575,11 +669,11 @@ def embed_schedule(model, sched: CanonicalSchedule, *,
             if el.id() in seen:
                 continue
             seen.add(el.id())
-            # the element is the task's output (#60), not an input
-            outputs.append((el, task_by_id[t.id]))
+            # built: the task's output (#60); taken away: its input (#182)
+            pairs.append((el, task_by_id[t.id]))
             report.assignments += 1
             assigned.add(el.id())
-    link_outputs(model, outputs)
+    report.input_assignments = link_elements(model, pairs)
     report.assigned_elements = len(assigned)
     report.codes_without_elements = sorted(missing_codes)
     report.selectors_without_elements = missing_selectors

@@ -4,6 +4,23 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For IFC readers: what a removal takes away is the task's input, not its
+output (#182).** `est-bim schedule` and `est-bim estimate-model` linked every
+task to its elements by IfcRelAssignsToProduct, including what a DEMOLITION,
+DISMANTLE or REMOVAL task removes. Those elements are now the task's inputs:
+one IfcRelAssignsToProcess per task, RelatedObjects the elements it takes
+away and RelatingProcess the task, as IFC and the earthwork naming standard
+have it. What a task builds stays an output, and an IfcEarthworksCut or
+IfcEarthworksFill is an output under any task. A crew stays in its own
+IfcRelAssignsToProcess: `cost5d.assign_crew` no longer adds the crew to
+whichever of the task's relationships comes first, so crews and removed
+elements never share one. Readers take both forms as before
+(`schedule_read.task_elements` reports these links as `"input"`, and
+`schedule_state`, `est-bim kml --schedule` and the 4D dashboard still remove
+the element at the task's start); a re-run replaces the input links with the
+schedule. `schedule4d.link_inputs` and `link_elements` sit beside
+`link_outputs`, and `est-bim schedule` says how many links are inputs.
+
 **For spec authors: design grades from a `surfaces:` block (G.10e, #183).**
 A spec's new top-level `surfaces:` list adds design grades after the model
 and its `terrain:` are built. `{source: landxml, path, surface, role, name}`
@@ -15,7 +32,10 @@ never the Definition's elevMin; the file's `<Units>` (USSurveyFoot, foot or
 metres) are scaled to the project's foot, exactly 1 when they agree. A
 surface not in the file, a file of several surfaces with none named, a
 non-TIN surface or a file in another EPSG code than the project's is
-refused; unlabelled files are not classified. `{source: earthwork}` adds an
+refused; unlabelled files are not classified. A LandXML surface whose vertical
+datum differs from `project.vertical_datum` (compared without case,
+spaces, hyphens or underscores, so "NAVD 88" is NAVD88) is warned and kept
+as written, with no shift. `{source: earthwork}` adds an
 EXCAVATIONGRADE for each structure excavation (an IfcEarthworksCut that is
 not the roadway's CUT) and a BACKFILLGRADE for each structure backfill (an
 IfcEarthworksFill BACKFILL), each read off the element's own body. Without

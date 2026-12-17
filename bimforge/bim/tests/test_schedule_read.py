@@ -330,8 +330,12 @@ def test_task_elements_reads_inputs_and_outputs_alike(sample_ifc):
     assert _undirected(links_in) == _undirected(links_out)
     assert {l["direction"] for ls in links_in.values() for l in ls} == \
         {"input"}
-    assert {l["direction"] for ls in links_out.values() for l in ls} == \
-        {"output"}
+    # as embedded: what the removal takes away is its input (#182), the
+    # rest outputs
+    assert {tid: {l["direction"] for l in ls}  # noqa: E741
+            for tid, ls in links_out.items() if ls} == {
+        "P1": {"output"}, "P2": {"output"}, "RM": {"input"},
+        "DK": {"output"}, "WL": {"output"}}
     assert sorted(l["global_id"] for l in links_in["P1"]) == \
         sorted(cols[:2])
     # the same tasks read back from both
