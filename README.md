@@ -102,6 +102,41 @@ IfcTriangulatedFaceSet. `est-bim build --ifczip`, or any IFC output named
 `.ifczip`, writes buildingSMART's zipped form: one deflated member,
 `<stem>.ifc`, and nothing else.
 
+## Design grades
+
+`terrain:` stays the one existing ground; a top-level `surfaces:` list adds
+design grades, each an IfcGeographicElement USERDEFINED in the IfcSite named
+by its ObjectType (FINISHEDGRADE, EXCAVATIONGRADE, BACKFILLGRADE, SUBGRADE),
+with no pay code. Nothing is added without the block.
+
+```yaml
+surfaces:
+- source: landxml        # a labelled LandXML 1.2 <Surface> TIN
+  path: design.xml       # relative to the spec's directory
+  surface: FG            # its name; needed when the file has several
+  role: finished         # finished (default) | excavation | backfill | subgrade
+  name: Finished grade   # optional; the element's name (default: the surface's)
+- source: earthwork      # a grade per structure excavation and backfill
+  roles: [excavation, backfill]   # optional, both by default
+```
+
+A LandXML surface is read as written: its visible faces in file order and
+the points they use, unmoved; faces marked `i="1"` are left out, so it ends
+at its visible faces (a Boundary is not applied); the elevation range is the
+points', never the Definition's elevMin; points are northing, easting,
+elevation in the file's `<Units>` (USSurveyFoot, foot or metres), scaled to
+the project's foot. A surface not in the file, several with none named, or a
+file in another EPSG code than `project.epsg` is refused. `est-bim
+landxml-surfaces FILE` lists a file's surfaces.
+
+`source: earthwork` writes an EXCAVATIONGRADE for each structure excavation
+(an IfcEarthworksCut that is not the roadway's CUT): the faces of the cut
+solid that do not face up, its bottom and sides, turned to face into the
+dig. It writes a BACKFILLGRADE for each structure backfill (an
+IfcEarthworksFill BACKFILL): the fill's up-facing faces with no fill above,
+its top as placed. Each records the element it came from in BIMForge_Terrain
+`DerivedFrom`. Either entry takes `faces: merged` (above).
+
 ## What a viewer sees
 
 The IFC is written for FreeCAD, Revit and Bonsai as much as for the takeoff:

@@ -653,6 +653,34 @@ def test_a_finished_grade_beside_the_ground_is_conformant(built, tmp_path,
     assert _quantities(f) == _quantities(b)
 
 
+@pytest.mark.parametrize("schema", SCHEMAS)
+def test_design_grades_from_a_spec_are_conformant(tmp_path, schema):
+    """G.10e, #183: a spec's `surfaces:` block, a LandXML finished grade and
+    the grades of a structure excavation and its backfill, built as a user
+    builds it. The file is clean and is written for the normative rules;
+    the grades are open face sets in the IfcSite with no pay code."""
+    pytest.importorskip("manifold3d")
+    import ifcopenshell.util.element as E
+
+    from bimforge.terrain.tests.test_surfaces_spec import (SURFACES,
+                                                           build_dug_box)
+    f, _, _ = build_dug_box(tmp_path, SURFACES,
+                            None if schema == X3 else schema)
+    _clean(f, _label("demo-box-grades", schema))
+    grades = [g for g in f.by_type("IfcGeographicElement")
+              if g.PredefinedType == "USERDEFINED"]
+    assert sorted(g.ObjectType for g in grades) == [
+        "BACKFILLGRADE", "EXCAVATIONGRADE", "FINISHEDGRADE"]
+    site = f.by_type("IfcSite")[0]
+    for g in grades:
+        assert E.get_container(g) == site and not g.HasOpenings
+        (mesh,) = [r for r in g.Representation.Representations
+                   if r.RepresentationIdentifier == "Body"][0].Items
+        assert mesh.is_a("IfcTriangulatedFaceSet") and mesh.Closed is False
+        assert not [r for r in f.by_type("IfcRelAssociatesClassification")
+                    if g in r.RelatedObjects]
+
+
 def _downstream_update(f) -> None:
     """What a downstream tool returns on top of our schedule (#83): its own
     update, a copy of our Build task tied to ours and carrying progress, and

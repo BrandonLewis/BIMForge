@@ -435,6 +435,10 @@ def load_spec(path: Path | str) -> dict:
         raise ValueError(f"{path.name}: "
                          f"{'ground: source 3dep' if old_3dep else 'terrain'}: "
                          f"needs project.epsg")
+    if "surfaces" in spec:      # design grades (G.10, #183), not the ground
+        from bimforge.terrain.surfaces import parse as parse_surfaces
+        spec["_surfaces"] = parse_surfaces(spec["surfaces"], base.resolve(),
+                                           f"{path.name}: surfaces")
     spec["_notes"] = notes
     spec["_dir"] = str(base)
     return spec
@@ -643,6 +647,11 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         from bimforge.terrain.spec import add_spec_terrain
         add_spec_terrain(model, ctx, terrain,
                          log=lambda m: print(m, file=sys.stderr))
+    if spec.get("_surfaces"):
+        # the design grades, after the model and its ground (#183)
+        from bimforge.terrain.surfaces import add_spec_surfaces
+        add_spec_surfaces(model, ctx, spec["_surfaces"],
+                          log=lambda m: print(m, file=sys.stderr))
     pc_mod.apply(model, pc)
     if default is not None:                         # C.13, parts last
         apply_facility_default(model, default, spec["family"],
