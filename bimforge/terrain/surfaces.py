@@ -65,7 +65,8 @@ def _entry(e, base_dir, where) -> SurfaceSpec:
         roles = e.get("roles", list(EARTHWORK_ROLES))
         if isinstance(roles, str):
             roles = [roles]
-        if not roles or any(r not in EARTHWORK_ROLES for r in roles):
+        if (not isinstance(roles, (list, tuple)) or not roles
+                or any(r not in EARTHWORK_ROLES for r in roles)):
             raise ValueError(f"{where}: roles {roles!r} must be some of "
                              f"{list(EARTHWORK_ROLES)}")
         return SurfaceSpec(source, roles=tuple(roles), faces=faces)
@@ -87,8 +88,9 @@ def _entry(e, base_dir, where) -> SurfaceSpec:
 
 def parse(block, base_dir, where: str = "surfaces") -> list:
     """The `surfaces:` list as SurfaceSpecs; a relative `path` resolves
-    against `base_dir` (the spec's directory) unless that is None."""
-    if not isinstance(block, list) or not block:
+    against `base_dir` (the spec's directory) unless that is None. An empty
+    list asks for nothing."""
+    if not isinstance(block, list):
         raise ValueError(f"{where}: must be a list of entries, each with a "
                          f"`source` ({' or '.join(SOURCES)})")
     return [_entry(e, base_dir, f"{where}[{i}]") for i, e in enumerate(block)]

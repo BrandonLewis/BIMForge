@@ -144,7 +144,6 @@ def test_the_grades_change_no_takeoff(tmp_path):
 
 @pytest.mark.parametrize("block, match", [
     ({}, "must be a list"),
-    ([], "must be a list"),
     (["x"], r"surfaces\[0\]: must be a mapping"),
     ([{"source": "npz"}], "source 'npz' is not one of"),
     ([{"source": "landxml"}], "needs `path`"),
@@ -153,11 +152,16 @@ def test_the_grades_change_no_takeoff(tmp_path):
     ([{"source": "landxml", "path": "a.xml", "roles": ["backfill"]}],
      r"unknown keys \['roles'\]"),
     ([{"source": "earthwork", "roles": ["finished"]}], "must be some of"),
+    ([{"source": "earthwork", "roles": 42}], "must be some of"),
     ([{"source": "earthwork", "faces": "quads"}], "faces 'quads'"),
 ])
 def test_a_bad_block_is_refused(block, match):
     with pytest.raises(ValueError, match=match):
         S.parse(block, None)
+
+
+def test_an_empty_block_asks_for_nothing():
+    assert S.parse([], None) == []
 
 
 def test_the_block_parses(tmp_path):

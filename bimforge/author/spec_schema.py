@@ -363,7 +363,7 @@ def _top_level() -> dict:
             "placement": {"type": "object"},
             "terrain": {"type": "object",
                         "description": "bimforge.terrain.spec"},
-            "surfaces": {"type": "array", "minItems": 1,
+            "surfaces": {"type": "array",
                          "items": {"type": "object", "required": ["source"]},
                          "description": "bimforge.terrain.surfaces"},
             "conformance": {"type": "object",
