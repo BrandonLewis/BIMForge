@@ -2,6 +2,25 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For IFC readers: what a removal takes away is the task's input, not its
+output (#182).** `est-bim schedule` and `est-bim estimate-model` linked every
+task to its elements by IfcRelAssignsToProduct, including what a DEMOLITION,
+DISMANTLE or REMOVAL task removes. Those elements are now the task's inputs:
+one IfcRelAssignsToProcess per task, RelatedObjects the elements it takes
+away and RelatingProcess the task, as IFC and the earthwork naming standard
+have it. What a task builds stays an output, and an IfcEarthworksCut or
+IfcEarthworksFill is an output under any task. A crew stays in its own
+IfcRelAssignsToProcess: `cost5d.assign_crew` no longer adds the crew to
+whichever of the task's relationships comes first, so crews and removed
+elements never share one. Readers take both forms as before
+(`schedule_read.task_elements` reports these links as `"input"`, and
+`schedule_state`, `est-bim kml --schedule` and the 4D dashboard still remove
+the element at the task's start); a re-run replaces the input links with the
+schedule. `schedule4d.link_inputs` and `link_elements` sit beside
+`link_outputs`, and `est-bim schedule` says how many links are inputs.
+
 ## 0.1.142 — 2026-12-16
 
 **For IFC readers: ground surfaces are triangles again by default; merged

@@ -21,8 +21,10 @@ def element_start_dates(model) -> dict[int, str]:
     """Map each scheduled element's entity id → earliest task ScheduleStart.
 
     Walks `IfcRelAssignsToProduct` (product ← task, the output form
-    embed_schedule writes, #60) and `IfcRelAssignsToProcess` (task → products,
-    the input form it wrote before), reads
+    embed_schedule writes for what a task builds, #60) and
+    `IfcRelAssignsToProcess` (task → products, the input form it writes for
+    what a removal takes away, #182, and wrote for every link before #60),
+    reads
     the task's `IfcTaskTime.ScheduleStart`, and keeps the earliest
     date (`YYYY-MM-DD`) per element when several tasks touch it. Elements no
     task schedules simply don't appear — the caller leaves them untimed
@@ -418,8 +420,11 @@ def task_elements(model, name: str | None = None) -> dict[str, list[dict]]:
     """Map task id -> the elements it is linked to (issue #335).
 
     Reads both directions a 4D model uses: outputs (`IfcRelAssignsToProduct`,
-    what embed_schedule writes since #60 and Bonsai playback wants) and inputs
-    (`IfcRelAssignsToProcess`, what it wrote before). Each link is
+    what embed_schedule writes for what a task builds since #60 and Bonsai
+    playback wants) and inputs (`IfcRelAssignsToProcess`, what it writes for
+    what a DEMOLITION / DISMANTLE / REMOVAL task takes away since #182, and
+    for every link before #60). A crew assigned the same way is a resource,
+    not a product, and is not listed (`crews_of` reads it). Each link is
     `{"global_id", "name", "direction": "input" | "output"}`, in file order,
     with the same element+direction listed once. `name` limits the map to
     one IfcWorkSchedule's tasks (as read_schedule picks it); None reads
