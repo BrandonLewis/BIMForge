@@ -30,6 +30,7 @@ from dataclasses import dataclass
 import ifcopenshell.api.classification as cl
 import ifcopenshell.api.control as ctl
 import ifcopenshell.api.cost as cost
+import ifcopenshell.api.owner as owner
 import ifcopenshell.api.project as project_api
 import ifcopenshell.api.pset as pset_api
 import ifcopenshell.api.resource as res
@@ -125,8 +126,27 @@ def assign_crew(model, crew, task) -> None:
     """Assign the labor resource `crew` to `task` (C.5): IfcRelAssignsToProcess
     with the task relating, IFC's resource assignment, so a tool that copies
     a task's process assignments carries its crew along. Before 0.1.126 this
-    was IfcRelAssignsToResource; `schedule_read` reads both."""
-    sq.assign_process(model, relating_process=task, related_object=crew)
+    was IfcRelAssignsToResource; `schedule_read` reads both.
+
+    A task that takes elements away holds them in an IfcRelAssignsToProcess
+    too (its inputs, #182). `sequence.assign_process` adds to whichever of
+    the task's relationships comes first, so the crew could land among the
+    elements; it joins one that holds resources only, or a new one."""
+    for rel in getattr(crew, "HasAssignments", None) or ():
+        if rel.is_a("IfcRelAssignsToProcess") and rel.RelatingProcess == task:
+            return                       # assigned already
+    rel = next((r for r in getattr(task, "OperatesOn", None) or ()
+                if r.is_a("IfcRelAssignsToProcess") and r.RelatedObjects
+                and all(o.is_a("IfcResource") for o in r.RelatedObjects)),
+               None)
+    if rel is None:
+        model.create_entity(
+            "IfcRelAssignsToProcess", GlobalId=ifcopenshell.guid.new(),
+            OwnerHistory=owner.create_owner_history(model),
+            RelatedObjects=[crew], RelatingProcess=task)
+        return
+    rel.RelatedObjects = list(rel.RelatedObjects) + [crew]
+    owner.update_owner_history(model, element=rel)
 
 
 def remove_crew(model, crew) -> None:
