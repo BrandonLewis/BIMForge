@@ -302,3 +302,32 @@ def test_est_bim_lists_a_files_surfaces(tmp_path, capsys):
     assert main(["landxml-surfaces", str(tmp_path / "none.xml")]) == 1
     (tmp_path / "junk.xml").write_text("<LandXML>", "utf-8")
     assert main(["landxml-surfaces", str(tmp_path / "junk.xml")]) == 1
+
+
+@pytest.mark.parametrize("file_datum, project_datum, warned", [
+    ("NAVD88", "NGVD29", True),
+    # the same after case, spaces, hyphens and underscores
+    ("NAVD 88", "navd-88", False),
+    ("NAVD_88", "NAVD88", False),
+    # either missing: nothing to compare
+    (None, "NGVD29", False),
+    ("NAVD88", None, False),
+])
+def test_another_vertical_datum_is_warned_and_kept(tmp_path, file_datum,
+                                                   project_datum, warned):
+    import dataclasses
+    text = _xml()
+    text = (text.replace(' verticalDatum="NAVD88"', "") if file_datum is None
+            else text.replace('verticalDatum="NAVD88"',
+                              f'verticalDatum="{file_datum}"'))
+    ctx = dataclasses.replace(_ctx(), vertical_datum=project_datum)
+    m = StructureModel("grade", ctx)
+    said = []
+    el = L.add_landxml_surface(m, ctx, _write(tmp_path, text), log=said.append)
+    assert m.elements == [el]                      # kept either way
+    assert [s for s in said if s.startswith("warning:")] == (
+        [f"warning: design.xml: surface 'FG' is in vertical datum "
+         f"{file_datum!r}, the project in {project_datum!r}; it is kept as "
+         f"written, with no shift"] if warned else [])
+    # no shift: the elevations are the file's own
+    assert el.geometry["verts"][0][2] == PTS["1"][2] - BASE_H

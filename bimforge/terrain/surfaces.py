@@ -102,7 +102,8 @@ def add_spec_surfaces(model, ctx, entries, *, log=print) -> list:
     for i, s in enumerate(entries):
         if s.source == "landxml":
             el = add_landxml_surface(model, ctx, s.path, surface=s.surface,
-                                     role=s.role, name=s.name, faces=s.faces)
+                                     role=s.role, name=s.name, faces=s.faces,
+                                     log=log)
             p = el.geometry["provenance"]
             log(f"surfaces[{i}]: {el.name!r} {el.object_type} from "
                 f"{p['Source']}: {p['PointCount']} points, "

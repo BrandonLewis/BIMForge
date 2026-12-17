@@ -132,7 +132,9 @@ landxml-surfaces FILE` lists a file's surfaces.
 `source: earthwork` writes an EXCAVATIONGRADE for each structure excavation
 (an IfcEarthworksCut that is not the roadway's CUT): the faces of the cut
 solid that do not face up, its bottom and sides, turned to face into the
-dig. It writes a BACKFILLGRADE for each structure backfill (an
+dig; a pit's vertical walls are kept in the IFC (a height-field export
+such as LandXML out will leave them out and write the wall lines as
+breaklines, G.10g). It writes a BACKFILLGRADE for each structure backfill (an
 IfcEarthworksFill BACKFILL): the fill's up-facing faces with no fill above,
 its top as placed. Each records the element it came from in BIMForge_Terrain
 `DerivedFrom`. Either entry takes `faces: merged` (above).

@@ -278,14 +278,18 @@ def provenance(s: LandXMLSurface, role_type: str) -> dict:
 
 def add_landxml_surface(model, ctx, path, *, surface: str | None = None,
                         role: str = "finished", name: str | None = None,
-                        faces: str = "triangles"):
+                        faces: str = "triangles", log=print):
     """Read `surface` from LandXML file `path` and add it to `model` as a
     design grade of `role` (attach.SURFACE_ROLES; FINISHEDGRADE by default),
     named `name` or the surface's own name, in the model frame. The points
     are scaled from the file's unit to the project's foot (exactly 1 when
     they agree) and moved to the project base, nothing else. A file whose
     CoordinateSystem names another EPSG code than `project.epsg` is
-    refused: a scale cannot move a surface between two CRSs."""
+    refused: a scale cannot move a surface between two CRSs. A file whose
+    CoordinateSystem names another vertical datum than
+    `project.vertical_datum` (compared without case, spaces, hyphens or
+    underscores, so "NAVD 88" is NAVD88) is warned through `log` and kept:
+    no shift is applied, and the names are too loose to refuse on."""
     from bimforge.terrain.attach import (SURFACE_ROLES, add_surface,
                                          to_model_frame)
     if role not in SURFACE_ROLES:
@@ -296,6 +300,13 @@ def add_landxml_surface(model, ctx, path, *, surface: str | None = None,
         raise LandXMLSurfaceError(
             f"{s.source}: surface {s.name!r} is in EPSG:{s.epsg}, the "
             f"project in EPSG:{ctx.epsg}")
+    from bimforge.terrain.spec import _datum
+    project_datum = getattr(ctx, "vertical_datum", None)
+    if (s.vertical_datum and project_datum
+            and _datum(s.vertical_datum) != _datum(project_datum)):
+        log(f"warning: {s.source}: surface {s.name!r} is in vertical datum "
+            f"{s.vertical_datum!r}, the project in {project_datum!r}; it is "
+            f"kept as written, with no shift")
     el = add_surface(model, name or s.name, role, s.model_points(ctx.ft_to_m),
                      list(s.faces), provenance(s, SURFACE_ROLES[role]),
                      faces=faces)
