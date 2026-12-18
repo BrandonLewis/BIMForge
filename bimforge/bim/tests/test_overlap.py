@@ -134,7 +134,7 @@ def test_two_concrete_cubes_sharing_half():
     found = ov.find_overlaps([_item("a", "host", _cube(0)),
                               _item("b", "host", _cube(1))], ov.Declared())
     (o,) = found
-    assert {o.a, o.b} == {"el a", "el b"}
+    assert (o.a, o.b) == ("el a", "el b")
     assert o.volume_cf == pytest.approx(4.0, rel=1e-9)
     assert o.share == pytest.approx(0.5, rel=1e-9)
     assert ov.describe(o) == ('overlap: "el a" (concrete) and "el b" '
@@ -214,6 +214,15 @@ def test_the_share_is_of_the_smaller_body():
     assert (o.id_a, o.id_b) == ("small", "big")
     assert o.volume_cf == pytest.approx(0.5, rel=1e-9)
     assert o.share == pytest.approx(0.5, rel=1e-9)
+
+
+@pytest.mark.parametrize("order", [("a", "b"), ("b", "a")])
+def test_equal_bodies_go_by_name_whatever_the_mesh_noise(order):
+    # "b" is 2 x 2 x 2 less 3e-10 of its volume: the same size, so "a" first
+    cubes = {"a": _cube(0), "b": _cube(1, size=2.0 * (1 - 1e-10))}
+    (o,) = ov.find_overlaps([_item(i, "host", cubes[i]) for i in order],
+                            ov.Declared())
+    assert (o.a, o.b) == ("el a", "el b")
 
 
 def test_the_share_floor_is_of_the_smaller_body():

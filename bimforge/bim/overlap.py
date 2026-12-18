@@ -45,6 +45,8 @@ _EMBEDS = {"host": frozenset(("bar", "fastener", "steel")),
 #: the common volume (cf) and share of the smaller body an overlap must pass
 MIN_CF = 0.001
 MIN_SHARE = 0.001
+#: bodies whose measured volumes agree this closely are the same size
+EQUAL_REL = 1e-6
 #: Status values a DEMOLISH element may overlap when no schedule decides
 _REPLACES = frozenset(("NEW", "TEMPORARY"))
 
@@ -183,9 +185,12 @@ def find_overlaps(items, declared: Declared, spans=None,
             common = (it.solid ^ ot.solid).volume()
             small = min(vol, ovol)
             if common > MIN_CF and common > MIN_SHARE * small:
-                # the smaller body first; equal bodies by name
-                s, o = ((it, ot) if (vol, it.name) <= (ovol, ot.name)
-                        else (ot, it))
+                # the smaller body first; equal bodies (to mesh noise) by name
+                if math.isclose(vol, ovol, rel_tol=EQUAL_REL):
+                    first = it.name <= ot.name
+                else:
+                    first = vol < ovol
+                s, o = (it, ot) if first else (ot, it)
                 out.append(Overlap(s.name, o.name, s.role, o.role, common,
                                    common / small, s.id, o.id))
         active.append((it, box, vol))
