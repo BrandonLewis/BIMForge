@@ -21,11 +21,13 @@ A survey of every shipped example measured the common volume of every pair of bo
 | Concrete against concrete at a joint | bridge pier cap and superstructure (1.03 m³, about 1.35 cy), backwall and superstructure (15%), D90 footing and wing, D90 wing and barrier rail, spillway footing and chute slab (1.47 m³) | |
 | Catalog alternatives placed together | pipe headwall HW2/HW3, box culvert C1/C2, wingwall WW1/WWW | 88 to 100% |
 
-The road corridor's cuts, fills, courses and railings do not overlap. Earthwork is safe by construction:
+Structure earthwork is safe by construction:
 
 - Cuts are earth to be dug, and a cut voids the ground it is dug from.
 - Backfill is computed as the pit minus every body standing in it (`author.backfill`).
 - Lifts replace their parent element and touch each other only along shared planes, which have no volume.
+
+The road corridor was not: its courses could not be measured in that survey (the IFC draws them open), and once the gate measured them on BIMForge's own meshes they shared up to 10.5 cf a station with the fill. Between stations the fill split each twisted subgrade quad on a diagonal while the courses fanned it through its centre; on curves and superelevation transitions the two surfaces parted by a pyramid A·h/3, an overlap on one side and a gap on the other. G.2 fixes it: the fill's top follows the courses' own triangles, subdivided so DEM ground is still read across the lane.
 
 Bar through bar and concrete against concrete are defects. The rest are not.
 
@@ -54,7 +56,7 @@ Each element takes one role:
 
 | Role | Which elements |
 |---|---|
-| `void` | IfcEarthworksCut, IfcOpeningElement, IfcVoidingFeature, any element whose `body` is not `solid` (a surface: TERRAIN, a design grade) |
+| `void` | IfcEarthworksCut, IfcOpeningElement, IfcVoidingFeature, IfcVirtualElement, any element whose `body` is not `solid` (a surface: TERRAIN, a design grade) |
 | `bar` | IfcReinforcingBar, IfcReinforcingMesh, IfcTendon |
 | `fastener` | IfcMechanicalFastener, IfcFastener, IfcDiscreteAccessory (bolts, nuts, couplers, inserts) |
 | `host` | material category `concrete` (concrete, grout, mortar, CDF, slurry: `ifc_styles.material_category`) |
@@ -79,7 +81,7 @@ A new module `bimforge/bim/overlap.py` (beside `validate`, which calls it too). 
 - `role(ifc_class, category, surface) -> str`: the role table, from the IFC class, the `IfcMaterial.Category` and whether the body is a surface.
 - `allowed_by_role(role_a, role_b) -> bool`: the role rule.
 - `judge(...)`: why a pair may overlap (step 1, then the roles), or None for a finding.
-- `Declared`: the declared pairs and states of step 1, as sets: voiding elements, part-whole pairs, interfering pairs, realizing-to-connected pairs, `Status` by element. `ifc_overlaps` fills one from the file, and `find_overlaps` does not know where it came from.
+- `Declared`: the declared pairs and states of step 1, as sets: voiding elements, part-whole pairs, interfering pairs, realizing-to-connected pairs, `Status` by element. `declared_of` fills one from the file, and `find_overlaps` does not know where it came from.
 - `find_overlaps(items, declared, spans=None, allow=()) -> list[Overlap]`: `items` are (id, name, role, solid) with solid a manifold3d Manifold in model feet. A pair is first judged by `declared` and `spans`, then by roles. Bounding boxes pair them first (a sort-and-sweep on x), and then `a ^ b` gives the common volume. `Overlap` carries both names, roles and GlobalIds, the common volume in cf, and the share of the smaller body; `describe` gives the line below, with the cy.
 
 The gate runs the same reader as `validate` on the IFC it has just written, so the two judge a pair the same way. The written file's `IfcRelVoidsElement` and `IfcRelAggregates` are the model's `Element.voids`, `Element.part_of` and `StructureModel.assemblies`, and once the writer emits interferences, realizing elements and `Status` (see below) the gate reads them with no change.
@@ -104,6 +106,8 @@ A finding reads:
 ```
 overlap: "Pier 2 cap" (concrete) and "Superstructure" (concrete) share 47.70 cf (1.767 cy), 3.1% of "Pier 2 cap"
 ```
+
+Not measured is never a failure: those lines are warnings in every mode. The gate lists at most 25 findings and then says how many more; `est-bim validate --json` lists them all, without the spec's allow-list and without the gate's stand-ins (so a corridor's courses are not measured there). The gate measures in the model's foot (`ctx.ft_to_m`, usually the US survey foot); `validate` knows no model and uses the international foot, about 6 ppm apart.
 
 manifold3d is the `terrain` extra. Without it, the check reports once that it did not run, and passes.
 
@@ -136,12 +140,17 @@ When a model carries one of these, the gate reads it through `Declared` with no 
 
 ## What changes in the examples
 
-With `warn`, the shipped examples build as today and report:
+With `warn`, the shipped examples build as today. G.2's census (every example through the gate) reports:
 
-- bridge: pier cap against superstructure, backwall against superstructure
-- D90 headwall: footing against wing, wing against barrier rail
-- spillway: footing against chute slab
-- B9 approach slab: ties against main bars; #10 bars against #10 bars
+- bridge: the B2 bent cap against both spans' superstructure (1.345 cy), the A1 and A3 backwalls against theirs, B2 diaphragm cell 2 against the bent cap
+- D90 headwall: the wingwalls against their footings and against the headwall barrier rail
+- spillway: the wall footings against the chute slab (25.87 cf each)
+- B9 approach slabs: 131 and 213 bars through bars (ties through the bottom bars, edge bars through transverse bars), and 112 and 153 bar chairs IfcOpenShell cannot draw (not measured)
+- 732SW barrier: its pocket mortar 100% inside the barrier (the pocket is not cut out); its posts 0.001 cf into the lower rail
+- tubular handrail: posts 0.001 cf into the lower rail
+- pipe supports: end plates against saddle plates (0.01 cf)
+
+Each is a roadmap row (G.2d to G.2j). The posts-in-rails findings sit at the 0.001 cf floor, so a small tessellation change can flip them.
 
 The catalog examples (pipe headwall, box culvert, culvert wingwall) take `overlaps_allow` for their alternatives.
 
@@ -165,7 +174,7 @@ Hand-derived, and each mutation-checked (mutate the code, see the test fail, rev
 - `overlaps_allow` either way round, and a regex that matches neither.
 - Spans: two concrete boxes in one place, one removed on day 10 and the other built on day 10, are allowed; built on day 9, they are a finding.
 - The gate: `warn` puts a finding in warnings and keeps the outputs; `error` fails and deletes them; `off` runs nothing; a body that does not close is reported as not measured.
-- The examples: the findings above, by name, so a family fix shows up as a changed test.
+- The examples: the findings above, by name, or by kind and count where there are many (the B9 bars, the 732SW pockets), so a family fix shows up as a changed test.
 
 ## Not in G.2
 
