@@ -231,24 +231,16 @@ def test_the_rules_line_is_bare_when_every_rule_was_evaluated(sample_ifc,
 
 def test_the_overlap_findings_are_listed_under_their_section(tmp_path, capsys):
     pytest.importorskip("manifold3d")
-    import uuid
-
-    from bimforge.author.emit_ifc import emit_ifc
-    from bimforge.author.model import Element, StructureModel
-    from bimforge.author.project import ProjectContext
-    m = StructureModel("v", ProjectContext(
-        name="v", epsg=2226, base_e=6_594_000.0, base_n=1_943_000.0,
-        guid_ns=uuid.UUID(int=4004)))
-    for name, x in (("wall A", 0.0), ("wall B", 1.0)):
-        m.add(Element(name, ifc_class="IfcWall", material="Concrete",
-                      x_ft=x, geometry={"kind": "box", "units": "ft",
-                                        "boxes": [(1, 1, 1, 2, 2, 2)]},
-                      quantities={"volume_cf": 8.0}))
-    out = tmp_path / "v.ifc"
-    emit_ifc(m, str(out))
+    from bimforge.bim.tests.test_validate import _two_walls
+    out = _two_walls(tmp_path)
     cli.main(["validate", str(out)])
     lines = capsys.readouterr().out.splitlines()
-    i = next(k for k, ln in enumerate(lines)
-             if ln.startswith("overlap: advisory (1)"))
-    assert lines[i + 1].startswith("  - overlap: ")
-    assert '"wall A"' in lines[i + 1]
+    i = lines.index("overlap: advisory (1)")
+    # 4 cf, 4 / 27 = 0.148 cy, half of wall A (8 cf), the smaller body;
+    # "overlap" printed once, as the check name
+    assert lines[i + 1] == ('  - overlap: "wall A" (concrete) and "wall B" '
+                            '(concrete) share 4.00 cf (0.148 cy), 50.0% of '
+                            '"wall A"')
+    cli.main(["validate", "--no-overlap", str(out)])
+    assert "overlap: not run (--no-overlap)" in (
+        capsys.readouterr().out.splitlines())

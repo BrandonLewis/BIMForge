@@ -25,6 +25,7 @@ Examples:
 """
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 from typing import NamedTuple
@@ -191,11 +192,20 @@ def find_overlaps(items, declared: Declared, spans=None,
     return sorted(out, key=lambda o: (o.a, o.b))
 
 
+def _figure(v: float, places: int) -> str:
+    """`v` to `places` decimals, or to 3 significant figures where those
+    decimals would round it away (0.00123 cf, not 0.00 cf)."""
+    if v <= 0.0 or v >= 10.0 ** -places:
+        return f"{v:.{places}f}"
+    return f"{v:.{2 - math.floor(math.log10(v))}f}"
+
+
 def describe(o: Overlap) -> str:
     """One finding as a line of the gate report."""
     return (f'overlap: "{o.a}" ({_LABEL[o.role_a]}) and "{o.b}" '
-            f'({_LABEL[o.role_b]}) share {o.volume_cf:.2f} cf '
-            f'({o.volume_cf / 27.0:.3f} cy), {o.share:.1%} of "{o.a}"')
+            f'({_LABEL[o.role_b]}) share {_figure(o.volume_cf, 2)} cf '
+            f'({_figure(o.volume_cf / 27.0, 3)} cy), {o.share:.1%} of '
+            f'"{o.a}"')
 
 
 _SURFACE_ITEMS = ("IfcShellBasedSurfaceModel", "IfcFaceBasedSurfaceModel")

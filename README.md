@@ -165,7 +165,7 @@ The IFC is written for FreeCAD, Revit and Bonsai as much as for the takeoff:
 
 ```bash
 pip install 'bimforge[ids]'
-est-bim validate model.ifc [--json result.json] [--ids extra.ids ...] [--no-rules]
+est-bim validate model.ifc [--json result.json] [--ids extra.ids ...] [--no-rules] [--no-overlap]
 ```
 
 runs every check that ships with bimforge on any IFC and gives one verdict:
@@ -179,7 +179,8 @@ quantity to measure in some quantity set, which IDS cannot state;
 materials in one place, judged by the file's `IfcRelVoidsElement`,
 `IfcRelAggregates`, `IfcRelInterferesElements`,
 `IfcRelConnectsWithRealizingElements`, `Status` and schedule first, then by
-material roles (G.2). It prints one line per section, the element counts per
+material roles (G.2); `--no-overlap` skips that section, the slowest on a
+large file, and leaves the verdict as it is. It prints one line per section, the element counts per
 class, the verdict, and a line naming the buildingSMART rule set it did not
 run (`--json -` prints the JSON result instead):
 

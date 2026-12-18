@@ -1184,12 +1184,21 @@ def _ifc_overlap_check(model, ifc_path: str, notes: list) -> list[str]:
     return [describe(o) for o in found]
 
 
-def _capped(lines: list, cap: int = OVERLAP_LINE_CAP) -> list:
-    """The first `cap` overlap lines and one line counting the rest."""
+#: the line counting the findings past the cap: validate lists them, but it
+#: does not read the spec, so it lists the pairs the spec allows too
+MORE_FOUND = ("overlap: {n} more (est-bim validate --json lists them, "
+              "without the spec's allow-list)")
+#: the line counting the elements not measured past the cap
+MORE_UNMEASURED = "overlap: {n} more not measured"
+
+
+def _capped(lines: list, more: str = MORE_FOUND,
+            cap: int = OVERLAP_LINE_CAP) -> list:
+    """The first `cap` overlap lines and one line (`more`) counting the
+    rest."""
     if len(lines) <= cap:
         return list(lines)
-    return lines[:cap] + [f"overlap: {len(lines) - cap} more (est-bim "
-                          f"validate --json lists every one)"]
+    return lines[:cap] + [more.format(n=len(lines) - cap)]
 
 
 def _run_contained(rep: GateReport, chk, *args) -> None:
@@ -1347,7 +1356,8 @@ def run_post(model, outputs: dict, paycodes=None,
                 rep.checks_run += probe.checks_run
                 (rep.failures if omode == "error" else rep.warnings).extend(
                     _capped(probe.failures))
-                rep.warnings.extend(notes)    # not measured: never a failure
+                # not measured: never a failure
+                rep.warnings.extend(_capped(notes, MORE_UNMEASURED))
     if any(_terrain_carves(model)):
         _run_contained(rep, _terrain_carve_check, model)
         rep.warnings.extend(_terrain_carve_notes(model))

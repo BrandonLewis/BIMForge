@@ -142,6 +142,20 @@ def test_two_concrete_cubes_sharing_half():
                               'of "el a"')
 
 
+@pytest.mark.parametrize("cf, said", [
+    (4.0, "4.00 cf (0.148 cy)"),          # 4 / 27 = 0.1481
+    (0.27, "0.27 cf (0.010 cy)"),         # 0.27 / 27 = 0.01
+    # under 0.001 cy: 0.02 / 27 = 0.000741, to 3 significant figures
+    (0.02, "0.02 cf (0.000741 cy)"),
+    # under 0.01 cf: 0.00123 cf; 0.00123 / 27 = 0.0000456
+    (0.00123, "0.00123 cf (0.0000456 cy)"),
+])
+def test_a_small_volume_keeps_its_figures(cf, said):
+    o = ov.Overlap("el a", "el b", "host", "host", cf, 0.5, "a", "b")
+    assert ov.describe(o) == (f'overlap: "el a" (concrete) and "el b" '
+                              f'(concrete) share {said}, 50.0% of "el a"')
+
+
 def test_cubes_that_touch_report_nothing():
     assert ov.find_overlaps([_item("a", "host", _cube(0)),
                              _item("b", "host", _cube(2))],
@@ -373,6 +387,41 @@ def test_a_schedule_that_keeps_both_standing_overrides_demolish(tmp_path):
              _by_name(f, "old wall"))
     assert len(ov.ifc_overlaps(_declare(tmp_path, m, edit),
                                k=m.ctx.ft_to_m)[0]) == 1
+
+
+@pytest.mark.parametrize("removed, found", [
+    ("2027-03-01", 0),          # gone before the new wall's day: apart
+    ("2027-03-03", 1),          # both stand on 03-02: one finding
+])
+def test_a_schedule_in_the_file_parts_a_pair(tmp_path, removed, found):
+    """No Status: the file's own schedule alone parts the walls. The old
+    wall is taken away by a DEMOLITION task (an input,
+    IfcRelAssignsToProcess) on `removed`; the new wall is built by a
+    CONSTRUCTION task (an output, IfcRelAssignsToProduct) on 2027-03-02.
+    They share 4 cf (two 2 ft cubes 1 ft apart)."""
+    import ifcopenshell.api.sequence as seq
+    m = _model(("old wall", "IfcWall", "Concrete", 0.0),
+               ("new wall", "IfcWall", "Concrete", 1.0))
+
+    def task(f, sched, kind, start):
+        t = seq.add_task(f, work_schedule=sched, name=kind.lower())
+        t.PredefinedType = kind
+        tt = seq.add_task_time(f, task=t)
+        seq.edit_task_time(f, task_time=tt,
+                           attributes={"ScheduleStart": start})
+        return t
+
+    def edit(f):
+        sched = seq.add_work_schedule(f, name="s")
+        seq.assign_process(f, relating_process=task(
+            f, sched, "DEMOLITION", f"{removed}T08:00:00"),
+            related_object=_by_name(f, "old wall"))
+        seq.assign_product(f, relating_product=_by_name(f, "new wall"),
+                           related_object=task(f, sched, "CONSTRUCTION",
+                                               "2027-03-02T08:00:00"))
+    got = ov.ifc_overlaps(_declare(tmp_path, m, edit), k=m.ctx.ft_to_m)[0]
+    assert [(o.volume_cf, {o.a, o.b}) for o in got] == [
+        (pytest.approx(4.0, rel=1e-6), {"old wall", "new wall"})] * found
 
 
 def test_an_open_shape_is_no_solid():

@@ -20,6 +20,11 @@ them on the model's own closed mesh (gate._model_solid); with those
 stand-ins the corridor has no finding (test_corridor_fill_meets_courses).
 The B9 slabs' bar chairs are swept disks the iterator cannot draw: not
 measured either.
+
+The posts against the lower rail (tubular handrail, 732SW) sit at the
+floor: each shares 0.0010003 cf, 0.03% over MIN_CF (0.001 cf), and 5.1% of
+the post, well over MIN_SHARE. A change in the rail's tessellation or in
+MIN_CF that moves them by that much drops or keeps all 18 at once.
 """
 from __future__ import annotations
 

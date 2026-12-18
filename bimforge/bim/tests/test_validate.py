@@ -613,11 +613,13 @@ def _two_walls(tmp_path):
     m = StructureModel("v", ProjectContext(
         name="v", epsg=2226, base_e=6_594_000.0, base_n=1_943_000.0,
         guid_ns=uuid.UUID(int=4004)))
-    for name, x in (("wall A", 0.0), ("wall B", 1.0)):
+    # wall A a 2 ft cube, x 0 to 2; wall B 2 x 2 x 3 ft tall, x 1 to 3:
+    # they share 1 x 2 x 2 = 4 cf, and A is the smaller body (8 cf to 12)
+    for name, x, h in (("wall A", 0.0, 2.0), ("wall B", 1.0, 3.0)):
         m.add(Element(name, ifc_class="IfcWall", material="Concrete",
                       x_ft=x, geometry={"kind": "box", "units": "ft",
-                                        "boxes": [(1, 1, 1, 2, 2, 2)]},
-                      quantities={"volume_cf": 8.0}))
+                                        "boxes": [(1, 1, h / 2, 2, 2, h)]},
+                      quantities={"volume_cf": 4.0 * h}))
     out = tmp_path / "v.ifc"
     emit_ifc(m, str(out))
     return out
@@ -628,10 +630,41 @@ def test_the_overlap_section_is_advisory(tmp_path):
     r = validate(_two_walls(tmp_path))
     sec = r["sections"]["overlap"]
     assert sec["status"] == "advisory"
-    (finding,) = sec["findings"]
-    assert finding["check"] == "overlap"
-    assert '"wall A"' in finding["message"]
+    # 4 cf, 4 / 27 = 0.148 cy, half of wall A (8 cf), the smaller; the
+    # check name leads, so the message drops "overlap: "
+    assert sec["findings"] == [{
+        "check": "overlap",
+        "message": '"wall A" (concrete) and "wall B" (concrete) share '
+                   '4.00 cf (0.148 cy), 50.0% of "wall A"'}]
     assert "overlap" not in FAILING
+
+
+def test_not_measured_has_its_own_check_name(tmp_path, monkeypatch):
+    pytest.importorskip("manifold3d")
+    out = _two_walls(tmp_path)
+    # every shape the iterator draws is open: neither wall is measured
+    monkeypatch.setattr("bimforge.bim.overlap._solid_of_shape",
+                        lambda v, fa: None)
+    sec = validate(out)["sections"]["overlap"]
+    assert sec == {"status": "advisory", "findings": [
+        {"check": "overlap not measured",
+         "message": f'"{w}": its body is not a closed solid'}
+        for w in ("wall A", "wall B")]}
+
+
+def test_no_overlap_leaves_the_section_not_run(tmp_path, monkeypatch):
+    out = _two_walls(tmp_path)
+    on = validate(out)
+
+    def boom(*a, **k):
+        raise AssertionError("the overlap check ran")
+    monkeypatch.setattr("bimforge.bim.overlap.ifc_overlaps", boom)
+    off = validate(out, overlap=False)
+    assert off["sections"]["overlap"] == {"status": "not run",
+                                          "reason": "--no-overlap"}
+    # advisory: the verdict is the same either way
+    assert off["verdict"] == on["verdict"]
+    assert off["failing"] == on["failing"]
 
 
 def test_the_overlap_section_without_manifold3d(tmp_path, monkeypatch):

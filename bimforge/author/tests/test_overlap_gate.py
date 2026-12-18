@@ -202,6 +202,29 @@ def test_a_flood_of_overlaps_is_capped(tmp_path, mode):
     lines = _ours(rep.warnings if mode == "warn" else rep.failures)
     assert len(lines) == 26
     assert lines[-1] == ("overlap: 4 more (est-bim validate --json lists "
-                         "every one)")
+                         "them, without the spec's allow-list)")
     assert all("4.00 cf" in x for x in lines[:-1])
     assert out.exists() == (mode == "warn")
+
+
+@pytest.mark.parametrize("mode", ["warn", "error"])
+def test_a_flood_not_measured_is_capped_and_never_fails(tmp_path, monkeypatch,
+                                                        mode):
+    # 30 cubes, each an exact sweep with no closed model body: each is not
+    # measured (and so never paired), 30 lines. 25 are listed and one line
+    # counts the other 5, as warnings in either mode
+    monkeypatch.setattr(gate, "_exact_sweeps", lambda f, cls="IfcProduct": (
+        f.by_type("IfcElement") if cls == "IfcElement" else []))
+    _model_body_open(monkeypatch)
+    m = _walls(n=30)
+    gate.configure_overlaps(m, {"gate": {"overlaps": mode}})
+    rep, out = _post(tmp_path, m)
+    assert _ours(rep.failures) == []
+    lines = _ours(rep.warnings)
+    assert len(lines) == 26
+    assert lines[:2] == [
+        'overlap: "cube 00" not measured: no closed model body (open)',
+        'overlap: "cube 01" not measured: no closed model body (open)']
+    assert all(" not measured: " in x for x in lines[:-1])
+    assert lines[-1] == "overlap: 5 more not measured"
+    assert out.exists()

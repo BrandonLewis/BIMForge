@@ -15,6 +15,14 @@ concrete against concrete and anything against fill are findings. A spec
 sets `gate: {overlaps: warn | error | off, overlaps_allow: [[regex,
 regex]]}`; the three catalog examples allow their alternatives.
 `est-bim validate` reports the same in an advisory `overlap` section.
+The gate lists the first 25 findings and one line counting the rest, which
+`est-bim validate --json` lists (without the spec's allow-list); an element
+it cannot measure is a "not measured" line, always a warning, and capped
+the same way (validate files these under their own check, `overlap not
+measured`). Volumes under 0.01 cf print to three significant
+figures. `est-bim validate --no-overlap` (`validate(..., overlap=False)`)
+skips the section, the slowest check on a large file; the verdict does not
+change.
 
 **The road corridor's fill meets its courses.** Between stations the fill
 split each twisted subgrade quad on a diagonal while the pavement courses
