@@ -192,6 +192,43 @@ def test_a_divided_fan_reads_the_ground_across_its_bay(pc, excess):
     assert (course ^ earth).volume() < MIN_CF
 
 
+class OffRidge:
+    """Level ground at 95 with a ridge along the road under the left lane
+    whose breaks fall on no mesh line: 2 ft high at u 3.7 (x -3.7), falling
+    2 / 2.2 ft per ft to nothing at u 1.5 and u 5.9. Its section is
+    1/2 x 4.4 x 2 = 4.4 sf: 440 cf over the bay, so the true fill under
+    the lane is 3,860 - 440 = 3,420 cf."""
+
+    def z(self, n, e):
+        return 95.0 + max(0.0, 2.0 - abs(e + 3.7) / 1.1)
+
+
+def test_a_divided_fan_converges_on_ground_off_its_mesh():
+    # Checked through strip alone, its mesh not restated: per_component 4,
+    # 8 and 16 hold 3,413.50, 3,418.31 and 3,420.11 cf (32: 3,420.02).
+    # The breaks cut across the triangles, so the interpolated ridge is
+    # neither over nor under the true one throughout (16 overshoots by
+    # 0.11 cf) and no bound from below holds; but each doubling closes
+    # most of the gap: 4.80 cf from 4 to 8, 1.81 from 8 to 16. Read as a
+    # second-order error, f16 + (f16 - f8) / 3 = 3,420.72 cf: within the
+    # 1 cf asserted (0.23 % of the ridge's 440). The bare fan reads it at
+    # the edge points and the centroid only: 3,443.33, 3,433.86, 3,438.60
+    # cf, no nearer at 16 than at 4, its estimate 3,440.18
+    ground = OffRidge()
+
+    def dz(s, u, v):
+        n, e, z = survey(s, u, v)
+        return ground.z(n, e) - z
+    a, b = resolve(C, 0.0, dz), resolve(C, 100.0, dz)
+    f = {}
+    for pc in (4, 8, 16):
+        _cut, fill, _cd, _fd = earthwork.strip("t", a, b, survey, ground.z, None,
+                                               per_component=pc)
+        f[pc] = sum(col.volume_cf for col in _under_left_lane(fill))
+    assert abs(f[16] - f[8]) < abs(f[8] - f[4])
+    assert f[16] + (f[16] - f[8]) / 3.0 == pytest.approx(3420.0, abs=1.0)
+
+
 # a small corridor with every twist the example has: a right curve on a
 # 4 % grade (its quads' inner and outer edges rise alike over different
 # lengths), a superelevation run off and back, and a path whose courses

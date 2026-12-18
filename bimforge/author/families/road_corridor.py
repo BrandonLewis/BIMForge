@@ -411,8 +411,13 @@ def one_sided_ends(bs: list, solve, al, has=None) -> list:
     stretch every section does): `solve(sec, toward)`, toward +1 at the
     first, -1 at the last. path_rings takes the path's courses' end rings
     so, one-sided; the earthwork's line under them then meets them (G.2).
-    Inside a band the fill is one body across the step, and its line is
-    the section's own there."""
+
+    A known limit: inside a band the fill is one body across the step, and
+    its line is the section's own there. So is a band's line where the
+    path starts or ends inside the band at a PC or PT (its course's end
+    ring is one-sided, the band's end is not there): the fill under the
+    path's first or last bay can sit up to the step's few thousandths of a
+    foot off the course. Both are left for a roadmap row."""
     out = list(bs)
     for i, toward in ((0, 1.0), (len(bs) - 1, -1.0)):
         sec = bs[i]
