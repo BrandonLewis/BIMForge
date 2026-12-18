@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.143 — 2026-12-17
 
 **For IFC readers: what a removal takes away is the task's input, not its
 output (#182).** `est-bim schedule` and `est-bim estimate-model` linked every
