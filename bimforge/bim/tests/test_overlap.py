@@ -14,6 +14,7 @@ from bimforge.bim.schedule_state import Span
     ("IfcEarthworksCut", "earth", False, "void"),
     ("IfcOpeningElement", None, False, "void"),
     ("IfcVoidingFeature", None, False, "void"),
+    ("IfcVirtualElement", None, False, "void"),
     ("IfcGeographicElement", "earth", True, "void"),      # TERRAIN
     ("IfcWall", "concrete", True, "void"),                # any surface body
     ("IfcReinforcingBar", "steel", False, "bar"),
@@ -296,20 +297,14 @@ def test_a_declared_interference_allows_concrete_in_concrete(tmp_path):
                            k=m.ctx.ft_to_m)[0] == []
 
 
-def test_a_realizing_bolt_through_two_plates(tmp_path):
-    import ifcopenshell.guid
-    # plates at x 0 and x 1 overlap each other; the bolt at x 0.5 overlaps both
+def test_a_bolt_through_plates_is_allowed_by_role_and_the_plates_still_overlap(
+        tmp_path):
+    # plates at x 0 and x 1 overlap each other; the bolt at x 0.5 overlaps
+    # both, and a fastener in steel is allowed by role with nothing declared
     m = _model(("plate 1", "IfcPlate", "Steel", 0.0),
                ("plate 2", "IfcPlate", "Steel", 1.0),
                ("bolt", "IfcFastener", "Steel bolt", 0.5))
-
-    def edit(f):
-        f.create_entity("IfcRelConnectsWithRealizingElements",
-                        GlobalId=ifcopenshell.guid.new(),
-                        RelatingElement=_by_name(f, "plate 1"),
-                        RelatedElement=_by_name(f, "plate 2"),
-                        RealizingElements=[_by_name(f, "bolt")])
-    found = ov.ifc_overlaps(_declare(tmp_path, m, edit), k=m.ctx.ft_to_m)[0]
+    found = ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m)[0]
     assert [{o.a, o.b} for o in found] == [{"plate 1", "plate 2"}]
 
 
@@ -433,3 +428,117 @@ def test_a_terrain_under_walls_is_not_material(tmp_path):
                 [(-4, -4, 1.0), (6, -4, 1.0), (6, 6, 1.0), (-4, 6, 1.0)],
                 [(0, 1, 2), (0, 2, 3)], {"Source": "test"})
     assert ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m) == ([], [])
+
+
+def test_overlapping_items_in_one_element_count_once(tmp_path):
+    from bimforge.author.model import Element
+    # the pier's two boxes run x 0..2 and 0.5..2.5: one body 2.5 x 2 x 2
+    # = 10 cf, not 16; the wall at x 1.5..3.5 (8 cf) shares x 1.5..2.5,
+    # 1 x 2 x 2 = 4 cf, half of the smaller body, the wall
+    m = _model(("wall", "IfcWall", "Concrete", 1.5))
+    m.add(Element("pier", ifc_class="IfcWall", material="Concrete", x_ft=0.0,
+                  geometry={"kind": "box", "units": "ft",
+                            "boxes": [(1.0, 1.0, 1.0, 2.0, 2.0, 2.0),
+                                      (1.5, 1.0, 1.0, 2.0, 2.0, 2.0)]},
+                  quantities={"volume_cf": 10.0}))
+    (o,) = ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m)[0]
+    assert o.volume_cf == pytest.approx(4.0, rel=1e-6)
+    assert o.share == pytest.approx(0.5, rel=1e-6)
+    assert o.a == "wall"
+
+
+def _terrain_model():
+    from bimforge.terrain.attach import add_terrain
+    m = _model(("wall", "IfcWall", "Concrete", 0.0))
+    add_terrain(m, "ground",
+                [(-4, -4, 1.0), (6, -4, 1.0), (6, 6, 1.0), (-4, 6, 1.0)],
+                [(0, 1, 2), (0, 2, 3)], {"Source": "test"})
+    return m
+
+
+def test_a_terrain_is_never_drawn(tmp_path, monkeypatch):
+    m = _terrain_model()
+    real = ov._solid_of_shape
+    calls = []
+
+    def counted(v, f):
+        calls.append(len(v))
+        return real(v, f)
+    monkeypatch.setattr(ov, "_solid_of_shape", counted)
+    assert ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m) == ([], [])
+    assert len(calls) == 1                       # the wall alone
+
+
+def test_status_as_an_enumerated_value(tmp_path):
+    import ifcopenshell.guid
+    m = _model(("old wall", "IfcWall", "Concrete", 0.0),
+               ("new wall", "IfcWall", "Concrete", 1.0))
+
+    def status(f, name, value):
+        prop = f.create_entity(
+            "IfcPropertyEnumeratedValue", Name="Status",
+            EnumerationValues=[f.create_entity("IfcLabel", value)])
+        pset = f.create_entity("IfcPropertySet",
+                               GlobalId=ifcopenshell.guid.new(),
+                               Name="Pset_WallCommon", HasProperties=[prop])
+        f.create_entity("IfcRelDefinesByProperties",
+                        GlobalId=ifcopenshell.guid.new(),
+                        RelatedObjects=[_by_name(f, name)],
+                        RelatingPropertyDefinition=pset)
+
+    def edit(f):
+        status(f, "old wall", "DEMOLISH")
+        status(f, "new wall", "NEW")
+    assert ov.ifc_overlaps(_declare(tmp_path, m, edit),
+                           k=m.ctx.ft_to_m)[0] == []
+
+
+def test_an_ifc2x3_file_reads():
+    assert ov.ifc_overlaps(ifcopenshell.file(schema="IFC2X3")) == ([], [])
+
+
+def test_replace_is_keyed_by_globalid(tmp_path):
+    # two walls in one place, both named "w": one moved far away by its
+    # GlobalId leaves nothing to find
+    # (the model refuses two elements of one name, so the file names them)
+    m = _model(("w1", "IfcWall", "Concrete", 0.0),
+               ("w2", "IfcWall", "Concrete", 0.0))
+    f = ifcopenshell.open(str(_written(tmp_path, m)))
+    for w in f.by_type("IfcWall"):
+        w.Name = "w"
+    gid = f.by_type("IfcWall")[0].GlobalId
+    assert ov.ifc_overlaps(f, k=m.ctx.ft_to_m,
+                           replace={gid: _cube(100.0)}) == ([], [])
+
+
+def test_replace_naming_no_element_raises(tmp_path):
+    m = _model(("w", "IfcWall", "Concrete", 0.0))
+    with pytest.raises(ValueError, match="replace names no element"):
+        ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m,
+                        replace={"w": _cube(0.0)})
+
+
+def test_a_body_the_iterator_never_draws_is_reported(tmp_path, monkeypatch):
+    m = _model(("wall A", "IfcWall", "Concrete", 0.0),
+               ("wall B", "IfcWall", "Concrete", 1.0))
+    real = ov._bodies
+
+    def lose_a(f, k, include):           # the iterator yields no wall A
+        out, bad = real(f, k, include)
+        out.pop(_by_name(f, "wall A").GlobalId)
+        return out, bad
+    monkeypatch.setattr(ov, "_bodies", lose_a)
+    assert ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m) == (
+        [], [("wall A", "its body could not be drawn")])
+
+
+def test_ground_with_closed_unset_is_a_surface(tmp_path):
+    m = _terrain_model()
+    path = _written(tmp_path, m)
+    f = ifcopenshell.open(str(path))
+    ground = _by_name(f, "ground")
+    (fs,) = [i for r in ground.Representation.Representations
+             if r.RepresentationIdentifier == "Body" for i in ov._items(r)]
+    fs.Closed = None
+    f.write(str(path))
+    assert ov.ifc_overlaps(path, k=m.ctx.ft_to_m) == ([], [])
