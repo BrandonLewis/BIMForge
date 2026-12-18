@@ -25,7 +25,9 @@ Examples:
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
 from bimforge.bim.schedule_state import Span
 
@@ -123,3 +125,70 @@ def judge(a, role_a: str, b, role_b: str, declared: Declared,
                 or (sb == "DEMOLISH" and sa in _REPLACES)):
             return "status"
     return "role" if allowed_by_role(role_a, role_b) else None
+
+
+_LABEL = {"host": "concrete", "bar": "bar", "fastener": "fastener",
+          "steel": "steel", "solid": "solid"}
+
+
+class Item(NamedTuple):
+    """One element's measured body: id (a GlobalId), name, role, and a
+    manifold3d solid in feet."""
+    id: str
+    name: str
+    role: str
+    solid: object
+
+
+class Overlap(NamedTuple):
+    a: str                      # names; `a` is the smaller body
+    b: str
+    role_a: str
+    role_b: str
+    volume_cf: float
+    share: float                # of the smaller body
+
+
+def _allowed_by_name(a: str, b: str, allow) -> bool:
+    return any((re.search(p, a) and re.search(q, b))
+               or (re.search(p, b) and re.search(q, a)) for p, q in allow)
+
+
+def find_overlaps(items, declared: Declared, spans=None,
+                  allow=()) -> list[Overlap]:
+    """Every pair of `items` whose bodies share more than MIN_CF and
+    MIN_SHARE of the smaller one and that nothing allows: a sweep over the
+    bounding boxes in x, then the common volume. `spans`: GlobalId -> Span;
+    `allow`: (regex, regex) name pairs, either way round."""
+    spans = spans or {}
+    live = [(it, it.solid.bounding_box(), it.solid.volume())
+            for it in items if it.role != "void"]
+    live.sort(key=lambda t: t[1][0])
+    out, active = [], []
+    for it, box, vol in live:
+        active = [t for t in active if t[1][3] > box[0]]
+        for ot, obox, ovol in active:
+            if not all(obox[i] < box[i + 3] and box[i] < obox[i + 3]
+                       for i in range(3)):
+                continue
+            if judge(it.id, it.role, ot.id, ot.role, declared, spans):
+                continue
+            if _allowed_by_name(it.name, ot.name, allow):
+                continue
+            common = (it.solid ^ ot.solid).volume()
+            small = min(vol, ovol)
+            if common > MIN_CF and common > MIN_SHARE * small:
+                # the smaller body first; equal bodies by name
+                s, o = ((it, ot) if (vol, it.name) <= (ovol, ot.name)
+                        else (ot, it))
+                out.append(Overlap(s.name, o.name, s.role, o.role, common,
+                                   common / small))
+        active.append((it, box, vol))
+    return sorted(out, key=lambda o: (o.a, o.b))
+
+
+def describe(o: Overlap) -> str:
+    """One finding as a line of the gate report."""
+    return (f'overlap: "{o.a}" ({_LABEL[o.role_a]}) and "{o.b}" '
+            f'({_LABEL[o.role_b]}) share {o.volume_cf:.2f} cf '
+            f'({o.volume_cf / 27.0:.3f} cy), {o.share:.1%} of "{o.a}"')

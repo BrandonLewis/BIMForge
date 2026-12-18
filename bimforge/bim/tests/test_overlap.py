@@ -113,3 +113,68 @@ def test_roles_decide_what_nothing_declares():
     d = _d()
     assert ov.judge("bar", "bar", "wall", "host", d, {}) == "role"
     assert ov.judge("bar 1", "bar", "bar 2", "bar", d, {}) is None
+
+
+m3 = pytest.importorskip("manifold3d")
+
+
+def _cube(x0, y0=0.0, z0=0.0, size=2.0):
+    return m3.Manifold.cube((size, size, size)).translate((x0, y0, z0))
+
+
+def _item(i, role, solid):
+    return ov.Item(i, f"el {i}", role, solid)
+
+
+def test_two_concrete_cubes_sharing_half():
+    found = ov.find_overlaps([_item("a", "host", _cube(0)),
+                              _item("b", "host", _cube(1))], ov.Declared())
+    (o,) = found
+    assert {o.a, o.b} == {"el a", "el b"}
+    assert o.volume_cf == pytest.approx(4.0, rel=1e-9)
+    assert o.share == pytest.approx(0.5, rel=1e-9)
+    assert ov.describe(o) == ('overlap: "el a" (concrete) and "el b" '
+                              '(concrete) share 4.00 cf (0.148 cy), 50.0% '
+                              'of "el a"')
+
+
+def test_cubes_that_touch_report_nothing():
+    assert ov.find_overlaps([_item("a", "host", _cube(0)),
+                             _item("b", "host", _cube(2))],
+                            ov.Declared()) == []
+
+
+@pytest.mark.parametrize("w, found", [(0.0002, 0), (0.0005, 0), (0.003, 1)])
+def test_the_floors(w, found):
+    got = ov.find_overlaps([_item("a", "host", _cube(0)),
+                            _item("b", "host", _cube(2 - w))], ov.Declared())
+    assert len(got) == found
+
+
+def test_a_bar_in_a_footing_is_allowed_and_crossing_bars_are_not():
+    footing = _item("f", "host", _cube(0, size=4))
+    bar1 = _item("b1", "bar", m3.Manifold.cube((4, 0.2, 0.2))
+                 .translate((0, 1, 1)))
+    bar2 = _item("b2", "bar", m3.Manifold.cube((0.2, 4, 0.2))
+                 .translate((1.5, 0, 1)))
+    (o,) = ov.find_overlaps([footing, bar1, bar2], ov.Declared())
+    assert {o.a, o.b} == {"el b1", "el b2"}
+    # the crossing: 0.2 x 0.2 x 0.2
+    assert o.volume_cf == pytest.approx(0.008, rel=1e-9)
+
+
+def test_far_apart_boxes_report_nothing():
+    items = [_item(str(i), "host", _cube(10 * i)) for i in range(50)]
+    assert ov.find_overlaps(items, ov.Declared()) == []
+
+
+@pytest.mark.parametrize("pair, allowed", [
+    (("^el a$", "^el b$"), True),
+    (("^el b$", "^el a$"), True),          # either way round
+    (("^el a$", "^el c$"), False),
+])
+def test_allow_by_name(pair, allowed):
+    got = ov.find_overlaps([_item("a", "host", _cube(0)),
+                            _item("b", "host", _cube(1))], ov.Declared(),
+                           allow=[pair])
+    assert (got == []) is allowed
