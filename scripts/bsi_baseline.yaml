@@ -64,6 +64,8 @@ accepted:
       - demo-box
       - demo-box-facility-part
       - demo-box-facility-part-ifc4
+      - demo-box-grades
+      - demo-box-grades-ifc4
       - demo-box-ifc4
       - federated-headwalls
       - federated-headwalls-ifc4

@@ -58,6 +58,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcDirection | build, dxf2bim | both |
 | IfcDiscreteAccessory | build | both |
 | IfcEarthworksCut | build | IFC4X3 |
+| IfcEarthworksElement | build | IFC4X3 |
 | IfcEarthworksFill | build | IFC4X3 |
 | IfcElementAssembly | build | both |
 | IfcElementQuantity | build, dxf2bim | both |
@@ -170,13 +171,13 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | Set | Properties | Applied to | Written by | Schema |
 |---|---|---|---|---|
 | BIMForge_Dimensions | AbutmentType, Batter, DesignHeight, DesignSpan, EndStation, EndStationText, EndWidth, HeelWidth, LoadingCase, MaxDepth, MeanDepth, MovementRating, Offset, PathLength, PostSpacing, RailHeight, RockDepth, SlopeRatio, SlopeRise, StartStation, StartStationText, StartWidth, StemBaseThickness, StemThickness, Thickness, ToeWidth, Width | IfcBuildingElementProxy, IfcCourse, IfcEarthworksCut, IfcEarthworksFill, IfcFooting, IfcRailing, IfcSlab, IfcWall | build | both |
-| BIMForge_Fingerprint | Attributes, Covers, Method, Placement, Sets, Shape | IfcBeam, IfcBuildingElementProxy, IfcColumn, IfcCourse, IfcCovering, IfcDiscreteAccessory, IfcEarthworksCut, IfcEarthworksFill, IfcElementAssembly, IfcFooting, IfcGeographicElement, IfcMechanicalFastener, IfcMember, IfcOpeningElement, IfcPipeSegment, IfcPlate, IfcRailing, IfcReinforcingBar, IfcSlab, IfcWall | build, dxf2bim | both |
+| BIMForge_Fingerprint | Attributes, Covers, Method, Placement, Sets, Shape | IfcBeam, IfcBuildingElementProxy, IfcColumn, IfcCourse, IfcCovering, IfcDiscreteAccessory, IfcEarthworksCut, IfcEarthworksElement, IfcEarthworksFill, IfcElementAssembly, IfcFooting, IfcGeographicElement, IfcMechanicalFastener, IfcMember, IfcOpeningElement, IfcPipeSegment, IfcPlate, IfcRailing, IfcReinforcingBar, IfcSlab, IfcWall | build, dxf2bim | both |
 | BIMForge_Guardrail | AGTTransitions, Anchors, EndTreatment, PostCount, StartTreatment, Terminals | IfcRailing | build | both |
 | BIMForge_LinearReference | Alignment, OffsetLeftMax, OffsetLeftMin, OffsetText, StationEnd, StationEndText, StationStart, StationStartText, StationUnit | IfcBeam, IfcColumn, IfcCourse, IfcEarthworksCut, IfcEarthworksFill, IfcGeographicElement, IfcPlate, IfcRailing, IfcSlab, IfcWall | build | IFC4X3 |
 | BIMForge_MassHaul | CumulativeVolume, EndStation, EndStationText, StartStation, StartStationText | IfcBuildingElementProxy, IfcEarthworksCut, IfcEarthworksFill | build | both |
 | BIMForge_Model | BimforgeVersion, BuildId, Schema, Source | IfcProject | build, dxf2bim | both |
 | BIMForge_Route | BasedOn, Batter, F_ft, HeelWidth, Route, StemThickness, ToeWidth, W_ft, stem_h_ft | IfcFooting, IfcSlab, IfcWall | build | both |
-| BIMForge_Terrain | AcquisitionEnd, AcquisitionStart, AppliedVerticalShift, CarveStatus, Carved, License, MeshSpacing, MeshSpacingUnit, PlaneElevation, PlaneSlopeE, PlaneSlopeN, QualityLevel, Source, SourceCRS, SourceProject, SourceService, SourceVerticalDatum, SourceWorkUnit, SurveyGrade, VerticalShiftSource | IfcGeographicElement | build | both |
+| BIMForge_Terrain | AcquisitionEnd, AcquisitionStart, AppliedVerticalShift, CarveStatus, Carved, DerivedFaces, DerivedFrom, DerivedFromClass, DerivedFromType, ElevationMax, ElevationMin, FaceCount, InvisibleFacesDropped, License, Limit, MeshSpacing, MeshSpacingUnit, PlaneElevation, PlaneSlopeE, PlaneSlopeN, PointCount, PointsDropped, QualityLevel, Source, SourceCRS, SourceProject, SourceService, SourceSurface, SourceUnit, SourceVerticalDatum, SourceWorkUnit, SurfaceRole, SurveyGrade, VerticalShiftSource | IfcGeographicElement | build | both |
 | BidSheet_Activity | ActivityId, Cost, CostCode, HomeItemId, Kind, Manhours | IfcTask | estimate-model | both |
 | BidSheet_Crew | CrewId, Headcount, Members, Writer | IfcLaborResource | estimate-model | both |
 | BidSheet_EstimateItem | AllocatedTotal, CostKey, ItemCode, ItemId, ItemNumber, PricingSource, Quantity, Schedule, Total, Unit, UnitPrice | IfcCostItem | estimate-model | both |

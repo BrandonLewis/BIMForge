@@ -18,6 +18,7 @@
   est-bim kmz     model.ifc [--out model.kmz] [--geoid-shift-m M] [--omit RE] [--massing] [--collada | --gltf]
   est-bim build   spec.yaml [--check-only]
   est-bim terrain spec.yaml [--refresh] [--family-path DIR]   fetch the spec's terrain: ground ahead of the build
+  est-bim landxml-surfaces design.xml   list a LandXML file's surfaces, to name one in a spec's surfaces: block
   est-bim stations model.ifc [--out stationed.ifc] [--csv stations.csv]
   est-bim elevation set.yaml [--ifc model.ifc] [--out sheets.dxf] [--date YYYY-MM-DD]
 
@@ -3382,12 +3383,19 @@ def main(argv=None) -> int:
                     help="split an alignment where consecutive elements turn by "
                          "more than this (default 0.01 deg)")
 
+    ls = sub.add_parser("landxml-surfaces", help="list a LandXML 1.2 file's "
+                                                 "<Surface> TINs, to name one in "
+                                                 "a spec's surfaces: block")
+    ls.add_argument("xml", help="LandXML file")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "add-alignments":
             return _run_add_alignments(args)
         if args.cmd == "landxml-alignments":
             return _run_landxml_alignments(args)
+        if args.cmd == "landxml-surfaces":
+            return _run_landxml_surfaces(args)
         if args.cmd == "elevation":
             return _run_elevation(args)
         if args.cmd == "stations":
@@ -3644,6 +3652,36 @@ def _run_landxml_alignments(args) -> int:
     print(f"wrote {out} ({len(doc['alignments'])} alignments, EPSG {doc['epsg']})",
           file=sys.stderr)
     return 0
+
+
+def _run_landxml_surfaces(args) -> int:
+    """est-bim landxml-surfaces: each <Surface> of a LandXML file as read for
+    a spec's surfaces: block (#183): its visible faces and the points they
+    use, the invisible faces left out, the elevation range of its points."""
+    from bimforge.terrain.landxml import (LandXMLSurfaceError, read_surface,
+                                          surface_names)
+    try:
+        names = surface_names(args.xml)
+    except (OSError, LandXMLSurfaceError) as e:
+        print(f"{args.xml}: cannot read: {e}", file=sys.stderr)
+        return 1
+    if not names:
+        print(f"{args.xml}: no <Surface>", file=sys.stderr)
+        return 1
+    bad = 0
+    for name in names:
+        try:
+            s = read_surface(args.xml, name)
+        except LandXMLSurfaceError as e:
+            print(f"{name!r}: not read: {e}")
+            bad += 1
+            continue
+        lo, hi = s.elevation_range
+        print(f"{name!r}: {len(s.points)} points, {len(s.faces)} faces "
+              f"({s.invisible_faces} invisible left out, {s.points_dropped} "
+              f"points no visible face uses), elevation {lo:g} to {hi:g} {s.unit}"
+              + (f", EPSG:{s.epsg}" if s.epsg else ""))
+    return 1 if bad == len(names) else 0
 
 
 if __name__ == "__main__":  # pragma: no cover

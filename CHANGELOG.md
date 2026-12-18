@@ -21,6 +21,39 @@ the element at the task's start); a re-run replaces the input links with the
 schedule. `schedule4d.link_inputs` and `link_elements` sit beside
 `link_outputs`, and `est-bim schedule` says how many links are inputs.
 
+**For spec authors: design grades from a `surfaces:` block (G.10e, #183).**
+A spec's new top-level `surfaces:` list adds design grades after the model
+and its `terrain:` are built. `{source: landxml, path, surface, role, name}`
+reads a labelled LandXML 1.2 `<Surface>` TIN as a FINISHEDGRADE (or the
+`role` given): its visible faces and the points they use, in file order,
+none moved or welded. Faces marked `i="1"` are left out, so the surface
+ends at its visible faces; the elevation range is taken from the points,
+never the Definition's elevMin; the file's `<Units>` (USSurveyFoot, foot or
+metres) are scaled to the project's foot, exactly 1 when they agree. A
+surface not in the file, a file of several surfaces with none named, a
+non-TIN surface or a file in another EPSG code than the project's is
+refused; unlabelled files are not classified. A LandXML surface whose vertical
+datum differs from `project.vertical_datum` (compared without case,
+spaces, hyphens or underscores, so "NAVD 88" is NAVD88) is warned and kept
+as written, with no shift. `{source: earthwork}` adds an
+EXCAVATIONGRADE for each structure excavation (an IfcEarthworksCut that is
+not the roadway's CUT) and a BACKFILLGRADE for each structure backfill (an
+IfcEarthworksFill BACKFILL), each read off the element's own body. Without
+the block a model is built as before. `est-bim landxml-surfaces FILE` lists
+a file's surfaces to name one.
+
+**For IFC readers: an excavation or backfill grade says what it was derived
+from.** An EXCAVATIONGRADE is the faces of the cut solid that do not face up
+(the dig's bottom, side slopes and vertical sides), turned to face into the
+dig; a BACKFILLGRADE is the fill's up-facing faces with no fill above them
+(its top as placed, with a hole where a stem rises through). Each is an
+IfcGeographicElement USERDEFINED in the IfcSite with no pay code, and its
+BIMForge_Terrain set carries `DerivedFrom` (the source element's Name) and
+`DerivedFromClass`. A LandXML grade's set carries `SourceSurface`,
+`SourceUnit`, the point and face counts, the invisible faces and points left
+out, and the points' elevation range. Takeoff, readiness, the model-elements
+send and derived backfill skip them as they skip the TERRAIN.
+
 ## 0.1.142 — 2026-12-16
 
 **For IFC readers: ground surfaces are triangles again by default; merged
