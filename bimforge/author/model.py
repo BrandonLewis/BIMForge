@@ -194,6 +194,14 @@ class Element:
     #: draw the cut as a solid, while its quantities and pay codes stay on it.
     #: Without `voids` an IfcEarthworksCut is emitted as before (#364).
     voids: str | None = None
+    #: A fill placed back into an excavation: the name of the cut it fills
+    #: (G.10h). Emitted as IfcRelInterferesElements, the cut relating, the
+    #: fill related, InterferenceType "FILL" (`bimforge.bim.fills`), until
+    #: IfcRelFillsElement may relate a cut (buildingSMART
+    #: IFC4.x-development#1294). `derive_backfill` sets it; a structure
+    #: backfill without it is matched to its cut by location when grades are
+    #: asked for (`earthwork_grades.link_fills`).
+    fills: str | None = None
     #: IFC4X3 facility part this element is contained in (issue #318): a part
     #: name (``"ABUTMENT"``, ``"Abut 1"``) or a mapping ``{name,
     #: predefined_type?, usage_type?}``; normalized to a

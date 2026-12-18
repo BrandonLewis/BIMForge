@@ -1,14 +1,18 @@
 """What stands on a given day: the 4D state an IFC's embedded schedule gives.
 
-Every IfcTask linked to an element (as an output, IfcRelAssignsToProduct,
-which `est-bim schedule` writes for what a task builds (#60) and Bonsai
-playback reads, or as an input, IfcRelAssignsToProcess, which it writes for
-what a removal takes away (#182) and wrote for every link before #60) moves
-it by the task's type:
+Every IfcTask linked to an element moves it at the task's ScheduleStart,
+by the link and the task's type, as IFC and Bonsai playback have it:
 
-* CONSTRUCTION / INSTALLATION / NOTDEFINED (and no type): the element
-  APPEARS at the task's ScheduleStart;
-* DEMOLITION / DISMANTLE / DISPOSAL / REMOVAL: it DISAPPEARS at the start.
+* an OUTPUT (IfcRelAssignsToProduct, what `est-bim schedule` writes for
+  what a task builds, #60) of a CONSTRUCTION / INSTALLATION / NOTDEFINED
+  task (or one of no type) APPEARS; of a DEMOLITION / DISMANTLE / DISPOSAL /
+  REMOVAL task it DISAPPEARS;
+* an INPUT (IfcRelAssignsToProcess, what a removal takes away, #182, and
+  what a backfill covers, G.10h) DISAPPEARS, whatever the task's type.
+
+A task that links inputs only is read by its type alone, as every link was
+before #60 (est-bim schedule then wrote each one as an input): its elements
+appear under a constructive task and disappear under a removal.
 
 An element no task touches stands for the whole schedule (existing ground,
 existing utilities, the bridge being removed until its removal task).
@@ -53,14 +57,28 @@ def _start(task) -> str | None:
     return str(raw)[:10] if raw else None
 
 
-def _links(task):
+def _inputs(task):
     for rel in getattr(task, "OperatesOn", None) or ():
         if rel.is_a("IfcRelAssignsToProcess"):    # products, not crews (C.5)
             yield from (o for o in rel.RelatedObjects or ()
                         if o.is_a("IfcProduct"))
+
+
+def _outputs(task):
     for rel in getattr(task, "HasAssignments", None) or ():
         if rel.is_a("IfcRelAssignsToProduct") and rel.RelatingProduct:
             yield rel.RelatingProduct
+
+
+def _links(task):
+    """(product, appears?) for each element the task moves: by the link's
+    direction when the task links any output, else by its type alone."""
+    appears = _type(task) in APPEAR
+    by_direction = any(True for _ in _outputs(task))
+    for obj in _inputs(task):
+        yield obj, appears and not by_direction
+    for obj in _outputs(task):
+        yield obj, appears
 
 
 def element_spans(f, tasks=None) -> dict[str, Span]:
@@ -79,10 +97,10 @@ def element_spans(f, tasks=None) -> dict[str, Span]:
         day, kind = _start(task), _type(task)
         if day is None or kind not in APPEAR | VANISH:
             continue
-        side = appear if kind in APPEAR else vanish
-        for obj in _links(task):
+        for obj, appears in _links(task):
             if not obj.is_a("IfcProduct"):
                 continue
+            side = appear if appears else vanish
             gid = obj.GlobalId
             if gid not in side or day < side[gid]:
                 side[gid] = day

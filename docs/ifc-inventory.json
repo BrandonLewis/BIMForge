@@ -1669,6 +1669,14 @@
    "build"
   ]
  },
+ "entity|IfcRelInterferesElements": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcRelNests": {
   "IFC4": [
    "estimate-model",

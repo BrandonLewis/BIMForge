@@ -32,6 +32,7 @@ import numpy as np
 
 from bimforge.author.alignment import poly_area
 from bimforge.author.model import ElementRef
+from bimforge.bim import fills
 from bimforge.author.ifc_styles import (material_category, resolve_surface,
                                         sanitize_pack)
 from bimforge.author.paycodes import classification_source
@@ -2656,6 +2657,17 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             grp.GlobalId = ctx.guid(_gk(scope, f"group/{grp_name}"))
             run("group.assign_group", f,
                 products=[by_name[n] for n in members], group=grp)
+
+        # G.10h: a fill names the cut it was placed back into
+        for el in m.elements:
+            if el.fills is None:
+                continue
+            cut = m.element(el.fills) if el.fills in by_name else None
+            if cut is None or cut.ifc_class != "IfcEarthworksCut":
+                raise ValueError(f"{el.name!r} fills {el.fills!r}, which is "
+                                 f"not an IfcEarthworksCut of the model")
+            fills.write_fill(f, by_name[el.fills], by_name[el.name],
+                             ctx.guid(_gk(scope, f"fills/{el.guid_key}")))
 
     # annotations (issue #195): instanced IfcAnnotation, only when a model
     # carries a plan — so every family that emits none is byte-identical to

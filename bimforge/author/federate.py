@@ -318,14 +318,15 @@ def _site_contained_ids(src) -> set:
 
 
 def _is_ground_surface(p) -> bool:
-    """The existing ground (TERRAIN) or a design surface (attach.add_surface:
-    USERDEFINED, its ObjectType a SURFACE_ROLES value)."""
-    from bimforge.terrain.attach import SURFACE_ROLES
+    """The existing ground (TERRAIN), a design surface (attach.add_surface:
+    USERDEFINED, its ObjectType a SURFACE_ROLES value) or the excavated
+    material a dig takes away (EXCAVATED_MATERIAL)."""
+    from bimforge.terrain.attach import EXCAVATED_MATERIAL, SURFACE_ROLES
     if not p.is_a("IfcGeographicElement"):
         return False
     return p.PredefinedType == "TERRAIN" or (
         p.PredefinedType == "USERDEFINED"
-        and p.ObjectType in SURFACE_ROLES.values())
+        and p.ObjectType in (*SURFACE_ROLES.values(), EXCAVATED_MATERIAL))
 
 
 #: Words that mark a surface as a design grade, not the existing ground: FG

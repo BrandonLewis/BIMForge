@@ -13,8 +13,9 @@ part, because the clip leaves nothing above the top. The backfill's
 `volume_cf` is the solid's own volume, so the shape and the stated quantity
 agree, and a stated-quantity assertion holds it for the gate.
 
-`derive_backfill(model, pit, name, top=...)` adds the backfill to the model
-and, with `group=`, ties the pit and the backfill together as one named
+`derive_backfill(model, pit, name, top=...)` adds the backfill to the model,
+names the pit it fills (`Element.fills`, G.10h) and, with `group=`, ties the
+pit and the backfill together as one named
 `StructureModel.groups` entry (an IfcGroup: a hosted cut already has its
 parent, the ground it voids, so the two cannot share an assembly).
 
@@ -196,6 +197,7 @@ def derive_backfill(model, pit: str, name: str, *, top, exclude=(),
     mesh = fill.to_mesh()
     verts = [tuple(float(c) for c in p[:3]) for p in mesh.vert_properties]
     tris = [tuple(int(i) for i in t) for t in mesh.tri_verts]
+    element_kw.setdefault("fills", pit)      # placed back into its pit
     el = Element(name, ifc_class, geometry={"kind": "mesh", "units": "ft",
                                             "verts": verts, "tris": tris},
                  quantities={"volume_cf": volume},

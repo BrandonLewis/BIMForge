@@ -8,11 +8,18 @@ code is in the task's `bid_item_codes` — the same classification-code spine
 `ifc_takeoff` reads (docs/ifc-takeoff-contract.md), pointed the other way.
 What a task builds is its OUTPUT (#60): IfcRelAssignsToProduct, the task
 related, the element relating. What a DEMOLITION / DISMANTLE / DISPOSAL /
-REMOVAL task takes away is its INPUT (#182): IfcRelAssignsToProcess, the element related,
-the task relating, as IFC and the earthwork naming standard have it
-(terrain.attach). An IfcEarthworksCut or IfcEarthworksFill is the work done,
-so it stays an output under any task. `schedule_state` moves each element by
-its task's type either way. The KML/KMZ TimeSpan writer reads these dates.
+REMOVAL task takes away is its INPUT (#182): IfcRelAssignsToProcess, the
+element related, the task relating, as IFC and the earthwork naming standard
+have it (terrain.attach). An IfcEarthworksCut or IfcEarthworksFill is the
+work done, so it stays an output under any task. The KML/KMZ TimeSpan
+writer reads these dates.
+
+What is derived from an earthwork follows its task (G.10h, `link_derived`):
+the excavation and backfill grades are outputs of the tasks that make their
+cut and fill, the ground a dig takes away (EXCAVATEDMATERIAL) is an input of
+the dig, and an excavation grade is an input of the task that places the
+backfill filling that cut (`bimforge.bim.fills`), so it lasts while the pit
+is open. A dig goes on a CONSTRUCTION task: it makes the pit and its grade.
 
 Issue #335 adds what a re-planning consumer needs back out: each task's
 `Bimforge_Task` (canonical TaskId + Wbs, since Identification carries the
@@ -93,6 +100,7 @@ class EmbedReport:
     sequences: int = 0
     assignments: int = 0                 # task<->element links, both kinds
     input_assignments: int = 0           # of those, removals' inputs (#182)
+    derived_assignments: int = 0         # grades and dug ground (G.10h)
     calendars: int = 0                   # named task calendars authored
     bid_item_links: int = 0              # task->owner bid item references
     assigned_elements: int = 0           # distinct elements assigned
@@ -446,6 +454,50 @@ def link_outputs(model, pairs) -> None:
                 RelatedObjects=new, RelatingProduct=el)
 
 
+def _derived_from(model) -> dict:
+    """source GlobalId -> [(element, ObjectType)] of each element derived
+    from an earthwork: its BIMForge_Terrain DerivedFrom (earthwork_grades)."""
+    import ifcopenshell.util.element as ue
+    out: dict = {}
+    for el in model.by_type("IfcGeographicElement"):
+        gid = ue.get_pset(el, "BIMForge_Terrain", "DerivedFrom")
+        if gid:
+            out.setdefault(gid, []).append((el, el.ObjectType or ""))
+    return out
+
+
+def link_derived(model, pairs) -> list:
+    """Link what is derived from an earthwork to the tasks of its source
+    (G.10h), and return the (element, task) pairs linked.
+
+    `pairs` is (element, task) as `link_elements` takes them. For each
+    source element in them: its grades are the task's outputs (the task
+    that digs the pit makes the excavation grade; the one that places the
+    fill makes the backfill grade) and its EXCAVATEDMATERIAL the task's
+    input (the dig takes it away). For each fill placed back into a cut
+    (`fills`), the cut's EXCAVATIONGRADE is an input of the fill's task: the
+    backfill covers it.
+    """
+    from bimforge.bim.fills import fill_pairs
+    from bimforge.terrain.attach import EXCAVATED_MATERIAL, SURFACE_ROLES
+    by_source = _derived_from(model)
+    if not by_source:
+        return []
+    cut_of = {fill.id(): cut for cut, fill in fill_pairs(model)}
+    outputs, inputs = [], []
+    for el, task in pairs:
+        for d, kind in by_source.get(el.GlobalId, ()):
+            (inputs if kind == EXCAVATED_MATERIAL else outputs).append(
+                (d, task))
+        cut = cut_of.get(el.id())
+        for d, kind in by_source.get(cut.GlobalId, ()) if cut else ():
+            if kind == SURFACE_ROLES["excavation"]:
+                inputs.append((d, task))
+    link_outputs(model, outputs)
+    link_inputs(model, inputs)
+    return outputs + inputs
+
+
 def embed_schedule(model, sched: CanonicalSchedule, *,
                    schedule_name: str | None = None,
                    schedule_type: str | None = None) -> EmbedReport:
@@ -675,6 +727,10 @@ def embed_schedule(model, sched: CanonicalSchedule, *,
             report.assignments += 1
             assigned.add(el.id())
     report.input_assignments = link_elements(model, pairs)
+    derived = link_derived(model, pairs)
+    report.derived_assignments = len(derived)
+    for el, _ in derived:
+        assigned.add(el.id())
     report.assigned_elements = len(assigned)
     report.codes_without_elements = sorted(missing_codes)
     report.selectors_without_elements = missing_selectors

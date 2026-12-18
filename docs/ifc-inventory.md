@@ -134,6 +134,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcRelDefinesByObject | schedule --returned | both |
 | IfcRelDefinesByProperties | build, dxf2bim | both |
 | IfcRelDefinesByType | build | both |
+| IfcRelInterferesElements | build | both |
 | IfcRelNests | IFC4X3: build; IFC4: estimate-model, schedule + cost5d, schedule --returned | both |
 | IfcRelPositions | build | IFC4X3 |
 | IfcRelReferencedInSpatialStructure | build | IFC4X3 |

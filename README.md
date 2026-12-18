@@ -117,7 +117,8 @@ surfaces:
   role: finished         # finished (default) | excavation | backfill | subgrade
   name: Finished grade   # optional; the element's name (default: the surface's)
 - source: earthwork      # a grade per structure excavation and backfill
-  roles: [excavation, backfill]   # optional, both by default
+  roles: [excavation, backfill]   # optional, both by default; add
+                                  # material for the ground a dig takes away
 ```
 
 A LandXML surface is read as written: its visible faces in file order and
@@ -136,8 +137,30 @@ dig; a pit's vertical walls are kept in the IFC (a height-field export
 such as LandXML out will leave them out and write the wall lines as
 breaklines, G.10g). It writes a BACKFILLGRADE for each structure backfill (an
 IfcEarthworksFill BACKFILL): the fill's up-facing faces with no fill above,
-its top as placed. Each records the element it came from in BIMForge_Terrain:
-`DerivedFrom` holds its GlobalId and `DerivedFromName` its name. Either entry takes `faces: merged` (above).
+its top as placed. With `material` in `roles` it also writes an
+EXCAVATEDMATERIAL for each structure excavation: the cut's own closed solid,
+the ground the dig takes away, an IfcGeographicElement in the IfcSite with
+no pay code. Each records the element it came from in BIMForge_Terrain:
+`DerivedFrom` holds its GlobalId and `DerivedFromName` its name. Either
+entry takes `faces: merged` (above).
+
+Each structure backfill is tied to the excavation it fills, by
+IfcRelInterferesElements (the cut relating, the fill related,
+InterferenceType `FILL`): `derive_backfill` names its pit, and any other
+backfill is placed in the excavation that holds most of its volume. IFC
+documents this link as IfcRelFillsElement, but that relationship cannot
+relate an IfcEarthworksCut as the schema stands (buildingSMART
+IFC4.x-development#1294), so a valid one stands in until it can.
+
+`est-bim schedule` then moves each with its earthwork. Put a dig on a
+CONSTRUCTION task, matched to its IfcEarthworksCut: the cut and its
+EXCAVATIONGRADE are the task's outputs and the EXCAVATEDMATERIAL its input,
+so a viewer shows the ground until the dig starts and the pit's bottom
+from then. The task that places the backfill has the fill and its
+BACKFILLGRADE as outputs and the EXCAVATIONGRADE it covers as an input, so
+the dig's bottom is gone once the pit is filled. Every 4D reader here
+(`kml --schedule`, the dashboard, the GIS export) reads an input as taken
+away under any task that also has outputs, as Bonsai does.
 
 ## What a viewer sees
 

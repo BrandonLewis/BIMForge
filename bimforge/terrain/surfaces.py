@@ -11,7 +11,9 @@ their own, a list of entries, each one source:
                                  # backfill | subgrade
         name: Finished grade     # the element's name (default: the surface's)
       - source: earthwork        # an EXCAVATIONGRADE per structure excavation
-        roles: [excavation, backfill]   # and a BACKFILLGRADE per backfill
+        roles: [excavation, backfill]   # and a BACKFILLGRADE per backfill;
+                                 # add `material` for the ground each dig
+                                 # takes away (EXCAVATEDMATERIAL, G.10h)
 
 Every entry may also give `faces: triangles | merged` (G.10j). An entry
 adds its surfaces after the model and its `terrain:` are built; a
@@ -29,7 +31,9 @@ SOURCES = ("landxml", "earthwork")
 KEYS = {"landxml": ("source", "path", "surface", "role", "name", "faces"),
         "earthwork": ("source", "roles", "faces")}
 #: the roles a source: earthwork entry may ask for
-EARTHWORK_ROLES = ("excavation", "backfill")
+EARTHWORK_ROLES = ("excavation", "backfill", "material")
+#: the roles it asks for when it names none
+DEFAULT_EARTHWORK_ROLES = ("excavation", "backfill")
 
 
 @dataclass
@@ -41,7 +45,7 @@ class SurfaceSpec:
     surface: str | None = None
     role: str = "finished"
     name: str | None = None
-    roles: tuple = field(default=EARTHWORK_ROLES)
+    roles: tuple = field(default=DEFAULT_EARTHWORK_ROLES)
     faces: str = "triangles"
 
 
@@ -62,7 +66,7 @@ def _entry(e, base_dir, where) -> SurfaceSpec:
         raise ValueError(f"{where}: faces {e['faces']!r} is not one of "
                          f"{list(SURFACE_FACES)}")
     if source == "earthwork":
-        roles = e.get("roles", list(EARTHWORK_ROLES))
+        roles = e.get("roles", list(DEFAULT_EARTHWORK_ROLES))
         if isinstance(roles, str):
             roles = [roles]
         if (not isinstance(roles, (list, tuple)) or not roles
