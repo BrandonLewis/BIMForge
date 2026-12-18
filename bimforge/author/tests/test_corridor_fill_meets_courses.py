@@ -70,7 +70,7 @@ def _under_left_lane(fill):
     return out
 
 
-def test_the_fill_under_a_twisted_quad_is_its_centroid_fan():
+def test_the_fill_under_a_twisted_quad_is_its_centroid_fan(monkeypatch):
     _cut, fill, _cd, _fd = earthwork.strip("t", *sections(), survey, GROUND.z, None)
     lane = _under_left_lane(fill)
     a_l, a_r = (-10.0, 0.0, 98.8), (0.0, 0.0, 99.0)
@@ -85,8 +85,13 @@ def test_the_fill_under_a_twisted_quad_is_its_centroid_fan():
     # A / 6 x (2 a_l + b_l + 2 b_r + a_r) - 95 A = 3,873.333 cf: A h / 3 =
     # 1000 x 0.04 / 3 = 13.333 cf more, the space the course also holds
     assert sum(col.volume_cf for col in lane) == pytest.approx(3860.0, rel=1e-12)
-    diagonal = 1000.0 * ((2 * 98.8 + 98.64 + 2 * 99.0 + 99.0) / 6.0 - 95.0)
-    assert diagonal - 3860.0 == pytest.approx(1000.0 * 0.04 / 3.0, rel=1e-12)
+    # the same quad held flat (its diagonal kept, as strip keeps a plane
+    # quad's): 3,873.333 cf
+    monkeypatch.setattr(earthwork, "_twisted", lambda *_a: False)
+    _cut, flat, _cd, _fd = earthwork.strip("t", *sections(), survey, GROUND.z, None)
+    diagonal = sum(col.volume_cf for col in _under_left_lane(flat))
+    assert diagonal == pytest.approx(1000.0 * (593.24 / 6.0 - 95.0), rel=1e-12)
+    assert diagonal - 3860.0 == pytest.approx(1000.0 * 0.04 / 3.0, rel=1e-9)
 
 
 def test_the_twisted_bay_s_fill_and_course_share_no_volume():
@@ -96,6 +101,88 @@ def test_the_twisted_bay_s_fill_and_course_share_no_volume():
     from bimforge.bim.overlap import MIN_CF
     a, b = sections()
     _cut, fill, _cd, _fd = earthwork.strip("t", a, b, survey, GROUND.z, None)
+    ring = [across_crown(sec.courses[0, 0, "L"], sec.courses[0, 0, "R"])
+            for sec in (a, b)]
+    course = solid_of(StationLoft("AB", AL, PROF, None, [0.0, 100.0],
+                                  ring).body_solids())
+    earth = solid_of([d for m in earthwork.merge("Fill", "fill", fill)
+                      for d in m.body_solids()])
+    assert (course ^ earth).volume() < MIN_CF
+
+
+class Ridge:
+    """Level ground at 95 with a ridge along the road under the left lane:
+    2 ft high at u 2.5 (x -2.5), falling 0.8 ft per ft to nothing at u 0
+    and u 5. Its section is 1/2 x 5 x 2 = 5 sf: 500 cf over the bay."""
+
+    def z(self, n, e):
+        return 95.0 + max(0.0, 2.0 - abs(e + 2.5) / 1.25)
+
+
+def _ridge_excess(n):
+    """What the subdivided fan over the left lane reads of the ridge short
+    of its 500 cf, exactly, in (s, u) (the line is level and straight, so
+    plan is (s, u)): the quad s 0 to 100, u 0 to 10, its edges along each
+    station cut in n, drawn in n times toward its centroid (50, 5) as strip
+    draws them, each strip of quads split as strip splits it. The ground
+    under a triangle is its corners' plane, so a triangle holds its area
+    times its corners' mean height."""
+    from fractions import Fraction as F
+
+    def g(u):
+        return max(F(0), 2 - F(4, 5) * abs(u - F(5, 2))) if 0 <= u <= 5 else F(0)
+    ring = ([(F(0), F(10) * i / n) for i in range(n + 1)]
+            + [(F(100), F(10) * (n - i) / n) for i in range(n + 1)])
+    m = (F(50), F(5))
+    layers = [[(s + (m[0] - s) * F(j, n), u + (m[1] - u) * F(j, n)) for s, u in ring]
+              for j in range(n)]
+    tris = []
+    for outer, inner in zip(layers, layers[1:]):
+        for r in range(len(outer)):
+            q = (r + 1) % len(outer)
+            tris += [(outer[r], outer[q], inner[q]), (outer[r], inner[q], inner[r])]
+    tris += [(p, q, m) for p, q in zip(layers[-1], layers[-1][1:] + layers[-1][:1])]
+    held = sum(abs((q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1])) / 2
+               * (g(p[1]) + g(q[1]) + g(r[1])) / 3 for p, q, r in tris)
+    return 500 - held
+
+
+@pytest.mark.parametrize("pc, excess", [(4, 125 / 6), (8, 5125 / 768)])
+def test_a_divided_fan_reads_the_ground_across_its_bay(pc, excess):
+    # The bay's fill under the left lane is the fan's 3,860 cf less what of
+    # the ridge it reads: 3,360 cf if it read all 500. A bare fan reads the
+    # ground at the lane's edges and its centroid only (u 0, 5 and 10, where
+    # the ridge is nothing): 3,860 at any per_component. Divided, its
+    # points lie on lines u = 5 j / n in the fan's facets along the lane's
+    # edges, so for n even the ridge's breaks at u 0, 2.5 and 5 lie on mesh
+    # lines there, and it is read exactly; and the ridge is concave between
+    # u 0 and 5, so no triangle reads more of it than there is: the fill is
+    # never under 3,360. The rest is the facets at each station, where the
+    # break at u 2.5 crosses the lines drawn in toward the centroid: the
+    # ridge read short by _ridge_excess, 125 / 6 = 20.833 cf at n 4 and
+    # 5125 / 768 = 6.673 cf at n 8 (1.745 at 16: about a quarter each time
+    # n doubles)
+    from bimforge.author.corridor.loft import StationLoft
+    from bimforge.author.families.road_corridor import across_crown
+    from bimforge.author.lifts import solid_of
+    from bimforge.bim.overlap import MIN_CF
+    from bimforge.author.tests.test_corridor_earthwork import assert_closed
+    from fractions import Fraction
+    assert float(_ridge_excess(pc)) == pytest.approx(excess, rel=1e-12)
+    assert _ridge_excess(2) == Fraction(125)
+    assert _ridge_excess(8) < _ridge_excess(4)      # more division, closer
+    ground = Ridge()
+
+    def dz(s, u, v):
+        n, e, z = survey(s, u, v)
+        return ground.z(n, e) - z
+    a, b = resolve(C, 0.0, dz), resolve(C, 100.0, dz)
+    _cut, fill, _cd, _fd = earthwork.strip("t", a, b, survey, ground.z, None,
+                                           per_component=pc)
+    assert_closed(fill)
+    lane = sum(col.volume_cf for col in _under_left_lane(fill))
+    assert lane == pytest.approx(3360.0 + excess, rel=1e-9)
+    # and the fill still meets the course face to face
     ring = [across_crown(sec.courses[0, 0, "L"], sec.courses[0, 0, "R"])
             for sec in (a, b)]
     course = solid_of(StationLoft("AB", AL, PROF, None, [0.0, 100.0],

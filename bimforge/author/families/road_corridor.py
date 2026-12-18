@@ -833,7 +833,7 @@ def add_own(model, c, o, ground, ctx, log, runs: list, host) -> list:
                 cut += cp
                 fill += fp
                 cut_d, fill_d = max(cut_d, cd), max(fill_d, fd)
-            for el in earthwork_elements(oc, tag, ss, bs, cut, fill, cut_d, fill_d,
+            for el in earthwork_elements(oc, tag, ss, ends, cut, fill, cut_d, fill_d,
                                          segment, host):
                 model.add(el)
     for g in o.walls:
@@ -1071,8 +1071,10 @@ def build(params: dict, ctx) -> "StructureModel":
                 cut += cp
                 fill += fp
                 cut_d, fill_d = max(cut_d, cd), max(fill_d, fd)
+            # its width and slopes read from the sections its body was
+            # built from
             els = [model.add(el) for el in earthwork_elements(
-                c, tag, ss, bs, cut, fill, cut_d, fill_d, segment, host)]
+                c, tag, ss, ends, cut, fill, cut_d, fill_d, segment, host)]
             cut_cf = sum(p.volume_cf for p in cut)
             fill_cf = sum(p.volume_cf for p in fill)
             hauls.append((b0, b1, cut_cf, fill_cf))

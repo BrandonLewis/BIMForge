@@ -178,7 +178,8 @@ def _column(name: str, kind: str, piece: list):
 
 def strip(tag: str, a, b, survey, ground_z, origin, per_component=1) -> tuple:
     """(cut columns, fill columns, max cut depth, max fill depth) between
-    sections `a` and `b` (section.Section). `survey(s, u, v)` places a
+    sections `a` and `b` (section.Section or own.OwnSection: their
+    earthwork_line and course_runs). `survey(s, u, v)` places a
     section point (frame.survey_point); `ground_z(n, e)` is the ground;
     `per_component` divides the subgrade (Section.earthwork_line). A depth
     is the elevation difference between a corner's design point and its
@@ -209,38 +210,69 @@ def strip(tag: str, a, b, survey, ground_z, origin, per_component=1) -> tuple:
         return ((sec.s, k), to_model(origin, *survey(sec.s, u, v)),
                 to_model(origin, *survey(sec.s, u, w)), w - v, (sec.s, u))
 
-    def centroid(i0, i1):
-        # the design point StationLoft fans the quad through: its four
-        # corners' mean; the earth where that point's v-ray meets the ground
-        four = [(a.s, la[i0]), (a.s, la[i1]), (b.s, lb[i1]), (b.s, lb[i0])]
-        design = tuple(sum(q[x] for q in (ca[i0][1], ca[i1][1], cb[i1][1],
-                                          cb[i0][1])) / 4.0 for x in range(3))
-        sv = [survey(s, u, v) for s, (u, v) in four]
-        at = tuple(sum(q[x] for q in sv) / 4.0 for x in range(3))
-        s_m = sum(s for s, _p in four) / 4.0
-        u_m = sum(p[0] for _s, p in four) / 4.0
-        p0, p1 = survey(s_m, u_m, 0.0), survey(s_m, u_m, 1.0)
+    def inner(key, design, at, su):
+        # a point inside a fanned quad: `design` its model point on a fan
+        # facet, `at` the same in survey, `su` its (s, u); its earth where
+        # the v-ray there meets the ground, read from the design point
+        s_, u_ = su
+        p0, p1 = survey(s_, u_, 0.0), survey(s_, u_, 1.0)
         ray = tuple(y - x for x, y in zip(p0, p1))
         w = _on_ray(lambda w: tuple(x + w * d for x, d in zip(at, ray)),
                     ground_z, 0.0,
-                    f"{tag}: the ground under station {s_m:g}, offset {u_m:g}")
+                    f"{tag}: the ground under station {s_:g}, offset {u_:g}")
         earth = to_model(origin, *(x + w * d for x, d in zip(at, ray)))
-        return ((a.s, i0 + 0.5), design, earth, w, (s_m, u_m))
+        return (key, design, earth, w, su)
+
+    def fan(i0, i1):
+        # the quad's ring, round from a (along a, up its far side, back
+        # along b, down) and its centroid, the design point StationLoft
+        # fans it through: its four corners' mean. Each fan facet (two ring
+        # points and the centroid) is a plane; with the quad's edges cut in
+        # n = i1 - i0 parts (per_component), the ring is drawn in n times
+        # toward the centroid, at j / n of the way, so the ground is read
+        # as often across the bay as along its stations. A point drawn in
+        # lies on its facet, so the fill's top is still the course's bottom
+        ring = ([ca[k] for k in range(i0, i1 + 1)]
+                + [cb[k] for k in range(i1, i0 - 1, -1)])
+        lines = ([(a.s, la[k]) for k in range(i0, i1 + 1)]
+                 + [(b.s, lb[k]) for k in range(i1, i0 - 1, -1)])
+        four = [lines[0], lines[i1 - i0], lines[i1 - i0 + 1], lines[-1]]
+        design = tuple(sum(q[x] for q in (ca[i0][1], ca[i1][1], cb[i1][1],
+                                          cb[i0][1])) / 4.0 for x in range(3))
+        sv = [survey(s, u, v) for s, (u, v) in lines]
+        at = tuple(sum(sv[r][x] for r in (0, i1 - i0, i1 - i0 + 1, -1)) / 4.0
+                   for x in range(3))
+        su = (sum(s for s, _p in four) / 4.0, sum(p[0] for _s, p in four) / 4.0)
+        m = inner((a.s, i0 + 0.5), design, at, su)
+        n = i1 - i0
+        layers = [ring]
+        for j in range(1, n):
+            t = j / n
+            layers.append([inner(
+                (a.s, i0 + 0.5, j, r),
+                tuple(p + t * (q - p) for p, q in zip(c[1], design)),
+                tuple(p + t * (q - p) for p, q in zip(sv[r], at)),
+                tuple(p + t * (q - p) for p, q in zip(c[4], su)))
+                for r, c in enumerate(ring)])
+        tris = []
+        for outer, inner_ in zip(layers, layers[1:]):
+            for r in range(len(outer)):
+                q = (r + 1) % len(outer)
+                tris += [(outer[r], outer[q], inner_[q]),
+                         (outer[r], inner_[q], inner_[r])]
+        last = layers[-1]
+        tris += [(p, q, m) for p, q in zip(last, last[1:] + last[:1])]
+        return tris
 
     ca = [corner(a, k, p) for k, p in enumerate(la)]
     cb = [corner(b, k, p) for k, p in enumerate(lb)]
-    runs = set(getattr(a, "course_runs", lambda _pc: [])(per_component))
-    runs &= set(getattr(b, "course_runs", lambda _pc: [])(per_component))
+    runs = set(a.course_runs(per_component)) & set(b.course_runs(per_component))
     fans = {i0: i1 for i0, i1 in runs if i1 > i0 and _twisted(ca, cb, i0, i1)}
     cells, i = [], 0
     while i < len(la) - 1:
         if i in fans:
             i1 = fans[i]
-            m = centroid(i, i1)
-            # round the quad: along a, up its far side, back along b, down
-            ring = ([ca[k] for k in range(i, i1 + 1)]
-                    + [cb[k] for k in range(i1, i - 1, -1)])
-            cells.append((i, [(p, q, m) for p, q in zip(ring, ring[1:] + ring[:1])]))
+            cells.append((i, fan(i, i1)))
             i = i1
         else:
             cells.append((i, [(ca[i], cb[i], cb[i + 1]),
@@ -270,6 +302,8 @@ def _twisted(ca: list, cb: list, i0: int, i1: int) -> bool:
     diagonal split are one surface, and the fan's coplanar triangles about
     an inner point are what a B-rep's face merging (emit_step) can drop a
     face over, so a plane quad keeps its diagonal."""
+    # a quad whose diagonals are parallel or zero (no area: a component of
+    # no width, at a taper) has no normal and is no twist: False
     a0, a1, b0, b1 = ca[i0][1], ca[i1][1], cb[i0][1], cb[i1][1]
     w = [(p + q - r - t) / 4.0 for p, q, r, t in zip(a0, b1, b0, a1)]
     d1 = [q - p for p, q in zip(a1, b0)]
