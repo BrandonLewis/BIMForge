@@ -27,6 +27,7 @@ FACILITIES = {
     "caltrans-b9-approach-slab-types": ("IfcBridge", None, {"ABUTMENT"}),
     "caltrans-box-culvert": ("IfcBridge", "CULVERT", set()),
     "caltrans-culvert-wingwall": ("IfcBridge", "CULVERT", {"ABUTMENT"}),
+    "caltrans-culvert-wingwall-types": ("IfcBridge", "CULVERT", {"ABUTMENT"}),
     "caltrans-b3-retaining-wall": ("IfcRoad", None, {"ROADSIDE"}),
     "caltrans-b3-wall-types": ("IfcRoad", None, {"ROADSIDE"}),
     "caltrans-b3-slope-cases": ("IfcRoad", None, {"ROADSIDE"}),

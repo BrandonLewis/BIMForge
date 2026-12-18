@@ -392,6 +392,14 @@
    "schedule --returned"
   ]
  },
+ "applies|pset|Pset_BeamCommon|IfcBeam": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|Pset_FootingCommon|IfcFooting": {
   "IFC4": [
    "build"
@@ -765,6 +773,14 @@
   ]
  },
  "entity|IfcBeam": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "entity|IfcBeamType": {
   "IFC4": [
    "build"
   ],
@@ -3143,6 +3159,22 @@
   "IFC4X3": [
    "schedule + cost5d",
    "schedule --returned"
+  ]
+ },
+ "pset|Pset_BeamCommon": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|Pset_BeamCommon|Reference": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
   ]
  },
  "pset|Pset_FootingCommon": {

@@ -69,6 +69,11 @@ params:
           kind: {enum: [straight, stepped, warped], default: straight,
                  description: "straight: D84 A/B/C, D85 D (sloped-top stem);
                    stepped: D85 E; warped: D86"}
+          # read by the straight kind only; compared exactly, as kind is
+          type: {enum: [A, B, C],
+                 description: "a straight wingwall's D84 type: its stem
+                   and footing are typed as that class, with D84 as
+                   Reference; untyped when absent"}
           # exception 2 on every dimension below: a zero or negative length
           # or thickness is physically impossible (WarpedStem refuses a
           # length <= 0 itself)

@@ -57,7 +57,8 @@ yaml = pytest.importorskip("yaml")
 EXAMPLES = ("concrete-barrier-842", "concrete-barrier-732sw", "bridge-standard",
             "caltrans-b3-retaining-wall", "caltrans-b3-wall-types",
             "caltrans-b3-slope-cases", "sacramento-county-9-26h-headwall",
-            "caltrans-b9-approach-slab", "caltrans-b9-approach-slab-types")
+            "caltrans-b9-approach-slab", "caltrans-b9-approach-slab-types",
+            "caltrans-culvert-wingwall", "caltrans-culvert-wingwall-types")
 
 
 @pytest.fixture(scope="module")

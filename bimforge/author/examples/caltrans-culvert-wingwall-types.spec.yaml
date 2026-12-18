@@ -1,0 +1,43 @@
+# The straight wingwall's other D84 types: one Type B and one Type C, built
+# as caltrans-culvert-wingwall builds its Type A (WW1). The family builds the
+# three alike, a sloped-top stem on a spread footing; the type sets the
+# dictionary class each is typed as, with D84 as Reference. --check-only
+# writes nothing (CI fixture).
+family: culvert-wingwall
+params:
+  wingwalls:
+    - name: WWB
+      kind: straight
+      type: B
+      wall_h_ft: 6.0
+      length_ft: 12.0
+      min_h_ft: 1.0
+      stem_t_ft: 0.8333
+      toe_ft: 1.0
+      heel_ft: 3.0
+      foot_t_ft: 1.0
+    - name: WWC
+      kind: straight
+      type: C
+      wall_h_ft: 8.0
+      length_ft: 18.0
+      min_h_ft: 1.0
+      stem_t_ft: 0.8333
+      toe_ft: 1.0
+      heel_ft: 4.0
+      foot_t_ft: 1.0
+paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
+outputs:
+  dxf: out/caltrans-culvert-wingwall-types.dxf
+  ifc: out/caltrans-culvert-wingwall-types.ifc
+  takeoff_map: out/caltrans-culvert-wingwall-types-takeoff-map.yaml
+project:
+  name: "Caltrans Culvert Wingwall Types (example)"
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 100.0]
+  guid_ns: "3b7a5c2e-0000-4000-8000-0000000010d8"
+  facility: {kind: bridge, name: "Culvert Wingwall Types", predefined_type: CULVERT}
+
+spatial_parts:
+  - {match: "^WWB ", part: {name: Wingwall WWB, predefined_type: ABUTMENT}}
+  - {match: "^WWC ", part: {name: Wingwall WWC, predefined_type: ABUTMENT}}
