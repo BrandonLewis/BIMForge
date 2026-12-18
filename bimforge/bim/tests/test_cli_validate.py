@@ -227,3 +227,28 @@ def test_the_rules_line_is_bare_when_every_rule_was_evaluated(sample_ifc,
     pytest.importorskip("ifctester.ids")
     assert cli.main(["validate", str(sample_ifc)]) == 0
     assert "rules: pass" in capsys.readouterr().out.splitlines()
+
+
+def test_the_overlap_findings_are_listed_under_their_section(tmp_path, capsys):
+    pytest.importorskip("manifold3d")
+    import uuid
+
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.model import Element, StructureModel
+    from bimforge.author.project import ProjectContext
+    m = StructureModel("v", ProjectContext(
+        name="v", epsg=2226, base_e=6_594_000.0, base_n=1_943_000.0,
+        guid_ns=uuid.UUID(int=4004)))
+    for name, x in (("wall A", 0.0), ("wall B", 1.0)):
+        m.add(Element(name, ifc_class="IfcWall", material="Concrete",
+                      x_ft=x, geometry={"kind": "box", "units": "ft",
+                                        "boxes": [(1, 1, 1, 2, 2, 2)]},
+                      quantities={"volume_cf": 8.0}))
+    out = tmp_path / "v.ifc"
+    emit_ifc(m, str(out))
+    cli.main(["validate", str(out)])
+    lines = capsys.readouterr().out.splitlines()
+    i = next(k for k, ln in enumerate(lines)
+             if ln.startswith("overlap: advisory (1)"))
+    assert lines[i + 1].startswith("  - overlap: ")
+    assert '"wall A"' in lines[i + 1]

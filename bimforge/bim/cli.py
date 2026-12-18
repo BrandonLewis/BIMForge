@@ -218,7 +218,7 @@ def _run_validate(args) -> int:
             if sec.get("unevaluated"):   # the rules: not a finding, not a pass
                 tail += f" ({sec['unevaluated']} unevaluated)"
             print(f"{name}: {sec['status']}{tail}")
-            if sec["status"] == "fail" or (name == "coverage" and n):
+            if sec["status"] == "fail" or (name in ("coverage", "overlap") and n):
                 for x in sec["findings"][:20]:
                     where = f" {x['instance']}" if "instance" in x else ""
                     print(f"  - {x['check']}{where}: {x['message']}")
