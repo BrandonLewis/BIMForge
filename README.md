@@ -165,7 +165,7 @@ The IFC is written for FreeCAD, Revit and Bonsai as much as for the takeoff:
 
 ```bash
 pip install 'bimforge[ids]'
-est-bim validate model.ifc [--json result.json] [--ids extra.ids ...] [--no-rules]
+est-bim validate model.ifc [--json result.json] [--ids extra.ids ...] [--no-rules] [--no-overlap]
 ```
 
 runs every check that ships with bimforge on any IFC and gives one verdict:
@@ -175,10 +175,14 @@ tree and facility parts, quantity formulas, representation types, an
 unhosted cut), and the takeoff contract (`takeoff.ids`, each `--ids`
 document, and validate's own check that a classified element carries a
 quantity to measure in some quantity set, which IDS cannot state;
-`takeoff-coverage.ids` is advisory). It prints one line per
-section, the element counts per class, the verdict, and a line naming the
-buildingSMART rule set it did not run (`--json -` prints the JSON result
-instead):
+`takeoff-coverage.ids` is advisory), and an advisory overlap section: two
+materials in one place, judged by the file's `IfcRelVoidsElement`,
+`IfcRelAggregates`, `IfcRelInterferesElements`,
+`IfcRelConnectsWithRealizingElements`, `Status` and schedule first, then by
+material roles (G.2); `--no-overlap` skips that section, the slowest on a
+large file, and leaves the verdict as it is. It prints one line per section, the element counts per
+class, the verdict, and a line naming the buildingSMART rule set it did not
+run (`--json -` prints the JSON result instead):
 
 - `clean` (exit 0): every failing section ran and found nothing;
 - `issues` (exit 1): a failing section has findings (a check that crashes

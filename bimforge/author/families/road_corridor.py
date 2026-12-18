@@ -404,6 +404,28 @@ def path_rings(c, al, ss: list, bs: list, tread: bool = False, own=None) -> list
     return out
 
 
+def one_sided_ends(bs: list, solve, al, has=None) -> list:
+    """`bs` (one band's sections) with its first and last section solved
+    again on the band's own side where it stands at a step in the
+    alignment's curvature and carries the path (`has(sec)`; on an own
+    stretch every section does): `solve(sec, toward)`, toward +1 at the
+    first, -1 at the last. path_rings takes the path's courses' end rings
+    so, one-sided; the earthwork's line under them then meets them (G.2).
+
+    A known limit: inside a band the fill is one body across the step, and
+    its line is the section's own there. So is a band's line where the
+    path starts or ends inside the band at a PC or PT (its course's end
+    ring is one-sided, the band's end is not there): the fill under the
+    path's first or last bay can sit up to the step's few thousandths of a
+    foot off the course. Both are left for a roadmap row."""
+    out = list(bs)
+    for i, toward in ((0, 1.0), (len(bs) - 1, -1.0)):
+        sec = bs[i]
+        if (has is None or has(sec)) and at_break(al, sec.s):
+            out[i] = solve(sec, toward)
+    return out
+
+
 def add_courses(model, courses, label: str, al, prof, ctx, ss: list, rings: list,
                 part: dict, log) -> None:
     """One IfcCourse per course of `courses` (V1.2 C: the path's or the
@@ -808,13 +830,15 @@ def add_own(model, c, o, ground, ctx, log, runs: list, host) -> list:
                     add_path_courses(model, c, al, prof, ctx, ss[p0:p1 + 1],
                                      bs[p0:p1 + 1], tpart, log, tread=True, own=o)
             cut, fill, cut_d, fill_d = [], [], 0.0, 0.0
-            for a, b in zip(bs, bs[1:]):
+            ends = one_sided_ends(bs, lambda sec, toward: own_mod.own_section(
+                c, oc, o, sec.s, ground_dz, toward=toward), al)
+            for a, b in zip(ends, ends[1:]):
                 cp, fp, cd, fd = earthwork.strip(f"{tag} {sta(a.s)}", a, b, survey,
                                                  ground.z, ctx)
                 cut += cp
                 fill += fp
                 cut_d, fill_d = max(cut_d, cd), max(fill_d, fd)
-            for el in earthwork_elements(oc, tag, ss, bs, cut, fill, cut_d, fill_d,
+            for el in earthwork_elements(oc, tag, ss, ends, cut, fill, cut_d, fill_d,
                                          segment, host):
                 model.add(el)
     for g in o.walls:
@@ -1041,15 +1065,21 @@ def build(params: dict, ctx) -> "StructureModel":
                                          bs[p0:p1 + 1], tread_part(segment, r), log,
                                          tread=True)
             cut, fill, cut_d, fill_d = [], [], 0.0, 0.0
-            for a, b in zip(bs, bs[1:]):
+            # the band's end sections as its path's courses take them
+            ends = one_sided_ends(bs, lambda sec, toward: resolve(
+                c, sec.s, ground_dz, rail=under_rail(c, rails, sec.s),
+                toward=toward), al, has=lambda sec: sec.path is not None)
+            for a, b in zip(ends, ends[1:]):
                 cp, fp, cd, fd = earthwork.strip(f"{tag} {sta(a.s)}", a, b,
                                                  survey, ground.z, ctx,
                                                  per_component=divide)
                 cut += cp
                 fill += fp
                 cut_d, fill_d = max(cut_d, cd), max(fill_d, fd)
+            # its width and slopes read from the sections its body was
+            # built from
             els = [model.add(el) for el in earthwork_elements(
-                c, tag, ss, bs, cut, fill, cut_d, fill_d, segment, host)]
+                c, tag, ss, ends, cut, fill, cut_d, fill_d, segment, host)]
             cut_cf = sum(p.volume_cf for p in cut)
             fill_cf = sum(p.volume_cf for p in fill)
             hauls.append((b0, b1, cut_cf, fill_cf))

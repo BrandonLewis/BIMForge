@@ -371,6 +371,10 @@ class Line:
     def earthwork_line(self, per_component=1):
         return list(self.line)
 
+    def course_runs(self, per_component=1):
+        """No course over it: every quad is split on its diagonal."""
+        return []
+
 
 #: a straight road climbing 30 %: a section point v up leans 0.287 v back
 #: along the line, so on a 1 ft bay a 20 ft rise in the design line puts its

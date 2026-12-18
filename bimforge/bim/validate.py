@@ -235,7 +235,28 @@ def _schema_sections(f, rules: bool) -> tuple[dict, dict]:
     return schema_of(stmts), rule_section
 
 
-def _validate(path, extra_ids=(), rules: bool = True) -> tuple[dict, Counter]:
+def _overlap_section(f) -> dict:
+    """Two materials in one place (G.2): advisory, judged by what the file
+    declares, then by roles, with the file's own schedule. The check name
+    leads each message, so the gate's own "overlap: " prefix is dropped."""
+    try:
+        import manifold3d  # noqa: F401
+    except ImportError:
+        return _not_run("pip install bimforge[terrain]")
+    from bimforge.bim.overlap import describe, ifc_overlaps
+    try:
+        found, unmeasured = ifc_overlaps(f)
+    except Exception as exc:     # noqa: BLE001 - a hostile file is a finding
+        return _section([_raised("overlap", exc)], advisory=True)
+    return _section(
+        [_finding("overlap", describe(o).removeprefix("overlap: "))
+         for o in found]
+        + [_finding("overlap not measured", f'"{n}": {why}')
+           for n, why in unmeasured], advisory=True)
+
+
+def _validate(path, extra_ids=(), rules: bool = True,
+              overlap: bool = True) -> tuple[dict, Counter]:
     """validate()'s result, and the file's IfcElement count per class (what
     est-bim validate prints beside it, so the file is opened once)."""
     import ifcopenshell
@@ -272,6 +293,8 @@ def _validate(path, extra_ids=(), rules: bool = True) -> tuple[dict, Counter]:
             + _lines("representation", gate.representation_issues, f)
             + _lines("earthworks cut", gate.unhosted_cut_issues, f)),
     }
+    sections["overlap"] = (_overlap_section(f) if overlap
+                           else _not_run("--no-overlap"))
     if have_ids:
         contract = files("bimforge.bim") / "contract"
         takeoff_doc = _open_shipped(contract / "takeoff.ids")
@@ -334,10 +357,13 @@ def _validate(path, extra_ids=(), rules: bool = True) -> tuple[dict, Counter]:
     return result, counts
 
 
-def validate(path, extra_ids=(), rules: bool = True) -> dict:
+def validate(path, extra_ids=(), rules: bool = True,
+             overlap: bool = True) -> dict:
     """The bimforge-validate/1 result for the IFC at `path`. Raises
     UnreadableFile naming the file when it cannot be opened as IFC, and
     BadIds naming an extra IDS document that does not exist or does not
     parse (both before any check runs). A check that raises on the file is
-    a failing finding in its section, not an exception."""
-    return _validate(path, extra_ids, rules)[0]
+    a failing finding in its section, not an exception. `overlap` False
+    leaves the advisory overlap section not run (it measures every body,
+    the slowest check on a large file); the verdict does not change."""
+    return _validate(path, extra_ids, rules, overlap)[0]
