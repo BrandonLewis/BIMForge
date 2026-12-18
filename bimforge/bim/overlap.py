@@ -133,7 +133,8 @@ _LABEL = {"host": "concrete", "bar": "bar", "fastener": "fastener",
 
 class Item(NamedTuple):
     """One element's measured body: id (a GlobalId), name, role, and a
-    manifold3d solid in feet."""
+    manifold3d solid in feet. `name` is never None: the reader falls back
+    to the GlobalId."""
     id: str
     name: str
     role: str
@@ -147,11 +148,13 @@ class Overlap(NamedTuple):
     role_b: str
     volume_cf: float
     share: float                # of the smaller body
+    id_a: str                   # GlobalIds, in the order of a and b
+    id_b: str
 
 
 def _allowed_by_name(a: str, b: str, allow) -> bool:
-    return any((re.search(p, a) and re.search(q, b))
-               or (re.search(p, b) and re.search(q, a)) for p, q in allow)
+    return any((p.search(a) and q.search(b)) or (p.search(b) and q.search(a))
+               for p, q in allow)
 
 
 def find_overlaps(items, declared: Declared, spans=None,
@@ -161,6 +164,7 @@ def find_overlaps(items, declared: Declared, spans=None,
     bounding boxes in x, then the common volume. `spans`: GlobalId -> Span;
     `allow`: (regex, regex) name pairs, either way round."""
     spans = spans or {}
+    allow = [(re.compile(p), re.compile(q)) for p, q in allow]
     live = [(it, it.solid.bounding_box(), it.solid.volume())
             for it in items if it.role != "void"]
     live.sort(key=lambda t: t[1][0])
@@ -182,7 +186,7 @@ def find_overlaps(items, declared: Declared, spans=None,
                 s, o = ((it, ot) if (vol, it.name) <= (ovol, ot.name)
                         else (ot, it))
                 out.append(Overlap(s.name, o.name, s.role, o.role, common,
-                                   common / small))
+                                   common / small, s.id, o.id))
         active.append((it, box, vol))
     return sorted(out, key=lambda o: (o.a, o.b))
 

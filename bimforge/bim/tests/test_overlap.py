@@ -2,6 +2,8 @@
 reader. Every volume here is worked by hand from box corners."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from bimforge.bim import overlap as ov
@@ -52,6 +54,7 @@ def test_allowed_by_role(a, b):
     (Span(None, "2027-01-10", ()), Span("2027-01-09", None, ()), True),
     (Span("2027-01-01", "2027-01-05", ()), Span("2027-01-05", "2027-01-09", ()), False),
     (Span("2027-01-01", "2027-01-06", ()), Span("2027-01-05", "2027-01-09", ()), True),
+    (Span("2027-01-05", "2027-01-05", ()), None, False),  # appears as it goes
 ])
 def test_share_a_day(a, b, want):
     assert ov.share_a_day(a, b) is want
@@ -186,3 +189,35 @@ def test_the_volume_floor_on_small_bodies(w, found):
                             _item("b", "host", _cube(0.5 - w, size=0.5))],
                            ov.Declared())
     assert len(got) == found
+
+
+def test_the_share_is_of_the_smaller_body():
+    big = _item("big", "host", _cube(0))
+    small = _item("small", "host", _cube(1.5, size=1.0))
+    (o,) = ov.find_overlaps([big, small], ov.Declared())
+    assert (o.a, o.b) == ("el small", "el big")
+    assert (o.id_a, o.id_b) == ("small", "big")
+    assert o.volume_cf == pytest.approx(0.5, rel=1e-9)
+    assert o.share == pytest.approx(0.5, rel=1e-9)
+
+
+def test_the_share_floor_is_of_the_smaller_body():
+    big = _item("big", "host", _cube(0))
+    small = _item("small", "host", _cube(2 - 0.004, size=1.0))
+    assert len(ov.find_overlaps([big, small], ov.Declared())) == 1
+
+
+def test_a_long_box_stays_in_the_sweep():
+    a = _item("A", "host", m3.Manifold.cube((10, 1, 1)))
+    b = _item("B", "host",
+              m3.Manifold.cube((1, 1, 1)).translate((1, 50, 0)))
+    c = _item("C", "host", m3.Manifold.cube((1, 1, 1)).translate((5, 0, 0)))
+    (o,) = ov.find_overlaps([a, b, c], ov.Declared())
+    assert {o.a, o.b} == {"el A", "el C"}
+    assert o.volume_cf == pytest.approx(1.0, rel=1e-9)
+
+
+def test_a_bad_allow_pattern_raises_even_with_no_pair():
+    with pytest.raises(re.error):
+        ov.find_overlaps([_item("a", "host", _cube(0))], ov.Declared(),
+                         allow=[("(", "x")])
