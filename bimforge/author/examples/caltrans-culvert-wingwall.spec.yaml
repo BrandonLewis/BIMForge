@@ -45,6 +45,11 @@ params:
       face_slope: "1.5:1"        # D86 element slope; keys the warped.wall reinf row
       stiffening_beam: {w_ft: 1.0, d_ft: 1.5}
       toe_cutoff: {w_ft: 1.0, d_ft: 1.5}
+gate:                                   # catalog alternatives placed together (G.2)
+  overlaps_allow:
+    - ["^WW1 ", "^WWW "]
+    - ["^WW1 ", "^WWE "]
+    - ["^WWE ", "^WWW "]
 paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
 outputs:
   dxf: out/caltrans-culvert-wingwall.dxf
