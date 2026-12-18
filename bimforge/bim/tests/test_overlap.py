@@ -178,3 +178,11 @@ def test_allow_by_name(pair, allowed):
                             _item("b", "host", _cube(1))], ov.Declared(),
                            allow=[pair])
     assert (got == []) is allowed
+
+
+@pytest.mark.parametrize("w, found", [(0.002, 0), (0.008, 1)])
+def test_the_volume_floor_on_small_bodies(w, found):
+    got = ov.find_overlaps([_item("a", "host", _cube(0, size=0.5)),
+                            _item("b", "host", _cube(0.5 - w, size=0.5))],
+                           ov.Declared())
+    assert len(got) == found
