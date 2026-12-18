@@ -196,3 +196,158 @@ def describe(o: Overlap) -> str:
     return (f'overlap: "{o.a}" ({_LABEL[o.role_a]}) and "{o.b}" '
             f'({_LABEL[o.role_b]}) share {o.volume_cf:.2f} cf '
             f'({o.volume_cf / 27.0:.3f} cy), {o.share:.1%} of "{o.a}"')
+
+
+_SURFACE_ITEMS = ("IfcShellBasedSurfaceModel", "IfcFaceBasedSurfaceModel")
+
+
+def _items(rep):
+    for it in rep.Items or ():
+        if it.is_a("IfcMappedItem"):
+            yield from _items(it.MappingSource.MappedRepresentation)
+        else:
+            yield it
+
+
+def is_surface(product) -> bool:
+    """Whether every item of the product's Body is a surface: an open face
+    set (Closed false) or a surface model. A TERRAIN, a design grade."""
+    reps = [r for r in getattr(product.Representation, "Representations",
+                               None) or ()
+            if r.RepresentationIdentifier == "Body"]
+    items = [i for r in reps for i in _items(r)]
+    return bool(items) and all(
+        any(i.is_a(c) for c in _SURFACE_ITEMS)
+        or (i.is_a("IfcTessellatedFaceSet")
+            and getattr(i, "Closed", None) is False)
+        for i in items)
+
+
+def category(product) -> str | None:
+    """The product's IfcMaterial.Category (lower case) where it is one of
+    the recommended categories, else the category its material's name says
+    (ifc_styles.material_category)."""
+    import ifcopenshell.util.element as ue
+
+    from bimforge.author.ifc_styles import MATERIAL_CATEGORIES, material_category
+    mats = ue.get_materials(product) or []
+    for mat in mats:
+        c = (getattr(mat, "Category", None) or "").lower()
+        if c in MATERIAL_CATEGORIES:
+            return c
+    for mat in mats:
+        c = material_category(getattr(mat, "Name", None))
+        if c:
+            return c
+    return None
+
+
+def declared_of(f) -> Declared:
+    """The file's declared relationships, keyed by GlobalId."""
+    import ifcopenshell.util.element as ue
+    d = Declared()
+    for rel in f.by_type("IfcRelVoidsElement"):
+        d.voiding.add(rel.RelatedOpeningElement.GlobalId)
+    for rel in f.by_type("IfcRelAggregates"):
+        for part in rel.RelatedObjects or ():
+            d.parent[part.GlobalId] = rel.RelatingObject.GlobalId
+    for rel in f.by_type("IfcRelInterferesElements"):
+        d.interfering.add(frozenset((rel.RelatingElement.GlobalId,
+                                     rel.RelatedElement.GlobalId)))
+    for rel in f.by_type("IfcRelConnectsWithRealizingElements"):
+        for r in rel.RealizingElements or ():
+            for e in (rel.RelatingElement, rel.RelatedElement):
+                d.realizing.add(frozenset((r.GlobalId, e.GlobalId)))
+    for p in f.by_type("IfcElement"):
+        for name, props in ue.get_psets(p).items():
+            if (name.startswith("Pset_") and name.endswith("Common")
+                    and props.get("Status")):
+                d.status[p.GlobalId] = str(props["Status"]).upper()
+    return d
+
+
+def _solid_of_shape(verts, faces):
+    """A manifold3d solid of one iterator shape (feet), or None when the
+    shape does not close."""
+    import manifold3d as m3
+    import numpy as np
+    mesh = m3.Mesh64(vert_properties=np.asarray(verts, dtype=np.float64),
+                     tri_verts=np.asarray(faces, dtype=np.uint64))
+    mesh.merge()
+    try:
+        s = m3.Manifold(mesh)
+    except getattr(m3, "ManifoldError", ()):
+        return None
+    return s if s.status() == m3.Error.NoError and not s.is_empty() else None
+
+
+def _bodies(f, k: float, skip) -> tuple[dict, dict]:
+    """({GlobalId: solid in feet}, {GlobalId: why not measured}) for every
+    product the geometry iterator draws, but `skip` (GlobalIds). Each shape
+    is made a solid and a product's shapes are united."""
+    import ifcopenshell.geom as geom
+    import manifold3d as m3
+    import numpy as np
+
+    from bimforge.bim.ifc_mesh import quiet_stdout
+    s = geom.settings()
+    s.set("use-world-coords", True)
+    parts: dict = {}
+    bad: dict = {}
+    with quiet_stdout():
+        it = geom.iterator(s, f)
+        ok = it.initialize()
+        while ok:
+            sh = it.get()
+            if sh.guid not in skip:
+                v = np.asarray(sh.geometry.verts, float).reshape(-1, 3) / k
+                fa = np.asarray(sh.geometry.faces, np.int64).reshape(-1, 3)
+                if len(v) and len(fa):
+                    solid = _solid_of_shape(v, fa)
+                    if solid is None:
+                        bad[sh.guid] = "its body is not a closed solid"
+                    else:
+                        parts.setdefault(sh.guid, []).append(solid)
+            ok = it.next()
+    out = {}
+    for gid, ss in parts.items():
+        if gid in bad:
+            continue
+        out[gid] = (m3.Manifold.batch_boolean(ss, m3.OpType.Add)
+                    if len(ss) > 1 else ss[0])
+    return out, bad
+
+
+def ifc_overlaps(path_or_file, k: float = 0.3048, allow=(),
+                 replace=None) -> tuple[list[Overlap], list[tuple]]:
+    """(overlaps, [(name, why not measured)]) for an IFC (a path or an open
+    file). `k`: metres per model foot (the iterator draws in metres).
+    `replace`: {name: solid in feet} standing in for the file's own body
+    (the gate's exact sweeps). The schedule's spans are read from the file."""
+    import ifcopenshell
+
+    from bimforge.bim.schedule_state import element_spans
+    f = (path_or_file if isinstance(path_or_file, ifcopenshell.file)
+         else ifcopenshell.open(str(path_or_file)))
+    replace = replace or {}
+    by_gid = {p.GlobalId: p for p in f.by_type("IfcElement")}
+    swapped = {gid for gid, p in by_gid.items() if p.Name in replace}
+    declared = declared_of(f)
+    solids, bad = _bodies(f, k, swapped)
+    for gid in swapped:
+        solids[gid] = replace[by_gid[gid].Name]
+    items, unmeasured = [], []
+    for gid, p in by_gid.items():
+        r = role(p.is_a(), category(p), is_surface(p))
+        if r == "void" or gid in declared.voiding:
+            continue
+        if gid in bad:
+            unmeasured.append((p.Name or gid, bad[gid]))
+        elif gid in solids:
+            items.append(Item(gid, p.Name or gid, r, solids[gid]))
+    return (find_overlaps(items, declared, element_spans(f), allow),
+            sorted(unmeasured))
+
+
+def not_measured_line(name: str, why: str) -> str:
+    return f'overlap: "{name}" not measured: {why}'

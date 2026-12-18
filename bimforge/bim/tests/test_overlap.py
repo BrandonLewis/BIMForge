@@ -221,3 +221,215 @@ def test_a_bad_allow_pattern_raises_even_with_no_pair():
     with pytest.raises(re.error):
         ov.find_overlaps([_item("a", "host", _cube(0))], ov.Declared(),
                          allow=[("(", "x")])
+
+
+ifcopenshell = pytest.importorskip("ifcopenshell")
+
+
+def _model(*boxes):
+    """A StructureModel of 2 ft cubes: (name, ifc_class, material, x_ft)."""
+    import uuid
+
+    from bimforge.author.model import Element, StructureModel
+    from bimforge.author.project import ProjectContext
+    m = StructureModel("overlap", ProjectContext(
+        name="overlap", epsg=2226, base_e=6_594_000.0, base_n=1_943_000.0,
+        guid_ns=uuid.UUID(int=2002)))
+    for name, cls, material, x in boxes:
+        m.add(Element(name, ifc_class=cls, material=material, x_ft=x,
+                      geometry={"kind": "box", "units": "ft",
+                                "boxes": [(1.0, 1.0, 1.0, 2.0, 2.0, 2.0)]},
+                      quantities={"volume_cf": 8.0}))
+    return m
+
+
+def _written(tmp_path, m, name="m.ifc"):
+    from bimforge.author.emit_ifc import emit_ifc
+    out = tmp_path / name
+    emit_ifc(m, str(out))
+    return out
+
+
+def _by_name(f, name):
+    (p,) = [p for p in f.by_type("IfcProduct") if p.Name == name]
+    return p
+
+
+def test_two_concrete_walls_overlapping_in_a_file(tmp_path):
+    m = _model(("wall A", "IfcWall", "Concrete", 0.0),
+               ("wall B", "IfcWall", "Concrete", 1.0))
+    found, unmeasured = ov.ifc_overlaps(_written(tmp_path, m),
+                                        k=m.ctx.ft_to_m)
+    assert unmeasured == []
+    (o,) = found
+    assert {o.a, o.b} == {"wall A", "wall B"}
+    assert o.volume_cf == pytest.approx(4.0, rel=1e-6)
+
+
+def test_a_bar_in_a_wall_in_a_file_is_allowed(tmp_path):
+    m = _model(("wall", "IfcWall", "Concrete", 0.0),
+               ("bar", "IfcReinforcingBar", "Steel rebar", 1.0))
+    assert ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m)[0] == []
+
+
+def _declare(tmp_path, m, edit):
+    """Write `m`, let `edit(f)` add relationships, write it again."""
+    path = _written(tmp_path, m)
+    f = ifcopenshell.open(str(path))
+    edit(f)
+    f.write(str(path))
+    return path
+
+
+def test_a_declared_interference_allows_concrete_in_concrete(tmp_path):
+    import ifcopenshell.guid
+    m = _model(("wall A", "IfcWall", "Concrete", 0.0),
+               ("wall B", "IfcWall", "Concrete", 1.0))
+
+    def edit(f):
+        f.create_entity("IfcRelInterferesElements",
+                        GlobalId=ifcopenshell.guid.new(),
+                        RelatingElement=_by_name(f, "wall A"),
+                        RelatedElement=_by_name(f, "wall B"),
+                        ImpliedOrder=True)
+    assert ov.ifc_overlaps(_declare(tmp_path, m, edit),
+                           k=m.ctx.ft_to_m)[0] == []
+
+
+def test_a_realizing_bolt_through_two_plates(tmp_path):
+    import ifcopenshell.guid
+    # plates at x 0 and x 1 overlap each other; the bolt at x 0.5 overlaps both
+    m = _model(("plate 1", "IfcPlate", "Steel", 0.0),
+               ("plate 2", "IfcPlate", "Steel", 1.0),
+               ("bolt", "IfcFastener", "Steel bolt", 0.5))
+
+    def edit(f):
+        f.create_entity("IfcRelConnectsWithRealizingElements",
+                        GlobalId=ifcopenshell.guid.new(),
+                        RelatingElement=_by_name(f, "plate 1"),
+                        RelatedElement=_by_name(f, "plate 2"),
+                        RealizingElements=[_by_name(f, "bolt")])
+    found = ov.ifc_overlaps(_declare(tmp_path, m, edit), k=m.ctx.ft_to_m)[0]
+    assert [{o.a, o.b} for o in found] == [{"plate 1", "plate 2"}]
+
+
+def test_a_realizing_member_only_the_declaration_allows(tmp_path):
+    import ifcopenshell.guid
+    # a fastener in steel is allowed by role anyway; steel in steel is not,
+    # so a steel member realizing the connection is allowed only by the
+    # declaration: plates at x 0 and 1 (4 cf, a finding), the member at
+    # x 0.5 shares 6 cf with each plate (allowed)
+    m = _model(("plate 1", "IfcPlate", "Steel", 0.0),
+               ("plate 2", "IfcPlate", "Steel", 1.0),
+               ("splice", "IfcMember", "Steel", 0.5))
+
+    def edit(f):
+        f.create_entity("IfcRelConnectsWithRealizingElements",
+                        GlobalId=ifcopenshell.guid.new(),
+                        RelatingElement=_by_name(f, "plate 1"),
+                        RelatedElement=_by_name(f, "plate 2"),
+                        RealizingElements=[_by_name(f, "splice")])
+    found = ov.ifc_overlaps(_declare(tmp_path, m, edit), k=m.ctx.ft_to_m)[0]
+    assert [{o.a, o.b} for o in found] == [{"plate 1", "plate 2"}]
+
+
+def _status(f, name, value):
+    import ifcopenshell.api.pset
+    p = ifcopenshell.api.pset.add_pset(f, product=_by_name(f, name),
+                                       name="Pset_WallCommon")
+    ifcopenshell.api.pset.edit_pset(f, pset=p, properties={"Status": value})
+
+
+@pytest.mark.parametrize("old, found", [("DEMOLISH", 0), ("EXISTING", 1)])
+def test_status_with_no_schedule(tmp_path, old, found):
+    m = _model(("old wall", "IfcWall", "Concrete", 0.0),
+               ("new wall", "IfcWall", "Concrete", 1.0))
+
+    def edit(f):
+        _status(f, "old wall", old)
+        _status(f, "new wall", "NEW")
+    got = ov.ifc_overlaps(_declare(tmp_path, m, edit), k=m.ctx.ft_to_m)[0]
+    assert len(got) == found
+
+
+def test_a_schedule_that_keeps_both_standing_overrides_demolish(tmp_path):
+    import ifcopenshell.api.sequence
+    m = _model(("old wall", "IfcWall", "Concrete", 0.0),
+               ("new wall", "IfcWall", "Concrete", 1.0))
+
+    def task(f, sched, name, kind, start, product):
+        t = ifcopenshell.api.sequence.add_task(f, work_schedule=sched,
+                                               name=name)
+        t.PredefinedType = kind
+        tt = ifcopenshell.api.sequence.add_task_time(f, task=t)
+        ifcopenshell.api.sequence.edit_task_time(
+            f, task_time=tt, attributes={"ScheduleStart": start})
+        ifcopenshell.api.sequence.assign_product(
+            f, relating_product=product, related_object=t)
+
+    def edit(f):
+        _status(f, "old wall", "DEMOLISH")
+        _status(f, "new wall", "NEW")
+        sched = ifcopenshell.api.sequence.add_work_schedule(f, name="s")
+        # built 2027-03-01, removed 2027-03-02: both stand on 03-01
+        task(f, sched, "build", "CONSTRUCTION", "2027-03-01T08:00:00",
+             _by_name(f, "new wall"))
+        task(f, sched, "remove", "DEMOLITION", "2027-03-02T08:00:00",
+             _by_name(f, "old wall"))
+    assert len(ov.ifc_overlaps(_declare(tmp_path, m, edit),
+                               k=m.ctx.ft_to_m)[0]) == 1
+
+
+def test_an_open_shape_is_no_solid():
+    # a 2 ft cube's mesh with its top two triangles left off
+    v = [(0, 0, 0), (2, 0, 0), (2, 2, 0), (0, 2, 0),
+         (0, 0, 2), (2, 0, 2), (2, 2, 2), (0, 2, 2)]
+    closed = [(0, 2, 1), (0, 3, 2), (0, 1, 5), (0, 5, 4), (1, 2, 6),
+              (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7),
+              (4, 5, 6), (4, 6, 7)]
+    assert ov._solid_of_shape(v, closed).volume() == pytest.approx(8.0)
+    assert ov._solid_of_shape(v, closed[:-2]) is None
+
+
+def test_a_body_that_does_not_close_is_reported_not_measured(
+        tmp_path, monkeypatch):
+    # an open mesh is written as a surface (Closed=False: no volume, by
+    # design), so a shape the iterator draws open is made here by hand
+    m = _model(("wall A", "IfcWall", "Concrete", 0.0),
+               ("wall B", "IfcWall", "Concrete", 1.0))
+    path = _written(tmp_path, m)
+    real = ov._solid_of_shape
+    seen = []
+
+    def first_open(v, f):                # the first shape drawn is open
+        seen.append(1)
+        return None if len(seen) == 1 else real(v, f)
+    monkeypatch.setattr(ov, "_solid_of_shape", first_open)
+    found, unmeasured = ov.ifc_overlaps(path, k=m.ctx.ft_to_m)
+    assert found == []
+    assert len(unmeasured) == 1
+    assert unmeasured[0][1] == "its body is not a closed solid"
+
+
+def test_an_unnamed_element_is_named_by_its_globalid(tmp_path):
+    m = _model(("wall A", "IfcWall", "Concrete", 0.0),
+               ("wall B", "IfcWall", "Concrete", 1.0))
+    gids = []
+
+    def edit(f):
+        a, b = _by_name(f, "wall A"), _by_name(f, "wall B")
+        gids.extend((a.GlobalId, b.GlobalId))
+        b.Name = None
+    (o,) = ov.ifc_overlaps(_declare(tmp_path, m, edit), k=m.ctx.ft_to_m)[0]
+    assert {o.a, o.b} == {"wall A", gids[1]}
+    assert {o.id_a, o.id_b} == set(gids)
+
+
+def test_a_terrain_under_walls_is_not_material(tmp_path):
+    from bimforge.terrain.attach import add_terrain
+    m = _model(("wall", "IfcWall", "Concrete", 0.0))
+    # a flat 10 x 10 ft square at z 1 ft, through the wall's middle
+    add_terrain(m, "ground",
+                [(-4, -4, 1.0), (6, -4, 1.0), (6, 6, 1.0), (-4, 6, 1.0)],
+                [(0, 1, 2), (0, 2, 3)], {"Source": "test"})
+    assert ov.ifc_overlaps(_written(tmp_path, m), k=m.ctx.ft_to_m) == ([], [])
