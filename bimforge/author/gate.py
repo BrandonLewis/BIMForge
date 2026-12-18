@@ -1094,6 +1094,8 @@ def configure_solid_bodies(model, spec: dict) -> None:
 
 
 OVERLAP_MODES = ("warn", "error", "off")
+#: Overlap findings the post gate lists before it summarises the rest
+OVERLAP_LINE_CAP = 25
 
 
 def configure_overlaps(model, spec: dict) -> None:
@@ -1101,19 +1103,29 @@ def configure_overlaps(model, spec: dict) -> None:
 
         gate: {overlaps: warn,                     # warn (default) | error | off
                overlaps_allow: [["^HW2 ", "^HW3 "]]}  # names that may overlap
+
+    YAML reads an unquoted `off` as false: false is "off".
     """
     import re
     g = spec.get("gate") or {}
-    mode = str(g.get("overlaps", "warn")).lower()
+    raw = g.get("overlaps", "warn")
+    mode = "off" if raw is False else str(raw).lower()
     if mode not in OVERLAP_MODES:
         raise ValueError(f"gate.overlaps {mode!r} must be one of "
                          f"{OVERLAP_MODES}")
+    pairs = g.get("overlaps_allow") or ()
+    if not isinstance(pairs, (list, tuple)):
+        raise ValueError("gate.overlaps_allow must be a list of "
+                         "[regex, regex] pairs")
     allow = []
-    for pair in g.get("overlaps_allow") or ():
+    for pair in pairs:
         if not (isinstance(pair, (list, tuple)) and len(pair) == 2):
             raise ValueError(f"gate.overlaps_allow: {pair!r} must be two "
                              f"element-name regexes")
         for p in pair:
+            if not isinstance(p, str):
+                raise ValueError(f"gate.overlaps_allow: {p!r} is not a "
+                                 f"string")
             try:
                 re.compile(p)
             except re.error as exc:
@@ -1137,26 +1149,47 @@ def _model_solid(el):
     return solid
 
 
-def _ifc_overlap_check(model, ifc_path: str) -> list[str]:
+def _ifc_overlap_check(model, ifc_path: str, notes: list) -> list[str]:
     """Two materials in one place (G.2, bimforge.bim.overlap) in the file
-    just written, each exact sweep measured on the model's own mesh (keyed
-    by its GlobalId). A sweep whose model body does not close is left to
-    the reader, which reports it not measured."""
+    just written: the overlap findings. Each exact sweep is measured on the
+    model's own mesh (keyed by its GlobalId); one whose model body does not
+    close is not measured. An element the model says is a surface has no
+    volume and is left out. The not-measured lines go on `notes`: they are
+    never a failure."""
     import ifcopenshell
 
     from bimforge.bim.overlap import describe, ifc_overlaps, not_measured_line
     f = ifcopenshell.open(str(ifc_path))
+    surfaces = {el.name for el in model.elements if el.body == "surface"}
+    exclude = {p.GlobalId for p in f.by_type("IfcElement")
+               if p.Name in surfaces}
     replace = {}
     for p in _exact_sweeps(f, "IfcElement"):
+        if p.GlobalId in exclude:
+            continue
         try:
-            replace[p.GlobalId] = _model_solid(model.element(p.Name))
-        except (ValueError, KeyError):
-            pass
+            el = model.element(p.Name)
+        except KeyError:
+            continue                    # not the model's: the reader's
+        try:
+            replace[p.GlobalId] = _model_solid(el)
+        except ValueError as exc:
+            notes.append(not_measured_line(p.Name,
+                                           f"no closed model body ({exc})"))
+            exclude.add(p.GlobalId)
     found, unmeasured = ifc_overlaps(f, k=model.ctx.ft_to_m,
                                      allow=model.overlap_allow,
-                                     replace=replace)
-    return ([describe(o) for o in found]
-            + [not_measured_line(n, why) for n, why in unmeasured])
+                                     replace=replace, exclude=exclude)
+    notes.extend(not_measured_line(n, why) for n, why in unmeasured)
+    return [describe(o) for o in found]
+
+
+def _capped(lines: list, cap: int = OVERLAP_LINE_CAP) -> list:
+    """The first `cap` overlap lines and one line counting the rest."""
+    if len(lines) <= cap:
+        return list(lines)
+    return lines[:cap] + [f"overlap: {len(lines) - cap} more (est-bim "
+                          f"validate --json lists every one)"]
 
 
 def _run_contained(rep: GateReport, chk, *args) -> None:
@@ -1307,13 +1340,14 @@ def run_post(model, outputs: dict, paycodes=None,
                                     "manifold3d (pip install "
                                     "'bimforge[terrain]')")
             else:
-                probe = GateReport()
+                probe, notes = GateReport(), []
                 with quiet_stdout():
                     _run_contained(probe, _ifc_overlap_check, model,
-                                   outputs["ifc"])
+                                   outputs["ifc"], notes)
                 rep.checks_run += probe.checks_run
                 (rep.failures if omode == "error" else rep.warnings).extend(
-                    probe.failures)
+                    _capped(probe.failures))
+                rep.warnings.extend(notes)    # not measured: never a failure
     if any(_terrain_carves(model)):
         _run_contained(rep, _terrain_carve_check, model)
         rep.warnings.extend(_terrain_carve_notes(model))

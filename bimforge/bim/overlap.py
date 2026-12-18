@@ -347,19 +347,23 @@ def _bodies(f, k: float, include) -> tuple[dict, dict]:
 
 
 def ifc_overlaps(path_or_file, k: float = 0.3048, allow=(),
-                 replace=None) -> tuple[list[Overlap], list[tuple]]:
+                 replace=None, exclude=()) -> tuple[list[Overlap],
+                                                    list[tuple]]:
     """(overlaps, [(name, why not measured)]) for an IFC (a path or an open
     file). `k`: metres per model foot (the iterator draws in metres).
     `replace`: {GlobalId: solid in feet} standing in for that element's own
     body (the gate's exact sweeps); a GlobalId that names no IfcElement is
-    a ValueError. Roles are decided first and only the elements measured
-    are drawn. The schedule's spans are read from the file."""
+    a ValueError. `exclude`: GlobalIds the caller measures or reports
+    itself: never drawn, measured or reported here. Roles are decided first
+    and only the elements measured are drawn. The schedule's spans are
+    read from the file."""
     import ifcopenshell
 
     from bimforge.bim.schedule_state import element_spans
     f = (path_or_file if isinstance(path_or_file, ifcopenshell.file)
          else ifcopenshell.open(str(path_or_file)))
     replace = replace or {}
+    exclude = set(exclude)
     by_gid = {p.GlobalId: p for p in _all(f, "IfcElement")}
     for gid in replace:
         if gid not in by_gid:
@@ -368,7 +372,8 @@ def ifc_overlaps(path_or_file, k: float = 0.3048, allow=(),
     roles = {}
     for gid, p in by_gid.items():
         r = role(p.is_a(), category(p), is_surface(p))
-        if r != "void" and gid not in declared.voiding:
+        if (r != "void" and gid not in declared.voiding
+                and gid not in exclude):
             roles[gid] = r
     solids, bad = _bodies(f, k, [by_gid[gid] for gid in roles
                                  if gid not in replace])

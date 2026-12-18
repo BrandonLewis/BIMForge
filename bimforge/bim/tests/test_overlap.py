@@ -542,3 +542,12 @@ def test_ground_with_closed_unset_is_a_surface(tmp_path):
     fs.Closed = None
     f.write(str(path))
     assert ov.ifc_overlaps(path, k=m.ctx.ft_to_m) == ([], [])
+
+
+def test_an_excluded_element_is_never_reported(tmp_path):
+    # wall B overlaps wall A, but the caller reports wall B itself
+    m = _model(("wall A", "IfcWall", "Concrete", 0.0),
+               ("wall B", "IfcWall", "Concrete", 1.0))
+    f = ifcopenshell.open(str(_written(tmp_path, m)))
+    gid = _by_name(f, "wall B").GlobalId
+    assert ov.ifc_overlaps(f, k=m.ctx.ft_to_m, exclude={gid}) == ([], [])

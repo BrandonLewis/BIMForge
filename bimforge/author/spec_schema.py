@@ -344,11 +344,12 @@ def _top_level() -> dict:
                      "properties": {
                          # YAML 1.1 reads an unquoted `off` as false and an
                          # empty value as null: each entry takes what the
-                         # code reading it takes (solid_bodies, overlaps:
-                         # neither; unread_params: null; modified_mode and
-                         # gate.schema: both, false meaning off)
+                         # code reading it takes (solid_bodies: neither;
+                         # overlaps: false, meaning off; unread_params: null;
+                         # modified_mode and gate.schema: both, false meaning
+                         # off)
                          "solid_bodies": {"enum": list(SOLID_BODY_MODES)},
-                         "overlaps": {"enum": list(OVERLAP_MODES)},
+                         "overlaps": {"enum": [*OVERLAP_MODES, False]},
                          "overlaps_allow": {
                              "type": "array", "items": {
                                  "type": "array", "minItems": 2,

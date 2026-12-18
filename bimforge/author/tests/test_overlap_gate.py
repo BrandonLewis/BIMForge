@@ -16,11 +16,15 @@ from bimforge.author.model import Element, StructureModel  # noqa: E402
 from bimforge.author.project import ProjectContext  # noqa: E402
 
 
-def _walls(x_b=1.0):
+def _walls(x_b=1.0, n=2):
+    """2 ft cubes of concrete: wall A at x 0 and wall B at `x_b`, or with
+    `n` > 2, n cubes at x = 0, 1, 2, ... each overlapping the next by 1 ft."""
     m = StructureModel("walls", ProjectContext(
         name="walls", epsg=2226, base_e=6_594_000.0, base_n=1_943_000.0,
         guid_ns=uuid.UUID(int=3003)))
-    for name, x in (("wall A", 0.0), ("wall B", x_b)):
+    walls = ((("wall A", 0.0), ("wall B", x_b)) if n == 2
+             else tuple((f"cube {i:02d}", float(i)) for i in range(n)))
+    for name, x in walls:
         m.add(Element(name, ifc_class="IfcWall", material="Concrete",
                       x_ft=x, geometry={"kind": "box", "units": "ft",
                                         "boxes": [(1, 1, 1, 2, 2, 2)]},
@@ -78,6 +82,11 @@ def test_allow_from_the_spec(tmp_path):
     ({"overlaps": "loud"}, "gate.overlaps"),
     ({"overlaps_allow": [["only one"]]}, "gate.overlaps_allow"),
     ({"overlaps_allow": [["(", "x"]]}, "gate.overlaps_allow"),
+    ({"overlaps_allow": "^wall A$"},
+     "gate.overlaps_allow must be a list of \[regex, regex\] pairs"),
+    ({"overlaps_allow": {"^wall A$": "^wall B$"}},
+     "gate.overlaps_allow must be a list"),
+    ({"overlaps_allow": [[5, "x"]]}, "gate.overlaps_allow: 5 is not a string"),
 ])
 def test_bad_settings_are_refused(bad, match):
     with pytest.raises(ValueError, match=match):
@@ -112,3 +121,87 @@ def test_without_manifold3d_the_gate_says_so(tmp_path, monkeypatch):
     assert len(said) == 1
     assert [x for x in _ours(rep.warnings + rep.failures)
             if x not in said] == []
+
+
+def test_yaml_off_is_off():
+    """An unquoted `overlaps: off` reaches the gate as false."""
+    m = _walls()
+    gate.configure_overlaps(m, {"gate": {"overlaps": False}})
+    assert m.overlap_gate == "off"
+
+
+def _as_exact_sweep(monkeypatch, name="wall B"):
+    """The gate takes `name` for an exact sweep (only the overlap check
+    asks for IfcElement; the other checks still see none)."""
+    def sweeps(f, cls="IfcProduct"):
+        if cls != "IfcElement":
+            return []
+        return [p for p in f.by_type("IfcElement") if p.Name == name]
+    monkeypatch.setattr(gate, "_exact_sweeps", sweeps)
+
+
+def _model_body_open(monkeypatch):
+    def solid(el):
+        raise ValueError("open")
+    monkeypatch.setattr(gate, "_model_solid", solid)
+
+
+def test_a_sweep_with_no_closed_model_body_is_named_once(tmp_path,
+                                                        monkeypatch):
+    _as_exact_sweep(monkeypatch)
+    _model_body_open(monkeypatch)
+    rep, _ = _post(tmp_path, _walls())
+    (line,) = [x for x in rep.warnings + rep.failures if '"wall B"' in x]
+    assert "no closed model body (open)" in line
+
+
+def test_the_exact_sweep_is_measured_on_the_model_body(tmp_path,
+                                                      monkeypatch):
+    from bimforge.bim import overlap
+    _as_exact_sweep(monkeypatch)
+    calls = []
+    real = overlap._solid_of_shape
+
+    def counted(v, fa):
+        calls.append(len(v))
+        return real(v, fa)
+    monkeypatch.setattr(overlap, "_solid_of_shape", counted)
+    rep, _ = _post(tmp_path, _walls())
+    (line,) = _ours(rep.warnings)
+    assert '"wall B"' in line and "4.00 cf" in line
+    # the iterator drew wall A's one shape only: wall B is the model's
+    assert len(calls) == 1
+
+
+def test_not_measured_is_never_a_failure(tmp_path, monkeypatch):
+    _as_exact_sweep(monkeypatch)
+    _model_body_open(monkeypatch)
+    m = _walls(x_b=2.0)                         # touching: no overlap
+    gate.configure_overlaps(m, {"gate": {"overlaps": "error"}})
+    rep, out = _post(tmp_path, m)
+    assert _ours(rep.failures) == []
+    (line,) = _ours(rep.warnings)
+    assert "no closed model body (open)" in line
+    assert out.exists()
+
+
+def test_a_surface_has_no_volume_to_overlap(tmp_path):
+    m = _walls()
+    m.element("wall B").body = "surface"
+    rep, _ = _post(tmp_path, m)
+    assert _ours(rep.warnings + rep.failures) == []
+
+
+@pytest.mark.parametrize("mode", ["warn", "error"])
+def test_a_flood_of_overlaps_is_capped(tmp_path, mode):
+    # 30 cubes, each 1 ft into the next: 29 overlaps; a cube and the one
+    # after next only touch. 25 are listed and one line counts the other 4
+    m = _walls(n=30)
+    gate.configure_overlaps(m, {"gate": {"overlaps": mode}})
+    rep, out = _post(tmp_path, m)
+    lines = _ours(rep.warnings if mode == "warn" else rep.failures)
+    assert len(lines) == 26
+    assert lines[-1] == ("overlap: 4 more (est-bim validate --json lists "
+                         "every one)")
+    assert all("4.00 cf" in x for x in lines[:-1])
+    assert out.exists() == (mode == "warn")

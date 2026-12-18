@@ -5762,7 +5762,8 @@
           "enum": [
             "warn",
             "error",
-            "off"
+            "off",
+            false
           ]
         },
         "overlaps_allow": {
