@@ -78,7 +78,7 @@ A new module `bimforge/author/overlap.py`, holding pure functions with no I/O:
 
 - `role(cls, category, body) -> str`: the role table, from the IFC class, the `IfcMaterial.Category` and whether the body is a solid.
 - `allowed(role_a, role_b) -> bool`: the role rule.
-- `Declared`: the declared pairs and states of step 1, as sets: voiding elements, part-whole pairs, interfering pairs, realizing-to-connected pairs, `Status` by element. Each reader (the model, the IFC) fills one, and `find_overlaps` does not know which.
+- `Declared`: the declared pairs and states of step 1, as sets: voiding elements, part-whole pairs, interfering pairs, realizing-to-connected pairs, `Status` by element. `ifc_overlaps` fills one from the file, and `find_overlaps` does not know where it came from.
 - `find_overlaps(items, declared, spans=None, allow=()) -> list[Overlap]`: `items` are (id, name, role, solid) with solid a manifold3d Manifold in model feet. A pair is first judged by `declared` and `spans`, then by roles. Bounding boxes pair them first (a sort-and-sweep on x), and then `a ^ b` gives the common volume. `Overlap` carries both names and roles, the common volume in cf and in cy, and the share of the smaller body.
 
 The gate runs the same reader as `validate` on the IFC it has just written, so the two judge a pair the same way. The written file's `IfcRelVoidsElement` and `IfcRelAggregates` are the model's `Element.voids`, `Element.part_of` and `StructureModel.assemblies`, and once the writer emits interferences, realizing elements and `Status` (see below) the gate reads them with no change.
