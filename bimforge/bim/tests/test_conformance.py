@@ -629,10 +629,9 @@ def test_a_finished_grade_beside_the_ground_is_conformant(built, tmp_path,
                if r.RepresentationIdentifier == "Body"]
     assert body.RepresentationType == "Tessellation"
     (mesh,) = body.Items
-    # the offline ground is flat, so each surface's triangles join into one
-    # polygon (G.10j), its rim the grid's edge points
-    assert mesh.is_a("IfcPolygonalFaceSet") and mesh.Closed is False
-    assert len(mesh.Faces) == 1
+    # the offline ground is flat, but a surface keeps its own triangles
+    # unless it opts in to merged faces (G.10j)
+    assert mesh.is_a("IfcTriangulatedFaceSet") and mesh.Closed is False
     # the ground's own points, each 1 ft higher: the project's CRS (EPSG
     # 2226) is in US survey feet, so 1 ft is 1200 / 3937 = 0.3048006 m
     (ground,) = [r for r in eg.Representation.Representations
@@ -652,6 +651,34 @@ def test_a_finished_grade_beside_the_ground_is_conformant(built, tmp_path,
     assert _pay(f, tmap) == _pay(b, tmap)
     assert measure(f) == measure(b)
     assert _quantities(f) == _quantities(b)
+
+
+@pytest.mark.parametrize("schema", SCHEMAS)
+def test_design_grades_from_a_spec_are_conformant(tmp_path, schema):
+    """G.10e, #183: a spec's `surfaces:` block, a LandXML finished grade and
+    the grades of a structure excavation and its backfill, built as a user
+    builds it. The file is clean and is written for the normative rules;
+    the grades are open face sets in the IfcSite with no pay code."""
+    pytest.importorskip("manifold3d")
+    import ifcopenshell.util.element as E
+
+    from bimforge.terrain.tests.test_surfaces_spec import (SURFACES,
+                                                           build_dug_box)
+    f, _, _ = build_dug_box(tmp_path, SURFACES,
+                            None if schema == X3 else schema)
+    _clean(f, _label("demo-box-grades", schema))
+    grades = [g for g in f.by_type("IfcGeographicElement")
+              if g.PredefinedType == "USERDEFINED"]
+    assert sorted(g.ObjectType for g in grades) == [
+        "BACKFILLGRADE", "EXCAVATIONGRADE", "FINISHEDGRADE"]
+    site = f.by_type("IfcSite")[0]
+    for g in grades:
+        assert E.get_container(g) == site and not g.HasOpenings
+        (mesh,) = [r for r in g.Representation.Representations
+                   if r.RepresentationIdentifier == "Body"][0].Items
+        assert mesh.is_a("IfcTriangulatedFaceSet") and mesh.Closed is False
+        assert not [r for r in f.by_type("IfcRelAssociatesClassification")
+                    if g in r.RelatedObjects]
 
 
 def _downstream_update(f) -> None:

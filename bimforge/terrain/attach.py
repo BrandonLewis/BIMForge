@@ -134,18 +134,39 @@ def attach_terrain(model, bbox_m, *, crs_epsg, cache_stem, unit_scale,
     return add_terrain(model, name, verts, tris, prov)
 
 
-def add_terrain(model, name, verts, tris, provenance):
+#: How a ground surface's mesh is written (G.10j). "triangles", the
+#: default: an IfcTriangulatedFaceSet of exactly the given points and
+#: triangles, in their order, none welded or dropped, so a TIN round-trips
+#: vertex for vertex and a reader that knows only triangles reads it.
+#: "merged", opt-in: its coplanar triangles joined into polygons, an
+#: IfcPolygonalFaceSet, smaller where the ground is flat.
+SURFACE_FACES = ("triangles", "merged")
+
+
+def _surface_mesh(what, verts, tris, provenance, faces):
+    if faces not in SURFACE_FACES:
+        raise ValueError(f"{what}: faces {faces!r} is not one of "
+                         f"{list(SURFACE_FACES)}")
+    mesh = {"kind": "mesh", "verts": verts, "tris": tris,
+            "units": "ft", "provenance": provenance}
+    if faces != "triangles":
+        mesh["faces"] = faces
+    return mesh
+
+
+def add_terrain(model, name, verts, tris, provenance, faces="triangles"):
     """Add the TERRAIN reference element: IfcGeographicElement/TERRAIN, no
     pay code, no quantities, its mesh carrying `provenance`. The open sheet
     of ground is declared a surface (Element.body), so the solid-body check
-    does not read its rim as a broken solid."""
+    does not read its rim as a broken solid. `faces` is one of
+    SURFACE_FACES."""
     from bimforge.author.model import Element
     return model.add(Element(
         name, ifc_class="IfcGeographicElement", predefined_type="TERRAIN",
         classifications=[], quantities={},
         body="surface",
-        geometry={"kind": "mesh", "verts": verts, "tris": tris,
-                  "units": "ft", "provenance": provenance}))
+        geometry=_surface_mesh(f"terrain {name!r}", verts, tris, provenance,
+                               faces)))
 
 
 def is_terrain(el) -> bool:
@@ -174,7 +195,8 @@ SURFACE_ROLES = {"finished": "FINISHEDGRADE",
                  "subgrade": "SUBGRADE"}
 
 
-def add_surface(model, name, role, verts, tris, provenance):
+def add_surface(model, name, role, verts, tris, provenance,
+                faces="triangles"):
     """Add a design ground surface (a finished, excavation, backfill or
     subgrade grade): an IfcGeographicElement USERDEFINED whose ObjectType says its
     role, beside the TERRAIN in the IfcSite. It covers the limits of its
@@ -184,7 +206,8 @@ def add_surface(model, name, role, verts, tris, provenance):
 
     No IfcGeographicElementType is written. If one ever is, the type carries
     PredefinedType USERDEFINED with the name in its ElementType, and the
-    element's own PredefinedType is left unset."""
+    element's own PredefinedType is left unset. `faces` is one of
+    SURFACE_FACES."""
     from bimforge.author.model import Element
     if role not in SURFACE_ROLES:
         raise ValueError(f"surface {name!r}: role {role!r} is not one of "
@@ -193,8 +216,8 @@ def add_surface(model, name, role, verts, tris, provenance):
         name, ifc_class="IfcGeographicElement", predefined_type="USERDEFINED",
         object_type=SURFACE_ROLES[role], classifications=[], quantities={},
         body="surface",
-        geometry={"kind": "mesh", "verts": verts, "tris": tris,
-                  "units": "ft", "provenance": provenance}))
+        geometry=_surface_mesh(f"surface {name!r}", verts, tris, provenance,
+                               faces)))
 
 
 def is_ground_surface(el) -> bool:

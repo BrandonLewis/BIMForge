@@ -509,12 +509,22 @@ def _face_set(f, triangles, closed: bool = False):
         CoordIndex=[tuple(index[p] for p in t) for t in triangles])
 
 
-def _surface_face_set(f, triangles):
-    """A ground surface's face set, lossless (G.10j): its coplanar triangles
-    joined edge to edge as an IfcPolygonalFaceSet (an IfcIndexedPolygonalFace
-    each, with its holes an IfcIndexedPolygonalFaceWithVoids), every point
-    one of the triangles' own; the IfcTriangulatedFaceSet when nothing
-    merges (`bimforge.author.facets.merge_surface_faces`)."""
+def _surface_face_set(f, triangles, faces="triangles", verts=(), tris=()):
+    """A ground surface's face set (G.10j, attach.SURFACE_FACES). By
+    default ("triangles") the IfcTriangulatedFaceSet of exactly `verts`
+    (metres) and `tris` (0-based), in their order, nothing welded or
+    dropped, so the TIN round-trips. With "merged", lossless but smaller:
+    the welded `triangles` that are coplanar joined edge to edge as an
+    IfcPolygonalFaceSet (an IfcIndexedPolygonalFace each, with its holes an
+    IfcIndexedPolygonalFaceWithVoids), every point one of the triangles'
+    own; the IfcTriangulatedFaceSet when nothing merges
+    (`bimforge.author.facets.merge_surface_faces`)."""
+    if faces == "triangles":
+        plist = f.create_entity("IfcCartesianPointList3D",
+                                CoordList=[tuple(v) for v in verts])
+        return f.create_entity(
+            "IfcTriangulatedFaceSet", Coordinates=plist, Closed=False,
+            CoordIndex=[tuple(i + 1 for i in t) for t in tris])
     from bimforge.author.facets import merge_surface_faces
     faces = merge_surface_faces(triangles)
     if all(len(outer) == 3 and not holes for outer, holes in faces):
@@ -906,8 +916,11 @@ def solids_for(f, el, ft_to_m: float, curves=None):
                         out.append(_face_set(f, tris, closed=closed))
                     elif not closed and el.ifc_class == "IfcGeographicElement":
                         # a ground surface (the TERRAIN, a design grade):
-                        # its flat parts as polygons, losslessly (G.10j)
-                        out.append(_surface_face_set(f, tris))
+                        # its own triangles, or its flat parts as polygons
+                        # when it opts in (G.10j)
+                        out.append(_surface_face_set(
+                            f, tris, d.get("faces", "triangles"),
+                            verts, d["tris"]))
                     else:
                         out.append(_faceted_brep(f, tris) if closed
                                    else _face_set(f, tris))

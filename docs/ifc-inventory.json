@@ -105,6 +105,11 @@
    "build"
   ]
  },
+ "applies|pset|BIMForge_Fingerprint|IfcEarthworksElement": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|BIMForge_Fingerprint|IfcEarthworksFill": {
   "IFC4X3": [
    "build"
@@ -1022,6 +1027,11 @@
    "build"
   ]
  },
+ "entity|IfcEarthworksElement": {
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcEarthworksFill": {
   "IFC4X3": [
    "build"
@@ -1154,14 +1164,6 @@
   "IFC4X3": [
    "build",
    "dxf2bim"
-  ]
- },
- "entity|IfcIndexedPolygonalFace": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
   ]
  },
  "entity|IfcLaborResource": {
@@ -1364,14 +1366,6 @@
   ]
  },
  "entity|IfcPolyLoop": {
-  "IFC4": [
-   "build"
-  ],
-  "IFC4X3": [
-   "build"
-  ]
- },
- "entity|IfcPolygonalFaceSet": {
   "IFC4": [
    "build"
   ],
@@ -2565,7 +2559,79 @@
    "build"
   ]
  },
+ "pset|BIMForge_Terrain|DerivedFaces": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|DerivedFrom": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|DerivedFromClass": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|DerivedFromType": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|ElevationMax": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|ElevationMin": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|FaceCount": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|InvisibleFacesDropped": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BIMForge_Terrain|License": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|Limit": {
   "IFC4": [
    "build"
   ],
@@ -2613,6 +2679,22 @@
    "build"
   ]
  },
+ "pset|BIMForge_Terrain|PointCount": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|PointsDropped": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BIMForge_Terrain|QualityLevel": {
   "IFC4": [
    "build"
@@ -2653,6 +2735,22 @@
    "build"
   ]
  },
+ "pset|BIMForge_Terrain|SourceSurface": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SourceUnit": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BIMForge_Terrain|SourceVerticalDatum": {
   "IFC4": [
    "build"
@@ -2662,6 +2760,14 @@
   ]
  },
  "pset|BIMForge_Terrain|SourceWorkUnit": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|SurfaceRole": {
   "IFC4": [
    "build"
   ],

@@ -159,7 +159,8 @@ def test_faces_are_disjoint_pieces_in_first_triangle_order():
 # ------------------------------------------------------------- the IFC
 
 
-def _ground_model(tris_ft, name="ground", predefined="TERRAIN"):
+def _ground_model(tris_ft, name="ground", predefined="TERRAIN",
+                  faces="merged"):
     from bimforge.author.model import Element, StructureModel
     from bimforge.author.project import ProjectContext
     ctx = ProjectContext(name="Surface Fixture", epsg=2226,
@@ -176,7 +177,8 @@ def _ground_model(tris_ft, name="ground", predefined="TERRAIN"):
         predefined_type=predefined, classifications=[], quantities={},
         body="surface",
         geometry={"kind": "mesh", "verts": verts, "tris": tris,
-                  "units": "ft", "provenance": {"Source": "fixture"}}))
+                  "units": "ft", "provenance": {"Source": "fixture"},
+                  **({"faces": faces} if faces else {})}))
     return m
 
 
@@ -236,6 +238,99 @@ def test_a_design_grade_merges_too(tmp_path):
     emit_ifc(m, str(tmp_path / "g.ifc"))
     _f, fs = _body(tmp_path / "g.ifc")
     assert fs.is_a("IfcPolygonalFaceSet") and len(fs.Faces) == 1
+
+
+# ------------------------------------------------------------- faces=
+#
+# A ground surface is written as its own triangles by default, so a reader
+# round-trips the TIN vertex for vertex; merging is opt-in. The TIN: the flat 2 x 2 grid at 100 ft (points (x, y) for x, y in 0..2), which
+# merges when asked, and one more cell east of it, x in [2, 3], y in [0, 1],
+# its corner (3, 1) at 101 ft so its two triangles share no plane. The
+# points are listed north row first, x falling, so their order is not the
+# order the triangles first use them, and one point, (9, 9, 100), is on no
+# triangle: the written list must still be exactly these 12 points, in this
+# order, and the triangles these 10 index triples, 1-based.
+
+
+def _tin():
+    pts = [(float(x), float(y), 100.0) for y in (2, 1, 0) for x in (2, 1, 0)]
+    pts += [(3.0, 0.0, 100.0), (3.0, 1.0, 101.0), (9.0, 9.0, 100.0)]
+    ix = {p[:2]: i for i, p in enumerate(pts)}
+    tris = []
+    for i, j in [(0, 0), (1, 0), (0, 1), (1, 1), (2, 0)]:
+        a, b, c, d = (ix[(float(i), float(j))], ix[(i + 1.0, float(j))],
+                      ix[(i + 1.0, j + 1.0)], ix[(float(i), j + 1.0)])
+        tris += [(a, b, c), (a, c, d)]
+    return pts, tris
+
+
+def _attached(add, faces=None):
+    from bimforge.author.model import StructureModel
+    from bimforge.author.project import ProjectContext
+    from bimforge.terrain import attach
+    ctx = ProjectContext(name="Surface Fixture", epsg=2226,
+                         base_e=6_594_000.0, base_n=1_943_000.0,
+                         guid_ns=uuid.UUID(int=12))
+    m = StructureModel("tin", ctx)
+    pts, tris = _tin()
+    kw = {} if faces is None else {"faces": faces}
+    if add == "terrain":
+        attach.add_terrain(m, "Existing ground", pts, tris,
+                           {"Source": "fixture"}, **kw)
+    else:
+        attach.add_surface(m, "Finished grade", "finished", pts, tris,
+                           {"Source": "fixture"}, **kw)
+    return m, pts, tris
+
+
+def test_the_tin_fixture_is_what_it_says():
+    pts, tris = _tin()
+    assert len(pts) == 9 + 3 and len(tris) == 2 * 5
+    assert pts[0] == (2.0, 2.0, 100.0) and pts[8] == (0.0, 0.0, 100.0)
+    # cell (0, 0): (0,0) is point 8, (1,0) 7, (1,1) 4, (0,1) 5
+    assert tris[:2] == [(8, 7, 4), (8, 4, 5)]
+    # the east cell: (2,0) 6, (3,0) 9, (3,1) 10, (2,1) 3
+    assert tris[8:] == [(6, 9, 10), (6, 10, 3)]
+    assert pts[11] == (9.0, 9.0, 100.0)
+    assert 11 not in {i for t in tris for i in t}     # on no triangle
+
+
+@pytest.mark.parametrize("add", ["terrain", "surface"])
+def test_merged_joins_the_flat_patch(tmp_path, add):
+    # the 8 flat triangles join into one 8-point ring; the east cell's two
+    # stay triangles: 3 faces
+    from bimforge.author.emit_ifc import emit_ifc
+    m, _pts, _tris = _attached(add, faces="merged")
+    assert m.elements[0].geometry["faces"] == "merged"
+    emit_ifc(m, str(tmp_path / "g.ifc"))
+    _f, fs = _body(tmp_path / "g.ifc")
+    assert fs.is_a("IfcPolygonalFaceSet")
+    assert sorted(len(fc.CoordIndex) for fc in fs.Faces) == [3, 3, 8]
+
+
+@pytest.mark.parametrize("add", ["terrain", "surface"])
+@pytest.mark.parametrize("faces", [None, "triangles"])
+def test_by_default_every_vertex_and_triangle_round_trips(tmp_path, add,
+                                                          faces):
+    # None: the default, and the mesh says nothing of its faces
+    from bimforge.author.emit_ifc import emit_ifc
+    m, pts, tris = _attached(add, faces=faces)
+    assert "faces" not in m.elements[0].geometry
+    emit_ifc(m, str(tmp_path / "g.ifc"))
+    _f, fs = _body(tmp_path / "g.ifc")
+    assert fs.is_a("IfcTriangulatedFaceSet") and fs.Closed is False
+    k = m.ctx.ft_to_m                         # 1200 / 3937 m a US survey ft
+    assert [tuple(c) for c in fs.Coordinates.CoordList] == [
+        tuple(c * k for c in p) for p in pts]
+    assert [tuple(t) for t in fs.CoordIndex] == [
+        tuple(i + 1 for i in t) for t in tris]
+
+
+def test_faces_must_be_merged_or_triangles():
+    with pytest.raises(ValueError, match="faces 'polygons'"):
+        _attached("terrain", faces="polygons")
+    with pytest.raises(ValueError, match="faces 'polygons'"):
+        _attached("surface", faces="polygons")
 
 
 # ------------------------------------------------------------ .ifczip

@@ -89,15 +89,55 @@ cached grid that covers the new footprint is used as it is, another
 `--refresh` re-bins the LAZ tiles already on disk, downloading only the ones
 missing (delete the `<cache>-LPC` folder to download them all again).
 
-A ground surface (the TERRAIN, or a design grade) is written losslessly in
-fewer faces: triangles that lie in one plane and meet edge to edge are one
+A ground surface (the TERRAIN, or a design grade) is written as an
+IfcTriangulatedFaceSet of exactly its own points and triangles, in their
+order, so a TIN round-trips vertex for vertex. `attach.add_terrain` and
+`attach.add_surface` with `faces="merged"` write it losslessly in fewer
+faces instead: triangles that lie in one plane and meet edge to edge are one
 IfcIndexedPolygonalFace of an IfcPolygonalFaceSet (with its holes, an
 IfcIndexedPolygonalFaceWithVoids), every point one of the mesh's own,
 unmoved, and every corner a neighbour ends at kept, so the area and plan
-footprint are the mesh's. A ground where nothing merges stays an
+footprint are the mesh's; a ground where nothing merges stays an
 IfcTriangulatedFaceSet. `est-bim build --ifczip`, or any IFC output named
 `.ifczip`, writes buildingSMART's zipped form: one deflated member,
 `<stem>.ifc`, and nothing else.
+
+## Design grades
+
+`terrain:` stays the one existing ground; a top-level `surfaces:` list adds
+design grades, each an IfcGeographicElement USERDEFINED in the IfcSite named
+by its ObjectType (FINISHEDGRADE, EXCAVATIONGRADE, BACKFILLGRADE, SUBGRADE),
+with no pay code. Nothing is added without the block.
+
+```yaml
+surfaces:
+- source: landxml        # a labelled LandXML 1.2 <Surface> TIN
+  path: design.xml       # relative to the spec's directory
+  surface: FG            # its name; needed when the file has several
+  role: finished         # finished (default) | excavation | backfill | subgrade
+  name: Finished grade   # optional; the element's name (default: the surface's)
+- source: earthwork      # a grade per structure excavation and backfill
+  roles: [excavation, backfill]   # optional, both by default
+```
+
+A LandXML surface is read as written: its visible faces in file order and
+the points they use, unmoved; faces marked `i="1"` are left out, so it ends
+at its visible faces (a Boundary is not applied); the elevation range is the
+points', never the Definition's elevMin; points are northing, easting,
+elevation in the file's `<Units>` (USSurveyFoot, foot or metres), scaled to
+the project's foot. A surface not in the file, several with none named, or a
+file in another EPSG code than `project.epsg` is refused. `est-bim
+landxml-surfaces FILE` lists a file's surfaces.
+
+`source: earthwork` writes an EXCAVATIONGRADE for each structure excavation
+(an IfcEarthworksCut that is not the roadway's CUT): the faces of the cut
+solid that do not face up, its bottom and sides, turned to face into the
+dig; a pit's vertical walls are kept in the IFC (a height-field export
+such as LandXML out will leave them out and write the wall lines as
+breaklines, G.10g). It writes a BACKFILLGRADE for each structure backfill (an
+IfcEarthworksFill BACKFILL): the fill's up-facing faces with no fill above,
+its top as placed. Each records the element it came from in BIMForge_Terrain
+`DerivedFrom`. Either entry takes `faces: merged` (above).
 
 ## What a viewer sees
 

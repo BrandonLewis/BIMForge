@@ -87,7 +87,7 @@ from bimforge.bim.cost5d import (COST_ITEM_PSET, PLANNED, _classification,
                                  check_currency, remove_crew,
                                  remove_declared_cost_schedule)
 from bimforge.bim.estimate5d import _walk_items, pay_item_id
-from bimforge.bim.schedule4d import embed_schedule, link_outputs
+from bimforge.bim.schedule4d import embed_schedule, link_elements
 from bimforge.bim.schedule_model import CanonicalSchedule, ScheduleTask
 from bimforge.bim.schedule_read import _pset, _schedule_tasks, task_id
 from bimforge.bim import stable_ids
@@ -428,7 +428,9 @@ def embed_estimate_model(ifc, model_json: dict, out_path: str | None = None, *,
                 continue
             outputs.append((target, ent))
             links += 1
-    link_outputs(model, outputs)
+    # CONSTRUCTION tasks: all outputs today, but sent the way their type
+    # says, as embed_schedule's are (#182)
+    link_elements(model, outputs)
     act_by_id = {a.get("id"): k for k, a in acts.items()}
 
     # -- cost schedule: bid item > "<item>.<code>" > leaf per share --------

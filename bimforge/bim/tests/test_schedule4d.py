@@ -123,9 +123,10 @@ def test_embed_assigns_elements_by_code(sample_ifc):
 
 
 def test_embed_links_elements_as_task_outputs(sample_ifc):
-    # #60: what a task builds or takes away is its output, the task assigned
-    # to the product (IfcRelAssignsToProduct) -- not an input it consumes
-    # (IfcRelAssignsToProcess), which Bonsai plays as material used up
+    # #60: what a task builds is its output, the task assigned to the
+    # product (IfcRelAssignsToProduct) -- not an input it consumes
+    # (IfcRelAssignsToProcess), which Bonsai plays as material used up.
+    # This schedule has no removal task, whose elements are inputs (#182)
     g, report = _embed(sample_ifc, _schedule())
     assert not g.by_type("IfcRelAssignsToProcess")
     rels = g.by_type("IfcRelAssignsToProduct")
@@ -134,14 +135,19 @@ def test_embed_links_elements_as_task_outputs(sample_ifc):
     assert all(t.is_a("IfcTask") for r in rels for t in r.RelatedObjects)
 
 
-def test_a_removal_task_outputs_what_it_takes_away(sample_ifc):
+def test_a_removal_task_takes_what_it_removes_as_input(sample_ifc):
+    # #182: what a removal takes away is its input (element related, task
+    # relating), not an output; test_schedule_inputs covers the rest
     sched = CanonicalSchedule(name="Rm", tasks=[
         ScheduleTask(id="rm", name="Remove deck", wbs="1",
                      start="2026-07-10", finish="2026-07-12",
                      task_type="REMOVAL", match_name_re=r"A-SLAB")])
     model = ifcopenshell.open(sample_ifc)
     embed_schedule(model, sched)
-    assert _outputs(model) == {"Remove deck": ["IfcSlab"]}
+    assert _outputs(model) == {}
+    (rel,) = model.by_type("IfcRelAssignsToProcess")
+    assert rel.RelatingProcess.Name == "Remove deck"
+    assert [o.is_a() for o in rel.RelatedObjects] == ["IfcSlab"]
     assert [(sp.appear, sp.vanish) for sp in element_spans(model).values()]         == [(None, "2026-07-10")]
 
 

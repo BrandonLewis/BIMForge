@@ -6068,6 +6068,16 @@
       "minLength": 1,
       "type": "string"
     },
+    "surfaces": {
+      "description": "bimforge.terrain.surfaces",
+      "items": {
+        "required": [
+          "source"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
     "terrain": {
       "description": "bimforge.terrain.spec",
       "type": "object"
