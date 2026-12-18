@@ -136,8 +136,8 @@ dig; a pit's vertical walls are kept in the IFC (a height-field export
 such as LandXML out will leave them out and write the wall lines as
 breaklines, G.10g). It writes a BACKFILLGRADE for each structure backfill (an
 IfcEarthworksFill BACKFILL): the fill's up-facing faces with no fill above,
-its top as placed. Each records the element it came from in BIMForge_Terrain
-`DerivedFrom`. Either entry takes `faces: merged` (above).
+its top as placed. Each records the element it came from in BIMForge_Terrain:
+`DerivedFrom` holds its GlobalId and `DerivedFromName` its name. Either entry takes `faces: merged` (above).
 
 ## What a viewer sees
 

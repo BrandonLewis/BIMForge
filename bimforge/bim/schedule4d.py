@@ -7,8 +7,8 @@ from the canonical work-week + holidays, `IfcRelSequence` from dependencies
 code is in the task's `bid_item_codes` — the same classification-code spine
 `ifc_takeoff` reads (docs/ifc-takeoff-contract.md), pointed the other way.
 What a task builds is its OUTPUT (#60): IfcRelAssignsToProduct, the task
-related, the element relating. What a DEMOLITION / DISMANTLE / REMOVAL task
-takes away is its INPUT (#182): IfcRelAssignsToProcess, the element related,
+related, the element relating. What a DEMOLITION / DISMANTLE / DISPOSAL /
+REMOVAL task takes away is its INPUT (#182): IfcRelAssignsToProcess, the element related,
 the task relating, as IFC and the earthwork naming standard have it
 (terrain.attach). An IfcEarthworksCut or IfcEarthworksFill is the work done,
 so it stays an output under any task. `schedule_state` moves each element by
@@ -78,7 +78,8 @@ DAY_FINISH = "17:00:00"
 
 # Task types under which a task takes its elements away, so they are its
 # inputs, not its outputs (#182).
-REMOVAL_TYPES = frozenset({"DEMOLITION", "DISMANTLE", "REMOVAL"})
+# DISPOSAL too, as schedule_state.VANISH has it.
+REMOVAL_TYPES = frozenset({"DEMOLITION", "DISMANTLE", "DISPOSAL", "REMOVAL"})
 
 # What earthwork does, not what it takes away: an output under any task.
 _ALWAYS_OUTPUTS = ("IfcEarthworksCut", "IfcEarthworksFill")

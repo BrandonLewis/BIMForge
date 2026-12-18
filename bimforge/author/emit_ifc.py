@@ -31,6 +31,7 @@ import warnings
 import numpy as np
 
 from bimforge.author.alignment import poly_area
+from bimforge.author.model import ElementRef
 from bimforge.author.ifc_styles import (material_category, resolve_surface,
                                         sanitize_pack)
 from bimforge.author.paycodes import classification_source
@@ -2552,6 +2553,10 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                       else [el.geometry]):
                 if isinstance(g, dict) and g.get("provenance"):
                     prov.update(g["provenance"])
+            # another element named in the record is written as its GlobalId
+            prov = {k: ctx.guid(_gk(scope, v.guid_key))
+                    if isinstance(v, ElementRef) else v
+                    for k, v in prov.items()}
             if prov:
                 pset = run("pset.add_pset", f, product=product,
                            name="BIMForge_Terrain")

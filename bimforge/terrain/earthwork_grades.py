@@ -21,9 +21,9 @@ so it covers the limits of that work and no more:
 
 A triangle's vertices are the body's own, unmoved; a vertex no kept triangle
 uses is not written. A grade has no pay code and no quantities. Its
-BIMForge_Terrain record carries `DerivedFrom`, the source element's Name
-(unique in a model), and `DerivedFromClass`, so a later step can link the
-grade to the task that makes it (G.10h).
+BIMForge_Terrain record carries `DerivedFrom`, the source element's
+GlobalId, with its `DerivedFromName` and `DerivedFromClass`, so a later step
+can link the grade to the task that makes it (G.10h).
 
 Grades are asked for, never added by themselves: `add_earthwork_grades`
 from a script, or `surfaces: [{source: earthwork}]` in a spec. A model
@@ -141,6 +141,7 @@ def add_earthwork_grade(model, el, role: str, *, name: str | None = None,
     """Add the EXCAVATIONGRADE (role "excavation") or BACKFILLGRADE
     ("backfill") of earthwork element `el`, derived from its own body.
     Raises ValueError when the body has no such faces."""
+    from bimforge.author.model import ElementRef
     from bimforge.terrain.attach import SURFACE_ROLES, add_surface
     verts, tris = grade_faces(*body_mesh(el), role)
     if not tris:
@@ -152,7 +153,8 @@ def add_earthwork_grade(model, el, role: str, *, name: str | None = None,
             "of the fill as placed")
     prov = {"Source": "derived from the earthwork's own body",
             "SurfaceRole": SURFACE_ROLES[role],
-            "DerivedFrom": el.name,
+            "DerivedFrom": ElementRef(el.guid_key),     # its GlobalId
+            "DerivedFromName": el.name,
             "DerivedFromClass": el.ifc_class,
             "DerivedFaces": what,
             "FaceCount": len(tris),

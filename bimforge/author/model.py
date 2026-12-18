@@ -14,7 +14,7 @@ can never reach a pay quantity.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, NamedTuple
 
 #: Quantity keys an Element may carry (feet/pounds domain; emit_ifc converts).
 QUANTITY_KEYS = ("count", "length_ft", "width_ft", "height_ft", "area_sf",
@@ -27,6 +27,15 @@ _GEOM_QTY_ATTRS = {
     "width_ft": "width_ft", "height_ft": "height_ft", "weight_lb": "weight_lb",
     "surface_sf": "surface_sf", "count": "count",
 }
+
+
+class ElementRef(NamedTuple):
+    """Another element of the model, by its guid_key, as a provenance value.
+
+    The emitter writes it as that element's GlobalId, which is not known
+    until the model is written (a combined file scopes it by structure).
+    """
+    guid_key: str
 
 
 #: Element.body values (see Element).

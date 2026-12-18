@@ -2583,6 +2583,14 @@
    "build"
   ]
  },
+ "pset|BIMForge_Terrain|DerivedFromName": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BIMForge_Terrain|DerivedFromType": {
   "IFC4": [
    "build"

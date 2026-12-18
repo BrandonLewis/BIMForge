@@ -120,6 +120,6 @@ def add_spec_surfaces(model, ctx, entries, *, log=print) -> list:
                 f"{' or '.join(s.roles)} in the model")
         for el in got:
             log(f"surfaces[{i}]: {el.name!r} {el.object_type} from "
-                f"{el.geometry['provenance']['DerivedFrom']!r}")
+                f"{el.geometry['provenance']['DerivedFromName']!r}")
         out += got
     return out
