@@ -12,7 +12,7 @@
 
 ## Ground rules for every task
 
-- Worktree: `C:\Users\brand\PycharmProjects\BIMForge\.claude\worktrees\g2-overlap`, branch `feat/g2-overlap-gate`.
+- Branch `feat/g2-overlap-gate`, in its own worktree.
 - Files are CRLF. Create and edit them with Python (`open(p, "w", encoding="utf-8", newline="")`, writing `\r\n`), or with the Edit tool on a file that is already CRLF. Never `sed -i`.
 - Run tests with: `PYTHONPATH=. C:/Python314/python.exe -m pytest -q -p no:cacheprovider -W ignore <path>`
 - Every test is hand-derived. After a test passes, mutation-check it: break the line of code it guards, see it fail, revert. Record the mutation in the commit message body.
@@ -1321,7 +1321,7 @@ git commit -m "G.2: est-bim validate reports overlaps, advisory"
 
 - [ ] **Step 1: Census the examples**
 
-Write `C:\Users\brand\AppData\Local\Temp\claude\C--Users-brand-PycharmProjects-BIMForge\142cb442-5e01-493e-aa8d-bba5db785a25\scratchpad\g2\census.py`:
+Write `census.py` in a scratch directory outside the repo:
 
 ```python
 """Build every example into a temp dir and print its overlap findings."""
