@@ -81,6 +81,16 @@ class Section:
         component), so the ground is read across a wide lane and not only
         at its edges. The points lie on the subgrade, so the geometry is
         unchanged; the caller must pass the same counts at every station."""
+        counts = self._counts(per_component)
+        sub = {side: _divided(self.subgrade[side], counts) for side in SIDES}
+        left = list(reversed(_samples(self.sides["L"].line, self.count("L"))))
+        under_left = list(reversed(sub["L"][:-1]))
+        under_right = sub["R"][1:]
+        right = _samples(self.sides["R"].line, self.count("R"))[1:]
+        return left + under_left + under_right + right
+
+    def _counts(self, per_component) -> list:
+        """earthwork_line's parts per component, checked."""
         n = len(self.subgrade["L"]) - 1
         if len(self.subgrade["R"]) - 1 != n:
             raise ValueError(f"station {sta(self.s)}: the subgrade has "
@@ -93,12 +103,38 @@ class Section:
         if any(not isinstance(k, int) or k < 1 for k in counts):
             raise ValueError(f"per_component: each count must be an int of "
                              f"at least 1, not {counts}")
-        sub = {side: _divided(self.subgrade[side], counts) for side in SIDES}
-        left = list(reversed(_samples(self.sides["L"].line, self.count("L"))))
-        under_left = list(reversed(sub["L"][:-1]))
-        under_right = sub["R"][1:]
-        right = _samples(self.sides["R"].line, self.count("R"))[1:]
-        return left + under_left + under_right + right
+        return counts
+
+    def course_runs(self, per_component=1) -> list:
+        """[(i0, i1)]: the stretches of earthwork_line(per_component), by
+        point index, that lie under one course's bottom face: each
+        component's subgrade, each side (cut in per_component parts), and
+        V1.2 C the path's and the tread's courses. A course is lofted with
+        each bottom quad fanned through its corners' centroid
+        (loft.StationLoft); earthwork.strip fans each of these the same, so
+        the fill meets the course face to face."""
+        counts = self._counts(per_component)
+        cum = [0]
+        for k in counts:
+            cum.append(cum[-1] + k)
+        n_left = self.count("L")
+        crown = n_left - 1 + cum[-1]
+        out = []
+        for j in range(len(counts)):
+            out.append((crown - cum[j + 1], crown - cum[j]))
+            out.append((crown + cum[j], crown + cum[j + 1]))
+        if self.path is not None:
+            for side in SIDES:
+                if self.sides[side].kind != "path":
+                    continue
+                for m0, m1 in self.path.bottoms:
+                    # side-line point m: the left side is read reversed and
+                    # ends on its hinge; the right starts on its own
+                    if side == "L":
+                        out.append((n_left - 1 - m1, n_left - 1 - m0))
+                    else:
+                        out.append((crown + cum[-1] + m0, crown + cum[-1] + m1))
+        return sorted(out)
 
     def width(self) -> float:
         """Daylight to daylight, feet."""
@@ -481,11 +517,12 @@ def _named(ground_dz, side: str):
     return dz
 
 
-def resolve(c, s: float, ground_dz, rail=()) -> Section:
+def resolve(c, s: float, ground_dz, rail=(), toward: float = 0.0) -> Section:
     """The section of corridor `c` at station `s` (params.Corridor). `rail`
     names the sides a guardrail runs past at s: each takes the widening
     behind it (_slope). V1.2 C: where the path is (c.path_at), its side is
-    path.side's: the strip, the path and its outer slope."""
+    path.side's: the strip, the path and its outer slope; at a PC or PT,
+    `toward` +1 or -1 solves the path on that side (path.surface)."""
     depth = c.depth()
     grade, subgrade, courses, sides = {}, {}, {}, {}
     counts, path_sec = None, None
@@ -507,7 +544,8 @@ def resolve(c, s: float, ground_dz, rail=()) -> Section:
             above += t
         if c.path is not None and side == c.path.side and c.path_at(s):
             sides[side], path_sec = path_mod.side(
-                c, s, subgrade[side][-1], _named(ground_dz, side), side in rail)
+                c, s, subgrade[side][-1], _named(ground_dz, side), side in rail,
+                toward=toward)
         else:
             sides[side] = _side(c, s, side, sign, subgrade[side][-1],
                                 _named(ground_dz, side), side in rail)

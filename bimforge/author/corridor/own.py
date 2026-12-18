@@ -391,6 +391,20 @@ class OwnSection:
         right = _samples(self.sides["R"].line, self.count)
         return left + top[1:-1] + right
 
+    def course_runs(self, per_component=1) -> list:
+        """[(i0, i1)]: earthwork_line's stretches under a course's bottom
+        face, as section.Section.course_runs: the paved courses' (the top's
+        points 2 to 3) and the tread's (6 to 7). The top's point t is the
+        line's count - 1 + t, read from q or, reversed, from o."""
+        last = len(self.top) - 1
+        pairs = [(2, 3)] + ([(6, 7)] if self.tread_courses is not None else [])
+        out = []
+        for t0, t1 in pairs:
+            if self.surface.inward <= 0:
+                t0, t1 = last - t1, last - t0
+            out.append((self.count - 1 + t0, self.count - 1 + t1))
+        return sorted(out)
+
     def width(self) -> float:
         """Daylight to daylight, feet."""
         line = self.earthwork_line()
@@ -413,16 +427,18 @@ def _named(own, exc):
     return NoDaylight(msg, exc.kind) if isinstance(exc, NoDaylight) else ValueError(msg)
 
 
-def own_section(c, oc, own, t: float, ground_dz) -> OwnSection:
+def own_section(c, oc, own, t: float, ground_dz,
+                toward: float = 0.0) -> OwnSection:
     """The own stretch's section at own station t on its corridor `oc`
     (own_corridor): the path's top, q to o, and V1.1's side slope out from
     each (no MGS widening), or a wall where `oc` has one. NoDaylight, naming
-    the stretch, where a slope does not fit and no wall stands."""
+    the stretch, where a slope does not fit and no wall stands. `toward` is
+    own_surface's: at a PC or PT, the section solved on that side of it."""
     from bimforge.author.corridor.path import _top, course_rings, tread_rings
     from bimforge.author.corridor.section import Side, _slope, side_samples
     from bimforge.author.corridor.section import _named as on_side
     p = c.path
-    sf = own_surface(p, own, t)
+    sf = own_surface(p, own, t, toward)
     sides = {}
     for side in ("L", "R"):
         start, sign = _start(sf, side)
