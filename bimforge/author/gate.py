@@ -291,16 +291,21 @@ def run_pre(model, paycodes=None, extra_checks=()) -> GateReport:
 
 
 # ------------------------------------------------------------ post built-ins
+def _exact_sweeps(f, cls: str = "IfcProduct") -> list:
+    """The `cls` products of an open file whose Body is an
+    IfcSectionedSolidHorizontal (IFC4X3 only)."""
+    if not f.schema_identifier.upper().startswith("IFC4X3"):
+        return []
+    return [i for i in f.by_type(cls) if i.Representation
+            and any(it.is_a("IfcSectionedSolidHorizontal")
+                    for r in i.Representation.Representations
+                    for it in r.Items)]
+
+
 def _exact_sweep_names(ifc_path: str) -> set:
     """Products whose Body is an IfcSectionedSolidHorizontal."""
     import ifcopenshell
-    f = ifcopenshell.open(str(ifc_path))
-    if not f.schema_identifier.upper().startswith("IFC4X3"):
-        return set()
-    return {i.Name for i in f.by_type("IfcProduct") if i.Representation
-            and any(it.is_a("IfcSectionedSolidHorizontal")
-                    for r in i.Representation.Representations
-                    for it in r.Items)}
+    return {i.Name for i in _exact_sweeps(ifcopenshell.open(str(ifc_path)))}
 
 
 def _ifc_mesh_check(model, ifc_path: str, tol: float) -> list[str]:
@@ -1088,6 +1093,72 @@ def configure_solid_bodies(model, spec: dict) -> None:
                 break
 
 
+OVERLAP_MODES = ("warn", "error", "off")
+
+
+def configure_overlaps(model, spec: dict) -> None:
+    """Apply a spec's overlap settings (G.2) to `model`:
+
+        gate: {overlaps: warn,                     # warn (default) | error | off
+               overlaps_allow: [["^HW2 ", "^HW3 "]]}  # names that may overlap
+    """
+    import re
+    g = spec.get("gate") or {}
+    mode = str(g.get("overlaps", "warn")).lower()
+    if mode not in OVERLAP_MODES:
+        raise ValueError(f"gate.overlaps {mode!r} must be one of "
+                         f"{OVERLAP_MODES}")
+    allow = []
+    for pair in g.get("overlaps_allow") or ():
+        if not (isinstance(pair, (list, tuple)) and len(pair) == 2):
+            raise ValueError(f"gate.overlaps_allow: {pair!r} must be two "
+                             f"element-name regexes")
+        for p in pair:
+            try:
+                re.compile(p)
+            except re.error as exc:
+                raise ValueError(f"gate.overlaps_allow: {p!r}: {exc}") from exc
+        allow.append((str(pair[0]), str(pair[1])))
+    model.overlap_gate = mode
+    model.overlap_allow = allow
+
+
+def _model_solid(el):
+    """The element's body as one model-frame manifold3d solid (feet), from
+    its own dicts: the stand-in for an exact sweep the IFC reader cannot
+    close (IfcOpenShell#9820)."""
+    from bimforge.author.emit_ifc import body_dicts
+    from bimforge.author.lifts import solid_of
+    solid = solid_of([d for ds in body_dicts(el) for d in ds])
+    if el.bearing_deg:
+        solid = solid.rotate((0.0, 0.0, float(el.bearing_deg)))
+    if el.x_ft or el.y_ft or el.z_ft:
+        solid = solid.translate((el.x_ft, el.y_ft, el.z_ft))
+    return solid
+
+
+def _ifc_overlap_check(model, ifc_path: str) -> list[str]:
+    """Two materials in one place (G.2, bimforge.bim.overlap) in the file
+    just written, each exact sweep measured on the model's own mesh (keyed
+    by its GlobalId). A sweep whose model body does not close is left to
+    the reader, which reports it not measured."""
+    import ifcopenshell
+
+    from bimforge.bim.overlap import describe, ifc_overlaps, not_measured_line
+    f = ifcopenshell.open(str(ifc_path))
+    replace = {}
+    for p in _exact_sweeps(f, "IfcElement"):
+        try:
+            replace[p.GlobalId] = _model_solid(model.element(p.Name))
+        except (ValueError, KeyError):
+            pass
+    found, unmeasured = ifc_overlaps(f, k=model.ctx.ft_to_m,
+                                     allow=model.overlap_allow,
+                                     replace=replace)
+    return ([describe(o) for o in found]
+            + [not_measured_line(n, why) for n, why in unmeasured])
+
+
 def _run_contained(rep: GateReport, chk, *args) -> None:
     """Run one post-check; a RAISE becomes a failure entry instead of
     propagating. An uncontained exception would bypass delete_outputs and
@@ -1227,6 +1298,22 @@ def run_post(model, outputs: dict, paycodes=None,
             rep.checks_run += probe.checks_run
             (rep.failures if mode == "error" else rep.warnings).extend(
                 probe.failures)
+        omode = getattr(model, "overlap_gate", "warn")
+        if omode != "off":
+            try:
+                import manifold3d  # noqa: F401
+            except ImportError:
+                rep.warnings.append("overlap check not run: it needs "
+                                    "manifold3d (pip install "
+                                    "'bimforge[terrain]')")
+            else:
+                probe = GateReport()
+                with quiet_stdout():
+                    _run_contained(probe, _ifc_overlap_check, model,
+                                   outputs["ifc"])
+                rep.checks_run += probe.checks_run
+                (rep.failures if omode == "error" else rep.warnings).extend(
+                    probe.failures)
     if any(_terrain_carves(model)):
         _run_contained(rep, _terrain_carve_check, model)
         rep.warnings.extend(_terrain_carve_notes(model))

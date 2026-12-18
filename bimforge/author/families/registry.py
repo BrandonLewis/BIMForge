@@ -33,8 +33,12 @@ The spec file:
     gate: {solid_bodies: warn,   # optional: warn (default) | error | off
            unread_params: warn, # optional: off (default) | warn | error -
            ignore: [notes],     #  params the family never reads (params_tracking)
-           modified: warn}      # optional: warn (default) | error | off - the
+           modified: warn,      # optional: warn (default) | error | off - the
                                 #  elements a project's tables modified (M.8)
+           overlaps: warn,      # optional: warn (default) | error | off -
+                                #  two materials in one place (G.2)
+           overlaps_allow: [["^HW2 ", "^HW3 "]]}  # optional: element-name
+                                #  regex pairs that may overlap (G.2)
     style_pack: ./palette   # optional: this job's palette (a pack directory,
                             #  relative to the spec, or a package), in place of
                             #  the org pack (#65)
@@ -657,6 +661,7 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         apply_facility_default(model, default, spec["family"],
                                log=lambda m: print(m, file=sys.stderr))
     gate.configure_solid_bodies(model, spec)
+    gate.configure_overlaps(model, spec)
     if "ifc_instancing" in spec["outputs"]:         # overrides the family
         model.instancing = bool(spec["outputs"]["ifc_instancing"])
     # ifc: {sweeps: mesh} - the model's own sweep mode (StructureModel.ifc_sweeps)

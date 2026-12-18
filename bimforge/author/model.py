@@ -287,6 +287,10 @@ class StructureModel:
     #: outputs), "error" (a failure: outputs deleted) or "off". Warn is the
     #: default while existing families are brought up to solid bodies.
     solid_body_gate: str = "warn"
+    #: G.2: the overlap check's mode (warn | error | off) and the
+    #: (regex, regex) element-name pairs it allows (gate.configure_overlaps)
+    overlap_gate: str = "warn"
+    overlap_allow: list = field(default_factory=list)
     #: Write repeated identical bodies (twenty posts, twenty mortar pockets)
     #: as ONE IfcRepresentationMap each, placed by IfcMappedItem, instead of
     #: twenty copies of the solid (emit_ifc; a prism, box, rod or tube body
