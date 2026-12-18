@@ -2,6 +2,29 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**Two materials in one place (G.2).** The post gate now warns when two
+elements share space and neither is embedded in the other. Each pair is
+judged first by what the IFC declares (`IfcRelVoidsElement`,
+`IfcRelAggregates`, `IfcRelInterferesElements`,
+`IfcRelConnectsWithRealizingElements`, `Pset_*Common.Status`, the
+schedule), then by roles: steel, bars and fasteners may sit in concrete or
+grout, and a fastener in a bar, a fastener or steel; bar against bar,
+concrete against concrete and anything against fill are findings. A spec
+sets `gate: {overlaps: warn | error | off, overlaps_allow: [[regex,
+regex]]}`; the three catalog examples allow their alternatives.
+`est-bim validate` reports the same in an advisory `overlap` section.
+
+**The road corridor's fill meets its courses.** Between stations the fill
+split each twisted subgrade quad on a diagonal while the pavement courses
+fanned it through its centre, so on curves and superelevation transitions
+they shared up to 10.5 cf a station, or left a gap. The fill now follows the
+courses' own triangles, read against DEM ground at every `per_component`
+point, and uses the courses' one-sided path ring at a PC or PT at a band
+end. Fill and cut volumes change by those slivers (the V1 and V1.1
+fixtures by 3.5 to 21.8 cf a band); GlobalIds do not move.
+
 ## 0.1.143 — 2026-12-17
 
 **For IFC readers: what a removal takes away is the task's input, not its
