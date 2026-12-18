@@ -235,6 +235,23 @@ def _schema_sections(f, rules: bool) -> tuple[dict, dict]:
     return schema_of(stmts), rule_section
 
 
+def _overlap_section(f) -> dict:
+    """Two materials in one place (G.2): advisory, judged by what the file
+    declares, then by roles, with the file's own schedule."""
+    try:
+        import manifold3d  # noqa: F401
+    except ImportError:
+        return _not_run("pip install bimforge[terrain]")
+    from bimforge.bim.overlap import describe, ifc_overlaps, not_measured_line
+    try:
+        found, unmeasured = ifc_overlaps(f)
+    except Exception as exc:     # noqa: BLE001 - a hostile file is a finding
+        return _section([_raised("overlap", exc)], advisory=True)
+    return _section([_finding("overlap", describe(o)) for o in found]
+                    + [_finding("overlap", not_measured_line(n, why))
+                       for n, why in unmeasured], advisory=True)
+
+
 def _validate(path, extra_ids=(), rules: bool = True) -> tuple[dict, Counter]:
     """validate()'s result, and the file's IfcElement count per class (what
     est-bim validate prints beside it, so the file is opened once)."""
@@ -272,6 +289,7 @@ def _validate(path, extra_ids=(), rules: bool = True) -> tuple[dict, Counter]:
             + _lines("representation", gate.representation_issues, f)
             + _lines("earthworks cut", gate.unhosted_cut_issues, f)),
     }
+    sections["overlap"] = _overlap_section(f)
     if have_ids:
         contract = files("bimforge.bim") / "contract"
         takeoff_doc = _open_shipped(contract / "takeoff.ids")

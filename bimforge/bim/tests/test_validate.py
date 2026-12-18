@@ -602,3 +602,56 @@ def test_a_body_check_holds_nothing_to_measure(tmp_path):
                                       None, None, 0.6)]
     assert "GrossVolume" not in quantities_of(slab)
     assert _measured(f, tmp_path, "body.ifc") == [f"#{slab.id()} IfcSlab 'SLAB-W'"]
+
+
+def _two_walls(tmp_path):
+    import uuid
+
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.model import Element, StructureModel
+    from bimforge.author.project import ProjectContext
+    m = StructureModel("v", ProjectContext(
+        name="v", epsg=2226, base_e=6_594_000.0, base_n=1_943_000.0,
+        guid_ns=uuid.UUID(int=4004)))
+    for name, x in (("wall A", 0.0), ("wall B", 1.0)):
+        m.add(Element(name, ifc_class="IfcWall", material="Concrete",
+                      x_ft=x, geometry={"kind": "box", "units": "ft",
+                                        "boxes": [(1, 1, 1, 2, 2, 2)]},
+                      quantities={"volume_cf": 8.0}))
+    out = tmp_path / "v.ifc"
+    emit_ifc(m, str(out))
+    return out
+
+
+def test_the_overlap_section_is_advisory(tmp_path):
+    pytest.importorskip("manifold3d")
+    r = validate(_two_walls(tmp_path))
+    sec = r["sections"]["overlap"]
+    assert sec["status"] == "advisory"
+    (finding,) = sec["findings"]
+    assert finding["check"] == "overlap"
+    assert '"wall A"' in finding["message"]
+    assert "overlap" not in FAILING
+
+
+def test_the_overlap_section_without_manifold3d(tmp_path, monkeypatch):
+    import sys
+    out = _two_walls(tmp_path)
+    monkeypatch.setitem(sys.modules, "manifold3d", None)
+    r = validate(out)
+    assert r["sections"]["overlap"] == {
+        "status": "not run", "reason": "pip install bimforge[terrain]"}
+
+
+def test_an_overlap_check_that_raises_is_an_advisory_finding(tmp_path,
+                                                             monkeypatch):
+    pytest.importorskip("manifold3d")
+    out = _two_walls(tmp_path)
+
+    def boom(*a, **k):
+        raise RuntimeError("boom")
+    monkeypatch.setattr("bimforge.bim.overlap.ifc_overlaps", boom)
+    sec = validate(out)["sections"]["overlap"]
+    assert sec["status"] == "advisory"
+    (finding,) = sec["findings"]
+    assert finding["check"] == "overlap raised"
