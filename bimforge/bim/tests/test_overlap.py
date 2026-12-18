@@ -56,3 +56,60 @@ def test_allowed_by_role(a, b):
 def test_share_a_day(a, b, want):
     assert ov.share_a_day(a, b) is want
     assert ov.share_a_day(b, a) is want
+
+
+def _d(**kw):
+    return ov.Declared(**kw)
+
+
+def test_declared_voiding_is_never_a_pair():
+    d = _d(voiding={"cut"})
+    assert ov.judge("cut", "host", "wall", "host", d, {}) == "void"
+
+
+def test_parts_never_meet_their_whole():
+    d = _d(parent={"bar 1": "cage", "cage": "pier"})
+    assert ov.judge("bar 1", "bar", "pier", "host", d, {}) == "aggregate"
+    assert ov.judge("pier", "host", "bar 1", "bar", d, {}) == "aggregate"
+    # siblings are not exempt: two bars of one cage are judged
+    d2 = _d(parent={"bar 1": "cage", "bar 2": "cage"})
+    assert ov.judge("bar 1", "bar", "bar 2", "bar", d2, {}) is None
+
+
+def test_declared_interference_allows_concrete_in_concrete():
+    d = _d(interfering={frozenset(("a", "b"))})
+    assert ov.judge("a", "host", "b", "host", d, {}) == "interference"
+
+
+def test_a_realizing_bolt_may_overlap_what_it_connects_but_they_may_not():
+    d = _d(realizing={frozenset(("bolt", "p1")), frozenset(("bolt", "p2"))})
+    assert ov.judge("bolt", "fastener", "p1", "steel", d, {}) == "realizes"
+    assert ov.judge("p1", "steel", "p2", "steel", d, {}) is None
+
+
+def test_demolish_against_new_with_no_schedule():
+    d = _d(status={"old": "DEMOLISH", "new": "NEW", "kept": "EXISTING",
+                   "shore": "TEMPORARY"})
+    assert ov.judge("old", "host", "new", "host", d, {}) == "status"
+    assert ov.judge("new", "host", "old", "host", d, {}) == "status"
+    assert ov.judge("old", "host", "shore", "steel", d, {}) == "status"
+    assert ov.judge("kept", "host", "new", "host", d, {}) is None
+
+
+def test_a_schedule_that_moves_both_governs_status():
+    d = _d(status={"old": "DEMOLISH", "new": "NEW"})
+    apart = {"old": Span(None, "2027-03-01", ()),
+             "new": Span("2027-03-01", None, ())}
+    assert ov.judge("old", "host", "new", "host", d, apart) == "schedule"
+    both_up = {"old": Span(None, "2027-03-02", ()),
+               "new": Span("2027-03-01", None, ())}
+    assert ov.judge("old", "host", "new", "host", d, both_up) is None
+    # one element moved: the schedule cannot part them, Status decides
+    one = {"new": Span("2027-03-01", None, ())}
+    assert ov.judge("old", "host", "new", "host", d, one) == "status"
+
+
+def test_roles_decide_what_nothing_declares():
+    d = _d()
+    assert ov.judge("bar", "bar", "wall", "host", d, {}) == "role"
+    assert ov.judge("bar 1", "bar", "bar 2", "bar", d, {}) is None

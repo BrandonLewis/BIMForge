@@ -25,6 +25,8 @@ Examples:
 """
 from __future__ import annotations
 
+from dataclasses import dataclass, field
+
 from bimforge.bim.schedule_state import Span
 
 #: classes that remove material or are not material
@@ -72,3 +74,52 @@ def share_a_day(a: Span | None, b: Span | None) -> bool:
     lo = max((s.appear for s in (a, b) if s and s.appear), default=None)
     hi = min((s.vanish for s in (a, b) if s and s.vanish), default=None)
     return lo is None or hi is None or lo < hi
+
+
+@dataclass
+class Declared:
+    """What a file declares about which elements may share space, keyed by
+    element id (a GlobalId)."""
+    voiding: set = field(default_factory=set)
+    #: element -> the whole it is a part of (IfcRelAggregates)
+    parent: dict = field(default_factory=dict)
+    #: frozenset pairs (IfcRelInterferesElements)
+    interfering: set = field(default_factory=set)
+    #: frozenset (realizing element, connected element) pairs
+    realizing: set = field(default_factory=set)
+    #: element -> Pset_*Common.Status, upper case
+    status: dict = field(default_factory=dict)
+
+    def wholes(self, x) -> set:
+        """Every whole `x` is a part of, up its chain of IfcRelAggregates."""
+        out, seen = [], {x}
+        while (x := self.parent.get(x)) is not None and x not in seen:
+            out.append(x)
+            seen.add(x)
+        return set(out)
+
+
+def judge(a, role_a: str, b, role_b: str, declared: Declared,
+          spans: dict) -> str | None:
+    """Why ids `a` and `b` may share space ("void", "aggregate",
+    "interference", "realizes", "schedule", "status", "role"), or None
+    when an overlap between them is a finding."""
+    if (a in declared.voiding or b in declared.voiding
+            or "void" in (role_a, role_b)):
+        return "void"
+    if a in declared.wholes(b) or b in declared.wholes(a):
+        return "aggregate"
+    pair = frozenset((a, b))
+    if pair in declared.interfering:
+        return "interference"
+    if pair in declared.realizing:
+        return "realizes"
+    if a in spans and b in spans:
+        if not share_a_day(spans[a], spans[b]):
+            return "schedule"
+    else:
+        sa, sb = declared.status.get(a), declared.status.get(b)
+        if ((sa == "DEMOLISH" and sb in _REPLACES)
+                or (sb == "DEMOLISH" and sa in _REPLACES)):
+            return "status"
+    return "role" if allowed_by_role(role_a, role_b) else None
