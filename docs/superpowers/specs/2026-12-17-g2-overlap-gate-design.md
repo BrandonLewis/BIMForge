@@ -31,6 +31,25 @@ Bar through bar and concrete against concrete are defects. The rest are not.
 
 ## The rule
 
+A pair is judged in this order. The first step that decides it wins.
+
+### 1. What the file declares (the IFC way)
+
+IFC has relationships that state an overlap is intended. They decide first:
+
+| Declared in IFC | Effect |
+|---|---|
+| `IfcRelVoidsElement` | the voiding element (a cut, an opening) removes material and is never checked |
+| `IfcRelAggregates` | an element is never checked against its own parts or its whole |
+| `IfcRelInterferesElements` | the two elements are meant to overlap: allowed (`ImpliedOrder` says which gives way; the check only needs that the pair is declared) |
+| `IfcRelConnectsWithRealizingElements` | a realizing element (a bolt, a coupler, an insert) may overlap each element of the connection it realizes |
+| `Status` in the element's `Pset_*Common` | with no schedule: an element that is `DEMOLISH` may overlap one that is `NEW` or `TEMPORARY`. `EXISTING` against `NEW` stays a finding: both stand at the end |
+| a schedule (`IfcTask`, `IfcRelAssignsToProduct`) | a pair whose life spans never share a day is allowed (part 2). When a schedule moves both elements, it governs and `Status` is not read |
+
+### 2. The fallback: roles
+
+A pair the file declares nothing about is judged by roles. Today that is every pair in BIMForge's own files, which write only the voids and the aggregates (see "What BIMForge writes" below).
+
 Each element takes one role:
 
 | Role | Which elements |
@@ -42,14 +61,12 @@ Each element takes one role:
 | `steel` | material category `steel` or `aluminium`, not a bar or fastener (plates, angles, sleeves, a trash rack) |
 | `solid` | everything else (earth, fill, courses, stone, wood, a material not named) |
 
-`void` elements are never checked. For every other pair, the overlap is allowed when:
+`void` elements are never checked, even when no `IfcRelVoidsElement` names them (a surface has no volume). For every other pair, the overlap is allowed when:
 
 - one is `host` and the other is `bar`, `fastener` or `steel` (embedded), or
 - one is `fastener` and the other is `bar`, `fastener` or `steel` (threaded or inserted).
 
 Every other pair is a finding, including bar against bar, host against host, steel against steel, and any pair with a `solid`.
-
-An element and its own parts never meet as a pair: an assembly's parent has no body of its own.
 
 An overlap counts when the common volume exceeds 0.001 cf and 0.1% of the smaller body. Bodies that only touch along a face give about zero.
 
@@ -59,9 +76,12 @@ An overlap counts when the common volume exceeds 0.001 cf and 0.1% of the smalle
 
 A new module `bimforge/author/overlap.py`, holding pure functions with no I/O:
 
-- `role(el) -> str`: the table above.
-- `allowed(role_a, role_b) -> bool`: the rule.
-- `find_overlaps(items, spans=None, allow=()) -> list[Overlap]`: `items` are (name, role, solid) with solid a manifold3d Manifold in model feet. Bounding boxes pair them first (a sort-and-sweep on x), and then `a ^ b` gives the common volume. `Overlap` carries both names and roles, the common volume in cf and in cy, and the share of the smaller body.
+- `role(cls, category, body) -> str`: the role table, from the IFC class, the `IfcMaterial.Category` and whether the body is a solid.
+- `allowed(role_a, role_b) -> bool`: the role rule.
+- `Declared`: the declared pairs and states of step 1, as sets: voiding elements, part-whole pairs, interfering pairs, realizing-to-connected pairs, `Status` by element. Each reader (the model, the IFC) fills one, and `find_overlaps` does not know which.
+- `find_overlaps(items, declared, spans=None, allow=()) -> list[Overlap]`: `items` are (id, name, role, solid) with solid a manifold3d Manifold in model feet. A pair is first judged by `declared` and `spans`, then by roles. Bounding boxes pair them first (a sort-and-sweep on x), and then `a ^ b` gives the common volume. `Overlap` carries both names and roles, the common volume in cf and in cy, and the share of the smaller body.
+
+The gate fills `Declared` from the model's own counterparts of the IFC relationships: `Element.voids` (`IfcRelVoidsElement`), `Element.part_of` and `StructureModel.assemblies` (`IfcRelAggregates`), and, once the model carries them, interferences, realizing elements and `Status` (see below). They are the same facts the writer turns into IFC, so the gate and `validate` judge a pair the same way.
 
 The gate builds each element's model-frame solid from its own bodies, the way `author.backfill` does (`body_dicts`, `lifts.solid_of`, then bearing and position), with `solid_of` taught every body kind the model writes. It reads no IFC, because the IFC builder does not close some sweeps (the corridor's IfcCourse). An element whose body cannot be made a closed solid is reported once as not measured, never skipped silently.
 
@@ -93,12 +113,25 @@ The post gate sees a model with no schedule, because `est-bim schedule` adds the
 `est-bim validate` gains an `overlap` section, advisory (it does not fail the file), that:
 
 - reads the bodies from the IFC with IfcOpenShell geometry,
+- fills `Declared` from the file's own `IfcRelVoidsElement`, `IfcRelAggregates`, `IfcRelInterferesElements`, `IfcRelConnectsWithRealizingElements` and `Pset_*Common.Status`, so a file from another tool is judged by what its author declared,
 - reads each element's life span with `schedule_state.element_spans`, and
 - passes the spans to `find_overlaps`.
 
 A pair whose spans never share a day is allowed. A span stands from its appear day up to, not including, its vanish day (`schedule_state.standing`), with a missing end unbounded, so two spans share a day exactly when those intervals meet. An element no task moves stands throughout, as `schedule_state` already says. A body that does not close is listed as not measured.
 
 The role table needs the element's class and material, which the IFC carries (IfcRelAssociatesMaterial, IfcMaterial.Category).
+
+## What BIMForge writes
+
+BIMForge's writer emits `IfcRelVoidsElement` and `IfcRelAggregates` today, and not `IfcRelInterferesElements`, `IfcRelConnectsWithRealizingElements` or `Status`. G.2 reads all five, and falls back to roles where nothing is declared.
+
+Writing the other three is follow-up work, one roadmap row each, so BIMForge's files declare their intent and lean on the fallback less:
+
+- `Status`: an element field (`new`, `existing`, `demolish`, `temporary`), written to the class's `Pset_*Common`; existing ground and a bridge to be removed are the first users.
+- Realizing elements: a fastener names the elements it connects, written as an `IfcRelConnectsElements` subtype with the fastener as realizing element.
+- Interferences: a family names a pair it means to overlap, written as `IfcRelInterferesElements`.
+
+When a model carries one of these, the gate reads it through `Declared` with no other change.
 
 ## What changes in the examples
 
@@ -115,6 +148,14 @@ Correcting those families is follow-up work, one roadmap row each, not part of G
 
 ## Tests
 
+Step 1 before step 2:
+
+- Each declared relationship allows a pair that the roles would report: two concrete boxes in one place with `IfcRelInterferesElements`; a steel plate through a steel plate with a bolt realizing their connection (the bolt may overlap both; the plates still may not overlap each other); `DEMOLISH` against `NEW` with no schedule; `EXISTING` against `NEW` stays a finding; a schedule that keeps both standing overrides `DEMOLISH`.
+- A void declared by `IfcRelVoidsElement` with a solid body is never checked.
+- `validate` on a written IFC with these relationships (made with ifcopenshell.api in the test) gives the same verdicts as the gate on the matching model.
+
+Roles:
+
 Hand-derived, and each mutation-checked (mutate the code, see the test fail, revert):
 
 - `role`: one element per row of the role table, including a proxy with no material (`solid`) and a surface body (`void`).
@@ -130,3 +171,5 @@ Hand-derived, and each mutation-checked (mutate the code, see the test fail, rev
 - Correcting the families that overlap.
 - Clash between federated sources (`federate` keeps each source's elements as they are).
 - Clearances (two elements too close without touching).
+- Writing `Status`, realizing elements and interferences (the follow-up rows above).
+- Findings as BCF, buildingSMART's issue format, for other tools to read.
