@@ -4,6 +4,11 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
+its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
+fresh install of the `solids` or `all` extra could not run the true-volume
+check or write STEP. Both extras now ask for `build123d<0.15`.
+
 **For IFC readers: culvert wingwalls are typed (X.6, M.1).** The
 `culvert-wingwall` family's concrete now has an element type and a class
 reference into the family dictionary, with its standard plan as
