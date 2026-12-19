@@ -2,6 +2,29 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
+its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
+fresh install of the `solids` or `all` extra could not run the true-volume
+check or write STEP. Both extras now ask for `build123d<0.15`.
+
+**For IFC readers: culvert wingwalls are typed (X.6, M.1).** The
+`culvert-wingwall` family's concrete now has an element type and a class
+reference into the family dictionary, with its standard plan as
+`Pset_*Common.Reference`. A straight wingwall takes a new `type` (A, B or
+C): its stem is a "Box culvert wingwall Type A" (B, C) and its footing the
+same with "footing", Reference D84. A straight wingwall with no `type` stays
+untyped, and any other value is refused. A stepped wingwall is D85 Type E:
+each step of each wall a "Box culvert wingwall Type E", the apron and the
+cutoff wall their own types. A warped wingwall is D86A: the stem, footing,
+stiffening beam and toe cutoff, each its own type. The stiffening beam is
+now an IfcBeam HATSTONE, as the Caltrans pack's class has it ("a beam on
+top of a retaining wall or a wing wall"). Types and sets are written late,
+so no GlobalId moves. The example's straight wall is Type A, and a new
+example, `caltrans-culvert-wingwall-types`, builds Types B and C. The
+wingwalls carry no dimensions, formulas or route yet (M.2, M.3, M.8).
+
 ## 0.1.143 — 2026-12-17
 
 **For IFC readers: what a removal takes away is the task's input, not its

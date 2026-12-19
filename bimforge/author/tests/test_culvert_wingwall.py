@@ -132,6 +132,84 @@ def test_warped_minimal_no_beam_no_cutoff():
     assert run_pre(m).passed
 
 
+# -- typed (X.6) -------------------------------------------------------------
+def _type(el) -> tuple:
+    """(type name, dictionary class, Reference) an element is typed as."""
+    ref = next(iter(el.psets.values()), {}).get("Reference")
+    return el.type_name, el.family_class, ref
+
+
+@pytest.mark.parametrize("letter", ["A", "B", "C"])
+def test_a_straight_wingwall_is_typed_by_its_d84_type(letter):
+    params = {"wingwalls": [dict(STRAIGHT["wingwalls"][0], type=letter)]}
+    m = build(params, CTX)
+    stem, foot = m.element("WW1 wingwall stem"), m.element("WW1 wingwall footing")
+    code = f"culvert-wingwall-d84-type-{letter.lower()}"
+    assert _type(stem) == (f"Box culvert wingwall Type {letter}", code, "D84")
+    assert stem.psets == {"Pset_WallCommon": {"Reference": "D84"}}
+    assert _type(foot) == (f"Box culvert wingwall Type {letter} footing",
+                           f"{code}-footing", "D84")
+    assert foot.psets == {"Pset_FootingCommon": {"Reference": "D84"}}
+    assert stem.typed_late and foot.typed_late     # no GlobalId moves
+    # the type changes no geometry: the volumes are the untyped wall's
+    plain = build(STRAIGHT, CTX)
+    for name in ("WW1 wingwall stem", "WW1 wingwall footing"):
+        assert m.element(name).quantities == plain.element(name).quantities
+    assert run_pre(m).passed
+
+
+def test_a_straight_wingwall_without_a_type_is_untyped():
+    m = build(STRAIGHT, CTX)
+    for name in ("WW1 wingwall stem", "WW1 wingwall footing"):
+        el = m.element(name)
+        assert (el.type_name, el.family_class, el.psets) == (None, None, {})
+
+
+@pytest.mark.parametrize("bad", ["D", "E", "a", "warped"])
+def test_a_straight_wingwall_refuses_another_type(bad):
+    params = {"wingwalls": [dict(STRAIGHT["wingwalls"][0], type=bad)]}
+    with pytest.raises(ValueError, match=r"one of \['A', 'B', 'C'\]"):
+        build(params, CTX)
+
+
+def test_a_stepped_wingwall_is_typed_as_d85_type_e():
+    m = build(STEPPED, CTX)
+    concrete = [e for e in m.elements if e.ifc_class != "IfcReinforcingBar"]
+    # the apron, 7 steps a wall, the cutoff: 1 + 14 + 1
+    assert len(concrete) == 16
+    e = "culvert-wingwall-d85-type-e"
+    want = {"WWE wingwall apron": ("Box culvert wingwall Type E apron",
+                                   f"{e}-apron", "D85"),
+            "WWE wingwall cutoff": ("Box culvert wingwall Type E cutoff wall",
+                                    f"{e}-cutoff", "D85")}
+    for side in ("left", "right"):
+        for i in range(1, 8):
+            want[f"WWE wingwall {side} stem step {i}"] = (
+                "Box culvert wingwall Type E", e, "D85")
+    assert {el.name: _type(el) for el in concrete} == want
+    assert m.element("WWE wingwall apron").psets == {
+        "Pset_SlabCommon": {"Reference": "D85"}}
+
+
+def test_a_warped_wingwall_is_typed_as_d86a():
+    m = build(WARPED, CTX)
+    w = "culvert-wingwall-d86a-warped"
+    got = {el.name: _type(el) for el in m.elements
+           if el.ifc_class != "IfcReinforcingBar"}
+    assert got == {
+        "WWW wingwall stem": ("Box culvert warped wingwall", w, "D86A"),
+        "WWW wingwall footing": ("Box culvert warped wingwall footing",
+                                 f"{w}-footing", "D86A"),
+        "WWW wingwall stiffening beam": (
+            "Box culvert warped wingwall stiffening beam",
+            f"{w}-stiffening-beam", "D86A"),
+        "WWW wingwall toe cutoff": ("Box culvert warped wingwall toe cutoff",
+                                    f"{w}-toe-cutoff", "D86A")}
+    # D86A's stiffening beam caps the wall: IfcBeamTypeEnum HATSTONE
+    beam = m.element("WWW wingwall stiffening beam")
+    assert beam.predefined_type == "HATSTONE"
+
+
 def test_wingwall_paycodes_classify():
     from pathlib import Path
     from bimforge.author import paycodes as pc_mod

@@ -8,12 +8,18 @@ bars are each placed, one IfcReinforcingBar a bar; the warped kind's are a
 generated per-mark schedule (wingwall_rebar), one weight-only
 IfcReinforcingBar per mark; the straight kinds keep a supplied explicit
 `reinf_lb` (their steel is by-reference to the adjoining box).
+
+Typed (X.6) by the family dictionary's classes, each with its standard plan
+as Reference: a straight wingwall by its `type` (D84 A, B or C; untyped
+when the spec gives none), the stepped kind as D85 Type E, the warped kind
+as D86A.
 """
 from __future__ import annotations
 
 import re
 from collections import defaultdict
 
+from bimforge.author import family_dictionary as fd
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import Prism, bar_role
 from bimforge.author.spatial import facility_default
@@ -28,10 +34,27 @@ REQUIRED = ("wingwalls",)
 
 #: a wingwall stem retains the fill; its footing (and toe cutoff) runs
 #: under it
-_PREDEFINED = {"IfcWall": "RETAININGWALL", "IfcFooting": "STRIP_FOOTING"}
+_PREDEFINED = {"IfcWall": "RETAININGWALL", "IfcFooting": "STRIP_FOOTING",
+               "IfcBeam": "HATSTONE"}
+
+#: a straight wingwall's D84 type -> its stem's dictionary class; the
+#: footing's is the stem's plus "-footing"
+STRAIGHT = {t: f"culvert-wingwall-d84-type-{t.lower()}" for t in "ABC"}
+STEPPED = "culvert-wingwall-d85-type-e"
+WARPED = "culvert-wingwall-d86a-warped"
 
 
-def _add_geom(model: StructureModel, prism, ifc: str, box: bool) -> None:
+def _typed(cls: str | None) -> dict:
+    """The Element fields that type an element as dictionary class `cls`,
+    written late so no GlobalId moves (Element.typed_late); {} for None."""
+    if cls is None:
+        return {}
+    return dict(type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
+                family_class=cls, typed_late=True)
+
+
+def _add_geom(model: StructureModel, prism, ifc: str, box: bool,
+              cls: str | None = None) -> None:
     """Add a concrete Element from a Prism. Clean boxes (with dims_ft) carry
     L x W x H so the gate's LxWxH==volume invariant holds; sloped/trapezoid
     prisms carry length + volume only (which the gate skips)."""
@@ -44,7 +67,7 @@ def _add_geom(model: StructureModel, prism, ifc: str, box: bool) -> None:
     model.add(Element.from_geometry(prism.name, prism, ifc_class=ifc,
                                     layer=prism.layer,
                                     predefined_type=_PREDEFINED.get(ifc),
-                                    quantities=q))
+                                    quantities=q, **_typed(cls)))
 
 
 def _emit_bars(model: StructureModel, hw: dict, bars: list) -> None:
@@ -88,6 +111,10 @@ def _straight(model: StructureModel, hw: dict) -> float:
     """A/B/C/D straight flared wingwall: sloped-top stem + footing. Returns the
     total run length (for reinforcing)."""
     name = hw["name"]
+    cls = STRAIGHT.get(hw.get("type"))
+    if hw.get("type") is not None and cls is None:
+        raise ValueError(f"{name}: a straight wingwall's type is one of "
+                         f"{sorted(STRAIGHT)}, not {hw['type']!r}")
     L = float(hw["length_ft"])
     T, C, B, F = (float(hw["stem_t_ft"]), float(hw["toe_ft"]),
                   float(hw["heel_ft"]), float(hw["foot_t_ft"]))
@@ -95,11 +122,22 @@ def _straight(model: StructureModel, hw: dict) -> float:
     h_min = float(hw["min_h_ft"])
     stem = taper_stem_prism(L, T, C, F, h_max, h_min,
                             name=f"{name} wingwall stem")
-    _add_geom(model, stem, "IfcWall", box=False)
+    _add_geom(model, stem, "IfcWall", box=False, cls=cls)
     foot = taper_footing_prism(L, C, B, F, heel_toe=hw.get("heel_toe_ft"),
                                name=f"{name} wingwall footing")
-    _add_geom(model, foot, "IfcFooting", box=hw.get("heel_toe_ft") is None)
+    _add_geom(model, foot, "IfcFooting", box=hw.get("heel_toe_ft") is None,
+              cls=cls and f"{cls}-footing")
     return L
+
+
+def _stepped_class(prism) -> str:
+    """The Type E class of one of type_e's prisms: the apron (the only
+    slab), the cutoff, or a step of a wall."""
+    if prism.ifc == "IfcSlab":
+        return f"{STEPPED}-apron"
+    if prism.name.endswith(" wingwall cutoff"):
+        return f"{STEPPED}-cutoff"
+    return STEPPED
 
 
 def _stepped(model: StructureModel, hw: dict, steel) -> None:
@@ -109,7 +147,8 @@ def _stepped(model: StructureModel, hw: dict, steel) -> None:
     row = steel.type_e(float(hw["box"]["height_ft"]))
     _te, prisms, bars = type_e(hw, row)
     for p in prisms:
-        _add_geom(model, p, p.ifc, box=p.dims_ft is not None)
+        _add_geom(model, p, p.ifc, box=p.dims_ft is not None,
+                  cls=_stepped_class(p))
     _emit_placed_bars(model, hw, bars)
 
 
@@ -125,16 +164,18 @@ def _warped(model: StructureModel, hw: dict) -> float:
     batter = float(hw.get("batter_toe", 0.0))
     stem = WarpedStem(f"{name} wingwall stem", length=L, stem_t=T, toe=C,
                       foot_t=F, h_max=h_max, h_min=h_min, batter_toe=batter)
-    _add_geom(model, stem, "IfcWall", box=False)
+    _add_geom(model, stem, "IfcWall", box=False, cls=WARPED)
     foot = taper_footing_prism(L, C, B, F, heel_toe=hw.get("heel_toe_ft"),
                                name=f"{name} wingwall footing")
-    _add_geom(model, foot, "IfcFooting", box=hw.get("heel_toe_ft") is None)
+    _add_geom(model, foot, "IfcFooting", box=hw.get("heel_toe_ft") is None,
+              cls=f"{WARPED}-footing")
     sb = hw.get("stiffening_beam")
     if sb:
         beam = stiffening_beam_prism(L, float(sb["w_ft"]), float(sb["d_ft"]),
                                      z0=F + h_max, toe=C,
                                      name=f"{name} wingwall stiffening beam")
-        _add_geom(model, beam, "IfcBeam", box=True)
+        _add_geom(model, beam, "IfcBeam", box=True,
+                  cls=f"{WARPED}-stiffening-beam")
     tc = hw.get("toe_cutoff")
     if tc:
         cw, cd = float(tc["w_ft"]), float(tc["d_ft"])
@@ -142,7 +183,8 @@ def _warped(model: StructureModel, hw: dict) -> float:
                     [(0.0, 0.0), (L, 0.0), (L, cw), (0.0, cw)],
                     z_bot=-cd, z_top=0.0, dims_ft=(L, cw),
                     ifc="IfcFooting", layer="S-CONC")
-        _add_geom(model, cut, "IfcFooting", box=True)
+        _add_geom(model, cut, "IfcFooting", box=True,
+                  cls=f"{WARPED}-toe-cutoff")
     return L
 
 
