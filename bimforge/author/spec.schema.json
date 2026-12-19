@@ -2724,6 +2724,11 @@
                   ]
                 },
                 "then": {
+                  "not": {
+                    "required": [
+                      "type"
+                    ]
+                  },
                   "required": [
                     "box",
                     "top_h_ft",
@@ -2746,6 +2751,11 @@
                   ]
                 },
                 "then": {
+                  "not": {
+                    "required": [
+                      "type"
+                    ]
+                  },
                   "required": [
                     "length_ft",
                     "wall_h_ft",

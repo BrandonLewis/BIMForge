@@ -172,6 +172,21 @@ def test_a_straight_wingwall_refuses_another_type(bad):
         build(params, CTX)
 
 
+@pytest.mark.parametrize("kind", ["stepped", "warped"])
+def test_only_a_straight_wingwall_takes_a_d84_type(kind):
+    """D85 Type E and D86A are typed by their kind: a D84 type on one is
+    refused by the build and by the schema, not dropped unread."""
+    from jsonschema import Draft202012Validator
+    from bimforge.author.spec_schema import family_schema
+    base = {"stepped": STEPPED, "warped": WARPED}[kind]
+    params = dict(base, wingwalls=[dict(base["wingwalls"][0], type="A")])
+    with pytest.raises(ValueError, match=f"a {kind} wingwall takes none"):
+        build(params, CTX)
+    check = Draft202012Validator(family_schema("culvert-wingwall"))
+    assert check.is_valid(base)
+    assert not check.is_valid(params)
+
+
 def test_a_stepped_wingwall_is_typed_as_d85_type_e():
     m = build(STEPPED, CTX)
     concrete = [e for e in m.elements if e.ifc_class != "IfcReinforcingBar"]

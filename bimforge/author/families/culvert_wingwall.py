@@ -222,6 +222,12 @@ def build(params: dict, ctx) -> StructureModel:
                                 "weight_lb": float(hw["reinf_lb"])},
                     layer="S-REBAR"))
         elif kind in ("stepped", "warped"):
+            if hw.get("type") is not None:
+                # D85 and D86A draw one type each, which the kind already
+                # names: a D84 type here would be dropped unread
+                raise ValueError(
+                    f"{hw['name']}: type (D84 A/B/C) is a straight "
+                    f"wingwall's; a {kind} wingwall takes none")
             if steel is None:
                 raise ValueError(
                     f"{hw['name']}: {kind} wingwall needs a steel table "

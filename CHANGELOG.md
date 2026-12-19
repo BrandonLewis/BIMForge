@@ -15,7 +15,8 @@ reference into the family dictionary, with its standard plan as
 `Pset_*Common.Reference`. A straight wingwall takes a new `type` (A, B or
 C): its stem is a "Box culvert wingwall Type A" (B, C) and its footing the
 same with "footing", Reference D84. A straight wingwall with no `type` stays
-untyped, and any other value is refused. A stepped wingwall is D85 Type E:
+untyped, and any other value is refused, as is a `type` on a stepped or
+warped wingwall (by the build and by spec-check). A stepped wingwall is D85 Type E:
 each step of each wall a "Box culvert wingwall Type E", the apron and the
 cutoff wall their own types. A warped wingwall is D86A: the stem, footing,
 stiffening beam and toe cutoff, each its own type. The stiffening beam is
