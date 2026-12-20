@@ -48,6 +48,31 @@ BIMForge_Terrain, `DerivedFrom` held the source earthwork's Name since
 inputs, as DEMOLITION, DISMANTLE and REMOVAL do, matching what
 `schedule_state` already read.
 
+**For takeoff and BidSheet: a box culvert's bars are modelled, one element
+a bar (D80/D81).** The `box-culvert` family wrote one "reinforcing" element
+per culvert, weighed off the table's LB/LF. It now places every bar the
+2025 D80 and D81 TYPICAL SECTIONs draw, each its own IfcReinforcingBar
+named by mark, size and number ("C1 box culvert reinforcing b #6 1"): the b
+bars on each outside wall to DIMENSION "B", each cell's a (180 hooks on
+spans 4 to 8 ft, tilted along the barrel where they would meet the far
+face's bars, as D82 allows; legs on 10 to 14 ft), e, D81's long and short f
+and its h, the "i" bars, and the #4 longitudinals on every face with the
+corner bars, at 2" cover, no two bars overlapping. Bar lengths not
+dimensioned on the sheets are read off the drawn geometry; laps, the
+paving notch and D82's parapet, cutoff and opening bars are not placed.
+The LB/LF stays on the row as a check: every row of both sheets weighs
+within 20% of it. **Tables need new columns:** every row now needs `B_ft`
+and `i`, and a double box's `f`, `h` and `Bm_ft`; the pack
+(`caltrans/2025/d80-box-culvert`) carries them for all 168 rows, and a row
+without them is refused. The example tables file gains them, and its single
+8x5 rows' a spacing is corrected to the sheet's (#6 @ 5 at 10 ft of cover,
+#6 @ 4.5 at 20 ft; they were swapped). **GlobalIds:** the example's block
+is re-recorded. The two "reinforcing" elements are gone and the bars are
+new elements; the barrels keep their ids. **The example's barrels are now
+10 ft (were 40 ft):** a bar is a meshed element in the build's gate, so a
+40 ft example built in about 300 s; 10 ft builds in about 80 s and still
+places every mark and rule the 40 ft one did.
+
 ## 0.1.144 — 2026-12-21
 
 **For job scripts and families: stationed tables checked (G.14), and the

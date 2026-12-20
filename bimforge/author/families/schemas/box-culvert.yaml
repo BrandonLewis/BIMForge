@@ -75,16 +75,17 @@ params:
                                culvert, ft"}
 # Every row of the merged tables is held to this format, not only the rows
 # a spec's culverts pick: a partial row is a latent error for the next
-# culvert that picks it. Required is what BoxCulvertSection reads on every
-# row it picks; interior_wall_t_ft, haunch_ft and conc_cf_lf it reads with
-# a default.
+# culvert that picks it. Required is what BoxCulvertSection and the bars
+# (box_culvert_rebar) read on every row they pick: a double box's row adds
+# D81's f, h and "Bm". interior_wall_t_ft, haunch_ft and conc_cf_lf are
+# read with a default.
 tables:
   type: object
   minProperties: 1
-  # one format for both groups and every bar mark: YAML anchors, since a
-  # schema section may not carry $defs of its own (_check_doc)
+  # one row format for both groups and every bar mark: YAML anchors, since
+  # a schema section may not carry $defs of its own (_check_doc)
   properties:
-    single: &sizes
+    single:
       type: object
       minProperties: 1
       description: "boxes by size, SxH ft (8x5)"
@@ -107,8 +108,8 @@ tables:
             additionalProperties:
               type: object
               required: [wall_t_ft, top_slab_ft, bot_slab_ft, a, b, e,
-                         lb_per_lf]
-              properties:
+                         B_ft, i, lb_per_lf]
+              properties: &row
                 wall_t_ft: {type: number, exclusiveMinimum: 0,
                             description: "exterior wall, ft (table T2)"}
                 interior_wall_t_ft: {type: number, exclusiveMinimum: 0,
@@ -117,19 +118,49 @@ tables:
                 top_slab_ft: {type: number, exclusiveMinimum: 0}
                 bot_slab_ft: {type: number, exclusiveMinimum: 0}
                 haunch_ft: {type: number, minimum: 0, default: 0}
-                # the build carries a/b/e and never parses them (only
-                # schedule_lb_per_lf, a transcription check, does), so no
-                # pattern and no bar-size bound here
+                # parse_bar_spec reads each mark and names one it cannot
+                # read, so no pattern and no bar-size bound here
                 a: &bar_mark
                   type: string
                   description: "bar mark, size@spacing in (#5@6)"
                 b: *bar_mark
                 e: *bar_mark
+                f: {type: string, description: "D81's f, size@spacing in:
+                      the spacing between a long and a short f (D81 Note
+                      5)"}
+                h: *bar_mark
+                B_ft: {type: number, exclusiveMinimum: 0,
+                       description: "DIMENSION \"B\", ft: the b bar's legs,
+                         off the outside face"}
+                Bm_ft: {type: number, exclusiveMinimum: 0,
+                        description: "D81's DIM \"Bm\", ft: the short f
+                          bar each side of the box's centreline"}
+                i: {type: string,
+                    description: "the \"i\" bars: the table's NUMBER for
+                      earth covers up to and including 10'-0\" (7-#4), or
+                      #4@12 over it (the table's NOTE)"}
                 lb_per_lf: {type: number, minimum: 0,
-                            description: "tabulated reinforcement, lb/lf"}
+                            description: "tabulated reinforcement, lb/lf
+                              (a check on the bars, not a quantity)"}
                 conc_cf_lf: {type: number, exclusiveMinimum: 0,
                              description: "tabulated concrete, cf/lf"}
-    double: *sizes
+    double:
+      type: object
+      minProperties: 1
+      description: "boxes by size, SxH ft (8x5), each cell's"
+      additionalProperties:
+        type: object
+        required: [covers]
+        properties:
+          covers:
+            type: object
+            minProperties: 1
+            description: "rows by MAXIMUM EARTH COVER, ft, as single's"
+            additionalProperties:
+              type: object
+              required: [wall_t_ft, top_slab_ft, bot_slab_ft, a, b, e, f, h,
+                         B_ft, Bm_ft, i, lb_per_lf]
+              properties: *row
 selectors:
   - each: "culverts[]"
     steps:
