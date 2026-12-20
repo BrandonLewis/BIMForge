@@ -13,10 +13,12 @@
 #                       Specifications 83-3.04 pays a concrete barrier by "the
 #                       length measured along the top of the barrier", and
 #                       the barrier's bars go with it, their length into the
-#                       wall too (the haunch dowels).
+#                       wall too.
 # The barrier starts at its construction joint, at the top of the haunch
-# (2025 Standard Plans B11-80 / D90): the haunch is poured with the wall and
-# paid with it, its continuous bars (haunch_cont) with the wall's steel.
+# (2025 Standard Plans B11-80 / D90): the haunch concrete is poured with the
+# wall and paid with it. The bars in the haunch (#4 Cont and the #5 U, the
+# haunch_cont and haunch_dowel marks) are B11-80's, the barrier sheet's,
+# so they are barrier steel; D90's own bars below the joint are the wall's.
 # Rules are ordered, first-match per element (paycodes.group_of). The steel
 # rules MUST come first: a reinforcing element is named
 # "<name> headwall reinforcing <mark> #<size>", which also contains "headwall",
@@ -24,7 +26,9 @@
 # barrier rules come before the headwall concrete rule for the same reason:
 # "<name> headwall barrier rail" also contains "headwall".
 rules:
-  - match: "(?i)headwall reinforcing (long|tie|haunch_dowel) #"  # FIRST: barrier bars
+  # FIRST: the barrier's marks (barrier_rebar), the whole mark between
+  # "reinforcing " and " #", so no headwall mark (pipe_top_long ...) matches
+  - match: "(?i)headwall reinforcing (long|tie|haunch_cont|haunch_dowel) #"
     group: b836_steel
   - match: "(?i)headwall reinforcing"    # per-mark bars (weight-only)
     group: hw_steel

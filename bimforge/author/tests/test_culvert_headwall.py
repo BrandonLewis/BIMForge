@@ -765,14 +765,14 @@ def test_barrier_concrete_and_steel_classify_correctly():
     pc_mod.apply(m, pc_mod.load(p))
     assert sorted(m.element("HWB headwall barrier rail").classifications) == [
         "B836-CONC", "CONC-BARRIER-836"]
-    # the barrier's bars go with the barrier, the dowels' length into the
-    # wall too; the haunch's continuous bars are in the wall's pour
+    # the barrier's bars go with the barrier, their length into the wall
+    # too: the haunch's #4 Cont and #5 U are B11-80's (the barrier sheet's)
     tie = next(e for e in m.elements if " tie #" in e.name)
     assert tie.classifications == ["B836-REBAR"]
     dowel = next(e for e in m.elements if "haunch_dowel" in e.name)
     assert dowel.classifications == ["B836-REBAR"]
     cont = next(e for e in m.elements if "haunch_cont" in e.name)
-    assert cont.classifications == ["BAR-STEEL-HW"]
+    assert cont.classifications == ["B836-REBAR"]
 
 
 def test_footing_self_intersection_raises():
@@ -1320,3 +1320,135 @@ def test_the_rail_is_paid_as_type_836_barrier_by_the_length_along_its_top():
     assert (code["item_number"], code["unit"]) == ("839741", "LF")
     assert rail.quantities["length_ft"] == pytest.approx(30.0, abs=1e-9)
     assert "STRUCT-CONC-HW" not in rail.classifications
+
+
+def test_the_barrier_bars_run_the_length_along_the_rails_top():
+    """The bars are sized on the length the rail is paid on. The one-wing
+    rail is 18 ft in plan and 20 ft along its top (the wing's 8 ft rising
+    6 ft: 10, and the panel's 10). TCB_836's bars, by hand, on 20 ft:
+      long: 12 #5 x 20 = 240 ft
+      tie: #5 @ 8 in, floor(20 / (8/12)) + 1 = 31 ties
+      haunch_cont: 2 #4 x 20 = 40 ft
+      haunch_dowel: #5 @ 12 in, floor(20 / 1) + 1 = 21 stations x 3 = 63,
+        x 3.0 ft = 189 ft
+    (on the 18 ft plan length: 216 ft, 28 ties, 36 ft and 57 dowels)."""
+    m = build(_barrier_spec(), CTX)
+
+    def bars(mark, size):
+        return m.element(f"HWB headwall reinforcing {mark} #{size}").quantities
+
+    assert m.element("HWB headwall barrier rail").quantities["length_ft"] \
+        == pytest.approx(20.0, abs=1e-9)
+    assert bars("long", 5)["count"] == 12
+    assert bars("long", 5)["length_ft"] == pytest.approx(240.0, abs=1e-9)
+    assert bars("tie", 5)["count"] == 31
+    assert bars("haunch_cont", 4)["length_ft"] == pytest.approx(40.0, abs=1e-9)
+    assert bars("haunch_dowel", 5)["count"] == 63
+    assert bars("haunch_dowel", 5)["length_ft"] == pytest.approx(189.0,
+                                                                abs=1e-9)
+
+
+def _top_z(rings, x, y):
+    """The z of a loft's top over plan point x, y, or None: the top runs
+    between consecutive ring points at the top of the first ring (a
+    section on a seat, level; a ring cut on a crease is not), each strip
+    split as loft_faces splits it, (a_j, a_k, b_k) and (a_j, b_k, b_j)."""
+    n = len(rings[0])
+    z0 = max(p[2] for p in rings[0])
+    top = {j for j in range(n) if abs(rings[0][j][2] - z0) < 1e-9}
+    for a, b in zip(rings, rings[1:]):
+        for j in range(n):
+            k = (j + 1) % n
+            if not (j in top and k in top):
+                continue
+            for p, q, r in ((a[j], a[k], b[k]), (a[j], b[k], b[j])):
+                d = ((q[0] - p[0]) * (r[1] - p[1])
+                     - (r[0] - p[0]) * (q[1] - p[1]))
+                if abs(d) < 1e-12:
+                    continue
+                u = ((x - p[0]) * (r[1] - p[1])
+                     - (r[0] - p[0]) * (y - p[1])) / d
+                v = ((q[0] - p[0]) * (y - p[1])
+                     - (x - p[0]) * (q[1] - p[1])) / d
+                if u >= -1e-9 and v >= -1e-9 and u + v <= 1 + 1e-9:
+                    return p[2] + u * (q[2] - p[2]) + v * (r[2] - p[2])
+    return None
+
+
+@pytest.mark.parametrize("mode", ["flat", "swept", "stepped"])
+def test_the_rails_base_lies_on_the_wall_tops(mode):
+    """Every point of the rail's base -- its two base edges (backface and
+    traffic face), sampled every tenth of each bay, and each triangle of
+    its base face as the rail's own mesh splits it (its corners, edge
+    midpoints and centroid) -- stands on a wing's top or on the panel's
+    (level at design H + parapet, 7.0), within 1e-6 ft: no gap and no
+    overlap at the joint. The wing tops are twisted from the corner's mitre
+    to the free end, so a rail split on the other diagonal floats over one
+    half and cuts into the other."""
+    m = build(_graded(_BOTH, mode) if mode != "flat" else _BOTH, CTX)
+    rail = m.element("HWB headwall barrier rail").geometry
+    rings = rail._sections
+    wings = [m.element(f"HWB wingwall {s}").geometry._sections
+             for s in ("left", "right")]
+    panel = m.element("HWB headwall panel").geometry
+    k0, k1 = panel.end_slopes
+    # the outline's points on its joint (z = 0): backface and traffic face
+    base = [j for j, (_t, z) in enumerate(TCB_836["profile"]) if z == 0.0]
+    assert len(base) == 2
+    points = [tuple(a[j][c] + (b[j][c] - a[j][c]) * i / 10.0
+                    for c in range(3))
+              for a, b in zip(rings, rings[1:]) for j in base
+              for i in range(11)]
+    on_base = {tuple(round(c, 9) for c in r[j]) for r in rings for j in base}
+    mesh = rail.body_solids()[0]
+    verts = mesh["verts"]
+    for tri in mesh["tris"]:
+        ps = [verts[i] for i in tri]
+        if all(tuple(round(c, 9) for c in p) in on_base for p in ps):
+            for w in ((1, 0, 0), (.5, .5, 0), (0, .5, .5), (.5, 0, .5),
+                      (1 / 3, 1 / 3, 1 / 3)):
+                points.append(tuple(sum(wi * p[c] for wi, p in zip(w, ps))
+                                    for c in range(3)))
+    assert len(points) > 11 * 2 * (len(rings) - 1)    # base triangles read
+    for x, y, z in points:
+        tops = [t for t in (_top_z(w, x, y) for w in wings) if t is not None]
+        if k0 * y - 1e-9 <= x <= 10.0 + k1 * y + 1e-9:
+            tops.append(7.0)                        # over the panel
+        assert tops, f"{x}, {y} is over no wall"
+        assert any(abs(z - t) < 1e-6 for t in tops), (
+            f"rail base at {x:.4f}, {y:.4f}, {z:.6f}: wall tops {tops}")
+
+
+def test_no_headwall_mark_is_paid_as_barrier_steel():
+    """The first steel rule pays a bar as the barrier's (B836-REBAR) by its
+    whole mark. Every mark the headwall's schedule and the cutoff wall
+    draw (culvert_headwall_rebar), on every wall here, falls to the next
+    rule; every mark barrier_rebar draws falls to the first."""
+    import re
+    from pathlib import Path
+    import yaml
+    from bimforge.author.barrier_rebar import barrier_bars
+    from bimforge.author.barrier_section import BarrierSection
+    rules = yaml.safe_load((Path(__file__).resolve().parents[1] / "examples"
+                            / "caltrans-d90-headwall.paycodes.yaml"
+                            ).read_text())["rules"]
+    barrier_rx = re.compile(rules[0]["match"])
+    assert rules[0]["group"] == "b836_steel"
+    section = BarrierSection("836", "3.0", {"barriers": {"836": {
+        "shape": "single_slope", "variants": {"3.0": TCB_836}}}})
+    barrier = {b.mark for b in barrier_bars(section, TCB_836, 10.0)}
+    assert barrier == {"long", "tie", "haunch_cont", "haunch_dowel"}
+    for mark in barrier:
+        assert barrier_rx.search(f"X headwall reinforcing {mark} #5"), mark
+    metal = copy.deepcopy(SPEC)
+    metal["structures"][0]["pipe"]["material"] = "metal"
+    headwall = set()
+    for spec in (SPEC, metal, _type_c(cutoff_wall=True), _BOTH):
+        for e in build(spec, CTX).elements:
+            if e.ifc_class == "IfcReinforcingBar":
+                headwall.add(e.description.split(" ", 1)[1])
+    headwall -= barrier
+    assert {"wall_vert", "footing", "pipe_top_long"} <= headwall
+    for mark in headwall:
+        assert not barrier_rx.search(
+            f"X headwall reinforcing {mark} #5"), mark

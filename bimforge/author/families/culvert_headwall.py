@@ -655,17 +655,18 @@ def build(params: dict, ctx) -> StructureModel:
             rail = barrier_rail(f"{name} headwall barrier rail", seats,
                                 section, float(wall.T), cuts)
             # 2025 Standard Specifications 83-3.04: a barrier is paid by "the
-            # length measured along the top of the barrier" -- along its line
-            # of layout at its top, which rides the sloping wing tops
+            # length measured along the top of the barrier" -- measured along
+            # the wall's line of layout at the rail's top (not along the
+            # rail's own offset line), which rides the sloping wing tops
             top_len = sum(math.dist((*a.v, a.z_top), (*b.v, b.z_top))
                           for a, b in zip(seats, seats[1:]))
             model.add(Element.from_geometry(
                 rail.name, rail, ifc_class="IfcWall", layer="S-CONC",
                 quantities={"length_ft": top_len,
                             "volume_cf": rail.volume_cf}))
-            # the bars run the rail's plan length, as before
+            # the bars run the rail's length along its top, as it is paid
             barrier_reinf += barrier_bars(
-                section, row, run_length=_lol_length([st.v for st in seats]),
+                section, row, run_length=top_len,
                 cover_in=float(s.get("cover_in", 2.0)))
 
         # sched is guaranteed present (checked up front): a D90 headwall always

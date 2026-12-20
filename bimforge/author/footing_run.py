@@ -146,7 +146,7 @@ class FootingRun:
                     self._sections.append(
                         section(mid, seg_t[i], seg_h[i]) if j is None
                         else section(mid, mt[j], mh[j]))
-            self._check_no_fold(name)
+        self._check_no_fold(name)
         self.base = ([(s[0][0], s[0][1]) for s in self._sections]
                      + [(s[1][0], s[1][1]) for s in reversed(self._sections)])
 

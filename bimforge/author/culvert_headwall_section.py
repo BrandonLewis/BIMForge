@@ -234,7 +234,8 @@ def headwall_stem(name: str, wall, length: float, pipe: dict,
                   skew_deg: float = 0.0,
                   end_slopes: tuple = (0.0, 0.0),
                   height: float | None = None,
-                  notched: bool = False, haunch=None) -> SectionPrism:
+                  notched: bool = False,
+                  haunch=None) -> SectionPrism | HaunchedPanel:
     """Headwall panel: length x `height` elevation (top of footing to top of
     wall: design H plus the parapet; `wall.H` when not given), thickness T
     at the top battering

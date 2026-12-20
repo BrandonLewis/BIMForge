@@ -94,3 +94,16 @@ def test_stepped_footing_interior_on_grid_breakpoint():
                     key_index=0, bottom="stepped", design_h=8.0)
     assert fr.volume_cf > 0
     _assert_stepped_shape(fr)
+
+
+def test_a_stepped_footing_that_folds_at_a_corner_is_refused():
+    """A 90-degree corner mitres on 45 degrees, so its toe point on the
+    inside of the bend (toe 2 ft, side -1 puts it there) stands 2 ft back
+    along the incoming leg. The 10.01 -> 0.01 grade crosses the 1.0 ft step
+    at x = 9.01, a section square to the leg 0.99 ft before the corner, its
+    toe 1.01 ft AHEAD of the mitre's: the loft folds back over itself."""
+    with pytest.raises(ValueError, match="folds"):
+        FootingRun("f", lol=[(0.0, 0.0), (10.0, 0.0), (10.0, 10.0)],
+                   toe=2.0, heel=1.0, side=-1.0, thickness=1.0,
+                   top_profile=[(0.0, 10.01), (10.0, 0.01)], key_index=0,
+                   bottom="stepped", design_h=8.0)
