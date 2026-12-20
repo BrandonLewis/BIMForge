@@ -3,8 +3,9 @@ family: culvert-wingwall
 params:
   tables_file: ./caltrans-culvert-wingwall-tables.example.yaml
   wingwalls:
-    - name: WW1                        # D84 Type A/B/C straight flared
+    - name: WW1                        # D84 straight flared
       kind: straight
+      type: A                          # this example's choice; B and C in caltrans-culvert-wingwall-types
       wall_h_ft: 8.0
       length_ft: 18.0
       min_h_ft: 1.0

@@ -45,6 +45,8 @@ accepted:
       - caltrans-box-culvert-ifc4
       - caltrans-culvert-wingwall
       - caltrans-culvert-wingwall-ifc4
+      - caltrans-culvert-wingwall-types
+      - caltrans-culvert-wingwall-types-ifc4
       - caltrans-d90-headwall
       - caltrans-d90-headwall-ifc4
       - caltrans-pipe-headwall

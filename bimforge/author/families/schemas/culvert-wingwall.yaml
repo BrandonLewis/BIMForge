@@ -48,7 +48,8 @@ params:
         required: [name]
         # what each kind reads unconditionally (culvert_wingwall._straight,
         # _stepped, _warped; wingwall_rebar). A key another kind reads is
-        # accepted and not read, as the build does.
+        # accepted and not read, as the build does, but for type: the build
+        # refuses a D84 type on a stepped or warped wall (exception 2).
         allOf:
           - if: {properties: {kind: {const: straight}}}
             then:
@@ -59,16 +60,23 @@ params:
               # D85 dimensions none of these (wingwall_type_e: no defaults)
               required: [box, top_h_ft, rise_ft, n_steps, L_spacing_in,
                          hairpin_leg_ft]
+              not: {required: [type]}
           - if: {required: [kind], properties: {kind: {const: warped}}}
             then:
               required: [length_ft, wall_h_ft, min_h_ft, stem_t_ft, toe_ft,
                          heel_ft, foot_t_ft, face_slope]
+              not: {required: [type]}
         properties:
           name: {type: string, minLength: 1}
           # compared exactly (kind == "straight"): Straight is refused
           kind: {enum: [straight, stepped, warped], default: straight,
                  description: "straight: D84 A/B/C, D85 D (sloped-top stem);
                    stepped: D85 E; warped: D86"}
+          # read by the straight kind only; compared exactly, as kind is
+          type: {enum: [A, B, C],
+                 description: "a straight wingwall's D84 type: its stem
+                   and footing are typed as that class, with D84 as
+                   Reference; untyped when absent"}
           # exception 2 on every dimension below: a zero or negative length
           # or thickness is physically impossible (WarpedStem refuses a
           # length <= 0 itself)

@@ -181,17 +181,25 @@ specs:
   caltrans-culvert-wingwall:
     grid: Culvert wingwall (D84)
     elements: 22
-    typed: none
-    class: none
+    typed: all
+    class: all
     dimensions: none
     formulas: none
     route: none
     standard_qto: all
     why:
-      typed: 'X.6: the stems, footings, Type E apron and cutoff and the
-        stiffening beam have no type;
-        the bars, not counted here, do (all but WW1''s)'
-      class: 'M.1: the class reference rides on X.6''s types'
+      dimensions: 'M.2: as the family is typed'
+      formulas: 'M.3: as the family is typed'
+      route: 'M.8: the family writes no route'
+  caltrans-culvert-wingwall-types:
+    elements: 4
+    typed: all
+    class: all
+    dimensions: none
+    formulas: none
+    route: none
+    standard_qto: all
+    why:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
       route: 'M.8: the family writes no route'
