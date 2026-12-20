@@ -60,8 +60,8 @@ built when `cutoff_wall: true`: 1'-0" wide, its creek face on the
 footing's toe edge, down to 4'-0" below the top of footing, with its
 #4 U @ 12 and six additional #4s, each bar placed as F-F draws it and held
 to cover (culvert_headwall_rebar.cutoff_bars), the U's legs up through the
-footing to just under its top. The panel's description
-carries the derived design H.
+footing to just under its top. The panel's DesignHeight dimension carries
+the derived design H.
 F-F's 6" is the spacing of the hook bolts' line from the #6 bars' (RC pipe
 only, Tot 2: the schedule's pipe_dist), and the outline over Design H the
 pipe's, not the wall's.
@@ -80,12 +80,24 @@ above the joint, on the walls' own sections, and the haunch (the 1'-0" drop
 and its 1:1 soffit) is a thickened top on the panel and wings, poured with
 them. The rail's length is measured along its top (2025 Standard
 Specifications 83-3.04).
+
+Typed (X.6) by the family dictionary's classes, D90 their Reference: D90's
+Types A, B and C name the whole structure, so the panel and footing are
+typed by the structure's type -- C by `wall_type: C`, A or B by its
+wingwalls, which are one type -- each wingwall as a D90 wingwall of its
+type (not D84's box-culvert wingwalls), Type C's cutoff wall as its own
+class; a wall with no wingwalls and no wall_type is untyped. The rail is a
+Type 836 barrier, B11-80 its Reference. The walls, footing and cutoff carry
+the B3 section's dimensions their class declares (M.2: design H, loading
+case, slope rise, stem thickness and batter, toe and heel) and say which
+table values and row they read, so the build gives each a route (M.8).
 """
 from __future__ import annotations
 
 import math
 from collections import defaultdict
 
+from bimforge.author import family_dictionary as fd
 from bimforge.author.alignment import WallSection
 from bimforge.author.barrier_rebar import barrier_bars
 from bimforge.author.culvert_headwall_rebar import cutoff_bars, headwall_bars
@@ -93,6 +105,8 @@ from bimforge.author.culvert_headwall_section import _skew_widen, headwall_stem
 from bimforge.author.opening_cut import Opening
 from bimforge.author.culvert_headwall_wingwall import (
     Seat, barrier_rail, rail_haunch, wing_stem)
+from bimforge.author.families.standard_plan import (
+    _FOOTING_PARTS, _STEM_PARTS, _dimensions, _table_reads)
 from bimforge.author.footing_run import FootingRun, RISER_FT, step_rise_ft
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import (Prism, bar_role, mitre_offset,
@@ -117,6 +131,35 @@ TYPE_C_DIA_MIN_FT = 5.0
 TYPE_C_H_PER_DIA, TYPE_C_H_PLUS_FT = 0.6, 0.5
 #: Section F-F's cutoff wall: 1'-0" wide, 4'-0" below the top of footing
 CUTOFF_W_FT, CUTOFF_DEPTH_FT = 1.0, 4.0
+
+#: a D90 type -> its wall's dictionary class: the footing's is the wall's
+#: plus "-footing", Type C's cutoff wall the wall's plus "-cutoff"
+WALL_CLASS = {t: f"culvert-headwall-d90-type-{t.lower()}" for t in "ABC"}
+#: a Type A or B wingwall -> its dictionary class
+WING_CLASS = {t: f"culvert-headwall-d90-wingwall-type-{t.lower()}"
+              for t in "AB"}
+#: the Type 836 barrier (2025 Standard Plans B11-80)
+BARRIER_CLASS = "concrete-barrier-836"
+
+
+def _typed(cls, wall=None, h=None, parts=()) -> dict:
+    """The Element fields that type an element as dictionary class `cls`,
+    written late so no GlobalId moves (Element.typed_late); {} for None.
+    With the B3 section `wall` it was built from: the dimensions the class
+    declares (M.2; `h` the stem's height, top of footing to top of wall,
+    an optional one the section has none of left off) and the table values
+    and row it read (M.8: `parts` of the section)."""
+    if cls is None:
+        return {}
+    out = dict(type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
+               family_class=cls, typed_late=True)
+    if wall is not None:
+        out.update(
+            dimensions={k: v for k, v in _dimensions(cls, wall, h).items()
+                        if v is not None},
+            table_reads=_table_reads(cls, wall, parts),
+            table_rows=dict(wall.rows))
+    return out
 
 
 def _loading_case(s) -> int:
@@ -231,6 +274,11 @@ def _check_d90(name, s, case, wing_types) -> None:
     if "C" in wing_types:
         raise ValueError(f"{name}: D90's Type C wall has no wingwalls: ask "
                          f"for it with wall_type: C")
+    if len(set(wing_types)) > 1:
+        raise ValueError(
+            f"{name}: D90's Types A and B name the whole structure, its wall "
+            f"and wingwalls: the wingwalls are one type, not "
+            f"{sorted(set(wing_types))}")
     if s.get("cutoff_wall"):
         raise ValueError(f"{name}: the cutoff wall is Section F-F's, the Type "
                          f"C wall's (wall_type: C)")
@@ -437,6 +485,7 @@ def build(params: dict, ctx) -> StructureModel:
             "always carries wall/footing reinforcing; supply the field-varied "
             "bar schedule (d90.schedule) in the project tables")
     model = StructureModel("culvert-headwall", ctx)
+    model.row_lookup = WallSection.row_key          # how a B3 row is chosen
     hw_fls: list[float] = []      # explicit flow-line elevs by structure kind
     ew_fls: list[float] = []
     for s in params["structures"]:
@@ -456,6 +505,11 @@ def build(params: dict, ctx) -> StructureModel:
         wall = WallSection("1", float(s["design_h_ft"]), tables, case,
                            s.get("slope_rise_ft"))
         top_h = wall.H if type_c else wall.H + _parapet(s)
+        # D90's type names the structure: C by wall_type, A or B by its
+        # wingwalls (one type, _check_d90); a wall with neither is untyped
+        letter = "C" if type_c else next(
+            (ww.get("type") for ww in s.get("wingwalls", [])), None)
+        wall_cls = WALL_CLASS.get(letter)
         _check_base(name, wall, top_h)
         rise = step_rise_ft(wall.H)
 
@@ -523,7 +577,9 @@ def build(params: dict, ctx) -> StructureModel:
             fr.name, fr, ifc_class="IfcFooting", layer="S-CONC",
             predefined_type="STRIP_FOOTING",
             quantities={"length_ft": _lol_length(lol),
-                        "volume_cf": fr.volume_cf}))
+                        "volume_cf": fr.volume_cf},
+            **_typed(wall_cls and f"{wall_cls}-footing", wall, top_h,
+                     _FOOTING_PARTS)))
         if s.get("cutoff_wall"):
             # Section F-F: under the footing, its creek face on the toe edge
             # (y = C), down to 4'-0" below the top of footing; a key below a
@@ -544,7 +600,11 @@ def build(params: dict, ctx) -> StructureModel:
                 predefined_type="STRIP_FOOTING",
                 quantities={"length_ft": L, "width_ft": CUTOFF_W_FT,
                             "height_ft": CUTOFF_DEPTH_FT - wall.F,
-                            "volume_cf": cut.volume_cf}))
+                            "volume_cf": cut.volume_cf},
+                # its creek face on the toe edge (C), its top the footing's
+                # bottom (F): F-F's 1'-0" and 4'-0" are the sheet's own
+                **_typed(wall_cls and f"{wall_cls}-cutoff", wall, top_h,
+                         ("C", "F"))))
 
         # --- the Type 836 barrier's section, when asked for (D90 Note 2, a
         #     Type B wall in Case 1): the rail starts at its construction
@@ -626,7 +686,8 @@ def build(params: dict, ctx) -> StructureModel:
             model.add(Element.from_geometry(
                 bw.name, bw, ifc_class="IfcWall", layer="S-CONC",
                 predefined_type="RETAININGWALL",
-                quantities={"length_ft": wl, "volume_cf": bw.volume_cf}))
+                quantities={"length_ft": wl, "volume_cf": bw.volume_cf},
+                **_typed(WING_CLASS.get(w["typ"]), wall, top_h, _STEM_PARTS)))
             wws.append({"length_ft": wl})
 
         # --- headwall panel ---------------------------------------------------
@@ -635,11 +696,13 @@ def build(params: dict, ctx) -> StructureModel:
                              skew_deg=float(s.get("skew_deg", 0.0)),
                              end_slopes=tuple(end_slopes), height=top_h,
                              notched=type_c, haunch=haunch)
+        # a retaining wall (D90 Section B-B: Retaining Wall Type 1), as its
+        # wingwalls are; Type C's design H, 0.6 Dia + 6", its DesignHeight
         model.add(Element.from_geometry(
             stem.name, stem, ifc_class="IfcWall", layer="S-CONC",
+            predefined_type="RETAININGWALL",
             quantities={"length_ft": L, "volume_cf": stem.volume_cf},
-            **({"description": f"D90 Type C wall, design H 0.6 Dia + 6\" = "
-                               f"{wall.H:g} ft"} if type_c else {})))
+            **_typed(wall_cls, wall, top_h, _STEM_PARTS)))
 
         # --- Type 836 barrier: ONE continuous rail across the headwall AND
         #     its wings, on the walls' own sections, battered face to the
@@ -660,10 +723,13 @@ def build(params: dict, ctx) -> StructureModel:
             # rail's own offset line), which rides the sloping wing tops
             top_len = sum(math.dist((*a.v, a.z_top), (*b.v, b.z_top))
                           for a, b in zip(seats, seats[1:]))
+            # IFC's PARAPET, the barriers' wall-top predefined type
             model.add(Element.from_geometry(
                 rail.name, rail, ifc_class="IfcWall", layer="S-CONC",
+                predefined_type="PARAPET",
                 quantities={"length_ft": top_len,
-                            "volume_cf": rail.volume_cf}))
+                            "volume_cf": rail.volume_cf},
+                **_typed(BARRIER_CLASS)))
             # the bars run the rail's length along its top, as it is paid
             barrier_reinf += barrier_bars(
                 section, row, run_length=top_len,

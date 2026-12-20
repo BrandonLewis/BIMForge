@@ -123,6 +123,10 @@ EXPECTED = {
         "pairs": [],
         "unmeasured_kinds": {},
     },
+    "caltrans-d90-headwall-type-c": {
+        "pairs": [],
+        "unmeasured_kinds": {},
+    },
     "caltrans-pipe-headwall": {
         "pairs": [],
         "unmeasured_kinds": {},

@@ -549,12 +549,187 @@ def test_a_type_c_wall_and_its_cutoff_bars_emit_closed_solids(tmp_path):
             for b in bars} == {"IfcSweptDiskSolid"}
 
 
-def test_a_type_c_panel_says_its_design_h():
-    m = build(_type_c(), CTX)
-    assert m.element("C1 headwall panel").description == (
-        "D90 Type C wall, design H 0.6 Dia + 6\" = 3.5 ft")
-    assert build(copy.deepcopy(SPEC), CTX).element(
-        "HW1 headwall panel").description is None
+@pytest.mark.parametrize("dia, h", [(5.0, 3.5), (6.0, 4.1)])
+def test_a_type_c_panel_carries_its_design_h_as_a_dimension(dia, h):
+    """M.2: Section F-F's Design "H" = 0.6 Dia + 6" is the panel's
+    DesignHeight (0.6 x 5 + 0.5 = 3.5, 0.6 x 6 + 0.5 = 4.1), no longer
+    said in its description."""
+    m = build(_type_c(pipe={"dia_ft": dia}, design_h_ft=h), CTX)
+    panel = m.element("C1 headwall panel")
+    assert panel.dimensions["DesignHeight"] == h
+    assert panel.description is None
+
+
+# -- typed (X.6), dimensioned (M.2), routed (M.8) ----------------------------
+def _type(el) -> tuple:
+    """(type name, dictionary class, Reference) an element is typed as."""
+    ref = next(iter(el.psets.values()), {}).get("Reference")
+    return el.type_name, el.family_class, ref
+
+
+def _poured(m) -> dict:
+    return {el.name: el for el in m.elements
+            if el.ifc_class != "IfcReinforcingBar"}
+
+
+def _untyped(monkeypatch, spec):
+    """The same spec built with no D90 classes: what the family built
+    before it was typed."""
+    from bimforge.author.families import culvert_headwall as ch
+    with monkeypatch.context() as mp:
+        mp.setattr(ch, "WALL_CLASS", {})
+        mp.setattr(ch, "WING_CLASS", {})
+        mp.setattr(ch, "BARRIER_CLASS", None)
+        return build(spec, CTX)
+
+
+def _ab_spec(letter):
+    spec = copy.deepcopy(SPEC)
+    spec["tables"]["d90"]["wingwalls"][letter] = SPEC["tables"]["d90"][
+        "wingwalls"]["A"]
+    for ww in spec["structures"][0]["wingwalls"]:
+        ww["type"] = letter
+    return spec
+
+
+@pytest.mark.parametrize("letter", ["A", "B"])
+def test_a_type_a_or_b_headwall_is_typed_by_its_wingwalls(letter,
+                                                         monkeypatch):
+    spec = _ab_spec(letter)
+    m = build(spec, CTX)
+    code = f"culvert-headwall-d90-type-{letter.lower()}"
+    wing = f"culvert-headwall-d90-wingwall-type-{letter.lower()}"
+    got = {n: _type(el) for n, el in _poured(m).items()}
+    assert got == {
+        "HW1 headwall panel": (f"Culvert headwall Type {letter}", code, "D90"),
+        "HW1 footing": (f"Culvert headwall Type {letter} footing",
+                        f"{code}-footing", "D90"),
+        "HW1 wingwall left": (f"Culvert headwall wingwall Type {letter}",
+                              wing, "D90"),
+        "HW1 wingwall right": (f"Culvert headwall wingwall Type {letter}",
+                               wing, "D90")}
+    els = _poured(m)
+    assert els["HW1 headwall panel"].psets == {
+        "Pset_WallCommon": {"Reference": "D90"}}
+    assert els["HW1 footing"].psets == {
+        "Pset_FootingCommon": {"Reference": "D90"}}
+    # IFC's retaining wall, as its wings are (D90 Section B-B: Type 1)
+    assert els["HW1 headwall panel"].predefined_type == "RETAININGWALL"
+    assert all(el.typed_late for el in els.values())     # no GlobalId moves
+    # the type changes no geometry: the quantities are the untyped build's
+    plain = _poured(_untyped(monkeypatch, spec))
+    assert all(el.family_class is None for el in plain.values())
+    assert {n: el.quantities for n, el in els.items()} == {
+        n: el.quantities for n, el in plain.items()}
+    assert run_pre(m).passed
+
+
+def test_a_type_c_headwall_is_typed_by_its_wall_type(monkeypatch):
+    spec = _type_c(cutoff_wall=True)
+    m = build(spec, CTX)
+    c = "culvert-headwall-d90-type-c"
+    assert {n: _type(el) for n, el in _poured(m).items()} == {
+        "C1 headwall panel": ("Culvert headwall Type C", c, "D90"),
+        "C1 footing": ("Culvert headwall Type C footing", f"{c}-footing",
+                       "D90"),
+        "C1 headwall cutoff wall": ("Culvert headwall Type C cutoff wall",
+                                    f"{c}-cutoff", "D90")}
+    assert m.element("C1 headwall cutoff wall").psets == {
+        "Pset_FootingCommon": {"Reference": "D90"}}
+    plain = _poured(_untyped(monkeypatch, spec))
+    assert {n: el.quantities for n, el in _poured(m).items()} == {
+        n: el.quantities for n, el in plain.items()}
+
+
+def test_the_barrier_rail_is_typed_as_type_836():
+    m = build(_barrier_spec(), CTX)
+    rail = m.element("HWB headwall barrier rail")
+    assert _type(rail) == ("Concrete barrier Type 836",
+                           "concrete-barrier-836", "B11-80")
+    assert rail.psets == {"Pset_WallCommon": {"Reference": "B11-80"}}
+    assert rail.predefined_type == "PARAPET" and rail.typed_late
+    assert rail.dimensions == {} and not rail.table_reads
+
+
+def test_a_wall_with_no_wingwalls_is_untyped():
+    """Types A and B are named by their wingwalls: a wall with none, and
+    no wall_type, is neither."""
+    spec = copy.deepcopy(SPEC)
+    spec["structures"][0]["wingwalls"] = []
+    for el in _poured(build(spec, CTX)).values():
+        assert (el.type_name, el.family_class, el.psets, el.dimensions) == (
+            None, None, {}, {}), el.name
+
+
+def test_wingwalls_of_two_types_are_refused():
+    spec = _ab_spec("B")
+    spec["tables"]["d90"]["wingwalls"]["A"] = SPEC["tables"]["d90"][
+        "wingwalls"]["A"]
+    spec["structures"][0]["wingwalls"][0]["type"] = "A"
+    with pytest.raises(ValueError, match=r"one type, not \['A', 'B'\]"):
+        build(spec, CTX)
+
+
+def test_the_dimensions_are_the_b3_section():
+    """M.2 by hand: SPEC's row "6" (C 1'-6", B 3'-6", T 1'-0"), battered
+    0.5:12, the panel 6 + 1'-0" parapet = 7 ft tall from the top of
+    footing, so its base is 1 + 7 x 0.5 / 12 thick; Case 1 has no slope,
+    so no SlopeRise."""
+    m = build(_battered_spec(), CTX)
+    b = 0.5 / 12.0
+    assert m.element("HW1 headwall panel").dimensions == pytest.approx({
+        "DesignHeight": 6.0, "LoadingCase": "1", "StemThickness": 1.0,
+        "StemBaseThickness": 1.0 + 7.0 * b, "Batter": b})
+    assert m.element("HW1 footing").dimensions == {
+        "DesignHeight": 6.0, "LoadingCase": "1", "ToeWidth": 1.5,
+        "HeelWidth": 3.5}
+    for side in ("left", "right"):
+        assert m.element(f"HW1 wingwall {side}").dimensions == pytest.approx({
+            "DesignHeight": 6.0, "LoadingCase": "1", "StemThickness": 1.0,
+            "Batter": b})
+
+
+def test_a_type_c_walls_dimensions_carry_its_slope():
+    """TC_ROW (C 2'-3", B 4'-3", T 1'-0", plumb), Case 2 under a 6 ft rise;
+    the cutoff wall's class declares none (F-F's 1'-0" by 4'-0")."""
+    m = build(_type_c(cutoff_wall=True), CTX)
+    assert m.element("C1 headwall panel").dimensions == {
+        "DesignHeight": 3.5, "LoadingCase": "2", "SlopeRise": 6.0,
+        "StemThickness": 1.0, "StemBaseThickness": 1.0, "Batter": 0.0}
+    assert m.element("C1 footing").dimensions == {
+        "DesignHeight": 3.5, "LoadingCase": "2", "SlopeRise": 6.0,
+        "ToeWidth": 2.25, "HeelWidth": 4.25}
+    assert m.element("C1 headwall cutoff wall").dimensions == {}
+
+
+def test_each_element_says_what_it_read_so_it_is_routed():
+    """M.8: the walls read the row's T and batter, the footing its W, C, B
+    and F, the cutoff the toe edge (C) and the footing's bottom (F), all
+    from row "6" for design H 6; a project's T changes the walls' route,
+    not the footing's."""
+    from bimforge.author import modified as mod
+    m = build(copy.deepcopy(SPEC), CTX)
+    row = ("type_1_case_1", "table", "6")
+    walls = ("HW1 headwall panel", "HW1 wingwall left", "HW1 wingwall right")
+    for name in walls:
+        assert m.element(name).table_reads == {
+            row + ("T_ft",): "StemThickness", row + ("batter",): "Batter"}
+    assert m.element("HW1 footing").table_reads == {
+        row + ("W_ft",): "W_ft", row + ("C_ft",): "ToeWidth",
+        row + ("B_ft",): "HeelWidth", row + ("F_ft",): "F_ft"}
+    for name in walls + ("HW1 footing",):
+        assert m.element(name).table_rows == {
+            ("type_1_case_1", "table"): (6.0, "6")}
+    assert m.row_lookup is not None
+    mod.assign_routes(m, [mod.Difference(row + ("T_ft",), 0.75, 1.0)], "B3")
+    assert {n: m.element(n).route for n in walls + ("HW1 footing",)} == {
+        **{n: "modified-by-value" for n in walls},
+        "HW1 footing": "standard"}
+    c = build(_type_c(cutoff_wall=True), CTX).element(
+        "C1 headwall cutoff wall")
+    crow = ("type_1_case_2", "table", "4")
+    assert c.table_reads == {crow + ("C_ft",): "C_ft",
+                             crow + ("F_ft",): "F_ft"}
 
 
 def test_the_cutoff_wall_is_the_type_c_walls():
