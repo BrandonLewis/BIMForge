@@ -700,16 +700,22 @@ def _polyline_length(pts):
     return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
 
 
+@pytest.mark.parametrize("curve, inside_side, outside_side", [
+    (RIGHT_CURVE, "Rt", "Lt"), (LEFT_CURVE, "Lt", "Rt")])
 @pytest.mark.parametrize("side", ["Rt", "Lt"])
-def test_offset_length_on_a_curve_matches_offset_curve(side):
-    al = Alignment(POB, [NORTH_TANGENT, RIGHT_CURVE])
-    s0, s1 = 50.0, 100.0 + RIGHT_CURVE["length"]
+def test_offset_length_on_a_curve_matches_offset_curve(side, curve,
+                                                       inside_side, outside_side):
+    al = Alignment(POB, [NORTH_TANGENT, curve])
+    s0, s1 = 50.0, 100.0 + curve["length"]
     dense = al.offset_curve(s0, s1, 25.0, side, step=0.05)
     assert al.offset_length(s0, s1, 25.0, side) == pytest.approx(
         _polyline_length(dense), rel=1e-4)
-    # Rt is the inside of a right-hand curve: shorter than the station length
-    inside = al.offset_length(100.0, s1, 25.0, "Rt")
-    assert inside == pytest.approx(RIGHT_CURVE["length"] * 175.0 / 200.0)
+    # the inside of the turn is shorter than the station length, the
+    # outside longer
+    assert al.offset_length(100.0, s1, 25.0, inside_side) == pytest.approx(
+        curve["length"] * 175.0 / 200.0)
+    assert al.offset_length(100.0, s1, 25.0, outside_side) == pytest.approx(
+        curve["length"] * 225.0 / 200.0)
 
 
 def test_offset_length_refuses_an_inside_offset_past_the_radius():
@@ -717,3 +723,55 @@ def test_offset_length_refuses_an_inside_offset_past_the_radius():
     with pytest.raises(ValueError, match="radius"):
         al.offset_length(0.0, 200.0, 200.0, "Rt")
     assert al.offset_length(0.0, 200.0, 200.0, "Lt") > 200.0
+
+
+def test_offset_length_refuses_stations_off_the_alignment():
+    al = Alignment(POB, [NORTH_TANGENT])
+    with pytest.raises(ValueError, match="off the alignment"):
+        al.offset_length(-5.0, 50.0, 8.0, "Rt")
+    with pytest.raises(ValueError, match="off the alignment"):
+        al.offset_length(50.0, 120.0, 8.0, "Rt")
+    assert al.offset_length(-0.005, 100.005, 8.0, "Rt") == pytest.approx(100.01)
+
+
+def test_offset_length_refuses_an_angle_point_unless_allowed():
+    al = Alignment(POB, [NORTH_TANGENT,
+                         {"kind": "tangent", "bearing": "N 90-0-0 E", "length": 100.0}])
+    with pytest.raises(ValueError, match=r"kink at station 1\+00"):
+        al.offset_length(50.0, 150.0, 10.0, "Rt")
+    assert al.offset_length(50.0, 150.0, 10.0, "Rt",
+                            allow_kinks=True) == pytest.approx(100.0)
+    assert al.offset_length(0.0, 100.0, 10.0, "Rt") == pytest.approx(100.0)
+
+
+def test_locate_a_hand_derived_point_on_a_curve():
+    """North 100 ft to the PC at N 100 E 0, then R 200 right through 90 deg:
+    the centre is N 100 E 200 and the PC's radial points west (270 deg). At
+    mid-curve the radial is 315 deg; 25 ft Rt (inside) is 175 ft from the
+    centre: N 100 + 175 cos 315, E 200 + 175 sin 315."""
+    al = Alignment(POB, [NORTH_TANGENT, RIGHT_CURVE])
+    h = 175.0 * math.sqrt(0.5)
+    s, o = al.locate(100.0 + h, 200.0 - h)
+    assert s == pytest.approx(100.0 + 200.0 * math.pi / 4.0, abs=1e-9)
+    assert o == pytest.approx(25.0, abs=1e-9)
+
+
+def test_locate_takes_the_nearest_of_two_feet():
+    """Inside an angle point both legs reach a point; the nearer foot wins."""
+    al = Alignment(POB, [NORTH_TANGENT,
+                         {"kind": "tangent", "bearing": "N 90-0-0 E", "length": 100.0}])
+    assert al.locate(60.0, 30.0) == (pytest.approx(60.0), pytest.approx(30.0))
+    assert al.locate(80.0, 70.0) == (pytest.approx(170.0), pytest.approx(20.0))
+
+
+@pytest.mark.parametrize("station", [150.0, 500.0, 798.0, 973.0, 1040.0])
+def test_locate_on_a_curve_turning_more_than_180_degrees(station):
+    """A 270 deg loop: a point more than 180 deg round from the PC is still
+    on the curve, not refused or put on the incoming tangent."""
+    loop = {"kind": "curve", "delta": "270-0-0", "turn": "R", "radius": 200.0,
+            "length": math.pi * 200.0 * 1.5}
+    al = Alignment(POB, [NORTH_TANGENT, loop])
+    n, e = al.station_offset(station, 10.0, "Rt")
+    s, o = al.locate(n, e)
+    assert s == pytest.approx(station, abs=1e-6)
+    assert o == pytest.approx(10.0, abs=1e-6)

@@ -303,14 +303,18 @@ class Alignment:
     def locate(self, northing: float, easting: float,
                tol_ft: float = 0.01) -> tuple[float, float]:
         """(station, offset) of a point: the inverse of `station_offset`,
-        offset positive Rt of increasing station.
+        offset positive Rt of increasing station. The station is the
+        internal (continuous) one; `to_printed` gives the printed station on
+        an alignment with station equations.
 
         Each segment gives the foot of the perpendicular (a tangent's
         projection, a curve's radial); a foot outside its segment by more than
         `tol_ft` does not count, and of those left the nearest wins. A point
         with none is refused, never put at the nearest end: before the start,
         beyond the end, or in the gap outside an angle point, where no
-        perpendicular reaches either leg.
+        perpendicular reaches either leg. The refusal names the vertex nearest
+        the point, so near a short leg a point in an angle-point gap can be
+        reported against the start or the end.
         """
         best = None
         for seg in self.segments:
@@ -324,7 +328,12 @@ class Alignment:
                 if r < 1e-9:
                     continue                      # the centre: every radial
                 a = math.degrees(math.atan2(easting - seg["ce"], northing - seg["cn"]))
-                theta = (seg["sign"] * (a - seg["radial0"]) + 180.0) % 360.0 - 180.0
+                # the angle round from the PC, wrapped about the arc's middle so
+                # a curve turning more than 180 deg (a loop ramp) keeps its far
+                # end: [delta/2 - 180, delta/2 + 180)
+                theta = (seg["sign"] * (a - seg["radial0"])) % 360.0
+                if theta >= seg["delta"] / 2.0 + 180.0:
+                    theta -= 360.0
                 s = seg["s0"] + seg["length"] * theta / seg["delta"]
                 o = seg["sign"] * (seg["radius"] - r)
             if seg["s0"] - tol_ft <= s <= seg["s1"] + tol_ft:
@@ -342,14 +351,30 @@ class Alignment:
         raise ValueError(f"alignment {self.name}: N {northing:.3f} E {easting:.3f} "
                          f"is {where}: no perpendicular foot on the line")
 
-    def offset_length(self, s0: float, s1: float, offset: float, side: str) -> float:
+    def offset_length(self, s0: float, s1: float, offset: float, side: str,
+                      *, allow_kinks: bool = False, tol_ft: float = 0.01) -> float:
         """Exact length of the line `offset` ft to `side` between two stations:
         the station length on a tangent, x (R -/+ offset) / R on a curve
-        (shorter inside). At an angle point the offset lines of the two legs
-        are summed as they are; they neither meet nor are trimmed. Refuses an
-        offset that reaches a curve's centre on the inside."""
+        (shorter inside).
+
+        Refused: a station more than `tol_ft` off either end of the alignment
+        (`locate` would refuse a point there too); an offset that reaches a
+        curve's centre on the inside; and an angle point inside the range,
+        where the true offset line differs from the summed legs by about
+        2 x offset x tan(deflection / 2). `allow_kinks=True` sums the two
+        legs' offset lines as they are, neither met nor trimmed."""
         rt = self._side_sign(side)
         lo, hi = min(s0, s1), max(s0, s1)
+        if lo < self.s_start - tol_ft or hi > self.s_end + tol_ft:
+            raise ValueError(
+                f"alignment {self.name}: stations {sta(lo)} to {sta(hi)} run "
+                f"off the alignment ({sta(self.s_start)} to {sta(self.s_end)})")
+        if not allow_kinks:
+            kinks = self.kink_check(lo, hi)
+            if kinks:
+                raise ValueError(
+                    f"{kinks[0]}; the offset line's length is not the legs' "
+                    f"sum there (allow_kinks=True sums them as they are)")
         cuts = [lo] + self.seg_breaks(lo, hi) + [hi]
         total = 0.0
         for a, b in zip(cuts, cuts[1:]):

@@ -220,8 +220,12 @@ def read_landxml(paths, tol_ft: float = 0.01, kink_deg: float = 0.01) -> dict:
 def alignments(paths, tol_ft: float = 0.01, kink_deg: float = 0.01) -> dict:
     """LandXML files -> {name: Alignment}, through `read_landxml`'s gate.
 
-    The horizontal only, as `read_landxml` reads it; an alignment split at an
-    angle point comes back as its stationed pieces ("K [1/2]", "K [2/2]")."""
+    The horizontal only, as `read_landxml` reads it. An alignment split at an
+    angle point comes back as its stationed pieces ("K [1/2]", "K [2/2]"),
+    each its own Alignment, so `Alignment.locate`'s angle-point refusal never
+    fires on a LandXML line: a point in that gap is refused by each piece as
+    before its start or beyond its end. The file's CRS (`read_landxml`'s
+    "epsg") is not carried; read it there when it is needed."""
     from bimforge.author.alignment import Alignment
 
     return {rec["name"]: Alignment(rec["pob"], rec["run"], name=rec["name"])

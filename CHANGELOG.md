@@ -7,11 +7,14 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 **For job scripts: a point's station and offset, an offset line's length,
 LandXML to Alignment (W.18).** `Alignment.locate(n, e)` is the inverse of
 `station_offset`: the station and the offset (positive Rt) of a point, from
-the foot of the perpendicular on a tangent or the radial on a curve. A
-point beyond either end, or in the gap outside an angle point, is refused,
-never put at the nearest end. `Alignment.offset_length(s0, s1, offset,
-side)` is the exact length of a line offset from the alignment, shorter on
-the inside of a curve; an offset that reaches a curve's centre is refused.
+the foot of the perpendicular on a tangent or the radial on a curve (a
+loop curve turning more than 180 degrees included). A point beyond either
+end, or in the gap outside an angle point, is refused, never put at the
+nearest end. `Alignment.offset_length(s0, s1, offset, side)` is the exact
+length of a line offset from the alignment, shorter on the inside of a
+curve. It refuses stations off either end, an offset that reaches a curve's
+centre, and an angle point inside the range, where the legs' sum is not the
+offset line's length (`allow_kinks=True` sums them anyway).
 `landxml.alignments(paths)` returns `{name: Alignment}` through
 `read_landxml`'s gate. Also: `load_alignments` caches a file by its
 content, not its mtime, so a file rewritten within one timestamp tick is
