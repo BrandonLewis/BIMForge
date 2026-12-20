@@ -250,24 +250,29 @@ def test_headwall_concrete_weight_rolls_up_nonzero():
     conc = [e for e in m.elements if e.classifications == ["STRUCT-CONC-HW"]]
     assert conc and sum(e.quantities["volume_cf"] for e in conc) > 0
     names = {e.name for e in conc}
-    # ONE continuous rail across both wings + the headwall
     assert {"HWB headwall panel", "HWB footing",
-            "HWB wingwall left", "HWB wingwall right",
-            "HWB headwall barrier rail"} <= names
+            "HWB wingwall left", "HWB wingwall right"} <= names
+    # ONE continuous rail across both wings + the headwall, paid as the
+    # barrier (2025 Standard Specifications 83-3.04), not as headwall concrete
+    rail = m.element("HWB headwall barrier rail")
+    assert "CONC-BARRIER-836" in rail.classifications
+    assert rail.quantities["volume_cf"] > 0
 
 
 def test_barrier_is_swept_836_rail_not_a_box():
     # _barrier_spec has a LEFT wing -> the rail crosses the headwall too:
-    # left wing (8) + headwall (10) = 18 ft continuous.
+    # left wing (8 in plan) + headwall (10) = 18 ft continuous in plan, and
+    # along its top the wing's 8 ft rises 6 ft (7 at the corner to h_far 1):
+    # 10 + 10 = 20 ft (2025 Standard Specifications 83-3.04).
     m = build(_barrier_spec(), CTX)
     bar = m.element("HWB headwall barrier rail")
     # length + volume only (irregular prism) -- no box width/height keys
     assert "width_ft" not in bar.quantities and "height_ft" not in bar.quantities
-    assert bar.quantities["length_ft"] == pytest.approx(18.0)
-    # real 836 section (~3.9 sf) + the ~1.03 sf Section A-A haunch (1 ft vertical
-    # + a 1:1 soffit to the wall) per LF -- a real swept section, not a box
+    assert bar.quantities["length_ft"] == pytest.approx(20.0)
+    # the real 836 section (~3.9 sf) per plan LF, from its joint up -- a real
+    # swept section, not a box; the haunch below the joint is the walls'
     per_lf = bar.quantities["volume_cf"] / 18.0
-    assert 4.5 < per_lf < 5.2
+    assert 3.8 < per_lf < 4.0
 
 
 def test_barrier_base_rides_the_sloping_wingwall_top():
@@ -275,10 +280,10 @@ def test_barrier_base_rides_the_sloping_wingwall_top():
     zs = [v[2] for sol in m.element("HWB headwall barrier rail").geometry.body_solids()
           for v in sol["verts"]]
     # top at the headwall corner = design H + the 1'-0" parapet + 3.0; the
-    # base rides the wall top down to h_far=1.0 at the free end, and the
-    # haunch (1 ft vertical + a 1:1 soffit to the wall) drops below that.
+    # base (the construction joint) rides the wall top down to h_far=1.0 at
+    # the free end, and nothing hangs below it: the haunch is the wall's.
     assert max(zs) == pytest.approx(6.0 + 1.0 + 3.0, abs=1e-6)
-    assert min(zs) < 1.0                                    # haunch drops below the free-end base
+    assert min(zs) == pytest.approx(1.0, abs=1e-9)
 
 
 def test_a_barrier_asked_for_without_its_section_raises():
@@ -758,11 +763,16 @@ def test_barrier_concrete_and_steel_classify_correctly():
          / "examples" / "caltrans-d90-headwall.paycodes.yaml")
     m = build(_barrier_spec(), CTX)
     pc_mod.apply(m, pc_mod.load(p))
-    assert m.element("HWB headwall barrier rail").classifications == ["STRUCT-CONC-HW"]
+    assert sorted(m.element("HWB headwall barrier rail").classifications) == [
+        "B836-CONC", "CONC-BARRIER-836"]
+    # the barrier's bars go with the barrier, the dowels' length into the
+    # wall too; the haunch's continuous bars are in the wall's pour
     tie = next(e for e in m.elements if " tie #" in e.name)
-    assert tie.classifications == ["BAR-STEEL-HW"]
+    assert tie.classifications == ["B836-REBAR"]
     dowel = next(e for e in m.elements if "haunch_dowel" in e.name)
-    assert dowel.classifications == ["BAR-STEEL-HW"]
+    assert dowel.classifications == ["B836-REBAR"]
+    cont = next(e for e in m.elements if "haunch_cont" in e.name)
+    assert cont.classifications == ["BAR-STEEL-HW"]
 
 
 def test_footing_self_intersection_raises():
@@ -930,9 +940,11 @@ def test_headwall_example_full_build_qto_and_paycode_rollup(tmp_path):
     m = build(full["params"], ctx)
     pc_mod.apply(m, pc)
     conc = [e for e in m.elements if e.classifications == ["STRUCT-CONC-HW"]]
-    steel = [e for e in m.elements if e.classifications == ["BAR-STEEL-HW"]]
+    steel = [e for e in m.elements
+             if e.classifications in (["BAR-STEEL-HW"], ["B836-REBAR"])]
     assert conc and sum(e.quantities["volume_cf"] for e in conc) > 0
-    # every bar is paid under BAR-STEEL-HW, and the BBS totals the same steel
+    # every bar is paid, the headwall's under BAR-STEEL-HW and the barrier's
+    # under B836-REBAR, and the BBS totals the same steel
     bars = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
     assert steel and steel == bars
     lb = sum(e.quantities["weight_lb"] for e in bars)
@@ -1080,3 +1092,231 @@ def test_the_mitre_trims_the_concrete_the_square_ends_double_counted():
     k0, k1 = panel.end_slopes
     assert k0 == pytest.approx(math.tan(math.radians(15.0)), abs=1e-9)
     assert k1 == pytest.approx(-math.tan(math.radians(15.0)), abs=1e-9)
+
+
+# --- G.2e: each volume counted once ------------------------------------------
+#
+# The footing is poured first and keeps its body; each wing stands on it, the
+# Type 836 rail stands on the walls from its construction joint up (2025
+# Standard Plans B11-80 / D90: the joint is at finished grade, at the top of
+# the haunch, which is poured with the wall), and nothing shares a volume.
+
+def _solid(el):
+    from bimforge.author.lifts import solid_of
+    return solid_of(el.geometry.body_solids())
+
+
+def _concrete(m, prefix):
+    return [e for e in m.elements if e.name.startswith(prefix + " ")
+            and e.ifc_class != "IfcReinforcingBar"]
+
+
+def _common_cf(m, prefix):
+    """{(name, name): cf} of every pair of `prefix`'s concrete that shares
+    more than 1e-9 cf (all in the structure's own frame)."""
+    els = _concrete(m, prefix)
+    solids = {e.name: _solid(e) for e in els}
+    out = {}
+    for i, a in enumerate(els):
+        for b in els[i + 1:]:
+            v = (solids[a.name] ^ solids[b.name]).volume()
+            if v > 1e-9:
+                out[(a.name, b.name)] = v
+    return out
+
+
+def _footing_top_z(fr, x, y):
+    """The z of the footing's emitted top over plan point x, y: each bay's
+    top quad is the two triangles loft_faces splits it into, (heel_a, toe_a,
+    toe_b) and (heel_a, toe_b, heel_b) of the ring [toe_bot, heel_bot,
+    heel_top, toe_top]."""
+    for a, b in zip(fr._sections, fr._sections[1:]):
+        for p, q, r in ((a[2], a[3], b[3]), (a[2], b[3], b[2])):
+            d = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1])
+            if abs(d) < 1e-12:
+                continue                        # a riser: no plan extent
+            u = ((x - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (y - p[1])) / d
+            v = ((q[0] - p[0]) * (y - p[1]) - (x - p[0]) * (q[1] - p[1])) / d
+            if u >= -1e-9 and v >= -1e-9 and u + v <= 1 + 1e-9:
+                return p[2] + u * (q[2] - p[2]) + v * (r[2] - p[2])
+    raise AssertionError(f"{x}, {y} is not over the footing")
+
+
+def _graded(spec, mode):
+    spec = copy.deepcopy(spec)
+    for w in spec["structures"][0]["wingwalls"]:
+        w.update(base_drop_ft=3.0, footing=mode)
+    return spec
+
+
+_BOTH = _barrier_spec(("left", "right"))
+
+
+@pytest.mark.parametrize("mode", ["swept", "stepped"])
+@pytest.mark.parametrize("spec, name", [(SPEC, "HW1"), (_BOTH, "HWB")],
+                         ids=["no barrier", "barrier"])
+def test_the_wing_base_lies_on_the_footing_top(spec, name, mode):
+    """Every point of each wing's base edges -- the creek face's and the
+    earth face's, sampled every tenth of each bay, and across each section --
+    stands at the footing top's z over it, within 1e-6 ft. On a swept wing
+    the footing's top bay from the corner's mitre to the free end is twisted
+    (a level line on the mitre against a level line square to the leg 3 ft
+    lower), so it is two planes folded on a crease; a base drawn straight
+    from the corner to the free end cuts into one plane and floats over the
+    other (the old 0.77 cf / 0.17 cf overlaps). Its corner also read the
+    footing's level one wall thickness along the leg, below the corner's."""
+    m = build(_graded(spec, mode), CTX)
+    fr = m.element(f"{name} footing").geometry
+    for side in ("left", "right"):
+        rings = m.element(f"{name} wingwall {side}").geometry._sections
+        for a, b in zip(rings, rings[1:]):
+            for k in range(11):
+                f = k / 10.0
+                for p in (tuple(a[j][c] + (b[j][c] - a[j][c]) * f
+                                for c in range(3)) for j in (0, 1)):
+                    assert p[2] == pytest.approx(
+                        _footing_top_z(fr, p[0], p[1]), abs=1e-6), (
+                        f"{side} wing base at {p} is off the footing top")
+        for ring in rings:
+            for k in range(11):
+                f = k / 10.0
+                p = tuple(ring[0][c] + (ring[1][c] - ring[0][c]) * f
+                          for c in range(3))
+                assert p[2] == pytest.approx(
+                    _footing_top_z(fr, p[0], p[1]), abs=1e-6)
+
+
+@pytest.mark.parametrize("mode", ["flat", "swept", "stepped"])
+@pytest.mark.parametrize("spec, name", [(SPEC, "HW1"), (_BOTH, "HWB")],
+                         ids=["no barrier", "barrier"])
+def test_no_two_elements_share_a_volume(spec, name, mode):
+    """The footing, the panel, both wings and the rail meet on faces: no
+    pair shares as much as 1e-6 cf (manifold3d, each element's own body)."""
+    pytest.importorskip("manifold3d")
+    m = build(_graded(spec, mode), CTX)
+    shared = {k: v for k, v in _common_cf(m, name).items() if v > 1e-6}
+    assert shared == {}
+
+
+def test_the_example_reports_no_overlap():
+    """The example's two structures, as the overlap check (G.2) reads them:
+    no finding at all, where it used to report five."""
+    pytest.importorskip("manifold3d")
+    from pathlib import Path
+    from bimforge.author.families.registry import load_spec
+    from bimforge.author.project import ProjectContext
+    from bimforge.bim.overlap import Declared, Item, find_overlaps
+    full = load_spec(Path(__file__).resolve().parents[1] / "examples"
+                     / "caltrans-d90-headwall.spec.yaml")
+    m = build(full["params"], ProjectContext.from_spec(full["project"]))
+    for name in ("HWIN", "EWOUT"):
+        items = [Item(e.name, e.name, "host", _solid(e))
+                 for e in _concrete(m, name)]
+        assert len(items) == (5 if name == "EWOUT" else 4)
+        assert find_overlaps(items, Declared()) == []
+        assert max(_common_cf(m, name).values(), default=0.0) < 1e-6
+
+
+#: B11-80's Type 836 section (the pack's profile, TCB_836): its area by the
+#: shoelace, sum(t_i z_i+1 - t_i+1 z_i) / 2 round its nine points, by hand:
+#:    0 + 0.458325 + 0.131865 - 0.326334 - 0.336183 - 3.2502 - 0.359800
+#:      - 4.133506 + 0 = -7.815833  ->  3.907917 sf (the pack's band
+#: integration says 3.908 sf/lf).
+AREA_836 = 3.907917
+
+
+def test_the_rail_starts_at_the_construction_joint():
+    """The rail's lowest point at each of its sections is the top of the
+    wall under it -- the joint -- and every point of the section is above
+    it; the free ends, the lowest joints, stand at h_far 1.0."""
+    m = build(_BOTH, CTX)
+    rail = m.element("HWB headwall barrier rail").geometry
+    walls = [m.element(f"HWB wingwall {s}").geometry for s in ("left",
+                                                                 "right")]
+    joints = sorted({round(min(p[2] for p in sec), 9)
+                     for sec in rail._sections})
+    assert joints[0] == pytest.approx(1.0, abs=1e-9)
+    tops = {round(w_sec[-1][2], 9) for w in walls for w_sec in w._sections}
+    assert set(joints) <= tops | {7.0}           # wing tops, or the panel's
+
+
+def test_the_rail_is_the_836_section_above_the_joint():
+    """On a straight run its sections are parallel, so the swept body is the
+    section times the run, however it slopes: area x 10 ft, the area by hand
+    (AREA_836) -- no haunch below the joint."""
+    from bimforge.author.barrier_section import BarrierSection
+    from bimforge.author.culvert_headwall_wingwall import rail_barrier
+    section = BarrierSection("836", "3.0", {"barriers": {"836": {
+        "shape": "single_slope", "variants": {"3.0": TCB_836}}}})
+    rail = rail_barrier("r", [(0.0, 0.0), (10.0, 0.0)],
+                        [(0.0, 7.0), (10.0, 4.0)], section, seat=1.0)
+    assert rail.volume_cf == pytest.approx(AREA_836 * 10.0, abs=1e-4)
+    zs = [p[2] for sec in rail._sections for p in sec]
+    assert min(zs) == pytest.approx(4.0, abs=1e-12)  # the joint, the low end
+
+
+def test_the_haunch_is_the_panels():
+    """The panel under the rail gains the haunch, by hand. The rail's traffic
+    face base stands ov = 1.4167 - (-0.3333) - T (1.0) = 0.75 ft past the
+    earth face; the haunch drops 1.0 there and its 1:1 soffit runs back to
+    the (plumb, batter NONE) earth face 1.75 down. At depth d below the top
+    it is 1.75 - o deep at offset o, so
+        A = int_0^0.75 (1.75 - o) do = 1.03125 sf,
+        Q = int_0^0.75 o (1.75 - o) do = 0.3515625 sf-ft.
+    The panel's ends are the 30-degree wings' mitres, x = -o tan 15 and
+    L + o tan 15 at o toward the earth, so the strip at offset o is
+    10 + 2 o tan 15 long: V = 10 A + 2 tan 15 Q = 10.500901 cf."""
+    plain = build({**_BOTH, "structures": [
+        {k: v for k, v in _BOTH["structures"][0].items() if k != "barrier"}]},
+        CTX)
+    barrier = build(_BOTH, CTX)
+    gain = (barrier.element("HWB headwall panel").quantities["volume_cf"]
+            - plain.element("HWB headwall panel").quantities["volume_cf"])
+    want = 10.0 * 1.03125 + 2.0 * math.tan(math.radians(15.0)) * 0.3515625
+    assert gain == pytest.approx(want, abs=1e-6)
+    # ... and the wings gain theirs; each body still closes on its own
+    for side in ("left", "right"):
+        assert (barrier.element(f"HWB wingwall {side}").quantities["volume_cf"]
+                > plain.element(f"HWB wingwall {side}").quantities["volume_cf"]
+                + 1.0)
+
+
+def test_the_example_counts_each_volume_once():
+    """Each structure's concrete, summed element by element, is the volume
+    of their union: nothing is counted twice."""
+    pytest.importorskip("manifold3d")
+    import manifold3d as m3
+    from pathlib import Path
+    from bimforge.author.families.registry import load_spec
+    from bimforge.author.project import ProjectContext
+    full = load_spec(Path(__file__).resolve().parents[1] / "examples"
+                     / "caltrans-d90-headwall.spec.yaml")
+    m = build(full["params"], ProjectContext.from_spec(full["project"]))
+    for name in ("HWIN", "EWOUT"):
+        solids = [_solid(e) for e in _concrete(m, name)]
+        union = m3.Manifold.batch_boolean(solids, m3.OpType.Add).volume()
+        assert sum(s.volume() for s in solids) == pytest.approx(union,
+                                                                abs=1e-5)
+
+
+def test_the_rail_is_paid_as_type_836_barrier_by_the_length_along_its_top():
+    """2025 Standard Specifications 83-3.04: "The payment quantity for
+    concrete barriers ... is the length measured along the top of the
+    barrier", item 839741 CONCRETE BARRIER (TYPE 836), LF. Along the top
+    here: each 30-degree wing is 8 ft in plan and its top falls 6 ft (7.0
+    at the corner to h_far 1.0), sqrt(8^2 + 6^2) = 10 ft, and the panel 10
+    ft level: 30 ft."""
+    from pathlib import Path
+    from bimforge.author import paycodes as pc_mod
+    pc = pc_mod.load(Path(__file__).resolve().parents[1] / "examples"
+                     / "caltrans-d90-headwall.paycodes.yaml")
+    m = build(_BOTH, CTX)
+    pc_mod.apply(m, pc)
+    rail = m.element("HWB headwall barrier rail")
+    lf = [c for c in rail.classifications
+          if pc.codes[c].get("measure") == "Length"]
+    assert lf == ["CONC-BARRIER-836"]
+    code = pc.codes["CONC-BARRIER-836"]
+    assert (code["item_number"], code["unit"]) == ("839741", "LF")
+    assert rail.quantities["length_ft"] == pytest.approx(30.0, abs=1e-9)
+    assert "STRUCT-CONC-HW" not in rail.classifications

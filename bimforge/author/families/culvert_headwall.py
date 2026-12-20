@@ -14,17 +14,20 @@ plan vertices come from each side's catalog `angle_deg`/`length_ft`:
     right wing free end: (L + cos(a)*wl,  sin(a)*wl)
     left  wing free end: (   - cos(a)*wl,  sin(a)*wl)     a = radians(angle_deg)
 
-Each wingwall stem is a BatteredWall lofted along its leg of the LOL, its top
-daylighting from `wall.H` at the headwall corner to catalog `h_far` at the free
-end. The top-of-footing (= wall base) descends by its OWN grade via a per-
+Each wingwall stem is a battered wall lofted along its leg of the LOL, its
+top daylighting from `wall.H` at the headwall corner to catalog `h_far` at the
+free end. The top-of-footing (= wall base) descends by its OWN grade via a per-
 wingwall `base_drop_ft` (total drop from the headwall corner at z=0 to the free
 end), in `footing` mode "flat" (default; treat drop as 0), "swept" (linear
-descent) or "stepped" (level runs snapped to the B3-5 step rise). The single
-`foot_top` elevation profile is fed to BOTH the FootingRun (as its swept top)
-and each stem (as its `base_profile`) so the footing top and the stem base stay
-bit-for-bit identical. The mitred footing and battered stems are irregular
-prisms -- they carry length + volume only (no L x W x H, per the box-culvert
-precedent).
+descent) or "stepped" (level runs snapped to the B3-5 step rise). The footing
+is poured first and keeps its body; each stem section stands on one of the
+footing's (`FootingRun.stations`: the same vertical plane, the same top-of-
+footing z), and where the footing's top is twisted between two sections (the
+corner's mitre against a section square to the leg, at another height) the
+stem is cut on the footing's crease too (`FootingRun.crease`), so its base
+lies on the footing's top at every point: one face, no overlap, no gap. The
+mitred footing and battered stems are irregular prisms -- they carry length +
+volume only (no L x W x H, per the box-culvert precedent).
 
 The wall is the B3 Type 1 section of the structure's loading case (D90's
 table of design loading cases: Types A and B B3-1A/1B/1C, Type C B3-1B/1C
@@ -70,7 +73,13 @@ Type C's: D90 Note 2 makes it an option on a Type B wall in Case 1,
 Plans sheet 440 / B11-80), ONE rail lofted across the headwall and every
 wing, its base riding the sloping wingwall tops, fed by a `BarrierSection`
 built from the catalog's `d90.barrier` row (explicit profile or parametric
-dims), or a wing's own `d90.wingwalls.B.barrier`.
+dims), or a wing's own `d90.wingwalls.B.barrier`. 2025 Standard Plans B11-80
+(Section A-A) and D90 (Optional Section C-C) draw its construction joint at
+finished grade, at the top of the haunch: the rail is the Type 836 section
+above the joint, on the walls' own sections, and the haunch (the 1'-0" drop
+and its 1:1 soffit) is a thickened top on the panel and wings, poured with
+them. The rail's length is measured along its top (2025 Standard
+Specifications 83-3.04).
 """
 from __future__ import annotations
 
@@ -82,11 +91,12 @@ from bimforge.author.barrier_rebar import barrier_bars
 from bimforge.author.culvert_headwall_rebar import cutoff_bars, headwall_bars
 from bimforge.author.culvert_headwall_section import _skew_widen, headwall_stem
 from bimforge.author.opening_cut import Opening
-from bimforge.author.culvert_headwall_wingwall import rail_barrier
-from bimforge.author.footing_run import FootingRun, step_rise_ft
+from bimforge.author.culvert_headwall_wingwall import (
+    Seat, barrier_rail, rail_haunch, wing_stem)
+from bimforge.author.footing_run import FootingRun, RISER_FT, step_rise_ft
 from bimforge.author.model import Element, StructureModel
-from bimforge.author.primitives import (BatteredWall, Prism, bar_role,
-                                       mitre_offset, outward_normals)
+from bimforge.author.primitives import (Prism, bar_role, mitre_offset,
+                                       outward_normals, profile_at)
 from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 from bimforge.author.sweep import to_model_elev
 from bimforge.author.type_836_section import type_836_section
@@ -296,10 +306,11 @@ def _wing_points(xc: float, xf: float, drop: float, mode: str,
     flat  -> level at 0.
     swept -> a single linear descent to -drop.
     stepped -> level runs joined by plumb risers (near-coincident stations
-               1e-3 ft apart) snapped DOWN to multiples of `rise`. The first
+               RISER_FT apart) snapped DOWN to multiples of `rise`. The first
                riser sits at the corner (the wing footing steps below the flat
-               headwall footing); each further riser is where the linear
-               descent crosses the next multiple of the rise.
+               headwall footing), parallel to its mitre (FootingRun); each
+               further riser is where the linear descent crosses the next
+               multiple of the rise.
     """
     if mode == "flat" or drop == 0.0:
         return [(xc, 0.0), (xf, 0.0)]
@@ -319,7 +330,7 @@ def _wing_points(xc: float, xf: float, drop: float, mode: str,
             t = (m * rise) / drop
             x_r = xc + (xf - xc) * t
             pts.append((x_r, prev))                     # top of the riser
-        pts.append((x_r + sign * 1e-3, new_level))      # bottom of the riser
+        pts.append((x_r + sign * RISER_FT, new_level))  # bottom of the riser
         prev = new_level
     pts.append((xf, lf))
     return pts
@@ -502,12 +513,12 @@ def build(params: dict, ctx) -> StructureModel:
         # (retained earth). Feeding the PRE-STEPPED foot_top with bottom="swept"
         # renders the steps as near-vertical risers AND makes the footing top
         # match each stem base exactly.
-        fr = FootingRun(f"{name} footing", lol=lol, toe=wall.C, heel=wall.B,
-                        side=-1.0, thickness=wall.F, top_profile=foot_top,
-                        key_index=0, bottom="swept")
         if not _is_simple_polygon(_footing_plan_ring(lol, wall.C, wall.B, -1.0)):
             raise ValueError(
                 f"{name}: footing self-intersects (skew/flare too extreme)")
+        fr = FootingRun(f"{name} footing", lol=lol, toe=wall.C, heel=wall.B,
+                        side=-1.0, thickness=wall.F, top_profile=foot_top,
+                        key_index=0, bottom="swept")
         model.add(Element.from_geometry(
             fr.name, fr, ifc_class="IfcFooting", layer="S-CONC",
             predefined_type="STRIP_FOOTING",
@@ -535,9 +546,33 @@ def build(params: dict, ctx) -> StructureModel:
                             "height_ft": CUTOFF_DEPTH_FT - wall.F,
                             "volume_cf": cut.volume_cf}))
 
-        # --- wingwall stems (BatteredWall lofted along each leg) -------------
+        # --- the Type 836 barrier's section, when asked for (D90 Note 2, a
+        #     Type B wall in Case 1): the rail starts at its construction
+        #     joint, at the top of the haunch (2025 Standard Plans B11-80 /
+        #     D90 Optional Section C-C), so the haunch is the walls' -------
+        section = haunch = row = None
+        typeb = [side for side in ("left", "right") if side in wings]
+        if s.get("barrier"):
+            wcb = wings[typeb[0]]["wc"].get("barrier")
+            row = (wcb if (isinstance(wcb, dict) and wcb.get("shape"))
+                   else d90.get("barrier") or {})
+            if not row.get("shape"):
+                raise ValueError(
+                    f"{name}: barrier asked for -- supply a d90.barrier "
+                    f"section (shape + profile/dims)")
+            section = type_836_section(row)
+            haunch = rail_haunch(section, float(wall.T),
+                                 float(row.get("haunch_ft", 1.0)))
+
+        # --- wingwall stems, each section standing on one of the footing's
+        # (the same vertical plane and top-of-footing z), so the base lies
+        # on the footing's top ----------------------------------------------
         wws = []
+        seats_of: dict = {}
+        cuts_of: dict = {}
         end_slopes = [0.0, 0.0]          # the panel's mitres, left and right
+        corner_i = {x: next(i for i, st in enumerate(fr.stations)
+                            if st[0] == (x, 0.0)) for x in (0.0, L)}
         for side in ("left", "right"):
             if side not in wings:
                 continue
@@ -547,43 +582,15 @@ def build(params: dict, ctx) -> StructureModel:
             if side == "left":
                 leg_lol = [free, (0.0, 0.0)]
                 top_prof = [(free[0], h_far), (0.0, top_h)]
-                lo, hi = free[0], 0.0
+                bays = range(0, corner_i[0.0] + 1)
             else:
                 leg_lol = [(L, 0.0), free]
                 top_prof = [(L, top_h), (free[0], h_far)]
-                lo, hi = L, free[0]
-            if w["mode"] == "flat":
-                base_prof = None                        # flat base at base_el=0
-            else:
-                base_prof = [(x, e) for (x, e) in foot_top
-                             if lo - 1e-9 <= x <= hi + 1e-9]
-            # `BatteredWall`'s lol IS its plumb face and it batters the face it
-            # offsets toward, so handing it the earth-side line battered the
-            # exposed CREEK face and stood the wall plumb on the retained earth
-            # -- backwards to B3-1A Type 1, which batters the earth face and
-            # keeps the creek face plumb (#314). The magnitude was right, only
-            # the side was wrong, so nothing in the volume or the length moved
-            # and nothing caught it: on a flared wing each base stood up to
-            # 2 in PROUD of the panel's creek face and crossed back inside it
-            # partway up, a visible twist on the front elevation.
-            #
-            # So place the lol on the CREEK face -- the earth-side line
-            # stepped one t_top toward the channel -- and offset back the
-            # other way. The top-of-wall footprint is identical either way;
-            # only the base thickening swaps sides, into the backfill where it
-            # belongs, and the trapezoid section is untouched, so the volume is
-            # unchanged to the digit.
-            #
-            # Both profiles are keyed on the plan coordinate (`key_index=0`, so
-            # x) and both are curves of THIS leg's own stations: the design top
-            # of wall, and the slice of the stepped footing top the base rides.
-            # Moving the lol without moving them by the same delta reads both
-            # at the wrong station -- the corner picks up the wrong
-            # top-of-wall, and a stepped base stops coinciding with the
-            # footing's own riser.
-            # outward_normals(leg, -1.0) is the direction the stem USED to
-            # offset into: toward the channel, the same hand the footing's toe
-            # takes. So it is exactly the earth-face -> creek-face step.
+                bays = range(corner_i[L], len(fr.stations))
+            # B3-1A Type 1 batters the earth face and keeps the creek face
+            # plumb (#314): the stem's sections stand on the line of layout
+            # (the earth face's top) and reach the creek face one T toward
+            # the channel, the toe's side of the footing.
             n_creek = outward_normals(leg_lol, -1.0)[0]
             dx, dy = n_creek[0] * wall.T, n_creek[1] * wall.T
             dkey = (dx, dy)[0]                        # key_index=0 -> shift x
@@ -593,33 +600,29 @@ def build(params: dict, ctx) -> StructureModel:
             # where the two creek faces meet, the wing's creek line crossing
             # the panel's at y = T. Both faces of both walls sit the same
             # distance off their LOL, so that plane bisects the corner, and
-            # the battered earth faces meet on it at every height too. Ending
-            # the wing square to its own leg instead left a plumb step at the
-            # creek face and overlapped the panel in plan.
+            # the battered earth faces meet on it at every height too -- it
+            # is the footing's mitre there.
             ci, fi = (1, 0) if side == "left" else (0, 1)
             (cx0, cy0), (fx, fy) = creek[ci], creek[fi]
             ux, uy = fx - cx0, fy - cy0
             s_t = 0.0 if abs(uy) < 1e-12 else (wall.T - cy0) / uy
             corner = (cx0 + ux * s_t, wall.T)
-            creek[ci] = corner
             earth_x = 0.0 if side == "left" else L
             end_slopes[0 if side == "left" else 1] = (corner[0] - earth_x) / wall.T
-            panel_dir = 1.0 if side == "left" else -1.0
+            # The design top of wall runs straight along the creek face, from
+            # the corner to the free end: keyed on the creek point's x.
             top_prof = [((corner[0] if i == ci else k + dkey), e)
                         for i, (k, e) in enumerate(top_prof)]
-            bw = BatteredWall(
-                f"{name} wingwall {side}",
-                lol=creek,
-                top_profile=top_prof,
-                key_index=0, base_el=0.0, t_top=wall.T, batter=wall.batter,
-                side=+1.0,
-                base_profile=(None if base_prof is None
-                              else [(k + dkey, e) for (k, e) in base_prof]),
-                mitre_to=((corner[0] + panel_dir, wall.T) if side == "left"
-                          else None),
-                mitre_from=((corner[0] + panel_dir, wall.T) if side == "right"
-                            else None),
-                ifc="IfcWall", layer="S-CONC")
+            seats = []
+            for v, m_toe, z_base in (fr.stations[i] for i in bays):
+                z_top = profile_at(top_prof, v[0] + m_toe[0] * wall.T)
+                seats.append(Seat(v, (-m_toe[0], -m_toe[1]), z_top, z_base))
+            cuts = {k: c for k, c in ((k, fr.crease(i))
+                                      for k, i in enumerate(list(bays)[:-1]))
+                    if c is not None}
+            seats_of[side], cuts_of[side] = seats, cuts
+            bw = wing_stem(f"{name} wingwall {side}", seats, wall.T,
+                           wall.batter, haunch, cuts)
             model.add(Element.from_geometry(
                 bw.name, bw, ifc_class="IfcWall", layer="S-CONC",
                 predefined_type="RETAININGWALL",
@@ -631,50 +634,39 @@ def build(params: dict, ctx) -> StructureModel:
         stem = headwall_stem(f"{name} headwall panel", wall, L, opening,
                              skew_deg=float(s.get("skew_deg", 0.0)),
                              end_slopes=tuple(end_slopes), height=top_h,
-                             notched=type_c)
+                             notched=type_c, haunch=haunch)
         model.add(Element.from_geometry(
             stem.name, stem, ifc_class="IfcWall", layer="S-CONC",
             quantities={"length_ft": L, "volume_cf": stem.volume_cf},
             **({"description": f"D90 Type C wall, design H 0.6 Dia + 6\" = "
                                f"{wall.H:g} ft"} if type_c else {})))
 
-        # --- Type 836 barrier (D90 Note 2, a Type B wall in Case 1, asked
-        #     for): ONE continuous rail across the headwall AND its wings,
-        #     battered face to the earth/roadway side ------------------------
+        # --- Type 836 barrier: ONE continuous rail across the headwall AND
+        #     its wings, on the walls' own sections, battered face to the
+        #     earth/roadway side --------------------------------------------
         barrier_reinf = []
-        typeb = [side for side in ("left", "right") if side in wings]
-        if s.get("barrier"):
-            wcb = wings[typeb[0]]["wc"].get("barrier")
-            row = (wcb if (isinstance(wcb, dict) and wcb.get("shape"))
-                   else d90.get("barrier") or {})
-            if not row.get("shape"):
-                raise ValueError(
-                    f"{name}: barrier asked for -- supply a d90.barrier "
-                    f"section (shape + profile/dims)")
-            section = type_836_section(row)
-            # rail LOL: cross the headwall (0,0)->(L,0), extend onto each
-            # wing; top rides the panel top at the corners, h_far at the
-            # free ends.
-            rail_lol = [(0.0, 0.0), (L, 0.0)]
-            top = [(0.0, top_h), (L, top_h)]
-            if "left" in typeb:
-                lf = wings["left"]["free"]
-                rail_lol.insert(0, lf)
-                top.append((lf[0], float(wings["left"]["wc"]["h_far_ft"])))
-            if "right" in typeb:
-                rf = wings["right"]["free"]
-                rail_lol.append(rf)
-                top.append((rf[0], float(wings["right"]["wc"]["h_far_ft"])))
-            rail = rail_barrier(f"{name} headwall barrier rail", rail_lol,
-                                _merge_profile(top), section, key_index=0,
-                                side_sign=1.0, seat=float(wall.T),
-                                haunch_ft=float(row.get("haunch_ft", 1.0)))
-            rail_len = _lol_length(rail_lol)
+        if section is not None:
+            end = [Seat((x, 0.0), (0.0, -1.0), top_h, 0.0) for x in (0.0, L)]
+            left = seats_of.get("left", end[:1])
+            seats = left + seats_of.get("right", end[1:])
+            cuts = dict(cuts_of.get("left", {}))
+            cuts.update({len(left) + k: c
+                         for k, c in cuts_of.get("right", {}).items()})
+            rail = barrier_rail(f"{name} headwall barrier rail", seats,
+                                section, float(wall.T), cuts)
+            # 2025 Standard Specifications 83-3.04: a barrier is paid by "the
+            # length measured along the top of the barrier" -- along its line
+            # of layout at its top, which rides the sloping wing tops
+            top_len = sum(math.dist((*a.v, a.z_top), (*b.v, b.z_top))
+                          for a, b in zip(seats, seats[1:]))
             model.add(Element.from_geometry(
                 rail.name, rail, ifc_class="IfcWall", layer="S-CONC",
-                quantities={"length_ft": rail_len, "volume_cf": rail.volume_cf}))
-            barrier_reinf += barrier_bars(section, row, run_length=rail_len,
-                                          cover_in=float(s.get("cover_in", 2.0)))
+                quantities={"length_ft": top_len,
+                            "volume_cf": rail.volume_cf}))
+            # the bars run the rail's plan length, as before
+            barrier_reinf += barrier_bars(
+                section, row, run_length=_lol_length([st.v for st in seats]),
+                cover_in=float(s.get("cover_in", 2.0)))
 
         # sched is guaranteed present (checked up front): a D90 headwall always
         # carries wall/footing reinforcing, so emit unconditionally.

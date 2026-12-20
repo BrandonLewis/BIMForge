@@ -1,23 +1,42 @@
-# Caltrans D90 culvert headwall: structural concrete (CY) + reinforcing (LB).
+# Caltrans D90 culvert headwall: structural concrete (CY) + reinforcing (LB),
+# and D90 Note 2's optional Type 836 barrier (LF).
 # The item numbers are 2025 Caltrans item codes (bimforge/caltrans/dictionary/
 # caltrans-items-2025.bsdd.json):
-#   STRUCT-CONC-HW  510092 STRUCTURAL CONCRETE, HEADWALL (CY, 51-1.04)
-#   BAR-STEEL-HW    no item number: the bars are paid in the headwall concrete
-#                   item, per common Caltrans practice; a project's bid item
-#                   list governs. The code stays as a tracking quantity (LB),
-#                   the way the barrier and handrail examples keep theirs.
+#   STRUCT-CONC-HW      510092 STRUCTURAL CONCRETE, HEADWALL (CY, 51-1.04)
+#   CONC-BARRIER-836    839741 CONCRETE BARRIER (TYPE 836) (LF, 83-3.04)
+#   BAR-STEEL-HW        no item number: the bars are paid in the headwall
+#                       concrete item, per common Caltrans practice; a
+#                       project's bid item list governs. The code stays as a
+#                       tracking quantity (LB), the way the barrier and
+#                       handrail examples keep theirs.
+#   B836-CONC, B836-REBAR  tracking quantities paid in 839741: 2025 Standard
+#                       Specifications 83-3.04 pays a concrete barrier by "the
+#                       length measured along the top of the barrier", and
+#                       the barrier's bars go with it, their length into the
+#                       wall too (the haunch dowels).
+# The barrier starts at its construction joint, at the top of the haunch
+# (2025 Standard Plans B11-80 / D90): the haunch is poured with the wall and
+# paid with it, its continuous bars (haunch_cont) with the wall's steel.
 # Rules are ordered, first-match per element (paycodes.group_of). The steel
-# rule MUST come first: a reinforcing element is named
+# rules MUST come first: a reinforcing element is named
 # "<name> headwall reinforcing <mark> #<size>", which also contains "headwall",
-# so if the concrete rule ran first it would swallow the bars as concrete.
+# so if a concrete rule ran first it would swallow the bars as concrete. The
+# barrier rules come before the headwall concrete rule for the same reason:
+# "<name> headwall barrier rail" also contains "headwall".
 rules:
-  - match: "(?i)headwall reinforcing"    # FIRST: per-mark bars (weight-only)
+  - match: "(?i)headwall reinforcing (long|tie|haunch_dowel) #"  # FIRST: barrier bars
+    group: b836_steel
+  - match: "(?i)headwall reinforcing"    # per-mark bars (weight-only)
     group: hw_steel
-  - match: "(?i)headwall|wingwall|footing"  # panel / footing / wingwall / barrier
+  - match: "(?i)barrier rail"            # the Type 836 rail, from its joint up
+    group: b836_conc
+  - match: "(?i)headwall|wingwall|footing"  # panel / footing / wingwall
     group: hw_concrete
 groups:
   hw_concrete: {measure: GrossVolume}
   hw_steel: {measure: Weight}
+  b836_conc: {measure: GrossVolume}
+  b836_steel: {measure: Weight}
 codes:
   STRUCT-CONC-HW:
     group: hw_concrete
@@ -30,4 +49,21 @@ codes:
     measure: Weight
     unit: LB
     description: "Bar reinforcing steel (culvert headwall) -- paid in 510092"
+    elements_carry_weight: true
+  CONC-BARRIER-836:
+    group: b836_conc
+    measure: Length
+    unit: LF
+    item_number: "839741"
+    description: "Concrete barrier Type 836 (B11-80), on the D90 headwall"
+  B836-CONC:
+    group: b836_conc
+    measure: GrossVolume
+    unit: CF
+    description: "Type 836 barrier concrete -- paid in 839741"
+  B836-REBAR:
+    group: b836_steel
+    measure: Weight
+    unit: LB
+    description: "Type 836 barrier reinforcing -- paid in 839741"
     elements_carry_weight: true

@@ -2,7 +2,7 @@ import math
 import pytest
 from bimforge.author.barrier_section import BarrierSection
 from bimforge.author.culvert_headwall_wingwall import (
-    flared_wingwall, rail_barrier)
+    Seat, flared_wingwall, rail_barrier, rail_haunch, wall_ring)
 
 # a representative Type-836-like explicit profile (x transverse, z up, z=0 base;
 # traffic-side base corner at max-x). Values in feet.
@@ -62,12 +62,32 @@ def test_rail_battered_face_lays_to_the_normal_side():
     assert min(ys) < -1e-6                                 # body reaches the -Y (earth) side
 
 
-def test_rail_haunch_adds_earth_side_volume_and_drops_the_base():
+def _yz_area(ring):
+    """Shoelace area of a ring lying in a plane x = const, in (y, z)."""
+    return abs(sum(a[1] * b[2] - b[1] * a[2]
+                   for a, b in zip(ring, ring[1:] + ring[:1]))) / 2.0
+
+
+def test_the_haunch_is_the_walls_not_the_rails():
+    """2025 Standard Plans B11-80 / D90: the rail's construction joint is at
+    the top of the haunch, so the rail stands on the wall's top and the
+    haunch (1'-0" drop, 1:1 soffit back to the wall) is the wall's: the rail
+    seated 1 ft off the line of layout overhangs the earth face by
+    1.4167 + 0.3333 - 1.0 = 0.75 ft, its backface base 0.6667 ft in front."""
     lol, top = _rail_lol()
-    plain = rail_barrier("r", lol, top, _sec(), seat=1.0)
-    haun = rail_barrier("r", lol, top, _sec(), seat=1.0, haunch_ft=1.0)
-    assert haun.volume_cf > plain.volume_cf                # the haunch adds concrete
-    # haunch drops the earth face 1.0 ft then a 1:1 soffit 0.75 more to the wall,
-    # so a free end (base 1.0) reaches 1.0 - 1.75 = -0.75.
-    zs = [v[2] for sol in haun.body_solids() for v in sol["verts"]]
-    assert min(zs) == pytest.approx(-0.75, abs=1e-6)
+    rail = rail_barrier("r", lol, top, _sec(), seat=1.0)
+    zs = [v[2] for sol in rail.body_solids() for v in sol["verts"]]
+    assert min(zs) == pytest.approx(1.0, abs=1e-9)        # the joint at h_far
+    ov, hn, o_back = rail_haunch(_sec(), 1.0, 1.0)
+    assert (ov, hn, o_back) == pytest.approx((0.75, 1.0, -0.6667), abs=1e-9)
+    # a 7 ft wall, 1 ft thick, plumb (batter 0): its section is 7 sf plus
+    # the haunch, int_0^0.75 (1.75 - o) do = 1.03125 sf
+    seat = Seat((0.0, 0.0), (0.0, -1.0), 7.0, 0.0)
+    ring = wall_ring("w", seat, 1.0, 0.0, (ov, hn, o_back))
+    assert _yz_area(ring) == pytest.approx(7.0 + 1.03125, abs=1e-12)
+    assert min(p[1] for p in ring) == pytest.approx(-0.75)   # toward the earth
+    # a 1 ft wall is thickened down to its base: 1 + 0.75 x 1 sf, and the ring
+    # keeps its point count (the clipped points stand on the base)
+    low = wall_ring("w", seat._replace(z_top=1.0), 1.0, 0.0, (ov, hn, o_back))
+    assert len(low) == len(ring)
+    assert _yz_area(low) == pytest.approx(1.0 + 0.75, abs=1e-12)
