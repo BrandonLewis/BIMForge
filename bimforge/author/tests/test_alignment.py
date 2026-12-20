@@ -641,3 +641,79 @@ def test_a_long_curve_length_is_printed_to_its_last_digit():
     assert "has length 1000.0001 ft" in note
     assert "is 1000.00000 ft" in note and "0.03 mm" in note
     assert "R 1000 x" in note
+
+
+# ------------------------------------------------- locate and offset_length
+RIGHT_CURVE = {"kind": "curve", "delta": "90-0-0", "turn": "R",
+               "radius": 200.0, "length": math.pi * 200.0 / 2.0}
+LEFT_CURVE = {"kind": "curve", "delta": "90-0-0", "turn": "L",
+              "radius": 200.0, "length": math.pi * 200.0 / 2.0}
+
+
+@pytest.mark.parametrize("station, offset, side", [
+    (10.0, 5.0, "Rt"), (50.0, 12.5, "Lt"), (50.0, 0.0, "Rt")])
+def test_locate_inverts_station_offset_on_a_tangent(station, offset, side):
+    al = Alignment(POB, [NORTH_TANGENT])
+    n, e = al.station_offset(station, offset, side)
+    s, o = al.locate(n, e)
+    assert s == pytest.approx(station, abs=1e-6)
+    assert o == pytest.approx(offset if side == "Rt" else -offset, abs=1e-6)
+
+
+@pytest.mark.parametrize("curve", [RIGHT_CURVE, LEFT_CURVE])
+@pytest.mark.parametrize("offset, side", [(25.0, "Rt"), (40.0, "Lt")])
+def test_locate_inverts_station_offset_on_a_curve(curve, offset, side):
+    al = Alignment(POB, [NORTH_TANGENT, curve])
+    for station in (130.0, 100.0 + curve["length"] / 2.0, 400.0):
+        n, e = al.station_offset(station, offset, side)
+        s, o = al.locate(n, e)
+        assert s == pytest.approx(station, abs=1e-6)
+        assert o == pytest.approx(offset if side == "Rt" else -offset, abs=1e-6)
+
+
+def test_locate_refuses_a_point_beyond_the_end():
+    al = Alignment(POB, [NORTH_TANGENT])
+    with pytest.raises(ValueError, match="beyond the end"):
+        al.locate(150.0, 3.0)
+    with pytest.raises(ValueError, match="before the start"):
+        al.locate(-20.0, 3.0)
+    s, _ = al.locate(100.005, 3.0)              # inside tol_ft of the end
+    assert s == pytest.approx(100.005)
+
+
+def test_locate_refuses_a_point_in_the_gap_at_an_angle_point():
+    # north 100 ft, then east 100 ft: a point NW of the corner, outside both
+    # legs, projects onto neither
+    al = Alignment(POB, [NORTH_TANGENT,
+                         {"kind": "tangent", "bearing": "N 90-0-0 E", "length": 100.0}])
+    with pytest.raises(ValueError, match=r"angle point at 1\+00"):
+        al.locate(110.0, -10.0)
+
+
+def test_offset_length_on_a_tangent_is_the_station_length():
+    al = Alignment(POB, [NORTH_TANGENT])
+    assert al.offset_length(10.0, 60.0, 8.0, "Lt") == pytest.approx(50.0)
+    assert al.offset_length(60.0, 10.0, 8.0, "Rt") == pytest.approx(50.0)
+
+
+def _polyline_length(pts):
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+
+
+@pytest.mark.parametrize("side", ["Rt", "Lt"])
+def test_offset_length_on_a_curve_matches_offset_curve(side):
+    al = Alignment(POB, [NORTH_TANGENT, RIGHT_CURVE])
+    s0, s1 = 50.0, 100.0 + RIGHT_CURVE["length"]
+    dense = al.offset_curve(s0, s1, 25.0, side, step=0.05)
+    assert al.offset_length(s0, s1, 25.0, side) == pytest.approx(
+        _polyline_length(dense), rel=1e-4)
+    # Rt is the inside of a right-hand curve: shorter than the station length
+    inside = al.offset_length(100.0, s1, 25.0, "Rt")
+    assert inside == pytest.approx(RIGHT_CURVE["length"] * 175.0 / 200.0)
+
+
+def test_offset_length_refuses_an_inside_offset_past_the_radius():
+    al = Alignment(POB, [NORTH_TANGENT, RIGHT_CURVE])
+    with pytest.raises(ValueError, match="radius"):
+        al.offset_length(0.0, 200.0, 200.0, "Rt")
+    assert al.offset_length(0.0, 200.0, 200.0, "Lt") > 200.0

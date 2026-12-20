@@ -54,6 +54,7 @@ federation (`federate` merges same-named, same-geometry alignments).
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 from pathlib import Path
@@ -119,13 +120,16 @@ class SharedAlignment:
 
 
 def load_alignments(path) -> dict[str, SharedAlignment]:
-    """{name: SharedAlignment} from an alignments file. Cached per file (and
-    its mtime): every spec of a run that names the same file gets the SAME
-    objects, so the model writers see one line, not copies of it."""
+    """{name: SharedAlignment} from an alignments file. Cached per file and
+    its content: every spec of a run that names the same file gets the SAME
+    objects, so the model writers see one line, not copies of it. The key is
+    the bytes, not the mtime: a file rewritten within one timestamp tick
+    (coarse on ext3 and some network mounts) kept the old lines."""
     p = Path(path).resolve()
-    key = (str(p), p.stat().st_mtime_ns)
+    text = p.read_text(encoding="utf-8")
+    key = (str(p), hashlib.sha256(text.encode("utf-8")).hexdigest())
     if key not in _CACHE:
-        doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        doc = yaml.safe_load(text) or {}
         als = doc.get("alignments")
         if not isinstance(als, dict) or not als:
             raise ValueError(f"{p.name}: no `alignments:` mapping")
