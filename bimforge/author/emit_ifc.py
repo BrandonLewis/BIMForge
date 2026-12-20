@@ -3,8 +3,10 @@
 * georef REQUIRED from ProjectContext (`allow_local=True` is the explicit
   opt-out — the rebar-pilot regression made local-only-by-accident a named bug);
 * quantities with the L x W invariant: Height is the VOLUME-EQUIVALENT
-  mean height (volume/area) and Length x Width == GrossArea exactly, so a
-  downstream count x L x W x H reproduces GrossVolume to the last decimal
+  mean height (volume/area) and Length x Width == GrossArea exactly (except
+  UPRIGHT_CLASSES, whose Length is a declared pay length up out of the plan
+  footprint), so a downstream count x L x W x H reproduces GrossVolume to the
+  last decimal
   (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported), each in the
   class's standard set or BIMForge_BaseQuantities by
   `bimforge.author.standard_qto` (M.17); the old generic
@@ -238,6 +240,11 @@ def _warn_if_width_is_a_thickness(el, area_ft2: float, length: float,
             f"rectangle, not a section thickness", UserWarning, stacklevel=3)
 
 
+#: classes whose declared length_ft runs up out of a plan footprint, so the
+#: footprint is not Length x Width (base_quantities)
+UPRIGHT_CLASSES = frozenset({"IfcPile", "IfcColumn"})
+
+
 def base_quantities(el, ft_to_m: float):
     """[(ifc entity, quantity name, SI value)] for one element.
 
@@ -275,17 +282,18 @@ def base_quantities(el, ft_to_m: float):
         # override its stated LF pay line (#252). Recompute width from the area
         # so the L x W == GrossArea invariant (check_lxw_volume) still holds:
         # width becomes the mean width implied by the footprint and pay length.
-        # A VERTICAL member (a pile, a column) is the exception: its declared
-        # length is its height (volume / footprint), so dividing the footprint
-        # by it gives no width at all (a 2 ft pile 22.25 ft long came out
-        # 0.14 ft wide). It keeps the plan rectangle; its pay length is Height,
-        # and the class's standard set (Qto_PileBaseQuantities.Length) carries
-        # it as Length, which the takeoff reads first.
+        # An UPRIGHT class (UPRIGHT_CLASSES: a pile, a column) is the
+        # exception: its area is a plan footprint and its declared length runs
+        # up out of that plan, so dividing the footprint by it gives no width
+        # at all (a 2 ft pile 22.25 ft long came out 0.14 ft wide). It keeps
+        # the declared Length (the pile's pay length, which
+        # Qto_PileBaseQuantities.Length copies and the takeoff reads first)
+        # and takes its Width from the plan rectangle. L x W == GrossArea does
+        # not hold for these classes; Height x GrossArea == GrossVolume does.
         declared = q.get("length_ft")
-        vertical = bool(declared) and h_ft > 0 and abs(declared - h_ft) <= 0.01 * declared
-        if declared is not None and not vertical:
+        if declared is not None:
             length_ft = declared
-            if length_ft:
+            if length_ft and el.ifc_class not in UPRIGHT_CLASSES:
                 width_ft = area / length_ft
         out.append(("IfcQuantityArea", "GrossArea", area * ft_to_m ** 2))
         out.append(("IfcQuantityLength", "Perimeter", perim * ft_to_m))

@@ -203,6 +203,7 @@
             <xs:restriction base="xs:string">
               <xs:enumeration value="GrossArea" />
               <xs:enumeration value="NetArea" />
+              <xs:enumeration value="OuterSurfaceArea" />
               <xs:enumeration value="GrossFootPrintArea" />
               <xs:enumeration value="GrossFootprintArea" />
             </xs:restriction>

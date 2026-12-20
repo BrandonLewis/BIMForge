@@ -2508,27 +2508,63 @@ def test_a_family_value_the_build_did_not_measure_is_refused(tmp_path):
         emit_ifc(m, str(tmp_path / "clash.ifc"), PC)
 
 
-def test_a_vertical_member_keeps_its_plan_width():
-    """A pile declares its pay length (vertical) and has a plan footprint. The
-    footprint / pay length is not a width: a 2 ft pile 22.25 ft long came out
-    0.1412 ft wide. A member whose declared length is its height keeps the plan
-    rectangle for Length x Width (still == GrossArea) and the pay length as
-    Height."""
+def _round_pile(ifc_class="IfcPile"):
+    """A 2 ft round pile, 22.25 ft long: a plan footprint and a pay length."""
     import math
-    from bimforge.author.emit_ifc import base_quantities
     area = math.pi * 1.0 ** 2
-    el = Element("pile", classifications=["P"], quantities={
-        "area_sf": area, "perimeter_ft": 2 * math.pi,
-        "volume_cf": area * 22.25, "length_ft": 22.25})
-    q = {name: val for _entity, name, val in base_quantities(el, ft_to_m=1.0)}
+    return Element("pile", ifc_class=ifc_class, classifications=["P"],
+                   quantities={"area_sf": area, "perimeter_ft": 2 * math.pi,
+                               "volume_cf": area * 22.25, "length_ft": 22.25})
+
+
+@pytest.mark.parametrize("ifc_class", ["IfcPile", "IfcColumn"])
+def test_an_upright_member_keeps_its_pay_length_and_plan_width(ifc_class):
+    """footprint / pay length is not a width: a 2 ft pile 22.25 ft long came
+    out 0.1412 ft wide. An upright class keeps its declared Length and takes
+    Width from the plan rectangle; Height x GrossArea still gives the volume."""
+    from bimforge.author.emit_ifc import base_quantities
+    q = {name: val for _entity, name, val
+         in base_quantities(_round_pile(ifc_class), ft_to_m=1.0)}
+    assert q["Length"] == pytest.approx(22.25)
     assert 1.7 <= q["Width"] <= 2.0
-    assert 1.7 <= q["Length"] <= 2.0
-    assert q["Height"] == pytest.approx(22.25)
+    assert q["Height"] * q["GrossArea"] == pytest.approx(q["GrossVolume"])
+
+
+def test_a_piles_standard_length_in_the_file_is_its_pay_length(tmp_path):
+    """Qto_PileBaseQuantities.Length is copied from Length, and the takeoff
+    reads it first: it must be the pay length, read back from the file."""
+    import ifcopenshell
+    import ifcopenshell.util.element as ue
+    m = _fixture_model()
+    m.add(_round_pile())
+    out = tmp_path / "pile.ifc"
+    emit_ifc(m, str(out))
+    f = ifcopenshell.open(str(out))
+    pile = f.by_type("IfcPile")[0]
+    q = ue.get_psets(pile, qtos_only=True)
+    # the fixture is in survey feet, the scale in international feet: 2 ppm
+    scale = ifcopenshell.util.unit.calculate_unit_scale(f) / 0.3048
+    assert q["Qto_PileBaseQuantities"]["Length"] * scale == pytest.approx(22.25, rel=1e-5)
+    assert 1.7 <= q["BIMForge_BaseQuantities"]["Width"] * scale <= 2.0
+
+
+def test_a_horizontal_footprint_member_keeps_252():
+    """Off the upright classes, a declared length beats the plan rectangle
+    and Width is the footprint over it (L x W == GrossArea), even for a
+    member whose declared length equals its height (an 8 ft x 8 ft wall bay)."""
+    from bimforge.author.emit_ifc import base_quantities
+    el = Element("bay", ifc_class="IfcWall", classifications=["W"], quantities={
+        "area_sf": 12.0, "perimeter_ft": 19.0, "volume_cf": 96.0,
+        "length_ft": 8.0})
+    q = {name: val for _entity, name, val in base_quantities(el, ft_to_m=1.0)}
+    assert q["Length"] == pytest.approx(8.0)
+    assert q["Width"] == pytest.approx(1.5)
     assert q["Length"] * q["Width"] == pytest.approx(q["GrossArea"])
+    assert q["Height"] == pytest.approx(8.0)
 
 
 def test_a_horizontal_swept_member_keeps_252():
-    """The vertical-member rule leaves a run's declared pay length alone."""
+    """The upright rule leaves a run's declared pay length alone."""
     from bimforge.author.emit_ifc import base_quantities
     el = Element("run", classifications=["B"], quantities={
         "length_ft": 100.0, "width_ft": 2.0, "volume_cf": 600.0})
