@@ -2,7 +2,7 @@
 
   est-bim sample  [--dir out] [--with-configs]
   est-bim dxf2bim --dxf plans.dxf --config layer_map.yaml --out model.ifc
-  est-bim validate model.ifc [--json out.json|-] [--ids extra.ids ...] [--no-rules]
+  est-bim validate model.ifc [--json out.json|-] [--ids extra.ids ...] [--no-rules] [--no-overlap]
   est-bim ifc2dxf --ifc model.ifc [--out model.plan.dxf] [--include IfcSlab,IfcFooting] [--exclude IfcRailing] [--simplify-ft 0.05]
   est-bim ifc2gis --ifc model.ifc [model2.ifc ...] [--out model.gpkg] [--index structures.ifc] [--tin]
   est-bim takeoff --ifc model.ifc [--map takeoff_map.yaml] [--out takeoff.json] [--csv takeoff.csv]
@@ -202,7 +202,8 @@ def _run_validate(args) -> int:
         return unreadable("no such file")
     try:
         result, counts = _validate(args.ifc, extra_ids=args.ids,
-                                   rules=not args.no_rules)
+                                   rules=not args.no_rules,
+                                   overlap=not args.no_overlap)
     except BadIds as exc:            # the file was not judged: no verdict
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -218,7 +219,7 @@ def _run_validate(args) -> int:
             if sec.get("unevaluated"):   # the rules: not a finding, not a pass
                 tail += f" ({sec['unevaluated']} unevaluated)"
             print(f"{name}: {sec['status']}{tail}")
-            if sec["status"] == "fail" or (name == "coverage" and n):
+            if sec["status"] == "fail" or (name in ("coverage", "overlap") and n):
                 for x in sec["findings"][:20]:
                     where = f" {x['instance']}" if "instance" in x else ""
                     print(f"  - {x['check']}{where}: {x['message']}")
@@ -2662,6 +2663,10 @@ def main(argv=None) -> int:
                     help="check attribute types only, not the schema's WHERE "
                          "and global rules (faster on very large files; the "
                          "verdict is then incomplete)")
+    va.add_argument("--no-overlap", action="store_true", dest="no_overlap",
+                    help="skip the advisory overlap section, which measures "
+                         "every body (the slowest check on a large file; the "
+                         "verdict does not change)")
     va.add_argument("--json", dest="json_out", metavar="PATH",
                     help="write the bimforge-validate/1 result; '-' prints it "
                          "instead of the summary")

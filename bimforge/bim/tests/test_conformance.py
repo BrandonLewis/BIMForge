@@ -113,7 +113,9 @@ def _clean(f, name):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "f.ifc"
         f.write(str(path))
-        r = validate(path)
+        # the overlap section is advisory, never the verdict, and measures
+        # every body: test_overlap_examples records what it finds
+        r = validate(path, overlap=False)
     secs = r["sections"]
     # the gate's lines carry their own check name
     found = [f"{s}: {x['message']}"
@@ -460,8 +462,8 @@ def test_the_options_are_inside_the_takeoff_contract(built, name, schema):
     if isinstance(built[name, schema], str):
         pytest.skip(built[name, schema])
     from bimforge.bim.validate import validate
-    r = validate(built[name, schema])
-    unpaid = [x.get("instance", x["check"])
+    r = validate(built[name, schema], overlap=False)
+    unpaid =[x.get("instance", x["check"])
               for x in r["sections"]["coverage"]["findings"]
               if "(REFERENCE)" not in x.get("instance", "")]
     assert unpaid == []

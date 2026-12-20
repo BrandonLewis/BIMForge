@@ -227,3 +227,20 @@ def test_the_rules_line_is_bare_when_every_rule_was_evaluated(sample_ifc,
     pytest.importorskip("ifctester.ids")
     assert cli.main(["validate", str(sample_ifc)]) == 0
     assert "rules: pass" in capsys.readouterr().out.splitlines()
+
+
+def test_the_overlap_findings_are_listed_under_their_section(tmp_path, capsys):
+    pytest.importorskip("manifold3d")
+    from bimforge.bim.tests.test_validate import _two_walls
+    out = _two_walls(tmp_path)
+    cli.main(["validate", str(out)])
+    lines = capsys.readouterr().out.splitlines()
+    i = lines.index("overlap: advisory (1)")
+    # 4 cf, 4 / 27 = 0.148 cy, half of wall A (8 cf), the smaller body;
+    # "overlap" printed once, as the check name
+    assert lines[i + 1] == ('  - overlap: "wall A" (concrete) and "wall B" '
+                            '(concrete) share 4.00 cf (0.148 cy), 50.0% of '
+                            '"wall A"')
+    cli.main(["validate", "--no-overlap", str(out)])
+    assert "overlap: not run (--no-overlap)" in (
+        capsys.readouterr().out.splitlines())

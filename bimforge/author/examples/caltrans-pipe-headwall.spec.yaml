@@ -26,6 +26,11 @@ params:
       return_len_ft: 7.0
       openings:
         - {shape: cmp_arch, span_ft: 4.5, rise_ft: 3.1, center_ft: 4.0}
+gate:                                   # catalog alternatives placed together (G.2)
+  overlaps_allow:
+    - ["^HW1 ", "^HW2 "]
+    - ["^HW1 ", "^HW3 "]
+    - ["^HW2 ", "^HW3 "]
 paycodes: ./caltrans-pipe-headwall.paycodes.yaml
 outputs:
   dxf: out/caltrans-pipe-headwall.dxf

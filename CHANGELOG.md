@@ -2,6 +2,59 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
+its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
+fresh install of the `solids` or `all` extra could not run the true-volume
+check or write STEP. Both extras now ask for `build123d<0.15`.
+
+**For IFC readers: culvert wingwalls are typed (X.6, M.1).** The
+`culvert-wingwall` family's concrete now has an element type and a class
+reference into the family dictionary, with its standard plan as
+`Pset_*Common.Reference`. A straight wingwall takes a new `type` (A, B or
+C): its stem is a "Box culvert wingwall Type A" (B, C) and its footing the
+same with "footing", Reference D84. A straight wingwall with no `type` stays
+untyped, and any other value is refused, as is a `type` on a stepped or
+warped wingwall (by the build and by spec-check). A stepped wingwall is D85 Type E:
+each step of each wall a "Box culvert wingwall Type E", the apron and the
+cutoff wall their own types. A warped wingwall is D86A: the stem, footing,
+stiffening beam and toe cutoff, each its own type. The stiffening beam is
+now an IfcBeam HATSTONE, as the Caltrans pack's class has it ("a beam on
+top of a retaining wall or a wing wall"). Types and sets are written late,
+so no GlobalId moves. The example's straight wall is Type A, and a new
+example, `caltrans-culvert-wingwall-types`, builds Types B and C. The
+wingwalls carry no dimensions, formulas or route yet (M.2, M.3, M.8).
+
+**Two materials in one place (G.2).** The post gate now warns when two
+elements share space and neither is embedded in the other. Each pair is
+judged first by what the IFC declares (`IfcRelVoidsElement`,
+`IfcRelAggregates`, `IfcRelInterferesElements`,
+`IfcRelConnectsWithRealizingElements`, `Pset_*Common.Status`, the
+schedule), then by roles: steel, bars and fasteners may sit in concrete or
+grout, and a fastener in a bar, a fastener or steel; bar against bar,
+concrete against concrete and anything against fill are findings. A spec
+sets `gate: {overlaps: warn | error | off, overlaps_allow: [[regex,
+regex]]}`; the three catalog examples allow their alternatives.
+`est-bim validate` reports the same in an advisory `overlap` section.
+The gate lists the first 25 findings and one line counting the rest, which
+`est-bim validate --json` lists (without the spec's allow-list); an element
+it cannot measure is a "not measured" line, always a warning, and capped
+the same way (validate files these under their own check, `overlap not
+measured`). Volumes under 0.01 cf print to three significant
+figures. `est-bim validate --no-overlap` (`validate(..., overlap=False)`)
+skips the section, the slowest check on a large file; the verdict does not
+change.
+
+**The road corridor's fill meets its courses.** Between stations the fill
+split each twisted subgrade quad on a diagonal while the pavement courses
+fanned it through its centre, so on curves and superelevation transitions
+they shared up to 10.5 cf a station, or left a gap. The fill now follows the
+courses' own triangles, read against DEM ground at every `per_component`
+point, and uses the courses' one-sided path ring at a PC or PT at a band
+end. Fill and cut volumes change by those slivers (the V1 and V1.1
+fixtures by 3.5 to 21.8 cf a band); GlobalIds do not move.
+
 ## 0.1.143 — 2026-12-17
 
 **For IFC readers: what a removal takes away is the task's input, not its

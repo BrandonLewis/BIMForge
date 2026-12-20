@@ -3,8 +3,9 @@ family: culvert-wingwall
 params:
   tables_file: ./caltrans-culvert-wingwall-tables.example.yaml
   wingwalls:
-    - name: WW1                        # D84 Type A/B/C straight flared
+    - name: WW1                        # D84 straight flared
       kind: straight
+      type: A                          # this example's choice; B and C in caltrans-culvert-wingwall-types
       wall_h_ft: 8.0
       length_ft: 18.0
       min_h_ft: 1.0
@@ -45,6 +46,11 @@ params:
       face_slope: "1.5:1"        # D86 element slope; keys the warped.wall reinf row
       stiffening_beam: {w_ft: 1.0, d_ft: 1.5}
       toe_cutoff: {w_ft: 1.0, d_ft: 1.5}
+gate:                                   # catalog alternatives placed together (G.2)
+  overlaps_allow:
+    - ["^WW1 ", "^WWW "]
+    - ["^WW1 ", "^WWE "]
+    - ["^WWE ", "^WWW "]
 paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
 outputs:
   dxf: out/caltrans-culvert-wingwall.dxf

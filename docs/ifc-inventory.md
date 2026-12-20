@@ -26,6 +26,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcAxis2Placement3D | build, dxf2bim | both |
 | IfcAxis2PlacementLinear | build | IFC4X3 |
 | IfcBeam | build | both |
+| IfcBeamType | build | both |
 | IfcBridge | build | IFC4X3 |
 | IfcBridgePart | build | IFC4X3 |
 | IfcBuilding | IFC4X3: dxf2bim; IFC4: build, dxf2bim | both |
@@ -185,6 +186,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | BidSheet_EstimateModel | EstimateId, WorkSchedule, Writer | IfcCostSchedule, IfcWorkSchedule | estimate-model | both |
 | Bimforge_CostItem | ActivityId, ElementGlobalId, ElementId, ExactCost, Fraction, ItemId, LaborHours, Reason, TaskId | IfcCostItem | estimate-model, schedule + cost5d | both |
 | Bimforge_Task | MatchIfcClass, TaskId, Wbs | IfcTask | estimate-model, schedule + cost5d, schedule --returned | both |
+| Pset_BeamCommon | Reference | IfcBeam | build | both |
 | Pset_FootingCommon | Reference | IfcFooting | build | both |
 | Pset_RailingCommon | Reference | IfcRailing | build | both |
 | Pset_SlabCommon | Reference | IfcSlab | build | both |

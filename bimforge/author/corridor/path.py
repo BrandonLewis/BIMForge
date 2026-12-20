@@ -774,6 +774,9 @@ class PathSection:
     surface: Surface
     courses: dict          # course index -> 4-point ring under the paved width
     tread_courses: dict | None = None   # the same under the tread, or None
+    #: (first, last) indices on the side's line of each course bottom: the
+    #: paved courses', then the tread's (earthwork.strip fans each)
+    bottoms: tuple = ()
 
 
 def strip_count(c) -> int:
@@ -990,23 +993,30 @@ def _outer(c, s: float, sf: Surface, ground_dz) -> list:
     return _slope(c, s, p.side, p.sign, sf.o, ground_dz, widen=False).line
 
 
-def side(c, s: float, hinge: tuple, ground_dz, rail: bool = False) -> tuple:
+def side(c, s: float, hinge: tuple, ground_dz, rail: bool = False,
+         toward: float = 0.0) -> tuple:
     """(section.Side, PathSection): the path's side of corridor `c`'s
     section at station s, out from the road's subgrade `hinge`. The Side's
     kind is "path"; it is guarded where the strip is, so the road's rail
-    is laid there; its line has side_count(c) points."""
+    is laid there; its line has side_count(c) points. `toward` is
+    surface's: at a PC or PT, the side solved on that side of it."""
     from bimforge.author.corridor.section import Side, _samples, side_samples
-    sf = surface(c, s)
+    sf = surface(c, s, toward)
     pts, mode, ratio, guarded = _strip(c, s, sf, hinge, ground_dz, rail)
     # a wall at q pads the level run to its foot, not the wall's face;
     # every other mode pads its last segment, the run on to q
     seg = 0 if mode == "wall-path" else None
-    line = (_fixed(pts, strip_count(c), s, seg) + _top(c, sf)[1:]
+    n = strip_count(c)
+    line = (_fixed(pts, n, s, seg) + _top(c, sf)[1:]
             + _samples(_outer(c, s, sf, ground_dz), side_samples(c))[1:])
     eq = c.path.equestrian
+    # _top's point t is the line's n - 1 + t: under the courses from t 2 to
+    # 3, under the tread's from 6 to 7
+    bottoms = ((n + 1, n + 2),) + (((n + 5, n + 6),) if eq is not None else ())
     return (Side("path", line, guarded, ratio),
             PathSection(mode, ratio, sf, course_rings(c.path, sf),
-                        tread_rings(eq, sf) if eq is not None else None))
+                        tread_rings(eq, sf) if eq is not None else None,
+                        bottoms=bottoms))
 
 
 def needs_wall(c, s: float, hinge: tuple, ground_dz, rail: bool = False,

@@ -15,6 +15,9 @@ params:
       height_ft: 5.0
       earth_cover_ft: 2.0
       barrel_length_ft: 40.0
+gate:                                   # catalog alternatives placed together (G.2)
+  overlaps_allow:
+    - ["^C1 ", "^C2 "]
 paycodes: ./caltrans-box-culvert.paycodes.yaml
 outputs:
   dxf: out/caltrans-box-culvert.dxf
