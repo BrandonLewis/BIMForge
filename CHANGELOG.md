@@ -4,6 +4,19 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For job scripts and families: stationed tables checked (G.14), and the
+post gate without pytest (G.15).** `bimforge.author.tables` checks a table
+transcribed from the sheets before anything is built from it:
+`stationed_problems(rows, spacing=...)` returns the stations that do not
+parse, do not increase or repeat, and the gaps that are not a whole number
+of spacings, with the gaps of two or more spacings reported apart as skips;
+`tables_agree(a, b, keys, match)` reports rows where two tables disagree or
+one has no partner. `parse_station` reads "16+91.31". Nothing is corrected.
+The post gate's spatial check ran ifcopenshell's schema rules, whose
+executor imports pytest, so a build without pytest stopped there. It now
+runs the attribute pass alone and warns, in the words `est-bim validate`
+uses; `gate.rules_runnable()` says which.
+
 **For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
 its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
 fresh install of the `solids` or `all` extra could not run the true-volume

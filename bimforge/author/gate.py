@@ -732,8 +732,11 @@ def _ifc_formula_check(model, ifc_path: str,
     return formula_issues(ifcopenshell.open(str(ifc_path)), tol)
 
 
-def spatial_issues(f, schema: bool = True) -> list[str]:
+def spatial_issues(f, schema: bool = True, rules: bool = True) -> list[str]:
     """Every storey must be reachable from IfcProject through IfcRelAggregates.
+
+    `rules=False` runs the schema's attribute checks without its WHERE and
+    global rules (they need pytest; see `rules_runnable`).
 
     The check none of the others could be: `ifcopenshell.validate()` returns
     0 issues on a storey with no building and `geom.iterator` builds every
@@ -786,15 +789,52 @@ def spatial_issues(f, schema: bool = True) -> list[str]:
                 f"'{rel.RelatingStructure.Name}', which is not reachable "
                 "from IfcProject")
     if f.schema.upper().startswith("IFC4X3"):
-        fail += _ifc4x3_facility_check(f, reached, schema=schema)
+        fail += _ifc4x3_facility_check(f, reached, schema=schema, rules=rules)
     fail += _products_reach_site(f)
     return fail
 
 
-def _ifc_spatial_chain_check(model, ifc_path: str) -> list[str]:
+def _ifc_spatial_chain_check(model, ifc_path: str, rules: bool = True) -> list[str]:
     """spatial_issues on the written IFC."""
     import ifcopenshell
-    return spatial_issues(ifcopenshell.open(str(ifc_path)))
+    return spatial_issues(ifcopenshell.open(str(ifc_path)), rules=rules)
+
+
+NO_PYTEST = ("the schema's rules need pytest, which ifcopenshell's rule "
+             "executor imports (pip install bimforge[ids])")
+
+
+def rules_runnable() -> bool:
+    """Whether ifcopenshell's rule executor can run: it imports _pytest."""
+    try:
+        import _pytest  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def _missing_pytest(exc: BaseException) -> bool:
+    """Whether `exc` is, or was raised from, a missing pytest/_pytest
+    (ifcopenshell.express.rule_executor imports _pytest to run the rules)."""
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc, ModuleNotFoundError) and (exc.name or "").split(
+                ".")[0] in ("pytest", "_pytest"):
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
+
+
+def _spatial_chain(rep, model, ifc_path: str) -> None:
+    """The spatial chain check, with the schema's rules when they can run.
+    Without pytest the attribute pass runs alone and the report says so,
+    as `est-bim validate` does: the build is not stopped by a missing test
+    library, and a check that did not run is never a pass."""
+    rules = rules_runnable()
+    if not rules:
+        rep.warnings.append(f"schema rules not run: {NO_PYTEST}")
+    _run_contained(rep, _ifc_spatial_chain_check, model, ifc_path, rules)
 
 
 #: the json_logger statement types the schema's rules log under (ifcopenshell
@@ -912,7 +952,8 @@ def unhosted_cut_issues(f) -> list[str]:
             if not getattr(cut, "VoidsElements", None)]
 
 
-def _ifc4x3_facility_check(f, reached, schema: bool = True) -> list[str]:
+def _ifc4x3_facility_check(f, reached, schema: bool = True,
+                           rules: bool = True) -> list[str]:
     """The IFC4X3 facility tree (#318): every facility hangs off the IfcSite,
     every facility part off a facility, and no part is empty — then the file
     must pass ifcopenshell.validate (the 4X3 path writes entities and
@@ -944,7 +985,7 @@ def _ifc4x3_facility_check(f, reached, schema: bool = True) -> list[str]:
                 f"spatial tree: {part.is_a()} '{part.Name}' is empty — a part "
                 "that contains nothing is a navigation dead end")
     if schema and (facilities or parts):
-        issues = schema_issues(f)
+        issues = schema_issues(f, rules)
         fail += [f"ifcopenshell.validate: {msg}" for msg in issues[:20]]
         if len(issues) > 20:
             fail.append(f"ifcopenshell.validate: ... {len(issues) - 20} more")
@@ -1319,7 +1360,7 @@ def run_post(model, outputs: dict, paycodes=None,
         with quiet_stdout():
             _run_contained(rep, _ifc_mesh_check, model, outputs["ifc"],
                            mesh_tol)
-        _run_contained(rep, _ifc_spatial_chain_check, model, outputs["ifc"])
+        _spatial_chain(rep, model, outputs["ifc"])
         _run_contained(rep, _ifc_representation_type_check, model,
                        outputs["ifc"])
         _run_contained(rep, _ifc_formula_check, model, outputs["ifc"])
