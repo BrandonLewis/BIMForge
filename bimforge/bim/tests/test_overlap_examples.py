@@ -4,8 +4,8 @@ the file does not declare may share it. Recorded from the census of every
 example (G.2) so a change in what the examples report is seen here.
 
 Each finding is concrete against concrete, bar against bar or steel against
-steel: no example puts two other materials in one place. The three
-catalogs (pipe headwall, box culvert, culvert wingwall) place their
+steel: no example puts two other materials in one place. The catalogs
+(pipe headwall, box culvert, culvert wingwall and its types) place their
 alternatives together and allow them by name in the spec's
 `gate: overlaps_allow`, which this reads as the gate does; they report
 nothing else. Where an example has many findings of a kind (the B9 slabs'
@@ -112,6 +112,10 @@ EXPECTED = {
         "unmeasured_kinds": {},
     },
     "caltrans-culvert-wingwall": {
+        "pairs": [],
+        "unmeasured_kinds": {},
+    },
+    "caltrans-culvert-wingwall-types": {
         "pairs": [],
         "unmeasured_kinds": {},
     },
