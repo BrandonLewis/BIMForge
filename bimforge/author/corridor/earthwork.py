@@ -1,7 +1,9 @@
 """Cut and fill between two corridor sections (roadmap P.6).
 
 The strip between two stations' earthwork lines is cut into triangles, two
-per quad, in the sections' own (s, u) coordinates. Each triangle is split
+per quad, in the sections' own (s, u) coordinates; under a course, four,
+fanned through the quad's centroid as the course is lofted (strip), so the
+fill meets the course face to face. Each triangle is split
 where the ground crosses the design line, with depth interpolated linearly
 along its edges. Each piece becomes a triangular column between the design
 line and the ground: cut where the ground is above, fill where it is below.
@@ -36,6 +38,9 @@ LAYER = "C-ROAD"
 IFC = {"cut": "IfcEarthworksCut", "fill": "IfcEarthworksFill"}
 #: (s, u) area (sf) and depth (ft) below which a piece is no solid
 _TINY = 1e-6
+#: a design quad under a course twisted less than this, feet, is a plane
+#: (strip keeps its diagonal split: the fan's surface is the same)
+_FLAT_FT = 1e-7
 #: decimal places the columns' corners are welded at when merged, feet
 _WELD = 7
 #: how far a v-ray's ground point may sit off the ground, feet
@@ -54,14 +59,22 @@ def _ground_v(survey, ground_z, s: float, u: float, v: float,
     meets the ground: secant steps from v, the ray climbing about a foot per
     foot of v, so the first step lands nearly on it. `tag` names the strip
     in the error."""
+    return _on_ray(lambda w: survey(s, u, w), ground_z, v,
+                   f"{tag}: the ground under station {s:g}, offset {u:g}")
+
+
+def _on_ray(point, ground_z, w0: float, where: str) -> float:
+    """The w at which `point(w)` (northing, easting, elevation), a line
+    climbing about a foot per unit w, meets the ground: secant steps from
+    w0. `where` begins the error."""
     def above(w):
-        n, e, z = survey(s, u, w)
+        n, e, z = point(w)
         return ground_z(n, e) - z
 
-    w0, f0 = v, above(v)
+    f0 = above(w0)
     if f0 == 0.0:
-        return v
-    w1 = v + f0
+        return w0
+    w1 = w0 + f0
     f1 = above(w1)
     for _ in range(50):
         if abs(f1) < 1e-10 or f1 == f0:
@@ -69,8 +82,7 @@ def _ground_v(survey, ground_z, s: float, u: float, v: float,
         w0, f0, w1 = w1, f1, w1 - f1 * (w1 - w0) / (f1 - f0)
         f1 = above(w1)
     if not abs(f1) <= _ON_GROUND_FT:            # NaN fails too
-        raise ValueError(f"{tag}: the ground under station {s:g}, offset "
-                         f"{u:g} is not found along its section ray "
+        raise ValueError(f"{where} is not found along its section ray "
                          f"({f1:.3g} ft off)")
     return w1
 
@@ -166,11 +178,25 @@ def _column(name: str, kind: str, piece: list):
 
 def strip(tag: str, a, b, survey, ground_z, origin, per_component=1) -> tuple:
     """(cut columns, fill columns, max cut depth, max fill depth) between
-    sections `a` and `b` (section.Section). `survey(s, u, v)` places a
+    sections `a` and `b` (section.Section or own.OwnSection: their
+    earthwork_line and course_runs). `survey(s, u, v)` places a
     section point (frame.survey_point); `ground_z(n, e)` is the ground;
     `per_component` divides the subgrade (Section.earthwork_line). A depth
     is the elevation difference between a corner's design point and its
-    ray's ground point."""
+    ray's ground point.
+
+    Each quad between two neighbouring points of the two lines is two
+    triangles, split on its diagonal; but where the quad lies under a
+    course (the sections' course_runs, one quad from a course bottom's
+    corner to its other corner, its divided points along its edges) it is
+    fanned through its four corners' centroid, as loft.StationLoft lofts
+    the course: the fill's top is then the course's own bottom, face for
+    face. A quad that twists (a superelevation run, a graded curve) is no
+    plane, and its two triangulations differ by a pyramid at the centroid,
+    of height (a_L + b_R - b_L - a_R) / 4: split on the diagonal, the fill
+    shared it with the course, or left it empty, A h / 3 of volume (G.2).
+    The centroid's ground is read along the v-ray at its mean station and
+    offset."""
     la = a.earthwork_line(per_component)
     lb = b.earthwork_line(per_component)
     if len(la) != len(lb):
@@ -184,13 +210,78 @@ def strip(tag: str, a, b, survey, ground_z, origin, per_component=1) -> tuple:
         return ((sec.s, k), to_model(origin, *survey(sec.s, u, v)),
                 to_model(origin, *survey(sec.s, u, w)), w - v, (sec.s, u))
 
+    def inner(key, design, at, su):
+        # a point inside a fanned quad: `design` its model point on a fan
+        # facet, `at` the same in survey, `su` its (s, u); its earth where
+        # the v-ray there meets the ground, read from the design point
+        s_, u_ = su
+        p0, p1 = survey(s_, u_, 0.0), survey(s_, u_, 1.0)
+        ray = tuple(y - x for x, y in zip(p0, p1))
+        w = _on_ray(lambda w: tuple(x + w * d for x, d in zip(at, ray)),
+                    ground_z, 0.0,
+                    f"{tag}: the ground under station {s_:g}, offset {u_:g}")
+        earth = to_model(origin, *(x + w * d for x, d in zip(at, ray)))
+        return (key, design, earth, w, su)
+
+    def fan(i0, i1):
+        # the quad's ring, round from a (along a, up its far side, back
+        # along b, down) and its centroid, the design point StationLoft
+        # fans it through: its four corners' mean. Each fan facet (two ring
+        # points and the centroid) is a plane; with the quad's edges cut in
+        # n = i1 - i0 parts (per_component), the ring is drawn in n times
+        # toward the centroid, at j / n of the way, so the ground is read
+        # as often across the bay as along its stations. A point drawn in
+        # lies on its facet, so the fill's top is still the course's bottom
+        ring = ([ca[k] for k in range(i0, i1 + 1)]
+                + [cb[k] for k in range(i1, i0 - 1, -1)])
+        lines = ([(a.s, la[k]) for k in range(i0, i1 + 1)]
+                 + [(b.s, lb[k]) for k in range(i1, i0 - 1, -1)])
+        four = [lines[0], lines[i1 - i0], lines[i1 - i0 + 1], lines[-1]]
+        design = tuple(sum(q[x] for q in (ca[i0][1], ca[i1][1], cb[i1][1],
+                                          cb[i0][1])) / 4.0 for x in range(3))
+        sv = [survey(s, u, v) for s, (u, v) in lines]
+        at = tuple(sum(sv[r][x] for r in (0, i1 - i0, i1 - i0 + 1, -1)) / 4.0
+                   for x in range(3))
+        su = (sum(s for s, _p in four) / 4.0, sum(p[0] for _s, p in four) / 4.0)
+        m = inner((a.s, i0 + 0.5), design, at, su)
+        n = i1 - i0
+        layers = [ring]
+        for j in range(1, n):
+            t = j / n
+            layers.append([inner(
+                (a.s, i0 + 0.5, j, r),
+                tuple(p + t * (q - p) for p, q in zip(c[1], design)),
+                tuple(p + t * (q - p) for p, q in zip(sv[r], at)),
+                tuple(p + t * (q - p) for p, q in zip(c[4], su)))
+                for r, c in enumerate(ring)])
+        tris = []
+        for outer, inner_ in zip(layers, layers[1:]):
+            for r in range(len(outer)):
+                q = (r + 1) % len(outer)
+                tris += [(outer[r], outer[q], inner_[q]),
+                         (outer[r], inner_[q], inner_[r])]
+        last = layers[-1]
+        tris += [(p, q, m) for p, q in zip(last, last[1:] + last[:1])]
+        return tris
+
     ca = [corner(a, k, p) for k, p in enumerate(la)]
     cb = [corner(b, k, p) for k, p in enumerate(lb)]
+    runs = set(a.course_runs(per_component)) & set(b.course_runs(per_component))
+    fans = {i0: i1 for i0, i1 in runs if i1 > i0 and _twisted(ca, cb, i0, i1)}
+    cells, i = [], 0
+    while i < len(la) - 1:
+        if i in fans:
+            i1 = fans[i]
+            cells.append((i, fan(i, i1)))
+            i = i1
+        else:
+            cells.append((i, [(ca[i], cb[i], cb[i + 1]),
+                              (ca[i], cb[i + 1], ca[i + 1])]))
+            i += 1
     out = {"cut": [], "fill": []}
     depth = {"cut": 0.0, "fill": 0.0}
-    for i in range(len(la) - 1):
-        for t, tri in enumerate(((ca[i], cb[i], cb[i + 1]),
-                                 (ca[i], cb[i + 1], ca[i + 1]))):
+    for i, tris in cells:
+        for t, tri in enumerate(tris):
             for kind, sign in (("cut", 1.0), ("fill", -1.0)):
                 poly = _clip(list(tri), sign)
                 for f, piece in enumerate((poly[0], poly[k], poly[k + 1])
@@ -202,6 +293,27 @@ def strip(tag: str, a, b, survey, ground_z, origin, per_component=1) -> tuple:
                     depth[kind] = max(depth[kind], max(abs(q[2][2] - q[1][2])
                                                        for q in piece))
     return out["cut"], out["fill"], depth["cut"], depth["fill"]
+
+
+def _twisted(ca: list, cb: list, i0: int, i1: int) -> bool:
+    """Whether the design quad from point i0 to i1 between strip's corners
+    `ca` and `cb` is out of plane by more than _FLAT_FT: its centroid that
+    far off its diagonal split, normal to it. A plane quad's fan and its
+    diagonal split are one surface, and the fan's coplanar triangles about
+    an inner point are what a B-rep's face merging (emit_step) can drop a
+    face over, so a plane quad keeps its diagonal."""
+    # a quad whose diagonals are parallel or zero (no area: a component of
+    # no width, at a taper) has no normal and is no twist: False
+    a0, a1, b0, b1 = ca[i0][1], ca[i1][1], cb[i0][1], cb[i1][1]
+    w = [(p + q - r - t) / 4.0 for p, q, r, t in zip(a0, b1, b0, a1)]
+    d1 = [q - p for p, q in zip(a1, b0)]
+    d2 = [q - p for p, q in zip(a0, b1)]
+    n = (d1[1] * d2[2] - d1[2] * d2[1], d1[2] * d2[0] - d1[0] * d2[2],
+         d1[0] * d2[1] - d1[1] * d2[0])
+    size = sum(x * x for x in n) ** 0.5
+    if size == 0.0:
+        return False
+    return abs(sum(x * y for x, y in zip(w, n))) / size > _FLAT_FT
 
 
 def plan_area_sf(columns: list) -> float:

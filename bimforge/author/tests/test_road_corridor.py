@@ -447,14 +447,20 @@ def test_on_ifc4x3_every_cut_voids_the_plane_s_terrain(x3, model):
 def test_the_terrain_leaves_the_volumes_and_the_haul_as_they_were(model):
     # as built before the plane wrote its terrain; re-recorded when the
     # earthwork columns began following the leaning section rays (up to
-    # 0.011 % a band)
+    # 0.011 % a band), and when the earthwork under a course began taking
+    # the course's own centroid fan (G.2): the superelevation runs off over
+    # 11+50 to 12+00 and back over 13+00 to 13+50, so the lanes' subgrade
+    # quads twist there, and on the graded curve 12+00 to 13+00. The cut
+    # less the fill moved by the quads' A h / 3 to within 0.0005 cf: 11+00
+    # to 12+00 cut -4.257 and fill +19.744 (-24.001), 12+00 to 13+00 cut
+    # +0.158 and fill -1.253 (+1.410), 13+00 to 13+50 fill -24.001
     assert [round(r.cumulative_cy, 3) for r in model.mass_haul] == [
-        328.153, 439.551, 366.427, 320.296, 239.715]
+        328.153, 438.580, 365.514, 320.370, 239.789]
     assert {e.name: round(e.quantities["volume_cf"], 3) for e in model.elements
             if e.name.startswith("Cut ")} == {
         "Cut STA 10+00.00 to 11+00.00": 8943.786,
-        "Cut STA 11+00.00 to 12+00.00": 4005.903,
-        "Cut STA 12+00.00 to 13+00.00": 2212.674,
+        "Cut STA 11+00.00 to 12+00.00": 4001.646,
+        "Cut STA 12+00.00 to 13+00.00": 2212.832,
         "Cut STA 13+00.00 to 13+50.00": 886.303,
         "Cut STA 14+00.00 to 15+00.00": 1583.732}
 

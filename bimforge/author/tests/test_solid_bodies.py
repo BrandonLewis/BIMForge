@@ -118,6 +118,8 @@ def _model(mode="warn"):
                          guid_ns=uuid.UUID(int=77))
     m = StructureModel("solids", ctx)
     m.solid_body_gate = mode
+    m.overlap_gate = "off"      # the bodies share a place by design (G.2);
+    #                             overlaps are tested in test_overlap_gate.py
     m.add(Element.from_geometry(
         "footing", Prism("footing", [(0, 0), (10, 0), (10, 4), (0, 4)],
                          z_bot=0.0, z_top=2.0), ifc_class="IfcFooting"))

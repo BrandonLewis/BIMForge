@@ -18,6 +18,14 @@ columns began following the leaning section rays (corridor.earthwork) in
 place of standing vertically over plan triangles: each band's volume moved
 -0.001 to +0.083 %, 0.03 % in all.
 
+They were re-recorded again when the earthwork under a course began taking
+the course's own centroid fan (G.2; corridor.earthwork.strip): a subgrade
+quad that twists (the curve on its sag, the superelevation runs) was split
+on a diagonal, A h / 3 off the course's bottom. Fill and cut moved in the
+bands 15+00 to 21+00 alone, and in each band the cut less the fill moved
+by the sum of its quads' A h / 3 to within 0.0012 cf: -21.780 (15+00),
++3.528, +3.553, +13.911, +11.575 cf.
+
 The old Qto_BaseQuantities' own roots (each set and its rel) left the
 recorded roots in 0.1.136, when the build stopped writing them (M.17); the
 build holds their places in the GlobalId sweep, so no other root moved.

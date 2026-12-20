@@ -26,6 +26,9 @@ params:
       toe_ft: 1.0
       heel_ft: 4.0
       foot_t_ft: 1.0
+gate:                                   # catalog alternatives placed together (G.2)
+  overlaps_allow:
+    - ["^WWB ", "^WWC "]
 paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
 outputs:
   dxf: out/caltrans-culvert-wingwall-types.dxf
