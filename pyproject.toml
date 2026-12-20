@@ -29,12 +29,12 @@ Security = "https://github.com/BrandonLewis/BIMForge/security/policy"
 [project.optional-dependencies]
 bim = ["pymupdf"]                     # PDF plan sheets; the rest of the BIM stack is core now
 draw = ["matplotlib"]
-solids = ["build123d"]
+solids = ["build123d<0.15"]          # 0.15 drops cadquery-ocp: no OCP module
 xlsx = ["openpyxl"]                   # bar bending schedules + quantity workbooks (emit_bbs)
 ids = ["ifctester", "pytest"]       # ifctester runs the contract (bimforge/bim/contract/*.ids); ifcopenshell's rule executor imports pytest
 schema = ["jsonschema>=4.18"]   # est-bim spec-check / spec-schema and the build's schema gate (W.14)
 terrain = ["pillow", "scipy", "laspy[lazrs]", "trimesh", "manifold3d", "networkx"]
-all = ["pymupdf", "matplotlib", "build123d", "openpyxl", "jsonschema>=4.18"]
+all = ["pymupdf", "matplotlib", "build123d<0.15", "openpyxl", "jsonschema>=4.18"]
 
 [project.scripts]
 est-bim = "bimforge.bim.cli:main"

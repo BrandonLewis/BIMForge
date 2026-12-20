@@ -1537,6 +1537,339 @@
       ]
     },
     {
+      "Code": "culvert-wingwall-d84-type-a",
+      "Name": "Box culvert wingwall Type A",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type A box culvert wingwall: a straight wingwall flared from the culvert end at the angle of flare, ending at the toe of slope, its sloped top falling from the culvert to the end of the wall, designed as a B3 Type 1 retaining wall.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D84",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D84",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d84-type-a-footing",
+      "Name": "Box culvert wingwall Type A footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type A box culvert wingwall's stem.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D84",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "D84",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d84-type-a"
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d84-type-b",
+      "Name": "Box culvert wingwall Type B",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type B box culvert wingwall: a straight wingwall running straight on along the wall line across the culvert end, its sloped top falling from the culvert to the end of the wall, designed as a B3 Type 1 retaining wall.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D84",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D84",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d84-type-b-footing",
+      "Name": "Box culvert wingwall Type B footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type B box culvert wingwall's stem.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D84",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "D84",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d84-type-b"
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d84-type-c",
+      "Name": "Box culvert wingwall Type C",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans Type C box culvert wingwall: a straight wingwall flared at the angle of flare and turned at its end into a return, its sloped top falling from the culvert to the end of the wall, designed as a B3 Type 1 retaining wall.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D84",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D84",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d84-type-c-footing",
+      "Name": "Box culvert wingwall Type C footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans Type C box culvert wingwall's stem.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D84",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "D84",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d84-type-c"
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d85-type-e",
+      "Name": "Box culvert wingwall Type E",
+      "ClassType": "Class",
+      "Definition": "A step of a Caltrans Type E stepped box culvert wingwall: the wall stepped down at 1 1/2:1 on the box's invert extended as an apron, its thickness the adjacent box's wall. Each step of each wall is one wall of this type.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D85",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D85",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d85-type-e-apron",
+      "Name": "Box culvert wingwall Type E apron",
+      "ClassType": "Class",
+      "Definition": "The apron under a Caltrans Type E stepped wingwall: the box culvert's invert slab extended between the two walls.",
+      "RelatedIfcEntityNamesList": [
+        "IfcSlab"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D85",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_SlabCommon",
+          "PredefinedValue": "D85",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d85-type-e"
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d85-type-e-cutoff",
+      "Name": "Box culvert wingwall Type E cutoff wall",
+      "ClassType": "Class",
+      "Definition": "The cutoff wall of a Caltrans Type E stepped wingwall: across the end of the apron and back two steps under each wall.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D85",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D85",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d85-type-e"
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d86a-warped",
+      "Name": "Box culvert warped wingwall",
+      "ClassType": "Class",
+      "Definition": "The stem of a Caltrans box culvert warped wingwall: a wall whose face twists from the culvert to the cutoff wall.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D86A",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D86A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d86a-warped-footing",
+      "Name": "Box culvert warped wingwall footing",
+      "ClassType": "Class",
+      "Definition": "The footing under a Caltrans box culvert warped wingwall's stem.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D86A",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "D86A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d86a-warped"
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d86a-warped-stiffening-beam",
+      "Name": "Box culvert warped wingwall stiffening beam",
+      "ClassType": "Class",
+      "Definition": "The stiffening beam along the top of a Caltrans box culvert warped wingwall, sized \"A\" x \"B\" by the wall's maximum \"H\" and length \"L\".",
+      "RelatedIfcEntityNamesList": [
+        "IfcBeam",
+        "IfcBeamHATSTONE"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D86A",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_BeamCommon",
+          "PredefinedValue": "D86A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d86a-warped"
+        }
+      ]
+    },
+    {
+      "Code": "culvert-wingwall-d86a-warped-toe-cutoff",
+      "Name": "Box culvert warped wingwall toe cutoff",
+      "ClassType": "Class",
+      "Definition": "The cutoff wall along the toe of a Caltrans box culvert warped wingwall's footing.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D86A",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "D86A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-wingwall-d86a-warped"
+        }
+      ]
+    },
+    {
       "Code": "reinforcing-bar",
       "Name": "Reinforcing bar",
       "ClassType": "Class",

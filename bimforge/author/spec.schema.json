@@ -2724,6 +2724,11 @@
                   ]
                 },
                 "then": {
+                  "not": {
+                    "required": [
+                      "type"
+                    ]
+                  },
                   "required": [
                     "box",
                     "top_h_ft",
@@ -2746,6 +2751,11 @@
                   ]
                 },
                 "then": {
+                  "not": {
+                    "required": [
+                      "type"
+                    ]
+                  },
                   "required": [
                     "length_ft",
                     "wall_h_ft",
@@ -2974,6 +2984,14 @@
                 "description": "the first step's top above the apron top, ft, at most the box roof's top (H + T1)",
                 "exclusiveMinimum": 0,
                 "type": "number"
+              },
+              "type": {
+                "description": "a straight wingwall's D84 type: its stem and footing are typed as that class, with D84 as Reference; untyped when absent",
+                "enum": [
+                  "A",
+                  "B",
+                  "C"
+                ]
               },
               "wall_h_ft": {
                 "description": "culvert wall H at the culvert, ft: the stem stands wall_h_ft + 0.5 there (the family's reading of D84). A warped wall's H picks its warped.wall row, rounded up (D85/D86: for H not shown use the next greater height)",
