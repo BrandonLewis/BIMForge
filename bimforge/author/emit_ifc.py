@@ -275,8 +275,16 @@ def base_quantities(el, ft_to_m: float):
         # override its stated LF pay line (#252). Recompute width from the area
         # so the L x W == GrossArea invariant (check_lxw_volume) still holds:
         # width becomes the mean width implied by the footprint and pay length.
-        if q.get("length_ft") is not None:
-            length_ft = q["length_ft"]
+        # A VERTICAL member (a pile, a column) is the exception: its declared
+        # length is its height (volume / footprint), so dividing the footprint
+        # by it gives no width at all (a 2 ft pile 22.25 ft long came out
+        # 0.14 ft wide). It keeps the plan rectangle; its pay length is Height,
+        # and the class's standard set (Qto_PileBaseQuantities.Length) carries
+        # it as Length, which the takeoff reads first.
+        declared = q.get("length_ft")
+        vertical = bool(declared) and h_ft > 0 and abs(declared - h_ft) <= 0.01 * declared
+        if declared is not None and not vertical:
+            length_ft = declared
             if length_ft:
                 width_ft = area / length_ft
         out.append(("IfcQuantityArea", "GrossArea", area * ft_to_m ** 2))

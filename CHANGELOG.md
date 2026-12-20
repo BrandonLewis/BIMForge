@@ -4,6 +4,18 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For takeoffs: a pile's Width is its plan width, and coatings pay by face
+(G.12, G.13).** A vertical member whose declared pay length is its height
+(a pile, a column) wrote `BIMForge_BaseQuantities.Width` as its footprint
+divided by that length: a 2 ft pile 22.25 ft long was 0.14 ft wide. It now
+keeps its plan rectangle for Length and Width (their product is still
+GrossArea) and its pay length as Height; the class's standard set
+(`Qto_PileBaseQuantities.Length`) still carries the pay length as Length,
+which the takeoff reads first. Horizontal members keep their declared pay
+length (#252). `OuterSurfaceArea`, which elements write from `surface_sf`,
+is now a measure a pay code can sum (an anti-graffiti or sealer item paid
+by the face it covers).
+
 **For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
 its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
 fresh install of the `solids` or `all` extra could not run the true-volume

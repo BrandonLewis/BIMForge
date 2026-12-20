@@ -2506,3 +2506,34 @@ def test_a_family_value_the_build_did_not_measure_is_refused(tmp_path):
         "Qto_FootingBaseQuantities": {"Length": ("length", 999.0)}}
     with pytest.raises(ValueError, match="999"):
         emit_ifc(m, str(tmp_path / "clash.ifc"), PC)
+
+
+def test_a_vertical_member_keeps_its_plan_width():
+    """A pile declares its pay length (vertical) and has a plan footprint. The
+    footprint / pay length is not a width: a 2 ft pile 22.25 ft long came out
+    0.1412 ft wide. A member whose declared length is its height keeps the plan
+    rectangle for Length x Width (still == GrossArea) and the pay length as
+    Height."""
+    import math
+    from bimforge.author.emit_ifc import base_quantities
+    area = math.pi * 1.0 ** 2
+    el = Element("pile", classifications=["P"], quantities={
+        "area_sf": area, "perimeter_ft": 2 * math.pi,
+        "volume_cf": area * 22.25, "length_ft": 22.25})
+    q = {name: val for _entity, name, val in base_quantities(el, ft_to_m=1.0)}
+    assert 1.7 <= q["Width"] <= 2.0
+    assert 1.7 <= q["Length"] <= 2.0
+    assert q["Height"] == pytest.approx(22.25)
+    assert q["Length"] * q["Width"] == pytest.approx(q["GrossArea"])
+
+
+def test_a_horizontal_swept_member_keeps_252():
+    """The vertical-member rule leaves a run's declared pay length alone."""
+    from bimforge.author.emit_ifc import base_quantities
+    el = Element("run", classifications=["B"], quantities={
+        "length_ft": 100.0, "width_ft": 2.0, "volume_cf": 600.0})
+    q = {name: val for _entity, name, val in base_quantities(el, ft_to_m=1.0)}
+    assert q["Length"] == pytest.approx(100.0)
+    assert q["Width"] == pytest.approx(2.0)
+    assert q["GrossArea"] == pytest.approx(200.0)
+    assert q["Height"] == pytest.approx(3.0)
