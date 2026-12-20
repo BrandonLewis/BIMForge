@@ -130,8 +130,9 @@ params:
           barrier:
             type: boolean
             default: false
-            description: "the Type 836 barrier (B11-80) across the headwall
-              and its wings: D90 Note 2's option on a Type B wall in Case 1"
+            description: "the Type 836A barrier (B11-80, the Type 836 on a
+              wall) across the headwall and its wings: D90 Note 2's option
+              on a Type B wall in Case 1"
           # culvert_headwall._wall_type: exactly C, or absent
           wall_type:
             const: C
@@ -314,9 +315,9 @@ tables:
         wall_height_tolerance_ft: {type: number, minimum: 0}
         barrier: &barrier
           type: object
-          description: "the Type 836 section (B11-80), D90 Note 2's option
-            on a Type B wall in Case 1: read only when a structure asks
-            for it"
+          description: "the Type 836 section (B11-80) of the Type 836A
+            barrier, D90 Note 2's option on a Type B wall in Case 1: read
+            only when a structure asks for it"
           # barrier_rebar.barrier_bars reads row["bars"] unconditionally
           # once a structure takes this row
           required: [bars]

@@ -1,6 +1,7 @@
 # Worked culvert-headwall run. --check-only writes nothing (CI fixture).
 # A headwall with a 5 ft RC pipe and Type A wingwalls, plus an endwall with
-# Type B wingwalls carrying D90 Note 2's optional Type 836 barrier (Case 1).
+# Type B wingwalls carrying D90 Note 2's optional barrier (Case 1), B11-80's
+# Type 836A on the wall and wings.
 # Each panel stands the 1'-0" parapet above design H. Both pipes are D90's
 # smallest, Dia 5'-0", their invert 6 in up, so a design H of 6'-6" (the B3
 # row 6 with its 6 in grace) leaves the 1'-0" Min cover. Fictitious --

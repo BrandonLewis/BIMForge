@@ -255,7 +255,7 @@ def test_headwall_concrete_weight_rolls_up_nonzero():
     # ONE continuous rail across both wings + the headwall, paid as the
     # barrier (2025 Standard Specifications 83-3.04), not as headwall concrete
     rail = m.element("HWB headwall barrier rail")
-    assert "CONC-BARRIER-836" in rail.classifications
+    assert "CONC-BARRIER-836A" in rail.classifications
     assert rail.quantities["volume_cf"] > 0
 
 
@@ -592,22 +592,28 @@ def _ab_spec(letter):
     return spec
 
 
+#: Types A and B's one wall, Section B-B's Retaining Wall Type 1
+AB = "culvert-headwall-d90-type-ab"
+AB_WALL = ("Culvert headwall Type A/B", AB, "D90")
+AB_FOOT = ("Culvert headwall Type A/B footing", f"{AB}-footing", "D90")
+
+
+def _wing(letter):
+    return (f"Culvert headwall wingwall Type {letter}",
+            f"culvert-headwall-d90-wingwall-type-{letter.lower()}", "D90")
+
+
 @pytest.mark.parametrize("letter", ["A", "B"])
 def test_a_type_a_or_b_headwall_is_typed_by_its_wingwalls(letter,
                                                          monkeypatch):
+    """The letter is the wings': the wall and footing are Types A and B's
+    one class under either."""
     spec = _ab_spec(letter)
     m = build(spec, CTX)
-    code = f"culvert-headwall-d90-type-{letter.lower()}"
-    wing = f"culvert-headwall-d90-wingwall-type-{letter.lower()}"
     got = {n: _type(el) for n, el in _poured(m).items()}
-    assert got == {
-        "HW1 headwall panel": (f"Culvert headwall Type {letter}", code, "D90"),
-        "HW1 footing": (f"Culvert headwall Type {letter} footing",
-                        f"{code}-footing", "D90"),
-        "HW1 wingwall left": (f"Culvert headwall wingwall Type {letter}",
-                              wing, "D90"),
-        "HW1 wingwall right": (f"Culvert headwall wingwall Type {letter}",
-                               wing, "D90")}
+    assert got == {"HW1 headwall panel": AB_WALL, "HW1 footing": AB_FOOT,
+                   "HW1 wingwall left": _wing(letter),
+                   "HW1 wingwall right": _wing(letter)}
     els = _poured(m)
     assert els["HW1 headwall panel"].psets == {
         "Pset_WallCommon": {"Reference": "D90"}}
@@ -641,33 +647,51 @@ def test_a_type_c_headwall_is_typed_by_its_wall_type(monkeypatch):
         n: el.quantities for n, el in plain.items()}
 
 
-def test_the_barrier_rail_is_typed_as_type_836():
+def test_the_barrier_rail_is_typed_as_type_836a():
+    """B11-80's Type 836A: the barrier on a retaining wall or wingwall,
+    the 1'-0" haunch below its joint (the wall's here)."""
     m = build(_barrier_spec(), CTX)
     rail = m.element("HWB headwall barrier rail")
-    assert _type(rail) == ("Concrete barrier Type 836",
-                           "concrete-barrier-836", "B11-80")
+    assert _type(rail) == ("Concrete barrier Type 836A",
+                           "concrete-barrier-836a", "B11-80")
     assert rail.psets == {"Pset_WallCommon": {"Reference": "B11-80"}}
     assert rail.predefined_type == "PARAPET" and rail.typed_late
     assert rail.dimensions == {} and not rail.table_reads
 
 
-def test_a_wall_with_no_wingwalls_is_untyped():
-    """Types A and B are named by their wingwalls: a wall with none, and
-    no wall_type, is neither."""
+def test_a_wall_with_no_wingwalls_is_types_a_and_bs_wall():
+    """The wall and footing are the same under Types A and B, so a wall
+    with no wingwalls, and no wall_type, is that wall, sized as SPEC's."""
     spec = copy.deepcopy(SPEC)
     spec["structures"][0]["wingwalls"] = []
-    for el in _poured(build(spec, CTX)).values():
-        assert (el.type_name, el.family_class, el.psets, el.dimensions) == (
-            None, None, {}, {}), el.name
+    m = build(spec, CTX)
+    assert {n: _type(el) for n, el in _poured(m).items()} == {
+        "HW1 headwall panel": AB_WALL, "HW1 footing": AB_FOOT}
+    assert m.element("HW1 footing").dimensions == {
+        "DesignHeight": 6.0, "LoadingCase": "1", "ToeWidth": 1.5,
+        "HeelWidth": 3.5}
 
 
-def test_wingwalls_of_two_types_are_refused():
-    spec = _ab_spec("B")
-    spec["tables"]["d90"]["wingwalls"]["A"] = SPEC["tables"]["d90"][
-        "wingwalls"]["A"]
-    spec["structures"][0]["wingwalls"][0]["type"] = "A"
-    with pytest.raises(ValueError, match=r"one type, not \['A', 'B'\]"):
-        build(spec, CTX)
+def test_a_type_a_and_a_type_b_wing_on_one_wall(monkeypatch):
+    """D90's elevation draws one headwall with a Type A wing on one side
+    and a Type B wing on the other: it builds, each wing its own type, the
+    B wing 45 degrees and 10 ft long as the B catalog says, the A wing 30
+    and 8."""
+    spec = copy.deepcopy(SPEC)
+    spec["tables"]["d90"]["wingwalls"]["B"] = {
+        "angle_deg": 45.0, "length_ft": 10.0, "h_far_ft": 1.5, "t_ft": 1.0}
+    spec["structures"][0]["wingwalls"] = [{"type": "A", "side": "left"},
+                                          {"type": "B", "side": "right"}]
+    m = build(spec, CTX)
+    assert {n: _type(el) for n, el in _poured(m).items()} == {
+        "HW1 headwall panel": AB_WALL, "HW1 footing": AB_FOOT,
+        "HW1 wingwall left": _wing("A"), "HW1 wingwall right": _wing("B")}
+    assert m.element("HW1 wingwall left").quantities["length_ft"] == 8.0
+    assert m.element("HW1 wingwall right").quantities["length_ft"] == 10.0
+    plain = _poured(_untyped(monkeypatch, spec))
+    assert {n: el.quantities for n, el in _poured(m).items()} == {
+        n: el.quantities for n, el in plain.items()}
+    assert run_pre(m).passed
 
 
 def test_the_dimensions_are_the_b3_section():
@@ -725,11 +749,21 @@ def test_each_element_says_what_it_read_so_it_is_routed():
     assert {n: m.element(n).route for n in walls + ("HW1 footing",)} == {
         **{n: "modified-by-value" for n in walls},
         "HW1 footing": "standard"}
-    c = build(_type_c(cutoff_wall=True), CTX).element(
-        "C1 headwall cutoff wall")
+    # Type C: the cutoff reads the toe edge, the footing's bottom and, as
+    # the panel and footing do, the slope's limit that admits the section,
+    # so a project's 40 ft limit changed routes all three
+    tc = build(_type_c(cutoff_wall=True), CTX)
+    c = tc.element("C1 headwall cutoff wall")
     crow = ("type_1_case_2", "table", "4")
+    limit = ("type_1_case_2", "max_slope_rise_ft")
     assert c.table_reads == {crow + ("C_ft",): "C_ft",
-                             crow + ("F_ft",): "F_ft"}
+                             crow + ("F_ft",): "F_ft",
+                             limit: "max_slope_rise_ft"}
+    mod.assign_routes(tc, [mod.Difference(limit, 30.0, 40.0)], "B3")
+    assert {el.name: el.route for el in _poured(tc).values()} == {
+        "C1 headwall panel": "modified-by-value",
+        "C1 footing": "modified-by-value",
+        "C1 headwall cutoff wall": "modified-by-value"}
 
 
 def test_the_cutoff_wall_is_the_type_c_walls():
@@ -939,15 +973,15 @@ def test_barrier_concrete_and_steel_classify_correctly():
     m = build(_barrier_spec(), CTX)
     pc_mod.apply(m, pc_mod.load(p))
     assert sorted(m.element("HWB headwall barrier rail").classifications) == [
-        "B836-CONC", "CONC-BARRIER-836"]
+        "B836A-CONC", "CONC-BARRIER-836A"]
     # the barrier's bars go with the barrier, their length into the wall
     # too: the haunch's #4 Cont and #5 U are B11-80's (the barrier sheet's)
     tie = next(e for e in m.elements if " tie #" in e.name)
-    assert tie.classifications == ["B836-REBAR"]
+    assert tie.classifications == ["B836A-REBAR"]
     dowel = next(e for e in m.elements if "haunch_dowel" in e.name)
-    assert dowel.classifications == ["B836-REBAR"]
+    assert dowel.classifications == ["B836A-REBAR"]
     cont = next(e for e in m.elements if "haunch_cont" in e.name)
-    assert cont.classifications == ["B836-REBAR"]
+    assert cont.classifications == ["B836A-REBAR"]
 
 
 def test_footing_self_intersection_raises():
@@ -1116,10 +1150,10 @@ def test_headwall_example_full_build_qto_and_paycode_rollup(tmp_path):
     pc_mod.apply(m, pc)
     conc = [e for e in m.elements if e.classifications == ["STRUCT-CONC-HW"]]
     steel = [e for e in m.elements
-             if e.classifications in (["BAR-STEEL-HW"], ["B836-REBAR"])]
+             if e.classifications in (["BAR-STEEL-HW"], ["B836A-REBAR"])]
     assert conc and sum(e.quantities["volume_cf"] for e in conc) > 0
     # every bar is paid, the headwall's under BAR-STEEL-HW and the barrier's
-    # under B836-REBAR, and the BBS totals the same steel
+    # under B836A-REBAR, and the BBS totals the same steel
     bars = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
     assert steel and steel == bars
     lb = sum(e.quantities["weight_lb"] for e in bars)
@@ -1474,10 +1508,11 @@ def test_the_example_counts_each_volume_once():
                                                                 abs=1e-5)
 
 
-def test_the_rail_is_paid_as_type_836_barrier_by_the_length_along_its_top():
+def test_the_rail_is_paid_as_type_836a_barrier_by_the_length_along_its_top():
     """2025 Standard Specifications 83-3.04: "The payment quantity for
     concrete barriers ... is the length measured along the top of the
-    barrier", item 839741 CONCRETE BARRIER (TYPE 836), LF. Along the top
+    barrier", item 839742 CONCRETE BARRIER (TYPE 836A), LF: B11-80's
+    Type 836A, the barrier on a retaining wall or wingwall. Along the top
     here: each 30-degree wing is 8 ft in plan and its top falls 6 ft (7.0
     at the corner to h_far 1.0), sqrt(8^2 + 6^2) = 10 ft, and the panel 10
     ft level: 30 ft."""
@@ -1490,9 +1525,15 @@ def test_the_rail_is_paid_as_type_836_barrier_by_the_length_along_its_top():
     rail = m.element("HWB headwall barrier rail")
     lf = [c for c in rail.classifications
           if pc.codes[c].get("measure") == "Length"]
-    assert lf == ["CONC-BARRIER-836"]
-    code = pc.codes["CONC-BARRIER-836"]
-    assert (code["item_number"], code["unit"]) == ("839741", "LF")
+    assert lf == ["CONC-BARRIER-836A"]
+    code = pc.codes["CONC-BARRIER-836A"]
+    assert (code["item_number"], code["unit"]) == ("839742", "LF")
+    import json
+    from importlib.resources import files
+    items = json.loads((files("bimforge.caltrans") / "dictionary"
+                        / "caltrans-items-2025.bsdd.json").read_text("utf-8"))
+    assert {c["Code"]: c["Name"] for c in items["Classes"]}["839742"] == (
+        "CONCRETE BARRIER (TYPE 836A)")
     assert rail.quantities["length_ft"] == pytest.approx(30.0, abs=1e-9)
     assert "STRUCT-CONC-HW" not in rail.classifications
 
@@ -1595,7 +1636,7 @@ def test_the_rails_base_lies_on_the_wall_tops(mode):
 
 
 def test_no_headwall_mark_is_paid_as_barrier_steel():
-    """The first steel rule pays a bar as the barrier's (B836-REBAR) by its
+    """The first steel rule pays a bar as the barrier's (B836A-REBAR) by its
     whole mark. Every mark the headwall's schedule and the cutoff wall
     draw (culvert_headwall_rebar), on every wall here, falls to the next
     rule; every mark barrier_rebar draws falls to the first."""
@@ -1608,7 +1649,7 @@ def test_no_headwall_mark_is_paid_as_barrier_steel():
                             / "caltrans-d90-headwall.paycodes.yaml"
                             ).read_text())["rules"]
     barrier_rx = re.compile(rules[0]["match"])
-    assert rules[0]["group"] == "b836_steel"
+    assert rules[0]["group"] == "b836a_steel"
     section = BarrierSection("836", "3.0", {"barriers": {"836": {
         "shape": "single_slope", "variants": {"3.0": TCB_836}}}})
     barrier = {b.mark for b in barrier_bars(section, TCB_836, 10.0)}

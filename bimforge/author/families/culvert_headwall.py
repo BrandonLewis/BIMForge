@@ -81,13 +81,16 @@ and its 1:1 soffit) is a thickened top on the panel and wings, poured with
 them. The rail's length is measured along its top (2025 Standard
 Specifications 83-3.04).
 
-Typed (X.6) by the family dictionary's classes, D90 their Reference: D90's
-Types A, B and C name the whole structure, so the panel and footing are
-typed by the structure's type -- C by `wall_type: C`, A or B by its
-wingwalls, which are one type -- each wingwall as a D90 wingwall of its
-type (not D84's box-culvert wingwalls), Type C's cutoff wall as its own
-class; a wall with no wingwalls and no wall_type is untyped. The rail is a
-Type 836 barrier, B11-80 its Reference. The walls, footing and cutoff carry
+Typed (X.6) by the family dictionary's classes, D90 their Reference. The
+A and B of Types A and B are the wingwalls' (D90's elevation draws one
+headwall with a Type A wing on one side and a Type B wing on the other):
+the panel and footing, Section B-B's Retaining Wall Type 1, are the same
+under either, so they are one class, Type A/B, with wings of either type
+or none; `wall_type: C` makes them Type C's, with its cutoff wall. Each
+wingwall is a D90 wingwall of its own type (not D84's box-culvert
+wingwalls). The rail stands on the wall and wings with the wall's haunch
+below its joint, B11-80's Type 836A (the wall-mounted Type 836), B11-80
+its Reference. The walls, footing and cutoff carry
 the B3 section's dimensions their class declares (M.2: design H, loading
 case, slope rise, stem thickness and batter, toe and heel) and say which
 table values and row they read, so the build gives each a route (M.8).
@@ -132,14 +135,18 @@ TYPE_C_H_PER_DIA, TYPE_C_H_PLUS_FT = 0.6, 0.5
 #: Section F-F's cutoff wall: 1'-0" wide, 4'-0" below the top of footing
 CUTOFF_W_FT, CUTOFF_DEPTH_FT = 1.0, 4.0
 
-#: a D90 type -> its wall's dictionary class: the footing's is the wall's
-#: plus "-footing", Type C's cutoff wall the wall's plus "-cutoff"
-WALL_CLASS = {t: f"culvert-headwall-d90-type-{t.lower()}" for t in "ABC"}
+#: the wall's dictionary class, Types A and B's one wall ("AB") or Type C's:
+#: the footing's is the wall's plus "-footing", Type C's cutoff wall the
+#: wall's plus "-cutoff"
+WALL_CLASS = {"AB": "culvert-headwall-d90-type-ab",
+              "C": "culvert-headwall-d90-type-c"}
 #: a Type A or B wingwall -> its dictionary class
 WING_CLASS = {t: f"culvert-headwall-d90-wingwall-type-{t.lower()}"
               for t in "AB"}
-#: the Type 836 barrier (2025 Standard Plans B11-80)
-BARRIER_CLASS = "concrete-barrier-836"
+#: the barrier on the wall and wings: B11-80's Type 836A, the Type 836 on a
+#: retaining wall or wingwall, its haunch the wall's (2025 Standard Plans
+#: B11-80)
+BARRIER_CLASS = "concrete-barrier-836a"
 
 
 def _typed(cls, wall=None, h=None, parts=()) -> dict:
@@ -150,6 +157,8 @@ def _typed(cls, wall=None, h=None, parts=()) -> dict:
     an optional one the section has none of left off) and the table values
     and row it read (M.8: `parts` of the section)."""
     if cls is None:
+        # untyped (a wingwall type the catalog adds beyond D90's A and B):
+        # no dimensions and no route either, both of which need a class
         return {}
     out = dict(type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
                family_class=cls, typed_late=True)
@@ -274,11 +283,6 @@ def _check_d90(name, s, case, wing_types) -> None:
     if "C" in wing_types:
         raise ValueError(f"{name}: D90's Type C wall has no wingwalls: ask "
                          f"for it with wall_type: C")
-    if len(set(wing_types)) > 1:
-        raise ValueError(
-            f"{name}: D90's Types A and B name the whole structure, its wall "
-            f"and wingwalls: the wingwalls are one type, not "
-            f"{sorted(set(wing_types))}")
     if s.get("cutoff_wall"):
         raise ValueError(f"{name}: the cutoff wall is Section F-F's, the Type "
                          f"C wall's (wall_type: C)")
@@ -505,11 +509,9 @@ def build(params: dict, ctx) -> StructureModel:
         wall = WallSection("1", float(s["design_h_ft"]), tables, case,
                            s.get("slope_rise_ft"))
         top_h = wall.H if type_c else wall.H + _parapet(s)
-        # D90's type names the structure: C by wall_type, A or B by its
-        # wingwalls (one type, _check_d90); a wall with neither is untyped
-        letter = "C" if type_c else next(
-            (ww.get("type") for ww in s.get("wingwalls", [])), None)
-        wall_cls = WALL_CLASS.get(letter)
+        # the wall and footing: Type C's, else Types A and B's one wall,
+        # whatever its wings (A, B, one of each, or none)
+        wall_cls = WALL_CLASS.get("C" if type_c else "AB")
         _check_base(name, wall, top_h)
         rise = step_rise_ft(wall.H)
 
@@ -602,9 +604,10 @@ def build(params: dict, ctx) -> StructureModel:
                             "height_ft": CUTOFF_DEPTH_FT - wall.F,
                             "volume_cf": cut.volume_cf},
                 # its creek face on the toe edge (C), its top the footing's
-                # bottom (F): F-F's 1'-0" and 4'-0" are the sheet's own
+                # bottom (F): F-F's 1'-0" and 4'-0" are the sheet's own; the
+                # slope's limit admits the whole section, the cutoff's too
                 **_typed(wall_cls and f"{wall_cls}-cutoff", wall, top_h,
-                         ("C", "F"))))
+                         ("C", "F", "slope"))))
 
         # --- the Type 836 barrier's section, when asked for (D90 Note 2, a
         #     Type B wall in Case 1): the rail starts at its construction

@@ -2463,7 +2463,7 @@
             "properties": {
               "barrier": {
                 "default": false,
-                "description": "the Type 836 barrier (B11-80) across the headwall and its wings: D90 Note 2's option on a Type B wall in Case 1",
+                "description": "the Type 836A barrier (B11-80, the Type 836 on a wall) across the headwall and its wings: D90 Note 2's option on a Type B wall in Case 1",
                 "type": "boolean"
               },
               "bearing_deg": {

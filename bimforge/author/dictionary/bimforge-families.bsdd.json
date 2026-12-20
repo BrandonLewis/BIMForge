@@ -1870,10 +1870,10 @@
       ]
     },
     {
-      "Code": "culvert-headwall-d90-type-a",
-      "Name": "Culvert headwall Type A",
+      "Code": "culvert-headwall-d90-type-ab",
+      "Name": "Culvert headwall Type A/B",
       "ClassType": "Class",
-      "Definition": "The wall of a Caltrans Type A pipe culvert headwall or endwall: the wall the pipe passes through, with its Type A straight wingwalls, designed as a B3 Type 1 retaining wall in its loading case (B3-1A, B3-1B or B3-1C), standing its parapet above design H.",
+      "Definition": "The wall of a Caltrans Type A or Type B pipe culvert headwall or endwall: the wall the pipe passes through, the same for either type of wingwall (one of each may stand on it), designed as a B3 Type 1 retaining wall in its loading case (B3-1A, B3-1B or B3-1C), standing its parapet above design H.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -1934,10 +1934,10 @@
       ]
     },
     {
-      "Code": "culvert-headwall-d90-type-a-footing",
-      "Name": "Culvert headwall Type A footing",
+      "Code": "culvert-headwall-d90-type-ab-footing",
+      "Name": "Culvert headwall Type A/B footing",
       "ClassType": "Class",
-      "Definition": "The spread footing under a Caltrans Type A pipe culvert headwall or endwall: one footing under the wall and both wingwalls.",
+      "Definition": "The spread footing under a Caltrans Type A or Type B pipe culvert headwall or endwall: one footing under the wall and its wingwalls.",
       "RelatedIfcEntityNamesList": [
         "IfcFooting",
         "IfcFootingSTRIP_FOOTING"
@@ -1992,7 +1992,7 @@
       "ClassRelations": [
         {
           "RelationType": "IsPartOf",
-          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-headwall-d90-type-a"
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-headwall-d90-type-ab"
         }
       ]
     },
@@ -2000,7 +2000,7 @@
       "Code": "culvert-headwall-d90-wingwall-type-a",
       "Name": "Culvert headwall wingwall Type A",
       "ClassType": "Class",
-      "Definition": "A Caltrans Type A straight wingwall of a pipe culvert headwall or endwall, flared from the end of the wall, its top falling from the wall to the free end, designed as the wall's B3 Type 1 section.",
+      "Definition": "A Caltrans Type A straight wingwall of a pipe culvert headwall or endwall, flared from the end of the wall, its top falling from the wall to the free end, designed as the wall's B3 Type 1 section. Its DesignHeight is the wall's design H, the one that selects the B3 row, not the wing's own height.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -2055,134 +2055,7 @@
       "ClassRelations": [
         {
           "RelationType": "IsPartOf",
-          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-headwall-d90-type-a"
-        }
-      ]
-    },
-    {
-      "Code": "culvert-headwall-d90-type-b",
-      "Name": "Culvert headwall Type B",
-      "ClassType": "Class",
-      "Definition": "The wall of a Caltrans Type B pipe culvert headwall or endwall: the wall the pipe passes through, with its Type B straight wingwalls, designed as a B3 Type 1 retaining wall in its loading case (B3-1A, B3-1B or B3-1C), standing its parapet above design H.",
-      "RelatedIfcEntityNamesList": [
-        "IfcWall",
-        "IfcWallRETAININGWALL"
-      ],
-      "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans Standard Plan D90",
-      "ClassProperties": [
-        {
-          "Code": "Reference",
-          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
-          "PropertySet": "Pset_WallCommon",
-          "PredefinedValue": "D90",
-          "IsRequired": true,
-          "Description": "The standard plan the element is built to."
-        },
-        {
-          "Code": "DesignHeight",
-          "PropertyCode": "DesignHeight",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "LoadingCase",
-          "PropertyCode": "LoadingCase",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "SlopeRise",
-          "PropertyCode": "SlopeRise",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": false,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "StemThickness",
-          "PropertyCode": "StemThickness",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "StemBaseThickness",
-          "PropertyCode": "StemBaseThickness",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "Batter",
-          "PropertyCode": "Batter",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        }
-      ]
-    },
-    {
-      "Code": "culvert-headwall-d90-type-b-footing",
-      "Name": "Culvert headwall Type B footing",
-      "ClassType": "Class",
-      "Definition": "The spread footing under a Caltrans Type B pipe culvert headwall or endwall: one footing under the wall and both wingwalls.",
-      "RelatedIfcEntityNamesList": [
-        "IfcFooting",
-        "IfcFootingSTRIP_FOOTING"
-      ],
-      "CountryOfOrigin": "US",
-      "DocumentReference": "Caltrans Standard Plan D90",
-      "ClassProperties": [
-        {
-          "Code": "Reference",
-          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
-          "PropertySet": "Pset_FootingCommon",
-          "PredefinedValue": "D90",
-          "IsRequired": true,
-          "Description": "The standard plan the element is built to."
-        },
-        {
-          "Code": "DesignHeight",
-          "PropertyCode": "DesignHeight",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "LoadingCase",
-          "PropertyCode": "LoadingCase",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "SlopeRise",
-          "PropertyCode": "SlopeRise",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": false,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "ToeWidth",
-          "PropertyCode": "ToeWidth",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        },
-        {
-          "Code": "HeelWidth",
-          "PropertyCode": "HeelWidth",
-          "PropertySet": "BIMForge_Dimensions",
-          "IsRequired": true,
-          "Description": "A dimension that sizes the element (M.2)."
-        }
-      ],
-      "ClassRelations": [
-        {
-          "RelationType": "IsPartOf",
-          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-headwall-d90-type-b"
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-headwall-d90-type-ab"
         }
       ]
     },
@@ -2190,7 +2063,7 @@
       "Code": "culvert-headwall-d90-wingwall-type-b",
       "Name": "Culvert headwall wingwall Type B",
       "ClassType": "Class",
-      "Definition": "A Caltrans Type B straight wingwall of a pipe culvert headwall or endwall, flared from the end of the wall, its top falling from the wall to the free end, designed as the wall's B3 Type 1 section.",
+      "Definition": "A Caltrans Type B straight wingwall of a pipe culvert headwall or endwall, flared from the end of the wall, its top falling from the wall to the free end, designed as the wall's B3 Type 1 section. Its DesignHeight is the wall's design H, the one that selects the B3 row, not the wing's own height.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallRETAININGWALL"
@@ -2245,7 +2118,7 @@
       "ClassRelations": [
         {
           "RelationType": "IsPartOf",
-          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-headwall-d90-type-b"
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/culvert-headwall-d90-type-ab"
         }
       ]
     },
@@ -2405,10 +2278,10 @@
       ]
     },
     {
-      "Code": "concrete-barrier-836",
-      "Name": "Concrete barrier Type 836",
+      "Code": "concrete-barrier-836a",
+      "Name": "Concrete barrier Type 836A",
       "ClassType": "Class",
-      "Definition": "A Caltrans Type 836 concrete barrier on top of a wall: the barrier above its construction joint.",
+      "Definition": "A Caltrans Type 836A concrete barrier on top of a retaining wall or wingwall: the barrier above its construction joint, the wall's haunch below it.",
       "RelatedIfcEntityNamesList": [
         "IfcWall",
         "IfcWallPARAPET"

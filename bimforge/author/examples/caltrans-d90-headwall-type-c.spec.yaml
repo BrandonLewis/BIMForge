@@ -3,8 +3,11 @@
 # passing above it, with Section F-F's optional cutoff wall. The wall and
 # footing are the B3 pack's B3-1B row (Case 2): 0.6 x 6 ft + 0.5 = 4.1 ft,
 # the 4 ft row with its 6 in grace. The family types the panel, footing
-# and cutoff wall as D90 Type C, with D90 as Reference. Fictitious --
-# nothing here is a project. --check-only writes nothing (CI fixture).
+# and cutoff wall as D90 Type C, with D90 as Reference. It is the
+# conformance spec d90-headwall-type-c shipped as an example, so the
+# dictionary test sees every class built (as caltrans-culvert-wingwall-types
+# does for D84's types). Fictitious -- nothing here is a project.
+# --check-only writes nothing (CI fixture).
 family: culvert-headwall
 params:
   tables_pack: [caltrans/d90-headwall, caltrans/b3-retaining-wall]

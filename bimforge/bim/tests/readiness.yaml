@@ -256,11 +256,12 @@ specs:
     route: 8
     standard_qto: all
     why:
-      dimensions: 'M.2: the Type 836 rail''s class declares none (B11-80
+      dimensions: 'M.2: the Type 836A rail''s class declares none (B11-80
         is its section)'
       formulas: 'M.3: the walls and footings are lofts and mitred runs;
         no formula is written yet'
-      route: 'M.8: the Type 836 rail reads no table and sets no route'
+      route: 'M.8: the Type 836A rail records no table read (its section
+        is the d90.barrier row), so it carries no route'
   d90-headwall-pipe-wall:
     elements: 4
     typed: all
