@@ -4,25 +4,6 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
-**For estimators: the D90 headwall counts each volume once (G.2e).** The
-example's five overlaps are gone. Each wingwall now stands on the footing's
-own sections, so its base lies on the footing's top: the HWIN wings had
-0.77 and 0.17 cf inside their swept footing (and the right one a 0.18 cf
-gap over it), and the EWOUT left wing 0.11 cf in its stepped footing. The
-stepped footing's first riser at each corner is cut parallel to the corner's
-mitre (square to the wing it folded the footing over itself): the EWOUT
-footing is 0.52 cf smaller. The Type 836 barrier starts at its construction
-joint, at the top of the haunch (2025 Standard Plans B11-80 / D90): the
-haunch (1'-0" drop and 1:1 soffit) moves from the rail into the walls it
-sits on, so the EWOUT rail is 31.52 cf smaller (116.30 cf) and the panel
-and wings 10.60, 10.56 and 10.35 cf larger; the rail rode the line of
-layout and now rides the walls' tops. The rail is paid as 839741 CONCRETE
-BARRIER (TYPE 836), LF, by the length along its top (2025 Standard
-Specifications 83-3.04: 33.33 ft, was 30 ft in plan), not as 510092
-headwall concrete, with tracking codes for its concrete (B836-CONC) and its
-long, tie and haunch dowel bars (B836-REBAR); the haunch's continuous bars
-stay with the wall's steel. No GlobalId moves.
-
 **For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
 its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
 fresh install of the `solids` or `all` extra could not run the true-volume
