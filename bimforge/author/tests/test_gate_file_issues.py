@@ -175,6 +175,17 @@ def test_the_post_gate_runs_without_pytest_and_says_so(tmp_path, monkeypatch):
     assert not any("CorrectPredefinedType" in x for x in rep.failures)
 
 
+def test_no_rules_warning_where_the_rules_would_not_have_run(tmp_path, monkeypatch):
+    """A file with no facility never has the schema run on it, so a missing
+    pytest skipped nothing there and the report does not say it did."""
+    path = tmp_path / "plain.ifc"
+    _project().write(str(path))
+    monkeypatch.setattr(gate, "rules_runnable", lambda: False)
+    rep = gate.GateReport()
+    gate._spatial_chain(rep, None, str(path))
+    assert not any(gate.NO_PYTEST in w for w in rep.warnings)
+
+
 @pytest.mark.parametrize("check, fn", [
     ("_ifc_spatial_chain_check", "spatial_issues"),
     ("_ifc_formula_check", "formula_issues"),

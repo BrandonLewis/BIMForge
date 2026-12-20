@@ -794,10 +794,15 @@ def spatial_issues(f, schema: bool = True, rules: bool = True) -> list[str]:
     return fail
 
 
-def _ifc_spatial_chain_check(model, ifc_path: str, rules: bool = True) -> list[str]:
-    """spatial_issues on the written IFC."""
+def _ifc_spatial_chain_check(model, ifc_path: str, rules: bool = True,
+                             warnings: list | None = None) -> list[str]:
+    """spatial_issues on the written IFC. With `rules` False, a note goes to
+    `warnings` when the schema's rules would have run on this file."""
     import ifcopenshell
-    return spatial_issues(ifcopenshell.open(str(ifc_path)), rules=rules)
+    f = ifcopenshell.open(str(ifc_path))
+    if not rules and warnings is not None and _schema_checked(f):
+        warnings.append(f"schema rules not run: {NO_PYTEST}")
+    return spatial_issues(f, rules=rules)
 
 
 NO_PYTEST = ("the schema's rules need pytest, which ifcopenshell's rule "
@@ -813,28 +818,22 @@ def rules_runnable() -> bool:
     return True
 
 
-def _missing_pytest(exc: BaseException) -> bool:
-    """Whether `exc` is, or was raised from, a missing pytest/_pytest
-    (ifcopenshell.express.rule_executor imports _pytest to run the rules)."""
-    seen = set()
-    while exc is not None and id(exc) not in seen:
-        seen.add(id(exc))
-        if isinstance(exc, ModuleNotFoundError) and (exc.name or "").split(
-                ".")[0] in ("pytest", "_pytest"):
-            return True
-        exc = exc.__cause__ or exc.__context__
-    return False
+def _schema_checked(f) -> bool:
+    """Whether spatial_issues runs the schema on `f` (_ifc4x3_facility_check:
+    an IFC4X3 file with a facility other than a building, or a facility part)."""
+    return f.schema.upper().startswith("IFC4X3") and bool(
+        any(not x.is_a("IfcBuilding") for x in f.by_type("IfcFacility"))
+        or f.by_type("IfcFacilityPart"))
 
 
 def _spatial_chain(rep, model, ifc_path: str) -> None:
     """The spatial chain check, with the schema's rules when they can run.
-    Without pytest the attribute pass runs alone and the report says so,
-    as `est-bim validate` does: the build is not stopped by a missing test
-    library, and a check that did not run is never a pass."""
-    rules = rules_runnable()
-    if not rules:
-        rep.warnings.append(f"schema rules not run: {NO_PYTEST}")
-    _run_contained(rep, _ifc_spatial_chain_check, model, ifc_path, rules)
+    Without pytest the attribute pass runs alone and, where the rules would
+    have run, the report says so as `est-bim validate` does: the build is not
+    stopped by a missing test library, and a check that did not run is never
+    a pass."""
+    _run_contained(rep, _ifc_spatial_chain_check, model, ifc_path,
+                   rules_runnable(), rep.warnings)
 
 
 #: the json_logger statement types the schema's rules log under (ifcopenshell

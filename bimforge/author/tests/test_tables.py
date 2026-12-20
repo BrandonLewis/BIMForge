@@ -13,9 +13,29 @@ def test_parse_station_reads_plus_notation_and_feet():
     assert parse_station("16+91.31") == pytest.approx(1691.31)
     assert parse_station(" 0+05 ") == pytest.approx(5.0)
     assert parse_station(1691.31) == 1691.31
-    for bad in ("11.71.31", "16+", "+91", "abc", "1+2+3", None, True):
+    for bad in ("11.71.31", "16+", "+91", "abc", "1+2+3", None, True,
+                "16+191.31", "16+9.31", "16+91.31 LT", "−16+91.31",
+                "1691.31", float("nan"), float("inf")):
         with pytest.raises(ValueError):
             parse_station(bad)
+
+
+def test_a_high_typo_is_one_problem():
+    """16+91.31 printed as 17+91.31: the row above its neighbours is the
+    problem, and the rows after it are still checked against 16+83.31."""
+    problems, skips = stationed_problems(
+        _rows("16+75.31", "16+83.31", "17+91.31", "16+99.31", "17+07.31"),
+        spacing=8.0)
+    (p,) = problems
+    assert "row 3" in p and "17+91.31" in p and "out of order" in p
+    # its position is lost, so 16+83.31 to 16+99.31 reads as a skip
+    assert skips == ["row 4: 16+83.31 to 16+99.31 skips 1 position (16.00 ft)"]
+
+
+def test_a_high_typo_without_a_spacing_is_one_problem():
+    problems, _ = stationed_problems(_rows(0.0, 3.0, 500.0, 6.0, 9.0))
+    (p,) = problems
+    assert "row 3" in p and "out of order" in p
 
 
 def test_a_station_out_of_order_is_a_problem():
@@ -70,3 +90,26 @@ def test_tables_agree_reports_a_differing_value():
     assert any("pile 112" in m and "no partner" in m for m in out)
     assert len(out) == 3
     assert tables_agree(segments, segments, keys=["tip"], match="pile") == []
+
+
+def test_tables_agree_reports_duplicates_and_compares_each():
+    """A pile listed twice with different tips: both listings are compared,
+    and the duplicate itself is reported."""
+    a = [{"pile": 109, "tip": 16.0}]
+    b = [{"pile": 109, "tip": 16.0}, {"pile": 109, "tip": 18.5}]
+    out = tables_agree(a, b, keys=["tip"], match="pile")
+    assert any("listed 2 times in the second table" in m for m in out)
+    assert any("18.5" in m for m in out)
+    assert len(out) == 2
+    out = tables_agree(b, a, keys=["tip"], match="pile")
+    assert any("listed 2 times in the first table" in m for m in out)
+
+
+def test_tables_agree_matches_109_and_the_text_109():
+    assert tables_agree([{"pile": 109, "tip": 16.0}], [{"pile": "109", "tip": 16.0}],
+                        keys=["tip"], match="pile") == []
+
+
+def test_tables_agree_reports_a_row_without_its_match_key():
+    out = tables_agree([{"tip": 16.0}], [{"tip": 18.0}], keys=["tip"], match="pile")
+    assert out == ["first table, row 1: no pile", "second table, row 1: no pile"]

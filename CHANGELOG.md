@@ -10,12 +10,16 @@ transcribed from the sheets before anything is built from it:
 `stationed_problems(rows, spacing=...)` returns the stations that do not
 parse, do not increase or repeat, and the gaps that are not a whole number
 of spacings, with the gaps of two or more spacings reported apart as skips;
-`tables_agree(a, b, keys, match)` reports rows where two tables disagree or
-one has no partner. `parse_station` reads "16+91.31". Nothing is corrected.
+a row above its neighbours counts once, like one below them.
+`tables_agree(a, b, keys, match)` reports rows where two tables disagree,
+one has no partner, a row has no match value, or a match value is listed
+twice. `parse_station` reads "16+91.31" and refuses "16+191.31". Nothing is
+corrected; nothing calls these yet.
 The post gate's spatial check ran ifcopenshell's schema rules, whose
 executor imports pytest, so a build without pytest stopped there. It now
-runs the attribute pass alone and warns, in the words `est-bim validate`
-uses; `gate.rules_runnable()` says which.
+runs the attribute pass alone and, on a file the rules would have run on,
+warns in the words `est-bim validate` uses; `gate.rules_runnable()` says
+which.
 
 **For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
 its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a

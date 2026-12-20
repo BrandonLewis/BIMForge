@@ -16,6 +16,9 @@ from pathlib import Path
 
 import yaml
 
+# one wording for the build's post gate and est-bim validate
+from bimforge.author.gate import NO_PYTEST
+
 CONTRACT = "bimforge-validate/1"
 #: the sections whose findings fail the file
 FAILING = ("schema", "rules", "alignment", "structure", "takeoff")
@@ -187,8 +190,17 @@ def _covers(doc, schema: str) -> list[str]:
     return [] if schema in versions else versions
 
 
-# one wording for the build's post gate and est-bim validate
-from bimforge.author.gate import NO_PYTEST, _missing_pytest
+def _missing_pytest(exc: BaseException) -> bool:
+    """Whether `exc` is, or was raised from, a missing pytest/_pytest
+    (ifcopenshell.express.rule_executor imports _pytest to run the rules)."""
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc, ModuleNotFoundError) and (exc.name or "").split(
+                ".")[0] in ("pytest", "_pytest"):
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
 
 
 def _schema_sections(f, rules: bool) -> tuple[dict, dict]:
