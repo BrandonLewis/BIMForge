@@ -4,6 +4,23 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For job scripts and families: stationed tables checked (G.14), and the
+post gate without pytest (G.15).** `bimforge.author.tables` checks a table
+transcribed from the sheets before anything is built from it:
+`stationed_problems(rows, spacing=...)` returns the stations that do not
+parse, do not increase or repeat, and the gaps that are not a whole number
+of spacings, with the gaps of two or more spacings reported apart as skips;
+a row above its neighbours counts once, like one below them.
+`tables_agree(a, b, keys, match)` reports rows where two tables disagree,
+one has no partner, a row has no match value, or a match value is listed
+twice. `parse_station` reads "16+91.31" and refuses "16+191.31". Nothing is
+corrected; nothing calls these yet.
+The post gate's spatial check ran ifcopenshell's schema rules, whose
+executor imports pytest, so a build without pytest stopped there. It now
+runs the attribute pass alone and, on a file the rules would have run on,
+warns in the words `est-bim validate` uses; `gate.rules_runnable()` says
+which.
+
 **For takeoffs: a pile's Width is its plan width, and coatings pay by face
 (G.12, G.13).** An upright member (IfcPile, IfcColumn) with a plan
 footprint and a declared pay length wrote `BIMForge_BaseQuantities.Width` as

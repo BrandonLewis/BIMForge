@@ -140,6 +140,52 @@ def test_spatial_issues_can_leave_the_schema_to_its_caller(tmp_path):
     assert gate._ifc_spatial_chain_check(None, str(path)) == with_schema
 
 
+def test_spatial_issues_without_the_rules_keeps_the_attribute_checks(monkeypatch):
+    f = _facility_with_a_rule_break()
+    assert not any("CorrectPredefinedType" in i
+                   for i in gate.spatial_issues(f, rules=False))
+    asked = []
+    real = gate.schema_issues
+    monkeypatch.setattr(gate, "schema_issues",
+                        lambda f, rules=True: asked.append(rules) or real(f, rules))
+    gate.spatial_issues(f, rules=False)
+    assert asked == [False]                      # the attribute pass still runs
+
+
+def test_rules_runnable_is_false_without_pytest(monkeypatch):
+    import sys
+    assert gate.rules_runnable()
+    monkeypatch.setitem(sys.modules, "_pytest", None)
+    assert not gate.rules_runnable()
+
+
+def test_the_post_gate_runs_without_pytest_and_says_so(tmp_path, monkeypatch):
+    """The rule executor imports _pytest; a build without it ran no post gate
+    at all (an ImportError). It now runs the attribute pass and warns, in the
+    words `est-bim validate` uses."""
+    f = _facility_with_a_rule_break()
+    path = tmp_path / "fac.ifc"
+    f.write(str(path))
+    monkeypatch.setattr(gate, "rules_runnable", lambda: False)
+    issues = gate._ifc_spatial_chain_check(None, str(path), rules=False)
+    assert not any("CorrectPredefinedType" in i for i in issues)
+    rep = gate.GateReport()
+    gate._spatial_chain(rep, None, str(path))
+    assert any(gate.NO_PYTEST in w for w in rep.warnings)
+    assert not any("CorrectPredefinedType" in x for x in rep.failures)
+
+
+def test_no_rules_warning_where_the_rules_would_not_have_run(tmp_path, monkeypatch):
+    """A file with no facility never has the schema run on it, so a missing
+    pytest skipped nothing there and the report does not say it did."""
+    path = tmp_path / "plain.ifc"
+    _project().write(str(path))
+    monkeypatch.setattr(gate, "rules_runnable", lambda: False)
+    rep = gate.GateReport()
+    gate._spatial_chain(rep, None, str(path))
+    assert not any(gate.NO_PYTEST in w for w in rep.warnings)
+
+
 @pytest.mark.parametrize("check, fn", [
     ("_ifc_spatial_chain_check", "spatial_issues"),
     ("_ifc_formula_check", "formula_issues"),
