@@ -95,7 +95,8 @@ def stationed_problems(rows: list[dict], *, station: str = "station",
             problems.append(f"{_name(rows, i, label)}: station {sta(s)} does not "
                             f"increase from {sta(prev[1])} ({d:+.2f} ft)")
             continue
-        nxt = next((x for x in stations[i + 1:] if x is not None), None)
+        nxt = next((stations[j] for j in range(i + 1, len(stations))
+                    if stations[j] is not None), None)
         if nxt is not None and prev[1] + tol_ft < nxt < s - tol_ft:
             problems.append(f"{_name(rows, i, label)}: station {sta(s)} is out of "
                             f"order between {sta(prev[1])} and {sta(nxt)}")
