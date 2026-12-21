@@ -47,7 +47,7 @@ from bimforge.author.standard_qto import BIMFORGE_SET, BODY_SET, LEGACY_SETS
 # Measure -> physical dimension, and SI -> pay-unit conversion
 # ----------------------------------------------------------------------------
 MEASURE_DIM = {
-    "GrossArea": "area", "NetArea": "area",
+    "GrossArea": "area", "NetArea": "area", "OuterSurfaceArea": "area",
     "GrossVolume": "volume", "NetVolume": "volume",
     "Length": "length", "Perimeter": "length", "Width": "length", "Height": "length",
     "Count": "count",

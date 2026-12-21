@@ -3,8 +3,11 @@
 * georef REQUIRED from ProjectContext (`allow_local=True` is the explicit
   opt-out — the rebar-pilot regression made local-only-by-accident a named bug);
 * quantities with the L x W invariant: Height is the VOLUME-EQUIVALENT
-  mean height (volume/area) and Length x Width == GrossArea exactly, so a
-  downstream count x L x W x H reproduces GrossVolume to the last decimal
+  mean height (volume/area) and Length x Width == GrossArea exactly (except
+  UPRIGHT_CLASSES, whose Length is a declared pay length up out of the plan
+  footprint), so a downstream count x L x W x H reproduces GrossVolume to the
+  last decimal (for UPRIGHT_CLASSES Height x GrossArea does, and
+  `volume_formula` refuses them the box formula)
   (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported), each in the
   class's standard set or BIMForge_BaseQuantities by
   `bimforge.author.standard_qto` (M.17); the old generic
@@ -238,6 +241,11 @@ def _warn_if_width_is_a_thickness(el, area_ft2: float, length: float,
             f"rectangle, not a section thickness", UserWarning, stacklevel=3)
 
 
+#: classes whose declared length_ft runs up out of a plan footprint, so the
+#: footprint is not Length x Width (base_quantities)
+UPRIGHT_CLASSES = frozenset({"IfcPile", "IfcColumn"})
+
+
 def base_quantities(el, ft_to_m: float):
     """[(ifc entity, quantity name, SI value)] for one element.
 
@@ -275,9 +283,18 @@ def base_quantities(el, ft_to_m: float):
         # override its stated LF pay line (#252). Recompute width from the area
         # so the L x W == GrossArea invariant (check_lxw_volume) still holds:
         # width becomes the mean width implied by the footprint and pay length.
-        if q.get("length_ft") is not None:
-            length_ft = q["length_ft"]
-            if length_ft:
+        # An UPRIGHT class (UPRIGHT_CLASSES: a pile, a column) is the
+        # exception: its area is a plan footprint and its declared length runs
+        # up out of that plan, so dividing the footprint by it gives no width
+        # at all (a 2 ft pile 22.25 ft long came out 0.14 ft wide). It keeps
+        # the declared Length (the pile's pay length, which
+        # Qto_PileBaseQuantities.Length copies and the takeoff reads first)
+        # and takes its Width from the plan rectangle. L x W == GrossArea does
+        # not hold for these classes; Height x GrossArea == GrossVolume does.
+        declared = q.get("length_ft")
+        if declared is not None:
+            length_ft = declared
+            if length_ft and el.ifc_class not in UPRIGHT_CLASSES:
                 width_ft = area / length_ft
         out.append(("IfcQuantityArea", "GrossArea", area * ft_to_m ** 2))
         out.append(("IfcQuantityLength", "Perimeter", perim * ft_to_m))
@@ -356,6 +373,12 @@ def volume_formula(el, family=None) -> str | None:
     if grade == "box" and (q.get("count", 1) or 1) != 1:
         raise ValueError(f"{el.name}: a box formula is one element's volume; "
                          f"count is {q['count']}")
+    if (grade == "box" and el.ifc_class in UPRIGHT_CLASSES
+            and q.get("length_ft") is not None):
+        # Length is the pay length up out of the plan and Width a plan side,
+        # so Length x Width x Height would count the vertical twice
+        raise ValueError(f"{el.name}: an upright {el.ifc_class} with a pay "
+                         f"length takes the section formula, not box")
     formula = VOLUME_FORMULAS[grade]
     if formula:
         # its names may sit in either of the element's two sets (M.17)
