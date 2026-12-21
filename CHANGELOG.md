@@ -4,6 +4,19 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For takeoffs: a pile's Width is its plan width, and coatings pay by face
+(G.12, G.13).** An upright member (IfcPile, IfcColumn) with a plan
+footprint and a declared pay length wrote `BIMForge_BaseQuantities.Width` as
+the footprint divided by that length: a 2 ft pile 22.25 ft long was 0.14 ft
+wide. It now keeps the declared pay length as Length, which
+`Qto_PileBaseQuantities.Length` copies and the takeoff reads first, and takes
+its Width from the plan rectangle; for these classes Length x Width is no
+longer GrossArea, and a `box` volume formula on one is refused (`section`
+is the formula an upright carries). Every other class is unchanged (#252). `OuterSurfaceArea`,
+which elements write from `surface_sf`, is now a measure a pay code can sum
+(an anti-graffiti or sealer item paid by the face it covers), and the takeoff
+IDS lists it.
+
 **For job scripts: a point's station and offset, an offset line's length,
 LandXML to Alignment (W.18).** `Alignment.locate(n, e)` is the inverse of
 `station_offset`: the station and the offset (positive Rt) of a point, from

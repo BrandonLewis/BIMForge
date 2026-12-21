@@ -63,7 +63,7 @@ DIM_DATATYPE = {"length": "IFCLENGTHMEASURE", "area": "IFCAREAMEASURE",
 # map may declare. Width, Height and Perimeter only dimension an element.
 # validate.measure_issues and the coverage document read them.
 SUMMABLE = ("Count", "GrossVolume", "NetVolume", "GrossArea", "NetArea",
-            "Length", "GrossWeight", "NetWeight", "Weight",
+            "OuterSurfaceArea", "Length", "GrossWeight", "NetWeight", "Weight",
             # a wall's GrossArea as its standard footprint, and an
             # earthwork's volumes, as the standard sets name them (M.17)
             "GrossFootPrintArea", "GrossFootprintArea",
