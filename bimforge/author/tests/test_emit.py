@@ -2573,3 +2573,15 @@ def test_a_horizontal_swept_member_keeps_252():
     assert q["Width"] == pytest.approx(2.0)
     assert q["GrossArea"] == pytest.approx(200.0)
     assert q["Height"] == pytest.approx(3.0)
+
+
+@pytest.mark.parametrize("ifc_class", ["IfcPile", "IfcColumn"])
+def test_an_upright_member_is_refused_the_box_formula(ifc_class):
+    """Length x Width x Height would count the pay length twice (some
+    880 cf for a 70 cf pile); the section formula is the one an upright
+    carries."""
+    from bimforge.author.emit_ifc import volume_formula
+    el = _round_pile(ifc_class)
+    el.volume_formula = "box"
+    with pytest.raises(ValueError, match="section formula, not box"):
+        volume_formula(el)

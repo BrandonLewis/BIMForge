@@ -6,7 +6,8 @@
   mean height (volume/area) and Length x Width == GrossArea exactly (except
   UPRIGHT_CLASSES, whose Length is a declared pay length up out of the plan
   footprint), so a downstream count x L x W x H reproduces GrossVolume to the
-  last decimal
+  last decimal (for UPRIGHT_CLASSES Height x GrossArea does, and
+  `volume_formula` refuses them the box formula)
   (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported), each in the
   class's standard set or BIMForge_BaseQuantities by
   `bimforge.author.standard_qto` (M.17); the old generic
@@ -372,6 +373,12 @@ def volume_formula(el, family=None) -> str | None:
     if grade == "box" and (q.get("count", 1) or 1) != 1:
         raise ValueError(f"{el.name}: a box formula is one element's volume; "
                          f"count is {q['count']}")
+    if (grade == "box" and el.ifc_class in UPRIGHT_CLASSES
+            and q.get("length_ft") is not None):
+        # Length is the pay length up out of the plan and Width a plan side,
+        # so Length x Width x Height would count the vertical twice
+        raise ValueError(f"{el.name}: an upright {el.ifc_class} with a pay "
+                         f"length takes the section formula, not box")
     formula = VOLUME_FORMULAS[grade]
     if formula:
         # its names may sit in either of the element's two sets (M.17)
