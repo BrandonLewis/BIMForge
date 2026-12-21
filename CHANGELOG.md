@@ -11,10 +11,27 @@ the footprint divided by that length: a 2 ft pile 22.25 ft long was 0.14 ft
 wide. It now keeps the declared pay length as Length, which
 `Qto_PileBaseQuantities.Length` copies and the takeoff reads first, and takes
 its Width from the plan rectangle; for these classes Length x Width is no
-longer GrossArea. Every other class is unchanged (#252). `OuterSurfaceArea`,
+longer GrossArea, and a `box` volume formula on one is refused (`section`
+is the formula an upright carries). Every other class is unchanged (#252). `OuterSurfaceArea`,
 which elements write from `surface_sf`, is now a measure a pay code can sum
 (an anti-graffiti or sealer item paid by the face it covers), and the takeoff
 IDS lists it.
+
+**For job scripts: a point's station and offset, an offset line's length,
+LandXML to Alignment (W.18).** `Alignment.locate(n, e)` is the inverse of
+`station_offset`: the station and the offset (positive Rt) of a point, from
+the foot of the perpendicular on a tangent or the radial on a curve (a
+loop curve turning more than 180 degrees included). A point beyond either
+end, or in the gap outside an angle point, is refused, never put at the
+nearest end. `Alignment.offset_length(s0, s1, offset, side)` is the exact
+length of a line offset from the alignment, shorter on the inside of a
+curve. It refuses stations off either end, an offset that reaches a curve's
+centre, and an angle point inside the range, where the legs' sum is not the
+offset line's length (`allow_kinks=True` sums them anyway).
+`landxml.alignments(paths)` returns `{name: Alignment}` through
+`read_landxml`'s gate. Also: `load_alignments` caches a file by its
+content, not its mtime, so a file rewritten within one timestamp tick is
+read again (it made a placement test fail by timing alone).
 
 **For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
 its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
