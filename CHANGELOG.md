@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.144 — 2026-12-21
 
 **For job scripts and families: stationed tables checked (G.14), and the
 post gate without pytest (G.15).** `bimforge.author.tables` checks a table
