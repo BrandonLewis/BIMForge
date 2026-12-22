@@ -37,7 +37,7 @@ from bimforge.author.alignment import poly_area
 from bimforge.author.ifc_styles import (material_category, resolve_surface,
                                         sanitize_pack)
 from bimforge.author.paycodes import classification_source
-from bimforge.author.standard_qto import place, write_set
+from bimforge.author.standard_qto import UPRIGHT_CLASSES, place, write_set
 from bimforge.author.primitives import (
     ARC_SEGMENTS, equal_area_polygon_radius, exact_of,
     taper_prism_triangles)
@@ -240,10 +240,6 @@ def _warn_if_width_is_a_thickness(el, area_ft2: float, length: float,
             f"on {area_ft2:,.1f} sf - width_ft should be a side of the plan "
             f"rectangle, not a section thickness", UserWarning, stacklevel=3)
 
-
-#: classes whose declared length_ft runs up out of a plan footprint, so the
-#: footprint is not Length x Width (base_quantities)
-UPRIGHT_CLASSES = frozenset({"IfcPile", "IfcColumn"})
 
 
 def base_quantities(el, ft_to_m: float):

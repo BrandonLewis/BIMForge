@@ -2,6 +2,19 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For takeoffs: an upright member paid by length carries its volume.** Since
+0.1.144 a pile's or a column's Width is a plan side while its Height is still
+GrossVolume / GrossArea, the length again, so Length x Width x Height counts
+the vertical twice: some 880 cf for a 2 ft pile 22.25 ft long that holds
+70 cf. A consumer that took a volume from L x W x H when an element had no
+`cy` (a structure section built from an LF pile) was off by that much.
+`ifc_takeoff.element_entry` now gives an IfcPile or IfcColumn element its
+GrossVolume (or NetVolume) as `cy` whatever measure the row sums, so the
+volume travels with it. `UPRIGHT_CLASSES` moved to
+`bimforge.author.standard_qto`; `emit_ifc` still exports it.
+
 ## 0.1.144 — 2026-12-21
 
 **For job scripts and families: stationed tables checked (G.14), and the

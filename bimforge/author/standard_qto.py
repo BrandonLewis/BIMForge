@@ -47,6 +47,10 @@ from functools import lru_cache
 from pathlib import Path
 from types import MappingProxyType
 
+#: classes whose declared length_ft runs up out of a plan footprint, so the
+#: footprint is not Length x Width (emit_ifc.base_quantities), and Length x
+#: Width x Height is not the volume (ifc_takeoff.element_entry)
+UPRIGHT_CLASSES = frozenset({"IfcPile", "IfcColumn"})
 #: BIMForge's own set: every quantity the class's standard set does not take
 BIMFORGE_SET = "BIMForge_BaseQuantities"
 #: the old generic sets: written through 0.1.135, not from 0.1.136;

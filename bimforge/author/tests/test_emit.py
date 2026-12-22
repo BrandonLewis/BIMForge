@@ -2548,6 +2548,24 @@ def test_a_piles_standard_length_in_the_file_is_its_pay_length(tmp_path):
     assert 1.7 <= q["BIMForge_BaseQuantities"]["Width"] * scale <= 2.0
 
 
+def test_a_pile_paid_by_length_takes_off_with_its_volume(tmp_path):
+    """A pile pays by LF, and its takeoff element carries the pile's own
+    volume as cy: Length x Width x Height would be some 880 cf for this
+    70 cf pile, since Height is the length again."""
+    import math
+    from bimforge.bim.ifc_takeoff import build_takeoff
+    m = _fixture_model()
+    m.add(_round_pile())
+    out = tmp_path / "pile.ifc"
+    emit_ifc(m, str(out))
+    takeoff, _ = build_takeoff(
+        str(out), {"codes": {"P": {"measure": "Length", "unit": "LF"}}})
+    (row,) = [r for r in takeoff["rows"] if r["cost_code"] == "P"]
+    assert row["quantity"] == pytest.approx(22.25, rel=1e-4)
+    (el,) = row["elements"]
+    assert el["cy"] * 27 == pytest.approx(math.pi * 22.25, rel=1e-3)
+
+
 def test_a_horizontal_footprint_member_keeps_252():
     """Off the upright classes, a declared length beats the plan rectangle
     and Width is the footprint over it (L x W == GrossArea), even for a
