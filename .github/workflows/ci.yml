@@ -54,7 +54,9 @@ jobs:
         if: matrix.python-version == '3.13'
         run: |
           pip install pip-audit
-          pip-audit --skip-editable
+          # CVE-2026-137940: pillow 13.0.0 (the terrain extra), no fixed
+          # release yet. Remove this ignore once pillow ships a fix.
+          pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
   checks:
     runs-on: ubuntu-latest
