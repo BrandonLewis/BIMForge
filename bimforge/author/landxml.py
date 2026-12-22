@@ -215,3 +215,18 @@ def read_landxml(paths, tol_ft: float = 0.01, kink_deg: float = 0.01) -> dict:
                                f"EPSG codes {sorted(epsgs)}")
     return {"epsg": epsgs.pop() if epsgs else None, "tol_ft": tol_ft,
             "alignments": aligns}
+
+
+def alignments(paths, tol_ft: float = 0.01, kink_deg: float = 0.01) -> dict:
+    """LandXML files -> {name: Alignment}, through `read_landxml`'s gate.
+
+    The horizontal only, as `read_landxml` reads it. An alignment split at an
+    angle point comes back as its stationed pieces ("K [1/2]", "K [2/2]"),
+    each its own Alignment, so `Alignment.locate`'s angle-point refusal never
+    fires on a LandXML line: a point in that gap is refused by each piece as
+    before its start or beyond its end. The file's CRS (`read_landxml`'s
+    "epsg") is not carried; read it there when it is needed."""
+    from bimforge.author.alignment import Alignment
+
+    return {rec["name"]: Alignment(rec["pob"], rec["run"], name=rec["name"])
+            for rec in read_landxml(paths, tol_ft, kink_deg)["alignments"]}

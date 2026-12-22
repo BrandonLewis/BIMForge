@@ -732,8 +732,11 @@ def _ifc_formula_check(model, ifc_path: str,
     return formula_issues(ifcopenshell.open(str(ifc_path)), tol)
 
 
-def spatial_issues(f, schema: bool = True) -> list[str]:
+def spatial_issues(f, schema: bool = True, rules: bool = True) -> list[str]:
     """Every storey must be reachable from IfcProject through IfcRelAggregates.
+
+    `rules=False` runs the schema's attribute checks without its WHERE and
+    global rules (they need pytest; see `rules_runnable`).
 
     The check none of the others could be: `ifcopenshell.validate()` returns
     0 issues on a storey with no building and `geom.iterator` builds every
@@ -786,15 +789,51 @@ def spatial_issues(f, schema: bool = True) -> list[str]:
                 f"'{rel.RelatingStructure.Name}', which is not reachable "
                 "from IfcProject")
     if f.schema.upper().startswith("IFC4X3"):
-        fail += _ifc4x3_facility_check(f, reached, schema=schema)
+        fail += _ifc4x3_facility_check(f, reached, schema=schema, rules=rules)
     fail += _products_reach_site(f)
     return fail
 
 
-def _ifc_spatial_chain_check(model, ifc_path: str) -> list[str]:
-    """spatial_issues on the written IFC."""
+def _ifc_spatial_chain_check(model, ifc_path: str, rules: bool = True,
+                             warnings: list | None = None) -> list[str]:
+    """spatial_issues on the written IFC. With `rules` False, a note goes to
+    `warnings` when the schema's rules would have run on this file."""
     import ifcopenshell
-    return spatial_issues(ifcopenshell.open(str(ifc_path)))
+    f = ifcopenshell.open(str(ifc_path))
+    if not rules and warnings is not None and _schema_checked(f):
+        warnings.append(f"schema rules not run: {NO_PYTEST}")
+    return spatial_issues(f, rules=rules)
+
+
+NO_PYTEST = ("the schema's rules need pytest, which ifcopenshell's rule "
+             "executor imports (pip install bimforge[ids])")
+
+
+def rules_runnable() -> bool:
+    """Whether ifcopenshell's rule executor can run: it imports _pytest."""
+    try:
+        import _pytest  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def _schema_checked(f) -> bool:
+    """Whether spatial_issues runs the schema on `f` (_ifc4x3_facility_check:
+    an IFC4X3 file with a facility other than a building, or a facility part)."""
+    return f.schema.upper().startswith("IFC4X3") and bool(
+        any(not x.is_a("IfcBuilding") for x in f.by_type("IfcFacility"))
+        or f.by_type("IfcFacilityPart"))
+
+
+def _spatial_chain(rep, model, ifc_path: str) -> None:
+    """The spatial chain check, with the schema's rules when they can run.
+    Without pytest the attribute pass runs alone and, where the rules would
+    have run, the report says so as `est-bim validate` does: the build is not
+    stopped by a missing test library, and a check that did not run is never
+    a pass."""
+    _run_contained(rep, _ifc_spatial_chain_check, model, ifc_path,
+                   rules_runnable(), rep.warnings)
 
 
 #: the json_logger statement types the schema's rules log under (ifcopenshell
@@ -912,7 +951,8 @@ def unhosted_cut_issues(f) -> list[str]:
             if not getattr(cut, "VoidsElements", None)]
 
 
-def _ifc4x3_facility_check(f, reached, schema: bool = True) -> list[str]:
+def _ifc4x3_facility_check(f, reached, schema: bool = True,
+                           rules: bool = True) -> list[str]:
     """The IFC4X3 facility tree (#318): every facility hangs off the IfcSite,
     every facility part off a facility, and no part is empty — then the file
     must pass ifcopenshell.validate (the 4X3 path writes entities and
@@ -944,7 +984,7 @@ def _ifc4x3_facility_check(f, reached, schema: bool = True) -> list[str]:
                 f"spatial tree: {part.is_a()} '{part.Name}' is empty — a part "
                 "that contains nothing is a navigation dead end")
     if schema and (facilities or parts):
-        issues = schema_issues(f)
+        issues = schema_issues(f, rules)
         fail += [f"ifcopenshell.validate: {msg}" for msg in issues[:20]]
         if len(issues) > 20:
             fail.append(f"ifcopenshell.validate: ... {len(issues) - 20} more")
@@ -1319,7 +1359,7 @@ def run_post(model, outputs: dict, paycodes=None,
         with quiet_stdout():
             _run_contained(rep, _ifc_mesh_check, model, outputs["ifc"],
                            mesh_tol)
-        _run_contained(rep, _ifc_spatial_chain_check, model, outputs["ifc"])
+        _spatial_chain(rep, model, outputs["ifc"])
         _run_contained(rep, _ifc_representation_type_check, model,
                        outputs["ifc"])
         _run_contained(rep, _ifc_formula_check, model, outputs["ifc"])

@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 from bimforge.author.alignment import Alignment
-from bimforge.author.landxml import LandXMLGateError, convert, read_landxml
+from bimforge.author.landxml import LandXMLGateError, alignments, convert, read_landxml
 
 NS = "http://www.landxml.org/schema/LandXML-1.2"
 
@@ -65,6 +65,19 @@ def test_an_angle_point_splits_the_alignment_into_stationed_pieces(tmp_path):
     assert [r["name"] for r in recs] == ["K [1/2]", "K [2/2]"]
     assert recs[0]["kinks_deg"] == [45.0]
     assert recs[1]["pob"]["station"] == pytest.approx(100.0)
+
+
+def test_alignments_returns_alignment_objects_by_name(tmp_path):
+    als = alignments([_write(tmp_path, "k.xml", _xml(KINKED))])
+    assert list(als) == ["K [1/2]", "K [2/2]"]
+    assert all(isinstance(a, Alignment) for a in als.values())
+    assert (als["K [1/2]"].s_start, als["K [1/2]"].s_end) == (0.0, pytest.approx(100.0))
+    assert (als["K [2/2]"].s_start, als["K [2/2]"].s_end) == (
+        pytest.approx(100.0), pytest.approx(200.0))
+    # the gate still runs
+    gap = TCT.replace(_line(300, 200, 300, 300), _line(300, 201, 300, 300))
+    with pytest.raises(LandXMLGateError):
+        alignments([_write(tmp_path, "d.xml", _xml(gap))])
 
 
 def test_a_repeat_with_identical_geometry_is_kept_once(tmp_path):

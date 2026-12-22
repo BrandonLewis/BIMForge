@@ -16,6 +16,9 @@ from pathlib import Path
 
 import yaml
 
+# one wording for the build's post gate and est-bim validate
+from bimforge.author.gate import NO_PYTEST
+
 CONTRACT = "bimforge-validate/1"
 #: the sections whose findings fail the file
 FAILING = ("schema", "rules", "alignment", "structure", "takeoff")
@@ -185,10 +188,6 @@ def _covers(doc, schema: str) -> list[str]:
     versions = sorted({v for spec in doc.specifications
                        for v in (spec.ifcVersion or ())})
     return [] if schema in versions else versions
-
-
-NO_PYTEST = ("the schema's rules need pytest, which ifcopenshell's rule "
-             "executor imports (pip install bimforge[ids])")
 
 
 def _missing_pytest(exc: BaseException) -> bool:
