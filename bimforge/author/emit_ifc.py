@@ -3,8 +3,11 @@
 * georef REQUIRED from ProjectContext (`allow_local=True` is the explicit
   opt-out — the rebar-pilot regression made local-only-by-accident a named bug);
 * quantities with the L x W invariant: Height is the VOLUME-EQUIVALENT
-  mean height (volume/area) and Length x Width == GrossArea exactly, so a
-  downstream count x L x W x H reproduces GrossVolume to the last decimal
+  mean height (volume/area) and Length x Width == GrossArea exactly (except
+  UPRIGHT_CLASSES, whose Length is a declared pay length up out of the plan
+  footprint), so a downstream count x L x W x H reproduces GrossVolume to the
+  last decimal (for UPRIGHT_CLASSES Height x GrossArea does, and
+  `volume_formula` refuses them the box formula)
   (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported), each in the
   class's standard set or BIMForge_BaseQuantities by
   `bimforge.author.standard_qto` (M.17); the old generic
@@ -31,6 +34,8 @@ import warnings
 import numpy as np
 
 from bimforge.author.alignment import poly_area
+from bimforge.author.model import ElementRef
+from bimforge.bim import fills
 from bimforge.author.ifc_styles import (material_category, resolve_surface,
                                         sanitize_pack)
 from bimforge.author.paycodes import classification_source
@@ -238,6 +243,11 @@ def _warn_if_width_is_a_thickness(el, area_ft2: float, length: float,
             f"rectangle, not a section thickness", UserWarning, stacklevel=3)
 
 
+#: classes whose declared length_ft runs up out of a plan footprint, so the
+#: footprint is not Length x Width (base_quantities)
+UPRIGHT_CLASSES = frozenset({"IfcPile", "IfcColumn"})
+
+
 def base_quantities(el, ft_to_m: float):
     """[(ifc entity, quantity name, SI value)] for one element.
 
@@ -275,9 +285,18 @@ def base_quantities(el, ft_to_m: float):
         # override its stated LF pay line (#252). Recompute width from the area
         # so the L x W == GrossArea invariant (check_lxw_volume) still holds:
         # width becomes the mean width implied by the footprint and pay length.
-        if q.get("length_ft") is not None:
-            length_ft = q["length_ft"]
-            if length_ft:
+        # An UPRIGHT class (UPRIGHT_CLASSES: a pile, a column) is the
+        # exception: its area is a plan footprint and its declared length runs
+        # up out of that plan, so dividing the footprint by it gives no width
+        # at all (a 2 ft pile 22.25 ft long came out 0.14 ft wide). It keeps
+        # the declared Length (the pile's pay length, which
+        # Qto_PileBaseQuantities.Length copies and the takeoff reads first)
+        # and takes its Width from the plan rectangle. L x W == GrossArea does
+        # not hold for these classes; Height x GrossArea == GrossVolume does.
+        declared = q.get("length_ft")
+        if declared is not None:
+            length_ft = declared
+            if length_ft and el.ifc_class not in UPRIGHT_CLASSES:
                 width_ft = area / length_ft
         out.append(("IfcQuantityArea", "GrossArea", area * ft_to_m ** 2))
         out.append(("IfcQuantityLength", "Perimeter", perim * ft_to_m))
@@ -356,6 +375,12 @@ def volume_formula(el, family=None) -> str | None:
     if grade == "box" and (q.get("count", 1) or 1) != 1:
         raise ValueError(f"{el.name}: a box formula is one element's volume; "
                          f"count is {q['count']}")
+    if (grade == "box" and el.ifc_class in UPRIGHT_CLASSES
+            and q.get("length_ft") is not None):
+        # Length is the pay length up out of the plan and Width a plan side,
+        # so Length x Width x Height would count the vertical twice
+        raise ValueError(f"{el.name}: an upright {el.ifc_class} with a pay "
+                         f"length takes the section formula, not box")
     formula = VOLUME_FORMULAS[grade]
     if formula:
         # its names may sit in either of the element's two sets (M.17)
@@ -2552,6 +2577,10 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                       else [el.geometry]):
                 if isinstance(g, dict) and g.get("provenance"):
                     prov.update(g["provenance"])
+            # another element named in the record is written as its GlobalId
+            prov = {k: ctx.guid(_gk(scope, v.guid_key))
+                    if isinstance(v, ElementRef) else v
+                    for k, v in prov.items()}
             if prov:
                 pset = run("pset.add_pset", f, product=product,
                            name="BIMForge_Terrain")
@@ -2652,6 +2681,17 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             run("group.assign_group", f,
                 products=[by_name[n] for n in members], group=grp)
 
+        # G.10h: a fill names the cut it was placed back into
+        for el in m.elements:
+            if el.fills is None:
+                continue
+            cut = m.element(el.fills) if el.fills in by_name else None
+            if cut is None or cut.ifc_class != "IfcEarthworksCut":
+                raise ValueError(f"{el.name!r} fills {el.fills!r}, which is "
+                                 f"not an IfcEarthworksCut of the model")
+            fills.write_fill(f, by_name[el.fills], by_name[el.name],
+                             ctx.guid(_gk(scope, f"fills/{el.guid_key}")))
+
     # annotations (issue #195): instanced IfcAnnotation, only when a model
     # carries a plan — so every family that emits none is byte-identical to
     # before (no annotation context, no IfcAnnotation created). The Plan/
@@ -2702,6 +2742,8 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                      for name in m.assemblies}
         assigned |= {ctx.guid(_gk(scope, f"group/{name}"))
                      for name in (getattr(m, "groups", None) or {})}
+        assigned |= {ctx.guid(_gk(scope, f"fills/{el.guid_key}"))
+                     for el in m.elements if el.fills is not None}
         assigned |= {ctx.guid(_annotation_guid_key(scope, i, plan))
                      for i, plan in enumerate(getattr(m, "annotations", None)
                                               or [])}

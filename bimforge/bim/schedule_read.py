@@ -422,13 +422,13 @@ def task_elements(model, name: str | None = None) -> dict[str, list[dict]]:
     Reads both directions a 4D model uses: outputs (`IfcRelAssignsToProduct`,
     what embed_schedule writes for what a task builds since #60 and Bonsai
     playback wants) and inputs (`IfcRelAssignsToProcess`, what it writes for
-    what a DEMOLITION / DISMANTLE / REMOVAL task takes away since #182, and
-    for every link before #60). A crew assigned the same way is a resource,
-    not a product, and is not listed (`crews_of` reads it). Each link is
-    `{"global_id", "name", "direction": "input" | "output"}`, in file order,
-    with the same element+direction listed once. `name` limits the map to
-    one IfcWorkSchedule's tasks (as read_schedule picks it); None reads
-    every IfcTask. Ids are `task_id`, the ones read_schedule returns.
+    what a DEMOLITION / DISMANTLE / DISPOSAL / REMOVAL task takes away since
+    #182, and for every link before #60). A crew assigned the same way is a
+    resource, not a product, and is not listed (`crews_of` reads it). Each
+    link is `{"global_id", "name", "direction": "input" | "output"}`, in
+    file order, with the same element+direction listed once. `name` limits
+    the map to one IfcWorkSchedule's tasks (as read_schedule picks it); None
+    reads every IfcTask. Ids are `task_id`, the ones read_schedule returns.
     """
     if name is not None:
         tasks = [t for t, _ in _schedule_tasks(_work_schedule(model, name))]

@@ -220,13 +220,19 @@ def add_surface(model, name, role, verts, tris, provenance,
                                faces)))
 
 
+#: The ObjectType of the ground a dig takes away (earthwork_grades): ground,
+#: not a design surface, so it is contained and read as the ground is.
+EXCAVATED_MATERIAL = "EXCAVATEDMATERIAL"
+
+
 def is_ground_surface(el) -> bool:
-    """The element is a ground surface: the existing ground (TERRAIN) or a
-    design surface add_surface writes. Each is contained in the IfcSite."""
+    """The element is ground: the existing ground (TERRAIN), a design
+    surface add_surface writes, or the excavated material a dig takes away.
+    Each is contained in the IfcSite."""
     return is_terrain(el) or (
         el.ifc_class == "IfcGeographicElement"
         and (el.predefined_type or "").upper() == "USERDEFINED"
-        and el.object_type in SURFACE_ROLES.values())
+        and el.object_type in (*SURFACE_ROLES.values(), EXCAVATED_MATERIAL))
 
 
 def to_model_frame(el, ctx) -> None:

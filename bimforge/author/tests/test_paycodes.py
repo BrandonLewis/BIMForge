@@ -180,3 +180,48 @@ def test_measure_weight_resolves_to_the_gross_weight_qto_emit_ifc_writes(tmp_pat
         str(out), {"codes": {"S-STL": {"measure": "Weight", "unit": "LBS"}}})
     assert takeoff2["rows"][0]["quantity"] == pytest.approx(980.0, rel=1e-6)
     assert not warnings2
+
+
+def test_outer_surface_area_is_a_known_measure():
+    """A coating paid by the face it covers (anti-graffiti, sealer) sums the
+    OuterSurfaceArea emit_ifc writes from `surface_sf`."""
+    pc = from_dict({
+        "rules": [{"match": r"(?i)wall", "group": "coat"}],
+        "groups": {"coat": {"measure": "OuterSurfaceArea"}},
+        "codes": {"C-AG": {"group": "coat", "measure": "OuterSurfaceArea", "unit": "SF"}},
+    })
+    assert pc.codes["C-AG"]["measure"] == "OuterSurfaceArea"
+
+
+def test_takeoff_sums_outer_surface_area(tmp_path):
+    import uuid
+    pytest.importorskip("ifcopenshell")
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.model import StructureModel
+    from bimforge.author.paycodes import apply
+    from bimforge.author.primitives import Prism
+    from bimforge.author.project import ProjectContext
+    from bimforge.bim.ifc_takeoff import build_takeoff
+
+    pc = from_dict({
+        "rules": [{"match": r"(?i)wall", "group": "coat"}],
+        "groups": {"coat": {"measure": "OuterSurfaceArea"}},
+        "codes": {"C-AG": {"group": "coat", "measure": "OuterSurfaceArea", "unit": "SF"}},
+    })
+    m = StructureModel("f", ProjectContext(name="f", epsg=2226, base_e=6_594_000.0,
+                                           base_n=1_943_000.0, base_h=200.0,
+                                           guid_ns=uuid.UUID(int=1)))
+    p = Prism("wall panel", [(0, 0), (10, 0), (10, 1), (0, 1)], z_bot=0.0, z_top=6.0,
+              ifc="IfcWall")
+    m.add(Element.from_geometry(p.name, p, ifc_class="IfcWall",
+                                quantities={"surface_sf": 120.0}))
+    apply(m, pc)
+    out = tmp_path / "wall.ifc"
+    emit_ifc(m, str(out), pc)
+    takeoff, warnings = build_takeoff(str(out), pc.takeoff_map(m.codes_used()))
+    (row,) = takeoff["rows"]
+    assert row["unit"] == "SF"
+    # EPSG 2226 is in US survey feet and SF converts by the international
+    # foot: 4 ppm, the same on every area measure
+    assert row["quantity"] == pytest.approx(120.0, rel=1e-5)
+    assert not warnings

@@ -4,6 +4,183 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For IFC readers: grades in the schedule (G.10h).** `est-bim schedule`
+links what is derived from an earthwork to the tasks of its source: a
+structure excavation's EXCAVATIONGRADE is an output of the task that digs
+the pit, a backfill's BACKFILLGRADE an output of the task that places it,
+and the EXCAVATIONGRADE an input of the task that places the backfill
+filling that pit, so a 4D view shows the dig's bottom while the pit is
+open. Put digs on CONSTRUCTION tasks (not REMOVAL): the task makes the pit
+and its grade. `EmbedReport.derived_assignments` counts these links.
+
+**For IFC readers: inputs are taken away under any task with outputs.**
+`schedule_state` (and with it `kml --schedule`, the dashboard and the GIS
+export) read an element by its task's type alone. An element linked as an
+input (IfcRelAssignsToProcess) of a task that also has outputs now
+disappears at the task's start whatever its type, as IFC and Bonsai have
+it. A task that links inputs only is read by its type, as before, so files
+written before #60 play back unchanged.
+
+**For spec authors: the ground a dig takes away (`roles: [material]`).**
+`surfaces: [{source: earthwork, roles: [..., material]}]` adds an
+EXCAVATEDMATERIAL for each structure excavation: the cut's own closed
+solid, an IfcGeographicElement USERDEFINED in the IfcSite with no pay code,
+read as ground (federation, takeoff and readiness skip it). It is an input
+of the dig, so it stands until the dig starts: viewers draw the cut's void
+in the ground from the first day and animate no void, but every one shows
+and hides a solid. The default roles are unchanged.
+
+**For IFC readers: a backfill names the excavation it fills.** Each
+structure backfill is related to its IfcEarthworksCut by
+IfcRelInterferesElements (the cut relating, the fill related,
+InterferenceType `FILL`, ImpliedOrder true). `derive_backfill` names its pit
+(`Element.fills`); any other structure backfill is placed in the excavation
+holding most of its volume when grades are asked for
+(`earthwork_grades.link_fills`). IFC's documented link, IfcRelFillsElement,
+cannot relate a cut as the schema stands (buildingSMART
+IFC4.x-development#1294); `bimforge.bim.fills` reads both.
+
+**For IFC readers: a grade's `DerivedFrom` is its source's GlobalId.** In
+BIMForge_Terrain, `DerivedFrom` held the source earthwork's Name since
+0.1.143; it now holds its GlobalId, with `DerivedFromName` beside it.
+
+**DISPOSAL is a removal (#182).** A DISPOSAL task takes its elements as
+inputs, as DEMOLITION, DISMANTLE and REMOVAL do, matching what
+`schedule_state` already read.
+
+**For takeoff and BidSheet: a box culvert's bars are modelled, one element
+a bar (D80/D81).** The `box-culvert` family wrote one "reinforcing" element
+per culvert, weighed off the table's LB/LF. It now places every bar the
+2025 D80 and D81 TYPICAL SECTIONs draw, each its own IfcReinforcingBar
+named by mark, size and number ("C1 box culvert reinforcing b #6 1"): the b
+bars on each outside wall to DIMENSION "B", each cell's a (180 hooks on
+spans 4 to 8 ft, tilted along the barrel where they would meet the far
+face's bars, as D82 allows; legs on 10 to 14 ft), e, D81's long and short f
+and its h, the "i" bars, and the #4 longitudinals on every face with the
+corner bars, at 2" cover, no two bars overlapping. Bar lengths not
+dimensioned on the sheets are read off the drawn geometry; laps, the
+paving notch and D82's parapet, cutoff and opening bars are not placed.
+The LB/LF stays on the row as a check: every row of both sheets weighs
+within 20% of it. **Tables need new columns:** every row now needs `B_ft`
+and `i`, and a double box's `f`, `h` and `Bm_ft`; the pack
+(`caltrans/2025/d80-box-culvert`) carries them for all 168 rows, and a row
+without them is refused. The example tables file gains them, and its single
+8x5 rows' a spacing is corrected to the sheet's (#6 @ 5 at 10 ft of cover,
+#6 @ 4.5 at 20 ft; they were swapped). **GlobalIds:** the example's block
+is re-recorded. The two "reinforcing" elements are gone and the bars are
+new elements; the barrels keep their ids. **The example's barrels are now
+10 ft (were 40 ft):** a bar is a meshed element in the build's gate, so a
+40 ft example built in about 300 s; 10 ft builds in about 80 s and still
+places every mark and rule the 40 ft one did.
+
+**For estimators: the D90 headwall counts each volume once (G.2e).** The
+example's five overlaps are gone. Each wingwall now stands on the footing's
+own sections, so its base lies on the footing's top: the HWIN wings had 0.77
+and 0.17 cf inside their swept footing (and the right one a 0.18 cf gap over
+it), and the EWOUT left wing 0.11 cf in its stepped footing. The stepped
+footing's first riser at each corner is cut parallel to the corner's mitre
+(square to the wing it folded the footing over itself; a footing that folds
+is now refused): the EWOUT footing is 0.52 cf smaller. The barrier, B11-80's
+Type 836A (the Type 836 on a wall), starts at its construction joint, at the
+top of the haunch (2025 Standard Plans B11-80 / D90): the haunch (1'-0" drop
+and 1:1 soffit) moves from the rail into the walls it sits on, so the EWOUT
+rail is 31.52 cf smaller (116.30 cf) and the panel and wings 10.60, 10.56
+and 10.35 cf larger; the rail rode the line of layout and now rides the
+walls' tops. The rail is paid as 839742 CONCRETE BARRIER (TYPE 836A), LF, by
+the length along its top, measured along the wall's line of layout at the
+rail's top (2025 Standard Specifications 83-3.04: 33.33 ft, was 30 ft in
+plan), not as 510092 headwall concrete, with tracking codes for its concrete
+(B836A-CONC) and its bars (B836A-REBAR): the long bars, ties and the
+haunch's #4 Cont and #5 U, which are the barrier sheet's (B11-80). The
+barrier's bars are now sized on that length too, so the EWOUT barrier steel
+grows 111.1 lb: long 375.5 to 417.2 lb, ties 46 to 50 (423.4 to 460.3 lb),
+haunch dowels 93 to 102 (291.0 to 319.2 lb), haunch continuous 40.1 to 44.5
+lb, which moves from the headwall steel to the barrier's. No element's
+GlobalId moves; the three new classification relationships come ahead of six
+of the example's other roots in the file-order sweep (its material, spatial
+containment and aggregation relationships), which renumber, and the D90
+example's recorded roots are re-recorded.
+
+**For IFC readers: the D90 culvert headwall is typed (X.6, M.1, M.2), and
+its walls and footing are routed (M.8).** Every concrete element of a
+`culvert-headwall` structure is typed by a family dictionary class, with a
+class reference to it (M.1). The A and B of D90's Types A and B are the
+wingwalls' (D90's elevation draws one headwall with a Type A wing on one
+side and a Type B wing on the other), so the panel and footing, Section
+B-B's Retaining Wall Type 1, are one class under either: "Culvert headwall
+Type A/B" (IfcWall, now RETAININGWALL, as its wingwalls are) and "Culvert
+headwall Type A/B footing" (IfcFooting STRIP_FOOTING), with wings of either
+type, one of each, or none; `wall_type: C` makes them "Culvert headwall Type
+C" and "Culvert headwall Type C footing", with "Culvert headwall Type C
+cutoff wall" (IfcFooting STRIP_FOOTING). Each wingwall is "Culvert headwall
+wingwall Type A" or "Type B" by its own type (IfcWall RETAININGWALL; D90's
+pipe-culvert wingwalls, not D84's box-culvert ones). All carry Reference D90
+(2025 Standard Plans D90). The barrier rail is "Concrete barrier Type 836A"
+(IfcWall, now PARAPET, as the 842 and 732SW barriers are), B11-80's barrier
+on a retaining wall or wingwall, Reference B11-80 (2025 Standard Plans
+B11-80). The walls and footing carry `BIMForge_Dimensions` from their B3
+section (M.2): DesignHeight, LoadingCase, SlopeRise (Cases 2 and 3),
+StemThickness, StemBaseThickness and Batter on the panel; DesignHeight,
+LoadingCase, SlopeRise, StemThickness and Batter on a wingwall;
+DesignHeight, LoadingCase, SlopeRise, ToeWidth and HeelWidth on the footing.
+A Type C wall's design H, 0.6 Dia + 6", is now its DesignHeight; the panel's
+description no longer says it. The panel, wingwalls, footing and cutoff wall
+say which B3 table values and row they read, so the build writes
+`BIMForge_Route` on each (standard, or modified by value where a project's
+`tables_file` changed what they read). Types, sets and routes are written
+late, so no GlobalId moves; the D90 example's recorded GlobalIds all hold. A
+new example, `caltrans-d90-headwall-type-c`, builds the Type C wall with its
+cutoff wall. Still owed: formulas (M.3) on every D90 element, and dimensions
+and a route on the Type 836A rail, whose class declares none.
+
+## 0.1.144 — 2026-12-21
+
+**For job scripts and families: stationed tables checked (G.14), and the
+post gate without pytest (G.15).** `bimforge.author.tables` checks a table
+transcribed from the sheets before anything is built from it:
+`stationed_problems(rows, spacing=...)` returns the stations that do not
+parse, do not increase or repeat, and the gaps that are not a whole number
+of spacings, with the gaps of two or more spacings reported apart as skips;
+a row above its neighbours counts once, like one below them.
+`tables_agree(a, b, keys, match)` reports rows where two tables disagree,
+one has no partner, a row has no match value, or a match value is listed
+twice. `parse_station` reads "16+91.31" and refuses "16+191.31". Nothing is
+corrected; nothing calls these yet.
+The post gate's spatial check ran ifcopenshell's schema rules, whose
+executor imports pytest, so a build without pytest stopped there. It now
+runs the attribute pass alone and, on a file the rules would have run on,
+warns in the words `est-bim validate` uses; `gate.rules_runnable()` says
+which.
+
+**For takeoffs: a pile's Width is its plan width, and coatings pay by face
+(G.12, G.13).** An upright member (IfcPile, IfcColumn) with a plan
+footprint and a declared pay length wrote `BIMForge_BaseQuantities.Width` as
+the footprint divided by that length: a 2 ft pile 22.25 ft long was 0.14 ft
+wide. It now keeps the declared pay length as Length, which
+`Qto_PileBaseQuantities.Length` copies and the takeoff reads first, and takes
+its Width from the plan rectangle; for these classes Length x Width is no
+longer GrossArea, and a `box` volume formula on one is refused (`section`
+is the formula an upright carries). Every other class is unchanged (#252). `OuterSurfaceArea`,
+which elements write from `surface_sf`, is now a measure a pay code can sum
+(an anti-graffiti or sealer item paid by the face it covers), and the takeoff
+IDS lists it.
+
+**For job scripts: a point's station and offset, an offset line's length,
+LandXML to Alignment (W.18).** `Alignment.locate(n, e)` is the inverse of
+`station_offset`: the station and the offset (positive Rt) of a point, from
+the foot of the perpendicular on a tangent or the radial on a curve (a
+loop curve turning more than 180 degrees included). A point beyond either
+end, or in the gap outside an angle point, is refused, never put at the
+nearest end. `Alignment.offset_length(s0, s1, offset, side)` is the exact
+length of a line offset from the alignment, shorter on the inside of a
+curve. It refuses stations off either end, an offset that reaches a curve's
+centre, and an angle point inside the range, where the legs' sum is not the
+offset line's length (`allow_kinks=True` sums them anyway).
+`landxml.alignments(paths)` returns `{name: Alignment}` through
+`read_landxml`'s gate. Also: `load_alignments` caches a file by its
+content, not its mtime, so a file rewritten within one timestamp tick is
+read again (it made a placement test fail by timing alone).
+
 **For installers: build123d stays below 0.15.** build123d 0.15.0 replaces
 its cadquery-ocp dependency with nanocct, which has no `OCP` module, so a
 fresh install of the `solids` or `all` extra could not run the true-volume

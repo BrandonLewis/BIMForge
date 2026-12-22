@@ -659,28 +659,40 @@ def test_a_finished_grade_beside_the_ground_is_conformant(built, tmp_path,
 def test_design_grades_from_a_spec_are_conformant(tmp_path, schema):
     """G.10e, #183: a spec's `surfaces:` block, a LandXML finished grade and
     the grades of a structure excavation and its backfill, built as a user
-    builds it. The file is clean and is written for the normative rules;
-    the grades are open face sets in the IfcSite with no pay code."""
+    builds it, with the ground the dig takes away (G.10h). The file is clean
+    and is written for the normative rules; the grades are open face sets
+    and the dug ground a closed one, in the IfcSite with no pay code, and
+    the backfill is tied to its pit (IfcRelInterferesElements, FILL)."""
     pytest.importorskip("manifold3d")
     import ifcopenshell.util.element as E
 
+    from bimforge.bim.fills import fill_pairs
     from bimforge.terrain.tests.test_surfaces_spec import (SURFACES,
                                                            build_dug_box)
-    f, _, _ = build_dug_box(tmp_path, SURFACES,
+    surfaces = [SURFACES[0], {"source": "earthwork",
+                              "roles": ["excavation", "backfill", "material"]}]
+    f, _, _ = build_dug_box(tmp_path, surfaces,
                             None if schema == X3 else schema)
     _clean(f, _label("demo-box-grades", schema))
     grades = [g for g in f.by_type("IfcGeographicElement")
               if g.PredefinedType == "USERDEFINED"]
     assert sorted(g.ObjectType for g in grades) == [
-        "BACKFILLGRADE", "EXCAVATIONGRADE", "FINISHEDGRADE"]
+        "BACKFILLGRADE", "EXCAVATEDMATERIAL", "EXCAVATIONGRADE",
+        "FINISHEDGRADE"]
     site = f.by_type("IfcSite")[0]
     for g in grades:
         assert E.get_container(g) == site and not g.HasOpenings
         (mesh,) = [r for r in g.Representation.Representations
                    if r.RepresentationIdentifier == "Body"][0].Items
-        assert mesh.is_a("IfcTriangulatedFaceSet") and mesh.Closed is False
+        if g.ObjectType == "EXCAVATEDMATERIAL":       # a closed solid
+            assert mesh.is_a("IfcFacetedBrep")
+        else:
+            assert mesh.is_a("IfcTriangulatedFaceSet")
+            assert mesh.Closed is False
         assert not [r for r in f.by_type("IfcRelAssociatesClassification")
                     if g in r.RelatedObjects]
+    assert [(c.Name, el.Name) for c, el in fill_pairs(f)] == [
+        ("DB-1 excavation", "DB-1 backfill")]
 
 
 def _downstream_update(f) -> None:

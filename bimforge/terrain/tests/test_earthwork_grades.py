@@ -231,7 +231,10 @@ def test_the_grades_match_their_elements_faces_in_the_ifc(tmp_path):
         assert not [r for r in f.by_type("IfcRelAssociatesClassification")
                     if g in r.RelatedObjects]
         p = E.get_psets(g)["BIMForge_Terrain"]
-        assert (p["DerivedFrom"], p["SurfaceRole"]) == (src, g.ObjectType)
+        (el,) = [e for e in f.by_type("IfcElement") if e.Name == src]
+        # the source by its GlobalId (G.10h), and by name for a reader
+        assert (p["DerivedFrom"], p["DerivedFromName"],
+                p["SurfaceRole"]) == (el.GlobalId, src, g.ObjectType)
         gv, gt = _ifc_mesh(f, gname)
         sv, st = _ifc_mesh(f, src)
         ga, gp = _faces_of(gv, gt, lambda nz: nz > -2)

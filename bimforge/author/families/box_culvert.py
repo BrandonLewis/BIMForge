@@ -1,6 +1,7 @@
 """box_culvert -- Caltrans D80 (single) / D81 (double) CIP RC box culverts,
 generalized to N cells. A section (BoxCulvertSection) times a barrel run
-(SectionPrism); reinforcing by the sheet's tabulated LB/LF (added later).
+(SectionPrism); every bar placed, one IfcReinforcingBar a bar
+(box_culvert_rebar, which records how each mark is read off the sheets).
 
 Params (all data; agency tables live bid-side via params.tables_file):
     tables: {single: {...}, double: {...}}   # BoxCulvertSection format
@@ -12,9 +13,12 @@ Params (all data; agency tables live bid-side via params.tables_file):
 """
 from __future__ import annotations
 
+from collections import defaultdict
+
+from bimforge.author.box_culvert_rebar import box_bars
 from bimforge.author.box_section import BoxCulvertSection
 from bimforge.author.model import Element, StructureModel
-from bimforge.author.primitives import SectionPrism
+from bimforge.author.primitives import SectionPrism, bar_role
 from bimforge.author.spatial import facility_default
 
 REQUIRED = ("tables", "culverts")
@@ -44,9 +48,14 @@ def build(params: dict, ctx) -> StructureModel:
             object_type="BOX_CULVERT_BARREL",
             quantities={"length_ft": length, "volume_cf": p.volume_cf}))
 
-        steel_lb = sec.lb_per_lf * length
-        model.add(Element(
-            f"{tag} box culvert reinforcing", "IfcReinforcingBar",
-            quantities={"length_ft": length, "weight_lb": steel_lb},
-            layer="S-REBAR"))
+        seen: dict = defaultdict(int)
+        for b in box_bars(sec, length, host=f"{tag} box culvert"):
+            seen[(b.mark, b.size)] += 1
+            model.add(Element(
+                f"{tag} box culvert reinforcing {b.mark} #{b.size} "
+                f"{seen[(b.mark, b.size)]}", "IfcReinforcingBar", geometry=b,
+                quantities={"count": 1, "length_ft": b.length,
+                            "weight_lb": b.weight},
+                layer="S-REBAR", description=f"#{b.size} {b.mark}",
+                predefined_type=bar_role(b.mark), bar_size=b.size))
     return model

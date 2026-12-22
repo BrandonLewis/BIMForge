@@ -23,8 +23,14 @@ new; WW1's and WWW's kept their ids), again when WWE gained D85's
 apron bottom #4 (eight new bars; every element kept its id), and again when
 its bars were laid out clear of each other (28 dropped, 20 of them as the
 cutoff's longitudinals became one U bar a face and level; every element
-left kept its id). The D90 headwall's roots were re-recorded when its
-Type 836 rail took its own pay codes (G.2e): three classification
+left kept its id). The box culvert's was re-recorded when its bars were
+placed one element a bar (D80/D81): each culvert's one LB/LF
+"reinforcing" element dropped, its bars all new, the barrels kept their
+ids, and its file-order roots renumbered; and again when its barrels
+were shortened from 40 ft to 10 ft (the bars past 10 ft dropped, every
+element left kept its id, the file-order roots renumbered). The D90
+headwall's roots were re-recorded when its
+Type 836A rail took its own pay codes (G.2e): three classification
 relationships were added in the file-order sweep, ahead of six roots (the
 material, containment and spatial aggregation relationships), which
 renumbered; every element kept its id. The old generic
