@@ -21,9 +21,21 @@ so it covers the limits of that work and no more:
 
 A triangle's vertices are the body's own, unmoved; a vertex no kept triangle
 uses is not written. A grade has no pay code and no quantities. Its
-BIMForge_Terrain record carries `DerivedFrom`, the source element's Name
-(unique in a model), and `DerivedFromClass`, so a later step can link the
-grade to the task that makes it (G.10h).
+BIMForge_Terrain record carries `DerivedFrom`, the source element's
+GlobalId, with its `DerivedFromName` and `DerivedFromClass`, so a later step
+can link the grade to the task that makes it (G.10h).
+
+The ground a dig takes away can be asked for too (role "material"): an
+EXCAVATEDMATERIAL, a closed solid of the cut's own body, an
+IfcGeographicElement USERDEFINED in the IfcSite like the ground it is. It
+stands until its dig starts, so a 4D view sees the pit open as it is dug:
+viewers draw the ground with the cut's void from the first day, and no
+viewer animates a void, but every one shows and hides a solid (G.10h).
+
+Each structure backfill is also tied to the excavation it fills
+(`link_fills`): `derive_backfill` names its pit, and any other is matched by
+location, the cut that holds most of its volume. The schedule reads that
+link to take the excavation grade away when the backfill is placed.
 
 Grades are asked for, never added by themselves: `add_earthwork_grades`
 from a script, or `surfaces: [{source: earthwork}]` in a spec. A model
@@ -41,6 +53,9 @@ STRUCTURE_CUTS = frozenset((None, "", "NOTDEFINED", "USERDEFINED",
 #: IfcEarthworksFill predefined types that are a structure's backfill (and an
 #: unset one). EMBANKMENT and the rest are the roadway's.
 STRUCTURE_FILLS = frozenset((None, "", "NOTDEFINED", "BACKFILL"))
+
+#: a fill is in a cut when more than this share of its volume lies in it
+IN_CUT = 0.5
 
 #: a triangle points up when its unit normal's z exceeds this
 UP = 1e-9
@@ -141,6 +156,7 @@ def add_earthwork_grade(model, el, role: str, *, name: str | None = None,
     """Add the EXCAVATIONGRADE (role "excavation") or BACKFILLGRADE
     ("backfill") of earthwork element `el`, derived from its own body.
     Raises ValueError when the body has no such faces."""
+    from bimforge.author.model import ElementRef
     from bimforge.terrain.attach import SURFACE_ROLES, add_surface
     verts, tris = grade_faces(*body_mesh(el), role)
     if not tris:
@@ -152,7 +168,8 @@ def add_earthwork_grade(model, el, role: str, *, name: str | None = None,
             "of the fill as placed")
     prov = {"Source": "derived from the earthwork's own body",
             "SurfaceRole": SURFACE_ROLES[role],
-            "DerivedFrom": el.name,
+            "DerivedFrom": ElementRef(el.guid_key),     # its GlobalId
+            "DerivedFromName": el.name,
             "DerivedFromClass": el.ifc_class,
             "DerivedFaces": what,
             "FaceCount": len(tris),
@@ -163,14 +180,82 @@ def add_earthwork_grade(model, el, role: str, *, name: str | None = None,
                        prov, faces=faces)
 
 
+def material_name(el) -> str:
+    return f"{el.name} material"
+
+
+def add_excavated_material(model, el, *, name: str | None = None):
+    """Add the EXCAVATEDMATERIAL of structure excavation `el`: the ground its
+    dig takes away, a closed solid of the cut's own body, unmoved."""
+    from bimforge.author.model import Element, ElementRef
+    from bimforge.terrain.attach import EXCAVATED_MATERIAL
+    verts, tris = body_mesh(el)
+    prov = {"Source": "derived from the earthwork's own body",
+            "DerivedFrom": ElementRef(el.guid_key),     # its GlobalId
+            "DerivedFromName": el.name,
+            "DerivedFromClass": el.ifc_class,
+            "DerivedFaces": "the cut's closed body: the ground the dig "
+                            "takes away",
+            "FaceCount": len(tris)}
+    if el.predefined_type:
+        prov["DerivedFromType"] = el.predefined_type
+    return model.add(Element(
+        name or material_name(el), ifc_class="IfcGeographicElement",
+        predefined_type="USERDEFINED", object_type=EXCAVATED_MATERIAL,
+        classifications=[], quantities={},
+        geometry={"kind": "mesh", "units": "ft", "verts": verts,
+                  "tris": tris, "provenance": prov}))
+
+
+def link_fills(model) -> list:
+    """Tie each structure backfill to the excavation it fills
+    (`Element.fills`), and return the (fill, cut) names tied here.
+
+    A backfill that already names its cut (`derive_backfill` does) keeps
+    it. Any other is placed where it lies: in the structure excavation that
+    holds more than IN_CUT of its volume. One in no excavation (fill on
+    ground that was never dug) is left untied.
+    """
+    from bimforge.author.backfill import _solid
+    work = structure_earthwork(model)
+    cuts = [(el, _solid(el)[0]) for el, role in work if role == "excavation"]
+    tied = []
+    for el, role in work:
+        if role != "backfill" or el.fills is not None or not cuts:
+            continue
+        fill, _ = _solid(el)
+        volume = fill.volume()
+        if volume <= 0.0:
+            continue
+        share, cut = 0.0, None
+        for c, solid in cuts:
+            if _boxes_meet(fill, solid):
+                s = (fill ^ solid).volume() / volume
+                if s > share:
+                    share, cut = s, c
+        if share > IN_CUT:
+            el.fills = cut.name
+            tied.append((el.name, cut.name))
+    return tied
+
+
+def _boxes_meet(a, b) -> bool:
+    a, b = a.bounding_box(), b.bounding_box()
+    return all(a[i] <= b[i + 3] and b[i] <= a[i + 3] for i in range(3))
+
+
 def add_earthwork_grades(model, roles=("excavation", "backfill"), *,
                          faces: str = "triangles") -> list:
     """Add a grade for every structure excavation and backfill whose role is
-    in `roles`, in model order, named "<element> grade". Returns the grades
-    added."""
+    in `roles`, in model order, named "<element> grade", and with role
+    "material" the ground each excavation takes away, "<element> material".
+    Each backfill is first tied to the excavation it fills (`link_fills`).
+    Returns the elements added."""
+    link_fills(model)
     out = []
     for el, role in structure_earthwork(model):
-        if role not in roles:
-            continue
-        out.append(add_earthwork_grade(model, el, role, faces=faces))
+        if role in roles:
+            out.append(add_earthwork_grade(model, el, role, faces=faces))
+        if role == "excavation" and "material" in roles:
+            out.append(add_excavated_material(model, el))
     return out

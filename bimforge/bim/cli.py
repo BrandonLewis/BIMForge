@@ -566,6 +566,11 @@ def _run_schedule(args) -> int:
         print(f"{report.input_assignments} of those links are what a "
               f"demolition, dismantle or removal task takes away, written as "
               f"its inputs (IfcRelAssignsToProcess).")
+    if report.derived_assignments:
+        print(f"{report.derived_assignments} more links follow the "
+              f"earthwork they come from: its grades with the task that makes "
+              f"them, the ground a dig takes away and an excavation grade a "
+              f"backfill covers as inputs.")
     if report.start_from == "earliest task":
         print(f"The schedule starts {report.start_time} (its earliest task; "
               f"the source gives no start_date).")

@@ -183,6 +183,10 @@ def _all_bodies(f, date):
                                  for r in getattr(el, "VoidsElements", None) or ()]
                         undug.append((el.Name or el.is_a(),
                                       hosts[0] if hosts else None, v, t, el.id()))
+            elif is_excavated_material(el):
+                # the ground a dig takes away (G.10h): an undug pit is
+                # already drawn as its host ground, above
+                pass
             elif (el.is_a("IfcElement") and len(t)
                     and not (spans is not None
                              and not standing(spans.get(el.GlobalId), date))):
@@ -408,6 +412,14 @@ def is_excavation(el) -> bool:
         return True
     return (el.is_a("IfcEarthworksElement")
             and (getattr(el, "ObjectType", None) or "").upper() == "EXCAVATION")
+
+
+def is_excavated_material(el) -> bool:
+    """The ground a dig takes away (earthwork_grades, G.10h): a 4D stand-in
+    for the pit before it is dug, not a body of its own."""
+    from bimforge.terrain.attach import EXCAVATED_MATERIAL
+    return (el.is_a("IfcGeographicElement")
+            and getattr(el, "ObjectType", None) == EXCAVATED_MATERIAL)
 
 
 def _surface_rgb(m) -> tuple:

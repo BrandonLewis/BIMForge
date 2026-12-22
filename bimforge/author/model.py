@@ -14,7 +14,7 @@ can never reach a pay quantity.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, NamedTuple
 
 #: Quantity keys an Element may carry (feet/pounds domain; emit_ifc converts).
 QUANTITY_KEYS = ("count", "length_ft", "width_ft", "height_ft", "area_sf",
@@ -27,6 +27,15 @@ _GEOM_QTY_ATTRS = {
     "width_ft": "width_ft", "height_ft": "height_ft", "weight_lb": "weight_lb",
     "surface_sf": "surface_sf", "count": "count",
 }
+
+
+class ElementRef(NamedTuple):
+    """Another element of the model, by its guid_key, as a provenance value.
+
+    The emitter writes it as that element's GlobalId, which is not known
+    until the model is written (a combined file scopes it by structure).
+    """
+    guid_key: str
 
 
 #: Element.body values (see Element).
@@ -185,6 +194,14 @@ class Element:
     #: draw the cut as a solid, while its quantities and pay codes stay on it.
     #: Without `voids` an IfcEarthworksCut is emitted as before (#364).
     voids: str | None = None
+    #: A fill placed back into an excavation: the name of the cut it fills
+    #: (G.10h). Emitted as IfcRelInterferesElements, the cut relating, the
+    #: fill related, InterferenceType "FILL" (`bimforge.bim.fills`), until
+    #: IfcRelFillsElement may relate a cut (buildingSMART
+    #: IFC4.x-development#1294). `derive_backfill` sets it; a structure
+    #: backfill without it is matched to its cut by location when grades are
+    #: asked for (`earthwork_grades.link_fills`).
+    fills: str | None = None
     #: IFC4X3 facility part this element is contained in (issue #318): a part
     #: name (``"ABUTMENT"``, ``"Abut 1"``) or a mapping ``{name,
     #: predefined_type?, usage_type?}``; normalized to a

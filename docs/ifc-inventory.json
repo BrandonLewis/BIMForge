@@ -1685,6 +1685,14 @@
    "build"
   ]
  },
+ "entity|IfcRelInterferesElements": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcRelNests": {
   "IFC4": [
    "estimate-model",
@@ -2592,6 +2600,14 @@
   ]
  },
  "pset|BIMForge_Terrain|DerivedFromClass": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Terrain|DerivedFromName": {
   "IFC4": [
    "build"
   ],
