@@ -50,11 +50,14 @@ jobs:
       - run: python -m pytest bimforge tests -q
       - name: Dependency vulnerability audit (pip-audit)
         # newest leg only: a fix can need a newer Python than the floor, and an
-        # unfixable floor resolve is not ours to fix
+        # unfixable floor resolve is not ours to fix.
+        # CVE-2026-137940 (pillow 13.0.0, via the terrain extra and matplotlib)
+        # has no fixed release yet: ignored until pillow ships one, and then
+        # this --ignore-vuln comes out.
         if: matrix.python-version == '3.13'
         run: |
           pip install pip-audit
-          pip-audit --skip-editable
+          pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
   checks:
     runs-on: ubuntu-latest
