@@ -687,7 +687,8 @@ def test_design_grades_from_a_spec_are_conformant(tmp_path, schema):
         if g.ObjectType == "EXCAVATEDMATERIAL":       # a closed solid
             assert mesh.is_a("IfcFacetedBrep")
         else:
-            assert mesh.is_a("IfcTriangulatedFaceSet") and not mesh.Closed
+            assert mesh.is_a("IfcTriangulatedFaceSet")
+            assert mesh.Closed is False
         assert not [r for r in f.by_type("IfcRelAssociatesClassification")
                     if g in r.RelatedObjects]
     assert [(c.Name, el.Name) for c, el in fill_pairs(f)] == [

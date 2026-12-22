@@ -2719,6 +2719,8 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                      for name in m.assemblies}
         assigned |= {ctx.guid(_gk(scope, f"group/{name}"))
                      for name in (getattr(m, "groups", None) or {})}
+        assigned |= {ctx.guid(_gk(scope, f"fills/{el.guid_key}"))
+                     for el in m.elements if el.fills is not None}
         assigned |= {ctx.guid(_annotation_guid_key(scope, i, plan))
                      for i, plan in enumerate(getattr(m, "annotations", None)
                                               or [])}

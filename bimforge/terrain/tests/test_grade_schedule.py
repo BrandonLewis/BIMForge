@@ -43,7 +43,8 @@ def _volume(v, t):
 
 
 def test_a_derived_backfill_is_linked_to_its_pit(tmp_path):
-    f = _emit(tmp_path, _abutment())
+    m = _abutment()
+    f = _emit(tmp_path, m)
     pit, fill = _named(f, PIT), _named(f, FILL)
     assert [(c.Name, el.Name) for c, el in fill_pairs(f)] == [(PIT, FILL)]
     assert filled_cut(f, fill) == pit
@@ -52,6 +53,9 @@ def test_a_derived_backfill_is_linked_to_its_pit(tmp_path):
     assert (rel.InterferenceType, rel.ImpliedOrder) == (FILL_TYPE, True)
     # never the schema-invalid IfcRelFillsElement (IFC4.x-development#1294)
     assert not f.by_type("IfcRelFillsElement")
+    # keyed to its fill, not renumbered by the GlobalId sweep of the
+    # file's other roots
+    assert rel.GlobalId == m.ctx.guid(f"fills/{m.element(FILL).guid_key}")
 
 
 def test_a_hand_built_fill_is_placed_in_the_cut_that_holds_it():
@@ -109,13 +113,13 @@ def test_the_material_changes_no_takeoff(tmp_path):
         len(plain.by_type("IfcElement")) + 3
 
 
-def _schedule(dig_type="CONSTRUCTION"):
+def _schedule():
     def task(tid, name, kind, start, finish, pattern):
         return ScheduleTask(id=tid, name=name, wbs=tid, task_type=kind,
                             start=start, finish=finish,
                             match_name_re=pattern)
     return CanonicalSchedule(name="Abut 1", tasks=[
-        task("1", "Dig", dig_type, "2027-06-01", "2027-06-04",
+        task("1", "Dig", "CONSTRUCTION", "2027-06-01", "2027-06-04",
              f"^{PIT}$"),
         task("2", "Footing and stem", "CONSTRUCTION", "2027-06-07",
              "2027-06-25", "footing|stem"),
