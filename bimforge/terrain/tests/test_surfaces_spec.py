@@ -120,8 +120,11 @@ def test_a_spec_asks_for_its_grades(tmp_path):
     assert [tuple(t) for t in mesh.CoordIndex] == [(1, 2, 3), (1, 3, 4)]
     eg = next(g for g in f.by_type("IfcGeographicElement")
               if g.ObjectType == "EXCAVATIONGRADE")
-    assert E.get_psets(eg)["BIMForge_Terrain"]["DerivedFrom"] == \
-        "DB-1 excavation"
+    p = E.get_psets(eg)["BIMForge_Terrain"]
+    (dig,) = [e for e in f.by_type("IfcElement")
+              if e.Name == "DB-1 excavation"]
+    assert (p["DerivedFrom"], p["DerivedFromName"]) == (
+        dig.GlobalId, "DB-1 excavation")
 
 
 def test_the_grades_change_no_takeoff(tmp_path):

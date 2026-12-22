@@ -1,7 +1,7 @@
 """What a removal takes away is its input (#182): est-bim schedule links a
-DEMOLITION / DISMANTLE / REMOVAL task's elements by IfcRelAssignsToProcess
-(element related, task relating), what any other task builds by
-IfcRelAssignsToProduct (#60), and every reader takes both."""
+DEMOLITION / DISMANTLE / DISPOSAL / REMOVAL task's elements by
+IfcRelAssignsToProcess (element related, task relating), what any other task
+builds by IfcRelAssignsToProduct (#60), and every reader takes both."""
 import json
 
 import pytest
@@ -83,7 +83,8 @@ def _outputs(model):
     return {k: sorted(v) for k, v in out.items()}
 
 
-@pytest.mark.parametrize("kind", ["REMOVAL", "DEMOLITION", "DISMANTLE"])
+@pytest.mark.parametrize("kind", ["REMOVAL", "DEMOLITION", "DISMANTLE",
+                                  "DISPOSAL"])
 def test_a_removal_task_takes_its_elements_as_inputs(sample_ifc, kind):
     sched = CanonicalSchedule(name="Rm", tasks=[
         ScheduleTask(id="rm", name="Take out", wbs="1", task_type=kind,

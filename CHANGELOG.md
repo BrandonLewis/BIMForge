@@ -2,6 +2,52 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
+## Unreleased
+
+**For IFC readers: grades in the schedule (G.10h).** `est-bim schedule`
+links what is derived from an earthwork to the tasks of its source: a
+structure excavation's EXCAVATIONGRADE is an output of the task that digs
+the pit, a backfill's BACKFILLGRADE an output of the task that places it,
+and the EXCAVATIONGRADE an input of the task that places the backfill
+filling that pit, so a 4D view shows the dig's bottom while the pit is
+open. Put digs on CONSTRUCTION tasks (not REMOVAL): the task makes the pit
+and its grade. `EmbedReport.derived_assignments` counts these links.
+
+**For IFC readers: inputs are taken away under any task with outputs.**
+`schedule_state` (and with it `kml --schedule`, the dashboard and the GIS
+export) read an element by its task's type alone. An element linked as an
+input (IfcRelAssignsToProcess) of a task that also has outputs now
+disappears at the task's start whatever its type, as IFC and Bonsai have
+it. A task that links inputs only is read by its type, as before, so files
+written before #60 play back unchanged.
+
+**For spec authors: the ground a dig takes away (`roles: [material]`).**
+`surfaces: [{source: earthwork, roles: [..., material]}]` adds an
+EXCAVATEDMATERIAL for each structure excavation: the cut's own closed
+solid, an IfcGeographicElement USERDEFINED in the IfcSite with no pay code,
+read as ground (federation, takeoff and readiness skip it). It is an input
+of the dig, so it stands until the dig starts: viewers draw the cut's void
+in the ground from the first day and animate no void, but every one shows
+and hides a solid. The default roles are unchanged.
+
+**For IFC readers: a backfill names the excavation it fills.** Each
+structure backfill is related to its IfcEarthworksCut by
+IfcRelInterferesElements (the cut relating, the fill related,
+InterferenceType `FILL`, ImpliedOrder true). `derive_backfill` names its pit
+(`Element.fills`); any other structure backfill is placed in the excavation
+holding most of its volume when grades are asked for
+(`earthwork_grades.link_fills`). IFC's documented link, IfcRelFillsElement,
+cannot relate a cut as the schema stands (buildingSMART
+IFC4.x-development#1294); `bimforge.bim.fills` reads both.
+
+**For IFC readers: a grade's `DerivedFrom` is its source's GlobalId.** In
+BIMForge_Terrain, `DerivedFrom` held the source earthwork's Name since
+0.1.143; it now holds its GlobalId, with `DerivedFromName` beside it.
+
+**DISPOSAL is a removal (#182).** A DISPOSAL task takes its elements as
+inputs, as DEMOLITION, DISMANTLE and REMOVAL do, matching what
+`schedule_state` already read.
+
 ## 0.1.144 — 2026-12-21
 
 **For job scripts and families: stationed tables checked (G.14), and the

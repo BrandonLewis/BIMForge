@@ -135,6 +135,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcRelDefinesByObject | schedule --returned | both |
 | IfcRelDefinesByProperties | build, dxf2bim | both |
 | IfcRelDefinesByType | build | both |
+| IfcRelInterferesElements | build | both |
 | IfcRelNests | IFC4X3: build; IFC4: estimate-model, schedule + cost5d, schedule --returned | both |
 | IfcRelPositions | build | IFC4X3 |
 | IfcRelReferencedInSpatialStructure | build | IFC4X3 |
@@ -178,7 +179,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | BIMForge_MassHaul | CumulativeVolume, EndStation, EndStationText, StartStation, StartStationText | IfcBuildingElementProxy, IfcEarthworksCut, IfcEarthworksFill | build | both |
 | BIMForge_Model | BimforgeVersion, BuildId, Schema, Source | IfcProject | build, dxf2bim | both |
 | BIMForge_Route | BasedOn, Batter, F_ft, HeelWidth, Route, StemThickness, ToeWidth, W_ft, stem_h_ft | IfcFooting, IfcSlab, IfcWall | build | both |
-| BIMForge_Terrain | AcquisitionEnd, AcquisitionStart, AppliedVerticalShift, CarveStatus, Carved, DerivedFaces, DerivedFrom, DerivedFromClass, DerivedFromType, ElevationMax, ElevationMin, FaceCount, InvisibleFacesDropped, License, Limit, MeshSpacing, MeshSpacingUnit, PlaneElevation, PlaneSlopeE, PlaneSlopeN, PointCount, PointsDropped, QualityLevel, Source, SourceCRS, SourceProject, SourceService, SourceSurface, SourceUnit, SourceVerticalDatum, SourceWorkUnit, SurfaceRole, SurveyGrade, VerticalShiftSource | IfcGeographicElement | build | both |
+| BIMForge_Terrain | AcquisitionEnd, AcquisitionStart, AppliedVerticalShift, CarveStatus, Carved, DerivedFaces, DerivedFrom, DerivedFromClass, DerivedFromName, DerivedFromType, ElevationMax, ElevationMin, FaceCount, InvisibleFacesDropped, License, Limit, MeshSpacing, MeshSpacingUnit, PlaneElevation, PlaneSlopeE, PlaneSlopeN, PointCount, PointsDropped, QualityLevel, Source, SourceCRS, SourceProject, SourceService, SourceSurface, SourceUnit, SourceVerticalDatum, SourceWorkUnit, SurfaceRole, SurveyGrade, VerticalShiftSource | IfcGeographicElement | build | both |
 | BidSheet_Activity | ActivityId, Cost, CostCode, HomeItemId, Kind, Manhours | IfcTask | estimate-model | both |
 | BidSheet_Crew | CrewId, Headcount, Members, Writer | IfcLaborResource | estimate-model | both |
 | BidSheet_EstimateItem | AllocatedTotal, CostKey, ItemCode, ItemId, ItemNumber, PricingSource, Quantity, Schedule, Total, Unit, UnitPrice | IfcCostItem | estimate-model | both |

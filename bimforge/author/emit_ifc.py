@@ -34,6 +34,8 @@ import warnings
 import numpy as np
 
 from bimforge.author.alignment import poly_area
+from bimforge.author.model import ElementRef
+from bimforge.bim import fills
 from bimforge.author.ifc_styles import (material_category, resolve_surface,
                                         sanitize_pack)
 from bimforge.author.paycodes import classification_source
@@ -2575,6 +2577,10 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                       else [el.geometry]):
                 if isinstance(g, dict) and g.get("provenance"):
                     prov.update(g["provenance"])
+            # another element named in the record is written as its GlobalId
+            prov = {k: ctx.guid(_gk(scope, v.guid_key))
+                    if isinstance(v, ElementRef) else v
+                    for k, v in prov.items()}
             if prov:
                 pset = run("pset.add_pset", f, product=product,
                            name="BIMForge_Terrain")
@@ -2675,6 +2681,17 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             run("group.assign_group", f,
                 products=[by_name[n] for n in members], group=grp)
 
+        # G.10h: a fill names the cut it was placed back into
+        for el in m.elements:
+            if el.fills is None:
+                continue
+            cut = m.element(el.fills) if el.fills in by_name else None
+            if cut is None or cut.ifc_class != "IfcEarthworksCut":
+                raise ValueError(f"{el.name!r} fills {el.fills!r}, which is "
+                                 f"not an IfcEarthworksCut of the model")
+            fills.write_fill(f, by_name[el.fills], by_name[el.name],
+                             ctx.guid(_gk(scope, f"fills/{el.guid_key}")))
+
     # annotations (issue #195): instanced IfcAnnotation, only when a model
     # carries a plan — so every family that emits none is byte-identical to
     # before (no annotation context, no IfcAnnotation created). The Plan/
@@ -2725,6 +2742,8 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                      for name in m.assemblies}
         assigned |= {ctx.guid(_gk(scope, f"group/{name}"))
                      for name in (getattr(m, "groups", None) or {})}
+        assigned |= {ctx.guid(_gk(scope, f"fills/{el.guid_key}"))
+                     for el in m.elements if el.fills is not None}
         assigned |= {ctx.guid(_annotation_guid_key(scope, i, plan))
                      for i, plan in enumerate(getattr(m, "annotations", None)
                                               or [])}
