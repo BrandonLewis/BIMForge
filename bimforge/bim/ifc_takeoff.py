@@ -41,8 +41,7 @@ import ifcopenshell
 import ifcopenshell.util.element as ue
 import ifcopenshell.util.unit as unit_util
 
-from bimforge.author.standard_qto import (BIMFORGE_SET, BODY_SET, LEGACY_SETS,
-                                          UPRIGHT_CLASSES)
+from bimforge.author.standard_qto import BIMFORGE_SET, BODY_SET, LEGACY_SETS
 
 # ----------------------------------------------------------------------------
 # Measure -> physical dimension, and SI -> pay-unit conversion
@@ -168,14 +167,6 @@ def element_entry(element, qtys: dict[str, float], measure: str | None) -> dict:
     # value_si is SI (m³); the CONVERT volume table takes it to CY (issue #210).
     if value_si is not None and MEASURE_DIM.get(measure) == "volume":
         entry["cy"] = round(convert(value_si, "volume", "CY"), 4)
-    # An upright member (a pile, a column) paid by its length is no box
-    # either: Length is the pay length up out of the plan, Width a plan side
-    # and Height V / GrossArea, the length again, so L×W×H counts the
-    # vertical twice. Its own volume goes along as cy for whoever wants one.
-    elif element.is_a() in UPRIGHT_CLASSES:
-        volume = qtys.get("GrossVolume", qtys.get("NetVolume"))
-        if volume is not None:
-            entry["cy"] = round(convert(volume, "volume", "CY"), 4)
     return entry
 
 

@@ -42,25 +42,6 @@ def test_volume_element_carries_cy_for_the_structures_planner():
     assert e["value_si"] == 3.1
 
 
-@pytest.mark.parametrize("cls", ["IfcPile", "IfcColumn"])
-def test_upright_element_paid_by_length_carries_its_volume_as_cy(cls):
-    # an upright member's Length is its pay length and Width a plan side,
-    # while Height is V / GrossArea, the length again: L x W x H counts the
-    # vertical twice (some 880 cf for a 70 cf pile). Its GrossVolume goes
-    # along as cy, so a consumer that prefers cy to L x W x H gets the volume.
-    qtys = {"Length": 6.78, "Width": 0.54, "Height": 6.78,
-            "GrossArea": 0.29, "GrossVolume": 1.98}
-    e = element_entry(_El(name="P-1", cls=cls), qtys, "Length")
-    assert e["measure"] == "Length"
-    assert e["value_si"] == 6.78
-    assert e["cy"] == pytest.approx(1.98 * 1.30795061931, rel=1e-4)
-
-
-def test_upright_element_without_a_volume_has_no_cy():
-    e = element_entry(_El(name="P-1", cls="IfcPile"), {"Length": 6.78}, "Length")
-    assert "cy" not in e
-
-
 def test_non_volume_element_has_no_cy():
     # area/length/count/weight elements are not volumes — no cy key
     e = element_entry(_El(), {"GrossArea": 46.45}, "GrossArea")
