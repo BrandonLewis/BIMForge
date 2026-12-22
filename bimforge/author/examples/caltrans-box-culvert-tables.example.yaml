@@ -1,27 +1,35 @@
 # Caltrans box-culvert section catalog (example fixture -- real D80 rows).
 # Thicknesses are earth-cover dependent, so they live on each cover row with the
-# a/b/e bar marks, the tabulated concrete CF/LF, and reinforcement LB/LF. The
-# full catalog, transcribed off the D80/D81 sheets, ships in bimforge.caltrans:
+# a/b/e bar marks (D81's f and h too), DIMENSION "B" (D81's "Bm"), the "i"
+# bars (the table's NUMBER up to 10'-0" of cover, #4 @ 12 Max over it), the
+# tabulated concrete CF/LF, and reinforcement LB/LF. The full catalog,
+# transcribed off the D80/D81 sheets, ships in bimforge.caltrans:
 # tables_pack caltrans/2025/d80-box-culvert.
 single:
   "4x2":                                # D80 single 4' x 2'
     covers:
       10: {wall_t_ft: 0.5, top_slab_ft: 0.625, bot_slab_ft: 0.5833,
-           a: "#5@6", b: "#4@5.5", e: "#4@13.5", conc_cf_lf: 8.0, lb_per_lf: 79}
+           a: "#5@6", b: "#4@5.5", e: "#4@13.5", B_ft: 2.3333, i: "7-#4",
+           conc_cf_lf: 8.0, lb_per_lf: 79}
       20: {wall_t_ft: 0.5, top_slab_ft: 0.5833, bot_slab_ft: 0.5833,
-           a: "#5@5", b: "#5@6", e: "#4@13.5", conc_cf_lf: 7.8, lb_per_lf: 84}
+           a: "#5@5", b: "#5@6", e: "#4@13.5", B_ft: 2.0, i: "#4@12",
+           conc_cf_lf: 7.8, lb_per_lf: 84}
   "8x5":                                # D80 single 8' x 5'
     covers:
       10: {wall_t_ft: 0.5833, top_slab_ft: 0.7917, bot_slab_ft: 0.7083,
-           a: "#6@4.5", b: "#6@5", e: "#4@9", conc_cf_lf: 19.6, lb_per_lf: 229}
+           a: "#6@5", b: "#6@5", e: "#4@9", B_ft: 3.3333, i: "11-#4",
+           conc_cf_lf: 19.6, lb_per_lf: 229}
       20: {wall_t_ft: 0.7917, top_slab_ft: 0.9583, bot_slab_ft: 1.0833,
-           a: "#6@5", b: "#5@4.5", e: "#4@8", conc_cf_lf: 27.5, lb_per_lf: 210}
+           a: "#6@4.5", b: "#5@4.5", e: "#4@8", B_ft: 2.6667, i: "#4@12",
+           conc_cf_lf: 27.5, lb_per_lf: 210}
 double:
   "8x5":                                # D81 double 8' x 5' (6" interior wall)
     covers:
       10: {wall_t_ft: 0.625, top_slab_ft: 0.7917, bot_slab_ft: 0.875,
            interior_wall_t_ft: 0.5, a: "#5@5.5", b: "#5@5", e: "#4@11",
+           f: "#7@5", h: "#4@6.5", B_ft: 3.6667, Bm_ft: 4.1667, i: "13-#4",
            conc_cf_lf: 38.3, lb_per_lf: 388}
       20: {wall_t_ft: 0.7917, top_slab_ft: 1.25, bot_slab_ft: 1.2917,
            interior_wall_t_ft: 0.5, a: "#5@5.5", b: "#5@6", e: "#4@8",
+           f: "#7@5", h: "#4@13.5", B_ft: 3.9167, Bm_ft: 4.3333, i: "#4@12",
            conc_cf_lf: 56.4, lb_per_lf: 367}

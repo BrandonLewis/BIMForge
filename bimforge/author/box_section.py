@@ -53,6 +53,7 @@ class BoxCulvertSection:
             raise ValueError(f"no box-culvert table for {self.cells} cell(s)")
         self.S_key, row = self._lookup(table[group], self.S, self.H)
         self.cover_key, cov = self._cover_row(row["covers"], cover_ft)
+        self.row = cov                           # the bars' marks (box_culvert_rebar)
         self.wall_t = cov["wall_t_ft"]           # exterior walls (table T2)
         # Interior (shared) walls of a multi-cell box are a thinner minimum
         # thickness than the earth-loaded exterior walls (Caltrans D81: 6" for
