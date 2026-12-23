@@ -4,6 +4,16 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For takeoffs: an upright member's Height is its other plan side.** Since
+0.1.144 a pile's or a column's Width is a plan side, but its Height was still
+GrossVolume / GrossArea, the length again, so Length x Width x Height counted
+the vertical twice: some 880 cf for a 2 ft pile 22.25 ft long that holds
+70 cf. An IfcPile or IfcColumn with a declared pay length now writes Height
+as GrossVolume / (Length x Width), the plan side across Width, so
+count x L x W x H reproduces GrossVolume for every element again and a
+consumer that takes a volume from the box gets the pile's own. The box
+`volume_formula`, refused for these classes in 0.1.144, is allowed again.
+
 **For IFC readers: grades in the schedule (G.10h).** `est-bim schedule`
 links what is derived from an earthwork to the tasks of its source: a
 structure excavation's EXCAVATIONGRADE is an output of the task that digs

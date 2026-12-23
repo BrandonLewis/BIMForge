@@ -5,9 +5,8 @@
 * quantities with the L x W invariant: Height is the VOLUME-EQUIVALENT
   mean height (volume/area) and Length x Width == GrossArea exactly (except
   UPRIGHT_CLASSES, whose Length is a declared pay length up out of the plan
-  footprint), so a downstream count x L x W x H reproduces GrossVolume to the
-  last decimal (for UPRIGHT_CLASSES Height x GrossArea does, and
-  `volume_formula` refuses them the box formula)
+  footprint and whose Height is the plan side across Width), so a downstream
+  count x L x W x H reproduces GrossVolume to the last decimal
   (bridge-pilot `_plan_dims_ft` / `base_quantities`, ported), each in the
   class's standard set or BIMForge_BaseQuantities by
   `bimforge.author.standard_qto` (M.17); the old generic
@@ -292,12 +291,17 @@ def base_quantities(el, ft_to_m: float):
         # the declared Length (the pile's pay length, which
         # Qto_PileBaseQuantities.Length copies and the takeoff reads first)
         # and takes its Width from the plan rectangle. L x W == GrossArea does
-        # not hold for these classes; Height x GrossArea == GrossVolume does.
+        # not hold for these classes, and V / GrossArea is the length again,
+        # so their Height is the plan side across Width instead (V over
+        # L x W): L x W x H == GrossVolume holds for them as for the rest.
         declared = q.get("length_ft")
         if declared is not None:
             length_ft = declared
             if length_ft and el.ifc_class not in UPRIGHT_CLASSES:
                 width_ft = area / length_ft
+            elif length_ft and width_ft:
+                h_ft = (vol_cf / (length_ft * width_ft) if vol_cf
+                        else area / width_ft)
         out.append(("IfcQuantityArea", "GrossArea", area * ft_to_m ** 2))
         out.append(("IfcQuantityLength", "Perimeter", perim * ft_to_m))
         out.append(("IfcQuantityLength", "Height", h_ft * ft_to_m))
@@ -375,12 +379,6 @@ def volume_formula(el, family=None) -> str | None:
     if grade == "box" and (q.get("count", 1) or 1) != 1:
         raise ValueError(f"{el.name}: a box formula is one element's volume; "
                          f"count is {q['count']}")
-    if (grade == "box" and el.ifc_class in UPRIGHT_CLASSES
-            and q.get("length_ft") is not None):
-        # Length is the pay length up out of the plan and Width a plan side,
-        # so Length x Width x Height would count the vertical twice
-        raise ValueError(f"{el.name}: an upright {el.ifc_class} with a pay "
-                         f"length takes the section formula, not box")
     formula = VOLUME_FORMULAS[grade]
     if formula:
         # its names may sit in either of the element's two sets (M.17)

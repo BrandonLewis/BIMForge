@@ -2521,13 +2521,17 @@ def _round_pile(ifc_class="IfcPile"):
 def test_an_upright_member_keeps_its_pay_length_and_plan_width(ifc_class):
     """footprint / pay length is not a width: a 2 ft pile 22.25 ft long came
     out 0.1412 ft wide. An upright class keeps its declared Length and takes
-    Width from the plan rectangle; Height x GrossArea still gives the volume."""
+    Width from the plan rectangle; Height is the plan side across Width, so
+    Length x Width x Height is still the volume (not some 880 cf for this
+    70 cf pile, as a Height of V / GrossArea, the length again, made it)."""
     from bimforge.author.emit_ifc import base_quantities
     q = {name: val for _entity, name, val
          in base_quantities(_round_pile(ifc_class), ft_to_m=1.0)}
     assert q["Length"] == pytest.approx(22.25)
     assert 1.7 <= q["Width"] <= 2.0
-    assert q["Height"] * q["GrossArea"] == pytest.approx(q["GrossVolume"])
+    assert q["Width"] * q["Height"] == pytest.approx(q["GrossArea"])
+    assert (q["Length"] * q["Width"] * q["Height"]
+            == pytest.approx(q["GrossVolume"]))
 
 
 def test_a_piles_standard_length_in_the_file_is_its_pay_length(tmp_path):
@@ -2546,6 +2550,25 @@ def test_a_piles_standard_length_in_the_file_is_its_pay_length(tmp_path):
     scale = ifcopenshell.util.unit.calculate_unit_scale(f) / 0.3048
     assert q["Qto_PileBaseQuantities"]["Length"] * scale == pytest.approx(22.25, rel=1e-5)
     assert 1.7 <= q["BIMForge_BaseQuantities"]["Width"] * scale <= 2.0
+
+
+def test_a_pile_paid_by_length_takes_off_as_a_box_of_its_volume(tmp_path):
+    """A pile pays by LF, and a consumer that takes a volume from the
+    takeoff element's Length x Width x Height (a structure section built
+    from an LF pile) gets the pile's own 70 cf, read back from the file."""
+    import math
+    from bimforge.bim.ifc_takeoff import build_takeoff
+    m = _fixture_model()
+    m.add(_round_pile())
+    out = tmp_path / "pile.ifc"
+    emit_ifc(m, str(out))
+    takeoff, _ = build_takeoff(
+        str(out), {"codes": {"P": {"measure": "Length", "unit": "LF"}}})
+    (row,) = [r for r in takeoff["rows"] if r["cost_code"] == "P"]
+    assert row["quantity"] == pytest.approx(22.25, rel=1e-4)
+    (el,) = row["elements"]
+    box_cf = el["length_ft"] * el["width_ft"] * el["height_ft"]
+    assert box_cf == pytest.approx(math.pi * 22.25, rel=1e-3)
 
 
 def test_a_horizontal_footprint_member_keeps_252():
@@ -2576,12 +2599,10 @@ def test_a_horizontal_swept_member_keeps_252():
 
 
 @pytest.mark.parametrize("ifc_class", ["IfcPile", "IfcColumn"])
-def test_an_upright_member_is_refused_the_box_formula(ifc_class):
-    """Length x Width x Height would count the pay length twice (some
-    880 cf for a 70 cf pile); the section formula is the one an upright
-    carries."""
-    from bimforge.author.emit_ifc import volume_formula
+def test_an_upright_member_takes_the_box_formula(ifc_class):
+    """Height is the plan side across Width, so Length x Width x Height is
+    the upright's volume and the box formula is a true one for it."""
+    from bimforge.author.emit_ifc import VOLUME_FORMULAS, volume_formula
     el = _round_pile(ifc_class)
     el.volume_formula = "box"
-    with pytest.raises(ValueError, match="section formula, not box"):
-        volume_formula(el)
+    assert volume_formula(el) == VOLUME_FORMULAS["box"]
