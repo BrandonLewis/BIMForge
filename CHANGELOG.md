@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## Unreleased
+## 0.1.145 — 2026-12-22
 
 **For takeoffs: an upright member's Height is its other plan side.** Since
 0.1.144 a pile's or a column's Width is a plan side, but its Height was still
