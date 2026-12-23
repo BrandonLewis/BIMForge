@@ -101,6 +101,22 @@ of the example's other roots in the file-order sweep (its material, spatial
 containment and aggregation relationships), which renumber, and the D90
 example's recorded roots are re-recorded.
 
+**For spec authors: the D90 barrier replaces the parapet.** D90's Optional
+Section C-C (Barrier parapet) puts the barrier's construction joint at FG,
+so under a barrier the wall now tops out at design H, with no 1'-0"
+parapet: it had stood about 1 ft too tall under the rail. A `parapet_ft`
+given with `barrier: true` is refused, and the pipe is held 2'-0" to 5'-0"
+below the joint (C-C), not the elevation's 1'-0" to 4'-0" below FG. To keep
+a barrier spec's rail where it was, raise its design H by 1 ft. The
+example's endwall (EWOUT) is now design H 7'-6", so its walls top out where
+they did. The example tables file gains B3-1A's Design H 8'-0" row as the
+sheet tabulates it (2025 Standard Plans B3-1A: W 6'-7", C 2'-4", B 4'-3",
+F 1'-4", T 11-1/2", batter 1/2:12), which the endwall now reads, so its
+walls and footing take that section. Footing 158.28 to 277.26 cf; panel
+62.86 to 69.08 cf; wings 74.92 and 74.58 to 81.67 and 81.33 cf; rail 116.30
+to 116.57 cf, still 33.33 ft along its top. Footing bars 172.1 to 226.6 lb;
+corner bars 41.7 to 54.9 lb.
+
 **For IFC readers: the D90 culvert headwall is typed (X.6, M.1, M.2), and
 its walls and footing are routed (M.8).** Every concrete element of a
 `culvert-headwall` structure is typed by a family dictionary class, with a

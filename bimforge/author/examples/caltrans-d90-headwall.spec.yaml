@@ -2,10 +2,13 @@
 # A headwall with a 5 ft RC pipe and Type A wingwalls, plus an endwall with
 # Type B wingwalls carrying D90 Note 2's optional barrier (Case 1), B11-80's
 # Type 836A on the wall and wings.
-# Each panel stands the 1'-0" parapet above design H. Both pipes are D90's
-# smallest, Dia 5'-0", their invert 6 in up, so a design H of 6'-6" (the B3
-# row 6 with its 6 in grace) leaves the 1'-0" Min cover. Fictitious --
-# nothing here is a project.
+# Both pipes are D90's smallest, Dia 5'-0", their invert 6 in up. The
+# headwall's panel stands the 1'-0" parapet above design H, and a design H of
+# 6'-6" (the B3 row 6 with its 6 in grace) leaves the 1'-0" Min cover. The
+# barrier replaces the endwall's parapet, its construction joint at FG
+# (Optional Section C-C), so the endwall's design H of 7'-6" (B3-1A's
+# Design H 8'-0" row, from the sheet) leaves C-C's 2'-0" Min under the
+# joint. Fictitious -- nothing here is a project.
 family: culvert-headwall
 params:
   tables_file: ./caltrans-d90-headwall-tables.example.yaml
@@ -27,7 +30,7 @@ params:
       kind: endwall
       loading_case: 1
       barrier: true                     # D90 Note 2: Type B, Case 1
-      design_h_ft: 6.5
+      design_h_ft: 7.5                  # the pipe 2'-0" under the joint at FG (Optional C-C)
       length_ft: 10.0
       skew_deg: 0.0                     # square outlet
       fl_elev_ft: 96.0                  # outlet FL <= inlet FL (water runs downhill)

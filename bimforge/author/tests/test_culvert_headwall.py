@@ -7,8 +7,13 @@ from bimforge.author.project import ProjectContext
 from bimforge.author.families.culvert_headwall import build
 
 CTX = ProjectContext(name="hw", guid_ns=uuid.UUID(int=90))
+# B3 Type 1, Case 1 rows: illustrative, NOT the sheet's (that is
+# bimforge.caltrans' b3 pack); T 1.0 and no batter keep the hand
+# derivations below simple
 B3 = {"type_1_case_1": {"table": {
     "6": {"W_ft": 5.0, "C_ft": 1.5, "B_ft": 3.5, "T_ft": 1.0, "F_ft": 1.0,
+          "batter": "NONE"},
+    "8": {"W_ft": 6.0, "C_ft": 2.0, "B_ft": 4.0, "T_ft": 1.0, "F_ft": 1.0,
           "batter": "NONE"}}}}
 SCHED = {"wall_vert": {"size": 5, "spacing_in": 12},
          "footing": {"size": 5, "spacing_in": 12},
@@ -50,7 +55,7 @@ def _barrier_spec(sides=("left",)):
     return {"tables": {"type_1_case_1": B3["type_1_case_1"], "d90": d90},
             "structures": [{"name": "HWB", "kind": "headwall",
                             "loading_case": 1, "barrier": True,
-                            "design_h_ft": 6.0, "length_ft": 10.0,
+                            "design_h_ft": 7.0, "length_ft": 10.0,
                             "pipe": {"dia_ft": 5.0, "center_ft": 5.0, "center_z_ft": 2.5,
                                      "material": "rc"},
                             "wingwalls": [{"type": "B", "side": sd}
@@ -898,6 +903,40 @@ def test_the_cover_to_the_crown_is_held_to_1_to_4_ft(center_z, ok):
             build(spec, CTX)
 
 
+@pytest.mark.parametrize("h, ok", [
+    (6.5, False),         # crown 5.0: 1.5 ft under the joint, under the Min
+    (7.0, True),          # 2'-0" below FG, the Min
+    (10.0, True),         # 5'-0", the Max
+    (10.25, False),       # 5.25 ft: past the Max
+])
+def test_under_a_barrier_the_cover_is_2_to_5_ft(h, ok):
+    """D90's Optional Section C-C (Barrier parapet): the barrier's
+    construction joint at FG, "2'-0" Min, 5'-0" Max" from it to the pipe,
+    the crown at 2.5 + 2.5 = 5.0 ft."""
+    spec = copy.deepcopy(_barrier_spec())
+    spec["structures"][0]["design_h_ft"] = h
+    spec["tables"]["type_1_case_1"]["table"]["10"] = (
+        spec["tables"]["type_1_case_1"]["table"]["8"])
+    if ok:
+        build(spec, CTX)
+    else:
+        with pytest.raises(ValueError, match=r"outside D90's Optional "
+                                             r"Section C-C"):
+            build(spec, CTX)
+
+
+def test_the_barrier_replaces_the_parapet():
+    """Optional Section C-C draws no parapet under the barrier: its joint is
+    at FG, so a parapet asked for with it is refused, and the panel tops
+    out at design H (7.0), not a parapet above it."""
+    spec = copy.deepcopy(_barrier_spec())
+    spec["structures"][0]["parapet_ft"] = 1.0
+    with pytest.raises(ValueError, match="the barrier replaces the parapet"):
+        build(spec, CTX)
+    panel = build(_barrier_spec(), CTX).element("HWB headwall panel").geometry
+    assert panel.height == pytest.approx(7.0, abs=1e-9)
+
+
 def _walled(wall_t, h=6.5, center_z=2.75):
     """SPEC's 5 ft pipe with a wall, its center up so the outside clears the
     footing."""
@@ -1446,7 +1485,8 @@ def test_the_rail_starts_at_the_construction_joint():
                      for sec in rail._sections})
     assert joints[0] == pytest.approx(1.0, abs=1e-9)
     tops = {round(w_sec[-1][2], 9) for w in walls for w_sec in w._sections}
-    assert set(joints) <= tops | {7.0}           # wing tops, or the panel's
+    # wing tops, or the panel's at FG, design H 7.0 (no parapet under it)
+    assert set(joints) <= tops | {7.0}
 
 
 def test_the_rail_is_the_836_section_above_the_joint():
@@ -1474,15 +1514,21 @@ def test_the_haunch_is_the_panels():
         Q = int_0^0.75 o (1.75 - o) do = 0.3515625 sf-ft.
     The panel's ends are the 30-degree wings' mitres, x = -o tan 15 and
     L + o tan 15 at o toward the earth, so the strip at offset o is
-    10 + 2 o tan 15 long: V = 10 A + 2 tan 15 Q = 10.500901 cf."""
+    10 + 2 o tan 15 long: V = 10 A + 2 tan 15 Q = 10.500901 cf.
+    The barrier replaces the parapet (D90 Optional Section C-C, its joint
+    at FG), so the panel loses the 1'-0" x T (1.0) parapet the plain wall
+    stands above design H. Its strip at offset o toward the creek is
+    10 - 2 o tan 15 long: 10 - tan 15 = 9.732051 cf. Net 0.768851 cf."""
     plain = build({**_BOTH, "structures": [
         {k: v for k, v in _BOTH["structures"][0].items() if k != "barrier"}]},
         CTX)
     barrier = build(_BOTH, CTX)
     gain = (barrier.element("HWB headwall panel").quantities["volume_cf"]
             - plain.element("HWB headwall panel").quantities["volume_cf"])
-    want = 10.0 * 1.03125 + 2.0 * math.tan(math.radians(15.0)) * 0.3515625
-    assert gain == pytest.approx(want, abs=1e-6)
+    t15 = math.tan(math.radians(15.0))
+    haunch = 10.0 * 1.03125 + 2.0 * t15 * 0.3515625
+    parapet = 1.0 * (10.0 - t15)
+    assert gain == pytest.approx(haunch - parapet, abs=1e-6)
     # ... and the wings gain theirs; each body still closes on its own
     for side in ("left", "right"):
         assert (barrier.element(f"HWB wingwall {side}").quantities["volume_cf"]

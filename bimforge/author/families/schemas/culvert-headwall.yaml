@@ -55,7 +55,8 @@ params:
         additionalProperties: false
         # culvert_headwall: a slope case takes the slope's rise, level
         # ground none (WallSection._slope_rise); the barrier is D90 Note 2's
-        # option on a Type B wall in Case 1; a Type C wall (_check_type_c) is
+        # option on a Type B wall in Case 1, and replaces the parapet
+        # (Optional Section C-C); a Type C wall (_check_type_c) is
         # B3-1B or B3-1C with no wings, parapet or barrier, and Section F-F's
         # cutoff wall is its alone. A wing type is matched exactly, as the
         # build tests it
@@ -94,6 +95,7 @@ params:
               properties: {barrier: {const: true}}
             then:
               required: [wingwalls]
+              not: {required: [parapet_ft]}
               properties:
                 loading_case:
                   anyOf:

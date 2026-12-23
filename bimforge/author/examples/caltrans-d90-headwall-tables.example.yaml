@@ -11,6 +11,16 @@ type_1_case_1:
       T_ft: 1.0
       F_ft: 1.0
       batter: NONE
+    # 2025 Standard Plans B3-1A, Retaining Wall Type 1, Case 1, the
+    # Design H 8'-0" row as the sheet tabulates it (the same row as
+    # bimforge.caltrans' b3 pack); the endwall's barrier needs it
+    "8":
+      W_ft: 6.5833
+      C_ft: 2.3333
+      B_ft: 4.25
+      T_ft: 0.9583
+      F_ft: 1.3333
+      batter: "0.5:12"
 d90:
   schedule:
     wall_vert: {size: 5, spacing_in: 12}

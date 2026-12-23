@@ -2429,6 +2429,11 @@
                   ]
                 },
                 "then": {
+                  "not": {
+                    "required": [
+                      "parapet_ft"
+                    ]
+                  },
                   "properties": {
                     "loading_case": {
                       "anyOf": [

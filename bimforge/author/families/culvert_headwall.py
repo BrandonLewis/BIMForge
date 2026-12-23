@@ -33,11 +33,14 @@ The wall is the B3 Type 1 section of the structure's loading case (D90's
 table of design loading cases: Types A and B B3-1A/1B/1C, Type C B3-1B/1C
 only, its Note 3), design H at most 21'-0" (Section B-B). Design H runs from
 the top of footing to finished grade; the parapet stands `parapet_ft` above
-it, 1'-0" Min, so the panel and the wings' corner tops are H + parapet.
+it, 1'-0" Min, so the panel and the wings' corner tops are H + parapet. A
+barrier replaces the parapet (Optional Section C-C), its construction joint
+at FG, so under it those tops are H.
 
 The Type A and B elevation holds the pipe: "Dia = 5'-0" Min, 15'-0" Max",
-and "1'-0" Min, 4'-0" Max" from FG down to the pipe, the dimension ending on
-its outside surface. `pipe.dia_ft` is that Dia, the pipe's inside diameter,
+and "1'-0" Min, 4'-0" Max" from FG down to the pipe (under a barrier, C-C's
+"2'-0" Min, 5'-0" Max" from its joint at FG), the dimension ending on its
+outside surface. `pipe.dia_ft` is that Dia, the pipe's inside diameter,
 and `pipe.wall_t_ft` (optional, 0 when not given, never assumed per pipe
 type) its wall: the panel's opening and the distribution bars over it take
 the outside diameter, dia_ft + 2 wall_t_ft, and the cover is design H less
@@ -128,6 +131,9 @@ MIN_PARAPET_FT = 1.0
 PIPE_DIA_FT = (5.0, 15.0)
 #: the same elevation, FG to the pipe: "1'-0" Min, 4'-0" Max"
 PIPE_COVER_FT = (1.0, 4.0)
+#: Optional Section C-C (Barrier parapet), the construction joint at FG to
+#: the pipe: "2'-0" Min, 5'-0" Max"
+PIPE_COVER_BARRIER_FT = (2.0, 5.0)
 #: the TYPE C WALL detail: "Dia=60" OR GREATER"
 TYPE_C_DIA_MIN_FT = 5.0
 #: Section F-F: Design "H" = 0.6 Dia + 6" (H_PER_DIA x Dia + H_PLUS_FT)
@@ -300,14 +306,25 @@ def _check_d90(name, s, case, wing_types) -> None:
     opening = _opening(name, pipe)
     crown = opening["center_z_ft"] + opening["dia_ft"] / 2.0
     cover = H - crown
-    lo, hi = PIPE_COVER_FT
+    if s.get("barrier"):
+        # Optional Section C-C: the barrier replaces the parapet, its
+        # construction joint at FG, the pipe 2'-0" to 5'-0" below it
+        (lo, hi), where = PIPE_COVER_BARRIER_FT, (
+            "Optional Section C-C (Barrier parapet), \"2'-0\" Min, 5'-0\" "
+            "Max\" from the construction joint at FG to the pipe")
+    else:
+        (lo, hi), where = PIPE_COVER_FT, (
+            "Type A and B elevation, \"1'-0\" Min, 4'-0\" Max\" from FG "
+            "to the pipe")
     if not lo - 1e-9 <= cover <= hi + 1e-9:
         raise ValueError(
             f"{name}: the pipe's outside crown at {crown:g} ft stands "
-            f"{cover:g} ft "
-            f"below FG (design H {H:g}), outside D90's Type A and B "
-            f"elevation, \"1'-0\" Min, 4'-0\" Max\" from FG to the pipe")
+            f"{cover:g} ft below FG (design H {H:g}), outside D90's {where}")
     if s.get("barrier"):
+        if "parapet_ft" in s:
+            raise ValueError(
+                f"{name}: the barrier replaces the parapet (D90 Optional "
+                f"Section C-C, its construction joint at FG): drop parapet_ft")
         if case != 1 or not wing_types or set(wing_types) != {"B"}:
             raise ValueError(
                 f"{name}: the Type 836 barrier is D90 Note 2's option for a "
@@ -497,8 +514,7 @@ def build(params: dict, ctx) -> StructureModel:
             raise ValueError(f"{s['name']}: kind must be headwall|endwall")
         start = len(model.elements)               # elements added for THIS structure
         name, L = s["name"], float(s["length_ft"])
-        # B3 Type 1 in the structure's loading case (B3-1A/1B/1C); the
-        # panel stands the parapet above design H
+        # B3 Type 1 in the structure's loading case (B3-1A/1B/1C)
         case = _loading_case(s)
         type_c = _wall_type(s) == "C"
         if type_c:
@@ -508,7 +524,11 @@ def build(params: dict, ctx) -> StructureModel:
                        [ww.get("type") for ww in s.get("wingwalls", [])])
         wall = WallSection("1", float(s["design_h_ft"]), tables, case,
                            s.get("slope_rise_ft"))
-        top_h = wall.H if type_c else wall.H + _parapet(s)
+        # the wall tops out at FG (design H) under Type C's top or the
+        # barrier, whose construction joint is at FG (Optional Section C-C);
+        # else the parapet stands above it (Section B-B)
+        top_h = (wall.H if type_c or s.get("barrier")
+                 else wall.H + _parapet(s))
         # the wall and footing: Type C's, else Types A and B's one wall,
         # whatever its wings (A, B, one of each, or none)
         wall_cls = WALL_CLASS.get("C" if type_c else "AB")
