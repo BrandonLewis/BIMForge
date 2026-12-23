@@ -59,7 +59,8 @@ EXAMPLES = ("concrete-barrier-842", "concrete-barrier-732sw", "bridge-standard",
             "caltrans-b3-slope-cases", "sacramento-county-9-26h-headwall",
             "caltrans-b9-approach-slab", "caltrans-b9-approach-slab-types",
             "caltrans-culvert-wingwall", "caltrans-culvert-wingwall-types",
-            "caltrans-d90-headwall", "caltrans-d90-headwall-type-c")
+            "caltrans-d90-headwall", "caltrans-d90-headwall-type-c",
+            "caltrans-pipe-headwall", "caltrans-pipe-headwall-slope-cases")
 
 
 @pytest.fixture(scope="module")

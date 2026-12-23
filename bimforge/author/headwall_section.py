@@ -30,9 +30,13 @@ def _parse_h_key(key) -> float:
 class HeadwallSection:
     BAR_MARKS = ("c", "d")
 
-    def __init__(self, design_h_ft, table, case: int = 1) -> None:
+    def __init__(self, design_h_ft, table, case: int = 1,
+                 slope_rise_ft=None) -> None:
         self.design_h = float(design_h_ft)
         self.case = case
+        #: Case III's slope rise (None otherwise), held to its limit by the
+        #: family
+        self.slope_rise = slope_rise_ft
         key = CASE_TABLES[case]
         if key not in table:
             raise ValueError(
@@ -49,6 +53,18 @@ class HeadwallSection:
         self.bars = {m: row[m] for m in self.BAR_MARKS}
         self.conc_cy_lf = row["conc_cy_lf"]
         self.reinf_lb_lf = row["reinf_lb_lf"]
+        at = (key, self.H_key)
+        #: {section attribute: [table paths it was read from]} (M.9), as
+        #: WallSection's: which of the project's changes reach which part
+        self.sources = {a: [at + (f"{a}_ft",)] for a in "TWCBF"}
+        #: {table path: (design H, the row key chosen for it)} (M.9)
+        self.rows = {(key,): (self.design_h, self.H_key)}
+
+    @classmethod
+    def row_key(cls, path, table: dict, H: float):
+        """`StructureModel.row_lookup`: the row the family would choose in
+        the table at `path` for design H `H`."""
+        return cls._lookup(table, H)[0]
 
     @staticmethod
     def _lookup(group: dict, h: float):

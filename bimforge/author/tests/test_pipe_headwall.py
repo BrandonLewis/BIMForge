@@ -263,3 +263,126 @@ def test_a_case_needs_its_table():
     with pytest.raises(ValueError, match="headwall_case_2_3 table \\(D89B\\)"):
         build(params, CTX)
 
+
+# -- typed (X.6), dimensioned (M.2), formulas (M.3), routed (M.8) -------------
+def _poured(m) -> dict:
+    return {el.name: el for el in m.elements
+            if el.ifc_class != "IfcReinforcingBar"}
+
+
+def _type(el) -> tuple:
+    """(type name, dictionary class, Reference) an element is typed as."""
+    ref = next(iter(el.psets.values()), {}).get("Reference")
+    return el.type_name, el.family_class, ref
+
+
+@pytest.mark.parametrize("case, rise, cls, name, sheet", [
+    (1, None, "pipe-headwall-d89a", "Pipe culvert headwall", "D89A"),
+    (2, None, "pipe-headwall-d89b",
+     "Pipe culvert headwall (Cases II and III)", "D89B"),
+    (3, 5.0, "pipe-headwall-d89b",
+     "Pipe culvert headwall (Cases II and III)", "D89B"),
+])
+def test_each_headwall_is_typed_by_its_loading_cases_sheet(
+        case, rise, cls, name, sheet):
+    """D89A is Case I's sheet, D89B Cases II and III's; an "L" headwall's
+    return leg is the same wall and footing."""
+    params = _cased(loading_case=case, slope_rise_ft=rise, form="L",
+                    return_len_ft=7.0)
+    m = build(params, CTX)
+    wall = (name, cls, sheet)
+    foot = (f"{name} footing", f"{cls}-footing", sheet)
+    els = _poured(m)
+    assert {n: _type(el) for n, el in els.items()} == {
+        "HW1 headwall stem": wall, "HW1 headwall footing": foot,
+        "HW1 headwall return stem": wall, "HW1 headwall return footing": foot}
+    assert els["HW1 headwall stem"].psets == {
+        "Pset_WallCommon": {"Reference": sheet}}
+    assert els["HW1 headwall footing"].psets == {
+        "Pset_FootingCommon": {"Reference": sheet}}
+    # IFC's retaining wall, the main leg's as the return leg's
+    assert {el.predefined_type for el in els.values()} == {
+        "RETAININGWALL", "STRIP_FOOTING"}
+    assert all(el.typed_late for el in els.values())     # no GlobalId moves
+    assert run_pre(m).passed
+
+
+def test_the_dimensions_are_the_rows():
+    """M.2, from row 4-8 (design H 4.6 rounds up to 4'-8"): DesignHeight
+    is the row's H, which the stem is built 1'-0" above."""
+    m = build(PARAMS, CTX)
+    stem = {"DesignHeight": 4 + 8 / 12, "LoadingCase": "1",
+            "StemThickness": 0.8333}
+    assert m.element("HW1 headwall stem").dimensions == pytest.approx(stem)
+    assert m.element("HW1 headwall footing").dimensions == pytest.approx({
+        "DesignHeight": 4 + 8 / 12, "LoadingCase": "1",
+        "ToeWidth": 1.3333, "HeelWidth": 4.0})
+    # D89B's row 4-8: T 10", C 9", B 2'-3"; Case III its slope's rise
+    m3 = build(_cased(loading_case=3, slope_rise_ft=5.0), CTX)
+    assert m3.element("HW1 headwall stem").dimensions == pytest.approx({
+        "DesignHeight": 4 + 8 / 12, "LoadingCase": "3", "SlopeRise": 5.0,
+        "StemThickness": 0.8333})
+    assert m3.element("HW1 headwall footing").dimensions == pytest.approx({
+        "DesignHeight": 4 + 8 / 12, "LoadingCase": "3", "SlopeRise": 5.0,
+        "ToeWidth": 0.75, "HeelWidth": 2.25})
+    # Case II has no rise to state
+    m2 = build(_cased(loading_case=2), CTX)
+    assert "SlopeRise" not in m2.element("HW1 headwall stem").dimensions
+
+
+def test_the_boxes_take_the_box_formula():
+    """M.3: the footings and the return stem are boxes; the main stem,
+    voided by its pipes, gives no width or height and takes none."""
+    m = build(_cased(form="L", return_len_ft=7.0), CTX)
+    got = {n: el.volume_formula for n, el in _poured(m).items()}
+    assert got == {"HW1 headwall stem": None,
+                   "HW1 headwall footing": "box",
+                   "HW1 headwall return stem": "box",
+                   "HW1 headwall return footing": "box"}
+    for n, el in _poured(m).items():
+        if el.volume_formula == "box":
+            q = el.quantities
+            assert q["volume_cf"] == pytest.approx(
+                q["length_ft"] * q["width_ft"] * q["height_ft"]), n
+
+
+def test_each_element_says_what_it_read_so_it_is_routed():
+    """M.8: the stems read the row's T, the footings its W, C, B and F, all
+    from row 4-8 for design H 4.6; a project's T changes the stems' route,
+    not the footings', and a row the standard would not choose is named."""
+    from bimforge.author import modified as mod
+    m = build(_cased(form="L", return_len_ft=7.0), CTX)
+    row = ("headwall", "4-8")
+    stems = ("HW1 headwall stem", "HW1 headwall return stem")
+    feet = ("HW1 headwall footing", "HW1 headwall return footing")
+    for n in stems:
+        assert m.element(n).table_reads == {row + ("T_ft",): "StemThickness"}
+    for n in feet:
+        assert m.element(n).table_reads == {
+            row + ("W_ft",): "W_ft", row + ("C_ft",): "ToeWidth",
+            row + ("B_ft",): "HeelWidth", row + ("F_ft",): "F_ft"}
+    for n in stems + feet:
+        assert m.element(n).table_rows == {("headwall",): (4.6, "4-8")}
+    assert m.row_lookup is not None
+    mod.assign_routes(m, [mod.Difference(row + ("T_ft",), 0.8333, 1.0)],
+                      "D89")
+    assert {n: m.element(n).route for n in stems + feet} == {
+        **{n: "modified-by-value" for n in stems},
+        **{n: "standard" for n in feet}}
+    assert m.element(stems[0]).differences == [
+        {"name": "StemThickness", "standard": 0.8333, "actual": 1.0,
+         "source": "D89 headwall.4-8.T_ft"}]
+    # a standard with no 4'-8" row rounds 4.6 up to 5-2, not down to 4-2
+    m = build(_cased(), CTX)
+    r = TABLE["headwall"]["4-8"]
+    mod.assign_routes(m, [], "D89",
+                      baseline={"headwall": {"4-2": r, "5-2": r}})
+    assert m.element("HW1 headwall stem").differences == [
+        {"name": "Row", "standard": "5-2", "actual": "4-8",
+         "source": "D89 headwall"}]
+    # the pack itself chooses 4-8: standard
+    from bimforge import caltrans
+    m = build(_cased(), CTX)
+    mod.assign_routes(m, [], "D89",
+                      baseline=caltrans.load_table("d89-pipe-headwall"))
+    assert {el.route for el in _poured(m).values()} == {"standard"}

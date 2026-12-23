@@ -34,7 +34,7 @@ EXPECTED = {
     ("caltrans-d90-headwall", r"wingwall (left|right)$"): "RETAININGWALL",
     ("caltrans-d90-headwall", r" footing$"): "STRIP_FOOTING",
     ("caltrans-pipe-headwall", r"headwall (return )?footing$"): "STRIP_FOOTING",
-    ("caltrans-pipe-headwall", r"headwall return stem$"): "RETAININGWALL",
+    ("caltrans-pipe-headwall", r"headwall (return )?stem$"): "RETAININGWALL",
     ("demo-box", r"demo footing$"): "PAD_FOOTING",
     ("pipe-supports", r"pipe support footing$"): "PAD_FOOTING",
     ("approach-slab", r"approach slab(?! reinforcing)"): "APPROACH_SLAB",

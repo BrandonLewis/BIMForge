@@ -206,46 +206,48 @@ specs:
   caltrans-pipe-headwall:
     grid: Pipe headwall (D89)
     elements: 8
-    typed: none
-    class: none
-    dimensions: none
-    formulas: none
-    route: none
+    typed: all
+    class: all
+    dimensions: all
+    formulas: 5
+    route: all
     standard_qto: all
     why:
-      typed: 'X.6: the family emits no types yet'
-      class: 'M.1: the class reference rides on X.6''s types'
-      dimensions: 'M.2: as the family is typed'
-      formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      formulas: 'M.3: the main stem, voided by its pipes, has no width
+        or height for the box formula'
+  caltrans-pipe-headwall-slope-cases:
+    elements: 6
+    typed: all
+    class: all
+    dimensions: all
+    formulas: 4
+    route: all
+    standard_qto: all
+    why:
+      formulas: 'M.3: the main stem, voided by its pipes, has no width
+        or height for the box formula'
   d89b-pipe-headwall-case-2:
     elements: 2
-    typed: none
-    class: none
-    dimensions: none
-    formulas: none
-    route: none
+    typed: all
+    class: all
+    dimensions: all
+    formulas: 1
+    route: all
     standard_qto: all
     why:
-      typed: 'X.6: the family emits no types yet'
-      class: 'M.1: the class reference rides on X.6''s types'
-      dimensions: 'M.2: as the family is typed'
-      formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      formulas: 'M.3: the main stem, voided by its pipes, has no width
+        or height for the box formula'
   d89b-pipe-headwall-case-3:
     elements: 4
-    typed: none
-    class: none
-    dimensions: none
-    formulas: none
-    route: none
+    typed: all
+    class: all
+    dimensions: all
+    formulas: 3
+    route: all
     standard_qto: all
     why:
-      typed: 'X.6: the family emits no types yet'
-      class: 'M.1: the class reference rides on X.6''s types'
-      dimensions: 'M.2: as the family is typed'
-      formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      formulas: 'M.3: the main stem, voided by its pipes, has no width
+        or height for the box formula'
   caltrans-d90-headwall:
     grid: Culvert headwall (D90)
     elements: 9
