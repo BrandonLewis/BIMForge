@@ -83,6 +83,82 @@ new elements; the barrels keep their ids. **The example's barrels are now
 40 ft example built in about 300 s; 10 ft builds in about 80 s and still
 places every mark and rule the 40 ft one did.
 
+**For estimators: the D90 headwall counts each volume once (G.2e).** The
+example's five overlaps are gone. Each wingwall now stands on the footing's
+own sections, so its base lies on the footing's top: the HWIN wings had 0.77
+and 0.17 cf inside their swept footing (and the right one a 0.18 cf gap over
+it), and the EWOUT left wing 0.11 cf in its stepped footing. The stepped
+footing's first riser at each corner is cut parallel to the corner's mitre
+(square to the wing it folded the footing over itself; a footing that folds
+is now refused): the EWOUT footing is 0.52 cf smaller. The barrier, B11-80's
+Type 836A (the Type 836 on a wall), starts at its construction joint, at the
+top of the haunch (2025 Standard Plans B11-80 / D90): the haunch (1'-0" drop
+and 1:1 soffit) moves from the rail into the walls it sits on, so the EWOUT
+rail is 31.52 cf smaller (116.30 cf) and the panel and wings 10.60, 10.56
+and 10.35 cf larger; the rail rode the line of layout and now rides the
+walls' tops. The rail is paid as 839742 CONCRETE BARRIER (TYPE 836A), LF, by
+the length along its top, measured along the wall's line of layout at the
+rail's top (2025 Standard Specifications 83-3.04: 33.33 ft, was 30 ft in
+plan), not as 510092 headwall concrete, with tracking codes for its concrete
+(B836A-CONC) and its bars (B836A-REBAR): the long bars, ties and the
+haunch's #4 Cont and #5 U, which are the barrier sheet's (B11-80). The
+barrier's bars are now sized on that length too, so the EWOUT barrier steel
+grows 111.1 lb: long 375.5 to 417.2 lb, ties 46 to 50 (423.4 to 460.3 lb),
+haunch dowels 93 to 102 (291.0 to 319.2 lb), haunch continuous 40.1 to 44.5
+lb, which moves from the headwall steel to the barrier's. No element's
+GlobalId moves; the three new classification relationships come ahead of six
+of the example's other roots in the file-order sweep (its material, spatial
+containment and aggregation relationships), which renumber, and the D90
+example's recorded roots are re-recorded.
+
+**For spec authors: the D90 barrier replaces the parapet.** D90's Optional
+Section C-C (Barrier parapet) puts the barrier's construction joint at FG,
+so under a barrier the wall now tops out at design H, with no 1'-0"
+parapet: it had stood about 1 ft too tall under the rail. A `parapet_ft`
+given with `barrier: true` is refused, and the pipe is held 2'-0" to 5'-0"
+below the joint (C-C), not the elevation's 1'-0" to 4'-0" below FG. To keep
+a barrier spec's rail where it was, raise its design H by 1 ft. The
+example's endwall (EWOUT) is now design H 7'-6", so its walls top out where
+they did. The example tables file gains B3-1A's Design H 8'-0" row as the
+sheet tabulates it (2025 Standard Plans B3-1A: W 6'-7", C 2'-4", B 4'-3",
+F 1'-4", T 11-1/2", batter 1/2:12), which the endwall now reads, so its
+walls and footing take that section. Footing 158.28 to 277.26 cf; panel
+62.86 to 69.08 cf; wings 74.92 and 74.58 to 81.67 and 81.33 cf; rail 116.30
+to 116.57 cf, still 33.33 ft along its top. Footing bars 172.1 to 226.6 lb;
+corner bars 41.7 to 54.9 lb.
+
+**For IFC readers: the D90 culvert headwall is typed (X.6, M.1, M.2), and
+its walls and footing are routed (M.8).** Every concrete element of a
+`culvert-headwall` structure is typed by a family dictionary class, with a
+class reference to it (M.1). The A and B of D90's Types A and B are the
+wingwalls' (D90's elevation draws one headwall with a Type A wing on one
+side and a Type B wing on the other), so the panel and footing, Section
+B-B's Retaining Wall Type 1, are one class under either: "Culvert headwall
+Type A/B" (IfcWall, now RETAININGWALL, as its wingwalls are) and "Culvert
+headwall Type A/B footing" (IfcFooting STRIP_FOOTING), with wings of either
+type, one of each, or none; `wall_type: C` makes them "Culvert headwall Type
+C" and "Culvert headwall Type C footing", with "Culvert headwall Type C
+cutoff wall" (IfcFooting STRIP_FOOTING). Each wingwall is "Culvert headwall
+wingwall Type A" or "Type B" by its own type (IfcWall RETAININGWALL; D90's
+pipe-culvert wingwalls, not D84's box-culvert ones). All carry Reference D90
+(2025 Standard Plans D90). The barrier rail is "Concrete barrier Type 836A"
+(IfcWall, now PARAPET, as the 842 and 732SW barriers are), B11-80's barrier
+on a retaining wall or wingwall, Reference B11-80 (2025 Standard Plans
+B11-80). The walls and footing carry `BIMForge_Dimensions` from their B3
+section (M.2): DesignHeight, LoadingCase, SlopeRise (Cases 2 and 3),
+StemThickness, StemBaseThickness and Batter on the panel; DesignHeight,
+LoadingCase, SlopeRise, StemThickness and Batter on a wingwall;
+DesignHeight, LoadingCase, SlopeRise, ToeWidth and HeelWidth on the footing.
+A Type C wall's design H, 0.6 Dia + 6", is now its DesignHeight; the panel's
+description no longer says it. The panel, wingwalls, footing and cutoff wall
+say which B3 table values and row they read, so the build writes
+`BIMForge_Route` on each (standard, or modified by value where a project's
+`tables_file` changed what they read). Types, sets and routes are written
+late, so no GlobalId moves; the D90 example's recorded GlobalIds all hold. A
+new example, `caltrans-d90-headwall-type-c`, builds the Type C wall with its
+cutoff wall. Still owed: formulas (M.3) on every D90 element, and dimensions
+and a route on the Type 836A rail, whose class declares none.
+
 ## 0.1.144 — 2026-12-21
 
 **For job scripts and families: stationed tables checked (G.14), and the

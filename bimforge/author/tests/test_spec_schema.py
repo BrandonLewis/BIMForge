@@ -1041,6 +1041,9 @@ def test_type_c_is_refused_and_a_lower_case_c_is_not_type_c(tmp_path):
     ("loading_case: 1\n      design_h_ft",
      "loading_case: 1\n      parapet_ft: 0.5\n      design_h_ft",
      "params.structures[0].parapet_ft"),
+    # the barrier replaces the parapet (Optional Section C-C)
+    ("barrier: true", "barrier: true\n      parapet_ft: 1.0",
+     "params.structures[1]"),
 ])
 def test_d90_rules_are_in_the_schema(tmp_path, old, new, where):
     path = _d90_spec(tmp_path, lambda t: None)

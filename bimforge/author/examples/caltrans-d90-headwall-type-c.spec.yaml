@@ -1,0 +1,41 @@
+# D90's Type C wall (`wall_type: C`): a straight wall for a pipe 60 in or
+# larger with no wingwalls, its design H 0.6 Dia + 6", the pipe's crown
+# passing above it, with Section F-F's optional cutoff wall. The wall and
+# footing are the B3 pack's B3-1B row (Case 2): 0.6 x 6 ft + 0.5 = 4.1 ft,
+# the 4 ft row with its 6 in grace. The family types the panel, footing
+# and cutoff wall as D90 Type C, with D90 as Reference. It is the
+# conformance spec d90-headwall-type-c shipped as an example, so the
+# dictionary test sees every class built (as caltrans-culvert-wingwall-types
+# does for D84's types). Fictitious -- nothing here is a project.
+# --check-only writes nothing (CI fixture).
+family: culvert-headwall
+params:
+  tables_pack: [caltrans/d90-headwall, caltrans/b3-retaining-wall]
+  tables_file: ./caltrans-d90-headwall-tables.example.yaml
+  structures:
+    - name: HWC
+      kind: headwall
+      wall_type: C
+      loading_case: 2
+      slope_rise_ft: 6.0
+      design_h_ft: 4.1
+      length_ft: 14.0
+      skew_deg: 10.0
+      fl_elev_ft: 100.0
+      cutoff_wall: true
+      pipe: {dia_ft: 6.0, center_ft: 7.0, material: rc}
+paycodes: ./caltrans-d90-headwall.paycodes.yaml
+outputs:
+  dxf: out/caltrans-d90-headwall-type-c.dxf
+  ifc: out/caltrans-d90-headwall-type-c.ifc
+  takeoff_map: out/caltrans-d90-headwall-type-c-takeoff-map.yaml
+project:
+  name: "Caltrans D90 Culvert Headwall Type C (example)"
+  epsg: 2226
+  base: [6594000.0, 1943000.0, 100.0]
+  guid_ns: "3b7a5c2e-0000-4000-8000-0000000010d9"
+  facility: {kind: road, name: "D90 Culvert Headwall"}
+
+# IFC4X3: the road it serves, its roadside part
+spatial_parts:
+  - {match: ".", part: {name: Roadside, predefined_type: ROADSIDE, usage_type: LATERAL}}

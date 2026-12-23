@@ -28,7 +28,12 @@ placed one element a bar (D80/D81): each culvert's one LB/LF
 "reinforcing" element dropped, its bars all new, the barrels kept their
 ids, and its file-order roots renumbered; and again when its barrels
 were shortened from 40 ft to 10 ft (the bars past 10 ft dropped, every
-element left kept its id, the file-order roots renumbered). The old generic
+element left kept its id, the file-order roots renumbered). The D90
+headwall's roots were re-recorded when its
+Type 836A rail took its own pay codes (G.2e): three classification
+relationships were added in the file-order sweep, ahead of six roots (the
+material, containment and spatial aggregation relationships), which
+renumbered; every element kept its id. The old generic
 Qto_BaseQuantities' own roots (each set and its rel) left every block in
 0.1.136, when the build stopped writing them; the build holds their places
 in the GlobalId sweep, so no other root moved. A writer change may ADD

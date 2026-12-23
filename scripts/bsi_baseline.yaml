@@ -49,6 +49,8 @@ accepted:
       - caltrans-culvert-wingwall-types-ifc4
       - caltrans-d90-headwall
       - caltrans-d90-headwall-ifc4
+      - caltrans-d90-headwall-type-c
+      - caltrans-d90-headwall-type-c-ifc4
       - caltrans-pipe-headwall
       - caltrans-pipe-headwall-ifc4
       - concrete-barrier-732sw

@@ -1,23 +1,47 @@
-# Caltrans D90 culvert headwall: structural concrete (CY) + reinforcing (LB).
+# Caltrans D90 culvert headwall: structural concrete (CY) + reinforcing (LB),
+# and D90 Note 2's optional barrier on the headwall and wingwalls, B11-80's
+# wall-mounted Type 836A (LF).
 # The item numbers are 2025 Caltrans item codes (bimforge/caltrans/dictionary/
 # caltrans-items-2025.bsdd.json):
-#   STRUCT-CONC-HW  510092 STRUCTURAL CONCRETE, HEADWALL (CY, 51-1.04)
-#   BAR-STEEL-HW    no item number: the bars are paid in the headwall concrete
-#                   item, per common Caltrans practice; a project's bid item
-#                   list governs. The code stays as a tracking quantity (LB),
-#                   the way the barrier and handrail examples keep theirs.
+#   STRUCT-CONC-HW      510092 STRUCTURAL CONCRETE, HEADWALL (CY, 51-1.04)
+#   CONC-BARRIER-836A   839742 CONCRETE BARRIER (TYPE 836A) (LF, 83-3.04)
+#   BAR-STEEL-HW        no item number: the bars are paid in the headwall
+#                       concrete item, per common Caltrans practice; a
+#                       project's bid item list governs. The code stays as a
+#                       tracking quantity (LB), the way the barrier and
+#                       handrail examples keep theirs.
+#   B836A-CONC, B836A-REBAR  tracking quantities paid in 839742: 2025 Standard
+#                       Specifications 83-3.04 pays a concrete barrier by "the
+#                       length measured along the top of the barrier", and
+#                       the barrier's bars go with it, their length into the
+#                       wall too.
+# The barrier starts at its construction joint, at the top of the haunch
+# (2025 Standard Plans B11-80 Type 836A / D90): the haunch concrete is
+# poured with the wall and paid with it. The bars in the haunch (#4 Cont
+# and the #5 U, the haunch_cont and haunch_dowel marks) are B11-80's, the
+# barrier sheet's, so they are barrier steel; D90's own bars below the joint are the wall's.
 # Rules are ordered, first-match per element (paycodes.group_of). The steel
-# rule MUST come first: a reinforcing element is named
+# rules MUST come first: a reinforcing element is named
 # "<name> headwall reinforcing <mark> #<size>", which also contains "headwall",
-# so if the concrete rule ran first it would swallow the bars as concrete.
+# so if a concrete rule ran first it would swallow the bars as concrete. The
+# barrier rules come before the headwall concrete rule for the same reason:
+# "<name> headwall barrier rail" also contains "headwall".
 rules:
-  - match: "(?i)headwall reinforcing"    # FIRST: per-mark bars (weight-only)
+  # FIRST: the barrier's marks (barrier_rebar), the whole mark between
+  # "reinforcing " and " #", so no headwall mark (pipe_top_long ...) matches
+  - match: "(?i)headwall reinforcing (long|tie|haunch_cont|haunch_dowel) #"
+    group: b836a_steel
+  - match: "(?i)headwall reinforcing"    # per-mark bars (weight-only)
     group: hw_steel
-  - match: "(?i)headwall|wingwall|footing"  # panel / footing / wingwall / barrier
+  - match: "(?i)barrier rail"            # the Type 836A rail, from its joint up
+    group: b836a_conc
+  - match: "(?i)headwall|wingwall|footing"  # panel / footing / wingwall
     group: hw_concrete
 groups:
   hw_concrete: {measure: GrossVolume}
   hw_steel: {measure: Weight}
+  b836a_conc: {measure: GrossVolume}
+  b836a_steel: {measure: Weight}
 codes:
   STRUCT-CONC-HW:
     group: hw_concrete
@@ -30,4 +54,21 @@ codes:
     measure: Weight
     unit: LB
     description: "Bar reinforcing steel (culvert headwall) -- paid in 510092"
+    elements_carry_weight: true
+  CONC-BARRIER-836A:
+    group: b836a_conc
+    measure: Length
+    unit: LF
+    item_number: "839742"
+    description: "Concrete barrier Type 836A (B11-80), on the D90 headwall"
+  B836A-CONC:
+    group: b836a_conc
+    measure: GrossVolume
+    unit: CF
+    description: "Type 836A barrier concrete -- paid in 839742"
+  B836A-REBAR:
+    group: b836a_steel
+    measure: Weight
+    unit: LB
+    description: "Type 836A barrier reinforcing -- paid in 839742"
     elements_carry_weight: true

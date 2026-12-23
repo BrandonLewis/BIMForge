@@ -249,49 +249,53 @@ specs:
   caltrans-d90-headwall:
     grid: Culvert headwall (D90)
     elements: 9
-    typed: none
-    class: none
-    dimensions: none
+    typed: all
+    class: all
+    dimensions: 8
     formulas: none
-    route: none
+    route: 8
     standard_qto: all
     why:
-      typed: 'X.6: the walls and footings have no type; the bars, not
-        counted here, do'
-      class: 'M.1: the class reference rides on X.6''s types'
-      dimensions: 'M.2: as the family is typed'
-      formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      dimensions: 'M.2: the Type 836A rail''s class declares none (B11-80
+        is its section)'
+      formulas: 'M.3: the walls and footings are lofts and mitred runs;
+        no formula is written yet'
+      route: 'M.8: the Type 836A rail records no table read (its section
+        is the d90.barrier row), so it carries no route'
   d90-headwall-pipe-wall:
     elements: 4
-    typed: none
-    class: none
-    dimensions: none
+    typed: all
+    class: all
+    dimensions: all
     formulas: none
-    route: none
+    route: all
     standard_qto: all
     why:
-      typed: 'X.6: the walls and footings have no type; the bars, not
-        counted here, do'
-      class: 'M.1: the class reference rides on X.6''s types'
-      dimensions: 'M.2: as the family is typed'
-      formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      formulas: 'M.3: as caltrans-d90-headwall'
   d90-headwall-type-c:
     elements: 3
-    typed: none
-    class: none
-    dimensions: none
+    typed: all
+    class: all
+    dimensions: 2
     formulas: none
-    route: none
+    route: all
     standard_qto: all
     why:
-      typed: 'X.6: the walls and footings have no type; the bars, not
-        counted here, do'
-      class: 'M.1: the class reference rides on X.6''s types'
-      dimensions: 'M.2: as the family is typed'
-      formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      dimensions: 'M.2: the cutoff wall''s class declares none (Section
+        F-F fixes it)'
+      formulas: 'M.3: as caltrans-d90-headwall'
+  caltrans-d90-headwall-type-c:
+    elements: 3
+    typed: all
+    class: all
+    dimensions: 2
+    formulas: none
+    route: all
+    standard_qto: all
+    why:
+      dimensions: 'M.2: the cutoff wall''s class declares none (Section
+        F-F fixes it)'
+      formulas: 'M.3: as caltrans-d90-headwall'
   caltrans-b9-approach-slab:
     grid: Approach slab (B9)
     elements: 2

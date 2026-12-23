@@ -15,8 +15,9 @@
 # 21'-0" Max, the parapet 1'-0" Min above FG; the TYPE C WALL detail, Dia =
 # 60" or greater, Design "H" = 0.6 Dia + 6"; and Note 2, "For Case 1 in Type
 # B wall, concrete barrier can be installed on top of the headwall and
-# wingwall as an option" (Optional Section C-C: Type 836, B11-80). Type C
-# carries no barrier. Read again 2026-12-05: the Type A and B elevation gives
+# wingwall as an option" (Optional Section C-C: Type 836, B11-80; on the
+# headwall and wingwall it is B11-80's Type 836A, the Type 836 section on a
+# wall with the 1'-0" haunch below its joint). Type C carries no barrier. Read again 2026-12-05: the Type A and B elevation gives
 # the pipe "Dia = 5'-0" Min, 15'-0" Max" and "1'-0" Min, 4'-0" Max" from FG
 # to the pipe (d90.pipe below). Read again 2026-12-06 for the Type C wall
 # (wingwall_types.C below): a straight wall, no wingwalls drawn; its flat top
@@ -74,7 +75,8 @@ d90:
         bars bent into the footing, equivalent to half of the cut-off main bars by
         the pipe (see Section C-C / D-D).'
     metal: hook_bolts
-  # D90 Note 2's optional barrier on a Type B wall in Case 1
+  # D90 Note 2's optional barrier on a Type B wall in Case 1: B11-80's
+  # Type 836A (on a wall): above its joint, the Type 836 section below
   barrier:
     barrier_type: '836'
     h_ft: 3.0

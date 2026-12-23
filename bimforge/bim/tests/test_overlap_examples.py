@@ -120,13 +120,11 @@ EXPECTED = {
         "unmeasured_kinds": {},
     },
     "caltrans-d90-headwall": {
-        "pairs": [
-            ("EWOUT footing", "EWOUT wingwall left"),
-            ("EWOUT headwall barrier rail", "EWOUT wingwall left"),
-            ("EWOUT headwall barrier rail", "EWOUT wingwall right"),
-            ("HWIN footing", "HWIN wingwall left"),
-            ("HWIN footing", "HWIN wingwall right"),
-        ],
+        "pairs": [],
+        "unmeasured_kinds": {},
+    },
+    "caltrans-d90-headwall-type-c": {
+        "pairs": [],
         "unmeasured_kinds": {},
     },
     "caltrans-pipe-headwall": {

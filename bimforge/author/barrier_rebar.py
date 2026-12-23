@@ -47,7 +47,7 @@ def barrier_bars(section: "BarrierSection", row: dict, run_length: float,
         _straight_bar(rt, "tie", "barrier tie", tie_len, "U")
     out += rt.bars
 
-    # optional haunch reinforcing (D90 Section H-H): continuous longitudinal
+    # optional haunch reinforcing (B11-80 Section H-H): continuous longitudinal
     # bars + transverse U-dowels tying the barrier haunch to the wall.
     haunch = bars_spec.get("haunch")
     if haunch:
