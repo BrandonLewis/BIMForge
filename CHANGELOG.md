@@ -159,6 +159,29 @@ new example, `caltrans-d90-headwall-type-c`, builds the Type C wall with its
 cutoff wall. Still owed: formulas (M.3) on every D90 element, and dimensions
 and a route on the Type 836A rail, whose class declares none.
 
+**For IFC readers: the D89 pipe headwall is typed (X.6, M.1, M.2, M.3),
+and its walls and footings are routed (M.8).** Every concrete element of a
+`pipe-headwall` headwall is typed by a family dictionary class, with a
+class reference to it (M.1), by the sheet of its loading case: "Pipe
+culvert headwall" and "Pipe culvert headwall footing", Reference D89A, in
+Case I; "Pipe culvert headwall (Cases II and III)" and its footing,
+Reference D89B, in Cases II and III (2025 Standard Plans D89A, D89B). An
+"L" headwall's return stem and footing are the same classes as its main
+leg's. The main stem is now IfcWall RETAININGWALL, as the return stem
+was. The walls and footings carry `BIMForge_Dimensions` from their row
+(M.2): DesignHeight (the row's H, which the wall is built to, its stem
+1'-0" above it), LoadingCase, SlopeRise (Case III) and StemThickness on a
+wall; DesignHeight, LoadingCase, SlopeRise, ToeWidth and HeelWidth on a
+footing. The footings and the return stem are boxes and take the box
+formula (M.3); the main stem, voided by its pipes, gives no width or
+height and takes none. Each says which D89A or D89B values and row it read,
+so the build writes `BIMForge_Route` (standard, or modified by value where
+a project's `tables_file` changes what it read against a `tables_pack` it
+names). Types, sets and routes are written late, so no GlobalId moves; the
+example's recorded GlobalIds all hold. A new example,
+`caltrans-pipe-headwall-slope-cases`, builds a Case II and a Case III
+headwall from the pack.
+
 ## 0.1.144 — 2026-12-21
 
 **For job scripts and families: stationed tables checked (G.14), and the
