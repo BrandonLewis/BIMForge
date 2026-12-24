@@ -2,86 +2,7 @@
 
 Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
-## 0.1.145 — 2026-12-22
-
-**For takeoffs: an upright member's Height is its other plan side.** Since
-0.1.144 a pile's or a column's Width is a plan side, but its Height was still
-GrossVolume / GrossArea, the length again, so Length x Width x Height counted
-the vertical twice: some 880 cf for a 2 ft pile 22.25 ft long that holds
-70 cf. An IfcPile or IfcColumn with a declared pay length now writes Height
-as GrossVolume / (Length x Width), the plan side across Width, so
-count x L x W x H reproduces GrossVolume for every element again and a
-consumer that takes a volume from the box gets the pile's own. The box
-`volume_formula`, refused for these classes in 0.1.144, is allowed again.
-
-**For IFC readers: grades in the schedule (G.10h).** `est-bim schedule`
-links what is derived from an earthwork to the tasks of its source: a
-structure excavation's EXCAVATIONGRADE is an output of the task that digs
-the pit, a backfill's BACKFILLGRADE an output of the task that places it,
-and the EXCAVATIONGRADE an input of the task that places the backfill
-filling that pit, so a 4D view shows the dig's bottom while the pit is
-open. Put digs on CONSTRUCTION tasks (not REMOVAL): the task makes the pit
-and its grade. `EmbedReport.derived_assignments` counts these links.
-
-**For IFC readers: inputs are taken away under any task with outputs.**
-`schedule_state` (and with it `kml --schedule`, the dashboard and the GIS
-export) read an element by its task's type alone. An element linked as an
-input (IfcRelAssignsToProcess) of a task that also has outputs now
-disappears at the task's start whatever its type, as IFC and Bonsai have
-it. A task that links inputs only is read by its type, as before, so files
-written before #60 play back unchanged.
-
-**For spec authors: the ground a dig takes away (`roles: [material]`).**
-`surfaces: [{source: earthwork, roles: [..., material]}]` adds an
-EXCAVATEDMATERIAL for each structure excavation: the cut's own closed
-solid, an IfcGeographicElement USERDEFINED in the IfcSite with no pay code,
-read as ground (federation, takeoff and readiness skip it). It is an input
-of the dig, so it stands until the dig starts: viewers draw the cut's void
-in the ground from the first day and animate no void, but every one shows
-and hides a solid. The default roles are unchanged.
-
-**For IFC readers: a backfill names the excavation it fills.** Each
-structure backfill is related to its IfcEarthworksCut by
-IfcRelInterferesElements (the cut relating, the fill related,
-InterferenceType `FILL`, ImpliedOrder true). `derive_backfill` names its pit
-(`Element.fills`); any other structure backfill is placed in the excavation
-holding most of its volume when grades are asked for
-(`earthwork_grades.link_fills`). IFC's documented link, IfcRelFillsElement,
-cannot relate a cut as the schema stands (buildingSMART
-IFC4.x-development#1294); `bimforge.bim.fills` reads both.
-
-**For IFC readers: a grade's `DerivedFrom` is its source's GlobalId.** In
-BIMForge_Terrain, `DerivedFrom` held the source earthwork's Name since
-0.1.143; it now holds its GlobalId, with `DerivedFromName` beside it.
-
-**DISPOSAL is a removal (#182).** A DISPOSAL task takes its elements as
-inputs, as DEMOLITION, DISMANTLE and REMOVAL do, matching what
-`schedule_state` already read.
-
-**For takeoff and BidSheet: a box culvert's bars are modelled, one element
-a bar (D80/D81).** The `box-culvert` family wrote one "reinforcing" element
-per culvert, weighed off the table's LB/LF. It now places every bar the
-2025 D80 and D81 TYPICAL SECTIONs draw, each its own IfcReinforcingBar
-named by mark, size and number ("C1 box culvert reinforcing b #6 1"): the b
-bars on each outside wall to DIMENSION "B", each cell's a (180 hooks on
-spans 4 to 8 ft, tilted along the barrel where they would meet the far
-face's bars, as D82 allows; legs on 10 to 14 ft), e, D81's long and short f
-and its h, the "i" bars, and the #4 longitudinals on every face with the
-corner bars, at 2" cover, no two bars overlapping. Bar lengths not
-dimensioned on the sheets are read off the drawn geometry; laps, the
-paving notch and D82's parapet, cutoff and opening bars are not placed.
-The LB/LF stays on the row as a check: every row of both sheets weighs
-within 20% of it. **Tables need new columns:** every row now needs `B_ft`
-and `i`, and a double box's `f`, `h` and `Bm_ft`; the pack
-(`caltrans/2025/d80-box-culvert`) carries them for all 168 rows, and a row
-without them is refused. The example tables file gains them, and its single
-8x5 rows' a spacing is corrected to the sheet's (#6 @ 5 at 10 ft of cover,
-#6 @ 4.5 at 20 ft; they were swapped). **GlobalIds:** the example's block
-is re-recorded. The two "reinforcing" elements are gone and the bars are
-new elements; the barrels keep their ids. **The example's barrels are now
-10 ft (were 40 ft):** a bar is a meshed element in the build's gate, so a
-40 ft example built in about 300 s; 10 ft builds in about 80 s and still
-places every mark and rule the 40 ft one did.
+## Unreleased
 
 **For estimators: the D90 headwall counts each volume once (G.2e).** The
 example's five overlaps are gone. Each wingwall now stands on the footing's
@@ -181,6 +102,87 @@ names). Types, sets and routes are written late, so no GlobalId moves; the
 example's recorded GlobalIds all hold. A new example,
 `caltrans-pipe-headwall-slope-cases`, builds a Case II and a Case III
 headwall from the pack.
+
+## 0.1.145 — 2026-12-22
+
+**For takeoffs: an upright member's Height is its other plan side.** Since
+0.1.144 a pile's or a column's Width is a plan side, but its Height was still
+GrossVolume / GrossArea, the length again, so Length x Width x Height counted
+the vertical twice: some 880 cf for a 2 ft pile 22.25 ft long that holds
+70 cf. An IfcPile or IfcColumn with a declared pay length now writes Height
+as GrossVolume / (Length x Width), the plan side across Width, so
+count x L x W x H reproduces GrossVolume for every element again and a
+consumer that takes a volume from the box gets the pile's own. The box
+`volume_formula`, refused for these classes in 0.1.144, is allowed again.
+
+**For IFC readers: grades in the schedule (G.10h).** `est-bim schedule`
+links what is derived from an earthwork to the tasks of its source: a
+structure excavation's EXCAVATIONGRADE is an output of the task that digs
+the pit, a backfill's BACKFILLGRADE an output of the task that places it,
+and the EXCAVATIONGRADE an input of the task that places the backfill
+filling that pit, so a 4D view shows the dig's bottom while the pit is
+open. Put digs on CONSTRUCTION tasks (not REMOVAL): the task makes the pit
+and its grade. `EmbedReport.derived_assignments` counts these links.
+
+**For IFC readers: inputs are taken away under any task with outputs.**
+`schedule_state` (and with it `kml --schedule`, the dashboard and the GIS
+export) read an element by its task's type alone. An element linked as an
+input (IfcRelAssignsToProcess) of a task that also has outputs now
+disappears at the task's start whatever its type, as IFC and Bonsai have
+it. A task that links inputs only is read by its type, as before, so files
+written before #60 play back unchanged.
+
+**For spec authors: the ground a dig takes away (`roles: [material]`).**
+`surfaces: [{source: earthwork, roles: [..., material]}]` adds an
+EXCAVATEDMATERIAL for each structure excavation: the cut's own closed
+solid, an IfcGeographicElement USERDEFINED in the IfcSite with no pay code,
+read as ground (federation, takeoff and readiness skip it). It is an input
+of the dig, so it stands until the dig starts: viewers draw the cut's void
+in the ground from the first day and animate no void, but every one shows
+and hides a solid. The default roles are unchanged.
+
+**For IFC readers: a backfill names the excavation it fills.** Each
+structure backfill is related to its IfcEarthworksCut by
+IfcRelInterferesElements (the cut relating, the fill related,
+InterferenceType `FILL`, ImpliedOrder true). `derive_backfill` names its pit
+(`Element.fills`); any other structure backfill is placed in the excavation
+holding most of its volume when grades are asked for
+(`earthwork_grades.link_fills`). IFC's documented link, IfcRelFillsElement,
+cannot relate a cut as the schema stands (buildingSMART
+IFC4.x-development#1294); `bimforge.bim.fills` reads both.
+
+**For IFC readers: a grade's `DerivedFrom` is its source's GlobalId.** In
+BIMForge_Terrain, `DerivedFrom` held the source earthwork's Name since
+0.1.143; it now holds its GlobalId, with `DerivedFromName` beside it.
+
+**DISPOSAL is a removal (#182).** A DISPOSAL task takes its elements as
+inputs, as DEMOLITION, DISMANTLE and REMOVAL do, matching what
+`schedule_state` already read.
+
+**For takeoff and BidSheet: a box culvert's bars are modelled, one element
+a bar (D80/D81).** The `box-culvert` family wrote one "reinforcing" element
+per culvert, weighed off the table's LB/LF. It now places every bar the
+2025 D80 and D81 TYPICAL SECTIONs draw, each its own IfcReinforcingBar
+named by mark, size and number ("C1 box culvert reinforcing b #6 1"): the b
+bars on each outside wall to DIMENSION "B", each cell's a (180 hooks on
+spans 4 to 8 ft, tilted along the barrel where they would meet the far
+face's bars, as D82 allows; legs on 10 to 14 ft), e, D81's long and short f
+and its h, the "i" bars, and the #4 longitudinals on every face with the
+corner bars, at 2" cover, no two bars overlapping. Bar lengths not
+dimensioned on the sheets are read off the drawn geometry; laps, the
+paving notch and D82's parapet, cutoff and opening bars are not placed.
+The LB/LF stays on the row as a check: every row of both sheets weighs
+within 20% of it. **Tables need new columns:** every row now needs `B_ft`
+and `i`, and a double box's `f`, `h` and `Bm_ft`; the pack
+(`caltrans/2025/d80-box-culvert`) carries them for all 168 rows, and a row
+without them is refused. The example tables file gains them, and its single
+8x5 rows' a spacing is corrected to the sheet's (#6 @ 5 at 10 ft of cover,
+#6 @ 4.5 at 20 ft; they were swapped). **GlobalIds:** the example's block
+is re-recorded. The two "reinforcing" elements are gone and the bars are
+new elements; the barrels keep their ids. **The example's barrels are now
+10 ft (were 40 ft):** a bar is a meshed element in the build's gate, so a
+40 ft example built in about 300 s; 10 ft builds in about 80 s and still
+places every mark and rule the 40 ft one did.
 
 ## 0.1.144 — 2026-12-21
 
