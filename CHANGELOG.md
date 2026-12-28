@@ -103,6 +103,18 @@ example's recorded GlobalIds all hold. A new example,
 `caltrans-pipe-headwall-slope-cases`, builds a Case II and a Case III
 headwall from the pack.
 
+**For 4D readers: what a task builds and takes away is written down.** A
+new page, docs/4d-contract.md, linked from the README, says that a task's
+outputs (IfcRelAssignsToProduct) are what it builds, and appear at its start
+and stay. Its inputs (IfcRelAssignsToProcess) are what it takes away, and
+disappear at its start. It also says which tasks take inputs (DEMOLITION,
+DISMANTLE, DISPOSAL and REMOVAL; a cut or fill is always an output), and how
+a dig and its backfill link their grades and excavated ground. A crew's
+IfcRelAssignsToProcess is not an element input. Our readers play both kinds
+of link, and a reader that plays outputs only leaves removed ground
+standing. Only constructive tasks claim quantities in `schedule-read`. The
+code is unchanged.
+
 ## 0.1.145 — 2026-12-22
 
 **For takeoffs: an upright member's Height is its other plan side.** Since
