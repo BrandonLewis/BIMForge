@@ -168,6 +168,16 @@ params:
             properties:
               station: {type: number, description: "station, ft"}
           end: *station_at
+          # formwork.segment_faces: which faces of the wall's stem and
+          # footing are formed (G.8); a part left out forms both sides and
+          # the wall's two ends. The ends are formed at the wall's own
+          # ends only, not between its segments
+          formwork:
+            type: object
+            additionalProperties: false
+            properties:
+              stem: {$ref: "#/$defs/formwork_choice"}
+              footing: {$ref: "#/$defs/formwork_choice"}
           # not read: the slices follow top_of_wall.grid_ft
           grid_ft:
             $ref: "#/$defs/doc"

@@ -74,6 +74,18 @@ SHARED_DEFS = {
         "type": "string", "minLength": 1,
         "description": "the project's own tables, relative to the spec, "
                        "merged over the packaged ones"},
+    # formwork.chosen_faces: a FormSurfaces count (formwork.BY_COUNT) or
+    # the formed faces by name (formwork.FACES), each once
+    "formwork_choice": {
+        "description": "the faces of an element that are formed (G.8): the "
+                       "estimator's surface count (0 none, 1 soffit, 2 both "
+                       "sides, 3 both sides and one end, 4 both sides and "
+                       "both ends, 5 sides, ends and soffit), or a list of "
+                       "faces (front, back, start, end, soffit)",
+        "oneOf": [
+            {"type": "integer", "enum": [0, 1, 2, 3, 4, 5]},
+            {"type": "array", "uniqueItems": True,
+             "items": {"enum": ["front", "back", "start", "end", "soffit"]}}]},
     "spatial_part": {
         "description": "a spatial part: its name, or {name, ...} "
                        "(bimforge.author.spatial.parse_part)",

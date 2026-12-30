@@ -59,3 +59,36 @@ def test_segments_form_only_the_run_ends():
 
 def test_ring_area():
     assert fw.ring_area([(0, 0), (2, 0), (2, 3), (0, 3)]) == pytest.approx(6)
+
+
+# ---- the spec's formwork: choice, as the schema reads it (W.14) --------------
+def _choice_errors(family, part, choice):
+    """The schema errors of one wall or headwall whose formwork names
+    `part`, at that key only."""
+    jsonschema = pytest.importorskip("jsonschema")
+    from bimforge.author import spec_schema as ss
+    schema = ss.family_schema(family)
+    key = "walls" if family == "standard-plan" else "headwalls"
+    item = dict(schema["properties"][key]["items"],
+                **{"$defs": schema["$defs"]})
+    item.pop("required", None)
+    item.pop("allOf", None)
+    return list(jsonschema.Draft202012Validator(item).iter_errors(
+        {"formwork": {part: choice}}))
+
+
+@pytest.mark.parametrize("family,part", [
+    ("standard-plan", "stem"), ("standard-plan", "footing"),
+    ("pipe-headwall", "stem"), ("pipe-headwall", "footing"),
+    ("pipe-headwall", "return_stem"), ("pipe-headwall", "return_footing")])
+def test_the_schema_takes_what_chosen_faces_takes(family, part):
+    for choice in (*fw.BY_COUNT, list(fw.FACES), ["front", "back", "start"], []):
+        assert not _choice_errors(family, part, choice), choice
+        fw.chosen_faces(choice)
+    for choice in (6, -1, 2.5, True, "front", ["top"], ["front", "front"]):
+        assert _choice_errors(family, part, choice), choice
+
+
+def test_the_schema_refuses_a_part_the_family_does_not_form():
+    assert _choice_errors("standard-plan", "return_stem", 4)
+    assert _choice_errors("pipe-headwall", "wing", 4)
