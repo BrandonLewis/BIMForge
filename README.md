@@ -161,6 +161,9 @@ BACKFILLGRADE as outputs and the EXCAVATIONGRADE it covers as an input, so
 the dig's bottom is gone once the pit is filled. Every 4D reader here
 (`kml --schedule`, the dashboard, the GIS export) reads an input as taken
 away under any task that also has outputs, as Bonsai does.
+[docs/4d-contract.md](docs/4d-contract.md) sets out what a task builds (its
+outputs) and takes away (its inputs), with this dig and backfill worked
+through, and what a reader that plays outputs only gets wrong.
 
 ## What a viewer sees
 
