@@ -215,6 +215,22 @@
    "dxf2bim"
   ]
  },
+ "applies|pset|BIMForge_Formwork|IfcFooting": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "applies|pset|BIMForge_Formwork|IfcWall": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|BIMForge_Guardrail|IfcRailing": {
   "IFC4": [
    "build"
@@ -2251,6 +2267,30 @@
    "dxf2bim"
   ]
  },
+ "pset|BIMForge_Formwork": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Formwork|FormSurfaces": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|BIMForge_Formwork|FormedFaces": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "pset|BIMForge_Guardrail": {
   "IFC4": [
    "build"
@@ -3319,6 +3359,14 @@
   "IFC4X3": [
    "build",
    "dxf2bim"
+  ]
+ },
+ "qset|BIMForge_BaseQuantities|FormworkArea|IfcQuantityArea": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
   ]
  },
  "qset|BIMForge_BaseQuantities|GrossArea|IfcQuantityArea": {
