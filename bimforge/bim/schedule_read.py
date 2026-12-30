@@ -12,6 +12,7 @@ same task ids — so a consumer never parses IFC itself.
 from __future__ import annotations
 
 import re
+import warnings
 from datetime import date, timedelta
 
 from bimforge.bim.cost_categories import add_categories, categories_of, total_of
@@ -317,6 +318,33 @@ def _task_type(task) -> str | None:
     return str(t)
 
 
+def _lag(lag_time, tid: str, pred: str) -> tuple[float, float | None]:
+    """An IfcLagTime as (lag_days, lag_ratio) (#224).
+
+    An IfcDuration is work days; an IfcRatioMeasure is a fraction of the
+    predecessor's duration, kept as a ratio (never converted to days). A
+    lag value neither reads as warns and reads as no lag, rather than
+    passing silently as zero.
+    """
+    value = getattr(lag_time, "LagValue", None) if lag_time else None
+    if value is None:
+        return 0.0, None
+    if value.is_a("IfcRatioMeasure"):
+        try:
+            return 0.0, float(value.wrappedValue)
+        except (TypeError, ValueError):
+            pass
+    elif value.is_a("IfcDuration"):
+        days = _days(value.wrappedValue)
+        if days is not None:
+            return days, None
+    warnings.warn(f"task {tid}: the lag on its link from {pred!r} is "
+                  f"{value.is_a()}({value.wrappedValue!r}), which reads as "
+                  f"neither work days nor a ratio; the link is read with no "
+                  f"lag", stacklevel=3)
+    return 0.0, None
+
+
 def read_schedule(model, name: str | None = None):
     """Read an IfcWorkSchedule back into a CanonicalSchedule (issue #335).
 
@@ -327,7 +355,9 @@ def read_schedule(model, name: str | None = None):
     IfcTask; the
     schedule type from the IfcWorkSchedule's PredefinedType (#37);
     dependencies from IfcRelSequence (a predecessor outside the schedule
-    becomes an external dependency). A model written before #335, or by
+    becomes an external dependency), each lag in work days (IfcDuration)
+    or as a ratio of the predecessor's duration (IfcRatioMeasure, #224);
+    a lag that reads as neither warns. A model written before #335, or by
     another tool, reads with the newer fields empty — never an error.
     Element links are `task_elements`; bid_item_codes are an embed-time
     join and stay empty. The task map's selectors and filters
@@ -357,14 +387,12 @@ def read_schedule(model, name: str | None = None):
             pred = rel.RelatingProcess
             if pred is None:
                 continue
-            lag = 0.0
-            lag_time = getattr(rel, "TimeLag", None)
-            if lag_time is not None and lag_time.LagValue is not None \
-                    and lag_time.LagValue.is_a("IfcDuration"):
-                lag = _days(lag_time.LagValue.wrappedValue) or 0.0
-            dep = Dependency(predecessor=ids.get(pred.id()) or task_id(pred),
+            pred_id = ids.get(pred.id()) or task_id(pred)
+            lag, ratio = _lag(getattr(rel, "TimeLag", None),
+                              ids[task.id()], pred_id)
+            dep = Dependency(predecessor=pred_id,
                              type=_SEQ_DEP.get(rel.SequenceType, "FS"),
-                             lag_days=lag)
+                             lag_days=lag, lag_ratio=ratio)
             (deps if pred.id() in ids else external).append(dep)
 
         cal_key = None

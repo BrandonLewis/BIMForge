@@ -481,7 +481,7 @@ const CAT_COLOR = { Labor: "#f0883e", Material: "#a371f7", Equipment: "#39c5cf",
     if (mine.length) html += '<p class="small muted">' + mine.length + " cost share" + (mine.length === 1 ? "" : "s") + ": " +
       mine.slice(0, 8).map(function (s) { return (s.element && E[s.element] ? BF.esc(E[s.element].name) + " " : "") + (s.item_number ? "item " + BF.esc(s.item_number) + " " : "") + BF.money(s.cost); }).join(" · ") +
       (mine.length > 8 ? " …" : "") + "</p>";
-    if (t.dependencies && t.dependencies.length) html += '<p class="small muted">after ' + t.dependencies.map(function (d) { return BF.esc(d.predecessor) + " (" + d.type + (d.lag_days ? " +" + d.lag_days + "d" : "") + ")"; }).join(", ") + "</p>";
+    if (t.dependencies && t.dependencies.length) html += '<p class="small muted">after ' + t.dependencies.map(function (d) { return BF.esc(d.predecessor) + " (" + d.type + (d.lag_ratio != null ? " " + (d.lag_ratio < 0 ? "" : "+") + Math.round(d.lag_ratio * 1000) / 10 + "% of its duration" : d.lag_days ? " +" + d.lag_days + "d" : "") + ")"; }).join(", ") + "</p>";
     if (t.notes) html += '<p class="small">' + BF.esc(t.notes) + "</p>";
     if (ids.length) {
       html += '<p><button class="primary" id="seltask">Select ' + ids.length + " element" + (ids.length === 1 ? "" : "s") + "</button> " +

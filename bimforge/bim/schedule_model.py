@@ -61,6 +61,11 @@ class Dependency:
     predecessor: str                 # ScheduleTask.id
     type: str = "FS"
     lag_days: float = 0.0
+    # #224 — a lag as a fraction of the predecessor's duration (IFC
+    # IfcRatioMeasure; "SS + 30%" is 0.3, a negative one is a lead). A
+    # dependency carries lag_days or lag_ratio, not both. Serialized only
+    # when set, so earlier canonical JSON round-trips unchanged.
+    lag_ratio: float | None = None
 
 
 @dataclass
@@ -133,6 +138,10 @@ class CanonicalSchedule:
         # omit-when-empty: keep pre-R8 (and pre-#335) canonical JSON
         # byte-identical
         for t in d["tasks"]:
+            for dep in (t["dependencies"]
+                        + (t["external_dependencies"] or [])):
+                if dep["lag_ratio"] is None:
+                    del dep["lag_ratio"]
             for key in ("resources", "activity_codes", "external_dependencies",
                         "global_id", "task_type", "bid_items", "notes",
                         "calendar", "filter_name_re", "filter_ifc_class",
@@ -208,7 +217,8 @@ class CanonicalSchedule:
         Duplicate ids, finish-before-start, unknown/invalid dependencies,
         dependency cycles (the IFC embed would otherwise author a
         nonsensical IfcRelSequence graph), unknown task calendars, and
-        malformed blackouts, and a schedule type IFC doesn't list.
+        malformed blackouts, a schedule type IFC doesn't list, and a
+        dependency with both a day lag and a ratio lag (#224).
         """
         if self.schedule_type is not None:
             check_schedule_type(self.schedule_type)
@@ -237,6 +247,7 @@ class CanonicalSchedule:
                 if dep.type not in DEP_TYPES:
                     raise ValueError(f"task {t.id}: dependency type must be one "
                                      f"of {DEP_TYPES}, got {dep.type!r}")
+                _check_lag(t.id, dep, "dependency")
                 if dep.predecessor not in seen:
                     raise ValueError(f"task {t.id}: unknown predecessor "
                                      f"{dep.predecessor!r}")
@@ -251,6 +262,7 @@ class CanonicalSchedule:
                     raise ValueError(f"task {t.id}: external dependency type "
                                      f"must be one of {DEP_TYPES}, "
                                      f"got {dep.type!r}")
+                _check_lag(t.id, dep, "external dependency")
         self._check_cycles()
 
     def _check_cycles(self) -> None:
@@ -271,6 +283,15 @@ class CanonicalSchedule:
         for tid in preds:
             if state[tid] == WHITE:
                 visit(tid, [])
+
+
+def _check_lag(tid: str, dep: Dependency, what: str) -> None:
+    """A lag is days or a ratio of the predecessor's duration, not both."""
+    if dep.lag_ratio is not None and dep.lag_days:
+        raise ValueError(f"task {tid}: {what} on {dep.predecessor!r} has "
+                         f"lag_days {dep.lag_days:g} and lag_ratio "
+                         f"{dep.lag_ratio:g}; a lag is lag_days or lag_ratio, "
+                         f"not both")
 
 
 def _d(iso: str) -> date:

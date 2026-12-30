@@ -4,6 +4,21 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For schedulers: a ratio lag is read, kept and embedded (#224).** An IFC
+link whose lag is an `IfcRatioMeasure` (a fraction of the predecessor's
+duration, "SS + 30%") read back as no lag at all, so the successor looked
+free to start with its predecessor and a read-and-embed lost the lag for
+good. `read_schedule` now reads it into the new `Dependency.lag_ratio`
+(external dependencies too), `est-bim schedule` embeds it as an
+`IfcRatioMeasure` with no conversion to days, and a lag value that reads as
+neither work days nor a ratio warns instead of passing as zero. A dependency
+carries `lag_days` or `lag_ratio`, not both: `validate()` refuses one with
+both. The MSPDI reader reads a percent `LagFormat` (19 %, 20 e%, 51 %?,
+52 e%?) into `lag_ratio`, where it divided the percent by a per-day
+constant and read it as days. The dashboard shows a ratio lag as a percent of
+the predecessor's duration. `lag_ratio` is serialized only when set, so
+earlier canonical JSON round-trips byte for byte.
+
 **For estimators: the D90 headwall counts each volume once (G.2e).** The
 example's five overlaps are gone. Each wingwall now stands on the footing's
 own sections, so its base lies on the footing's top: the HWIN wings had 0.77
