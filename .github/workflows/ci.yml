@@ -12,6 +12,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# G.7: CI keeps build123d's second opinion on every solid.
+env:
+  BIMFORGE_VOLUME_CHECK: "1"
+
 jobs:
   test:
     runs-on: ubuntu-latest
