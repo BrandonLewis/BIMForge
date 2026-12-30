@@ -131,6 +131,10 @@ EXPECTED = {
         "pairs": [],
         "unmeasured_kinds": {},
     },
+    "caltrans-pipe-headwall-slope-cases": {
+        "pairs": [],
+        "unmeasured_kinds": {},
+    },
     "concrete-barrier-732sw": {
         "pair_kinds": {
             ("NB 732SW 732sw barrier",

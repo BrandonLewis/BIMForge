@@ -16,10 +16,12 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 
+from bimforge.author import family_dictionary as fd
 from bimforge.author.alignment import WallSection
 from bimforge.author.headwall_section import (CASE_3_MAX_SLOPE_RISE_FT,
                                               HeadwallSection)
 from bimforge.author.model import Element, StructureModel
+from bimforge.author.modified import FIELD_DIMENSIONS
 from bimforge.author.opening_cut import Opening
 from bimforge.author.pipe_headwall_rebar import leg_bars
 from bimforge.author.primitives import (Prism, SectionPrism, bar_role,
@@ -34,6 +36,38 @@ REQUIRED = ("tables", "headwalls")
 #: under the invert must have thickness - an opening tangent to the footing
 #: leaves a zero-thickness pinch the solid-body gate reports.
 DEFAULT_INVERT_FT = 0.5
+
+#: the wall's dictionary class in each loading case, its sheet the
+#: Reference: D89A for Case I, D89B for Cases II and III; the footing's is
+#: the wall's plus "-footing". An "L" headwall's return leg is the same
+#: wall and footing.
+WALL_CLASS = {1: "pipe-headwall-d89a", 2: "pipe-headwall-d89b",
+              3: "pipe-headwall-d89b"}
+#: The section attributes each element is built from (M.9)
+_STEM_PARTS = ("T",)
+_FOOTING_PARTS = ("W", "C", "B", "F")
+
+
+def _typed(cls, sec: HeadwallSection, parts) -> dict:
+    """The Element fields that type an element as dictionary class `cls`,
+    written late so no GlobalId moves (Element.typed_late): the dimensions
+    the class declares (M.2) and the table values and row it read (M.8).
+    DesignHeight is the row's H, which the wall is built to (its stem 1'-0"
+    above it); the spec's design H is in the row's route."""
+    have = {"DesignHeight": sec.H, "LoadingCase": str(sec.case),
+            "SlopeRise": sec.slope_rise, "StemThickness": sec.T,
+            "ToeWidth": sec.C, "HeelWidth": sec.B}
+    declared = fd.dimensions(cls)
+    reads = {}
+    for part in parts:
+        for p in sec.sources[part]:
+            code = FIELD_DIMENSIONS.get(p[-1])
+            reads[p] = code if code in declared else str(p[-1])
+    return dict(type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
+                family_class=cls, typed_late=True,
+                dimensions={k: have[k] for k in declared
+                            if have[k] is not None},
+                table_reads=reads, table_rows=dict(sec.rows))
 
 
 def circular_void(dia: float, cu: float, cz: float, n: int = 32) -> list:
@@ -104,9 +138,12 @@ def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
     stem = SectionPrism(f"{name} headwall stem", face, sec.T, y0=sec.C,
                         voids=voids, ifc="IfcWall", layer="S-CONC")
     # a voided SectionPrism carries length + net volume only (box-culvert
-    # precedent) -- bounding width/height would trip the gate's LxWxH check.
+    # precedent) -- bounding width/height would trip the gate's LxWxH check,
+    # and with no width and height it takes no formula (M.3)
+    cls = WALL_CLASS[sec.case]
     model.add(Element.from_geometry(
         stem.name, stem, ifc_class="IfcWall", layer="S-CONC",
+        predefined_type="RETAININGWALL", **_typed(cls, sec, _STEM_PARTS),
         quantities={"length_ft": length, "volume_cf": stem.volume_cf}))
     foot = Prism(f"{name} headwall footing",
                  [(0.0, 0.0), (length, 0.0), (length, sec.W), (0.0, sec.W)],
@@ -114,7 +151,8 @@ def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
                  ifc="IfcFooting", layer="S-CONC")
     model.add(Element.from_geometry(
         foot.name, foot, ifc_class="IfcFooting", layer="S-CONC",
-        predefined_type="STRIP_FOOTING",
+        predefined_type="STRIP_FOOTING", volume_formula="box",
+        **_typed(f"{cls}-footing", sec, _FOOTING_PARTS),
         quantities={"length_ft": length, "width_ft": sec.W,
                     "height_ft": sec.F, "volume_cf": foot.volume_cf}))
 
@@ -131,7 +169,8 @@ def _return_leg(model: StructureModel, name: str, sec: HeadwallSection,
                   dims_ft=(return_len, sec.T), ifc="IfcWall", layer="S-CONC")
     model.add(Element.from_geometry(
         rstem.name, rstem, ifc_class="IfcWall", layer="S-CONC",
-        predefined_type="RETAININGWALL",
+        predefined_type="RETAININGWALL", volume_formula="box",
+        **_typed(WALL_CLASS[sec.case], sec, _STEM_PARTS),
         quantities={"length_ft": return_len, "width_ft": sec.T,
                     "height_ft": sec.stem_height, "volume_cf": rstem.volume_cf}))
     rfoot = Prism(f"{name} headwall return footing",
@@ -141,7 +180,8 @@ def _return_leg(model: StructureModel, name: str, sec: HeadwallSection,
                   ifc="IfcFooting", layer="S-CONC")
     model.add(Element.from_geometry(
         rfoot.name, rfoot, ifc_class="IfcFooting", layer="S-CONC",
-        predefined_type="STRIP_FOOTING",
+        predefined_type="STRIP_FOOTING", volume_formula="box",
+        **_typed(f"{WALL_CLASS[sec.case]}-footing", sec, _FOOTING_PARTS),
         quantities={"length_ft": return_len, "width_ft": sec.W,
                     "height_ft": sec.F, "volume_cf": rfoot.volume_cf}))
 
@@ -204,9 +244,11 @@ def build(params: dict, ctx) -> StructureModel:
         raise ValueError(f"pipe-headwall params missing {missing}")
     table = params["tables"]
     model = StructureModel("pipe-headwall", ctx)
+    model.row_lookup = HeadwallSection.row_key       # how a row is chosen
     for hw in params["headwalls"]:
         name = hw["name"]
-        sec = HeadwallSection(hw["design_h_ft"], table, _loading_case(hw))
+        sec = HeadwallSection(hw["design_h_ft"], table, _loading_case(hw),
+                              hw.get("slope_rise_ft"))
         length = float(hw["length_ft"])
         openings = hw.get("openings", [])
         _main_leg(model, name, sec, length, openings)

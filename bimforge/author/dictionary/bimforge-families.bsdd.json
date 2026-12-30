@@ -1870,6 +1870,218 @@
       ]
     },
     {
+      "Code": "pipe-headwall-d89a",
+      "Name": "Pipe culvert headwall",
+      "ClassType": "Class",
+      "Definition": "The wall of a Caltrans straight or \"L\" pipe culvert headwall in loading case I (level ground with the live load surcharge 1'-0\" Min back of the wall): a wall of constant thickness on a spread footing, for single or double circular pipe or CMP arch, standing 1'-0\" above design H. An \"L\" headwall's return leg is the same wall.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D89A",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D89A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemThickness",
+          "PropertyCode": "StemThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "pipe-headwall-d89a-footing",
+      "Name": "Pipe culvert headwall footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans straight or \"L\" pipe culvert headwall in loading case I (level ground with the live load surcharge 1'-0\" Min back of the wall); an \"L\" headwall's return leg has its own.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D89A",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "D89A",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "ToeWidth",
+          "PropertyCode": "ToeWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "HeelWidth",
+          "PropertyCode": "HeelWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/pipe-headwall-d89a"
+        }
+      ]
+    },
+    {
+      "Code": "pipe-headwall-d89b",
+      "Name": "Pipe culvert headwall (Cases II and III)",
+      "ClassType": "Class",
+      "Definition": "The wall of a Caltrans straight or \"L\" pipe culvert headwall in loading case II (a 2:1 fill slope) or III (a 1-1/2:1 fill slope rising 5'-0\" Max): a wall of constant thickness on a spread footing, for single or double circular pipe or CMP arch, standing 1'-0\" above design H. An \"L\" headwall's return leg is the same wall.",
+      "RelatedIfcEntityNamesList": [
+        "IfcWall",
+        "IfcWallRETAININGWALL"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D89B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_WallCommon",
+          "PredefinedValue": "D89B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": false,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "StemThickness",
+          "PropertyCode": "StemThickness",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ]
+    },
+    {
+      "Code": "pipe-headwall-d89b-footing",
+      "Name": "Pipe culvert headwall (Cases II and III) footing",
+      "ClassType": "Class",
+      "Definition": "The spread footing under a Caltrans straight or \"L\" pipe culvert headwall in loading case II (a 2:1 fill slope) or III (a 1-1/2:1 fill slope rising 5'-0\" Max); an \"L\" headwall's return leg has its own.",
+      "RelatedIfcEntityNamesList": [
+        "IfcFooting",
+        "IfcFootingSTRIP_FOOTING"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D89B",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_FootingCommon",
+          "PredefinedValue": "D89B",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        },
+        {
+          "Code": "DesignHeight",
+          "PropertyCode": "DesignHeight",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "LoadingCase",
+          "PropertyCode": "LoadingCase",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "SlopeRise",
+          "PropertyCode": "SlopeRise",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": false,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "ToeWidth",
+          "PropertyCode": "ToeWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        },
+        {
+          "Code": "HeelWidth",
+          "PropertyCode": "HeelWidth",
+          "PropertySet": "BIMForge_Dimensions",
+          "IsRequired": true,
+          "Description": "A dimension that sizes the element (M.2)."
+        }
+      ],
+      "ClassRelations": [
+        {
+          "RelationType": "IsPartOf",
+          "RelatedClassUri": "https://identifier.buildingsmart.org/uri/bimforge/families/0.1/class/pipe-headwall-d89b"
+        }
+      ]
+    },
+    {
       "Code": "culvert-headwall-d90-type-ab",
       "Name": "Culvert headwall Type A/B",
       "ClassType": "Class",
@@ -2865,7 +3077,7 @@
       "Code": "LoadingCase",
       "Name": "LoadingCase",
       "DataType": "String",
-      "Definition": "The loading case whose table a Caltrans B3 retaining wall is built from: 1, level ground with the variable live load surcharge; 2, a 2:1 backslope; 3, a 1-1/2:1 backslope, each rising from the gutter or toe-of-slope line.",
+      "Definition": "The loading case whose table a Caltrans B3 retaining wall or D89 pipe culvert headwall is built from: 1, level ground with the variable live load surcharge; 2, a 2:1 backslope; 3, a 1-1/2:1 backslope, each rising from the gutter or toe-of-slope line (D89's Cases I, II and III).",
       "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities."
     },
     {
@@ -2877,7 +3089,7 @@
       "Units": [
         "m"
       ],
-      "Definition": "Rise of a Caltrans B3 wall's backslope above the gutter or toe-of-slope line (loading cases 2 and 3), which the case's sheet limits.",
+      "Definition": "Rise of a Caltrans B3 wall's backslope above the gutter or toe-of-slope line (loading cases 2 and 3), or of a D89 headwall's Case III fill slope, which the case's sheet limits.",
       "Description": "Property set BIMForge_Dimensions, written on every element of a class that declares it: the family's parameters that size the element and are not quantities. Measured in the project length unit."
     },
     {
