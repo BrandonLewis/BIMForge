@@ -4,6 +4,21 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For schedulers: a ratio lag is read, kept and embedded (#224).** An IFC
+link whose lag is an `IfcRatioMeasure` (a fraction of the predecessor's
+duration, "SS + 30%") read back as no lag at all, so the successor looked
+free to start with its predecessor and a read-and-embed lost the lag for
+good. `read_schedule` now reads it into the new `Dependency.lag_ratio`
+(external dependencies too), `est-bim schedule` embeds it as an
+`IfcRatioMeasure` with no conversion to days, and a lag value that reads as
+neither work days nor a ratio warns instead of passing as zero. A dependency
+carries `lag_days` or `lag_ratio`, not both: `validate()` refuses one with
+both. The MSPDI reader reads a percent `LagFormat` (19 %, 20 e%, 51 %?,
+52 e%?) into `lag_ratio`, where it divided the percent by a per-day
+constant and read it as days. The dashboard shows a ratio lag as a percent of
+the predecessor's duration. `lag_ratio` is serialized only when set, so
+earlier canonical JSON round-trips byte for byte.
+
 **For estimators: the D90 headwall counts each volume once (G.2e).** The
 example's five overlaps are gone. Each wingwall now stands on the footing's
 own sections, so its base lies on the footing's top: the HWIN wings had 0.77
@@ -102,6 +117,67 @@ names). Types, sets and routes are written late, so no GlobalId moves; the
 example's recorded GlobalIds all hold. A new example,
 `caltrans-pipe-headwall-slope-cases`, builds a Case II and a Case III
 headwall from the pack.
+
+**For takeoff: a box culvert's #4 longitudinals are 12" Max apart on every
+face (D80/D81).** Two faces ran over the sheets' "#4 @ 12 Max". Each roof's
+outer quarter spans stopped a space short of S/4, so the gap to the first
+"i" bar reached 14.4" (double 4x4 at 10 ft of cover); they now run to S/4,
+a #4 there each side of the i's, one more bar each side of each cell. And
+each outside wall's and slab's bars were spaced as if a corner bar stood
+at the face's end, where the corner bars stand on the b's bend, so the
+gap to the corner reached 13.8"; each face is now spaced from its corner
+bars as placed, a bar added where it needs one. Every face of all 168
+pack rows is now within 12", each face's end bars within 12" of the
+corner bars on its side, and a face's own bars 2.75" apart at least. The
+pack's three D81 "Bm" values that break their columns' trend (double 10x10
+and 14x14 at 10 ft, 5'-7"; double 7x6 at 10 ft, 3'-1") are noted as printed
+on the sheet.
+
+**For takeoff: a box culvert's bars keep their clearance, and no spacing
+grows past the table (D80/D81, D82; the owner's rulings).** A tabulated
+spacing is a maximum: a bar in the way of another moves back toward its
+mark's last bar, never forward (a line's first bar may, with no room behind
+it), and a bar is added where that leaves room. Parallel bars in one layer
+stand AASHTO LRFD 5.10.3.1.1's clear apart, max(1.5 db, 1.5 x the 1-1/2"
+aggregate, 1-1/2"), 2.25" for every bar in the pack; bars that cross, and
+the ruled contact pairs, lie in contact, tied: an a's tail against the b's
+leg, a 180 hook's return against the b's top leg (in a double box also
+against the short f, or, leaning, under the long f), the b's leg under
+D81's long f (the long f now the outer layer at cover, the b and the short f
+under it in contact), the two walls' lapped b's where 2B > W, and the two
+cells' a ends in the interior wall. Each a's ends stand at the column line,
+just inside the b, and turn into the slab's outer mat at cover: spans 10'
+thru 14' in a leg, leaning along the barrel where it must; 4' thru 8' in a
+180 hook, every other a straight (D80/D81 Note 4). A hook too tall for the
+slab at ACI's least bend leans just enough to fit (D82), either way; one
+that still can't fit moves to the next a, swapping which of the pair is
+hooked, and only then steps back. A straight a whose end at the column line
+is inside a big b's bend ends clear of it: single 8x7 and 8x8 at 10 ft (#9
+b's), 0.25" shorter each end in the invert and 0.11" in the roof; double
+4x4 at 10 ft, 1/16" in the invert. The corner "3-#4, Typ" sit inside the
+hook's bend, touching it, or the b where they meet it first; the "#4, Typ"
+on an arc concentric with the b's bend, inside the a's legs. The roof's S/4
+#4 stands back from S/4 where it would crowd the first i. All 168 pack rows
+place; over a 40 ft barrel their steel is 0.992 of the tables' LB/LF on
+average (0.912 to 1.175; was 0.978), both without laps (D82's quantities
+"do not include 2% splices"). The example
+is 593 bars, 6056.332 LB (was 570, 5993.543 LB): C1 206 bars, 2185.753 LB;
+C2 387 bars, 3870.579 LB; the concrete is unchanged. **GlobalIds:** the
+example's block is re-recorded: 23 bars are new, every other element keeps
+its id (a bar keeps its name's id where it moved), and the file-order roots
+renumber.
+
+**For 4D readers: what a task builds and takes away is written down.** A
+new page, docs/4d-contract.md, linked from the README, says that a task's
+outputs (IfcRelAssignsToProduct) are what it builds, and appear at its start
+and stay. Its inputs (IfcRelAssignsToProcess) are what it takes away, and
+disappear at its start. It also says which tasks take inputs (DEMOLITION,
+DISMANTLE, DISPOSAL and REMOVAL; a cut or fill is always an output), and how
+a dig and its backfill link their grades and excavated ground. A crew's
+IfcRelAssignsToProcess is not an element input. Our readers play both kinds
+of link, and a reader that plays outputs only leaves removed ground
+standing. Only constructive tasks claim quantities in `schedule-read`. The
+code is unchanged.
 
 ## 0.1.145 — 2026-12-22
 
