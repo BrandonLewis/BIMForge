@@ -3,6 +3,8 @@ double:
     covers:
       10:
         B_ft: 4.6667
+        # as printed (2025 Standard Plans D81): Bm 5'-7", against the
+        # trend of 5'-10" thru 6'-3" at 10x5 thru 10x9
         Bm_ft: 5.5833
         a: '#5@5'
         b: '#7@4.5'
@@ -547,6 +549,8 @@ double:
     covers:
       10:
         B_ft: 6.1667
+        # as printed (2025 Standard Plans D81): Bm 5'-7", against the
+        # trend of 6'-8" thru 7'-3" at 14x7 thru 14x13
         Bm_ft: 5.5833
         a: '#5@4.5'
         b: '#7@4.5'
@@ -1123,6 +1127,8 @@ double:
     covers:
       10:
         B_ft: 3.6667
+        # as printed (2025 Standard Plans D81): Bm 3'-1", against the
+        # trend of 3'-10" thru 4'-2" at 7x3, 7x4, 7x5 and 7x7
         Bm_ft: 3.0833
         a: '#5@5.5'
         b: '#5@5'
