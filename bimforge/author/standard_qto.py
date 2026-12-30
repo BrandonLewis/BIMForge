@@ -252,6 +252,7 @@ def _family_value(label: str, set_name: str, name: str, spec,
 
 def place(schema: str, ifc_class: str, computed, family=None, *,
           ft_to_m: float = 1.0, volume_formula: str | None = None,
+          form_formula: str | None = None,
           label: str = "element") -> dict:
     """{set name: [(entity, name, SI value, formula)]} for one element
     written as `ifc_class` on `schema`: its standard set first (in the
@@ -274,7 +275,8 @@ def place(schema: str, ifc_class: str, computed, family=None, *,
     own: list = []
     for ent, name, value in computed:
         value = _finite(label, f"computed {name}", value)
-        formula = volume_formula if name == "GrossVolume" else None
+        formula = {"GrossVolume": volume_formula,
+                   "FormworkArea": form_formula}.get(name)
         if name in to_std:
             standard[to_std[name]] = [ent, value, formula]
         else:

@@ -19,7 +19,7 @@ from typing import Any, NamedTuple
 #: Quantity keys an Element may carry (feet/pounds domain; emit_ifc converts).
 QUANTITY_KEYS = ("count", "length_ft", "width_ft", "height_ft", "area_sf",
                  "perimeter_ft", "volume_cf", "surface_sf", "weight_lb",
-                 "section_sf")
+                 "section_sf", "form_sf")
 
 #: geometry attribute -> element quantity key, for from_geometry delegation.
 _GEOM_QTY_ATTRS = {
@@ -156,6 +156,10 @@ class Element:
     #: `quantities`) or "solid" (no formula: the volume of the solid itself).
     #: None = the family has not said, and no formula is written.
     volume_formula: str | None = None
+    #: The Formula of its FormworkArea (`form_sf`, G.8), over names in the
+    #: same quantity set, from bimforge.author.formwork: only a box whose
+    #: formed faces are one of the estimator's surface counts takes one.
+    form_formula: str | None = None
     #: Property sets written on the product, {pset name: {property: value}}:
     #: the schema's Pset_*Common sets (Reference = the standard plan, e.g.
     #: {"Pset_RailingCommon": {"Reference": "B11-51"}}) or a project pset.

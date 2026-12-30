@@ -186,3 +186,31 @@ def test_wall_runs_along_its_bearing_in_the_model_frame():
     # toe C = 2 ft to the Lt (west), heel B = 4 ft to the Rt (east)
     assert min(xs) == pytest.approx(-2.0) and max(xs) == pytest.approx(4.0)
     assert run_pre(m).passed
+
+
+def test_formwork_by_face_g8():
+    """G.8: each segment forms both sides; only the run's own ends are
+    formed, the joints bear on the next segment. A battered stem is measured
+    on its slope and takes no formula; a footing takes the box formula."""
+    import math
+    m = build(PARAMS, CTX)
+    for kind in ("footing", "stem"):
+        els = [e for e in m.elements if f"retaining wall {kind}" in e.name]
+        assert len(els) >= 2
+        faces = [e.psets["BIMForge_Formwork"]["FormedFaces"] for e in els]
+        assert faces[0] == "front, back, start"
+        assert faces[-1] == "front, back, end"
+        assert all(f == "front, back" for f in faces[1:-1])
+    for e in m.elements:
+        q = e.quantities
+        if "retaining wall footing" in e.name:
+            ends = e.psets["BIMForge_Formwork"]["FormedFaces"].count(",") - 1
+            assert q["form_sf"] == pytest.approx(
+                2 * q["length_ft"] * q["height_ft"]
+                + ends * q["width_ft"] * q["height_ft"])
+            assert e.form_formula is not None
+        elif "retaining wall stem" in e.name:
+            b = e.dimensions.get("Batter") or 0.0
+            sides = q["length_ft"] * q["height_ft"] * (1 + math.hypot(1, b))
+            assert q["form_sf"] >= sides - 1e-6
+            assert (e.form_formula is None) == bool(b)

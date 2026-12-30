@@ -296,10 +296,13 @@ def test_each_headwall_is_typed_by_its_loading_cases_sheet(
     assert {n: _type(el) for n, el in els.items()} == {
         "HW1 headwall stem": wall, "HW1 headwall footing": foot,
         "HW1 headwall return stem": wall, "HW1 headwall return footing": foot}
+    # the L's corner is one pour: the main leg's far end is not formed (G.8)
+    corner = {"FormSurfaces": 3, "FormedFaces": "front, back, start"}
     assert els["HW1 headwall stem"].psets == {
-        "Pset_WallCommon": {"Reference": sheet}}
+        "Pset_WallCommon": {"Reference": sheet}, "BIMForge_Formwork": corner}
     assert els["HW1 headwall footing"].psets == {
-        "Pset_FootingCommon": {"Reference": sheet}}
+        "Pset_FootingCommon": {"Reference": sheet},
+        "BIMForge_Formwork": corner}
     # IFC's retaining wall, the main leg's as the return leg's
     assert {el.predefined_type for el in els.values()} == {
         "RETAININGWALL", "STRIP_FOOTING"}
@@ -386,3 +389,24 @@ def test_each_element_says_what_it_read_so_it_is_routed():
     mod.assign_routes(m, [], "D89",
                       baseline=caltrans.load_table("d89-pipe-headwall"))
     assert {el.route for el in _poured(m).values()} == {"standard"}
+
+
+def test_formwork_by_face_g8():
+    """G.8: the straight stem forms both faces less its openings and both
+    ends; the footing is a box and takes the sheet's four-surface formula."""
+    from bimforge.author.formwork import ring_area
+    m = build(PARAMS, CTX)
+    stem = m.element("HW1 headwall stem")
+    foot = m.element("HW1 headwall footing")
+    L = foot.quantities["length_ft"]
+    W, F = foot.quantities["width_ft"], foot.quantities["height_ft"]
+    assert foot.quantities["form_sf"] == pytest.approx(2 * L * F + 2 * W * F)
+    assert foot.form_formula == "2 * Length * Height + 2 * Width * Height"
+    sec_t = stem.dimensions["StemThickness"]
+    hole = sum(ring_area(r) for r in stem.geometry.voids)
+    zs = [p[1] for p in stem.geometry.profile]
+    h = max(zs) - min(zs)
+    assert stem.quantities["form_sf"] == pytest.approx(
+        2 * (L * h - hole) + 2 * sec_t * h, rel=1e-3)
+    assert stem.form_formula is None
+    assert stem.psets["BIMForge_Formwork"]["FormSurfaces"] == 4
