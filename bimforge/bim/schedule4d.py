@@ -622,7 +622,14 @@ def embed_schedule(model, sched: CanonicalSchedule, *,
                 related_process=task_by_id[t.id],
                 sequence_type=SEQ_TYPE[dep.type])
             report.sequences += 1
-            if dep.lag_days:
+            if dep.lag_ratio is not None:
+                # a fraction of the predecessor's duration (#224): an
+                # IfcRatioMeasure, never converted to days
+                rel.TimeLag = model.create_entity(
+                    "IfcLagTime", DurationType="WORKTIME",
+                    LagValue=model.create_entity("IfcRatioMeasure",
+                                                 float(dep.lag_ratio)))
+            elif dep.lag_days:
                 # ISO-8601 duration; :g keeps a fractional day (P1.5D) and
                 # drops the trailing .0 on whole days (P2D) — never truncate.
                 # A negative lag (a lead) carries its sign in front: -P1.5D.
