@@ -254,8 +254,9 @@ def test_i_bars_the_tables_number_over_the_roofs_middle():
 def _face_gaps(cage):
     """The widest gap, inches, between neighbouring longitudinals on each
     face: the outside ring (corners, outside walls and slabs, in order
-    round the section's centre), each inside wall's column, and each
-    cell's roof and invert row."""
+    round the section's centre), each inside wall's column, each cell's
+    roof and invert row, and each cell's inside corners (a roof's or an
+    invert's end bar to the inside wall bar nearest it)."""
     longs = [b for b in cage.bars() if b.mark.endswith("longitudinal")]
     xz = {id(b): (b.pts[0][0] * 12, b.pts[0][2] * 12) for b in longs}
     cx, cz = cage.W * 6, cage.H * 6
@@ -264,19 +265,26 @@ def _face_gaps(cage):
                   key=lambda p: math.atan2(p[1] - cz, p[0] - cx))
     out = {"outside": max(math.dist(p, q)
                           for p, q in zip(ring, ring[1:] + ring[:1]))}
-    lines = {}
+    lines, rows, walls = {}, {}, []
     for b in longs:
         x, z = xz[id(b)]
         if b.mark == "inside wall longitudinal":
             lines.setdefault(("inside wall", round(x, 3)), []).append(z)
+            walls.append((x, z))
         elif b.mark in ("roof longitudinal", "invert longitudinal"):
             k = next(k for k in range(cage.cells)
                      if x <= cage.cell_x(k)[1] * 12 + 1e-6)
             lines.setdefault((b.mark.split()[0], k), []).append(x)
+            rows.setdefault((b.mark, k), []).append((x, z))
     for (face, _), us in lines.items():
         us.sort()
         out[face] = max(out.get(face, 0.0),
                         max(b - a for a, b in zip(us, us[1:])))
+    for ps in rows.values():
+        ps.sort()
+        out["inside corner"] = max(
+            [out.get("inside corner", 0.0)]
+            + [min(math.dist(p, q) for q in walls) for p in (ps[0], ps[-1])])
     return out
 
 
@@ -285,7 +293,8 @@ def test_longitudinals_at_most_12_in_apart_on_every_face():
     # outside ring through its corner bars (the user's ruling: each face
     # spaced from the corner bars on the b's bend), the inside walls, and
     # each cell's roof (a #4 at S/4 each side of the i's, the user's
-    # ruling) and invert
+    # ruling) and invert, and round each cell's inside corners, a roof's or
+    # an invert's end bar to the inside wall bar nearest it
     pack = _pack()
     over = []
     for group, cells in (("single", 1), ("double", 2)):
@@ -548,8 +557,10 @@ def test_a_tails_beside_the_b_in_the_mat_or_under_the_slab_row(
     assert legs == {leg_x, round(W - leg_x, 4)}
     for z in tips:
         top = min(z, H - z)                  # in from the nearer face
+        # in the mat, or exactly under the slab row; no 2025 pack row's
+        # tail reaches the slab row today, every one ends in the mat
         assert (top == pytest.approx(H - mat_z, abs=1e-3)
-                or top >= H - low_z - 1e-3), z
+                or top == pytest.approx(H - low_z, abs=1e-3)), z
 
 
 def test_small_span_corner_bars_inside_the_hooks_bend():
