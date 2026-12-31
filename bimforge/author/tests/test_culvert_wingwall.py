@@ -114,7 +114,7 @@ def test_warped_stem_beam_and_cutoff():
     stem = m.element("WWW wingwall stem")
     # exact shear-preserved volume (declared closed-form, batter-independent)
     assert stem.quantities["volume_cf"] == pytest.approx(
-        T * L * (8.5 + 1.0) / 2.0, rel=1e-9)
+        T * L * (8.0 + 1.0) / 2.0, rel=1e-9)
     beam = m.element("WWW wingwall stiffening beam")
     assert beam.quantities["volume_cf"] == pytest.approx(L * 1.0 * 1.5, abs=0.02)
     cutoff = m.element("WWW wingwall toe cutoff")

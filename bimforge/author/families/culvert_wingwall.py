@@ -234,7 +234,7 @@ def _warped(model: StructureModel, hw: dict) -> float:
     L = float(hw["length_ft"])
     T, C, B, F = (float(hw["stem_t_ft"]), float(hw["toe_ft"]),
                   float(hw["heel_ft"]), float(hw["foot_t_ft"]))
-    h_max = float(hw["wall_h_ft"]) + 0.5
+    h_max = float(hw["wall_h_ft"])
     h_min = float(hw["min_h_ft"])
     batter = float(hw.get("batter_toe", 0.0))
     stem = WarpedStem(f"{name} wingwall stem", length=L, stem_t=T, toe=C,

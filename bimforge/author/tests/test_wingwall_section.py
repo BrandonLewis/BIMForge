@@ -5,7 +5,7 @@ from bimforge.author.primitives import face_volume, loft_faces
 
 
 def test_taper_stem_wedge_volume():
-    # T=10", L=18', H=8' -> h_max=8.5, h_min=1.0, footing top F=1.0
+    # T=10", L=18', h_max=8.5, h_min=1.0, footing top F=1.0
     stem = taper_stem_prism(length=18.0, stem_t=0.8333, toe=1.0, foot_t=1.0,
                             h_max=8.5, h_min=1.0)
     assert stem.volume_cf == pytest.approx(0.8333 * 18.0 * (8.5 + 1.0) / 2.0,

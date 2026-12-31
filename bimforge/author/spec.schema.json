@@ -3070,7 +3070,7 @@
                 ]
               },
               "wall_h_ft": {
-                "description": "the wall's H at the culvert, ft. A straight wall's stem stands wall_h_ft there, and a typed one's H picks its B3-1 row, up to 6\" over a row's H staying on it (D84 Note 5). A warped wall's stem stands wall_h_ft + 0.5, and its H picks its warped.wall row, rounded up (D85/D86: for H not shown use the next greater height)",
+                "description": "the wall's H at the culvert, ft. A straight wall's stem stands wall_h_ft there, and a typed one's H picks its B3-1 row, up to 6\" over a row's H staying on it (D84 Note 5). A warped wall's stem stands wall_h_ft, and its H picks its warped.wall row, rounded up (D85/D86: for H not shown use the next greater height)",
                 "exclusiveMinimum": 0,
                 "type": "number"
               }

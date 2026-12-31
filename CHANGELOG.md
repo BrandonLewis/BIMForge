@@ -262,9 +262,18 @@ stem 71.2471 to 86.7473 cf, footing 90.00 to 157.9953 cf, 161.2471 to
 B 4'-0"): stem 37.4985 to 43.8319 cf, footing 48.00 to 103.9974 cf. The
 spec's 10" stem and 1'-0" footing were thinner than the sheet's. The D85
 Type E and D86A walls' tables feed only their bars, which are not typed,
-so their concrete carries no route, and the warped wall's stem still stands
-`wall_h_ft` + 6". Geometry and routes are written late, so no GlobalId
-moves.
+so their concrete carries no route. Geometry and routes are written late,
+so no GlobalId moves.
+
+**For estimators: a D86 warped wingwall's stem stands `wall_h_ft`, not 6"
+more.** The warped stem took the same reading of D84 Note 5 as the straight
+one, but neither D86A nor D86B has a +6" note (2025 Standard Plans D86A,
+D86B). Its stem, its face bars and the stiffening beam now start from
+`wall_h_ft` at the culvert. The example's WWW, H 8'-0" to 1'-0" over
+18'-0", T 10": stem 71.2472 to 67.4973 cf; front #4 191.2005 to 182.6373 ft
+(127.7219 to 122.0017 lb), rear #4 175.0 to 168.0 ft (116.9 to 112.224 lb).
+The footing, beam, cutoff, dowels and spacers are unchanged, and the beam
+sits 6" lower. No GlobalId moves.
 
 ## 0.1.145 — 2026-12-22
 
