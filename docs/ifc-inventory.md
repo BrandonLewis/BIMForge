@@ -99,6 +99,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcPerson | schedule --returned | both |
 | IfcPersonAndOrganization | schedule --returned | both |
 | IfcPipeSegment | build | both |
+| IfcPipeSegmentType | build | both |
 | IfcPlate | build | both |
 | IfcPlateType | build | both |
 | IfcPointByDistanceExpression | build | IFC4X3 |
@@ -188,6 +189,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | Bimforge_Task | MatchIfcClass, TaskId, Wbs | IfcTask | estimate-model, schedule + cost5d, schedule --returned | both |
 | Pset_BeamCommon | Reference | IfcBeam | build | both |
 | Pset_FootingCommon | Reference | IfcFooting | build | both |
+| Pset_PipeSegmentTypeCommon | Reference | IfcPipeSegment | build | both |
 | Pset_RailingCommon | Reference | IfcRailing | build | both |
 | Pset_SlabCommon | Reference | IfcSlab | build | both |
 | Pset_Stationing | Station | IfcReferent | build | IFC4X3 |

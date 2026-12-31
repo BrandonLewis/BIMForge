@@ -218,7 +218,6 @@ def test_every_proxy_a_family_writes_is_userdefined_with_an_object_type(
             seen[(label, el.Name)] = _proxy_typing(el)
     labels = {label for label, _ in seen}
     assert {"spillway", "pipe-supports", "approach-slab",
-            "caltrans-box-culvert.spec.yaml",
             "tubular-handrail.spec.yaml"} <= labels
     bad = {k: v for k, v in seen.items()
            if v[0] != "USERDEFINED" or not v[1]}
