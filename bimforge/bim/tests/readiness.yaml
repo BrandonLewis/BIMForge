@@ -180,24 +180,25 @@ specs:
     class: all
     dimensions: none
     formulas: none
-    route: none
+    route: 2
     standard_qto: all
     why:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
+      route: 'M.8: the straight wall''s stem and footing are routed; the
+        stepped and warped walls'' tables feed only their bars, which are
+        not typed'
   caltrans-culvert-wingwall-types:
     elements: 4
     typed: all
     class: all
     dimensions: none
     formulas: none
-    route: none
+    route: all
     standard_qto: all
     why:
       dimensions: 'M.2: as the family is typed'
       formulas: 'M.3: as the family is typed'
-      route: 'M.8: the family writes no route'
   caltrans-pipe-headwall:
     grid: Pipe headwall (D89)
     elements: 8

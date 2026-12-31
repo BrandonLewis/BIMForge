@@ -13,6 +13,12 @@ Typed (X.6) by the family dictionary's classes, each with its standard plan
 as Reference: a straight wingwall by its `type` (D84 A, B or C; untyped
 when the spec gives none), the stepped kind as D85 Type E, the warped kind
 as D86A.
+
+A typed straight wingwall is B3 Type 1's section (D84 Note 1: B3-1A, 1B
+or 1C by its loading case), read from the row of its H, so its stem and
+footing say what they read and are routed (M.8); a value its spec gives
+in the row's place is a difference. The stepped and warped kinds' tables
+feed only their bars, which are not typed: they carry no route.
 """
 from __future__ import annotations
 
@@ -20,8 +26,11 @@ import re
 from collections import defaultdict
 
 from bimforge.author import family_dictionary as fd
+from bimforge.author.alignment import WallSection
+from bimforge.author.families.standard_plan import (
+    _FOOTING_PARTS, _STEM_PARTS, _table_reads)
 from bimforge.author.model import Element, StructureModel
-from bimforge.author.primitives import Prism, bar_role
+from bimforge.author.primitives import BatteredWall, Prism, bar_role
 from bimforge.author.spatial import facility_default
 from bimforge.author.wingwall_rebar import wingwall_bars
 from bimforge.author.wingwall_section import (
@@ -40,6 +49,10 @@ _PREDEFINED = {"IfcWall": "RETAININGWALL", "IfcFooting": "STRIP_FOOTING",
 #: a straight wingwall's D84 type -> its stem's dictionary class; the
 #: footing's is the stem's plus "-footing"
 STRAIGHT = {t: f"culvert-wingwall-d84-type-{t.lower()}" for t in "ABC"}
+#: a straight wingwall's B3-1 section part -> the spec key that gives it
+#: in place of its row's: a typed wall's own value (recorded as a
+#: difference), an untyped wall's section
+INLINE = {"T": "stem_t_ft", "C": "toe_ft", "B": "heel_ft", "F": "foot_t_ft"}
 STEPPED = "culvert-wingwall-d85-type-e"
 WARPED = "culvert-wingwall-d86a-warped"
 
@@ -54,10 +67,11 @@ def _typed(cls: str | None) -> dict:
 
 
 def _add_geom(model: StructureModel, prism, ifc: str, box: bool,
-              cls: str | None = None) -> None:
-    """Add a concrete Element from a Prism. Clean boxes (with dims_ft) carry
-    L x W x H so the gate's LxWxH==volume invariant holds; sloped/trapezoid
-    prisms carry length + volume only (which the gate skips)."""
+              cls: str | None = None, routed: dict | None = None) -> None:
+    """Add a concrete Element from a Prism (or a BatteredWall). Clean boxes
+    (with dims_ft) carry L x W x H so the gate's LxWxH==volume invariant
+    holds; sloped/trapezoid prisms carry length + volume only (which the
+    gate skips). Typed as `cls`, or by the fields `routed` gives (`_routed`)."""
     q = {"volume_cf": prism.volume_cf}
     xs = [p[0] for p in prism.base]
     q["length_ft"] = max(xs) - min(xs)
@@ -67,7 +81,9 @@ def _add_geom(model: StructureModel, prism, ifc: str, box: bool,
     model.add(Element.from_geometry(prism.name, prism, ifc_class=ifc,
                                     layer=prism.layer,
                                     predefined_type=_PREDEFINED.get(ifc),
-                                    quantities=q, **_typed(cls)))
+                                    quantities=q,
+                                    **(routed if routed is not None
+                                       else _typed(cls))))
 
 
 def _emit_bars(model: StructureModel, hw: dict, bars: list) -> None:
@@ -107,26 +123,85 @@ def _emit_placed_bars(model: StructureModel, hw: dict, bars: list) -> None:
             predefined_type=bar_role(b.mark), bar_size=b.size))
 
 
-def _straight(model: StructureModel, hw: dict) -> float:
+def _loading_case(hw: dict) -> int:
+    """A D84 wingwall's loading case, which the spec must name (D84's
+    Detail of Design Loading Cases, B3-1A/1B/1C): Case 1 is not assumed."""
+    if hw.get("loading_case") is None:
+        raise ValueError(
+            f"{hw['name']}: loading_case missing -- 1 (level ground), 2 (2:1 "
+            f"backslope) or 3 (1-1/2:1 backslope); Case 1 is not assumed")
+    return WallSection.loading_case(hw["loading_case"])
+
+
+def _section(hw: dict, ws: WallSection):
+    """A D84 wall's (T, C, B, F) from its B3-1 row `ws`, each the spec's
+    own (`INLINE`) where it gives another, and {part: difference} for
+    those: the row's value standard, the spec's actual (M.8)."""
+    got, diffs = {}, {}
+    for part, key in INLINE.items():
+        row = getattr(ws, part)
+        own = hw.get(key)
+        if own is None or abs(float(own) - row) < 1e-9:
+            got[part] = row
+            continue
+        got[part] = float(own)
+        diffs[part] = {"name": f"{part}_ft", "standard": row,
+                       "actual": float(own),
+                       "source": f"spec {hw['name']}.{key}"}
+    return got, diffs
+
+
+def _routed(cls: str, ws: WallSection, parts, diffs: dict) -> dict:
+    """`_typed(cls)` with what the element read of its B3-1 row (M.9): the
+    `parts` the spec does not give in its place (and the footing's W only
+    while its C and B are the row's), and the spec's own as differences."""
+    read = [p for p in parts if p not in diffs
+            and not (p == "W" and diffs.keys() & {"C", "B"})]
+    return dict(_typed(cls), table_reads=_table_reads(cls, ws, read),
+                table_rows=dict(ws.rows),
+                differences=[diffs[p] for p in parts if p in diffs])
+
+
+def _straight(model: StructureModel, hw: dict, table: dict) -> float:
     """A/B/C/D straight flared wingwall: sloped-top stem + footing. Returns the
-    total run length (for reinforcing)."""
+    total run length (for reinforcing).
+
+    D84 Note 1 sends Types A, B and C to B3-1A/1B/1C: a typed wall is B3
+    Type 1's section in its loading case, read from the row of its H at
+    the culvert (`wall_h_ft`; up to 6" over H stays on that H's row, D84
+    Note 5), its stem's front face vertical and its back battered as the
+    row says. The stem stands `wall_h_ft` at the culvert. An untyped wall
+    is the spec's own section."""
     name = hw["name"]
     cls = STRAIGHT.get(hw.get("type"))
     if hw.get("type") is not None and cls is None:
         raise ValueError(f"{name}: a straight wingwall's type is one of "
                          f"{sorted(STRAIGHT)}, not {hw['type']!r}")
     L = float(hw["length_ft"])
-    T, C, B, F = (float(hw["stem_t_ft"]), float(hw["toe_ft"]),
-                  float(hw["heel_ft"]), float(hw["foot_t_ft"]))
-    h_max = float(hw["wall_h_ft"]) + 0.5   # stem is 6" taller than culvert wall H at the culvert (D84)
-    h_min = float(hw["min_h_ft"])
-    stem = taper_stem_prism(L, T, C, F, h_max, h_min,
-                            name=f"{name} wingwall stem")
-    _add_geom(model, stem, "IfcWall", box=False, cls=cls)
-    foot = taper_footing_prism(L, C, B, F, heel_toe=hw.get("heel_toe_ft"),
+    h_max, h_min = float(hw["wall_h_ft"]), float(hw["min_h_ft"])
+    heel_toe = hw.get("heel_toe_ft")
+    if cls is None:
+        T, C, B, F = (float(hw[k]) for k in INLINE.values())
+        stem = taper_stem_prism(L, T, C, F, h_max, h_min,
+                                name=f"{name} wingwall stem")
+        _add_geom(model, stem, "IfcWall", box=False)
+        foot = taper_footing_prism(L, C, B, F, heel_toe=heel_toe,
+                                   name=f"{name} wingwall footing")
+        _add_geom(model, foot, "IfcFooting", box=heel_toe is None)
+        return L
+    ws = WallSection("1", h_max, table, _loading_case(hw),
+                     hw.get("slope_rise_ft"))
+    sec, diffs = _section(hw, ws)
+    T, C, B, F = sec["T"], sec["C"], sec["B"], sec["F"]
+    stem = BatteredWall(f"{name} wingwall stem", [(0.0, C), (L, C)],
+                        [(0.0, F + h_max), (L, F + h_min)], 0, F, T,
+                        ws.batter, -1.0, ifc="IfcWall", layer="S-CONC")
+    _add_geom(model, stem, "IfcWall", box=False,
+              routed=_routed(cls, ws, _STEM_PARTS, diffs))
+    foot = taper_footing_prism(L, C, B, F, heel_toe=heel_toe,
                                name=f"{name} wingwall footing")
-    _add_geom(model, foot, "IfcFooting", box=hw.get("heel_toe_ft") is None,
-              cls=cls and f"{cls}-footing")
+    _add_geom(model, foot, "IfcFooting", box=heel_toe is None,
+              routed=_routed(f"{cls}-footing", ws, _FOOTING_PARTS, diffs))
     return L
 
 
@@ -211,10 +286,11 @@ def build(params: dict, ctx) -> StructureModel:
     table = params.get("tables") or {}
     steel = WingwallSteel(table["steel"]) if table.get("steel") else None
     model = StructureModel("culvert-wingwall", ctx)
+    model.row_lookup = WallSection.row_key          # how a B3 row is chosen
     for hw in params["wingwalls"]:
         kind = hw.get("kind", "straight")
         if kind == "straight":
-            total_len = _straight(model, hw)
+            total_len = _straight(model, hw, table)
             if hw.get("reinf_lb"):                # skip None/0 (parity w/ R19)
                 model.add(Element(
                     f"{hw['name']} wingwall reinforcing", "IfcReinforcingBar",

@@ -2706,14 +2706,63 @@
                   }
                 },
                 "then": {
+                  "else": {
+                    "required": [
+                      "stem_t_ft",
+                      "toe_ft",
+                      "heel_ft",
+                      "foot_t_ft"
+                    ]
+                  },
+                  "if": {
+                    "required": [
+                      "type"
+                    ]
+                  },
                   "required": [
                     "length_ft",
                     "wall_h_ft",
-                    "min_h_ft",
-                    "stem_t_ft",
-                    "toe_ft",
-                    "heel_ft",
-                    "foot_t_ft"
+                    "min_h_ft"
+                  ],
+                  "then": {
+                    "required": [
+                      "loading_case"
+                    ]
+                  }
+                }
+              },
+              {
+                "else": {
+                  "not": {
+                    "required": [
+                      "slope_rise_ft"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "loading_case": {
+                      "anyOf": [
+                        {
+                          "enum": [
+                            2,
+                            3
+                          ]
+                        },
+                        {
+                          "pattern": "^\\s*[23]\\s*(?![\\s\\S])",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "loading_case"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "slope_rise_ft"
                   ]
                 }
               },
@@ -2857,7 +2906,7 @@
                 "type": "string"
               },
               "foot_t_ft": {
-                "description": "footing thickness, ft (B3-1, F)",
+                "description": "footing thickness, ft (B3-1, F), in place of a typed straight wall's row's",
                 "exclusiveMinimum": 0,
                 "type": "number"
               },
@@ -2867,7 +2916,7 @@
                 "type": "number"
               },
               "heel_ft": {
-                "description": "footing heel from the stem front, ft: footing width = toe_ft + heel_ft",
+                "description": "footing heel from the stem front, ft (B3-1, B), in place of a typed straight wall's row's: footing width = toe_ft + heel_ft",
                 "exclusiveMinimum": 0,
                 "type": "number"
               },
@@ -2892,6 +2941,23 @@
                 "description": "wall length from the culvert to the toe, ft (straight, warped; a warped wall's length picks its stiffening-beam column in warped.beam.by_l, rounded up)",
                 "exclusiveMinimum": 0,
                 "type": "number"
+              },
+              "loading_case": {
+                "description": "a typed straight wingwall's B3 loading case (D84's Detail of Design Loading Cases): 1, level ground with the live load surcharge (B3-1A); 2, a 2:1 backslope (B3-1B); 3, a 1-1/2:1 backslope (B3-1C). Required with a type: no case is assumed",
+                "oneOf": [
+                  {
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^\\s*[123]\\s*(?![\\s\\S])",
+                    "type": "string"
+                  }
+                ]
               },
               "min_h_ft": {
                 "description": "stem height at the toe, ft",
@@ -2921,8 +2987,13 @@
                 "minimum": 1.0,
                 "type": "number"
               },
+              "slope_rise_ft": {
+                "description": "cases 2 and 3: the backslope's rise, ft, held to the case's limit (B3-1B 40'-0\" Max, B3-1C 5'-0\" Max)",
+                "minimum": 0,
+                "type": "number"
+              },
               "stem_t_ft": {
-                "description": "stem thickness, ft (B3-1, T)",
+                "description": "stem thickness, ft (B3-1, T): a typed straight wall's at its top, in place of its row's; an untyped or warped wall's",
                 "exclusiveMinimum": 0,
                 "type": "number"
               },
@@ -2981,7 +3052,7 @@
                 ]
               },
               "toe_ft": {
-                "description": "footing toe, ft (B3-1, C)",
+                "description": "footing toe, ft (B3-1, C), in place of a typed straight wall's row's",
                 "minimum": 0,
                 "type": "number"
               },
@@ -2991,7 +3062,7 @@
                 "type": "number"
               },
               "type": {
-                "description": "a straight wingwall's D84 type: its stem and footing are typed as that class, with D84 as Reference; untyped when absent",
+                "description": "a straight wingwall's D84 type: its stem and footing are typed as that class, with D84 as Reference, and are B3 Type 1's section (D84 Note 1); untyped when absent",
                 "enum": [
                   "A",
                   "B",
@@ -2999,7 +3070,7 @@
                 ]
               },
               "wall_h_ft": {
-                "description": "culvert wall H at the culvert, ft: the stem stands wall_h_ft + 0.5 there (the family's reading of D84). A warped wall's H picks its warped.wall row, rounded up (D85/D86: for H not shown use the next greater height)",
+                "description": "the wall's H at the culvert, ft. A straight wall's stem stands wall_h_ft there, and a typed one's H picks its B3-1 row, up to 6\" over a row's H staying on it (D84 Note 5). A warped wall's stem stands wall_h_ft + 0.5, and its H picks its warped.wall row, rounded up (D85/D86: for H not shown use the next greater height)",
                 "exclusiveMinimum": 0,
                 "type": "number"
               }

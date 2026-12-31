@@ -239,6 +239,33 @@ changes the bars or the check, not the barrel, so it leaves the route
 standard. The bars carry no route; they are not typed. The route is written
 late, so no GlobalId moves; the example's barrels are both standard.
 
+**For estimators and spec authors: a D84 straight wingwall is B3 Type 1's
+section, and is routed (M.8).** D84 has no dimension table: its Note 1
+sends Types A, B and C to B3-1A, B3-1B and B3-1C (2025 Standard Plans D84,
+B3-1A). A `culvert-wingwall` straight wall with a `type` now reads its
+section from B3 Type 1's row in its `loading_case`, which the spec must
+name, chosen by `wall_h_ft`. Up to 6" over a row's H stays on that row
+(D84 Note 5). Its stem's front face is vertical on the toe's edge and its
+back is battered as the row says. The stem used to stand `wall_h_ft` +
+6", the family's reading of Note 5; it now stands `wall_h_ft`, and Note 5
+is the row rule. The stem and footing say which values and row they read,
+so the build writes their `BIMForge_Route`: standard, or modified by value
+where a project's tables change a value they read, or choose another row.
+A `stem_t_ft`, `toe_ft`, `heel_ft` or `foot_t_ft` the spec gives stands in
+place of its row's and is recorded as a difference (Source `spec <name>.<key>`).
+An untyped straight wall is still its spec's own section. The examples
+name `tables_pack: caltrans/2025/b3-retaining-wall` and their walls give
+no section of their own, so the concrete grows to B3-1A's. WW1 and WWC,
+H 8'-0" (W 6'-7", C 2'-4", B 4'-3", F 1'-4", T 11-1/2", batter 1/2:12):
+stem 71.2471 to 86.7473 cf, footing 90.00 to 157.9953 cf, 161.2471 to
+244.7426 cf in all (5.9721 to 9.0645 CY). WWB, H 6'-0" (W 6'-6", C 2'-6",
+B 4'-0"): stem 37.4985 to 43.8319 cf, footing 48.00 to 103.9974 cf. The
+spec's 10" stem and 1'-0" footing were thinner than the sheet's. The D85
+Type E and D86A walls' tables feed only their bars, which are not typed,
+so their concrete carries no route, and the warped wall's stem still stands
+`wall_h_ft` + 6". Geometry and routes are written late, so no GlobalId
+moves.
+
 ## 0.1.145 — 2026-12-22
 
 **For takeoffs: an upright member's Height is its other plan side.** Since

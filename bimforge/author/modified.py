@@ -162,9 +162,10 @@ def assign_routes(model, differences: list, source: str,
     says what it read (`Element.table_reads`, `Element.table_rows`),
     "modified-by-value" with the `differences` it read and a "Row"
     difference for each row the `baseline` tables would not have chosen
-    (by `model.row_lookup`), else "standard". An element with nothing to
-    check keeps route None: no route is recorded. `source` is the
-    standard's label, prefixed to each difference's path."""
+    (by `model.row_lookup`), after any the family recorded itself (a value
+    the spec gives in place of the row's), else "standard". An element
+    with nothing to check keeps route None: no route is recorded. `source`
+    is the standard's label, prefixed to each difference's path."""
     by_path = {d.path: d for d in differences}
     lookup = getattr(model, "row_lookup", None)
     for el in model.elements:
@@ -172,7 +173,7 @@ def assign_routes(model, differences: list, source: str,
             continue
         if not el.table_reads and not el.table_rows:
             continue
-        hit = [
+        hit = list(el.differences) + [
             {"name": name,
              "standard": (None if by_path[p].standard is None
                           else _value(name, by_path[p].standard)),
