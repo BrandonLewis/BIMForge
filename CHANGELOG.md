@@ -53,8 +53,9 @@ cite nothing, silently. Each automatic citation records its basis
 beside a spec rule's citation of the same sheet; its GlobalId key gains
 `/basis:<basis>` (docs/globalid-contract.md), and an association without
 one keeps its key. A spec's `documents:` rules may not give a basis. The
-Caltrans examples declare the pack and now cite their sheets (B3, B9, D84
-to D86A, D89, D90, B11-80); no existing GlobalId moved. `est-bim citations
+Caltrans examples, the tubular handrail and the 732SW and 842 barriers
+declare the pack and now cite their sheets (B3, B9, D84 to D86A, D89, D90,
+B11-51, B11-58, B11-80, B11-81); no existing GlobalId moved. `est-bim citations
 --ifc model.ifc [--json out.json]` lists every element's citations and
 their basis, read back from the model, and a takeoff's element entries carry
 them as `citations`. Not yet: spec sections from bid items and special
