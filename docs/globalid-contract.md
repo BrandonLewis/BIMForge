@@ -20,6 +20,7 @@ Every stable id is `uuid5(namespace, key)`, compressed to the IFC form.
 | `est-bim build` | a family class's (M.1) IfcRelAssociatesClassification | `project.guid_ns` | `rel/IfcRelAssociatesClassification/` + the reference's `stable_ids` name (its system and class code) |
 | `est-bim build` | a layered element's (`Element.layer_thickness_ft`, X.6) IfcRelAssociatesMaterial: its type's layer set, its own layer set usage | `project.guid_ns` | `rel/IfcRelAssociatesMaterial/IfcMaterialLayerSet:<type name>`, `rel/IfcRelAssociatesMaterial/IfcMaterialLayerSetUsage/<element id>` |
 | `est-bim build` | an element's `BIMForge_Dimensions` (M.2) and its IfcRelDefinesByProperties | `project.guid_ns` | `pset/<element id>/BIMForge_Dimensions`, `rel/IfcRelDefinesByProperties/<pset id>` |
+| `est-bim build` | an element's (`Element.documents`, a spec's `documents:`), a LandXML surface's or alignment's IfcRelAssociatesDocument (#208) | `project.guid_ns` | `rel/IfcRelAssociatesDocument/IfcDocumentInformation:<document>/<sheet, or the file's Location>`, then `/<detail>` when one is cited |
 | `est-bim build` | the types' IfcRelDeclares | the file's IfcProject GlobalId | `rel/IfcRelDeclares/<project id>`, the key the embedders give it |
 | `author.federate` | aggregates, storeys | derived from the source ids | |
 | `est-bim schedule` | IfcWorkSchedule | the file's IfcProject GlobalId | `work-schedule/<name>` |
@@ -38,6 +39,7 @@ Every stable id is `uuid5(namespace, key)`, compressed to the IFC form.
 | `add-alignments` | IfcReferent | the file's IfcProject GlobalId | `referent/<alignment>/<Pset_Stationing Station, metres, 4 places>` |
 | `build`, `dxf2bim`, `federate` | `BIMForge_Model` (the model's identity) and its IfcRelDefinesByProperties | the file's IfcProject GlobalId | `pset/<project id>/BIMForge_Model`, `rel/IfcRelDefinesByProperties/<its id>` |
 | the embedders, `add-alignments` | property set | the file's IfcProject GlobalId | `pset/<owner ids>/<pset name>` |
+| `add-alignments` | a block's `source` IfcRelAssociatesDocument | the file's IfcProject GlobalId | `rel/IfcRelAssociatesDocument/IfcDocumentInformation:<file>/<file>` |
 | the embedders, `add-alignments` | IfcRelSequence | the file's IfcProject GlobalId | `rel/IfcRelSequence/<predecessor id>/<successor id>` |
 | the embedders, `add-alignments` | other relationships | the file's IfcProject GlobalId | `rel/<type>/<relating entity's id>` |
 
@@ -76,6 +78,9 @@ own, and one schedule embedded into two projects gets two sets of ids.
   does (or its name, for a crew without one).
 - A dxf2bim element's id changes when the DXF entity is redrawn (a new handle)
   or moved to another layer.
+- A document association's id changes when its document, its sheet
+  number (or a whole file's Location) or the detail it cites does; adding
+  an element that cites it keeps it, as does a new drawing code.
 - A relationship's id changes when its relating entity's id does, a
   sequence's when either task's does, and a property set's when its owner's
   id or its name does. An alignment's parts change when it is renamed, a

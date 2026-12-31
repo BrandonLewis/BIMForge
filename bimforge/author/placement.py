@@ -76,6 +76,9 @@ class SharedAlignment:
         if "pob" not in data or "run" not in data:
             raise ValueError(f"alignment {name!r}: needs pob and run")
         self.alignment = Alignment(data["pob"], data["run"], name=name)
+        # the file the line was read from (landxml-alignments' `source`),
+        # cited by the IfcAlignment (#208)
+        self.alignment.source = data.get("source")
         prof = data.get("profile")
         if prof is not None and not isinstance(prof, list):
             raise ValueError(f"alignment {name!r}: profile is a list of curves")

@@ -4,6 +4,34 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For model readers: what an element cites is a document reference (#208).**
+A plan sheet, a standard plan, a spec section or the file a surface or an
+alignment was read from is now written as IFC's own record of it, not only
+as free text a consumer has to parse: one `IfcDocumentInformation` per
+document, one `IfcDocumentReference` per (document, sheet) shared by every
+element that cites it (Identification the sheet number, Description the
+drawing code, no Name, as IFC4X3's `IfcDocumentReference.WR1` asks), and one
+`IfcRelAssociatesDocument` per (reference, detail cited), the detail its
+Description. A family sets the new `Element.documents`; a spec adds them by
+element name with a top-level `documents:` list (`match`, `ifc_class`,
+`document`, `identification`, `description`, `location`, `detail`; in
+`spec.schema.json`). A LandXML surface (`surfaces: source: landxml`) cites
+its file by Location, and so does an alignment whose block carries a
+`source` (`landxml-alignments` output), in `add-alignments` and in a build's
+`project.alignments`. The associations' GlobalIds are keyed by document,
+sheet and detail (docs/globalid-contract.md), written after the sweep, so no
+existing id moves. `federate` now carries `IfcRelAssociatesDocument` and
+merges the copies of a document and of a sheet each source brings, and
+`est-bim check` no longer writes a sheet an element already cites as a
+reference.
+
+**Deprecated: `BIMForge_Terrain.Source` on a LandXML surface.** It still
+names the file (`LandXML 1.2 <file>`) beside the new reference, for this
+release only; it will be removed in the next release. Read the surface's
+`IfcDocumentReference` (Location the file) instead. The other terrain
+sources (3DEP, a design plane, plan-sheet contours, an earthwork's own body)
+are not files and keep `Source`.
+
 **For schedulers: a ratio lag is read, kept and embedded (#224).** An IFC
 link whose lag is an `IfcRatioMeasure` (a fraction of the predecessor's
 duration, "SS + 30%") read back as no lag at all, so the successor looked

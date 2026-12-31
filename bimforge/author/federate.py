@@ -55,7 +55,7 @@ from pathlib import Path
 _CARRIED = ("IfcRelDefinesByProperties", "IfcRelAssociatesClassification",
             "IfcRelAssociatesMaterial", "IfcRelVoidsElement",
             "IfcRelAggregates", "IfcRelConnectsElements",
-            "IfcRelDefinesByType")
+            "IfcRelDefinesByType", "IfcRelAssociatesDocument")
 
 
 def _alignment_ids(src) -> tuple[set, list]:
@@ -981,6 +981,11 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
         for pl in stranded:
             ifcopenshell.util.element.remove_deep2(f, pl)
 
+    # each source brought its own copy of a document it shares with another
+    # and of each sheet both cite (#208): one of each, the associations
+    # pointed at it
+    from bimforge.bim import documents
+    documents.merge_copies(f)
     _dedupe_nonproduct_globalids(f, ctx)
     _assert_products_unique(f)
     # after the dedupe, so the declaration's id is not re-keyed with the rest

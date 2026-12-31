@@ -365,6 +365,32 @@ def _top_level() -> dict:
                              "enum": [*SCHEMA_MODES, False, None]}}},
             "style_pack": {"type": "string", "minLength": 1},
             "ifc_surfaces": {"type": "object"},
+            # bimforge.bim.documents.parse_rules: a citation needs an
+            # identification or a location (IfcExternalReference.WR1)
+            "documents": {"type": "array", "items": {
+                "type": "object", "required": ["match", "document"],
+                "additionalProperties": False,
+                "anyOf": [{"required": ["identification"]},
+                          {"required": ["location"]}],
+                "properties": {
+                    "match": {"type": "string", "minLength": 1},
+                    "ifc_class": {"type": "string"},
+                    "document": {"type": ["string", "number"],
+                                 "description": "the document: the plan "
+                                                "set, a standard plan "
+                                                "book, a spec, a file"},
+                    "identification": {"type": ["string", "number"],
+                                       "description": "the sheet or detail "
+                                                      "number"},
+                    "description": {"type": ["string", "number"],
+                                    "description": "the drawing code"},
+                    "location": {"type": "string",
+                                 "description": "a file name or URI"},
+                    "detail": {"type": ["string", "number"],
+                               "description": "the detail cited on the "
+                                              "sheet"}}},
+                "description": "bimforge.bim.documents: what the matching "
+                               "elements cite"},
             "bodies": {"type": "array", "items": {
                 "type": "object", "required": ["match", "body"]}},
             "placement": {"type": "object"},
