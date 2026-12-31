@@ -54,15 +54,15 @@ beside a spec rule's citation of the same sheet; its GlobalId key gains
 `/basis:<basis>` (docs/globalid-contract.md), and an association without
 one keeps its key. A spec's `documents:` rules may not give a basis. The
 Caltrans examples, the tubular handrail and the 732SW and 842 barriers
-declare the pack and now cite their sheets (B3, B9, D84 to D86A, D89, D90,
-B11-51, B11-58, B11-80, B11-81); no existing GlobalId moved. `est-bim citations
---ifc model.ifc [--json out.json]` lists every element's citations and
-their basis, read back from the model, and a takeoff's element entries carry
-them as `citations`. Not yet: spec sections from bid items and special
-provisions (#239 steps 2 and 3). The families were transcribed from the
-2025 edition; when a second edition's pack ships, a sheet it lists will not
-by itself show that the family matches that edition's sheet, so citing
-across editions waits on that check (#239).
+declare the pack and now cite their sheets (B3, B9, D80, D81, D84 to D86A,
+D89, D90, B11-51, B11-58, B11-80, B11-81); no existing GlobalId moved.
+`est-bim citations --ifc model.ifc [--json out.json]` lists every element's
+citations and their basis, read back from the model, and a takeoff's
+element entries carry them as `citations`. Not yet: spec sections from bid
+items and special provisions (#239 steps 2 and 3). The families were
+transcribed from the 2025 edition; when a second edition's pack ships, a
+sheet it lists will not by itself show that the family matches that
+edition's sheet, so citing across editions waits on that check (#239).
 
 **For schedulers: a ratio lag is read, kept and embedded (#224).** An IFC
 link whose lag is an `IfcRatioMeasure` (a fraction of the predecessor's
