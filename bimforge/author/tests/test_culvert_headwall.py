@@ -1350,7 +1350,7 @@ def test_the_mitre_trims_the_concrete_the_square_ends_double_counted():
 # the haunch, which is poured with the wall), and nothing shares a volume.
 
 def _solid(el):
-    from bimforge.author.lifts import solid_of
+    from bimforge.author.manifold_solids import solid_of
     return solid_of(el.geometry.body_solids())
 
 

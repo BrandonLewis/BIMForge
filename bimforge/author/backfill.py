@@ -20,7 +20,7 @@ pit and the backfill together as one named
 parent, the ground it voids, so the two cannot share an assembly).
 
 manifold3d is an optional dependency (``pip install 'bimforge[terrain]'``),
-the kernel `author.lifts` uses.
+manifold3d (`author.manifold_solids`).
 
 Examples:
     from bimforge.author.backfill import derive_backfill
@@ -81,7 +81,7 @@ def _overlaps(a, b, eps=1e-9):
 def _solid(el):
     """The element's body as one model-frame manifold3d solid (feet)."""
     from bimforge.author.emit_ifc import body_dicts
-    from bimforge.author.lifts import solid_of
+    from bimforge.author.manifold_solids import solid_of
     dicts = [d for ds in body_dicts(el) for d in ds]
     try:
         solid = solid_of(dicts)
@@ -107,7 +107,7 @@ def _below(m3, top, pit):
         if size[2] <= 0:
             return m3.Manifold()
         return m3.Manifold.cube(size).translate((lo_x - 1.0, lo_y - 1.0, floor))
-    from bimforge.author.lifts import _from_mesh
+    from bimforge.author.manifold_solids import _from_mesh
     from bimforge.author.primitives import taper_prism_triangles
     verts, parts = top["verts"], []
     for tri in top["tris"]:
@@ -154,7 +154,7 @@ def derive_backfill(model, pit: str, name: str, *, top, exclude=(),
     another number of pieces than `pieces`.
     """
     from bimforge.author.emit_ifc import body_dicts
-    from bimforge.author.lifts import _need_manifold, _tidy
+    from bimforge.author.manifold_solids import _need_manifold, _tidy
     from bimforge.author.model import Element
     m3 = _need_manifold()
     pit_el = model.element(pit)

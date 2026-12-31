@@ -97,7 +97,7 @@ def test_the_fill_under_a_twisted_quad_is_its_centroid_fan(monkeypatch):
 def test_the_twisted_bay_s_fill_and_course_share_no_volume():
     from bimforge.author.corridor.loft import StationLoft
     from bimforge.author.families.road_corridor import across_crown
-    from bimforge.author.lifts import solid_of
+    from bimforge.author.manifold_solids import solid_of
     from bimforge.bim.overlap import MIN_CF
     a, b = sections()
     _cut, fill, _cd, _fd = earthwork.strip("t", a, b, survey, GROUND.z, None)
@@ -164,7 +164,7 @@ def test_a_divided_fan_reads_the_ground_across_its_bay(pc, excess):
     # n doubles)
     from bimforge.author.corridor.loft import StationLoft
     from bimforge.author.families.road_corridor import across_crown
-    from bimforge.author.lifts import solid_of
+    from bimforge.author.manifold_solids import solid_of
     from bimforge.bim.overlap import MIN_CF
     from bimforge.author.tests.test_corridor_earthwork import assert_closed
     from fractions import Fraction
