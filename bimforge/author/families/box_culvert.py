@@ -7,6 +7,8 @@ The barrel is an IfcPipeSegment CULVERT, as the Caltrans pack's D80 and D81
 classes have it, typed (X.6) by the family dictionary's class for its cells
 (2025 Standard Plans D80 single, D81 double), the sheet its
 Pset_PipeSegmentTypeCommon.Reference, written late so no GlobalId moves.
+It says which box and cover row it read and the thicknesses it was built
+from, so it is routed (M.8); its bars, untyped, are not.
 
 Params (all data; agency tables live bid-side via params.tables_file):
     tables: {single: {...}, double: {...}}   # BoxCulvertSection format
@@ -40,6 +42,7 @@ def build(params: dict, ctx) -> StructureModel:
         raise ValueError(f"box-culvert params missing {missing}")
     table = params["tables"]
     model = StructureModel("box-culvert", ctx)
+    model.row_lookup = BoxCulvertSection.row_key     # how a row is chosen
 
     for c in params["culverts"]:
         tag = c["name"]
@@ -58,7 +61,9 @@ def build(params: dict, ctx) -> StructureModel:
             predefined_type="CULVERT",
             quantities={"length_ft": length, "volume_cf": p.volume_cf},
             type_name=fd.type_name(cls), psets=fd.reference_psets(cls),
-            family_class=cls, typed_late=True))
+            family_class=cls, typed_late=True,
+            table_reads={p: p[-1] for p in sec.sources},
+            table_rows=dict(sec.rows)))
 
         seen: dict = defaultdict(int)
         for b in box_bars(sec, length, host=f"{tag} box culvert"):

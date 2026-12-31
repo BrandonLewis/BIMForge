@@ -167,13 +167,12 @@ specs:
     class: all
     dimensions: none
     formulas: none
-    route: none
+    route: all
     standard_qto: all
     why:
       dimensions: 'M.2: the barrel types declare no dimensions yet'
       formulas: 'M.3: a voided barrel has no width or height for the box
         formula'
-      route: 'M.8: the family writes no route'
   caltrans-culvert-wingwall:
     grid: Culvert wingwall (D84)
     elements: 22

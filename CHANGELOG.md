@@ -226,6 +226,19 @@ them, as on main. Types and sets are written late, so no GlobalId moves;
 the example's recorded GlobalIds all hold. The barrels carry no dimensions,
 formulas or route yet (M.2, M.3, M.8).
 
+**For IFC readers: a box culvert barrel is routed (M.8).** Each barrel
+says which rows of its table it read: the box, the smallest tabulated span
+by height that covers it, and that box's earth-cover row (2025 Standard
+Plans D80, D81). It also says which values its concrete was built from: the
+walls, roof and invert, a double box's interior wall, and a haunch where the
+row has one. So the build writes its `BIMForge_Route`: standard, or modified
+by value where a project's `tables_file` changes one of those values from
+the `tables_pack` it names, or chooses a row that pack would not choose (a
+Row difference). A bar mark, the tabulated LB/LF or the concrete CF/LF
+changes the bars or the check, not the barrel, so it leaves the route
+standard. The bars carry no route; they are not typed. The route is written
+late, so no GlobalId moves; the example's barrels are both standard.
+
 ## 0.1.145 — 2026-12-22
 
 **For takeoffs: an upright member's Height is its other plan side.** Since
