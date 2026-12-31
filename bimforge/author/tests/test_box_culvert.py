@@ -902,6 +902,31 @@ def test_double_box_two_cell_volume():
     assert run_pre(m).passed
 
 
+# -- typed (X.6) -------------------------------------------------------------
+@pytest.mark.parametrize("cells, code, name, sheet", [
+    (1, "box-culvert-d80-single", "Single box culvert barrel", "D80"),
+    (2, "box-culvert-d81-double", "Double box culvert barrel", "D81")])
+def test_a_barrel_is_typed_by_its_cells(cells, code, name, sheet):
+    params = {"tables": TABLE,
+              "culverts": [{"name": "C", "cells": cells, "span_ft": 8.0,
+                            "height_ft": 5.0, "earth_cover_ft": 10.0,
+                            "barrel_length_ft": 20.0}]}
+    m = build(params, CTX)
+    barrel = m.element("C box culvert barrel")
+    # the Caltrans pack's D80 and D81 classes: IfcPipeSegment CULVERT
+    assert (barrel.ifc_class, barrel.predefined_type) == ("IfcPipeSegment",
+                                                          "CULVERT")
+    assert (barrel.type_name, barrel.family_class) == (name, code)
+    assert barrel.psets == {"Pset_PipeSegmentTypeCommon": {"Reference": sheet}}
+    assert barrel.typed_late                       # no GlobalId moves
+    # the family types no bar (the writer gives each its reinforcing-bar
+    # type, as before)
+    bars = [e for e in m.elements if e.ifc_class == "IfcReinforcingBar"]
+    assert bars and all(e.type_name is None and e.family_class is None
+                        for e in bars)
+    assert run_pre(m).passed
+
+
 def test_box_culvert_paycodes_classify():
     from pathlib import Path
     from bimforge.author import paycodes as pc_mod
@@ -927,10 +952,14 @@ def test_box_culvert_example_spec_builds_check_only():
     assert build_from_spec(spec, check_only=True) == 0
 
 
-def test_box_culvert_example_full_build(tmp_path):
+@pytest.fixture(scope="module")
+def example(tmp_path_factory):
+    """The example, built in full once for this module (about 80 s: the
+    post gate meshes every bar): (its IFC path, its takeoff map)."""
     from pathlib import Path
     import yaml
     from bimforge.author.families.registry import build_from_spec
+    tmp_path = tmp_path_factory.mktemp("box_culvert")
     src = (Path(__file__).resolve().parents[1]
            / "examples" / "caltrans-box-culvert.spec.yaml")
     spec = yaml.safe_load(src.read_text())
@@ -945,4 +974,67 @@ def test_box_culvert_example_full_build(tmp_path):
     p = tmp_path / "spec.yaml"
     p.write_text(yaml.safe_dump(spec))
     assert build_from_spec(p, check_only=False) == 0
-    assert (tmp_path / "bc.ifc").exists()
+    return tmp_path / "bc.ifc", tmp_path / "bc-takeoff-map.yaml"
+
+
+def test_box_culvert_example_full_build(example):
+    assert example[0].exists()
+
+
+#: the barrels' GlobalIds as main (e8ed75be) wrote them, while each was an
+#: IfcBuildingElementProxy: the move to IfcPipeSegment keeps them
+MAIN_GLOBALIDS = {"C1 box culvert barrel": "3qZQ5EsYTS5xisvkLs6LxL",
+                  "C2 box culvert barrel": "1QEUh4N_vIw98lLXXagXUq"}
+
+
+def test_the_example_barrels_are_typed_by_the_dictionary(example):
+    """X.6/M.1, on the IFC: each barrel an IfcPipeSegment CULVERT of its
+    dictionary class's type, its sheet on the occurrence as
+    Pset_PipeSegmentTypeCommon.Reference, a class reference to that class;
+    the bars the writer's reinforcing-bar class. (test_dictionary leaves
+    these classes to this test, so it need not build the example again.)"""
+    ifcopenshell = pytest.importorskip("ifcopenshell")
+    import ifcopenshell.util.element as ue
+    from bimforge.author import family_dictionary as fd
+    from bimforge.bim.ifc_takeoff import family_class_of
+    f = ifcopenshell.open(str(example[0]))
+    want = {"C1 box culvert barrel": "box-culvert-d80-single",
+            "C2 box culvert barrel": "box-culvert-d81-double"}
+    barrels = {e.Name: e for e in f.by_type("IfcPipeSegment")}
+    assert set(barrels) == set(want)
+    for name, code in want.items():
+        el, cls = barrels[name], fd.classes()[code]
+        # CULVERT, on the type (IFC leaves a typed occurrence's unset)
+        assert ue.get_predefined_type(el) == "CULVERT"
+        assert {"IfcPipeSegment", "IfcPipeSegmentCULVERT"} <= set(
+            cls["RelatedIfcEntityNamesList"])
+        assert ue.get_type(el).Name == cls["Name"]
+        sheet = fd.standard_plan(code)
+        assert sheet == {"box-culvert-d80-single": "D80",
+                         "box-culvert-d81-double": "D81"}[code]
+        occ = ue.get_psets(el, should_inherit=False)
+        assert occ["Pset_PipeSegmentTypeCommon"]["Reference"] == sheet
+        assert family_class_of(el) == {"code": code, "name": cls["Name"],
+                                       "uri": fd.class_uri(code)}
+        assert el.GlobalId == MAIN_GLOBALIDS[name]
+    assert not f.by_type("IfcBuildingElementProxy")
+    bars = f.by_type("IfcReinforcingBar")
+    # the bars keep the writer's reinforcing-bar class, as on main
+    assert bars and {family_class_of(b)["code"] for b in bars} == {
+        "reinforcing-bar"}
+
+
+def test_the_example_takes_off_as_on_main(example):
+    """The class move changes no pay quantity: the example takes off what
+    main (e8ed75be) took off from the same spec, 21.4508 CY of concrete,
+    each barrel by its GrossVolume, and 6056.3324 LB of bars, 593 of them."""
+    import yaml
+    from bimforge.bim.ifc_takeoff import build_takeoff
+    tmap = yaml.safe_load(example[1].read_text())
+    takeoff, _warnings = build_takeoff(str(example[0]), tmap)
+    rows = {r["cost_code"]: r for r in takeoff["rows"]}
+    conc, bars = rows["STRUCT-CONC-BC"], rows["BAR-STEEL-BC"]
+    assert (conc["quantity"], conc["unit"]) == (21.4508, "CY")
+    assert {e["measure"] for e in conc["elements"]} == {"GrossVolume"}
+    assert (bars["quantity"], bars["unit"]) == (6056.3324, "LB")
+    assert len(bars["elements"]) == 593

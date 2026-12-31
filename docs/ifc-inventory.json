@@ -408,6 +408,14 @@
    "build"
   ]
  },
+ "applies|pset|Pset_PipeSegmentTypeCommon|IfcPipeSegment": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|Pset_RailingCommon|IfcRailing": {
   "IFC4": [
    "build"
@@ -1353,6 +1361,14 @@
   ]
  },
  "entity|IfcPipeSegment": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "entity|IfcPipeSegmentType": {
   "IFC4": [
    "build"
   ],
@@ -3202,6 +3218,22 @@
   ]
  },
  "pset|Pset_FootingCommon|Reference": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|Pset_PipeSegmentTypeCommon": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|Pset_PipeSegmentTypeCommon|Reference": {
   "IFC4": [
    "build"
   ],

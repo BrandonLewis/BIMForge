@@ -179,6 +179,25 @@ of link, and a reader that plays outputs only leaves removed ground
 standing. Only constructive tasks claim quantities in `schedule-read`. The
 code is unchanged.
 
+**Breaking for IFC readers: a box culvert barrel is an IfcPipeSegment
+CULVERT, typed (X.6, M.1).** A `box-culvert` barrel was an
+IfcBuildingElementProxy with ObjectType `BOX_CULVERT_BARREL`. It is now an
+IfcPipeSegment, as the Caltrans pack's D80 and D81 classes have it, of an
+IfcPipeSegmentType CULVERT from the family dictionary, with a class
+reference to it (M.1): "Single box culvert barrel", Reference D80, for one
+cell, and "Double box culvert barrel", Reference D81, for two (2025
+Standard Plans D80, D81). The Reference is written as
+`Pset_PipeSegmentTypeCommon.Reference`. A reader that finds the barrels as
+proxies, or by their ObjectType, finds none. The barrel's Length moves from
+`BIMForge_BaseQuantities` to the standard `Qto_PipeSegmentBaseQuantities`
+(M.17). Its GrossVolume and Count stay, and its `BIMForge_Fingerprint`
+Attributes and Sets change. The bars keep the writer's reinforcing-bar
+type. The takeoff is unchanged: the example takes off 21.4508 CY of
+concrete, each barrel by its GrossVolume, and 6056.3324 LB of bars, 593 of
+them, as on main. Types and sets are written late, so no GlobalId moves;
+the example's recorded GlobalIds all hold. The barrels carry no dimensions,
+formulas or route yet (M.2, M.3, M.8).
+
 ## 0.1.145 — 2026-12-22
 
 **For takeoffs: an upright member's Height is its other plan side.** Since
