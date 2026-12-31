@@ -118,6 +118,11 @@ def _ref(ent) -> str | None:
         # one code can sit in two systems (an element's pay code, a cost
         # item's): the system keeps them apart
         return f"{_ref(ent.ReferencedSource)}/{ent.Identification or ent.Name}"
+    if ent.is_a("IfcDocumentReference") and ent.ReferencedDocument:
+        # a sheet is a sheet of its document (#208): sheet 24 of the plans
+        # and of a standard plan are two references
+        label = ent.Identification or ent.Location or ent.Name
+        return f"{_ref(ent.ReferencedDocument)}/{label}" if label else None
     names = _names(ent)
     for attr in ("Identification", "Location", "Name"):
         label = getattr(ent, attr) if attr in names else None
@@ -153,6 +158,9 @@ def _rel_key(rel) -> str | None:
                   getattr(rel, a), ifcopenshell.entity_instance)]
     if single:
         parts += [_ref(e) for e in related]
+    if rel.is_a("IfcRelAssociatesDocument") and rel.Description:
+        # one association per (reference, detail cited on it), #208
+        parts.append(rel.Description)
     if not parts or None in parts:
         return None
     return "/".join(["rel", rel.is_a(), *parts])

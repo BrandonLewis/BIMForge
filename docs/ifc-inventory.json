@@ -1038,6 +1038,22 @@
    "build"
   ]
  },
+ "entity|IfcDocumentInformation": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "entity|IfcDocumentReference": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcEarthworksCut": {
   "IFC4X3": [
    "build"
@@ -1625,6 +1641,14 @@
   "IFC4X3": [
    "build",
    "dxf2bim"
+  ]
+ },
+ "entity|IfcRelAssociatesDocument": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
   ]
  },
  "entity|IfcRelAssociatesMaterial": {

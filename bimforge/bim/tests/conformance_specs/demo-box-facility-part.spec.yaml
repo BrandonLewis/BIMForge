@@ -3,6 +3,8 @@
 # (the spillway and pipe-supports examples, plain IfcFacilities, no longer
 # do). Its paycodes are the example's: the suite stages the examples and
 # the conformance specs in one directory.
+# It also cites documents (#208), so a built file writes
+# IfcDocumentReference: a plan sheet with a detail, and a standard plan.
 family: demo-box
 params:
   count: 2
@@ -24,3 +26,12 @@ project:
 spatial_parts:
 - match: .
   part: {name: Demo Footings, usage_type: REGION}
+documents:
+- match: .
+  document: Contract plans
+  identification: "24"
+  description: E-1
+  detail: note 16
+- match: .
+  document: 2025 Standard Plans
+  identification: D90

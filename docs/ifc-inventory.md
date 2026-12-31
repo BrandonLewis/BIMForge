@@ -58,6 +58,8 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcDimensionalExponents | build | both |
 | IfcDirection | build, dxf2bim | both |
 | IfcDiscreteAccessory | build | both |
+| IfcDocumentInformation | build | both |
+| IfcDocumentReference | build | both |
 | IfcEarthworksCut | build | IFC4X3 |
 | IfcEarthworksElement | build | IFC4X3 |
 | IfcEarthworksFill | build | IFC4X3 |
@@ -129,6 +131,7 @@ inventory of roadmap C.9; the profile and conformance statement build on it.
 | IfcRelAssignsToProduct | estimate-model, schedule + cost5d, schedule --returned | both |
 | IfcRelAssociatesApproval | schedule --returned | both |
 | IfcRelAssociatesClassification | build, dxf2bim | both |
+| IfcRelAssociatesDocument | build | both |
 | IfcRelAssociatesMaterial | build | both |
 | IfcRelContainedInSpatialStructure | build, dxf2bim | both |
 | IfcRelDeclares | build, estimate-model, schedule + cost5d, schedule --returned | both |
