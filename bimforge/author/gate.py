@@ -1180,7 +1180,7 @@ def _model_solid(el):
     its own dicts: the stand-in for an exact sweep the IFC reader cannot
     close (IfcOpenShell#9820)."""
     from bimforge.author.emit_ifc import body_dicts
-    from bimforge.author.lifts import solid_of
+    from bimforge.author.manifold_solids import solid_of
     solid = solid_of([d for ds in body_dicts(el) for d in ds])
     if el.bearing_deg:
         solid = solid.rotate((0.0, 0.0, float(el.bearing_deg)))

@@ -4,6 +4,8 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**Lift slicing is retired (#59, #237).** `bimforge.author.lifts` (`split_into_lifts`, `cut_lifts`, `section_lifts`, `lift_dates`, `lift_overrun`) is removed; no family, example or command called it. A 4D viewer sweeps one earthwork solid by volume over its task, and an IfcEarthworksCut, the void left in the terrain, cannot be part of a sliced whole. The manifold3d solid helpers that `derive_backfill` and the author gate use move to `bimforge.author.manifold_solids`.
+
 **For schedulers: a ratio lag is read, kept and embedded (#224).** An IFC
 link whose lag is an `IfcRatioMeasure` (a fraction of the predecessor's
 duration, "SS + 30%") read back as no lag at all, so the successor looked
