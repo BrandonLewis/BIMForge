@@ -17,22 +17,26 @@ A citation (`Element.documents`, a spec's `documents:` rule) is
 - `location`: where the reference is (a file name or URI), its Location;
 - `detail`: the detail cited on the sheet ("note 16"), the association's
   Description: one association per (reference, detail), so one reference
-  serves every citation of its sheet.
+  serves every citation of its sheet;
+- `basis`: why an automatic citation was made ("family class
+  culvert-headwall-d90-type-ab", #239), the association's Name: one
+  association per (reference, detail, basis). A spec's rules give none.
 
 IFC4X3's IfcDocumentReference.WR1 forbids a Name on a reference that has a
 ReferencedDocument (IFC4's is a XOR), so a reference carries none; and
 IfcExternalReference.WR1 asks for an Identification, a Location or a Name,
 so a citation with no sheet (a whole file) gives a `location`.
 
-Each association's GlobalId is keyed by its reference and detail,
+Each association's GlobalId is keyed by its reference, detail and basis,
 `rel/IfcRelAssociatesDocument/IfcDocumentInformation:<document>/<sheet or
-location>[/<detail>]` (stable_ids' `_rel_key` for it), so a rebuild writes
-the same ids and adding an element to one keeps its id.
+location>[/<detail>][/basis:<basis>]` (stable_ids' `_rel_key` for it), so a
+rebuild writes the same ids and adding an element to one keeps its id.
 """
 from __future__ import annotations
 
 #: the keys a citation may carry
-KEYS = ("document", "identification", "description", "location", "detail")
+KEYS = ("document", "identification", "description", "location", "detail",
+        "basis")
 
 
 def _text(v):
@@ -92,6 +96,10 @@ def parse_rules(data, where: str = "documents") -> list[tuple]:
             msgs.append(f"{at}: bad regex {r['match']!r} ({exc})")
             continue
         cite = {k: v for k, v in r.items() if k not in ("match", "ifc_class")}
+        if "basis" in cite:
+            # the basis says why a citation was made automatically (#239)
+            msgs.append(f"{at}: 'basis' is the build's, not a rule's")
+            continue
         try:
             rules.append((str(r["match"]), r.get("ifc_class"),
                           parse_entry(cite, at)))
@@ -151,24 +159,26 @@ def _reference(f, info, cite: dict):
                            ReferencedDocument=info)
 
 
-def rel_key(ref, detail: str | None) -> str:
+def rel_key(ref, detail: str | None, basis: str | None = None) -> str:
     """The key an association's GlobalId is made from."""
     from bimforge.bim.stable_ids import _ref
     return "/".join(["rel", "IfcRelAssociatesDocument", _ref(ref)]
-                    + ([detail] if detail else []))
+                    + ([detail] if detail else [])
+                    + ([f"basis:{basis}"] if basis else []))
 
 
 def write(f, cited, guid) -> list:
     """Write `cited`, [(product, citation)], into `f`: one information per
     document, one reference per (document, sheet), one association per
-    (reference, detail) relating every product citing it, each found in
+    (reference, detail, basis) relating every product citing it, each found in
     `f` first when an earlier write left one (a product is added to it).
     `guid(key)` makes an association's GlobalId. A sheet given two drawing
     codes or two locations is refused. Returns the associations written
     or added to."""
     from bimforge.bim.stable_ids import foreign
     refs: dict = {}         # (document, sheet label) -> merged citation
-    by_rel: dict = {}       # (document, sheet label, detail) -> [products]
+    # (document, sheet label, detail, basis) -> [products]
+    by_rel: dict = {}
     for product, cite in cited:
         cite = parse_entry(cite, getattr(product, "Name", None) or "element")
         key = (cite["document"], _reference_label(cite))
@@ -177,7 +187,8 @@ def write(f, cited, guid) -> list:
             _same(cite[attr], kept[attr],
                   f"{cite['document']} {key[1]} is given two {attr}s")
             kept[attr] = kept[attr] or cite[attr]
-        by_rel.setdefault(key + (cite["detail"],), []).append(product)
+        by_rel.setdefault(key + (cite["detail"], cite["basis"]),
+                          []).append(product)
     out = []
     for key in sorted(by_rel, key=lambda k: tuple(x or "" for x in k)):
         cite = refs[key[:2]]
@@ -189,15 +200,16 @@ def write(f, cited, guid) -> list:
                   f"{cite['document']} {key[1]} is given two {attr}s")
             if getattr(ref, ifc) is None and cite[attr] is not None:
                 setattr(ref, ifc, cite[attr])
-        detail = key[2]
+        detail, basis = key[2], key[3]
         products = list({p.id(): p for p in by_rel[key]}.values())
         rel = next((r for r in ref.DocumentRefForObjects or ()
-                    if (r.Description or None) == detail and not foreign(r)),
+                    if (r.Description or None) == detail
+                    and (r.Name or None) == basis and not foreign(r)),
                    None)
         if rel is None:
             rel = f.create_entity("IfcRelAssociatesDocument",
-                                  GlobalId=guid(rel_key(ref, detail)),
-                                  Description=detail,
+                                  GlobalId=guid(rel_key(ref, detail, basis)),
+                                  Name=basis, Description=detail,
                                   RelatedObjects=products,
                                   RelatingDocument=ref)
         else:
@@ -212,8 +224,8 @@ def write(f, cited, guid) -> list:
 def read(element) -> list[dict]:
     """What `element` cites, in either shape: a reference (this module's)
     or a document associated directly (bimforge.bim.checks' sheet).
-    {document, identification, description, location, detail, revision,
-    reference}, sorted."""
+    {document, identification, description, location, detail, basis,
+    revision, reference}, sorted."""
     out = []
     for rel in getattr(element, "HasAssociations", None) or ():
         if not rel.is_a("IfcRelAssociatesDocument"):
@@ -228,6 +240,7 @@ def read(element) -> list[dict]:
                         "description": doc.Description,
                         "location": doc.Location,
                         "detail": rel.Description,
+                        "basis": rel.Name,
                         "revision": info.Revision if info else None,
                         "reference": True})
         else:
@@ -236,6 +249,7 @@ def read(element) -> list[dict]:
                         "description": doc.Description,
                         "location": getattr(doc, "Location", None),
                         "detail": rel.Description,
+                        "basis": rel.Name,
                         "revision": doc.Revision,
                         "reference": False})
     return sorted(out, key=lambda d: tuple(str(v or "") for v in d.values()))

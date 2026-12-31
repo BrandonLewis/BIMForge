@@ -30,6 +30,8 @@ gate:                                   # catalog alternatives placed together (
   overlaps_allow:
     - ["^WWB ", "^WWC "]
 paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: out/caltrans-culvert-wingwall-types.dxf
   ifc: out/caltrans-culvert-wingwall-types.ifc

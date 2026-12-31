@@ -41,6 +41,8 @@ params:
         - {type: B, side: left,  base_drop_ft: 3.0, footing: stepped}
         - {type: B, side: right, base_drop_ft: 3.0, footing: stepped}
 paycodes: ./caltrans-d90-headwall.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: out/caltrans-d90-headwall.dxf
   ifc: out/caltrans-d90-headwall.ifc

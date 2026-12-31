@@ -167,6 +167,11 @@ def element_entry(element, qtys: dict[str, float], measure: str | None) -> dict:
     # value_si is SI (m³); the CONVERT volume table takes it to CY (issue #210).
     if value_si is not None and MEASURE_DIM.get(measure) == "volume":
         entry["cy"] = round(convert(value_si, "volume", "CY"), 4)
+    # what it cites and why (#239), where the estimator reads the takeoff
+    from bimforge.bim.contract_documents import element_citations
+    cited = element_citations(element)
+    if cited:
+        entry["citations"] = cited
     return entry
 
 
