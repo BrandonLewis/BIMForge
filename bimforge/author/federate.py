@@ -887,7 +887,11 @@ def _host_cuts(f, ctx) -> tuple[int, list[str]]:
                                    or "IfcEarthworksCut",
                                    predefined_type=rec.get("PredefinedType"))
         cut.GlobalId = gid
-        cut.ObjectType = None
+        # the EXCAVATION an unhosted dig is written with goes; a USERDEFINED
+        # cut takes back the custom type it recorded (CorrectPredefinedType)
+        cut.ObjectType = (rec.get("ObjectType")
+                          if rec.get("PredefinedType") == "USERDEFINED"
+                          else None)
         if cut.ContainedInStructure:
             ifcopenshell.api.run("spatial.unassign_container", f,
                                  products=[cut])

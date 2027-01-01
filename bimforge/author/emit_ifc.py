@@ -2611,13 +2611,18 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                            name="BIMForge_Terrain")
                 run("pset.edit_pset", f, pset=pset, properties=prov)
             if el.name in elsewhere:
-                # what federate writes it as once its host is in the file
+                # what federate writes it as once its host is in the file:
+                # the cut's own typing, resolved as a hosted cut's is, so a
+                # USERDEFINED cut keeps its ObjectType (CorrectPredefinedType)
+                pdt, custom = _object_typing(ctx.schema, el.ifc_class,
+                                             el.ifc_class, None, el)
                 pset = run("pset.add_pset", f, product=product,
                            name=UNHOSTED_SET)
                 run("pset.edit_pset", f, pset=pset, properties={
                     "IfcClass": el.ifc_class, "VoidsHost": elsewhere[el.name],
-                    **({"PredefinedType": el.predefined_type.upper()}
-                       if el.predefined_type else {})})
+                    **({"PredefinedType": pdt} if pdt else {}),
+                    **({"ObjectType": custom}
+                       if pdt == USERDEFINED and custom else {})})
             # what it cites (#208): written after the sweep, keyed
             documented += [(product, d) for d in el.documents]
 

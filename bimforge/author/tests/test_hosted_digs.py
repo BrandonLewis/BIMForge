@@ -226,6 +226,32 @@ def test_federated_it_is_the_cut_one_file_would_write(tmp_path):
         assert qa[name] == pytest.approx(qb[name])
 
 
+
+def test_a_userdefined_dig_keeps_its_object_type(tmp_path):
+    """A USERDEFINED cut is recorded with its ObjectType and hosted with it
+    (IfcEarthworksCut.CorrectPredefinedType wants one), as one file writes
+    it; a predefined type the schema has is recorded alone (above)."""
+    from bimforge.author.gate import schema_issues
+    special = dataclasses.replace(_dig(), predefined_type="USERDEFINED",
+                                  object_type="SPECIAL_EXCAVATION")
+    s = _emit(tmp_path / "structure.ifc", "structure", special)
+    r = _emit(tmp_path / "roadway.ifc", "roadway", _ground())
+    src = ifcopenshell.open(str(s))
+    rec = ue.get_pset(_named(src, DIG), UNHOSTED_SET)
+    assert (rec["PredefinedType"], rec["ObjectType"]) == (
+        "USERDEFINED", "SPECIAL_EXCAVATION")
+    res, f = _federate(tmp_path, (s, r))
+    assert res.hosted_cuts == 1
+    dig = _named(f, DIG)
+    assert (dig.is_a(), dig.PredefinedType, dig.ObjectType) == (
+        "IfcEarthworksCut", "USERDEFINED", "SPECIAL_EXCAVATION")
+    assert schema_issues(f, rules=True) == []
+    g = ifcopenshell.open(str(_emit(tmp_path / "one.ifc", "one", _ground(),
+                                    special)))
+    one = _named(g, DIG)
+    assert (one.PredefinedType, one.ObjectType) == (dig.PredefinedType,
+                                                    dig.ObjectType)
+
 def test_the_takeoff_reads_the_same_excavation(tmp_path):
     from bimforge.bim.model_elements import plan_modelled_elements
     sources = _sources(tmp_path)
