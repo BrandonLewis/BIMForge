@@ -2338,6 +2338,7 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     layered: list = []         # (product, el): Element.layer_thickness_ft
     dimensioned: list = []     # (product, el): a family_class or dimensions
     routed: list = []          # (product, el): Element.route or based_on
+    documented: list = []      # (product, citation): Element.documents
     quantified: list = []      # (product, {set: rows}): written after the sweep
     # (product, set): an empty stand-in for the old Qto_BaseQuantities,
     # written where 0.1.135 wrote it and removed after the GlobalId sweep,
@@ -2586,6 +2587,8 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                 pset = run("pset.add_pset", f, product=product,
                            name="BIMForge_Terrain")
                 run("pset.edit_pset", f, pset=pset, properties=prov)
+            # what it cites (#208): written after the sweep, keyed
+            documented += [(product, d) for d in el.documents]
 
             for code in el.classifications:
                 by_code.setdefault(code, []).append(product)
@@ -2766,6 +2769,11 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
     _material_layers(run, f, ctx, mctx, layered)
     _dimensions(run, f, ctx, dimensioned)
     _routes(run, f, ctx, routed)
+    # the documents the elements cite and the files the alignments were
+    # read from (#208), keyed by reference and detail
+    from bimforge.bim import documents
+    documents.write(f, documented + list(getattr(curves, "sources", ())),
+                    ctx.guid)
     _quantity_sets(f, ctx, quantified)
     _declare_types(run, f, project)
 

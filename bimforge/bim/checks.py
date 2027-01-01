@@ -24,7 +24,9 @@ reads the other's:
   to the element by IfcRelAssociatesApproval;
 - the sheet as IfcDocumentInformation (Identification the sheet, Revision
   the plan set's revision), one per element per sheet per revision, tied to
-  the element by IfcRelAssociatesDocument.
+  the element by IfcRelAssociatesDocument; none when the element already
+  cites the sheet, in this shape or as a build's IfcDocumentReference to it
+  (bimforge.bim.documents: its sheet number or drawing code).
 
 The rooted relationships are stamped with an IfcOwnerHistory naming the
 application the check was made in (Bonsai by default), ADDED when new and
@@ -204,14 +206,24 @@ def _remove_objective(model, objective) -> None:
     model.remove(objective)
 
 
+def _cites(element, sheet: str, revision: str | None) -> bool:
+    """Whether `element` already cites `sheet` of `revision`: a sheet as
+    this module writes it (an IfcDocumentInformation, Identification the
+    sheet), or a build's reference to it (bimforge.bim.documents, #208: its
+    sheet number or drawing code, of a document of that revision)."""
+    from bimforge.bim import documents
+    for d in documents.read(element):
+        if (d["revision"] or None) != (revision or None):
+            continue
+        if sheet in ((d["identification"], d["description"]) if d["reference"]
+                     else (d["document"],)):
+            return True
+    return False
+
+
 def _sheet(model, element, sheet: str, revision: str | None, oh):
-    for rel in model.by_type("IfcRelAssociatesDocument"):
-        doc = rel.RelatingDocument
-        if doc is not None and doc.is_a("IfcDocumentInformation") \
-                and doc.Identification == sheet \
-                and (doc.Revision or None) == (revision or None) \
-                and element in (rel.RelatedObjects or ()):
-            return
+    if _cites(element, sheet, revision):
+        return
     doc = model.createIfcDocumentInformation(sheet, sheet)
     doc.Revision = revision
     model.createIfcRelAssociatesDocument(

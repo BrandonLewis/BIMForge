@@ -4,6 +4,34 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For model readers: what an element cites is a document reference (#208).**
+A plan sheet, a standard plan, a spec section or the file a surface or an
+alignment was read from is now written as IFC's own record of it, not only
+as free text a consumer has to parse: one `IfcDocumentInformation` per
+document, one `IfcDocumentReference` per (document, sheet) shared by every
+element that cites it (Identification the sheet number, Description the
+drawing code, no Name, as IFC4X3's `IfcDocumentReference.WR1` asks), and one
+`IfcRelAssociatesDocument` per (reference, detail cited), the detail its
+Description. A family sets the new `Element.documents`; a spec adds them by
+element name with a top-level `documents:` list (`match`, `ifc_class`,
+`document`, `identification`, `description`, `location`, `detail`; in
+`spec.schema.json`). A LandXML surface (`surfaces: source: landxml`) cites
+its file by Location, and so does an alignment whose block carries a
+`source` (`landxml-alignments` output), in `add-alignments` and in a build's
+`project.alignments`. The associations' GlobalIds are keyed by document,
+sheet and detail (docs/globalid-contract.md), written after the sweep, so no
+existing id moves. `federate` now carries `IfcRelAssociatesDocument` and
+merges the copies of a document and of a sheet each source brings, and
+`est-bim check` no longer writes a sheet an element already cites as a
+reference.
+
+**Deprecated: `BIMForge_Terrain.Source` on a LandXML surface.** It still
+names the file (`LandXML 1.2 <file>`) beside the new reference, for this
+release only; it will be removed in the next release. Read the surface's
+`IfcDocumentReference` (Location the file) instead. The other terrain
+sources (3DEP, a design plane, plan-sheet contours, an earthwork's own body)
+are not files and keep `Source`.
+
 **For schedulers: a ratio lag is read, kept and embedded (#224).** An IFC
 link whose lag is an `IfcRatioMeasure` (a fraction of the predecessor's
 duration, "SS + 30%") read back as no lag at all, so the successor looked
@@ -178,6 +206,25 @@ IfcRelAssignsToProcess is not an element input. Our readers play both kinds
 of link, and a reader that plays outputs only leaves removed ground
 standing. Only constructive tasks claim quantities in `schedule-read`. The
 code is unchanged.
+
+**Breaking for IFC readers: a box culvert barrel is an IfcPipeSegment
+CULVERT, typed (X.6, M.1).** A `box-culvert` barrel was an
+IfcBuildingElementProxy with ObjectType `BOX_CULVERT_BARREL`. It is now an
+IfcPipeSegment, as the Caltrans pack's D80 and D81 classes have it, of an
+IfcPipeSegmentType CULVERT from the family dictionary, with a class
+reference to it (M.1): "Single box culvert barrel", Reference D80, for one
+cell, and "Double box culvert barrel", Reference D81, for two (2025
+Standard Plans D80, D81). The Reference is written as
+`Pset_PipeSegmentTypeCommon.Reference`. A reader that finds the barrels as
+proxies, or by their ObjectType, finds none. The barrel's Length moves from
+`BIMForge_BaseQuantities` to the standard `Qto_PipeSegmentBaseQuantities`
+(M.17). Its GrossVolume and Count stay, and its `BIMForge_Fingerprint`
+Attributes and Sets change. The bars keep the writer's reinforcing-bar
+type. The takeoff is unchanged: the example takes off 21.4508 CY of
+concrete, each barrel by its GrossVolume, and 6056.3324 LB of bars, 593 of
+them, as on main. Types and sets are written late, so no GlobalId moves;
+the example's recorded GlobalIds all hold. The barrels carry no dimensions,
+formulas or route yet (M.2, M.3, M.8).
 
 ## 0.1.145 — 2026-12-22
 

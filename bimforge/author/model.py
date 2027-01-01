@@ -179,6 +179,17 @@ class Element:
     #: the class does not take, a name its template does not define, or a
     #: value the build measured differently fails the emit.
     standard_qto: dict = field(default_factory=dict)
+    #: The documents the element cites (#208): plan sheets, standard plans,
+    #: spec sections, the file it was read from. Each a mapping {document,
+    #: identification?, description?, location?, detail?}: the document (the
+    #: plan set, "2025 Standard Plans", "design.xml"), the sheet or detail
+    #: number, the drawing code, a file name or URI, the detail cited on the
+    #: sheet; an identification or a location is required. emit_ifc writes
+    #: one IfcDocumentInformation per document, one IfcDocumentReference per
+    #: (document, sheet) shared by every element citing it, and one
+    #: IfcRelAssociatesDocument per (reference, detail)
+    #: (bimforge.bim.documents).
+    documents: list = field(default_factory=list)
     #: The element this one is a PART of (IfcRelAggregates), by name: a
     #: post or rail of a handrail run, an end block of a barrier run. The
     #: part leaves the spatial container and hangs under its whole, which
@@ -229,6 +240,10 @@ class Element:
             from bimforge.author.spatial import parse_part
             self.spatial_part = parse_part(self.spatial_part,
                                            f"{self.name}: spatial_part")
+        if self.documents:
+            from bimforge.bim.documents import parse_entry
+            self.documents = [parse_entry(d, f"{self.name}: documents[{i}]")
+                              for i, d in enumerate(self.documents)]
         if self.guid_key is None:
             self.guid_key = f"element/{self.name}"
         bad = set(self.quantities) - set(QUANTITY_KEYS)

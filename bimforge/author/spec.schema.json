@@ -5817,6 +5817,71 @@
       "description": "read by the conformance suite only",
       "type": "object"
     },
+    "documents": {
+      "description": "bimforge.bim.documents: what the matching elements cite",
+      "items": {
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "identification"
+            ]
+          },
+          {
+            "required": [
+              "location"
+            ]
+          }
+        ],
+        "properties": {
+          "description": {
+            "description": "the drawing code",
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "detail": {
+            "description": "the detail cited on the sheet",
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "document": {
+            "description": "the document: the plan set, a standard plan book, a spec, a file",
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "identification": {
+            "description": "the sheet or detail number",
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "ifc_class": {
+            "type": "string"
+          },
+          "location": {
+            "description": "a file name or URI",
+            "type": "string"
+          },
+          "match": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "match",
+          "document"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
     "family": {
       "description": "the family that builds this spec",
       "minLength": 1,

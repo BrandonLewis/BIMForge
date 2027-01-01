@@ -424,6 +424,14 @@
    "build"
   ]
  },
+ "applies|pset|Pset_PipeSegmentTypeCommon|IfcPipeSegment": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|Pset_RailingCommon|IfcRailing": {
   "IFC4": [
    "build"
@@ -1054,6 +1062,22 @@
    "build"
   ]
  },
+ "entity|IfcDocumentInformation": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "entity|IfcDocumentReference": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcEarthworksCut": {
   "IFC4X3": [
    "build"
@@ -1376,6 +1400,14 @@
    "build"
   ]
  },
+ "entity|IfcPipeSegmentType": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "entity|IfcPlate": {
   "IFC4": [
    "build"
@@ -1641,6 +1673,14 @@
   "IFC4X3": [
    "build",
    "dxf2bim"
+  ]
+ },
+ "entity|IfcRelAssociatesDocument": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
   ]
  },
  "entity|IfcRelAssociatesMaterial": {
@@ -3242,6 +3282,22 @@
   ]
  },
  "pset|Pset_FootingCommon|Reference": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|Pset_PipeSegmentTypeCommon": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
+ "pset|Pset_PipeSegmentTypeCommon|Reference": {
   "IFC4": [
    "build"
   ],

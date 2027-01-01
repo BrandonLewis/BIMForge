@@ -310,5 +310,8 @@ def add_landxml_surface(model, ctx, path, *, surface: str | None = None,
     el = add_surface(model, name or s.name, role, s.model_points(ctx.ft_to_m),
                      list(s.faces), provenance(s, SURFACE_ROLES[role]),
                      faces=faces)
+    # the file it was read from, as a reference to the whole file (#208);
+    # BIMForge_Terrain.Source still names it, deprecated, for one release
+    el.documents.append({"document": s.source, "location": s.source})
     to_model_frame(el, ctx)
     return el
