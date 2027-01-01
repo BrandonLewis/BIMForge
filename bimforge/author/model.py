@@ -161,7 +161,10 @@ class Element:
     #: the schema's Pset_*Common sets (Reference = the standard plan, e.g.
     #: {"Pset_RailingCommon": {"Reference": "B11-51"}}) or a project pset.
     #: A ("length" | "area" | "volume", value) pair, the value in the feet
-    #: domain, is written as that IFC measure in the file's metres.
+    #: domain, is written as a measure in the file's metres: in a set with a
+    #: buildingSMART template, the property's own PrimaryMeasureType (an
+    #: IfcPositiveLengthMeasure Height, #212), else the generic measure. A
+    #: template set refuses a property its template does not define.
     psets: dict = field(default_factory=dict)
     #: What only the family knows of the class's standard quantity set
     #: (roadmap M.17), {set name: {quantity name: (measure, value) or
