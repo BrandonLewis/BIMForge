@@ -15,7 +15,8 @@ measured from the geometry, a battered stem on its slope and a headwall stem
 less its pipe openings. By default a part forms both sides and both ends,
 less what bears on another pour: a wall's segments form ends only at the
 wall's own ends, an L headwall's main footing does not form the end at its
-corner (its main stem does, as the return stem stands C clear of it), and the two footings give up the face where they meet (W x F, or
+corner (its main stem does, as the return stem stands C clear of it),
+and the two footings give up the face where they meet (W x F, or
 the return's own length x F where the return is shorter than W). A spec overrides a part with `formwork:` on the wall or headwall
 (`stem`, `footing`, and on an L headwall `return_stem`, `return_footing`),
 as the estimating sheet's surface count (0 none, 1 soffit, 2 both sides, 3
@@ -24,6 +25,21 @@ soffit) or a list of faces; both are in `spec.schema.json`. `FormworkArea`
 takes a Formula only on a true box forming one of those face sets, so a
 battered or voided stem carries the measured area and none. Nothing reads
 the quantity into a takeoff yet, and the other families do not write it.
+
+**For builders: the build123d volume check is off unless asked for (G.7).**
+`est-bim build` and `build_from_spec` no longer import build123d and rebuild
+every solid in OpenCascade on every build (`true_volume_check`, about 2.1 s
+of 4.6 s on the bridge example). The check now runs when the spec writes
+STEP, when the build is given `--volume-check` (`volume_check=True`), or
+when `BIMFORGE_VOLUME_CHECK` is set to a value other than `0`, `false`,
+`no` or `off` (an empty or blank variable counts as unset);
+`--no-volume-check` (`volume_check=False`) skips it even then. The
+flag wins over the variable, and the variable over the STEP rule. bimforge's
+own CI and release workflows set the variable, so every example still gets
+the second kernel's opinion. A build that is not writing STEP and sets
+neither is no longer checked this way: set the variable wherever a model is
+accepted. As before, the check is skipped without a message where build123d
+is not installed, also when it was asked for.
 
 **For model readers: what an element cites is a document reference (#208).**
 A plan sheet, a standard plan, a spec section or the file a surface or an
