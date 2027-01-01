@@ -4,6 +4,30 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For earthwork readers: a structure excavation voids the ground once
+federated (#209).** A project is built as several files, the structure's
+digs in one and the existing ground (the roadway's TERRAIN) in another, so
+a dig's `voids` names ground that is not in its file. emit_ifc used to
+refuse it. It now writes the dig unhosted, as before (#364: an
+`IfcEarthworksElement` with ObjectType `EXCAVATION`, the structure file
+alone stays valid), with a `BIMForge_Unhosted` set recording what it is to
+be: `IfcClass` (IfcEarthworksCut), `PredefinedType` and `VoidsHost` (the
+ground's Name). `est-bim federate` then writes each such dig, once exactly
+one element of the federated file has that Name, as an `IfcEarthworksCut`
+of its predefined type (its GlobalId kept), out of the spatial tree and
+related to the ground by `IfcRelVoidsElement`, so viewers draw the ground
+with the hole and a reader that goes by class finds a cut. Its quantities
+are placed as a hosted cut's: Length moves to
+`Qto_EarthworksCutBaseQuantities`, and GrossVolume and the rest stay in
+`BIMForge_BaseQuantities`, the same values; the takeoff reads the same
+excavation. The record is dropped. A dig whose ground is still missing is
+left as it was; one whose host names two elements is left too, and warned
+of (`FederationResult.hosted_cuts`, `warnings`). A dig that voids itself is
+refused, and naming a host still needs IFC4X3. A dig with no `voids` is
+unchanged. In 4D, a dig still written unhosted is a task's output under a
+removal (DEMOLITION, DISMANTLE, DISPOSAL, REMOVAL), as a cut is: ground
+removed is work done, not an element taken away.
+
 **For model readers: what an element cites is a document reference (#208).**
 A plan sheet, a standard plan, a spec section or the file a surface or an
 alignment was read from is now written as IFC's own record of it, not only
