@@ -144,8 +144,11 @@ def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
               length: float, openings: list, forms: dict | None = None,
               return_len: float | None = None) -> None:
     forms = forms or {}
-    # an L headwall's corner is one pour: the main leg's far end is not formed
-    corner = ("end",) if return_len else ()
+    # An L headwall's return stem stands C clear of this stem's far end (it
+    # starts at x = length + C, _return_leg), so that end is exposed and is
+    # formed like the other. If the corner is later built as one pour, the
+    # stem runs on to the return and the contact (T x stem height) comes off
+    # the return stem's inner side instead.
     z0, z1 = sec.F, sec.F + sec.stem_height
     face = [(0.0, z0), (length, z0), (length, z1), (0.0, z1)]
     voids = [_opening_ring(o, z0) for o in openings]
@@ -160,7 +163,7 @@ def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
     hole = sum(fw.ring_area(r) for r in voids)
     kw = _formed(_typed(cls, sec, _STEM_PARTS),
                  fw.box_faces(length, sec.T, sec.stem_height),
-                 forms.get("stem"), 4, box=False, drop=corner,
+                 forms.get("stem"), 4, box=False,
                  less={"front": hole, "back": hole})
     fq = kw.pop("_form_q")
     model.add(Element.from_geometry(

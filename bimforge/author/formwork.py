@@ -23,6 +23,19 @@ A face is measured on its true surface: a battered side on the slope, a side
 voided by a pipe less the opening. Only a true box with one of the faces
 sets above takes a Formula on its FormworkArea; any other shape carries the
 measured area and no formula (M.3).
+
+What the measure does not follow yet:
+
+- A battered stem is measured as the true taper (battered_faces), while
+  the B3 family builds its solid as a vertical prism at the mean
+  thickness. The formed sides and ends are the real wall's; a soffit
+  chosen on it reads the base width, not the prism's.
+- A run on a curve is measured by its station length (b - a), as its
+  volume is, not by each side's own length.
+- Where a footing's width steps between segments, the exposed part of
+  the wider segment's end is not formed (the joints are not formed).
+- FormSurfaces is the number of faces formed, not the sheet's code: a
+  middle segment choosing 5 forms front, back and soffit, and writes 3.
 """
 from __future__ import annotations
 
