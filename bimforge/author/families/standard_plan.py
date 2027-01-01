@@ -30,7 +30,7 @@ from bimforge.author.alignment import (Alignment, WallSection, _resolve_pob,
                                        check_pob_survey, sta)
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.modified import FIELD_DIMENSIONS
-from bimforge.author.primitives import Prism
+from bimforge.author.primitives import BatteredSlice, Prism
 from bimforge.author.spatial import ROADSIDE_PARTS, facility_default
 from bimforge.author.sweep import to_model, to_model_elev
 
@@ -230,19 +230,36 @@ def build(params: dict, ctx) -> StructureModel:
                 table_rows=dict(ws.rows),
                 quantities={"length_ft": b - a, "width_ft": ws.W,
                             "height_ft": ws.F, "volume_cf": p.volume_cf, **fq}))
-            # stem at MID-HEIGHT thickness: the prism volume IS the trapezoid's
+            # the stem's quantities are its mean section's: Width is the
+            # thickness at mid-height, so Length x Width x Height is the
+            # trapezoid's volume
             th = ws.T + ws.batter * h / 2.0
-            stem = [_plan(align, ctx, a, 0.0, front),
-                    _plan(align, ctx, b, 0.0, front),
-                    _plan(align, ctx, b, th, back),
-                    _plan(align, ctx, a, th, back)]
             layered = ws.wall_type in CONSTANT_STEM
-            place = {}
-            if layered:
-                stem, place = _own_frame(stem)
-            p = Prism(f"{tag} retaining wall stem {sta(a)}", stem, ft_top, z_top,
-                      dims_ft=(b - a, th), ifc="IfcWall")
-            # a battered stem is measured on its slope and takes no formula
+            place, extra = {}, {}
+            name = f"{tag} retaining wall stem {sta(a)}"
+            if ws.batter:
+                # the true section: the front face plumb on the line of
+                # layout, the back face leaning from T at the top of wall to
+                # T + batter x h at the top of footing
+                t_base = ws.T + ws.batter * h
+                p = BatteredSlice(
+                    name,
+                    [_plan(align, ctx, s, 0.0, front) for s in (a, b)],
+                    [_plan(align, ctx, s, ws.T, back) for s in (a, b)],
+                    [_plan(align, ctx, s, t_base, back) for s in (a, b)],
+                    ft_top, z_top, dims_ft=(b - a, th), ifc="IfcWall")
+                extra = {"perimeter_ft": p.perimeter_ft}
+            else:
+                stem = [_plan(align, ctx, a, 0.0, front),
+                        _plan(align, ctx, b, 0.0, front),
+                        _plan(align, ctx, b, th, back),
+                        _plan(align, ctx, a, th, back)]
+                if layered:
+                    stem, place = _own_frame(stem)
+                p = Prism(name, stem, ft_top, z_top,
+                          dims_ft=(b - a, th), ifc="IfcWall")
+            # a battered stem is measured as its true section (BatteredSlice):
+            # the back face on its slope, the ends trapezoids; no formula
             sq, sps, sform = fw.formwork(
                 fw.box_faces(b - a, th, h) if not ws.batter else
                 fw.battered_faces(b - a, ws.T, h, ws.batter),
@@ -260,7 +277,8 @@ def build(params: dict, ctx) -> StructureModel:
                 table_rows=dict(ws.rows),
                 layer_thickness_ft=th if layered else None, **place,
                 quantities={"length_ft": b - a, "width_ft": th,
-                            "height_ft": h, "volume_cf": p.volume_cf, **sq}))
+                            "height_ft": h, "volume_cf": p.volume_cf,
+                            **extra, **sq}))
 
     model.checks.append(_check_segments_cover_runs(params))
     return model

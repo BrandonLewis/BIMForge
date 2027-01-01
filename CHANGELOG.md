@@ -26,6 +26,23 @@ takes a Formula only on a true box forming one of those face sets, so a
 battered or voided stem carries the measured area and none. Nothing reads
 the quantity into a takeoff yet, and the other families do not write it.
 
+**For model readers: a battered stem is built battered.**
+A B3 retaining wall stem whose table row gives a batter was written as a
+plumb-sided box at its mid-height thickness: the right volume, the wrong
+shape, too thin at the top of footing and too thick at the top of wall by
+half the batter's run. It is now its true section, the front face plumb on
+the line of layout and the back face leaning from T at the top of wall to
+T + batter x h at the top of footing. A straight slice is still one
+`IfcExtrudedAreaSolid`, now the trapezoid swept along the run; on a curve
+its ends are radial and it is written as its faces. The quantities are the
+mean section's: on a straight slice they do not change (Width is the
+thickness at mid-height, so Length x Width x Height is still the volume).
+On a curve the volume, and the GrossArea taken from it, are now those of the
+faces written, which differ from the old box's in the fifth figure (2 parts
+in 100,000 on a 200 ft radius). GlobalIds do not change, and an unbattered
+stem is untouched. `BatteredSlice` in `primitives` is the new
+solid, and `ops.wingwall_section` returns one for a battered row.
+
 **For builders: the build123d volume check is off unless asked for (G.7).**
 `est-bim build` and `build_from_spec` no longer import build123d and rebuild
 every solid in OpenCascade on every build (`true_volume_check`, about 2.1 s

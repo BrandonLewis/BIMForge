@@ -2072,6 +2072,114 @@ class Prismatoid:
                  "tris": _outward_tris(verts, tris), "plan": plan}]
 
 
+class BatteredSlice(Prismatoid):
+    """One slice of a battered wall stem between two stations: the front
+    face plumb, the back face leaning, so the stem is `t_top` thick at the
+    top of wall and thicker at its base (a B3 retaining wall's stem).
+
+    The slice is given by plan points at its two ends, a then b: `front`
+    on the plumb face, `back_top` and `back_base` on the back face at the
+    top of wall and at the base. The family takes them off its alignment,
+    so a slice closes on its neighbours and on its footing, on a curve as
+    on a tangent. It is lofted between the base ring at `z_bot` and the top
+    ring at `z_top`, and `volume_cf` is the volume of those faces.
+
+    Its quantities are those of its mean horizontal section: `area_sf` is
+    the volume over the height, which on a straight slice is the area of
+    the section at mid-height, `perimeter_ft` is that section's, and
+    `dims_ft` carries (length, mean thickness). The solid itself is the
+    true trapezoid: a straight slice with square ends is one extrusion of
+    its end section along the run, and is written as one.
+    """
+
+    def __init__(self, name: str, front: list, back_top: list,
+                 back_base: list, z_bot: float, z_top: float,
+                 ifc: str = "IfcWall", layer: str | None = None,
+                 dims_ft: tuple | None = None) -> None:
+        for label, pts in (("front", front), ("back_top", back_top),
+                           ("back_base", back_base)):
+            if len(pts) != 2:
+                raise ValueError(f"{name}: {label} is two plan points, the "
+                                 f"slice's ends")
+        if z_top <= z_bot:
+            raise ValueError(f"{name}: z_top {z_top:g} is not above z_bot "
+                             f"{z_bot:g}")
+        (fa, fb), (ta, tb), (ba, bb) = (
+            [tuple(float(c) for c in q[:2]) for q in pts]
+            for pts in (front, back_top, back_base))
+        for end, f, t, b in (("a", fa, ta, ba), ("b", fb, tb, bb)):
+            tt, tbase = math.dist(f, t), math.dist(f, b)
+            if tt <= 1e-9 or tbase <= 1e-9:
+                raise ValueError(f"{name}: no thickness at end {end}")
+            # the back face at the base lies beyond the top's, on its side
+            if (t[0] - f[0]) * (b[0] - f[0]) + (t[1] - f[1]) * (b[1] - f[1]) \
+                    <= 0.0:
+                raise ValueError(f"{name}: at end {end} the back of the "
+                                 f"base is not on the side of the back of "
+                                 f"the top")
+        self.front, self.back_top, self.back_base = (fa, fb), (ta, tb), (ba, bb)
+        self.z_bot, self.z_top = float(z_bot), float(z_top)
+        super().__init__(
+            name,
+            [(*fa, self.z_bot), (*fb, self.z_bot), (*bb, self.z_bot),
+             (*ba, self.z_bot)],
+            [(*fa, self.z_top), (*fb, self.z_top), (*tb, self.z_top),
+             (*ta, self.z_top)],
+            ifc=ifc, layer=layer, dims_ft=dims_ft)
+
+    @property
+    def mean_ring(self) -> list:
+        """The horizontal section at mid-height, in plan."""
+        (fa, fb), (ta, tb), (ba, bb) = self.front, self.back_top, self.back_base
+
+        def mid(p, q):
+            return ((p[0] + q[0]) / 2.0, (p[1] + q[1]) / 2.0)
+        return [fa, fb, mid(tb, bb), mid(ta, ba)]
+
+    @property
+    def area_sf(self) -> float:
+        return self.volume_cf / self.height_ft
+
+    @property
+    def perimeter_ft(self) -> float:
+        r = self.mean_ring
+        return sum(math.dist(r[i], r[(i + 1) % len(r)]) for i in range(len(r)))
+
+    @property
+    def height_ft(self) -> float:
+        return self.z_top - self.z_bot
+
+    def _extrusion(self) -> dict | None:
+        """The slice as its end section at a swept to b, or None when it is
+        not one: the ends are not parallel (a curve), or differ."""
+        (fa, fb), (ta, tb), (ba, bb) = self.front, self.back_top, self.back_base
+        run = (fb[0] - fa[0], fb[1] - fa[1])
+        tol = 1e-9 * max(1.0, math.hypot(*run))
+        for p, q in ((ta, tb), (ba, bb)):
+            if math.hypot(q[0] - p[0] - run[0], q[1] - p[1] - run[1]) > tol:
+                return None
+        t_base = math.dist(fa, ba)
+        ux, uy = (ba[0] - fa[0]) / t_base, (ba[1] - fa[1]) / t_base
+        # the top's back lies on the same line across the wall
+        if abs((ta[0] - fa[0]) * -uy + (ta[1] - fa[1]) * ux) > tol:
+            return None
+        t_top = (ta[0] - fa[0]) * ux + (ta[1] - fa[1]) * uy
+        h = self.height_ft
+        return {"kind": "extrusion",
+                "profile": [(0.0, 0.0), (t_base, 0.0), (t_top, h), (0.0, h)],
+                "voids": [], "circles": None,
+                "plane": {"o": (fa[0], fa[1], self.z_bot),
+                          "x": (ux, uy, 0.0), "y": (0.0, 0.0, 1.0)},
+                "dir": (run[0], run[1], 0.0)}
+
+    def body_solids(self) -> list[dict]:
+        solids = super().body_solids()
+        exact = self._extrusion()
+        if exact is not None:
+            solids[0]["exact"] = exact
+        return solids
+
+
 class Affine:
     """Any mesh-emitting primitive moved by ``x' = lin @ x + off``.
 

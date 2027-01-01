@@ -26,10 +26,11 @@ measured area and no formula (M.3).
 
 What the measure does not follow yet:
 
-- A battered stem is measured as the true taper (battered_faces), while
-  the B3 family builds its solid as a vertical prism at the mean
-  thickness. The formed sides and ends are the real wall's; a soffit
-  chosen on it reads the base width, not the prism's.
+- A battered stem is measured as the true taper (battered_faces), the
+  section the B3 family builds (primitives.BatteredSlice): the front
+  plumb, the back on its slope, the ends trapezoids, the soffit the base
+  width. The areas come from the table's T, batter and h, not read off
+  the solid.
 - A run on a curve is measured by its station length (b - a), as its
   volume is, not by each side's own length.
 - Where a footing's width steps between segments, the exposed part of
