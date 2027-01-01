@@ -142,10 +142,10 @@ def _check_openings(name: str, voids: list, length: float, z0: float,
 
 def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
               length: float, openings: list, forms: dict | None = None,
-              returned: bool = False) -> None:
+              return_len: float | None = None) -> None:
     forms = forms or {}
     # an L headwall's corner is one pour: the main leg's far end is not formed
-    corner = ("end",) if returned else ()
+    corner = ("end",) if return_len else ()
     z0, z1 = sec.F, sec.F + sec.stem_height
     face = [(0.0, z0), (length, z0), (length, z1), (0.0, z1)]
     voids = [_opening_ring(o, z0) for o in openings]
@@ -171,10 +171,14 @@ def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
                  [(0.0, 0.0), (length, 0.0), (length, sec.W), (0.0, sec.W)],
                  z_bot=0.0, z_top=sec.F, dims_ft=(length, sec.W),
                  ifc="IfcFooting", layer="S-CONC")
-    # the return footing abuts the far end over its full W x F
+    # the return footing bears on the far end over its own length: the whole
+    # W x F, or what a return shorter than W covers, the rest still formed
+    bears = min(return_len or 0.0, sec.W) * sec.F
+    covered = bool(return_len) and return_len >= sec.W
     kw = _formed(_typed(f"{cls}-footing", sec, _FOOTING_PARTS),
                  fw.box_faces(length, sec.W, sec.F), forms.get("footing"), 4,
-                 box=True, drop=corner)
+                 box=True, drop=("end",) if covered else (),
+                 less=None if covered else {"end": bears})
     fq = kw.pop("_form_q")
     model.add(Element.from_geometry(
         foot.name, foot, ifc_class="IfcFooting", layer="S-CONC",
@@ -210,11 +214,12 @@ def _return_leg(model: StructureModel, name: str, sec: HeadwallSection,
                    (x0 + sec.W, return_len), (x0, return_len)],
                   z_bot=0.0, z_top=sec.F, dims_ft=(return_len, sec.W),
                   ifc="IfcFooting", layer="S-CONC")
-    # its inner side (x = x0) bears on the main footing's end over W x F
+    # its inner side (x = x0) bears on the main footing's end: over W x F,
+    # or over its whole length where the return is shorter than W
     fkw = _formed(_typed(f"{WALL_CLASS[sec.case]}-footing", sec, _FOOTING_PARTS),
                   fw.box_faces(return_len, sec.W, sec.F),
                   forms.get("return_footing"), 4, box=True,
-                  less={"front": sec.W * sec.F})
+                  less={"front": min(return_len, sec.W) * sec.F})
     fq = fkw.pop("_form_q")
     model.add(Element.from_geometry(
         rfoot.name, rfoot, ifc_class="IfcFooting", layer="S-CONC",
@@ -291,7 +296,8 @@ def build(params: dict, ctx) -> StructureModel:
         forms = hw.get("formwork") or {}
         returned = bool(str(hw.get("form", "straight")).lower() == "l"
                         and hw.get("return_len_ft"))
-        _main_leg(model, name, sec, length, openings, forms, returned)
+        _main_leg(model, name, sec, length, openings, forms,
+                  float(hw["return_len_ft"]) if returned else None)
         bars = leg_bars(length, sec, [_opening(o) for o in openings])
         if str(hw.get("form", "straight")).lower() == "l" and hw.get("return_len_ft"):
             rl = float(hw["return_len_ft"])

@@ -410,3 +410,36 @@ def test_formwork_by_face_g8():
         2 * (L * h - hole) + 2 * sec_t * h, rel=1e-3)
     assert stem.form_formula is None
     assert stem.psets["BIMForge_Formwork"]["FormSurfaces"] == 4
+
+
+@pytest.mark.parametrize("return_len", [8.0, 2.0, 0.5])
+def test_the_return_footing_bears_on_what_it_covers_g8(return_len):
+    """G.8: an L headwall's footings meet over the return footing's own
+    length, at most W. A return as long as W covers the main footing's
+    whole end; a shorter one builds too, and leaves the rest of that end
+    formed."""
+    import copy
+    params = copy.deepcopy(PARAMS)
+    params["headwalls"][0].update(form="L", return_len_ft=return_len)
+    m = build(params, CTX)
+    foot = m.element("HW1 headwall footing")
+    ret = m.element("HW1 headwall return footing")
+    L = foot.quantities["length_ft"]
+    W, F = foot.quantities["width_ft"], foot.quantities["height_ft"]
+    bears = min(return_len, W) * F
+    # the return footing: both sides less the contact, and both ends
+    assert ret.quantities["form_sf"] == pytest.approx(
+        2 * return_len * F - bears + 2 * W * F)
+    assert ret.form_formula is None
+    if return_len >= W:
+        assert foot.psets["BIMForge_Formwork"]["FormedFaces"] == \
+            "front, back, start"
+        assert foot.quantities["form_sf"] == pytest.approx(2 * L * F + W * F)
+        assert foot.form_formula == "2 * Length * Height + Width * Height"
+    else:
+        assert foot.psets["BIMForge_Formwork"]["FormedFaces"] == \
+            "front, back, start, end"
+        assert foot.quantities["form_sf"] == pytest.approx(
+            2 * L * F + 2 * W * F - bears)
+        assert foot.form_formula is None
+    assert run_pre(m).passed

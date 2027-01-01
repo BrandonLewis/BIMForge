@@ -15,8 +15,8 @@ measured from the geometry, a battered stem on its slope and a headwall stem
 less its pipe openings. By default a part forms both sides and both ends,
 less what bears on another pour: a wall's segments form ends only at the
 wall's own ends, an L headwall's main leg does not form the end at its
-corner, and its return footing gives up the W x F where it meets the main
-footing. A spec overrides a part with `formwork:` on the wall or headwall
+corner, and the two footings give up the face where they meet (W x F, or
+the return's own length x F where the return is shorter than W). A spec overrides a part with `formwork:` on the wall or headwall
 (`stem`, `footing`, and on an L headwall `return_stem`, `return_footing`),
 as the estimating sheet's surface count (0 none, 1 soffit, 2 both sides, 3
 both sides and one end, 4 both sides and both ends, 5 sides, ends and
