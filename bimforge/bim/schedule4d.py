@@ -92,6 +92,15 @@ REMOVAL_TYPES = frozenset({"DEMOLITION", "DISMANTLE", "DISPOSAL", "REMOVAL"})
 _ALWAYS_OUTPUTS = ("IfcEarthworksCut", "IfcEarthworksFill")
 
 
+def _always_output(el) -> bool:
+    """An earthworks cut or fill, or a dig written unhosted (#364: an
+    IfcEarthworksElement with ObjectType EXCAVATION, until federate voids
+    its ground with it, #209)."""
+    return any(el.is_a(c) for c in _ALWAYS_OUTPUTS) or (
+        el.is_a("IfcEarthworksElement")
+        and (getattr(el, "ObjectType", None) or "").upper() == "EXCAVATION")
+
+
 @dataclass
 class EmbedReport:
     schedule_name: str
@@ -343,14 +352,14 @@ def takes_away(task) -> bool:
 def link_elements(model, pairs) -> int:
     """Link tasks to their elements, each the way IFC reads it (#182): an
     input (`link_inputs`) when the task takes the element away, else an
-    output (`link_outputs`). An earthworks cut or fill is always an output.
+    output (`link_outputs`). An earthworks cut or fill, or an unhosted dig,
+    is always an output.
 
     `pairs` is (element, task), in link order; returns how many are inputs.
     """
     inputs, outputs = [], []
     for el, task in pairs:
-        removed = takes_away(task) and not any(
-            el.is_a(c) for c in _ALWAYS_OUTPUTS)
+        removed = takes_away(task) and not _always_output(el)
         (inputs if removed else outputs).append((el, task))
     link_outputs(model, outputs)
     link_inputs(model, inputs)

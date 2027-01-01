@@ -1211,6 +1211,12 @@ def _schema_has(schema: str, ifc_class: str) -> bool:
 EXCAVATION_CLASS = "IfcEarthworksElement"
 EXCAVATION_OBJECT_TYPE = "EXCAVATION"
 
+#: #209: an unhosted cut whose host is in another file (Element.voids names
+#: it) records what it is to be: {IfcClass, PredefinedType, VoidsHost (the
+#: host's Name)}. federate writes it as that cut, voiding the host, once
+#: both are in one file, and drops the set.
+UNHOSTED_SET = "BIMForge_Unhosted"
+
 
 def _unhosted_cut_class(schema: str, ifc_class: str, el_name: str) -> tuple[str, str | None]:
     """(class to emit, ObjectType) — the #364 rewrite for an unhosted cut."""
@@ -2367,6 +2373,10 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
         # built on their curves -- solids_for then writes each sweep's mesh
         m_curves = curves if sweep_mode(m, sweeps) == "exact" else None
         voiding = {}                          # cut element name -> host name
+        # #209: a host in another file (the terrain's): written unhosted
+        # (#364) with the host it names, for federate to void once both
+        # are in one file (UNHOSTED_SET)
+        elsewhere = {}                        # cut element name -> host name
         for el in m.elements:
             host = getattr(el, "voids", None)
             if not host:
@@ -2374,15 +2384,22 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             if el.ifc_class != "IfcEarthworksCut":
                 raise ValueError(f"{el.name}: only an IfcEarthworksCut voids a "
                                  f"host (is {el.ifc_class})")
-            if host not in names or host == el.name:
-                raise ValueError(f"{el.name}: voids {host!r}, which is not "
-                                 f"another element of {m.name!r}")
+            if host == el.name:
+                raise ValueError(f"{el.name}: voids {host!r}, itself, not "
+                                 f"another element")
             if not _schema_has(ctx.schema, "IfcEarthworksCut"):
                 # IFC4 has no IfcEarthworksCut: the class would fall back to
                 # a proxy, which cannot void anything (IfcRelVoidsElement
                 # wants an IfcFeatureElementSubtraction)
                 raise ValueError(f"{el.name}: a cut that voids a host needs "
                                  f"IFC4X3 (the schema is {ctx.schema})")
+            if host not in names:
+                print(f"note: {el.name!r} voids {host!r}, which is not in "
+                      f"{m.name!r}: written unhosted, naming it, for "
+                      f"federate to void when both are in one file (#209)",
+                      file=sys.stderr)
+                elsewhere[el.name] = host
+                continue
             voiding[el.name] = host
         hosts |= set(voiding.values())
         # the ground a pit is dug from is TERRAIN; another geographic element
@@ -2398,7 +2415,8 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             else:
                 wanted, object_type = _unhosted_cut_class(ctx.schema, el.ifc_class,
                                                           el.name)
-                if el.ifc_class == "IfcEarthworksCut" and ground:
+                if (el.ifc_class == "IfcEarthworksCut" and ground
+                        and el.name not in elsewhere):
                     # #59: the hosted cut is the standard form; a 4D viewer
                     # opens the ground over a pit as it is dug. A model may
                     # hold several TERRAINs, and which one a pit is dug from
@@ -2472,7 +2490,9 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
             # opening would not show
             # ...and so does a cut that voids one: a boolean against an open
             # shell empties the host altogether
-            direct = el.name in hosts or el.name in voiding
+            # (and one that will void its host once federated, #209)
+            direct = (el.name in hosts or el.name in voiding
+                      or el.name in elsewhere)
             style = None
             inst = (instances_for(el)
                     if getattr(m, "instancing", False) and not direct
@@ -2584,6 +2604,14 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                 pset = run("pset.add_pset", f, product=product,
                            name="BIMForge_Terrain")
                 run("pset.edit_pset", f, pset=pset, properties=prov)
+            if el.name in elsewhere:
+                # what federate writes it as once its host is in the file
+                pset = run("pset.add_pset", f, product=product,
+                           name=UNHOSTED_SET)
+                run("pset.edit_pset", f, pset=pset, properties={
+                    "IfcClass": el.ifc_class, "VoidsHost": elsewhere[el.name],
+                    **({"PredefinedType": el.predefined_type.upper()}
+                       if el.predefined_type else {})})
             # what it cites (#208): written after the sweep, keyed
             documented += [(product, d) for d in el.documents]
 
@@ -2627,7 +2655,7 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
         by_name = by_name_by_model[idx]
         for el in m.elements:                 # excavation as ground removed
             host_name = getattr(el, "voids", None)
-            if host_name:
+            if host_name and host_name in by_name:   # else in another file
                 cut = by_name[el.name]
                 run("feature.add_feature", f, feature=cut,
                     element=by_name[host_name])

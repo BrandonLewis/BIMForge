@@ -234,6 +234,9 @@ class FederationResult:
     merged_facilities: int = 0
     #: what the sources say that a reader should check (each also warned)
     warnings: list = field(default_factory=list)
+    #: cuts written unhosted in one source that now void their host from
+    #: another (#209)
+    hosted_cuts: int = 0
 
 
 class MixedSchemaError(ValueError):
@@ -833,6 +836,78 @@ def _fold_spatial(tgt, keep, dup) -> int:
     return removed + 1
 
 
+def _host_cuts(f, ctx) -> tuple[int, list[str]]:
+    """#209: each cut a source wrote unhosted, naming a host it did not
+    hold (emit_ifc.UNHOSTED_SET), voids that host when exactly one element
+    of the federated file has its Name: it is rewritten as the class and
+    predefined type it records (its GlobalId kept), taken out of the
+    spatial tree (a feature hangs off its host), related by
+    IfcRelVoidsElement, and its quantities placed as a hosted cut's are,
+    the same values. A cut whose host is still missing is left as it is;
+    one whose host is ambiguous too, and is warned of. Returns (cuts
+    hosted, warnings)."""
+    import ifcopenshell.api
+    import ifcopenshell.util.element as ue
+    import ifcopenshell.util.placement as up
+    import numpy as np
+
+    from bimforge.author.emit_ifc import UNHOSTED_SET
+    from bimforge.author.standard_qto import BIMFORGE_SET, place, write_set
+
+    if not _is_4x3(f):
+        return 0, []
+    n, notes = 0, []
+    for cut in list(f.by_type("IfcProduct")):
+        rec = ue.get_pset(cut, UNHOSTED_SET)
+        if not rec or not rec.get("VoidsHost"):
+            continue
+        name = rec["VoidsHost"]
+        hosts = [e for e in f.by_type("IfcElement") if e.Name == name
+                 and not e.is_a("IfcFeatureElement") and e != cut]
+        if len(hosts) != 1:
+            if hosts:
+                notes.append(f"{cut.Name!r} voids {name!r}, which names "
+                             f"{len(hosts)} elements of the federated file: "
+                             f"left unhosted")
+            continue
+        where = up.get_local_placement(cut.ObjectPlacement)
+        qto = next((f.by_id(v["id"]) for k, v in ue.get_psets(
+            cut, qtos_only=True).items() if k == BIMFORGE_SET), None)
+        computed = ([(q.is_a(), q.Name, q[3]) for q in qto.Quantities]
+                    if qto else [])
+        formula = next((q.Formula for q in (qto.Quantities if qto else ())
+                        if q.Name == "GrossVolume"), None)
+        ifcopenshell.api.run("pset.remove_pset", f, product=cut,
+                             pset=f.by_id(rec["id"]))
+        if qto:
+            ifcopenshell.api.run("pset.remove_pset", f, product=cut, pset=qto)
+        gid = cut.GlobalId
+        cut = ifcopenshell.api.run("root.reassign_class", f, product=cut,
+                                   ifc_class=rec.get("IfcClass")
+                                   or "IfcEarthworksCut",
+                                   predefined_type=rec.get("PredefinedType"))
+        cut.GlobalId = gid
+        cut.ObjectType = None
+        if cut.ContainedInStructure:
+            ifcopenshell.api.run("spatial.unassign_container", f,
+                                 products=[cut])
+        rel = ifcopenshell.api.run("feature.add_feature", f, feature=cut,
+                                   element=hosts[0])
+        rel.GlobalId = ctx.guid(f"federated/voids/{gid}")
+        if not np.allclose(up.get_local_placement(cut.ObjectPlacement),
+                           where):
+            raise AssertionError(f"{cut.Name!r}: hosting moved it")
+        placed = place(f.schema_identifier, cut.is_a(), computed,
+                       volume_formula=formula, label=cut.Name)
+        for set_name, rows in placed.items():
+            new = write_set(f, cut, set_name, rows)
+            new.GlobalId = ctx.guid(f"federated/voids/{gid}/{set_name}")
+            for r in new.DefinesOccurrence:
+                r.GlobalId = ctx.guid(f"federated/voids/{gid}/{set_name}/rel")
+        n += 1
+    return n, notes
+
+
 def _merge_same_facilities(tgt, facilities) -> int:
     """Fold facilities of one class and name into the first, in source order.
     Not the site's child order: that follows entity numbers, which any change
@@ -872,6 +947,11 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
     design grade (FG, finished grade, proposed, design, subgrade) is
     warned of, and listed in the result's `warnings`: it will be read as
     the existing ground. It is never retagged.
+
+    A dig one source wrote unhosted, naming ground another source holds
+    (`Element.voids`, #209), is written as the IfcEarthworksCut it records,
+    voiding that ground, when exactly one element has the host's Name
+    (`_host_cuts`; counted in `hosted_cuts`).
     """
     import ifcopenshell
 
@@ -971,6 +1051,11 @@ def federate(sources, out_path: str, ctx, *, unit_check: bool = True,
         f.remove(building)
         if bpl is not None and not f.get_total_inverses(bpl):
             ifcopenshell.util.element.remove_deep2(f, bpl)
+    # #209: a dig from one source voids its ground from another
+    result.hosted_cuts, hosted_notes = _host_cuts(f, ctx)
+    for note in hosted_notes:
+        warnings.warn(note, UserWarning, stacklevel=2)
+    result.warnings += hosted_notes
     # products, carried spatial elements and site products are re-localized
     # onto the target's placements, on either path, which strands the copies
     # of each source's site/building/storey placements; nothing references
