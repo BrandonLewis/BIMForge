@@ -53,3 +53,20 @@ def test_wingwall_section_is_in_the_model_frame():
     xs, ys = [p[0] for p in foot.base], [p[1] for p in foot.base]
     assert (min(xs), max(xs)) == (pytest.approx(-2.0), pytest.approx(4.0))
     assert (min(ys), max(ys)) == (pytest.approx(0.0), pytest.approx(10.0))
+
+
+def test_a_battered_wingwall_section_is_its_true_section():
+    """A battered row gives a stem that leans at the back, with the volume
+    the mid-height prism had."""
+    import copy
+
+    from bimforge.author.primitives import BatteredSlice
+    tables = copy.deepcopy(TABLES)
+    tables["type_1_case_1"]["table"][8]["batter"] = "0.5:12"
+    _foot, stem = wingwall_section(AL, tables, 1, 8.0, 0.0, 10.0, "Lt",
+                                   ft_top=100.0, case=1)
+    assert isinstance(stem, BatteredSlice)
+    base = 1.0 + 0.5 / 12.0 * 8.0
+    assert stem.volume_cf == pytest.approx(10.0 * (1.0 + base) / 2.0 * 8.0)
+    assert stem.z_bot == 100.0 and stem.z_top == 108.0
+    assert stem.dims_ft == pytest.approx((10.0, (1.0 + base) / 2.0))
