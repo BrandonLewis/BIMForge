@@ -58,5 +58,5 @@ exclude = [
 "bimforge.cad" = ["templates/*.dxf"]
 "bimforge.author" = ["examples/*", "dictionary/*.json", "spec.schema.json"]
 "bimforge.author.families" = ["schemas/*.yaml"]
-"bimforge.caltrans" = ["tables/*/*.yaml", "dictionary/*.json"]
+"bimforge.caltrans" = ["tables/*/*.yaml", "dictionary/*.json", "contract_documents/*.yaml"]
 "bimforge.web" = ["static/*.html", "static/assets/*"]

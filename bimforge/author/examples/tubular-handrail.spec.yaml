@@ -12,6 +12,8 @@ params:
       joints: [60.0]            # one deck/wall joint -> a splice sleeve
       anchorage: true
 paycodes: ./tubular-handrail.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: CAD/tubular-handrail.dxf
   ifc: CAD/tubular-handrail.ifc

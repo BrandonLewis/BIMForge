@@ -52,6 +52,8 @@ gate:                                   # catalog alternatives placed together (
     - ["^WW1 ", "^WWE "]
     - ["^WWE ", "^WWW "]
 paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: out/caltrans-culvert-wingwall.dxf
   ifc: out/caltrans-culvert-wingwall.ifc

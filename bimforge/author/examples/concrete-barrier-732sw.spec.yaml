@@ -14,6 +14,8 @@ params:
       # terminates at both ends, so it gets both end blocks + the B11-59/59A
       # guardrail-transition hardware. Set either false for a mid-span run.
 paycodes: ./concrete-barrier-732sw.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: CAD/barrier-732sw.dxf
   ifc: CAD/barrier-732sw.ifc

@@ -17,6 +17,8 @@ params:
       top_of_wall: {start_station: 0.0, grid_ft: 8.0, elevs: [109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0, 109.0]}
       footing_bottom: {steps: [{station: 0.0, elev: 100.0}]}
 paycodes: ./caltrans-b3-retaining-wall.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: out/caltrans-b3.dxf
   ifc: out/caltrans-b3.ifc
