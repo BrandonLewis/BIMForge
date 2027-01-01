@@ -78,6 +78,7 @@ from __future__ import annotations
 import copy
 import dataclasses
 import importlib
+import os
 import sys
 from pathlib import Path
 
@@ -538,11 +539,31 @@ def spec_stylepack(spec: dict, style_pack: str | None = None):
     return StylePack(templates_dir=base.templates_dir, styles=styles)
 
 
+def volume_check_wanted(volume_check: bool | None, writes_step: bool) -> bool:
+    """G.7: whether a build runs the build123d volume check. An explicit
+    choice wins; otherwise BIMFORGE_VOLUME_CHECK, when it is set and not
+    empty (0/false/no/off turn it off, any other value on); otherwise only
+    a STEP build runs it. An empty or blank variable is an unset one."""
+    if volume_check is not None:
+        return bool(volume_check)
+    env = os.environ.get("BIMFORGE_VOLUME_CHECK", "").strip().lower()
+    if env:
+        return env not in ("0", "false", "no", "off")
+    return writes_step
+
+
 def build_from_spec(spec_path: Path | str, check_only: bool = False,
                     family_paths=(), unread_params: str = "off",
                     style_pack: str | None = None,
-                    ifczip: bool = False) -> int:
+                    ifczip: bool = False,
+                    volume_check: bool | None = None) -> int:
     """The est-bim build pipeline. Returns a process exit code.
+
+    `volume_check`: rebuild each solid in OpenCascade (build123d) and check
+    its volume (G.7). None runs it when the spec writes STEP or the
+    BIMFORGE_VOLUME_CHECK environment variable turns it on (CI and the
+    corpus build set it; see volume_check_wanted); True asks for it, False
+    skips it.
 
     `style_pack`: the palette to style the IFC with, over the spec's own.
     `ifczip`: write the spec's IFC output as an .ifczip of that name (G.10j);
@@ -781,12 +802,13 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         raise
 
     extra_post = []
-    try:
-        import build123d  # noqa: F401
-        from bimforge.author.emit_step import true_volume_check
-        extra_post.append(true_volume_check)
-    except ImportError:
-        pass
+    if volume_check_wanted(volume_check, bool(outs.get("step"))):
+        try:
+            import build123d  # noqa: F401
+            from bimforge.author.emit_step import true_volume_check
+            extra_post.append(true_volume_check)
+        except ImportError:
+            pass
     post = gate.run_post(model, written, pc, extra_checks=extra_post)
     print(post.format("post"), file=sys.stderr)
     return 0 if post.passed else 1
