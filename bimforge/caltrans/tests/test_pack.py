@@ -200,7 +200,8 @@ def test_gate_modified_must_be_a_mode(tmp_path):
 
 
 def test_tables_a_family_does_not_check_are_said_once(tmp_path, capsys):
-    """A culvert wingwall reads no table it can name (M.9): a project's
+    """A D85 Type E wingwall's tables feed only its bars, which are not
+    typed, so its concrete reads no table it can name (M.9): a project's
     added values are summarised, and the build says their routes are not
     kept."""
     from bimforge.author.families.registry import build_from_spec
@@ -216,6 +217,12 @@ def test_tables_a_family_does_not_check_are_said_once(tmp_path, capsys):
     row.update(note_a_ft=1.0, note_b_ft=2.0)
     tf.write_text(yaml.safe_dump(rows), "utf-8")
     spec["params"]["tables_pack"] = "caltrans/2025/d84-wingwall"
+    # the example's Type E wall alone (its straight wall reads B3-1A)
+    spec["params"]["wingwalls"] = [w for w in spec["params"]["wingwalls"]
+                                   if w["name"] == "WWE"]
+    spec.pop("gate", None)
+    spec["spatial_parts"] = [r for r in spec["spatial_parts"]
+                             if r["match"] == "^WWE "]
     path.write_text(yaml.safe_dump(spec, sort_keys=False), "utf-8")
     build_from_spec(str(path), check_only=True)
     err = capsys.readouterr().err

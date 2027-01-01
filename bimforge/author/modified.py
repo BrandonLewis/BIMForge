@@ -135,10 +135,13 @@ def _at(tables, path: tuple):
     return tables
 
 
-def _row_differences(el, lookup, baseline: dict, source: str) -> list:
+def _row_differences(el, lookup, baseline: dict, source: str,
+                     name_of=None) -> list:
     """A "Row" difference for each of `el.table_rows` the standard would
     choose another row of (or has no such table, or no row for that H):
-    `lookup(path, table, H)` is how the family chooses one."""
+    `lookup(path, table, H)` is how the family chooses one, and
+    `name_of(path)` (StructureModel.row_name) names it where an element
+    chooses more than one row, so each is its own property."""
     out = []
     for path, (H, key) in el.table_rows.items():
         table = _at(baseline, path)
@@ -150,8 +153,26 @@ def _row_differences(el, lookup, baseline: dict, source: str) -> list:
                 pass
         if std is not None and _same(std, key):
             continue
-        out.append({"name": "Row", "standard": std, "actual": key,
+        out.append({"name": name_of(path) if name_of else "Row",
+                    "standard": std, "actual": key,
                     "source": f"{source} {path_text(path)}".strip()})
+    return out
+
+
+def _against(d: dict, baseline: dict | None):
+    """A value the family recorded in place of a table's (`d`, its
+    "path" the one it replaced), measured against the packaged `baseline`:
+    its standard the pack's value there, or None when it is the pack's (a
+    project's table changed, the spec restoring the standard). Without a
+    path or a baseline value, as the family gave it."""
+    out = {k: v for k, v in d.items() if k != "path"}
+    std = _at(baseline, tuple(d["path"])) if (
+        baseline is not None and d.get("path")) else None
+    if std is None or isinstance(std, dict):
+        return out
+    if _same(_value(d["name"], std), _value(d["name"], d["actual"])):
+        return None
+    out["standard"] = _value(d["name"], std)
     return out
 
 
@@ -162,9 +183,12 @@ def assign_routes(model, differences: list, source: str,
     says what it read (`Element.table_reads`, `Element.table_rows`),
     "modified-by-value" with the `differences` it read and a "Row"
     difference for each row the `baseline` tables would not have chosen
-    (by `model.row_lookup`), else "standard". An element with nothing to
-    check keeps route None: no route is recorded. `source` is the
-    standard's label, prefixed to each difference's path."""
+    (by `model.row_lookup`, named by `model.row_name`), after any the
+    family recorded itself (a value the spec gives in place of the row's,
+    measured against the pack's value, `_against`), else "standard". An
+    element
+    with nothing to check keeps route None: no route is recorded. `source`
+    is the standard's label, prefixed to each difference's path."""
     by_path = {d.path: d for d in differences}
     lookup = getattr(model, "row_lookup", None)
     for el in model.elements:
@@ -172,7 +196,8 @@ def assign_routes(model, differences: list, source: str,
             continue
         if not el.table_reads and not el.table_rows:
             continue
-        hit = [
+        hit = [d for d in (_against(d, baseline) for d in el.differences)
+               if d is not None] + [
             {"name": name,
              "standard": (None if by_path[p].standard is None
                           else _value(name, by_path[p].standard)),
@@ -180,7 +205,8 @@ def assign_routes(model, differences: list, source: str,
              "source": f"{source} {path_text(p)}".strip()}
             for p, name in el.table_reads.items() if p in by_path]
         if baseline is not None and lookup is not None:
-            hit += _row_differences(el, lookup, baseline, source)
+            hit += _row_differences(el, lookup, baseline, source,
+                                    getattr(model, "row_name", None))
         el.route = "modified-by-value" if hit else "standard"
         el.differences = hit
 

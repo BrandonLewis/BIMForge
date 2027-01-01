@@ -69,6 +69,38 @@ class BoxCulvertSection:
         self.W_out = (self.cells * self.S + 2 * self.wall_t
                       + (self.cells - 1) * self.interior_wall)
         self.H_out = self.bot_slab + self.H + self.top_slab
+        at = (group, self.S_key, "covers", self.cover_key)
+        #: [table paths the section's concrete was read from] (M.9): the
+        #: thicknesses and haunch, an interior wall only where there is
+        #: one; not the bar marks, which shape the bars
+        self.sources = [at + (f,) for f in self.SECTION_FIELDS
+                        if f in cov and (f != "interior_wall_t_ft"
+                                         or self.cells > 1)]
+        #: {table path: (what was looked up, the row key chosen for it)}
+        #: (M.9): the box by span x height, then its cover
+        self.rows = {(group,): ((self.S, self.H), self.S_key),
+                     (group, self.S_key, "covers"):
+                         (float(cover_ft), self.cover_key)}
+
+    #: the cover row's fields the barrel's concrete is built from
+    SECTION_FIELDS = ("wall_t_ft", "interior_wall_t_ft", "top_slab_ft",
+                      "bot_slab_ft", "haunch_ft")
+
+    @staticmethod
+    def row_name(path) -> str:
+        """`StructureModel.row_name`: a box's two choices, each its own
+        difference: the box by span x height, its cover row by earth
+        cover."""
+        return "CoverRow" if path[-1] == "covers" else "SizeRow"
+
+    @classmethod
+    def row_key(cls, path, table: dict, looked_up):
+        """`StructureModel.row_lookup`: the row the family would choose in
+        the table at `path`, a box group's by (span, height), a box's
+        covers by earth cover."""
+        if path[-1] == "covers":
+            return cls._cover_row(table, looked_up)[0]
+        return cls._lookup(table, *looked_up)[0]
 
     @staticmethod
     def _lookup(group: dict, S: float, H: float):
