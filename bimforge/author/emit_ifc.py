@@ -330,22 +330,71 @@ _PSET_MEASURES = {"length": ("IfcLengthMeasure", 1),
                   "volume": ("IfcVolumeMeasure", 3)}
 
 
-def _pset_properties(f, props: dict, ft_to_m: float) -> dict:
+#: The measure types a (measure, value) pair may become where a template
+#: types the property (#212): the generic measure and its narrower kinds.
+_PSET_MEASURE_KINDS = {
+    "length": {"IfcLengthMeasure", "IfcPositiveLengthMeasure",
+               "IfcNonNegativeLengthMeasure"},
+    "area": {"IfcAreaMeasure"},
+    "volume": {"IfcVolumeMeasure"},
+}
+
+
+def _pset_template(f, pset_name):
+    """buildingSMART's template for `pset_name` on `f`'s schema, or None (a
+    project set, or a standard set the schema lacks)."""
+    if not pset_name:
+        return None
+    import ifcopenshell.util.pset
+    return ifcopenshell.util.pset.get_template(f.schema).get_by_name(pset_name)
+
+
+def _pset_properties(f, props: dict, ft_to_m: float,
+                     pset_name: str | None = None) -> dict:
     """An Element.psets set as pset.edit_pset takes it: a (measure, value)
-    pair, the value in the feet domain, becomes that typed measure in the
-    file's metres; anything else is passed as it is."""
+    pair, the value in the feet domain, becomes a typed measure in the
+    file's metres; anything else is passed as it is.
+
+    Where `pset_name` has a buildingSMART template (a Pset_*Common set), a
+    pair becomes the property's own PrimaryMeasureType, so the narrower
+    IfcPositiveLengthMeasure or IfcNonNegativeLengthMeasure the template
+    declares is written, not the generic measure (#212, buildingSMART
+    PSE001); a name the template does not define, a measure of the wrong
+    kind, or a value outside the type's range raises. A project set keeps
+    the generic measures."""
+    template = _pset_template(f, pset_name)
+    declared = ({p.Name: p for p in template.HasPropertyTemplates or ()}
+                if template is not None else None)
     out = {}
     for name, value in props.items():
+        if declared is not None and name not in declared:
+            raise ValueError(
+                f"{pset_name} has no property {name!r} (its template "
+                f"defines {', '.join(sorted(declared))}); a project property "
+                f"goes in a set of the project's own name")
         if isinstance(value, tuple):
             measure, x = value
             if measure not in _PSET_MEASURES:
                 raise ValueError(f"property {name}: measure {measure!r} is "
                                  f"not one of {sorted(_PSET_MEASURES)}")
             ent, power = _PSET_MEASURES[measure]
-            value = f.create_entity(ent, round(float(x) * ft_to_m ** power, 9))
+            si = round(float(x) * ft_to_m ** power, 9)
+            if declared is not None:
+                primary = getattr(declared[name], "PrimaryMeasureType", None)
+                if primary not in _PSET_MEASURE_KINDS[measure]:
+                    raise ValueError(
+                        f"{pset_name}.{name} is an {primary}, not a "
+                        f"{measure} measure")
+                if primary == "IfcPositiveLengthMeasure" and not si > 0:
+                    raise ValueError(f"{pset_name}.{name} must be positive, "
+                                     f"not {x!r}")
+                if primary == "IfcNonNegativeLengthMeasure" and si < 0:
+                    raise ValueError(f"{pset_name}.{name} must not be "
+                                     f"negative, not {x!r}")
+                ent = primary
+            value = f.create_entity(ent, si)
         out[name] = value
     return out
-
 
 #: An element's `volume_formula` -> the Formula its GrossVolume is written
 #: with (roadmap M.3), over names in the element's quantity sets (its
@@ -1386,7 +1435,7 @@ def _late_typing(run, f, ctx, cache: dict, late: list) -> None:
                 continue
             pset = run("pset.add_pset", f, product=product, name=pset_name)
             run("pset.edit_pset", f, pset=pset,
-                properties=_pset_properties(f, props, ctx.ft_to_m))
+                properties=_pset_properties(f, props, ctx.ft_to_m, pset_name))
             pset.GlobalId = ctx.guid(f"pset/{product.GlobalId}/{pset_name}")
             for rel in pset.DefinesOccurrence or ():
                 rel.GlobalId = ctx.guid(
@@ -2455,7 +2504,8 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                     pset = run("pset.add_pset", f, product=product,
                                name=pset_name)
                     run("pset.edit_pset", f, pset=pset,
-                        properties=_pset_properties(f, props, ctx.ft_to_m))
+                        properties=_pset_properties(f, props, ctx.ft_to_m,
+                                                    pset_name))
             # Issue #190: carry the estimator's per-element note (assumptions,
             # placement-honesty notes, sheet cites) onto IfcRoot.Description.
             # `or None` keeps an unset description a true null, not "".

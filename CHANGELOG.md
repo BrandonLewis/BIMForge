@@ -4,6 +4,17 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For IFC checkers: a standard set's measures take the template's type (#212).**
+A `(measure, value)` pair in `Element.psets` was always written as the
+generic measure (`IfcLengthMeasure`, `IfcAreaMeasure`, `IfcVolumeMeasure`),
+so in a buildingSMART set whose template types the property more narrowly
+(`Pset_RailingCommon.Height`, an `IfcPositiveLengthMeasure`;
+`Pset_CourseCommon.NominalThickness`, an `IfcNonNegativeLengthMeasure`) it
+drew a PSE001 finding per set. A set with a template now writes each pair as
+the property's own `PrimaryMeasureType`, and refuses a name the template
+doesn't define, a measure of the wrong kind, or a value outside the type's
+range. Project sets (`BIMForge_*` and the like) keep the generic measures.
+
 **For model readers: a battered stem is built battered.**
 A B3 retaining wall stem whose table row gives a batter was written as a
 plumb-sided box at its mid-height thickness: the right volume, the wrong
