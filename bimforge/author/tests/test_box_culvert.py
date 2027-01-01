@@ -1038,3 +1038,207 @@ def test_the_example_takes_off_as_on_main(example):
     assert {e["measure"] for e in conc["elements"]} == {"GrossVolume"}
     assert (bars["quantity"], bars["unit"]) == (6056.3324, "LB")
     assert len(bars["elements"]) == 593
+
+
+# -- routed (M.8) ------------------------------------------------------------
+def _barrel(cells=1, cover=10.0, table=TABLE, size=(8.0, 5.0), length=20.0,
+            ctx=CTX):
+    params = {"tables": table,
+              "culverts": [{"name": "C", "cells": cells, "span_ft": size[0],
+                            "height_ft": size[1], "earth_cover_ft": cover,
+                            "barrel_length_ft": length}]}
+    m = build(params, ctx)
+    return m, m.element("C box culvert barrel")
+
+
+def test_a_barrel_says_which_rows_and_thicknesses_it_read():
+    """M.9: the single 8x5 box's 10' cover row, its walls, roof and invert;
+    not the bar marks, which shape the bars (as D89's walls leave theirs)."""
+    m, barrel = _barrel()
+    row = ("single", "8x5", "covers", 10)
+    assert barrel.table_reads == {row + (f,): f for f in (
+        "wall_t_ft", "top_slab_ft", "bot_slab_ft")}
+    assert barrel.table_rows == {("single",): ((8.0, 5.0), "8x5"),
+                                 ("single", "8x5", "covers"): (10.0, 10)}
+    assert m.row_lookup is not None
+    # a double box reads its interior wall too
+    _m, barrel = _barrel(cells=2)
+    assert set(barrel.table_reads) == {
+        ("double", "8x5", "covers", 10, f) for f in (
+            "wall_t_ft", "interior_wall_t_ft", "top_slab_ft", "bot_slab_ft")}
+
+
+def test_a_haunch_is_read_and_a_single_box_reads_no_interior_wall():
+    """A row's haunch shapes the cells; a single box has no interior wall,
+    so a row that carries one is not read for it."""
+    import copy
+    table = copy.deepcopy(TABLE)
+    table["single"]["8x5"]["covers"][10].update(haunch_ft=0.5,
+                                                interior_wall_t_ft=0.5)
+    _m, barrel = _barrel(table=table)
+    assert {p[-1] for p in barrel.table_reads} == {
+        "wall_t_ft", "top_slab_ft", "bot_slab_ft", "haunch_ft"}
+
+
+@pytest.mark.parametrize("field, value, route", [
+    ("wall_t_ft", 0.6667, "modified-by-value"),
+    ("bot_slab_ft", 0.75, "modified-by-value"),
+    # a bar mark changes the bars, not the barrel's concrete
+    ("a", "#5@5", "standard"),
+    ("lb_per_lf", 240, "standard"),
+])
+def test_a_project_change_to_what_the_barrel_reads_routes_it(field, value,
+                                                             route):
+    import copy
+    from bimforge.author import modified as mod
+    table = copy.deepcopy(TABLE)
+    table["single"]["8x5"]["covers"][10][field] = value
+    m, barrel = _barrel(table=table)
+    mod.assign_routes(m, mod.table_differences(TABLE, table), "D80",
+                      baseline=TABLE)
+    assert barrel.route == route
+    if route == "standard":
+        assert barrel.differences == []
+    else:
+        assert barrel.differences == [
+            {"name": field, "standard": _S10[field], "actual": value,
+             "source": f"D80 single.8x5.covers.10.{field}"}]
+
+
+def test_a_row_the_standard_would_not_choose_is_named():
+    """Each of the two choices is checked against the standard: the box
+    (8x5 rounds up to the project's 8x6, where the standard has 8x5) and
+    its cover (4' rounds up to the project's 10, where the standard has
+    5)."""
+    from bimforge.author import modified as mod
+    # the box: the project has no 8x5, the standard does
+    proj = {"single": {"8x6": {"covers": {10: _S10}}}}
+    std = {"single": {"8x5": {"covers": {10: _S10}},
+                      "8x6": {"covers": {10: _S10}}}}
+    m, barrel = _barrel(table=proj)
+    mod.assign_routes(m, [], "D80", baseline=std)
+    assert (barrel.route, barrel.differences) == ("modified-by-value", [
+        {"name": "SizeRow", "standard": "8x5", "actual": "8x6",
+         "source": "D80 single"}])
+    # the cover: the project has no 5' row, the standard does
+    std = {"single": {"8x5": {"covers": {5: _S10, 10: _S10, 20: _S20}}}}
+    m, barrel = _barrel(cover=4.0)
+    mod.assign_routes(m, [], "D80", baseline=std)
+    assert (barrel.route, barrel.differences) == ("modified-by-value", [
+        {"name": "CoverRow", "standard": 5, "actual": 10,
+         "source": "D80 single.8x5.covers"}])
+
+
+def test_a_box_and_its_cover_both_chosen_otherwise_are_two_properties(
+        tmp_path):
+    """Both choices differ at once (the project's 8x6 with a 10' cover;
+    the standard would choose 8x5 and, for a 4' cover, 5'): two
+    differences, each its own property of BIMForge_Route, a valid set."""
+    import ifcopenshell
+    from bimforge.author import modified as mod
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.gate import schema_issues
+    proj = {"single": {"8x6": {"covers": {10: _S10}}}}
+    std = {"single": {"8x5": {"covers": {5: _S10, 10: _S10}},
+                      "8x6": {"covers": {5: _S10, 10: _S10}}}}
+    m, barrel = _barrel(table=proj, cover=4.0)
+    mod.assign_routes(m, [], "D80", baseline=std)
+    assert barrel.differences == [
+        {"name": "SizeRow", "standard": "8x5", "actual": "8x6",
+         "source": "D80 single"},
+        {"name": "CoverRow", "standard": 5, "actual": 10,
+         "source": "D80 single.8x6.covers"}]
+    out = tmp_path / "box.ifc"
+    emit_ifc(m, str(out), allow_local=True)   # CTX has no EPSG
+    f = ifcopenshell.open(str(out))
+    (el,) = [e for e in f.by_type("IfcElement")
+             if e.Name == "C box culvert barrel"]
+    (pset,) = [r.RelatingPropertyDefinition for r in el.IsDefinedBy
+               if r.RelatingPropertyDefinition.Name == "BIMForge_Route"]
+    names = [p.Name for p in pset.HasProperties]
+    assert sorted(names) == ["BasedOn", "CoverRow", "Route", "SizeRow"]
+    assert schema_issues(f, rules=True) == []
+
+
+@pytest.mark.parametrize("cells", [1, 2])
+def test_the_pack_against_itself_is_standard(cells):
+    from bimforge.author import modified as mod
+    pack = _pack()
+    m, barrel = _barrel(cells=cells, cover=2.0, table=pack)
+    mod.assign_routes(m, [], "caltrans/2025/d80-box-culvert", baseline=pack)
+    assert (barrel.route, barrel.differences) == ("standard", [])
+    # the bars are not typed, so carry no route
+    assert {e.route for e in m.elements if e is not barrel} == {None}
+
+
+def _route_set(product) -> dict:
+    """{name: value, or {part: value} for a difference} of a product's
+    BIMForge_Route; {} when it has none."""
+    for rel in product.IsDefinedBy:
+        p = rel.RelatingPropertyDefinition
+        if p.is_a("IfcPropertySet") and p.Name == "BIMForge_Route":
+            out = {}
+            for q in p.HasProperties:
+                if q.is_a("IfcComplexProperty"):
+                    out[q.Name] = {s.Name: s.NominalValue.wrappedValue
+                                   for s in q.HasProperties}
+                else:
+                    out[q.Name] = q.NominalValue.wrappedValue
+            return out
+    return {}
+
+
+def test_the_ifc_barrel_carries_its_route_and_no_globalid_moves(tmp_path):
+    """On the IFC: a project's 8" walls over the pack's 7" make the single
+    8x5 box's barrel modified by value, its difference in metres; the
+    barrel and every bar keep the GlobalIds they had unrouted."""
+    import copy
+    ifcopenshell = pytest.importorskip("ifcopenshell")
+    from bimforge.author import modified as mod
+    from bimforge.author.emit_ifc import emit_ifc
+    pack = _pack()
+    proj = copy.deepcopy(pack)
+    proj["single"]["8x5"]["covers"][10]["wall_t_ft"] = 0.6667
+    ctx = ProjectContext(name="bc", epsg=2226, base_e=6_594_000.0,
+                         base_n=1_943_000.0, base_h=100.0,
+                         guid_ns=uuid.UUID(int=9))
+
+    def emit(route: bool, name: str):
+        m, _b = _barrel(table=proj, length=2.0, ctx=ctx)
+        if route:
+            mod.assign_routes(m, mod.table_differences(pack, proj),
+                              "caltrans/2025/d80-box-culvert", baseline=pack)
+        out = tmp_path / name
+        emit_ifc(m, str(out))
+        return ifcopenshell.open(str(out))
+
+    f = emit(True, "routed.ifc")
+    (barrel,) = f.by_type("IfcPipeSegment")
+    got = _route_set(barrel)
+    assert set(got) == {"Route", "BasedOn", "wall_t_ft"}
+    assert (got["Route"], got["BasedOn"]) == ("modified-by-value",
+                                              "box-culvert-d80-single")
+    diff = got["wall_t_ft"]
+    assert diff["Standard"] == pytest.approx(
+        pack["single"]["8x5"]["covers"][10]["wall_t_ft"] * 0.3048006096)
+    assert diff["Actual"] == pytest.approx(0.6667 * 0.3048006096)
+    assert diff["Source"] == ("caltrans/2025/d80-box-culvert "
+                              "single.8x5.covers.10.wall_t_ft")
+    assert all(_route_set(b) == {} for b in f.by_type("IfcReinforcingBar"))
+    plain = emit(False, "plain.ifc")
+    ids = {e.Name: e.GlobalId for e in plain.by_type("IfcElement")}
+    assert ids == {e.Name: e.GlobalId for e in f.by_type("IfcElement")}
+    assert _route_set(plain.by_type("IfcPipeSegment")[0]) == {}
+
+
+def test_the_example_barrels_are_standard(example):
+    """The example's tables are the sheets' own rows and name no pack, so
+    each barrel is routed standard, with no difference."""
+    ifcopenshell = pytest.importorskip("ifcopenshell")
+    f = ifcopenshell.open(str(example[0]))
+    got = {e.Name: _route_set(e) for e in f.by_type("IfcPipeSegment")}
+    assert got == {
+        "C1 box culvert barrel": {"Route": "standard",
+                                  "BasedOn": "box-culvert-d80-single"},
+        "C2 box culvert barrel": {"Route": "standard",
+                                  "BasedOn": "box-culvert-d81-double"}}

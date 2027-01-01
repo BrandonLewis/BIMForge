@@ -1,35 +1,32 @@
 # The straight wingwall's other D84 types: one Type B and one Type C, built
 # as caltrans-culvert-wingwall builds its Type A (WW1). The family builds the
-# three alike, a sloped-top stem on a spread footing; the type sets the
-# dictionary class each is typed as, with D84 as Reference. --check-only
-# writes nothing (CI fixture).
+# three alike, B3 Type 1's section (D84 Note 1) in a sloped-top stem on a
+# spread footing; the type sets the dictionary class each is typed as, with
+# D84 as Reference. --check-only writes nothing (CI fixture).
 family: culvert-wingwall
 params:
+  tables_pack: caltrans/2025/b3-retaining-wall
   wingwalls:
     - name: WWB
       kind: straight
       type: B
+      loading_case: 1                  # B3-1A's H 6 row
       wall_h_ft: 6.0
       length_ft: 12.0
       min_h_ft: 1.0
-      stem_t_ft: 0.8333
-      toe_ft: 1.0
-      heel_ft: 3.0
-      foot_t_ft: 1.0
     - name: WWC
       kind: straight
       type: C
+      loading_case: 1                  # B3-1A's H 8 row
       wall_h_ft: 8.0
       length_ft: 18.0
       min_h_ft: 1.0
-      stem_t_ft: 0.8333
-      toe_ft: 1.0
-      heel_ft: 4.0
-      foot_t_ft: 1.0
 gate:                                   # catalog alternatives placed together (G.2)
   overlaps_allow:
     - ["^WWB ", "^WWC "]
 paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: out/caltrans-culvert-wingwall-types.dxf
   ifc: out/caltrans-culvert-wingwall-types.ifc

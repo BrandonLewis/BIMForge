@@ -147,7 +147,8 @@ class Element:
     #: the family chose)}, e.g. {("type_1a_case_1", "table"): (10.0, 12)}:
     #: `modified.assign_routes` looks the same H up in the packaged table
     #: (by `StructureModel.row_lookup`) and, when the pack would choose
-    #: another row, records a "Row" difference.
+    #: another row, records a "Row" difference (named by
+    #: `StructureModel.row_name` where an element chooses several).
     table_rows: dict = field(default_factory=dict)
     #: How the element's GrossVolume was derived (roadmap M.3), written as
     #: its `Formula` over names in the same quantity set: "box" (Length *
@@ -346,6 +347,10 @@ class StructureModel:
     #: say which row the packaged tables would have chosen for each
     #: element's `table_rows`; None = rows are not checked.
     row_lookup: object = None
+    #: What a row difference is named, `(path) -> name`, for a family whose
+    #: elements choose more than one row (the box culvert's size and earth
+    #: cover), so each is its own property of BIMForge_Route; None = "Row".
+    row_name: object = None
     #: A road corridor's mass-haul table (corridor.masshaul.HaulRow per
     #: station band), written to `outputs.masshaul` as a CSV; [] otherwise.
     mass_haul: list = field(default_factory=list)

@@ -391,6 +391,48 @@ def _top_level() -> dict:
                                               "sheet"}}},
                 "description": "bimforge.bim.documents: what the matching "
                                "elements cite"},
+            # bimforge.bim.contract_documents.parse (#239)
+            "contract_documents": {
+                "type": "object", "additionalProperties": False,
+                "properties": {
+                    "pack": {"type": "string", "minLength": 1,
+                             "description": "an agency's edition, "
+                                            "<agency>/<edition>, or a pack "
+                                            "file"},
+                    "standard_plans": {"oneOf": [
+                        {"type": "string", "minLength": 1},
+                        {"type": "null"},
+                        {"type": "object", "additionalProperties": False,
+                         "required": ["document", "family_document",
+                                      "sheets"],
+                         "properties": {
+                             "document": {"type": "string"},
+                             "family_document": {"type": "string"},
+                             "sheets": {"type": "array", "minItems": 1,
+                                        "items": {"type": ["string",
+                                                           "number"]}}}}],
+                        "description": "over the pack's: a pack, or the "
+                                       "plans inline"},
+                    "standard_specifications": {"oneOf": [
+                        {"type": "string", "minLength": 1},
+                        {"type": "null"},
+                        {"type": "object", "additionalProperties": False,
+                         "required": ["document"],
+                         "properties": {"document": {"type": "string"}}}],
+                        "description": "over the pack's: a pack, or the "
+                                       "specifications inline"},
+                    "special_provisions": {
+                        "type": "object", "additionalProperties": False,
+                        "required": ["document"],
+                        "properties": {"document": {"type": "string"}}},
+                    "plans": {
+                        "type": "object", "additionalProperties": False,
+                        "required": ["document"],
+                        "properties": {"document": {"type": "string"}},
+                        "description": "the project plan set"}},
+                "description": "bimforge.bim.contract_documents: what the "
+                               "project is built to; each element cites the "
+                               "standard plan sheet its family class fixes"},
             "bodies": {"type": "array", "items": {
                 "type": "object", "required": ["match", "body"]}},
             "placement": {"type": "object"},
