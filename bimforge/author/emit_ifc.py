@@ -1591,6 +1591,12 @@ def _routes(run, f, ctx, routed: list) -> None:
             props["BasedOn"] = f.create_entity("IfcLabel", based)
         pset = run("pset.add_pset", f, product=product, name=mod.ROUTE_PSET)
         run("pset.edit_pset", f, pset=pset, properties=props)
+        # a property set's names are unique (IfcPropertySet WR31)
+        names = list(props) + [d["name"] for d in el.differences]
+        twice = sorted({n for n in names if names.count(n) > 1})
+        if twice:
+            raise ValueError(f"{el.name}: {mod.ROUTE_PSET} would name "
+                             f"{', '.join(map(repr, twice))} twice")
         extra = [_difference_property(f, ctx, d) for d in el.differences]
         if extra:
             pset.HasProperties = list(pset.HasProperties) + extra

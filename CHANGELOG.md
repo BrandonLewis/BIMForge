@@ -285,6 +285,59 @@ them, as on main. Types and sets are written late, so no GlobalId moves;
 the example's recorded GlobalIds all hold. The barrels carry no dimensions,
 formulas or route yet (M.2, M.3, M.8).
 
+**For IFC readers: a box culvert barrel is routed (M.8).** Each barrel
+says which rows of its table it read: the box, the smallest tabulated span
+by height that covers it, and that box's earth-cover row (2025 Standard
+Plans D80, D81). It also says which values its concrete was built from: the
+walls, roof and invert, a double box's interior wall, and a haunch where the
+row has one. So the build writes its `BIMForge_Route`: standard, or modified
+by value where a project's `tables_file` changes one of those values from
+the `tables_pack` it names, or chooses a row that pack would not choose (a
+SizeRow difference for the box, a CoverRow for its cover, each its own
+property). A bar mark, the tabulated LB/LF or the concrete CF/LF
+changes the bars or the check, not the barrel, so it leaves the route
+standard. The bars carry no route; they are not typed. The route is written
+late, so no GlobalId moves; the example's barrels are both standard.
+
+**For estimators and spec authors: a D84 straight wingwall is B3 Type 1's
+section, and is routed (M.8).** D84 has no dimension table: its Note 1
+sends Types A, B and C to B3-1A, B3-1B and B3-1C (2025 Standard Plans D84,
+B3-1A). A `culvert-wingwall` straight wall with a `type` now reads its
+section from B3 Type 1's row in its `loading_case`, which the spec must
+name, chosen by `wall_h_ft`. Up to 6" over a row's H stays on that row
+(D84 Note 5). Its stem's front face is vertical on the toe's edge and its
+back is battered as the row says. The stem used to stand `wall_h_ft` +
+6", the family's reading of Note 5; it now stands `wall_h_ft`, and Note 5
+is the row rule. The stem and footing say which values and row they read
+(the footing its C, B and F: it is C + B wide, not the row's W), so the
+build writes their `BIMForge_Route`: standard, or modified by value where a
+project's tables change a value they read, or choose another row. A
+`stem_t_ft`, `toe_ft`, `heel_ft` or `foot_t_ft` the spec gives stands in
+place of its row's and is recorded as a difference from the pack's value
+(Source `spec <name>.<key>`); one that restores the pack's value over a
+project's table is the standard.
+An untyped straight wall is still its spec's own section. The examples
+name `tables_pack: caltrans/2025/b3-retaining-wall` and their walls give
+no section of their own, so the concrete grows to B3-1A's. WW1 and WWC,
+H 8'-0" (W 6'-7", C 2'-4", B 4'-3", F 1'-4", T 11-1/2", batter 1/2:12):
+stem 71.2471 to 86.7473 cf, footing 90.00 to 157.9953 cf, 161.2471 to
+244.7426 cf in all (5.9721 to 9.0645 CY). WWB, H 6'-0" (W 6'-6", C 2'-6",
+B 4'-0"): stem 37.4985 to 43.8319 cf, footing 48.00 to 103.9974 cf. The
+spec's 10" stem and 1'-0" footing were thinner than the sheet's. The D85
+Type E and D86A walls' tables feed only their bars, which are not typed,
+so their concrete carries no route. Geometry and routes are written late,
+so no GlobalId moves.
+
+**For estimators: a D86 warped wingwall's stem stands `wall_h_ft`, not 6"
+more.** The warped stem took the same reading of D84 Note 5 as the straight
+one, but neither D86A nor D86B has a +6" note (2025 Standard Plans D86A,
+D86B). Its stem, its face bars and the stiffening beam now start from
+`wall_h_ft` at the culvert. The example's WWW, H 8'-0" to 1'-0" over
+18'-0", T 10": stem 71.2472 to 67.4973 cf; front #4 191.2005 to 182.6373 ft
+(127.7219 to 122.0017 lb), rear #4 175.0 to 168.0 ft (116.9 to 112.224 lb).
+The footing, beam, cutoff, dowels and spacers are unchanged, and the beam
+sits 6" lower. No GlobalId moves.
+
 ## 0.1.145 — 2026-12-22
 
 **For takeoffs: an upright member's Height is its other plan side.** Since

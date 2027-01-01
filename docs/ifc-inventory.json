@@ -306,6 +306,14 @@
    "build"
   ]
  },
+ "applies|pset|BIMForge_Route|IfcPipeSegment": {
+  "IFC4": [
+   "build"
+  ],
+  "IFC4X3": [
+   "build"
+  ]
+ },
  "applies|pset|BIMForge_Route|IfcSlab": {
   "IFC4": [
    "build"
