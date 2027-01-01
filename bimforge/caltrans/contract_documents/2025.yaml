@@ -1,0 +1,69 @@
+# The Caltrans 2025 contract documents an agency pack declares (#239):
+# what a spec's `contract_documents: {pack: caltrans/2025}` reads.
+#
+# Source: California Department of Transportation, 2025 Standard Plans and
+# Standard Specifications:
+# https://dot.ca.gov/programs/design/2025-ccs-standard-plans-and-standard-specifications
+#
+# `standard_plans.sheets` is the edition's sheet list as
+# dictionary/caltrans-2025.bsdd.json's DocumentReference lists name it
+# (bimforge.caltrans.tests.test_pack holds the two equal). The list stands
+# on its own: another agency's pack need have no dictionary.
+agency: Caltrans
+edition: "2025"
+source: https://dot.ca.gov/programs/design/2025-ccs-standard-plans-and-standard-specifications
+standard_plans:
+  document: Caltrans 2025 Standard Plans
+  # a family dictionary class built to sheet S names it as
+  # "<family_document> S" (its DocumentReference)
+  family_document: Caltrans Standard Plan
+  sheets: [
+    A20A, A20B, A20C, A20D, A20E, A20F, A20G, A24A, A24B, A24C, A24D, A24E,
+    A24F, A24G, A24H, A24J, A24K, A24L, A40B, A40C, A40D, A40E, A40F, A40G,
+    A40H, A40J, A40K, A40L, A62A, A62B, A62C, A62D, A62DA, A62E, A62F, A62G,
+    A63A, A63B, A73A, A73B, A73C, A74, A74A, A76A, A76AB, A76AC, A76BA,
+    A76BB, A76BC, A76BM, A76BN, A76BO, A76BP, A76BQ, A76BR, A76C, A76D,
+    A76E, A76F, A76G, A76HA, A76HB, A76I, A76J, A76K, A76L, A77L1, A77L2,
+    A77L4, A77M1, A77N1, A77N2, A77N3, A77N4, A77N5, A77N5A, A77N6, A77N7,
+    A77N8, A77N9, A77N10, A77N11, A77N12, A77N13, A77N14, A77N15, A77N16,
+    A77N17, A77N18, A77S1, A77S2, A77S3, A77T1, A77T2, A77T3, A78C3, A78C4,
+    A78C5, A78C6, A78C7, A78C8, A78C9, A78C10, A78M1, A78M2, A78M3, A78P1,
+    A78P2, A78Q1, A78Q2, A78Q3, A78R, A79A1, A79A2, A79A3, A79B1, A79B2,
+    A79C1, A79C2, A81A, A81B, A81C, A84A, A84B, A85, A85A, A85B, A86, A86A,
+    A86B, A86C, A86D, A87A, A87B, A88A, A88B, B2-3, B2-5, B2-8, B2-9, B2-10,
+    B2-11, B3-1A, B3-1B, B3-1C, B3-3A, B3-3B, B3-4A, B3-4B, B3-4C, B3-5,
+    B3-6, B3-7A, B3-7B, B3-7C, B6-21, B7-5, B7-6, B7-7, B7-8, B9-1, B9-2,
+    B9-3, B9-4, B9-5, B9-6, B11-7, B11-47, B11-51, B11-52, B11-58, B11-59,
+    B11-59A, B11-79, B11-80, B11-80A, B11-81, B11-82, B11-82A, B11-83,
+    B11-83A, B11-84, B11-85, B11-86, B11-87, B11-200, B11-201, B11-202,
+    B11-205, B11-206, B11-207, B11-210, B11-211, B11-212, B11-215, B11-216,
+    B11-217, B11-220, B11-221, B11-222, B14-1, B14-3, B14-4, B14-5, B15-1,
+    B15-2, B15-3, B15-4, B15-5, B15-6, B15-7, B15-8, B15-9, B15-10, B15-11,
+    B15-12, B15-13, B15-14, B15-15, D71, D72A, D72B, D72C, D72D, D72E, D72F,
+    D72G, D73A, D73B, D73C, D73D, D73E, D73F, D73G, D74, D75A, D75B, D75C,
+    D77A, D77B, D79, D79A, D80, D81, D82, D83A, D83B, D84, D85, D86A, D86B,
+    D86C, D87A, D87B, D87C, D87D, D89A, D89B, D90, D91A, D91B, D93A, D93B,
+    D93C, D94A, D94B, D97G, D97H, D97I, D98A, D98B, D98D, D98F, D98G, D98H,
+    D98I, D98J, D100A, D100B, D102, D118, D131, D139A, D139B, D139C, D139D,
+    D139E, D139F1, D139F2, D139G1, D139G2, D140A, D140B, D140C, D140D,
+    D140E, D140F, D140G, D140H, ES-2A, ES-2B, ES-2D, ES-2E, ES-2F, ES-2G,
+    ES-3B, ES-3C, ES-3C1, ES-3C2, ES-3D, ES-3E, ES-3F, ES-3G, ES-3H, ES-4A,
+    ES-4B, ES-4C, ES-4D, ES-4E, ES-5A, ES-5B, ES-5C, ES-5D, ES-5E, ES-6A,
+    ES-6B, ES-6C, ES-6D, ES-6E, ES-6F, ES-6G, ES-7A, ES-7B, ES-7C, ES-7D,
+    ES-7E, ES-7F, ES-7G, ES-7H, ES-7J, ES-7K, ES-7L, ES-7M, ES-7N, ES-7O,
+    ES-7Q, ES-7R, ES-8A, ES-8B, ES-8C, ES-8D, ES-9A, ES-9B, ES-9C, ES-9D,
+    ES-9E, ES-9F, ES-11, ES-14A, ES-14B, ES-14C, ES-15A, ES-15C, ES-16A,
+    ES-16B, ES-16C, ES-16D, ES-17A, ES-18B, ES-18C, ES-18D, ES-18E, ES-19A,
+    ES-19B, ES-19C, ES-19D, ES-19E, H2, H3, H4, H5, H6, H7, H8, H9, H10,
+    H51, H52, P1, P2, P3A, P3B, P3C, P4, P5A, P5B, P8A, P8B, P10, P12, P13,
+    P14, P15, P16, P17, P18, P20, P30, P31A, P32, P50, P51, P52, P53, RS1,
+    RS2, RS3, RS4, RS5, RS6, S16, S17, S18, S20, S21, S22, S31, S32, S33,
+    S34, S35, S35A, S36, S37, S38, S48, S49, S50, S81, S82, S83, S84, S85,
+    S86, S87, S88, S89, S90, S91, S92, S93, S94, S95, S100, S101, S102,
+    S103, S104, S105, S106, S107, S108, S109, S110, S111, S112, S113, S114,
+    S115, S116, S117, S118, S119, S120, S121, S122, S123, S123B, S124, T1A,
+    T1A1, T1B, T2, T3A, T3B, T3C, T3D, T3E, T3F, T3F2, T3G, T3G2, T4, T4A,
+    T4B, T5, T33, T34, T51, T52, T53, T54, T55, T56, T57, T58, T59, T60,
+    T61, T62, T63, T64, T65, T66, T67]
+standard_specifications:
+  document: Caltrans 2025 Standard Specifications

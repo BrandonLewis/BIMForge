@@ -233,3 +233,31 @@ def test_tables_a_family_does_not_check_are_said_once(tmp_path, capsys):
                      "caltrans/2025/d84-wingwall but family "
                      "culvert-wingwall does not say which values its "
                      "elements read; their routes are not recorded") == 1
+
+# ------------------------------------------------------ contract documents
+def _dictionary_sheets(edition: str) -> set:
+    """Every sheet the edition's dictionary names, from its classes'
+    DocumentReference lists ("Caltrans 2025 Standard Plans D90, B3-1A")."""
+    import json
+    import re
+    d = json.loads((files("bimforge.caltrans") / "dictionary"
+                    / f"caltrans-{edition}.bsdd.json").read_text("utf-8"))
+    head = re.compile(rf"^Caltrans {edition} Standard Plans (.+)$")
+    out = set()
+    for c in d["Classes"]:
+        m = head.match(c.get("DocumentReference") or "")
+        assert m, c["Code"]
+        out |= {s.strip() for s in m.group(1).split(",")}
+    return out
+
+
+def test_the_contract_documents_pack_lists_the_editions_sheets():
+    """The pack's sheet list stands alone (an agency may have no
+    dictionary), and is held to the dictionary's here."""
+    pack = yaml.safe_load((files("bimforge.caltrans") / "contract_documents"
+                           / "2025.yaml").read_text("utf-8"))
+    assert (pack["agency"], pack["edition"]) == ("Caltrans", "2025")
+    sheets = pack["standard_plans"]["sheets"]
+    assert all(isinstance(s, str) for s in sheets)      # none read as a number
+    assert len(sheets) == len(set(sheets))
+    assert set(sheets) == _dictionary_sheets("2025")

@@ -5829,6 +5829,106 @@
       "description": "read by the conformance suite only",
       "type": "object"
     },
+    "contract_documents": {
+      "additionalProperties": false,
+      "description": "bimforge.bim.contract_documents: what the project is built to; each element cites the standard plan sheet its family class fixes",
+      "properties": {
+        "pack": {
+          "description": "an agency's edition, <agency>/<edition>, or a pack file",
+          "minLength": 1,
+          "type": "string"
+        },
+        "plans": {
+          "additionalProperties": false,
+          "description": "the project plan set",
+          "properties": {
+            "document": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "document"
+          ],
+          "type": "object"
+        },
+        "special_provisions": {
+          "additionalProperties": false,
+          "properties": {
+            "document": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "document"
+          ],
+          "type": "object"
+        },
+        "standard_plans": {
+          "description": "over the pack's: a pack, or the plans inline",
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "document": {
+                  "type": "string"
+                },
+                "family_document": {
+                  "type": "string"
+                },
+                "sheets": {
+                  "items": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "document",
+                "family_document",
+                "sheets"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "standard_specifications": {
+          "description": "over the pack's: a pack, or the specifications inline",
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "document": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "document"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
     "documents": {
       "description": "bimforge.bim.documents: what the matching elements cite",
       "items": {

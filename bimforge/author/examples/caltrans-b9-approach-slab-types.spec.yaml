@@ -31,6 +31,8 @@ params:
     longitudinal_joint: {offset_ft: 0.0, stage1: left, alternative: lap},
     joint: false, drainage: false, soffit_elev_ft: 308.0}
 paycodes: ./caltrans-b9-approach-slab.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs: {dxf: out/caltrans-b9-approach-slab-types.dxf, ifc: out/caltrans-b9-approach-slab-types.ifc,
   takeoff_map: out/caltrans-b9-approach-slab-types-takeoff-map.yaml}
 project:

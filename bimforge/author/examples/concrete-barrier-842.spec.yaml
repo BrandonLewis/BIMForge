@@ -10,6 +10,8 @@ params:
       start_end: approach
       end_end: departure
 paycodes: ./concrete-barrier-842.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: CAD/barrier-842.dxf
   ifc: CAD/barrier-842.ifc

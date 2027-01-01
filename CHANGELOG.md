@@ -32,6 +32,41 @@ release only; it will be removed in the next release. Read the surface's
 sources (3DEP, a design plane, plan-sheet contours, an earthwork's own body)
 are not files and keep `Source`.
 
+**For estimators: an element cites its standard plan sheet (#239, step
+1).** A spec declares what the project is built to in a new
+`contract_documents:` block: an agency's edition as a pack
+(`pack: caltrans/2025`), or its `standard_plans` and
+`standard_specifications` one at a time, inline or from a pack file, and
+the project's `special_provisions` and plan set (`plans`), each
+`{document}`. A pack is data (`bimforge/caltrans/contract_documents/2025.yaml`
+is the first: the 2025 Standard Plans' sheet list and the Standard
+Specifications), so an agency is added without code. An element whose
+family dictionary class fixes a standard plan sheet (`Pset_*Common.Reference`)
+then cites that sheet of the declared edition through `Element.documents`
+(#208), only when the class names the agency's plan ("Caltrans Standard Plan
+D90") and the edition lists the sheet; otherwise it cites nothing and the
+build warns, naming the class and the sheet. A class with no Reference
+fixes the sheet its DocumentReference names as the agency's plan, so the
+B11-51 handrail's posts, rails and fittings cite B11-51. A class that fixes
+no sheet (the bars, the road corridor's Highway Design Manual classes) and
+a project that declares no standard plans cite nothing, silently. Each
+automatic citation records its basis ("family class
+culvert-headwall-d90-type-ab") as its `IfcRelAssociatesDocument`'s Name, so a
+basis makes its own association beside a spec rule's citation of the same
+sheet; its GlobalId key gains `/basis:<basis>` (docs/globalid-contract.md), and
+an association without one keeps its key. A spec's `documents:` rules may not
+give a basis. The Caltrans examples, the tubular handrail and the 732SW and 842
+barriers declare the pack and now cite their sheets (B3, B9, D80, D81, D84 to
+D86A, D89, D90, B11-51, B11-58, B11-80, B11-81); no existing GlobalId moved.
+`est-bim citations --ifc model.ifc [--json out.json]` lists every product's
+citations (an alignment's source file too) and their basis, read back from the
+model ("basis not recorded" where an association has none), and a takeoff's
+element entries carry them as `citations`. Not yet: spec sections from bid
+items and special provisions (#239 steps 2 and 3). The families were
+transcribed from the 2025 edition; when a second edition's pack ships, a sheet
+it lists will not by itself show that the family matches that edition's sheet,
+so citing across editions waits on that check (#239).
+
 **For schedulers: a ratio lag is read, kept and embedded (#224).** An IFC
 link whose lag is an `IfcRatioMeasure` (a fraction of the predecessor's
 duration, "SS + 30%") read back as no lag at all, so the successor looked
