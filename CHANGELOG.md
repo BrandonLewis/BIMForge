@@ -4,6 +4,27 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For estimators: formwork area is written, by formed face (G.8).** A B3
+retaining wall (`standard-plan`) and a D89 pipe headwall (`pipe-headwall`)
+now carry their form contact area: `FormworkArea` in
+`BIMForge_BaseQuantities`, with a `BIMForge_Formwork` property set saying
+which faces it counts (`FormSurfaces`, the number of formed faces, and
+`FormedFaces`, their names). Faces are named in the element's own direction:
+`front` and `back` along the run, `start` and `end`, and `soffit`. Each is
+measured from the geometry, a battered stem on its slope and a headwall stem
+less its pipe openings. By default a part forms both sides and both ends,
+less what bears on another pour: a wall's segments form ends only at the
+wall's own ends, an L headwall's main leg does not form the end at its
+corner, and its return footing gives up the W x F where it meets the main
+footing. A spec overrides a part with `formwork:` on the wall or headwall
+(`stem`, `footing`, and on an L headwall `return_stem`, `return_footing`),
+as the estimating sheet's surface count (0 none, 1 soffit, 2 both sides, 3
+both sides and one end, 4 both sides and both ends, 5 sides, ends and
+soffit) or a list of faces; both are in `spec.schema.json`. `FormworkArea`
+takes a Formula only on a true box forming one of those face sets, so a
+battered or voided stem carries the measured area and none. Nothing reads
+the quantity into a takeoff yet, and the other families do not write it.
+
 **For model readers: what an element cites is a document reference (#208).**
 A plan sheet, a standard plan, a spec section or the file a surface or an
 alignment was read from is now written as IFC's own record of it, not only

@@ -190,9 +190,9 @@ def test_wall_runs_along_its_bearing_in_the_model_frame():
 
 def test_formwork_by_face_g8():
     """G.8: each segment forms both sides; only the run's own ends are
-    formed, the joints bear on the next segment. A battered stem is measured
-    on its slope and takes no formula; a footing takes the box formula."""
-    import math
+    formed, the joints bear on the next segment. A constant stem and a
+    footing take the box formula (PARAMS' rows carry no batter; the battered
+    stem is the next test's)."""
     m = build(PARAMS, CTX)
     for kind in ("footing", "stem"):
         els = [e for e in m.elements if f"retaining wall {kind}" in e.name]
@@ -210,7 +210,48 @@ def test_formwork_by_face_g8():
                 + ends * q["width_ft"] * q["height_ft"])
             assert e.form_formula is not None
         elif "retaining wall stem" in e.name:
-            b = e.dimensions.get("Batter") or 0.0
-            sides = q["length_ft"] * q["height_ft"] * (1 + math.hypot(1, b))
-            assert q["form_sf"] >= sides - 1e-6
-            assert (e.form_formula is None) == bool(b)
+            assert not e.dimensions.get("Batter")
+            ends = e.psets["BIMForge_Formwork"]["FormedFaces"].count(",") - 1
+            assert q["form_sf"] == pytest.approx(
+                2 * q["length_ft"] * q["height_ft"]
+                + ends * q["width_ft"] * q["height_ft"])
+            assert e.form_formula is not None
+
+
+def test_a_battered_stem_is_formed_on_its_slope_g8():
+    """G.8: a battered stem's back face is measured on the slope and its
+    ends as trapezoids, so it takes no formula; the constant stems of the
+    same wall, and every footing, keep theirs."""
+    import copy
+    import math
+    params = copy.deepcopy(PARAMS)
+    params["tables"]["type_1_case_1"]["table"][10]["batter"] = "0.5:12"
+    b = 0.5 / 12.0
+    m = build(params, CTX)
+    stems = [e for e in m.elements if "retaining wall stem" in e.name]
+    battered = [e for e in stems if e.dimensions.get("Batter")]
+    assert len(stems) == 8 and len(battered) == 4      # the H = 10 half
+    for e in stems:
+        q = e.quantities
+        length, h = q["length_ft"], q["height_ft"]
+        ends = e.psets["BIMForge_Formwork"]["FormedFaces"].count(",") - 1
+        if e in battered:
+            assert e.dimensions["Batter"] == pytest.approx(b)
+            # T = 1 ft at the top, 1 + b h at the base: the end is a trapezoid
+            end = (1.0 + b * h / 2.0) * h
+            assert q["form_sf"] == pytest.approx(
+                length * h + length * h * math.hypot(1.0, b) + ends * end)
+            assert q["form_sf"] > 2 * length * h + ends * 1.0 * h
+            assert e.form_formula is None
+        else:
+            assert q["form_sf"] == pytest.approx(
+                2 * length * h + ends * q["width_ft"] * h)
+            assert e.form_formula is not None
+    # the last segment is battered and forms the run's far end
+    assert stems[-1] in battered
+    assert stems[-1].psets["BIMForge_Formwork"]["FormedFaces"] == \
+        "front, back, end"
+    for e in m.elements:
+        if "retaining wall footing" in e.name:
+            assert e.form_formula is not None
+    assert run_pre(m).passed
