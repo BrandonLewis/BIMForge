@@ -204,6 +204,22 @@ The IFC is written for FreeCAD, Revit and Bonsai as much as for the takeoff:
   `federate` keeps them, one document and one reference however many
   sources cite them, and `est-bim check` reads a sheet an element already
   cites instead of writing it again.
+- The **contract documents** a project is built to (#239): a spec's
+  `contract_documents:` block names an agency's edition as a pack, and each
+  element then cites the standard plan sheet its family class fixes, with
+  its basis as the association's Name:
+
+  ```yaml
+  contract_documents:
+    pack: caltrans/2025           # <agency>/<edition>, or a pack file
+    plans: {document: Contract plans}            # optional
+    special_provisions: {document: Special Provisions}   # optional
+  ```
+
+  A class that names another agency's plan, or a sheet the edition does
+  not list, cites nothing and is warned of. `est-bim citations --ifc
+  model.ifc` lists every citation and its basis; a takeoff's elements carry
+  them as `citations`.
 - Repeated bodies are **instanced** (`IfcMappedItem`,
   `StructureModel.instancing`, spec `outputs.ifc_instancing`).
 - Tessellated bodies have their **coplanar facets merged** into planar

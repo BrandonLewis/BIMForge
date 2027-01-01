@@ -200,7 +200,8 @@ def test_gate_modified_must_be_a_mode(tmp_path):
 
 
 def test_tables_a_family_does_not_check_are_said_once(tmp_path, capsys):
-    """A culvert wingwall reads no table it can name (M.9): a project's
+    """A D85 Type E wingwall's tables feed only its bars, which are not
+    typed, so its concrete reads no table it can name (M.9): a project's
     added values are summarised, and the build says their routes are not
     kept."""
     from bimforge.author.families.registry import build_from_spec
@@ -216,6 +217,12 @@ def test_tables_a_family_does_not_check_are_said_once(tmp_path, capsys):
     row.update(note_a_ft=1.0, note_b_ft=2.0)
     tf.write_text(yaml.safe_dump(rows), "utf-8")
     spec["params"]["tables_pack"] = "caltrans/2025/d84-wingwall"
+    # the example's Type E wall alone (its straight wall reads B3-1A)
+    spec["params"]["wingwalls"] = [w for w in spec["params"]["wingwalls"]
+                                   if w["name"] == "WWE"]
+    spec.pop("gate", None)
+    spec["spatial_parts"] = [r for r in spec["spatial_parts"]
+                             if r["match"] == "^WWE "]
     path.write_text(yaml.safe_dump(spec, sort_keys=False), "utf-8")
     build_from_spec(str(path), check_only=True)
     err = capsys.readouterr().err
@@ -226,3 +233,31 @@ def test_tables_a_family_does_not_check_are_said_once(tmp_path, capsys):
                      "caltrans/2025/d84-wingwall but family "
                      "culvert-wingwall does not say which values its "
                      "elements read; their routes are not recorded") == 1
+
+# ------------------------------------------------------ contract documents
+def _dictionary_sheets(edition: str) -> set:
+    """Every sheet the edition's dictionary names, from its classes'
+    DocumentReference lists ("Caltrans 2025 Standard Plans D90, B3-1A")."""
+    import json
+    import re
+    d = json.loads((files("bimforge.caltrans") / "dictionary"
+                    / f"caltrans-{edition}.bsdd.json").read_text("utf-8"))
+    head = re.compile(rf"^Caltrans {edition} Standard Plans (.+)$")
+    out = set()
+    for c in d["Classes"]:
+        m = head.match(c.get("DocumentReference") or "")
+        assert m, c["Code"]
+        out |= {s.strip() for s in m.group(1).split(",")}
+    return out
+
+
+def test_the_contract_documents_pack_lists_the_editions_sheets():
+    """The pack's sheet list stands alone (an agency may have no
+    dictionary), and is held to the dictionary's here."""
+    pack = yaml.safe_load((files("bimforge.caltrans") / "contract_documents"
+                           / "2025.yaml").read_text("utf-8"))
+    assert (pack["agency"], pack["edition"]) == ("Caltrans", "2025")
+    sheets = pack["standard_plans"]["sheets"]
+    assert all(isinstance(s, str) for s in sheets)      # none read as a number
+    assert len(sheets) == len(set(sheets))
+    assert set(sheets) == _dictionary_sheets("2025")

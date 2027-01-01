@@ -23,10 +23,10 @@ def test_warped_front_face_uses_slope_length():
     assert len(front) == 19
     s = 1.5                                   # face slope 1.5:1
     F, hook = 1.0, 12 * (0.5 / 12.0)          # #4 db=0.5 in
-    # culvert-end station (x~0): h≈h_max=8.5 -> along-face h*sqrt(1+s^2)
+    # culvert-end station (x~0): h≈h_max=8.0 -> along-face h*sqrt(1+s^2)
     tallest = max(front, key=lambda b: b.length)
     assert tallest.length == pytest.approx(
-        8.5 * math.sqrt(1 + s * s) + F + hook, abs=0.05)
+        8.0 * math.sqrt(1 + s * s) + F + hook, abs=0.05)
 
 
 def test_warped_rear_face_is_near_vertical():
@@ -35,7 +35,7 @@ def test_warped_rear_face_is_near_vertical():
     assert len(rear) == len(bar_stations_ft(18.0, 8.0 / 12.0))  # @8 over 18
     F, hook = 1.0, 12 * (0.5 / 12.0)
     tallest = max(rear, key=lambda b: b.length)
-    assert tallest.length == pytest.approx(8.5 + F + hook, abs=0.05)  # no slope factor
+    assert tallest.length == pytest.approx(8.0 + F + hook, abs=0.05)  # no slope factor
 
 
 def test_warped_beam_bars():

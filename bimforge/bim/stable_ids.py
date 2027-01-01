@@ -161,6 +161,9 @@ def _rel_key(rel) -> str | None:
     if rel.is_a("IfcRelAssociatesDocument") and rel.Description:
         # one association per (reference, detail cited on it), #208
         parts.append(rel.Description)
+    if rel.is_a("IfcRelAssociatesDocument") and rel.Name:
+        # and per basis of an automatic citation, #239
+        parts.append(f"basis:{rel.Name}")
     if not parts or None in parts:
         return None
     return "/".join(["rel", rel.is_a(), *parts])

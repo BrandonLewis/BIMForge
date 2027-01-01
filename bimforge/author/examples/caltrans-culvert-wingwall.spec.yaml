@@ -1,18 +1,18 @@
 # Worked culvert-wingwall run. --check-only writes nothing (CI fixture).
 family: culvert-wingwall
 params:
+  # B3 Type 1, which D84 Note 1 sends the straight wingwalls to; the
+  # stepped and warped walls' steel is this example's own (tables_file)
+  tables_pack: caltrans/2025/b3-retaining-wall
   tables_file: ./caltrans-culvert-wingwall-tables.example.yaml
   wingwalls:
     - name: WW1                        # D84 straight flared
       kind: straight
       type: A                          # this example's choice; B and C in caltrans-culvert-wingwall-types
-      wall_h_ft: 8.0
+      loading_case: 1                  # level ground: B3-1A
+      wall_h_ft: 8.0                   # B3-1A's H 8 row
       length_ft: 18.0
       min_h_ft: 1.0
-      stem_t_ft: 0.8333
-      toe_ft: 1.0
-      heel_ft: 4.0
-      foot_t_ft: 1.0
       reinf_lb: 640                    # straight steel is by-reference to the adjoining box
     - name: WWE                        # D85 Type E stepped, on the apron
       kind: stepped
@@ -52,6 +52,8 @@ gate:                                   # catalog alternatives placed together (
     - ["^WW1 ", "^WWE "]
     - ["^WWE ", "^WWW "]
 paycodes: ./caltrans-culvert-wingwall.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: out/caltrans-culvert-wingwall.dxf
   ifc: out/caltrans-culvert-wingwall.ifc

@@ -25,6 +25,8 @@ params:
       cutoff_wall: true
       pipe: {dia_ft: 6.0, center_ft: 7.0, material: rc}
 paycodes: ./caltrans-d90-headwall.paycodes.yaml
+contract_documents:      # each element cites its family class's standard
+  pack: caltrans/2025    # plan sheet, in this edition (#239)
 outputs:
   dxf: out/caltrans-d90-headwall-type-c.dxf
   ifc: out/caltrans-d90-headwall-type-c.ifc

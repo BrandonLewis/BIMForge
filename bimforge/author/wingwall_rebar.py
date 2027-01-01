@@ -35,7 +35,7 @@ def warped_bars(hw: dict, wall_row: dict, beam_region: dict,
     name = hw["name"]
     L = float(hw["length_ft"])
     F = float(hw["foot_t_ft"])
-    h_max = float(hw["wall_h_ft"]) + 0.5   # stem is 6" taller than culvert wall H at the culvert (matches R19 WarpedStem geometry)
+    h_max = float(hw["wall_h_ft"])   # the stem's H at the culvert (as WarpedStem)
     h_min = float(hw["min_h_ft"])
     s = _slope_ratio(hw["face_slope"])
     face_factor = math.sqrt(1.0 + s * s)

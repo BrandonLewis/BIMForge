@@ -19,6 +19,11 @@ with the URL and sha256 of every DGN, is recorded in
 `data/caltrans-2025/manifest.json` in the source repository. The tables are a
 public-agency source: cite the edition when you use them.
 
+The edition's contract documents (its Standard Plans, with every sheet, and
+Standard Specifications) ship as `contract_documents/<edition>.yaml`, the
+pack a spec's `contract_documents: {pack: caltrans/2025}` reads
+(bimforge.bim.contract_documents, #239).
+
 This package holds what is specific to Caltrans and nothing a family needs to
 build without it, so it can become a distribution of its own later.
 """

@@ -120,7 +120,8 @@ def test_a_row_difference_is_a_real_or_a_label_and_reads_back(emitted_footing):
     _, product = emitted_footing(route="modified-by-value", differences=[
         {"name": "Row", "standard": 10, "actual": 12,
          "source": "s type_1a_case_1.table"},
-        {"name": "Row", "standard": None, "actual": "3-11", "source": "s t"}])
+        {"name": "CoverRow", "standard": None, "actual": "3-11",
+         "source": "s t"}])
     p = _route_pset(product)
     num, text = [q for q in p.HasProperties if q.is_a("IfcComplexProperty")]
     vals = {q.Name: q.NominalValue for q in num.HasProperties}
@@ -131,4 +132,13 @@ def test_a_row_difference_is_a_real_or_a_label_and_reads_back(emitted_footing):
     assert _route_of(p, 1.0)["differences"] == [
         {"name": "Row", "standard": 10.0, "actual": 12.0,
          "source": "s type_1a_case_1.table"},
-        {"name": "Row", "actual": "3-11", "source": "s t"}]
+        {"name": "CoverRow", "actual": "3-11", "source": "s t"}]
+
+
+def test_two_differences_of_one_name_are_refused(emitted_footing):
+    """A property set's names are unique (IfcPropertySet WR31): two
+    differences of one name would be two properties of it."""
+    with pytest.raises(ValueError, match="'Row' twice"):
+        emitted_footing(route="modified-by-value", differences=[
+            {"name": "Row", "standard": 10, "actual": 12, "source": "s a"},
+            {"name": "Row", "standard": 5, "actual": 10, "source": "s b"}])

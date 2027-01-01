@@ -4,18 +4,20 @@
 # Types A/B/C and D85 Type D straight flared (kind straight), D85 Type E
 # stepped (kind stepped), D86 warped (kind warped).
 #
-# What the family reads from tables: only the steel callouts of the stepped
-# and warped kinds, params.tables.steel (the pack caltrans/2025/d84-wingwall,
-# grid-extracted from D85's TABLE OF REINFORCEMENT FOR TYPE "E" WINGWALLS
-# and D86A's WARPED WINGWALLS and stiffening-beam tables, or the project's
-# tables_file). No B3 table is read: D84's note 1 sends Types A/B/C to
-# B3-1A/1B/1C (Type 1, loading Cases 1, 2 and 3: level ground, a 2:1 slope
-# of 40 ft max rise, a 1-1/2:1 slope of 5 ft max), but a straight wingwall's
-# stem and footing (stem_t_ft, toe_ft, heel_ft, foot_t_ft) are given on the
-# spec, from whichever case the engineer reads, and its steel is the
-# explicit reinf_lb (by reference to the adjoining box). So no loading case
-# is chosen here and no Case-1-only limit applies (roadmap P.13 is B3's).
-# Nothing here is an agency's value.
+# What the family reads from tables: a typed straight wingwall's (D84 Type
+# A, B or C) section, B3 Type 1's row in its loading case, which D84 Note 1
+# sends it to (B3-1A/1B/1C: level ground, a 2:1 slope of 40 ft max rise, a
+# 1-1/2:1 slope of 5 ft max; the pack caltrans/2025/b3-retaining-wall, or
+# the project's tables_file), chosen by wall_h_ft with B3's 6" grace (D84
+# Note 5); and the steel callouts of the stepped and warped kinds,
+# params.tables.steel (the pack caltrans/2025/d84-wingwall, grid-extracted
+# from D85's TABLE OF REINFORCEMENT FOR TYPE "E" WINGWALLS and D86A's WARPED
+# WINGWALLS and stiffening-beam tables, or the project's tables_file). A
+# typed wall's stem_t_ft, toe_ft, heel_ft and foot_t_ft, when given, stand
+# in place of its row's and are recorded as differences; an untyped
+# straight wall's section is those four, given on the spec. A straight
+# wall's steel is the explicit reinf_lb (by reference to the adjoining
+# box). Nothing here is an agency's value.
 #
 # The schema accepts what the build accepts, but for the two exceptions
 # spec_schema's docstring records (stricter JSON types; input physically
@@ -27,9 +29,9 @@ family: culvert-wingwall
 params:
   type: object
   required: [wingwalls]
-  # tables is not in REQUIRED: a straight wingwall reads none, and the
-  # build asks for params.tables.steel only for a stepped or warped one
-  # (the selectors below)
+  # tables is not in REQUIRED: an untyped straight wingwall reads none,
+  # and the build asks for a typed one's B3 group and a stepped or warped
+  # one's params.tables.steel (the selectors below)
   additionalProperties: false
   properties:
     notes: {$ref: "#/$defs/doc"}
@@ -53,8 +55,24 @@ params:
         allOf:
           - if: {properties: {kind: {const: straight}}}
             then:
-              required: [length_ft, wall_h_ft, min_h_ft, stem_t_ft, toe_ft,
-                         heel_ft, foot_t_ft]
+              required: [length_ft, wall_h_ft, min_h_ft]
+              # a typed wall reads its B3-1 row in its case, which is not
+              # assumed (culvert_wingwall._loading_case); an untyped one is
+              # its spec's section
+              if: {required: [type]}
+              then: {required: [loading_case]}
+              else: {required: [stem_t_ft, toe_ft, heel_ft, foot_t_ft]}
+          # a slope case takes the slope's rise, level ground none
+          # (WallSection._slope_rise)
+          - if:
+              required: [loading_case]
+              properties:
+                loading_case:
+                  anyOf:
+                    - {enum: [2, 3]}
+                    - {type: string, pattern: '^\s*[23]\s*(?![\s\S])'}
+            then: {required: [slope_rise_ft]}
+            else: {not: {required: [slope_rise_ft]}}
           - if: {required: [kind], properties: {kind: {const: stepped}}}
             then:
               # D85 dimensions none of these (wingwall_type_e: no defaults)
@@ -76,7 +94,23 @@ params:
           type: {enum: [A, B, C],
                  description: "a straight wingwall's D84 type: its stem
                    and footing are typed as that class, with D84 as
-                   Reference; untyped when absent"}
+                   Reference, and are B3 Type 1's section (D84 Note 1);
+                   untyped when absent"}
+          # WallSection.loading_case: 1, 2 or 3, or its string
+          loading_case:
+            description: "a typed straight wingwall's B3 loading case
+              (D84's Detail of Design Loading Cases): 1, level ground with
+              the live load surcharge (B3-1A); 2, a 2:1 backslope (B3-1B);
+              3, a 1-1/2:1 backslope (B3-1C). Required with a type: no
+              case is assumed"
+            oneOf:
+              - {type: integer, enum: [1, 2, 3]}
+              - {type: string, pattern: '^\s*[123]\s*(?![\s\S])'}
+          slope_rise_ft:
+            type: number
+            minimum: 0
+            description: "cases 2 and 3: the backslope's rise, ft, held to
+              the case's limit (B3-1B 40'-0\" Max, B3-1C 5'-0\" Max)"
           # exception 2 on every dimension below: a zero or negative length
           # or thickness is physically impossible (WarpedStem refuses a
           # length <= 0 itself)
@@ -86,22 +120,29 @@ params:
                         its stiffening-beam column in warped.beam.by_l,
                         rounded up)"}
           wall_h_ft: {type: number, exclusiveMinimum: 0,
-                      description: "culvert wall H at the culvert, ft: the
-                        stem stands wall_h_ft + 0.5 there (the family's
-                        reading of D84). A warped wall's H picks its
+                      description: "the wall's H at the culvert, ft. A
+                        straight wall's stem stands wall_h_ft there, and a
+                        typed one's H picks its B3-1 row, up to 6\" over a
+                        row's H staying on it (D84 Note 5). A warped wall's
+                        stem stands wall_h_ft, and its H picks its
                         warped.wall row, rounded up (D85/D86: for H not
                         shown use the next greater height)"}
           min_h_ft: {type: number, minimum: 0,
                      description: "stem height at the toe, ft"}
           stem_t_ft: {type: number, exclusiveMinimum: 0,
-                      description: "stem thickness, ft (B3-1, T)"}
+                      description: "stem thickness, ft (B3-1, T): a typed
+                        straight wall's at its top, in place of its row's;
+                        an untyped or warped wall's"}
           toe_ft: {type: number, minimum: 0,
-                   description: "footing toe, ft (B3-1, C)"}
+                   description: "footing toe, ft (B3-1, C), in place of a
+                     typed straight wall's row's"}
           heel_ft: {type: number, exclusiveMinimum: 0,
-                    description: "footing heel from the stem front, ft:
-                      footing width = toe_ft + heel_ft"}
+                    description: "footing heel from the stem front, ft
+                      (B3-1, B), in place of a typed straight wall's
+                      row's: footing width = toe_ft + heel_ft"}
           foot_t_ft: {type: number, exclusiveMinimum: 0,
-                      description: "footing thickness, ft (B3-1, F)"}
+                      description: "footing thickness, ft (B3-1, F), in
+                        place of a typed straight wall's row's"}
           heel_toe_ft:
             type: [number, "null"]
             minimum: 0
@@ -196,10 +237,56 @@ params:
 # Every row of the merged tables is held to this format, not only the rows
 # a spec's wingwalls pick. Bar sizes are primitives.BAR_PROPS's, #3 to #11:
 # every callout reaches RebarBuilder, which indexes BAR_PROPS by size.
-# B3 rows a tables_file may carry (type_1_case_1, ...) are not read here.
+# B3 Type 1's groups are read by a typed straight wall, in its case.
 tables:
   type: object
   properties:
+    # written as culvert-headwall.yaml and standard-plan.yaml write them
+    type_1_case_1:
+      type: object
+      required: [table]
+      properties:
+        sheet: &sheet {type: string, description: "the standard plan sheet"}
+        # in the pack; WallSection reads the row's T_ft
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table: &type_1_table
+          type: object
+          minProperties: 1
+          # keys: design H, ft (4, 6, "6"): the selector reads each key
+          # as the build does (float) and names one it cannot read
+          additionalProperties:
+            type: object
+            required: [W_ft, C_ft, B_ft, T_ft, F_ft, batter]
+            properties:
+              W_ft: {type: number, exclusiveMinimum: 0}
+              C_ft: {type: number, minimum: 0}
+              B_ft: {type: number, exclusiveMinimum: 0}
+              T_ft: {type: number, exclusiveMinimum: 0}
+              F_ft: {type: number, exclusiveMinimum: 0}
+              # alignment.parse_batter, as culvert-headwall.yaml holds it
+              batter:
+                anyOf:
+                  - {type: number, const: 0}
+                  - type: string
+                    pattern: '^\s*(([Nn][Oo][Nn][Ee]|[+-]?(0+\.?0*|\.0+)([eE][+-]?[0-9]+)?)?|[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?\s*:\s*[+-]?(?=[.0-9]*[1-9])([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?)\s*$'
+                description: "batter, run:rise (0.5:12) or NONE"
+    # B3-1B (2:1) and B3-1C (1-1/2:1): Type 1's row, the slope's limit
+    # beside it
+    type_1_case_2: &type_1_slope
+      type: object
+      required: [table]
+      # WallSection._slope_rise refuses a slope case without a limit
+      anyOf:
+        - required: [max_slope_rise_ft]
+        - required: [max_retained_height_ft]
+      properties:
+        sheet: *sheet
+        slope: {type: string, description: "the backslope, run:rise"}
+        max_slope_rise_ft: &max {type: number, exclusiveMinimum: 0}
+        max_retained_height_ft: *max
+        stem_top_thickness_ft: {type: number, exclusiveMinimum: 0}
+        table: *type_1_table
+    type_1_case_3: *type_1_slope
     steel:
       type: object
       properties:
@@ -290,6 +377,30 @@ tables:
 # (culvert_wingwall: "needs a steel table (params.tables.steel)"). The
 # where compares kind exactly, as the build does.
 selectors:
+  # a typed straight wall's B3 Type 1 row: WallSection("1", wall_h_ft,
+  # tables, loading_case), with its 0.5 ft grace (B3; D84 Note 5). One
+  # selector per case, matched as WallSection.loading_case reads it
+  - each: "wingwalls[]"
+    where: {kind: {in: [straight], default: straight}, type: [A, B, C],
+            loading_case: {in: ["1"], norm: lower}}
+    steps:
+      - into: type_1_case_1
+      - into: table
+      - {round_up: wall_h_ft, keys: number, grace: 0.5}
+  - each: "wingwalls[]"
+    where: {kind: {in: [straight], default: straight}, type: [A, B, C],
+            loading_case: {in: ["2"], norm: lower}}
+    steps:
+      - into: type_1_case_2
+      - into: table
+      - {round_up: wall_h_ft, keys: number, grace: 0.5}
+  - each: "wingwalls[]"
+    where: {kind: {in: [straight], default: straight}, type: [A, B, C],
+            loading_case: {in: ["3"], norm: lower}}
+    steps:
+      - into: type_1_case_3
+      - into: table
+      - {round_up: wall_h_ft, keys: number, grace: 0.5}
   # D85 Type E: the box's H picks the row, rounded up ("For H not shown,
   # use reinforcement for next greater height"); no grace
   - each: "wingwalls[]"

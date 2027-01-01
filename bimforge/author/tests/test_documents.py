@@ -196,7 +196,7 @@ def test_read_lists_what_an_element_cites(tmp_path):
     (got,) = documents.read(_product(f, "A"))
     assert got == {"document": PLANS, "identification": "24",
                    "description": "E-1", "location": None,
-                   "detail": "note 16", "revision": None,
+                   "detail": "note 16", "basis": None, "revision": None,
                    "reference": True}
 
 

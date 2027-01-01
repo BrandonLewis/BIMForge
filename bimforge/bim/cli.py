@@ -9,6 +9,7 @@
   est-bim takeoff-check --takeoff takeoff.json --ifc model.ifc [--out checked.json]
   est-bim check --ifc model.ifc --element GID --what SET.NAME --sheet S-3 --sheet-value 8 --unit FT --out checked.ifc [--revision R] [--measured V] [--tolerance 0.01] [--by NAME] [--day YYYY-MM-DD]
   est-bim check --ifc model.ifc --list
+  est-bim citations --ifc model.ifc [--json citations.json|-]
   est-bim takeoff-workbook --ifc model.ifc [--ifc more.ifc ...] --map takeoff_map.yaml [--official bid_items.json] --out takeoff.xlsx
   est-bim schedule-read --ifc model.4d.ifc [--schedule NAME] --out schedule.json [--takeoff-map map.yaml --takeoff-out takeoff.json] [--costs-out costs.json]
   est-bim sfca    model.ifc [--flat 0.85] [--split-el EL] [--skip-class IfcPipeSegment,...]
@@ -266,6 +267,36 @@ def _run_takeoff(args) -> int:
     print_warnings(warnings)
     print("\nNext: hand this JSON to the estimating-core push-takeoff skill "
           "(or `est-takeoff plan` for a dry-run push plan).")
+    return 0
+
+
+def _run_citations(args) -> int:
+    """List every product's citations (an alignment's source file too),
+    read back from the model, with the basis of each automatic one (#239),
+    for checking against the plans."""
+    import ifcopenshell
+
+    from bimforge.bim.contract_documents import citations
+
+    try:
+        rows = citations(ifcopenshell.open(args.ifc))
+    except (OSError, RuntimeError, ifcopenshell.Error) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    if args.json:
+        text = json.dumps(rows, indent=2)
+        if args.json == "-":
+            print(text)
+            return 0
+        with open(args.json, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+    for r in rows:
+        print(f"{r['element']} ({r['global_id']}): {r['document']} "
+              f"{r['identification']}"
+              f"{', ' + r['detail'] if r['detail'] else ''}"
+              f" [{r['basis'] or 'basis not recorded'}]")
+    print(f"{len(rows)} citation(s) on "
+          f"{len({r['global_id'] for r in rows})} element(s)")
     return 0
 
 
@@ -2716,6 +2747,13 @@ def main(argv=None) -> int:
                     help="the application the check was made in")
     ck.add_argument("--out", help="output IFC (may be --ifc)")
 
+    ci = sub.add_parser("citations",
+                        help="list what each element cites (plan sheets, "
+                             "standard plans) and why (#239)")
+    ci.add_argument("--ifc", required=True, help="the model")
+    ci.add_argument("--json", help="also write the rows as JSON ('-' for "
+                                   "stdout only)")
+
     w = sub.add_parser("web", help="write the web pages (takeoff, 4D/5D "
                                    "dashboard) and their JSON bundle for an "
                                    "IFC, and optionally serve them")
@@ -3426,6 +3464,8 @@ def main(argv=None) -> int:
             return _run_takeoff_check(args)
         if args.cmd == "check":
             return _run_check(args)
+        if args.cmd == "citations":
+            return _run_citations(args)
         if args.cmd == "web":
             return _run_web(args)
         if args.cmd == "takeoff-workbook":
