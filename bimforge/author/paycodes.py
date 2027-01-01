@@ -42,6 +42,7 @@ from bimforge.author.spatial import (SpatialPartRule, apply_spatial_parts,
 #: The measures a code may sum — the ifc_takeoff contract's quantity names.
 KNOWN_MEASURES = ("GrossVolume", "NetVolume", "GrossArea", "NetArea",
                   "OuterSurfaceArea",  # a coating paid by the face it covers
+                  "FormworkArea",      # a form or strip item, by formed area
                   "Length", "Perimeter", "Width", "Height", "Count",
                   "GrossWeight", "NetWeight", "Weight")
 WEIGHT_MEASURES = ("GrossWeight", "NetWeight", "Weight")

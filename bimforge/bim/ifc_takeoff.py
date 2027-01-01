@@ -58,6 +58,9 @@ MEASURE_DIM = {
     "UndisturbedVolume": "volume", "CompactedVolume": "volume",
     "LooseVolume": "volume",
     "GrossFootPrintArea": "area", "GrossFootprintArea": "area",
+    # formed contact area (G.8): BIMForge_BaseQuantities, form and strip
+    # items pay by it
+    "FormworkArea": "area",
     # weight-paid metal (issue #108): rebar and fabricated steel pay by
     # LB/CWT/TON off IfcQuantityWeight. Deliberately NOT in pick_measure's
     # natural-preference order — weight is opt-in via a declared measure.
@@ -77,6 +80,23 @@ MEASURE_ALIASES = {
     "GrossWeight": ("Weight",),
     "NetWeight": ("Weight",),
 }
+
+
+#: Measures an element must carry when its code pays by them. A form or strip
+#: item read as nothing off an element nobody measured would underpay
+#: without a word, and the singular path would fall back to GrossArea.
+REQUIRED_MEASURES = frozenset({"FormworkArea"})
+
+
+def require_measure(el_name: str, code: str, measure: str | None,
+                    found: str | None) -> None:
+    """Raise when a required measure (REQUIRED_MEASURES) is not on the
+    element its code pays by it."""
+    if measure in REQUIRED_MEASURES and found != measure:
+        raise ValueError(
+            f"'{el_name}' (code {code}) pays by {measure} but carries none: "
+            f"its family or script supplies form_sf, written as "
+            f"{BIMFORGE_SET}.{measure}")
 
 
 def resolve_measure(qtys: dict[str, float], name: str | None) -> Optional[str]:
@@ -617,6 +637,7 @@ def _build_takeoff(model, tmap: dict) -> tuple[dict, list[str]]:
             entries = entries_by_code.get(code)
             if entries is None:
                 measure = pick_measure(qtys, cfg.get("measure"))
+                require_measure(el.Name, code, cfg.get("measure"), measure)
                 if measure is None:
                     warnings.append(f"{el.is_a()} '{el.Name}' (code {code}) "
                                     f"has no usable quantity — skipped")
@@ -636,6 +657,7 @@ def _build_takeoff(model, tmap: dict) -> tuple[dict, list[str]]:
                 continue
             for i, entry in enumerate(entries):
                 measure = resolve_measure(qtys, entry["measure"])
+                require_measure(el.Name, code, entry["measure"], measure)
                 if measure is None:
                     warnings.append(f"{el.is_a()} '{el.Name}' (code {code}) "
                                     f"lacks {entry['measure']} — skipped from "

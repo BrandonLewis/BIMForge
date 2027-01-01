@@ -90,7 +90,8 @@ from bimforge.author.standard_qto import BODY_SET, LEGACY_SETS
 from bimforge.bim.ifc_takeoff import (
     DEFAULT_UNIT, MEASURE_DIM, classifications_of, convert, count_quantity,
     QUANTITY_DIM, normalize_map, quantity_entities, quantity_scale,
-    new_sets_state, resolve_measure, summable_value, _declared, _unit_scales)
+    new_sets_state, require_measure, resolve_measure, summable_value,
+    _declared, _unit_scales)
 
 #: stage -> (IfcCostScheduleTypeEnum, Status)
 STAGES = {"tender": ("TENDER", "PLANNED"),
@@ -539,6 +540,7 @@ def embed_estimate(model, tmap: dict, costs: dict, *,
                 # the takeoff's aliases (#363): a map's plain Weight reads
                 # an element's GrossWeight, and the other way round
                 found = resolve_measure(qtys, measure)
+                require_measure(el.Name, code, measure, found)
                 if found is None:
                     report.elements_missing_measure.append(
                         (el.Name or el.is_a(), code, measure))

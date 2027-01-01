@@ -225,3 +225,13 @@ def test_takeoff_sums_outer_surface_area(tmp_path):
     # foot: 4 ppm, the same on every area measure
     assert row["quantity"] == pytest.approx(120.0, rel=1e-5)
     assert not warnings
+
+def test_a_code_may_pay_by_formworkarea():
+    # a form item by the formed area (G.8), beside the pour by volume, off
+    # one footing; the generated map carries the measure to the takeoff
+    pc = from_dict({**FIXTURE, "codes": {**FIXTURE["codes"],
+        "F-FORM": {"group": "footing", "measure": "FormworkArea", "unit": "SF",
+                   "item_number": "footing.form"}}})
+    el = Element("F1 footing", ifc_class="IfcFooting")
+    assert "F-FORM" in pc.classify(el) and "F-CONC" in pc.classify(el)
+    assert pc.takeoff_map(["F-FORM"])["codes"]["F-FORM"]["measure"] == "FormworkArea"
