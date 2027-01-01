@@ -128,7 +128,9 @@ points', never the Definition's elevMin; points are northing, easting,
 elevation in the file's `<Units>` (USSurveyFoot, foot or metres), scaled to
 the project's foot. A surface not in the file, several with none named, or a
 file in another EPSG code than `project.epsg` is refused. `est-bim
-landxml-surfaces FILE` lists a file's surfaces.
+landxml-surfaces FILE` lists a file's surfaces. The surface cites the file
+it was read from as a document reference (below); `BIMForge_Terrain.Source`
+still names it too, deprecated, until the next release.
 
 `source: earthwork` writes an EXCAVATIONGRADE for each structure excavation
 (an IfcEarthworksCut that is not the roadway's CUT): the faces of the cut
@@ -161,6 +163,9 @@ BACKFILLGRADE as outputs and the EXCAVATIONGRADE it covers as an input, so
 the dig's bottom is gone once the pit is filled. Every 4D reader here
 (`kml --schedule`, the dashboard, the GIS export) reads an input as taken
 away under any task that also has outputs, as Bonsai does.
+[docs/4d-contract.md](docs/4d-contract.md) sets out what a task builds (its
+outputs) and takes away (its inputs), with this dig and backfill worked
+through, and what a reader that plays outputs only gets wrong.
 
 ## What a viewer sees
 
@@ -175,6 +180,30 @@ The IFC is written for FreeCAD, Revit and Bonsai as much as for the takeoff:
   `IfcRailingType`, ...), so twenty posts are twenty occurrences of one
   type with one predefined type, and the standard plan rides in
   `Pset_*Common.Reference` (`Element.psets`).
+- What an element **cites** is a document reference: a plan sheet, a
+  standard plan, a spec section, the file a surface or alignment was read
+  from. One `IfcDocumentInformation` per document, one
+  `IfcDocumentReference` per (document, sheet) shared by every element
+  citing it (Identification the sheet number, Description the drawing
+  code, no Name, as IFC4X3's WR1 asks; a whole file by its Location), and
+  one `IfcRelAssociatesDocument` per (reference, detail cited), the detail
+  its Description. A family sets `Element.documents`; a spec adds them by
+  element name:
+
+  ```yaml
+  documents:
+  - match: "(?i)footing"          # element-name regex; every match applies
+    ifc_class: IfcFooting         # optional
+    document: Contract plans      # the set, standard plan book, spec or file
+    identification: "24"          # the sheet or detail number
+    description: E-1              # optional: the drawing code
+    detail: note 16               # optional: the detail cited on the sheet
+    location: plans.pdf           # optional; needed with no identification
+  ```
+
+  `federate` keeps them, one document and one reference however many
+  sources cite them, and `est-bim check` reads a sheet an element already
+  cites instead of writing it again.
 - Repeated bodies are **instanced** (`IfcMappedItem`,
   `StructureModel.instancing`, spec `outputs.ifc_instancing`).
 - Tessellated bodies have their **coplanar facets merged** into planar
@@ -304,6 +333,9 @@ them to a georeferenced IFC4X3 that was not built with them, such as a
 federated or foreign file. It writes the horizontal layout, an optional
 vertical `profile:`, and stationing referents (`--referents NAME=STA,...` adds
 more), and it writes nothing unless every alignment closes on its traverse.
+A block's `source` (the file `landxml-alignments` read it from) is written
+as a document reference to that file, on add-alignments and in a build that
+names the alignments file in `project.alignments`.
 
 ## GIS (QGIS)
 

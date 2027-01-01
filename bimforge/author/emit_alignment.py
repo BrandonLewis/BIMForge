@@ -218,6 +218,11 @@ def emit_alignments(run, f, models, ctx, site) -> dict:
             station=al.s_start * k)
         run("spatial.reference_structure", f, products=[ifc_al],
             relating_structure=site)
+        if getattr(al, "source", None):
+            # the file it was read from (a LandXML line), cited by the
+            # caller after its GlobalId sweep (#208)
+            out.sources.append((ifc_al, {"document": al.source,
+                                         "location": al.source}))
         curve = api.get_curve(ifc_al)
         key = (id(al), id(prof), id(origin))
         if prof is None:
@@ -234,6 +239,8 @@ class _Directrices:
 
     def __init__(self, f):
         self.f, self.curves, self.flat = f, {}, {}
+        #: [(IfcAlignment, citation)]: the files the lines were read from
+        self.sources = []
 
     def __setitem__(self, key, curve):
         self.curves[key] = curve

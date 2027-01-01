@@ -45,6 +45,9 @@ The spec file:
     ifc_surfaces:           # optional: {layer, IfcClass, category:<c> or
       IfcCovering: {rgb: [0.5, 0.5, 0.5]}  # material:<name>: {rgb, ...}}
                             #  merged over the style pack's
+    documents:              # optional: element-name regex -> what it cites
+      - {match: "(?i)footing", document: Contract plans, identification: "24",
+         description: E-1, detail: note 16}   # (bimforge.bim.documents, #208)
     bodies:                 # optional: element-name regex -> body kind
       - {match: "^existing-grade", body: surface}
     placement:              # optional: put a local-frame family on a line
@@ -414,6 +417,9 @@ def load_spec(path: Path | str) -> dict:
     if spec.get("spatial_parts") is not None:
         from bimforge.author.spatial import parse_rules
         parse_rules(spec["spatial_parts"], f"{path.name}: spatial_parts")
+    if spec.get("documents") is not None:
+        from bimforge.bim.documents import parse_rules as document_rules
+        document_rules(spec["documents"], f"{path.name}: documents")
     # the model's one existing ground (G.9): the terrain: block, and the
     # road corridor's 0.1.132 ground: {source: 3dep} read as one
     notes = []
@@ -664,6 +670,10 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
         # part yet, so these win over the paycodes' spatial_parts.
         from bimforge.author.spatial import apply_spatial_parts, parse_rules
         apply_spatial_parts(model, parse_rules(spec["spatial_parts"]))
+    if spec.get("documents"):
+        # what the elements cite (#208): every rule that matches applies
+        from bimforge.bim import documents
+        documents.apply_rules(model, documents.parse_rules(spec["documents"]))
     if terrain is not None:
         # the ground, once: over the model's footprint unless the family
         # already added it

@@ -14,6 +14,10 @@ LINEAR_PSET = "BIMForge_LinearReference"
 #: test_road_corridor, since a course is typed by its spec's course name
 #: (HMA, AB), not by a class Name
 CORRIDOR = "road-corridor-"
+#: the box culvert's barrel classes (X.6): its example is checked in
+#: test_box_culvert, which builds it once already (an 80 s build of its
+#: bars), so this file need not build it again
+BOX = "box-culvert-"
 
 
 @pytest.fixture(scope="module")
@@ -114,11 +118,12 @@ def test_every_emitted_type_is_a_dictionary_class(dictionary, built):
                 pset = ue.get_pset(el, cp["PropertySet"]) or {}
                 if cp["Code"] in pset and "PredefinedValue" in cp:
                     assert pset[cp["Code"]] == cp["PredefinedValue"]
-    # every class but the corridor's (typed by the spec's course names) is
-    # exercised by the examples; the D90 guardrail class by the 9-26H
-    # headwall, whose family types its guardrail so (P.15)
+    # every class but the corridor's (typed by the spec's course names)
+    # and the box culvert's (checked in test_box_culvert) is exercised by
+    # the examples; the D90 guardrail class by the 9-26H headwall, whose
+    # family types its guardrail so (P.15)
     assert seen == {c["Code"] for c in dictionary["Classes"]
-                    if not c["Code"].startswith(CORRIDOR)}
+                    if not c["Code"].startswith((CORRIDOR, BOX))}
 
 
 def test_every_standard_plan_reference_is_declared(dictionary, built):

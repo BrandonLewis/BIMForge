@@ -321,6 +321,14 @@ def add_alignments(f, alignments: list[dict], tol_ft: float = 0.01,
             failed[ifc_al.Name] = problems
     if failed:
         raise AlignmentGateError(f"gate failed: {failed}")
+    # the file a block was read from (landxml-alignments' `source`), a
+    # reference to the whole file (#208); keyed as _key_alignment keys it
+    from bimforge.bim import documents
+    documents.write(f, [(ifc_al, {"document": al["source"],
+                                  "location": al["source"]})
+                        for (ifc_al, *_), al in zip(made, alignments)
+                        if al.get("source")],
+                    lambda key: stable_ids.stable_id(f, key))
     for ifc_al, *_ in made:
         _key_alignment(f, ifc_al)
     return reports

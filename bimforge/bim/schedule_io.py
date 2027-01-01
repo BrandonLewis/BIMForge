@@ -221,6 +221,10 @@ _MSP_NS = {"p": "http://schemas.microsoft.com/project"}
 _MSP_LINK = {"0": "FF", "1": "FS", "2": "SF", "3": "SS"}
 # LinkLag is tenths of a minute; /10 -> minutes, /60 -> hours, /8 -> work-days
 _MSP_LAG_PER_DAY = 10 * 60 * _XER_WORKDAY_HR
+# LagFormat codes that are a percent of the predecessor's duration (#224):
+# 19 %, 20 e%, 51 %?, 52 e%? (the MSPDI schema's LagFormat values). There
+# LinkLag is whole percent, not tenths of a minute (as MPXJ reads it).
+_MSP_PERCENT_LAG = frozenset({"19", "20", "51", "52"})
 
 
 def from_mspdi(data) -> CanonicalSchedule:
@@ -230,7 +234,9 @@ def from_mspdi(data) -> CanonicalSchedule:
     is display only. ``OutlineNumber`` is the dotted WBS verbatim, so
     hierarchy and summary detection come for free. The project summary task
     (UID 0) is dropped. Lag: ``LinkLag`` tenths-of-minutes at 8 h/day →
-    days (approximate; Start/Finish drive the animation). Resource
+    days (approximate; Start/Finish drive the animation), except a
+    percent ``LagFormat`` (19/20/51/52), whose whole-percent ``LinkLag``
+    lands on ``lag_ratio`` (#224). Resource
     assignments (Resources/Assignments) land on ``task.resources`` as the
     assigned resource NAMES, in document order.
 
@@ -272,11 +278,15 @@ def from_mspdi(data) -> CanonicalSchedule:
             puid = _txt(link, "PredecessorUID")
             if not puid:
                 continue
-            lag = float(_txt(link, "LinkLag") or 0) / _MSP_LAG_PER_DAY
-            deps.append(Dependency(
+            raw = float(_txt(link, "LinkLag") or 0)
+            dep = Dependency(
                 predecessor=puid,
-                type=_MSP_LINK.get(_txt(link, "Type") or "1", "FS"),
-                lag_days=round(lag, 4)))
+                type=_MSP_LINK.get(_txt(link, "Type") or "1", "FS"))
+            if (_txt(link, "LagFormat") or "").strip() in _MSP_PERCENT_LAG:
+                dep.lag_ratio = round(raw / 100, 6)
+            else:
+                dep.lag_days = round(raw / _MSP_LAG_PER_DAY, 4)
+            deps.append(dep)
         start = (_txt(te, "Start") or "")[:10] or None
         finish = (_txt(te, "Finish") or "")[:10] or None
         tasks.append(ScheduleTask(

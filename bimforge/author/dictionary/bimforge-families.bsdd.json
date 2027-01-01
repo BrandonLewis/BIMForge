@@ -1870,6 +1870,50 @@
       ]
     },
     {
+      "Code": "box-culvert-d80-single",
+      "Name": "Single box culvert barrel",
+      "ClassType": "Class",
+      "Definition": "The barrel of a Caltrans \"CAST-IN-PLACE REINFORCED CONCRETE SINGLE BOX CULVERT\": one cell of span S and height H, for maximum earth covers of 10' and 20'.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentCULVERT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D80",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "D80",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ]
+    },
+    {
+      "Code": "box-culvert-d81-double",
+      "Name": "Double box culvert barrel",
+      "ClassType": "Class",
+      "Definition": "The barrel of a Caltrans \"CAST-IN-PLACE REINFORCED CONCRETE DOUBLE BOX CULVERT\": two cells of equal span S and height H, for maximum earth covers of 10' and 20'.",
+      "RelatedIfcEntityNamesList": [
+        "IfcPipeSegment",
+        "IfcPipeSegmentCULVERT"
+      ],
+      "CountryOfOrigin": "US",
+      "DocumentReference": "Caltrans Standard Plan D81",
+      "ClassProperties": [
+        {
+          "Code": "Reference",
+          "PropertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Reference",
+          "PropertySet": "Pset_PipeSegmentTypeCommon",
+          "PredefinedValue": "D81",
+          "IsRequired": true,
+          "Description": "The standard plan the element is built to."
+        }
+      ]
+    },
+    {
       "Code": "pipe-headwall-d89a",
       "Name": "Pipe culvert headwall",
       "ClassType": "Class",

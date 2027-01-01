@@ -28,7 +28,11 @@ placed one element a bar (D80/D81): each culvert's one LB/LF
 "reinforcing" element dropped, its bars all new, the barrels kept their
 ids, and its file-order roots renumbered; and again when its barrels
 were shortened from 40 ft to 10 ft (the bars past 10 ft dropped, every
-element left kept its id, the file-order roots renumbered). The D90
+element left kept its id, the file-order roots renumbered); and again when
+its bars were laid out clear of each other under the owner's rulings
+(spacing a maximum, AASHTO's clearance, the hooks and legs in the outer
+mat; 23 new bars, every element kept its id, the file-order roots
+renumbered). The D90
 headwall's roots were re-recorded when its
 Type 836A rail took its own pay codes (G.2e): three classification
 relationships were added in the file-order sweep, ahead of six roots (the

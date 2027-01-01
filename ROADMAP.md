@@ -66,7 +66,7 @@ reaches the takeoff with the same classification, type names and properties.
 | X.3 | IFC2X3 refused by name (`ifc_takeoff.require_supported_schema`). | Done in #48 |
 | X.4 | Families read their type names and standard-plan references from the dictionary; the string literals in `rail_run.py`, `barrier_template.py` and `headwall_926.py` go. | Done (`bimforge.author.family_dictionary`) |
 | X.5 | Section size as a property. It is baked into type names today ("B11-51 post HSS2x2x3/16"), so the dictionary can only match by name prefix. Write it as an IfcMaterialProfileSet on the type (an HSS 2x2x3/16 IfcRectangleHollowProfileDef under "B11-51 post"), after the C.5 readers unwrap set usages. The governing material goes first: readers (`governing_material`, and IFC readers generally) take the first. | Parked 2026-11-25: not on the path to a whole job from parameter files. Taken up again when a model has to be exchanged with a design office |
-| X.6 | Type the untyped families. The retaining wall, box culvert, headwalls, wingwalls, approach slab and bridge emit plain walls, footings and bars with no type, so the dictionary has nothing to name. Wall and slab types carry an IfcMaterialLayerSet, their occurrences the usage, after the C.5 readers unwrap set usages; the governing layer goes first. | Retaining wall (B3) typed: wall and footing types per wall type, with the B3 sheet as Reference; layer sets on the constant-thickness stems (1A, 6A, 6B), a plain material on the battered stems and the footings, as IFC's wall concept has it. Approach slab (B9) typed: a slab type per B9 type (B9-1 to B9-4), the sheet as Reference, its design span, abutment and movement rating its dimensions. Culvert wingwall typed: a straight wingwall by its `type` as D84 Type A, B or C (stem and footing), the stepped kind as D85 Type E (each step, the apron, the cutoff wall), the warped kind as D86A (stem, footing, stiffening beam as HATSTONE, toe cutoff), each with its sheet as Reference. Pipe headwall (D89) typed: the wall and footing (an "L" headwall's return leg the same) by their loading case's sheet, D89A for Case I and D89B for Cases II and III, the sheet as Reference. Culvert headwall (D90) typed: the panel and footing as Types A and B's one wall (Type A/B, whatever its wings) or Type C's (`wall_type: C`), each wingwall as a D90 Type A or B wingwall by its own type, Type C's cutoff wall, D90 as Reference; the rail as B11-80's Type 836A, the barrier on a wall. The other families after |
+| X.6 | Type the untyped families. The retaining wall, box culvert, headwalls, wingwalls, approach slab and bridge emit plain walls, footings and bars with no type, so the dictionary has nothing to name. Wall and slab types carry an IfcMaterialLayerSet, their occurrences the usage, after the C.5 readers unwrap set usages; the governing layer goes first. | Retaining wall (B3) typed: wall and footing types per wall type, with the B3 sheet as Reference; layer sets on the constant-thickness stems (1A, 6A, 6B), a plain material on the battered stems and the footings, as IFC's wall concept has it. Approach slab (B9) typed: a slab type per B9 type (B9-1 to B9-4), the sheet as Reference, its design span, abutment and movement rating its dimensions. Culvert wingwall typed: a straight wingwall by its `type` as D84 Type A, B or C (stem and footing), the stepped kind as D85 Type E (each step, the apron, the cutoff wall), the warped kind as D86A (stem, footing, stiffening beam as HATSTONE, toe cutoff), each with its sheet as Reference. Pipe headwall (D89) typed: the wall and footing (an "L" headwall's return leg the same) by their loading case's sheet, D89A for Case I and D89B for Cases II and III, the sheet as Reference. Culvert headwall (D90) typed: the panel and footing as Types A and B's one wall (Type A/B, whatever its wings) or Type C's (`wall_type: C`), each wingwall as a D90 Type A or B wingwall by its own type, Type C's cutoff wall, D90 as Reference; the rail as B11-80's Type 836A, the barrier on a wall. Box culvert (D80) typed: each barrel an IfcPipeSegment CULVERT, as the Caltrans pack's D80 and D81 classes have it, of the single (D80) or double (D81) barrel type by its cells, the sheet as Reference; the bars keep the writer's reinforcing-bar type. The other families after |
 | X.7 | Revit and Tekla: IFC4 export presets and property mappings generated from the dictionary, then run `takeoff.ids` on real exports from both. Not yet checked: how much each tool takes from a file. | Parked 2026-11-25: not on the path to a whole job from parameter files. Taken up again when a model has to be exchanged with a design office |
 | X.8 | An `est-bim` subcommand that runs the contract, so a user needs no separate checker. | Done with C.11 in #133 (0.1.134): `est-bim validate` runs `takeoff.ids` (and any `--ids` document; `takeoff-coverage.ids` advisory) |
 | X.10 | A FootPrint subcontext (audit Phase 1), in the PR of the first family that draws a FootPrint shape or the first reader that uses one: plan sheets reading outlines from the IFC, or an X.7 export showing Revit/Tekla plan views take it. Nothing writes or reads one today. Key the new context explicitly, as the Axis one is, so no pinned GlobalId moves. | Later |
@@ -234,7 +234,7 @@ what those rows still owe. A family is ready when its row is full.
 | Type 732SW barrier | 50 of 56 | 50 of 56 | none | none | 3 of 56 | 33 of 56 |
 | Type 842 barrier | 3 of 9 | 3 of 9 | none | none | 3 of 9 | 6 of 9 |
 | Bridge (standard) | none | none | none | none | none | all |
-| Box culvert (D80) | none | none | none | none | none | none |
+| Box culvert (D80) | all | all | none | none | none | all |
 | Culvert wingwall (D84) | all | all | none | none | none | all |
 | Pipe headwall (D89) | all | all | all | 5 of 8 | all | all |
 | Culvert headwall (D90) | all | all | 8 of 9 | none | 8 of 9 | all |
@@ -260,11 +260,12 @@ but for its formulas: its walls and footings are typed and classed by
 their loading case's sheet (D89A, or D89B for Cases II and III), carry
 their row's dimensions and a route, and the footings and an "L"
 headwall's return stem take the box formula; the main stem, voided by
-its pipes, has no width or height to take it. The rest carry the standard quantity set,
-whole or in part,
-and little else (the D80 box culvert not even that): they lack their types
-first (X.6), and the class reference, dimensions and formulas that ride on
-them.
+its pipes, has no width or height to take it. The D80 box culvert's
+barrels are typed and classed by their cells' sheet (D80 single, D81
+double) and carry the standard quantity set; its bars keep the writer's
+reinforcing-bar type. The rest carry the standard quantity set, whole or in
+part, and little else: they lack their types first (X.6), and the class
+reference, dimensions and formulas that ride on them.
 
 ## Whole-job families
 
