@@ -186,3 +186,43 @@ def test_wall_runs_along_its_bearing_in_the_model_frame():
     # toe C = 2 ft to the Lt (west), heel B = 4 ft to the Rt (east)
     assert min(xs) == pytest.approx(-2.0) and max(xs) == pytest.approx(4.0)
     assert run_pre(m).passed
+
+
+def test_a_battered_stem_is_built_as_its_true_section():
+    """A battered row's stem is plumb on the line of layout and leans at the
+    back, T at the top of wall and T + batter x h at the top of footing; a
+    straight slice is one extrusion of that trapezoid. Its quantities are
+    the mean section's, as they were: Width is the thickness at mid-height."""
+    import copy
+
+    from bimforge.author.primitives import BatteredSlice, Prism, exact_of
+    params = copy.deepcopy(PARAMS)
+    params["tables"]["type_1_case_1"]["table"][10]["batter"] = "0.5:12"
+    b = 0.5 / 12.0
+    m = build(params, CTX)
+    stems = [e for e in m.elements if "retaining wall stem" in e.name]
+    assert [type(e.geometry) for e in stems] == [Prism] * 4 + [BatteredSlice] * 4
+    for e in stems[4:]:
+        q, h = e.quantities, e.quantities["height_ft"]
+        assert h == pytest.approx(8.0)
+        assert q["width_ft"] == pytest.approx(1.0 + b * h / 2.0)
+        assert q["volume_cf"] == pytest.approx(8.0 * (1.0 + b * h / 2.0) * h)
+        assert q["area_sf"] == pytest.approx(8.0 * (1.0 + b * h / 2.0))
+        assert q["perimeter_ft"] == pytest.approx(
+            2 * (8.0 + 1.0 + b * h / 2.0))
+        assert e.dimensions["StemBaseThickness"] == pytest.approx(1.0 + b * h)
+        d = e.geometry.body_solids()[0]
+        zs = [v[2] for v in d["verts"]]
+        xs = lambda z: sorted({round(v[0], 9) for v in d["verts"]
+                               if v[2] == pytest.approx(z)})
+        assert max(zs) - min(zs) == pytest.approx(h)
+        # front_side Lt on a N 0 E line: the front at x = 0, the back to +x
+        assert xs(min(zs)) == pytest.approx([0.0, 1.0 + b * h])
+        assert xs(max(zs)) == pytest.approx([0.0, 1.0])
+        ex = exact_of(d)
+        assert ex is not None
+        assert [c for pt in ex["profile"] for c in pt] == pytest.approx(
+            [0.0, 0.0, 1.0 + b * h, 0.0, 1.0, h, 0.0, h])
+    # the unbattered half is untouched
+    assert stems[0].quantities["volume_cf"] == pytest.approx(8.0 * 1.0 * 8.0)
+    assert run_pre(m).passed

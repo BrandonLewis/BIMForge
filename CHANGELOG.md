@@ -4,6 +4,20 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For model readers: a battered stem is built battered.**
+A B3 retaining wall stem whose table row gives a batter was written as a
+plumb-sided box at its mid-height thickness: the right volume, the wrong
+shape, too thin at the top of footing and too thick at the top of wall by
+half the batter's run. It is now its true section, the front face plumb on
+the line of layout and the back face leaning from T at the top of wall to
+T + batter x h at the top of footing. A straight slice is still one
+`IfcExtrudedAreaSolid`, now the trapezoid swept along the run; on a curve
+its ends are radial and it is written as its faces. The quantities are the
+mean section's and do not change (Width is the thickness at mid-height, so
+Length x Width x Height is still the volume), nor do the GlobalIds; an
+unbattered stem is untouched. `BatteredSlice` in `primitives` is the new
+solid, and `ops.wingwall_section` returns one for a battered row.
+
 **For model readers: what an element cites is a document reference (#208).**
 A plan sheet, a standard plan, a spec section or the file a surface or an
 alignment was read from is now written as IFC's own record of it, not only
