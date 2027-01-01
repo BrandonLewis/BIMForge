@@ -318,6 +318,9 @@ def base_quantities(el, ft_to_m: float):
     if q.get("surface_sf") is not None:
         out.append(("IfcQuantityArea", "OuterSurfaceArea",
                     q["surface_sf"] * ft_to_m ** 2))
+    if q.get("form_sf") is not None:
+        out.append(("IfcQuantityArea", "FormworkArea",
+                    q["form_sf"] * ft_to_m ** 2))
     w = el.weight_lb
     if w is not None:
         out.append(("IfcQuantityWeight", "GrossWeight", w * 0.45359237))  # kg
@@ -2587,7 +2590,7 @@ def emit_combined_ifc(models, path: str, paycodes=None, *,
                     name="Qto_BaseQuantities")))
             placed = place(ctx.schema, ifc_class, computed, family_sets,
                            ft_to_m=ctx.ft_to_m, volume_formula=formula,
-                           label=el.name)
+                           form_formula=el.form_formula, label=el.name)
             for qset in [s for s in placed if family_sets.get(s)]:
                 write_set(f, product, qset, placed.pop(qset))
             if placed:

@@ -296,10 +296,16 @@ def test_each_headwall_is_typed_by_its_loading_cases_sheet(
     assert {n: _type(el) for n, el in els.items()} == {
         "HW1 headwall stem": wall, "HW1 headwall footing": foot,
         "HW1 headwall return stem": wall, "HW1 headwall return footing": foot}
+    # G.8: the stem stands clear of the return, so it forms both ends; the
+    # footing's far end bears on the return footing and is not formed
+    corner = {"FormSurfaces": 3, "FormedFaces": "front, back, start"}
     assert els["HW1 headwall stem"].psets == {
-        "Pset_WallCommon": {"Reference": sheet}}
+        "Pset_WallCommon": {"Reference": sheet},
+        "BIMForge_Formwork": {"FormSurfaces": 4,
+                              "FormedFaces": "front, back, start, end"}}
     assert els["HW1 headwall footing"].psets == {
-        "Pset_FootingCommon": {"Reference": sheet}}
+        "Pset_FootingCommon": {"Reference": sheet},
+        "BIMForge_Formwork": corner}
     # IFC's retaining wall, the main leg's as the return leg's
     assert {el.predefined_type for el in els.values()} == {
         "RETAININGWALL", "STRIP_FOOTING"}
@@ -386,3 +392,119 @@ def test_each_element_says_what_it_read_so_it_is_routed():
     mod.assign_routes(m, [], "D89",
                       baseline=caltrans.load_table("d89-pipe-headwall"))
     assert {el.route for el in _poured(m).values()} == {"standard"}
+
+
+def test_formwork_by_face_g8():
+    """G.8: the straight stem forms both faces less its openings and both
+    ends; the footing is a box and takes the sheet's four-surface formula."""
+    from bimforge.author.formwork import ring_area
+    m = build(PARAMS, CTX)
+    stem = m.element("HW1 headwall stem")
+    foot = m.element("HW1 headwall footing")
+    L = foot.quantities["length_ft"]
+    W, F = foot.quantities["width_ft"], foot.quantities["height_ft"]
+    assert foot.quantities["form_sf"] == pytest.approx(2 * L * F + 2 * W * F)
+    assert foot.form_formula == "2 * Length * Height + 2 * Width * Height"
+    sec_t = stem.dimensions["StemThickness"]
+    hole = sum(ring_area(r) for r in stem.geometry.voids)
+    zs = [p[1] for p in stem.geometry.profile]
+    h = max(zs) - min(zs)
+    assert stem.quantities["form_sf"] == pytest.approx(
+        2 * (L * h - hole) + 2 * sec_t * h, rel=1e-3)
+    assert stem.form_formula is None
+    assert stem.psets["BIMForge_Formwork"]["FormSurfaces"] == 4
+
+
+@pytest.mark.parametrize("return_len", [8.0, 2.0, 0.5])
+def test_the_return_footing_bears_on_what_it_covers_g8(return_len):
+    """G.8: an L headwall's footings meet over the return footing's own
+    length, at most W. A return as long as W covers the main footing's
+    whole end; a shorter one builds too, and leaves the rest of that end
+    formed."""
+    import copy
+    params = copy.deepcopy(PARAMS)
+    params["headwalls"][0].update(form="L", return_len_ft=return_len)
+    m = build(params, CTX)
+    foot = m.element("HW1 headwall footing")
+    ret = m.element("HW1 headwall return footing")
+    L = foot.quantities["length_ft"]
+    W, F = foot.quantities["width_ft"], foot.quantities["height_ft"]
+    bears = min(return_len, W) * F
+    # the return footing: both sides less the contact, and both ends
+    assert ret.quantities["form_sf"] == pytest.approx(
+        2 * return_len * F - bears + 2 * W * F)
+    assert ret.form_formula is None
+    # the stems stand C apart at the corner (the return starts at x = L + C),
+    # so neither bears on the other: the return stem forms all four faces,
+    # 2 R h + 2 T h (D89 Case I, 4.6 ft: T = 10 in, h = 5 ft 8 in), and the
+    # main stem 2 (L h - the pipe) + 2 T h, its far end with the rest
+    T, h = 10.0 / 12.0, 5.0 + 8.0 / 12.0
+    rstem = m.element("HW1 headwall return stem")
+    assert rstem.quantities["form_sf"] == pytest.approx(
+        2 * return_len * h + 2 * T * h, rel=1e-4)
+    assert rstem.form_formula == "2 * Length * Height + 2 * Width * Height"
+    stem = m.element("HW1 headwall stem")
+    pipe = math.pi * 1.0 ** 2           # the 24 in pipe, less its polygon's
+    assert stem.quantities["form_sf"] == pytest.approx(
+        2 * (L * h - pipe) + 2 * T * h, rel=2e-3)
+    assert stem.psets["BIMForge_Formwork"]["FormedFaces"] ==         "front, back, start, end"
+    if return_len >= W:
+        assert foot.psets["BIMForge_Formwork"]["FormedFaces"] == \
+            "front, back, start"
+        assert foot.quantities["form_sf"] == pytest.approx(2 * L * F + W * F)
+        assert foot.form_formula == "2 * Length * Height + Width * Height"
+    else:
+        assert foot.psets["BIMForge_Formwork"]["FormedFaces"] == \
+            "front, back, start, end"
+        assert foot.quantities["form_sf"] == pytest.approx(
+            2 * L * F + 2 * W * F - bears)
+        assert foot.form_formula is None
+    assert run_pre(m).passed
+
+
+def test_formwork_area_and_its_formula_are_written_g8(tmp_path):
+    """G.8: FormworkArea is written in BIMForge_BaseQuantities, in m2, with
+    the sheet's formula on a box and none on the voided stem. An L headwall
+    with an 8 ft return (D89 Case I, 4.6 ft: W = 5 ft 4 in, F = 1 ft,
+    T = 10 in, h = 5 ft 8 in), read back from the file."""
+    import copy
+    ifcopenshell = pytest.importorskip("ifcopenshell")
+    import ifcopenshell.util.unit as uu
+    from bimforge.author.emit_ifc import emit_ifc
+    params = copy.deepcopy(PARAMS)
+    params["headwalls"][0].update(form="L", return_len_ft=8.0)
+    out = tmp_path / "hw.ifc"
+    emit_ifc(build(params, CTX), str(out), allow_local=True)
+    f = ifcopenshell.open(str(out))
+    m2 = uu.calculate_unit_scale(f, "AREAUNIT")
+    sf = 0.3048 ** 2
+
+    def form(name):
+        (el,) = [e for e in f.by_type("IfcElement") if e.Name == name]
+        (q,) = [q for rel in el.IsDefinedBy
+                if rel.is_a("IfcRelDefinesByProperties")
+                and rel.RelatingPropertyDefinition.Name
+                == "BIMForge_BaseQuantities"
+                for q in rel.RelatingPropertyDefinition.Quantities
+                if q.Name == "FormworkArea"]
+        return q.AreaValue * m2 / sf, q.Formula
+
+    L, W, F, R = 8.0, 5.0 + 4.0 / 12.0, 1.0, 8.0
+    T, h = 10.0 / 12.0, 5.0 + 8.0 / 12.0
+    # main footing: both sides and its free end, the far end on the return
+    area, formula = form("HW1 headwall footing")
+    assert area == pytest.approx(2 * L * F + W * F, rel=1e-4)
+    assert formula == "2 * Length * Height + Width * Height"
+    # return stem: a box, all four faces
+    area, formula = form("HW1 headwall return stem")
+    assert area == pytest.approx(2 * R * h + 2 * T * h, rel=1e-4)
+    assert formula == "2 * Length * Height + 2 * Width * Height"
+    # return footing: its inner side less W x F, so no formula
+    area, formula = form("HW1 headwall return footing")
+    assert area == pytest.approx(2 * R * F - W * F + 2 * W * F, rel=1e-4)
+    assert formula is None
+    # main stem: the 24 in pipe off both faces, so no formula
+    area, formula = form("HW1 headwall stem")
+    assert area == pytest.approx(
+        2 * (L * h - math.pi * 1.0 ** 2) + 2 * T * h, rel=2e-3)
+    assert formula is None

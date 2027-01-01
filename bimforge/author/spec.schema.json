@@ -39,6 +39,35 @@
     "doc": {
       "description": "documentation only: the family never reads it"
     },
+    "formwork_choice": {
+      "description": "the faces of an element that are formed (G.8): the estimator's surface count (0 none, 1 soffit, 2 both sides, 3 both sides and one end, 4 both sides and both ends, 5 sides, ends and soffit), or a list of faces (front, back, start, end, soffit)",
+      "oneOf": [
+        {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "type": "integer"
+        },
+        {
+          "items": {
+            "enum": [
+              "front",
+              "back",
+              "start",
+              "end",
+              "soffit"
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      ]
+    },
     "params/approach-slab": {
       "additionalProperties": false,
       "anyOf": [
@@ -3349,6 +3378,24 @@
                   "l"
                 ]
               },
+              "formwork": {
+                "additionalProperties": false,
+                "properties": {
+                  "footing": {
+                    "$ref": "#/$defs/formwork_choice"
+                  },
+                  "return_footing": {
+                    "$ref": "#/$defs/formwork_choice"
+                  },
+                  "return_stem": {
+                    "$ref": "#/$defs/formwork_choice"
+                  },
+                  "stem": {
+                    "$ref": "#/$defs/formwork_choice"
+                  }
+                },
+                "type": "object"
+              },
               "length_ft": {
                 "exclusiveMinimum": 0,
                 "type": "number"
@@ -5268,6 +5315,18 @@
                 "required": [
                   "steps"
                 ],
+                "type": "object"
+              },
+              "formwork": {
+                "additionalProperties": false,
+                "properties": {
+                  "footing": {
+                    "$ref": "#/$defs/formwork_choice"
+                  },
+                  "stem": {
+                    "$ref": "#/$defs/formwork_choice"
+                  }
+                },
                 "type": "object"
               },
               "front_side": {
