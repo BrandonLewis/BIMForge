@@ -13,9 +13,12 @@ the line of layout and the back face leaning from T at the top of wall to
 T + batter x h at the top of footing. A straight slice is still one
 `IfcExtrudedAreaSolid`, now the trapezoid swept along the run; on a curve
 its ends are radial and it is written as its faces. The quantities are the
-mean section's and do not change (Width is the thickness at mid-height, so
-Length x Width x Height is still the volume), nor do the GlobalIds; an
-unbattered stem is untouched. `BatteredSlice` in `primitives` is the new
+mean section's: on a straight slice they do not change (Width is the
+thickness at mid-height, so Length x Width x Height is still the volume).
+On a curve the volume, and the GrossArea taken from it, are now those of the
+faces written, which differ from the old box's in the fifth figure (2 parts
+in 100,000 on a 200 ft radius). GlobalIds do not change, and an unbattered
+stem is untouched. `BatteredSlice` in `primitives` is the new
 solid, and `ops.wingwall_section` returns one for a battered row.
 
 **For model readers: what an element cites is a document reference (#208).**
