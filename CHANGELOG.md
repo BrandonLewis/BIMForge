@@ -47,8 +47,16 @@ as the estimating sheet's surface count (0 none, 1 soffit, 2 both sides, 3
 both sides and one end, 4 both sides and both ends, 5 sides, ends and
 soffit) or a list of faces; both are in `spec.schema.json`. `FormworkArea`
 takes a Formula only on a true box forming one of those face sets, so a
-battered or voided stem carries the measured area and none. Nothing reads
-the quantity into a takeoff yet, and the other families do not write it.
+battered or voided stem carries the measured area and none. The other
+families do not write it yet.
+
+**For estimators: a takeoff pays a form or strip item by its formed area.**
+`FormworkArea`, which the B3 retaining wall and the D89 pipe headwall now
+write (G.8, above), is a measure a takeoff map, a paycodes file or
+`est-bim estimate5d` can name, so a form or strip cost item's quantity is
+each element's own formed area. An element whose code pays by
+`FormworkArea` but carries none is an error that names it. It is not read
+as zero, and a single-measure code no longer falls back to GrossArea.
 
 **For model readers: a battered stem is built battered.**
 A B3 retaining wall stem whose table row gives a batter was written as a
