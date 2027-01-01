@@ -271,8 +271,9 @@ def _run_takeoff(args) -> int:
 
 
 def _run_citations(args) -> int:
-    """List every element's citations, read back from the model, with the
-    basis of each automatic one (#239), for checking against the plans."""
+    """List every product's citations (an alignment's source file too),
+    read back from the model, with the basis of each automatic one (#239),
+    for checking against the plans."""
     import ifcopenshell
 
     from bimforge.bim.contract_documents import citations
@@ -293,7 +294,7 @@ def _run_citations(args) -> int:
         print(f"{r['element']} ({r['global_id']}): {r['document']} "
               f"{r['identification']}"
               f"{', ' + r['detail'] if r['detail'] else ''}"
-              f" [{r['basis'] or 'cited by the spec'}]")
+              f" [{r['basis'] or 'basis not recorded'}]")
     print(f"{len(rows)} citation(s) on "
           f"{len({r['global_id'] for r in rows})} element(s)")
     return 0

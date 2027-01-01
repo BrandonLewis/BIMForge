@@ -4,8 +4,9 @@ each element cites the standard plan sheet its family class fixes.
 Each test writes a real IFC with emit_ifc (or a spec build) and reads it
 back with ifcopenshell. The family classes are the shipped dictionary's:
 pipe-guardrail-d90 fixes D90 (2025 Standard Plans D90), concrete-barrier-
-836a fixes B11-80 (2025 Standard Plans B11-80), and b11-51-post fixes no
-sheet (its DocumentReference names B11-51, its Reference none).
+836a fixes B11-80 (2025 Standard Plans B11-80), b11-51-post fixes B11-51 by
+its DocumentReference alone (it has no Reference), and road-corridor-path-
+fence fixes none (its DocumentReference is the Highway Design Manual).
 """
 from __future__ import annotations
 
@@ -30,7 +31,8 @@ from bimforge.bim import documents  # noqa: E402
 STD = "Caltrans 2025 Standard Plans"
 RAIL = "pipe-guardrail-d90"           # Pset_RailingCommon.Reference D90
 BARRIER = "concrete-barrier-836a"     # Pset_WallCommon.Reference B11-80
-POST = "b11-51-post"                  # no Reference
+POST = "b11-51-post"                  # no Reference; "... Plan B11-51"
+FENCE = "road-corridor-path-fence"    # no Reference; HDM Index 1003.4
 
 
 def _ctx(schema="IFC4X3_ADD2"):
@@ -40,8 +42,8 @@ def _ctx(schema="IFC4X3_ADD2"):
                           schema=schema)
 
 
-IFC = {RAIL: "IfcRailing", BARRIER: "IfcWall", POST: "IfcMember", None:
-       "IfcFooting"}
+IFC = {RAIL: "IfcRailing", BARRIER: "IfcWall", POST: "IfcMember",
+       FENCE: "IfcRailing", None: "IfcFooting"}
 
 
 def _el(name, cls, x=0.0, cites=()):
@@ -87,13 +89,14 @@ def test_an_element_cites_the_sheet_its_family_class_fixes(tmp_path):
     m = _model(("rail", RAIL), ("barrier", BARRIER), ("post", POST),
                ("pad", None))
     n, lines = _cite(m)
-    assert (n, lines) == (2, [])
+    assert (n, lines) == (3, [])
     f = _emit(tmp_path, m)
     assert _cited(f) == {
         "rail": [(STD, "D90", f"family class {RAIL}")],
         "barrier": [(STD, "B11-80", f"family class {BARRIER}")],
-        # a class that fixes no sheet, and no class: nothing, silently
-        "post": [], "pad": []}
+        # no Reference: the sheet its DocumentReference names
+        "post": [(STD, "B11-51", f"family class {POST}")],
+        "pad": []}                      # no class: nothing, silently
     (info,) = f.by_type("IfcDocumentInformation")
     assert (info.Identification, info.Name) == (STD, STD)
     rels = {r.RelatingDocument.Identification: r
@@ -145,6 +148,32 @@ def test_a_sheet_the_edition_does_not_list_is_not_cited():
     assert lines == [f"warning: family class {RAIL} fixes standard plan "
                      f"sheet D90 but {STD} has no sheet D90: not cited on "
                      f"1 element(s)"]
+
+
+def test_a_class_without_a_reference_fixes_the_sheet_it_names():
+    """The Reference wins; without one, the DocumentReference names the
+    sheet only as "<family_document> S", the agency's own."""
+    plan = "Caltrans Standard Plan"
+    assert cd.plan_sheets(POST, f"{plan} B11-51", plan) == ["B11-51"]
+    assert cd.plan_sheets(RAIL, f"{plan} B11-80", plan) == ["D90"]
+    assert cd.plan_sheets(POST, f"{plan} B11-51",
+                          "Example County Standard Plan") == []
+    assert cd.plan_sheets(FENCE, "Caltrans Highway Design Manual, Index "
+                          "1003.4", plan) == []
+    assert cd.plan_sheets(POST, f"{plan}s B11-51", plan) == []
+    # a class that fixes no sheet cites nothing, silently
+    m = _model(("fence", FENCE))
+    assert _cite(m) == (0, []) and m.elements[0].documents == []
+
+
+def test_a_named_sheet_the_edition_does_not_list_is_not_cited():
+    short = cd.parse({"standard_plans": {
+        "document": STD, "family_document": "Caltrans Standard Plan",
+        "sheets": ["D90"]}})
+    m = _model(("post", POST), ("post 2", POST))
+    assert _cite(m, short) == (0, [
+        f"warning: family class {POST} fixes standard plan sheet B11-51 but "
+        f"{STD} has no sheet B11-51: not cited on 2 element(s)"])
 
 
 def test_only_a_common_sets_reference_is_a_sheet(monkeypatch):
@@ -389,6 +418,31 @@ def test_the_citations_report_reads_the_model(shipped, tmp_path, capsys):
     assert (f"{wall['element']} ({wall['global_id']}): {STD} D90 "
             f"[family class culvert-headwall-d90-type-c]") in text
     assert f"{len(rows)} citation(s) on {len(rows)} element(s)" in text
+
+
+def test_the_report_reads_every_product_and_names_no_basis_it_lacks(
+        shipped, tmp_path, capsys):
+    """An alignment cites the file it was read from (add_alignment), with
+    no basis: the report lists it, and does not say the spec cited it."""
+    from bimforge.bim.cli import main
+    f = ifcopenshell.open(str(shipped[1]))       # a copy: the fixture's stays
+    al = f.create_entity("IfcAlignment", GlobalId=ifcopenshell.guid.new(),
+                         Name="Route A")
+    documents.write(f, [(al, {"document": "route.xml",
+                              "location": "route.xml"})],
+                    lambda key: ifcopenshell.guid.new())
+    ifc = tmp_path / "aligned.ifc"
+    f.write(str(ifc))
+    rows = cd.citations(ifcopenshell.open(str(ifc)))
+    assert [r for r in rows if r["global_id"] == al.GlobalId] == [{
+        "element": "Route A", "global_id": al.GlobalId,
+        "ifc_class": "IfcAlignment", "document": "route.xml",
+        "identification": "route.xml", "detail": None, "basis": None}]
+    assert main(["citations", "--ifc", str(ifc)]) == 0
+    text = capsys.readouterr().out
+    assert (f"Route A ({al.GlobalId}): route.xml route.xml "
+            f"[basis not recorded]") in text
+    assert "cited by the spec" not in text
 
 
 def test_the_takeoff_carries_each_elements_citations(shipped):

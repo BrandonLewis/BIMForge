@@ -32,9 +32,12 @@ Step 1 cites standard plans: an element whose family dictionary class fixes
 a standard plan sheet S (its `Pset_*Common.Reference`) cites S of the
 declared standard plans, with the basis "family class <code>", only when
 the class names that plan as "<family_document> S" (the agency agrees) and
-the edition lists S. A class that fixes no sheet cites nothing; one that
-names another agency's plan, or a sheet the edition does not list, cites
-nothing and is warned of, by class and sheet. Nothing is guessed.
+the edition lists S. A class with no Reference fixes the sheet its
+DocumentReference names as "<family_document> S" (the B11-51 handrail's
+parts), and the edition must list it too. A class that fixes no sheet cites
+nothing; one that names another agency's plan, or a sheet the edition does
+not list, cites nothing and is warned of, by class and sheet. Nothing is
+guessed.
 """
 from __future__ import annotations
 
@@ -178,13 +181,24 @@ def class_sheets(code: str) -> list[str]:
                    if COMMON.match(pset) and "Reference" in props})
 
 
+def plan_sheets(code: str, named: str, family_document: str) -> list[str]:
+    """The standard plan sheets the class `code` fixes: its Reference
+    (class_sheets), or, without one, the sheet its DocumentReference `named`
+    names as "<family_document> S". [] when it fixes none."""
+    sheets = class_sheets(code)
+    if sheets:
+        return sheets
+    m = re.fullmatch(re.escape(family_document) + r" (\S+)", named)
+    return [m.group(1)] if m else []
+
+
 def standard_plan_citations(model, plans: dict | None, log=None) -> int:
     """Cite, on every element of `model`, the standard plan sheet its
     family class fixes, of `plans` (a parsed standard_plans section; None
-    cites nothing). Each citation's basis is "family class <code>". A class
-    naming another plan, or a sheet `plans` does not list, is warned of
-    once per (class, sheet) and cites nothing. Returns how many were
-    added."""
+    cites nothing), by plan_sheets. Each citation's basis is "family class
+    <code>". A class naming another plan, or a sheet `plans` does not list,
+    is warned of once per (class, sheet) and cites nothing. Returns how
+    many were added."""
     if plans is None:
         return 0
     from bimforge.author import family_dictionary as fd
@@ -196,7 +210,7 @@ def standard_plan_citations(model, plans: dict | None, log=None) -> int:
         if not code or not fd.has_class(code):
             continue
         named = fd.classes()[code].get("DocumentReference") or ""
-        for sheet in class_sheets(code):
+        for sheet in plan_sheets(code, named, plans["family_document"]):
             if named != f"{plans['family_document']} {sheet}":
                 why = (f"names its plan as {named!r}, not "
                        f"'{plans['family_document']} {sheet}'")
@@ -239,12 +253,13 @@ def element_citations(element) -> list[dict]:
 
 
 def citations(f) -> list[dict]:
-    """Every citation in the IFC `f`, one row per (element, citation):
+    """Every citation in the IFC `f`, one row per (product, citation), an
+    alignment's source file too:
     {element, global_id, ifc_class, document, identification, detail,
     basis}, sorted by element then document and sheet."""
     rows = [{"element": el.Name, "global_id": el.GlobalId,
              "ifc_class": el.is_a(), **c}
-            for el in f.by_type("IfcElement") for c in element_citations(el)]
+            for el in f.by_type("IfcProduct") for c in element_citations(el)]
     return sorted(rows, key=lambda r: tuple(str(r[k] or "") for k in (
         "element", "global_id", "document", "identification", "detail",
         "basis")))
