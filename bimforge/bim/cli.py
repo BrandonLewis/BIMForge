@@ -17,7 +17,7 @@
   est-bim estimate-model model.ifc estimate_model.json out.ifc [--schedule-name NAME] [--placeholders]
   est-bim kml     model.ifc [--out model.kml]
   est-bim kmz     model.ifc [--out model.kmz] [--geoid-shift-m M] [--omit RE] [--massing] [--collada | --gltf]
-  est-bim build   spec.yaml [--check-only]
+  est-bim build   spec.yaml [--check-only] [--[no-]volume-check]
   est-bim terrain spec.yaml [--refresh] [--family-path DIR]   fetch the spec's terrain: ground ahead of the build
   est-bim landxml-surfaces design.xml   list a LandXML file's surfaces, to name one in a spec's surfaces: block
   est-bim stations model.ifc [--out stationed.ifc] [--csv stations.csv]
@@ -3351,6 +3351,13 @@ def main(argv=None) -> int:
                                      "a spec YAML (model -> gate -> emitters)")
     b.add_argument("spec", help="build spec YAML (family/params/paycodes/"
                                 "outputs/project)")
+    vc = b.add_mutually_exclusive_group()
+    vc.add_argument("--volume-check", action="store_true", dest="volume_check",
+                    default=None,
+                    help="rebuild every solid in build123d and check its volume "
+                         "(G.7; default: STEP builds, or BIMFORGE_VOLUME_CHECK)")
+    vc.add_argument("--no-volume-check", action="store_false", dest="volume_check",
+                    help="skip the build123d volume check")
     b.add_argument("--check-only", action="store_true", dest="check_only",
                    help="run the pre-emit validation gate and exit; write nothing")
     b.add_argument("--ifczip", action="store_true",
@@ -3518,7 +3525,8 @@ def main(argv=None) -> int:
                 return build_from_spec(args.spec, check_only=args.check_only,
                                        family_paths=args.family_paths,
                                        style_pack=args.style_pack,
-                                       ifczip=args.ifczip)
+                                       ifczip=args.ifczip,
+                                       volume_check=args.volume_check)
             except (OSError, ValueError, KeyError) as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 return 1
