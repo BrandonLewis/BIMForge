@@ -25,6 +25,7 @@ from __future__ import annotations
 import math
 
 from bimforge.author import family_dictionary as fd
+from bimforge.author import formwork as fw
 from bimforge.author.alignment import (Alignment, WallSection, _resolve_pob,
                                        check_pob_survey, sta)
 from bimforge.author.model import Element, StructureModel
@@ -194,7 +195,9 @@ def build(params: dict, ctx) -> StructureModel:
         case = _loading_case(w)
         stem_cls = wall_class(w["wall_type"], case)
         foot_cls = f"{stem_cls}-footing"
-        for a, b in zip(cuts[:-1], cuts[1:]):
+        forms = w.get("formwork") or {}
+        nseg = len(cuts) - 1
+        for i, (a, b) in enumerate(zip(cuts[:-1], cuts[1:])):
             mid = (a + b) / 2.0
             H = _wall_H(w, mid)
             ws = WallSection(w["wall_type"], H, tables, case,
@@ -212,17 +215,21 @@ def build(params: dict, ctx) -> StructureModel:
                     _plan(align, ctx, a, ws.B, back)]
             p = Prism(f"{tag} retaining wall footing {sta(a)}", foot, fb, ft_top,
                       dims_ft=(b - a, ws.W), ifc="IfcFooting")
+            fq, fps, fform = fw.formwork(
+                fw.box_faces(b - a, ws.W, ws.F),
+                fw.segment_faces(forms.get("footing"), i, nseg), box=True)
             model.add(Element.from_geometry(
                 p.name, p, ifc_class="IfcFooting", layer="S-CONC-OTLN",
                 predefined_type="STRIP_FOOTING",
                 type_name=fd.type_name(foot_cls),
-                psets=fd.reference_psets(foot_cls), family_class=foot_cls,
+                psets={**fd.reference_psets(foot_cls), **fps},
+                family_class=foot_cls, form_formula=fform,
                 typed_late=True,
                 dimensions=_dimensions(foot_cls, ws, h), volume_formula="box",
                 table_reads=_table_reads(foot_cls, ws, _FOOTING_PARTS),
                 table_rows=dict(ws.rows),
                 quantities={"length_ft": b - a, "width_ft": ws.W,
-                            "height_ft": ws.F, "volume_cf": p.volume_cf}))
+                            "height_ft": ws.F, "volume_cf": p.volume_cf, **fq}))
             # the stem's quantities are its mean section's: Width is the
             # thickness at mid-height, so Length x Width x Height is the
             # trapezoid's volume
@@ -251,11 +258,19 @@ def build(params: dict, ctx) -> StructureModel:
                     stem, place = _own_frame(stem)
                 p = Prism(name, stem, ft_top, z_top,
                           dims_ft=(b - a, th), ifc="IfcWall")
+            # a battered stem is measured as its true section (BatteredSlice):
+            # the back face on its slope, the ends trapezoids; no formula
+            sq, sps, sform = fw.formwork(
+                fw.box_faces(b - a, th, h) if not ws.batter else
+                fw.battered_faces(b - a, ws.T, h, ws.batter),
+                fw.segment_faces(forms.get("stem"), i, nseg),
+                box=not ws.batter)
             model.add(Element.from_geometry(
                 p.name, p, ifc_class="IfcWall", layer="S-CONC-OTLN",
                 predefined_type="RETAININGWALL",
                 type_name=fd.type_name(stem_cls),
-                psets=fd.reference_psets(stem_cls), family_class=stem_cls,
+                psets={**fd.reference_psets(stem_cls), **sps},
+                family_class=stem_cls, form_formula=sform,
                 typed_late=True,
                 dimensions=_dimensions(stem_cls, ws, h), volume_formula="box",
                 table_reads=_table_reads(stem_cls, ws, _STEM_PARTS),
@@ -263,7 +278,7 @@ def build(params: dict, ctx) -> StructureModel:
                 layer_thickness_ft=th if layered else None, **place,
                 quantities={"length_ft": b - a, "width_ft": th,
                             "height_ft": h, "volume_cf": p.volume_cf,
-                            **extra}))
+                            **extra, **sq}))
 
     model.checks.append(_check_segments_cover_runs(params))
     return model

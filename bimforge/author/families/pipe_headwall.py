@@ -17,6 +17,7 @@ import math
 from collections import defaultdict
 
 from bimforge.author import family_dictionary as fd
+from bimforge.author import formwork as fw
 from bimforge.author.alignment import WallSection
 from bimforge.author.headwall_section import (CASE_3_MAX_SLOPE_RISE_FT,
                                               HeadwallSection)
@@ -109,6 +110,16 @@ def _opening_ring(o: dict, z0: float) -> list:
     return circular_void(dia, cu, cz)
 
 
+def _formed(kw: dict, areas: dict, choice, default, *, box: bool,
+            less: dict | None = None, drop=()) -> dict:
+    """`kw` (from _typed) with the element's formwork (G.8): the faces the
+    spec's choice (or `default`) forms, less any in `drop` (a face that
+    bears on another element), measured from `areas`."""
+    faces = tuple(f for f in fw.chosen_faces(choice, default) if f not in drop)
+    q, ps, formula = fw.formwork(areas, faces, box=box, less=less)
+    return {**kw, "psets": {**kw.get("psets", {}), **ps},
+            "form_formula": formula, "_form_q": q}
+
 def _check_openings(name: str, voids: list, length: float, z0: float,
                     z1: float) -> None:
     """Every opening inside the stem face with concrete all round: a void
@@ -130,7 +141,14 @@ def _check_openings(name: str, voids: list, length: float, z0: float,
 
 
 def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
-              length: float, openings: list) -> None:
+              length: float, openings: list, forms: dict | None = None,
+              return_len: float | None = None) -> None:
+    forms = forms or {}
+    # An L headwall's return stem stands C clear of this stem's far end (it
+    # starts at x = length + C, _return_leg), so that end is exposed and is
+    # formed like the other. If the corner is later built as one pour, the
+    # stem runs on to the return and the contact (T x stem height) comes off
+    # the return stem's inner side instead.
     z0, z1 = sec.F, sec.F + sec.stem_height
     face = [(0.0, z0), (length, z0), (length, z1), (0.0, z1)]
     voids = [_opening_ring(o, z0) for o in openings]
@@ -141,24 +159,41 @@ def _main_leg(model: StructureModel, name: str, sec: HeadwallSection,
     # precedent) -- bounding width/height would trip the gate's LxWxH check,
     # and with no width and height it takes no formula (M.3)
     cls = WALL_CLASS[sec.case]
+    # both faces lose each pipe opening, so no formula (the stem has none)
+    hole = sum(fw.ring_area(r) for r in voids)
+    kw = _formed(_typed(cls, sec, _STEM_PARTS),
+                 fw.box_faces(length, sec.T, sec.stem_height),
+                 forms.get("stem"), 4, box=False,
+                 less={"front": hole, "back": hole})
+    fq = kw.pop("_form_q")
     model.add(Element.from_geometry(
         stem.name, stem, ifc_class="IfcWall", layer="S-CONC",
-        predefined_type="RETAININGWALL", **_typed(cls, sec, _STEM_PARTS),
-        quantities={"length_ft": length, "volume_cf": stem.volume_cf}))
+        predefined_type="RETAININGWALL", **kw,
+        quantities={"length_ft": length, "volume_cf": stem.volume_cf, **fq}))
     foot = Prism(f"{name} headwall footing",
                  [(0.0, 0.0), (length, 0.0), (length, sec.W), (0.0, sec.W)],
                  z_bot=0.0, z_top=sec.F, dims_ft=(length, sec.W),
                  ifc="IfcFooting", layer="S-CONC")
+    # the return footing bears on the far end over its own length: the whole
+    # W x F, or what a return shorter than W covers, the rest still formed
+    bears = min(return_len or 0.0, sec.W) * sec.F
+    covered = bool(return_len) and return_len >= sec.W
+    kw = _formed(_typed(f"{cls}-footing", sec, _FOOTING_PARTS),
+                 fw.box_faces(length, sec.W, sec.F), forms.get("footing"), 4,
+                 box=True, drop=("end",) if covered else (),
+                 less=None if covered else {"end": bears})
+    fq = kw.pop("_form_q")
     model.add(Element.from_geometry(
         foot.name, foot, ifc_class="IfcFooting", layer="S-CONC",
-        predefined_type="STRIP_FOOTING", volume_formula="box",
-        **_typed(f"{cls}-footing", sec, _FOOTING_PARTS),
+        predefined_type="STRIP_FOOTING", volume_formula="box", **kw,
         quantities={"length_ft": length, "width_ft": sec.W,
-                    "height_ft": sec.F, "volume_cf": foot.volume_cf}))
+                    "height_ft": sec.F, "volume_cf": foot.volume_cf, **fq}))
 
 
 def _return_leg(model: StructureModel, name: str, sec: HeadwallSection,
-                length: float, return_len: float) -> None:
+                length: float, return_len: float,
+                forms: dict | None = None) -> None:
+    forms = forms or {}
     # perpendicular leg at the far end (x = length), running +y; no opening,
     # so the stem is a plain vertical box.
     x0 = length
@@ -167,23 +202,33 @@ def _return_leg(model: StructureModel, name: str, sec: HeadwallSection,
                    (x0 + sec.C + sec.T, return_len), (x0 + sec.C, return_len)],
                   z_bot=sec.F, z_top=sec.F + sec.stem_height,
                   dims_ft=(return_len, sec.T), ifc="IfcWall", layer="S-CONC")
+    rkw = _formed(_typed(WALL_CLASS[sec.case], sec, _STEM_PARTS),
+                  fw.box_faces(return_len, sec.T, sec.stem_height),
+                  forms.get("return_stem"), 4, box=True)
+    rq = rkw.pop("_form_q")
     model.add(Element.from_geometry(
         rstem.name, rstem, ifc_class="IfcWall", layer="S-CONC",
-        predefined_type="RETAININGWALL", volume_formula="box",
-        **_typed(WALL_CLASS[sec.case], sec, _STEM_PARTS),
+        predefined_type="RETAININGWALL", volume_formula="box", **rkw,
         quantities={"length_ft": return_len, "width_ft": sec.T,
-                    "height_ft": sec.stem_height, "volume_cf": rstem.volume_cf}))
+                    "height_ft": sec.stem_height, "volume_cf": rstem.volume_cf,
+                    **rq}))
     rfoot = Prism(f"{name} headwall return footing",
                   [(x0, 0.0), (x0 + sec.W, 0.0),
                    (x0 + sec.W, return_len), (x0, return_len)],
                   z_bot=0.0, z_top=sec.F, dims_ft=(return_len, sec.W),
                   ifc="IfcFooting", layer="S-CONC")
+    # its inner side (x = x0) bears on the main footing's end: over W x F,
+    # or over its whole length where the return is shorter than W
+    fkw = _formed(_typed(f"{WALL_CLASS[sec.case]}-footing", sec, _FOOTING_PARTS),
+                  fw.box_faces(return_len, sec.W, sec.F),
+                  forms.get("return_footing"), 4, box=True,
+                  less={"front": min(return_len, sec.W) * sec.F})
+    fq = fkw.pop("_form_q")
     model.add(Element.from_geometry(
         rfoot.name, rfoot, ifc_class="IfcFooting", layer="S-CONC",
-        predefined_type="STRIP_FOOTING", volume_formula="box",
-        **_typed(f"{WALL_CLASS[sec.case]}-footing", sec, _FOOTING_PARTS),
+        predefined_type="STRIP_FOOTING", volume_formula="box", **fkw,
         quantities={"length_ft": return_len, "width_ft": sec.W,
-                    "height_ft": sec.F, "volume_cf": rfoot.volume_cf}))
+                    "height_ft": sec.F, "volume_cf": rfoot.volume_cf, **fq}))
 
 
 def _opening(o: dict) -> Opening:
@@ -251,11 +296,15 @@ def build(params: dict, ctx) -> StructureModel:
                               hw.get("slope_rise_ft"))
         length = float(hw["length_ft"])
         openings = hw.get("openings", [])
-        _main_leg(model, name, sec, length, openings)
+        forms = hw.get("formwork") or {}
+        returned = bool(str(hw.get("form", "straight")).lower() == "l"
+                        and hw.get("return_len_ft"))
+        _main_leg(model, name, sec, length, openings, forms,
+                  float(hw["return_len_ft"]) if returned else None)
         bars = leg_bars(length, sec, [_opening(o) for o in openings])
         if str(hw.get("form", "straight")).lower() == "l" and hw.get("return_len_ft"):
             rl = float(hw["return_len_ft"])
-            _return_leg(model, name, sec, length, rl)
+            _return_leg(model, name, sec, length, rl, forms)
             bars += leg_bars(rl, sec, main=False)
         _emit_bars(model, name, bars)
     return model

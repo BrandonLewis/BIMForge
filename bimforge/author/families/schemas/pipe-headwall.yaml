@@ -69,6 +69,18 @@ params:
           length_ft: {type: number, exclusiveMinimum: 0}
           return_len_ft: {type: number, exclusiveMinimum: 0,
                           description: "an L headwall's return leg, ft"}
+          # pipe_headwall._formed: which faces of each part are formed
+          # (G.8); a part left out forms both sides and both ends, less
+          # what bears on another part. The return parts are an L
+          # headwall's and are not read on a straight one
+          formwork:
+            type: object
+            additionalProperties: false
+            properties:
+              stem: {$ref: "#/$defs/formwork_choice"}
+              footing: {$ref: "#/$defs/formwork_choice"}
+              return_stem: {$ref: "#/$defs/formwork_choice"}
+              return_footing: {$ref: "#/$defs/formwork_choice"}
           openings:
             type: array
             items:
