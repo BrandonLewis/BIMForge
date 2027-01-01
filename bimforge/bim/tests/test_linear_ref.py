@@ -318,3 +318,99 @@ def test_a_long_element_past_a_lines_end_is_not_pulled_onto_a_crossing_line(
     but the wall spans 1 m of its stations - it crosses the road, it does
     not lie along it - so it stays on the bridge."""
     assert _on(monkeypatch, BRIDGE, _box(60.0, 160.0, 5.0, 6.0)) == "BR"
+
+
+def _voided_ground(tmp_path, name, voided=True):
+    """ML's ground, stations 10+10 to 11+10, and a dig over its last 30 ft
+    (10+80 to 11+30) that voids it when `voided`. On ML's tangent: a voided
+    host is written faceted, which chords a curve."""
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.model import Element
+    from bimforge.author.sweep import SweptSection
+    m, al, _prof = _model(profile=False)
+    m.elements.clear()
+    wide = [(-10.0, -8.0), (10.0, -8.0), (10.0, 1.0), (-10.0, 1.0)]
+    ground = SweptSection("ground", [(-6.0, -6.0), (6.0, -6.0), (6.0, 0.0), (-6.0, 0.0)],
+                          al, 1010.0, 1110.0, origin=m.ctx)
+    dig = SweptSection("dig", wide, al, 1080.0, 1130.0, origin=m.ctx)
+    m.add(Element.from_geometry("existing ground", ground, ifc_class="IfcGeographicElement",
+                                predefined_type="TERRAIN"))
+    m.add(Element.from_geometry("dig", dig, ifc_class="IfcEarthworksCut",
+                                voids="existing ground" if voided else None))
+    path = tmp_path / name
+    emit_ifc(m, str(path))
+    return path
+
+
+def _ground_stations(path):
+    f = ifcopenshell.open(str(path))
+    (g,) = [e for e in f.by_type("IfcGeographicElement") if e.Name == "existing ground"]
+    return read(f)[g.GlobalId]
+
+
+def test_a_voided_host_stations_as_without_its_openings(tmp_path):
+    """#261: stationing draws each body whole. A void only removes material,
+    and subtracting a TIN's dig voids took hours on a real site; the ground
+    keeps the range it has without them (a dig over its end does not
+    shorten it)."""
+    voided = _voided_ground(tmp_path, "voided.ifc")
+    plain = _voided_ground(tmp_path, "plain.ifc", voided=False)
+    f = ifcopenshell.open(str(voided))
+    assert [r.RelatedOpeningElement.Name for r in f.by_type("IfcRelVoidsElement")] == ["dig"]
+    annotate(str(voided))
+    annotate(str(plain))
+    v, p = _ground_stations(voided), _ground_stations(plain)
+    assert v["StationEnd"] == pytest.approx(1110.0 * FT, abs=1e-3)
+    for k in ("StationStart", "StationEnd", "OffsetLeftMin", "OffsetLeftMax"):
+        assert v[k] == pytest.approx(p[k], abs=1e-3), k
+
+
+def test_the_body_iterator_never_subtracts_openings(tmp_path, monkeypatch):
+    import ifcopenshell.geom as geom
+    seen = []
+    real = geom.iterator
+
+    def spy(settings, *a, **k):
+        seen.append(settings.get("disable-opening-subtractions"))
+        return real(settings, *a, **k)
+
+    monkeypatch.setattr(geom, "iterator", spy)
+    annotate(str(_voided_ground(tmp_path, "v.ifc")))
+    assert seen == [True]
+
+
+def test_bodies_come_back_in_id_order_whatever_the_threads(tmp_path, monkeypatch):
+    """The iterator's threads hand shapes back in any order; the bodies (and
+    so the stations) must not depend on it."""
+    import ifcopenshell.geom as geom
+    from bimforge.bim import linear_ref as L
+    f = ifcopenshell.open(str(_voided_ground(tmp_path, "v.ifc")))
+    real = geom.iterator
+
+    def reversed_iterator(settings, ff, *a, **k):
+        it = real(settings, ff, 1)
+        assert it.initialize()
+        shapes = []
+        while True:
+            shapes.append(it.get())
+            if not it.next():
+                break
+
+        class It:                        # the same shapes, last first
+            def initialize(self):
+                return True
+
+            def get(self):
+                return shapes[-1]
+
+            def next(self):
+                shapes.pop()
+                return bool(shapes)
+        return It()
+
+    forward = L._bodies(f)
+    monkeypatch.setattr(geom, "iterator", reversed_iterator)
+    back = L._bodies(f)
+    assert list(back) == sorted(back) == list(forward)
+    assert all((back[k] == forward[k]).all() for k in forward)
+    assert L.THREADS >= 1
