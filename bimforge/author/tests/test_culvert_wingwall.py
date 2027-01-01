@@ -208,7 +208,7 @@ def test_a_typed_straight_wall_is_b3_1as_h_8_section():
     """Hand-checked against 2025 Standard Plans B3-1A, Design H 8'-0": W
     6'-7", C 2'-4", B 4'-3", F 1'-4", T 11-1/2", batter 1/2:12. The stem's
     front face is vertical on the toe's edge, its back battered; it stands
-    8'-0" at the culvert and 1'-0" at the toe, its section T*h + h^2/24,
+    8'-0" at the culvert and 1'-0" at the toe, its section T*h + h^2/48,
     so over 18 ft (h linear) its volume is
     18 * (0.9583 * (8 + 1) / 2 + (8^2 + 8*1 + 1^2) / (24 * 6)) = 86.7473
     cf. The footing is 18 x 6.5833 x 1.3333 = 157.9953 cf, its plan
