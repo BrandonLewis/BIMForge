@@ -9,8 +9,9 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 every solid in OpenCascade on every build (`true_volume_check`, about 2.1 s
 of 4.6 s on the bridge example). The check now runs when the spec writes
 STEP, when the build is given `--volume-check` (`volume_check=True`), or
-when `BIMFORGE_VOLUME_CHECK` is set to anything but `0`, `false`, `no` or
-`off`; `--no-volume-check` (`volume_check=False`) skips it even then. The
+when `BIMFORGE_VOLUME_CHECK` is set to a value other than `0`, `false`,
+`no` or `off` (an empty or blank variable counts as unset);
+`--no-volume-check` (`volume_check=False`) skips it even then. The
 flag wins over the variable, and the variable over the STEP rule. bimforge's
 own CI and release workflows set the variable, so every example still gets
 the second kernel's opinion. A build that is not writing STEP and sets

@@ -532,8 +532,9 @@ def spec_stylepack(spec: dict, style_pack: str | None = None):
 
 def volume_check_wanted(volume_check: bool | None, writes_step: bool) -> bool:
     """G.7: whether a build runs the build123d volume check. An explicit
-    choice wins; otherwise BIMFORGE_VOLUME_CHECK (anything but
-    0/false/no/off turns it on), otherwise only a STEP build runs it."""
+    choice wins; otherwise BIMFORGE_VOLUME_CHECK, when it is set and not
+    empty (0/false/no/off turn it off, any other value on); otherwise only
+    a STEP build runs it. An empty or blank variable is an unset one."""
     if volume_check is not None:
         return bool(volume_check)
     env = os.environ.get("BIMFORGE_VOLUME_CHECK", "").strip().lower()
@@ -551,8 +552,9 @@ def build_from_spec(spec_path: Path | str, check_only: bool = False,
 
     `volume_check`: rebuild each solid in OpenCascade (build123d) and check
     its volume (G.7). None runs it when the spec writes STEP or the
-    BIMFORGE_VOLUME_CHECK environment variable is set (CI and the corpus
-    build set it); True asks for it, False skips it.
+    BIMFORGE_VOLUME_CHECK environment variable turns it on (CI and the
+    corpus build set it; see volume_check_wanted); True asks for it, False
+    skips it.
 
     `style_pack`: the palette to style the IFC with, over the spec's own.
     `ifczip`: write the spec's IFC output as an .ifczip of that name (G.10j);

@@ -9,6 +9,8 @@ from bimforge.author.families.registry import volume_check_wanted
     (None, True, None, True),     # STEP build: runs
     ("1", False, None, True),     # CI / corpus
     ("off", True, None, False),
+    ("", False, None, False),     # empty or blank: unset, the STEP rule
+    ("  ", True, None, True),
     ("1", False, False, False),   # explicit flag wins
     (None, False, True, True),
 ])
