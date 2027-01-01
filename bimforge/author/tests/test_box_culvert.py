@@ -1118,15 +1118,46 @@ def test_a_row_the_standard_would_not_choose_is_named():
     m, barrel = _barrel(table=proj)
     mod.assign_routes(m, [], "D80", baseline=std)
     assert (barrel.route, barrel.differences) == ("modified-by-value", [
-        {"name": "Row", "standard": "8x5", "actual": "8x6",
+        {"name": "SizeRow", "standard": "8x5", "actual": "8x6",
          "source": "D80 single"}])
     # the cover: the project has no 5' row, the standard does
     std = {"single": {"8x5": {"covers": {5: _S10, 10: _S10, 20: _S20}}}}
     m, barrel = _barrel(cover=4.0)
     mod.assign_routes(m, [], "D80", baseline=std)
     assert (barrel.route, barrel.differences) == ("modified-by-value", [
-        {"name": "Row", "standard": 5, "actual": 10,
+        {"name": "CoverRow", "standard": 5, "actual": 10,
          "source": "D80 single.8x5.covers"}])
+
+
+def test_a_box_and_its_cover_both_chosen_otherwise_are_two_properties(
+        tmp_path):
+    """Both choices differ at once (the project's 8x6 with a 10' cover;
+    the standard would choose 8x5 and, for a 4' cover, 5'): two
+    differences, each its own property of BIMForge_Route, a valid set."""
+    import ifcopenshell
+    from bimforge.author import modified as mod
+    from bimforge.author.emit_ifc import emit_ifc
+    from bimforge.author.gate import schema_issues
+    proj = {"single": {"8x6": {"covers": {10: _S10}}}}
+    std = {"single": {"8x5": {"covers": {5: _S10, 10: _S10}},
+                      "8x6": {"covers": {5: _S10, 10: _S10}}}}
+    m, barrel = _barrel(table=proj, cover=4.0)
+    mod.assign_routes(m, [], "D80", baseline=std)
+    assert barrel.differences == [
+        {"name": "SizeRow", "standard": "8x5", "actual": "8x6",
+         "source": "D80 single"},
+        {"name": "CoverRow", "standard": 5, "actual": 10,
+         "source": "D80 single.8x6.covers"}]
+    out = tmp_path / "box.ifc"
+    emit_ifc(m, str(out), allow_local=True)   # CTX has no EPSG
+    f = ifcopenshell.open(str(out))
+    (el,) = [e for e in f.by_type("IfcElement")
+             if e.Name == "C box culvert barrel"]
+    (pset,) = [r.RelatingPropertyDefinition for r in el.IsDefinedBy
+               if r.RelatingPropertyDefinition.Name == "BIMForge_Route"]
+    names = [p.Name for p in pset.HasProperties]
+    assert sorted(names) == ["BasedOn", "CoverRow", "Route", "SizeRow"]
+    assert schema_issues(f, rules=True) == []
 
 
 @pytest.mark.parametrize("cells", [1, 2])

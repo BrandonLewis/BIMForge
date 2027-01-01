@@ -86,6 +86,13 @@ class BoxCulvertSection:
     SECTION_FIELDS = ("wall_t_ft", "interior_wall_t_ft", "top_slab_ft",
                       "bot_slab_ft", "haunch_ft")
 
+    @staticmethod
+    def row_name(path) -> str:
+        """`StructureModel.row_name`: a box's two choices, each its own
+        difference: the box by span x height, its cover row by earth
+        cover."""
+        return "CoverRow" if path[-1] == "covers" else "SizeRow"
+
     @classmethod
     def row_key(cls, path, table: dict, looked_up):
         """`StructureModel.row_lookup`: the row the family would choose in

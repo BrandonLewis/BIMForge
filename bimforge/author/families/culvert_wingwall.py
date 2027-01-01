@@ -27,8 +27,7 @@ from collections import defaultdict
 
 from bimforge.author import family_dictionary as fd
 from bimforge.author.alignment import WallSection
-from bimforge.author.families.standard_plan import (
-    _FOOTING_PARTS, _STEM_PARTS, _table_reads)
+from bimforge.author.families.standard_plan import _STEM_PARTS, _table_reads
 from bimforge.author.model import Element, StructureModel
 from bimforge.author.primitives import BatteredWall, Prism, bar_role
 from bimforge.author.spatial import facility_default
@@ -54,6 +53,9 @@ STRAIGHT = {t: f"culvert-wingwall-d84-type-{t.lower()}" for t in "ABC"}
 #: difference), an untyped wall's section
 INLINE = {"T": "stem_t_ft", "C": "toe_ft", "B": "heel_ft", "F": "foot_t_ft"}
 STEPPED = "culvert-wingwall-d85-type-e"
+#: what a D84 footing is built from: its toe and heel (its width C + B),
+#: not the row's W, which it does not read
+_FOOTING_PARTS = ("C", "B", "F", "slope")
 WARPED = "culvert-wingwall-d86a-warped"
 
 
@@ -136,7 +138,9 @@ def _loading_case(hw: dict) -> int:
 def _section(hw: dict, ws: WallSection):
     """A D84 wall's (T, C, B, F) from its B3-1 row `ws`, each the spec's
     own (`INLINE`) where it gives another, and {part: difference} for
-    those: the row's value standard, the spec's actual (M.8)."""
+    those: the row's value standard, the spec's actual (M.8), and the
+    table path it replaced, so `modified.assign_routes` measures it
+    against the pack's value there, not a project table's."""
     got, diffs = {}, {}
     for part, key in INLINE.items():
         row = getattr(ws, part)
@@ -148,15 +152,17 @@ def _section(hw: dict, ws: WallSection):
         diffs[part] = {"name": f"{part}_ft", "standard": row,
                        "actual": float(own),
                        "source": f"spec {hw['name']}.{key}"}
+        paths = ws.sources.get(part) or ()
+        if len(paths) == 1:
+            diffs[part]["path"] = paths[0]
     return got, diffs
 
 
 def _routed(cls: str, ws: WallSection, parts, diffs: dict) -> dict:
     """`_typed(cls)` with what the element read of its B3-1 row (M.9): the
-    `parts` the spec does not give in its place (and the footing's W only
-    while its C and B are the row's), and the spec's own as differences."""
-    read = [p for p in parts if p not in diffs
-            and not (p == "W" and diffs.keys() & {"C", "B"})]
+    `parts` the spec does not give in its place, and the spec's own as
+    differences."""
+    read = [p for p in parts if p not in diffs]
     return dict(_typed(cls), table_reads=_table_reads(cls, ws, read),
                 table_rows=dict(ws.rows),
                 differences=[diffs[p] for p in parts if p in diffs])

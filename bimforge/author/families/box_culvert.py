@@ -43,6 +43,7 @@ def build(params: dict, ctx) -> StructureModel:
     table = params["tables"]
     model = StructureModel("box-culvert", ctx)
     model.row_lookup = BoxCulvertSection.row_key     # how a row is chosen
+    model.row_name = BoxCulvertSection.row_name      # and named (two a box)
 
     for c in params["culverts"]:
         tag = c["name"]

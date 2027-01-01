@@ -255,9 +255,10 @@ def test_a_typed_wall_names_its_loading_case():
 
 
 def test_each_element_says_what_it_read_so_it_is_routed():
-    """M.9: the stem reads its row's T and batter, the footing its W, C, B
-    and F; a project's T routes the stem as modified, not the footing; a
-    row the standard would not choose is named."""
+    """M.9: the stem reads its row's T and batter, the footing its C, B
+    and F (it is C + B wide, not the row's W); a project's T routes the
+    stem as modified, not the footing; a row the standard would not choose
+    is named."""
     from bimforge.author import modified as mod
     m = build(_typed(), CTX)
     row = ("type_1_case_1", "table", 8)
@@ -265,7 +266,7 @@ def test_each_element_says_what_it_read_so_it_is_routed():
     assert stem.table_reads == {row + ("T_ft",): "T_ft",
                                 row + ("batter",): "batter"}
     assert foot.table_reads == {row + (f,): f
-                                for f in ("W_ft", "C_ft", "B_ft", "F_ft")}
+                                for f in ("C_ft", "B_ft", "F_ft")}
     assert stem.table_rows == foot.table_rows == {
         ("type_1_case_1", "table"): (8.0, 8)}
     assert m.row_lookup is not None
@@ -294,8 +295,7 @@ def test_each_element_says_what_it_read_so_it_is_routed():
 def test_a_value_the_spec_gives_is_a_difference():
     """A typed wall's own stem_t_ft, toe_ft, heel_ft or foot_t_ft stands in
     place of its row's: the element is built from it, no longer reads the
-    row's, and records it (the footing's W too, once its C or B is the
-    spec's). A value equal to the row's is the row's."""
+    row's, and records it. A value equal to the row's is the row's."""
     from bimforge.author import modified as mod
     m = build(_typed(stem_t_ft=0.8333, heel_ft=4.0, foot_t_ft=1.3333), CTX)
     mod.assign_routes(m, [], "B3", baseline=_b3())
@@ -320,6 +320,56 @@ def test_a_value_the_spec_gives_is_a_difference():
                       "B3")
     assert [d["source"] for d in m.element("WW1 wingwall stem").differences] \
         == ["spec WW1.stem_t_ft"]
+
+
+def _project_t(t):
+    """The pack with a project's T at row 8 (pack 0.9583), and its
+    differences as load_spec keeps them."""
+    from bimforge.author import modified as mod
+    proj = _b3()
+    proj["type_1_case_1"]["table"][8]["T_ft"] = t
+    return proj, mod.table_differences(_b3(), proj)
+
+
+def test_a_spec_value_is_measured_against_the_pack_not_a_project_table():
+    """A project's table changes T (1.0, the pack's 0.9583); the spec's
+    own T stands in its place. The route measures it against the standard:
+    the spec restoring the pack's T is the standard, built as the standard;
+    another is a difference from the pack's value, not the table's."""
+    from bimforge.author import modified as mod
+    proj, diffs = _project_t(1.0)
+    m = build(dict(_typed(stem_t_ft=0.9583), tables=proj), CTX)
+    mod.assign_routes(m, diffs, "B3", baseline=_b3())
+    stem = m.element("WW1 wingwall stem")
+    assert (stem.route, stem.differences) == ("standard", [])
+    assert stem.quantities["volume_cf"] == pytest.approx(
+        18 * (0.9583 * 4.5 + 73 / 144), abs=1e-3)
+    m = build(dict(_typed(stem_t_ft=0.8333), tables=proj), CTX)
+    mod.assign_routes(m, diffs, "B3", baseline=_b3())
+    assert m.element("WW1 wingwall stem").differences == [
+        {"name": "T_ft", "standard": 0.9583, "actual": 0.8333,
+         "source": "spec WW1.stem_t_ft"}]
+    # the spec giving the project table's own T is that table's: it reads it
+    m = build(dict(_typed(stem_t_ft=1.0), tables=proj), CTX)
+    mod.assign_routes(m, diffs, "B3", baseline=_b3())
+    assert m.element("WW1 wingwall stem").differences == [
+        {"name": "T_ft", "standard": 0.9583, "actual": 1.0,
+         "source": "B3 type_1_case_1.table.8.T_ft"}]
+
+
+def test_a_project_w_the_footing_does_not_read_is_no_difference():
+    """The footing is C + B wide (2.3333 + 4.25 = 6.5833, the row's W): a
+    project's W alone (7.0) changes nothing built, so routes nothing."""
+    from bimforge.author import modified as mod
+    proj = _b3()
+    proj["type_1_case_1"]["table"][8]["W_ft"] = 7.0
+    m = build(_typed(tables=proj), CTX)
+    mod.assign_routes(m, mod.table_differences(_b3(), proj), "B3",
+                      baseline=_b3())
+    foot = m.element("WW1 wingwall footing")
+    assert (foot.route, foot.differences) == ("standard", [])
+    assert foot.quantities["volume_cf"] == pytest.approx(
+        18 * 6.5833 * 1.3333, abs=2e-2)
 
 
 
