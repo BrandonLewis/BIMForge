@@ -269,7 +269,8 @@ walls, roof and invert, a double box's interior wall, and a haunch where the
 row has one. So the build writes its `BIMForge_Route`: standard, or modified
 by value where a project's `tables_file` changes one of those values from
 the `tables_pack` it names, or chooses a row that pack would not choose (a
-Row difference). A bar mark, the tabulated LB/LF or the concrete CF/LF
+SizeRow difference for the box, a CoverRow for its cover, each its own
+property). A bar mark, the tabulated LB/LF or the concrete CF/LF
 changes the bars or the check, not the barrel, so it leaves the route
 standard. The bars carry no route; they are not typed. The route is written
 late, so no GlobalId moves; the example's barrels are both standard.
@@ -283,11 +284,14 @@ name, chosen by `wall_h_ft`. Up to 6" over a row's H stays on that row
 (D84 Note 5). Its stem's front face is vertical on the toe's edge and its
 back is battered as the row says. The stem used to stand `wall_h_ft` +
 6", the family's reading of Note 5; it now stands `wall_h_ft`, and Note 5
-is the row rule. The stem and footing say which values and row they read,
-so the build writes their `BIMForge_Route`: standard, or modified by value
-where a project's tables change a value they read, or choose another row.
-A `stem_t_ft`, `toe_ft`, `heel_ft` or `foot_t_ft` the spec gives stands in
-place of its row's and is recorded as a difference (Source `spec <name>.<key>`).
+is the row rule. The stem and footing say which values and row they read
+(the footing its C, B and F: it is C + B wide, not the row's W), so the
+build writes their `BIMForge_Route`: standard, or modified by value where a
+project's tables change a value they read, or choose another row. A
+`stem_t_ft`, `toe_ft`, `heel_ft` or `foot_t_ft` the spec gives stands in
+place of its row's and is recorded as a difference from the pack's value
+(Source `spec <name>.<key>`); one that restores the pack's value over a
+project's table is the standard.
 An untyped straight wall is still its spec's own section. The examples
 name `tables_pack: caltrans/2025/b3-retaining-wall` and their walls give
 no section of their own, so the concrete grows to B3-1A's. WW1 and WWC,
