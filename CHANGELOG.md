@@ -4,6 +4,14 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For model readers: stationing no longer subtracts openings (#261).**
+`linear_ref.annotate` (and `measure`) draw each element whole, with opening
+subtraction disabled. A void only removes material, and on a site whose
+existing-ground TIN carried its digs' voids, the boolean took hours. A host
+voided at its end now keeps its full station range. The bodies are drawn on
+up to 8 iterator threads and collected in element-id order, so the stations
+do not depend on the thread order.
+
 **For earthwork readers: a structure excavation voids the ground once
 federated (#209).** A project is built as several files, the structure's
 digs in one and the existing ground (the roadway's TERRAIN) in another, so
