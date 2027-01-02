@@ -19,6 +19,12 @@ from the alignment's first Pset_Stationing referent (0 when it has none).
 Station equations are not applied — distance along is mapped to station
 linearly from the start station.
 
+A vertical may end before its horizontal does (#265: IFC 4.3 asks only that
+vertical segments join end to start; the gradient curve is parametrized by
+its BaseCurve). The alignment then runs its horizontal's whole length: past
+the vertical's end a frame's plan point, direction, station and offsets come
+from the horizontal, and its height and grade are NaN (`profiled` False).
+
 Examples:
     import ifcopenshell
     from bimforge.bim.alignment_station import AlignmentStationer, alignments
@@ -35,6 +41,9 @@ from typing import NamedTuple
 
 US_SURVEY_FT_M = 1200.0 / 3937.0
 INTL_FT_M = 0.3048
+#: metres past a short vertical's end still on it: the kernel's length of a
+#: gradient curve parts from its segments' sum by a few tenths of a micron
+_END_M = 1e-6
 
 
 class StationFrame(NamedTuple):
@@ -47,6 +56,9 @@ class StationFrame(NamedTuple):
     left: tuple[float, float, float]        # unit, horizontal, 90 deg CCW
     grade: float                            # rise / run (0.02 = 2 %)
     azimuth: float                          # degrees clockwise from model +y
+    #: #265: False past the end of a vertical shorter than its horizontal,
+    #: where point[2] and grade are NaN
+    profiled: bool = True
 
 
 def alignments(f) -> list:
@@ -195,7 +207,34 @@ class AlignmentStationer:
             self.length = self._poly[-1][0]
         self.has_profile = curve.is_a() != "IfcCompositeCurve" and (
             self._poly is None or any(abs(p[1][2]) > 0 for p in self._poly))
+        #: #265: metres along where the vertical ends; `length` where it
+        #: covers the whole horizontal
+        self.profile_end = self.length
+        self._plan = None
+        if curve.is_a("IfcGradientCurve"):
+            self._short_vertical(curve, s, w)
         self._step = step
+
+    def _short_vertical(self, curve, s, w) -> None:
+        """#265: a gradient curve that ends before its BaseCurve does. The
+        alignment is then the BaseCurve's length, the profile only its own;
+        nothing changes where the two lengths agree."""
+        base = _map_shape(s, curve.BaseCurve)
+        plan_length = float(base.length())
+        if plan_length - self.length <= 1e-6:
+            return
+        v = _vertical_start(self.alignment)
+        if v > 1e-9:
+            raise NotImplementedError(
+                f"alignment {self.name!r}: its vertical starts {v:.3f} (project "
+                f"units) along the horizontal; stationing a vertical that starts "
+                f"after its horizontal is not supported (#265)")
+        self._plan = w.function_item_evaluator(s, base)
+        self.profile_end, self.length = self.length, plan_length
+
+    def profile_covers(self, distance: float) -> bool:
+        """Whether the profile gives a height `distance` metres along."""
+        return -_END_M <= distance <= self.profile_end + _END_M
 
     # ------------------------------------------------------------- stations
     def _start_station(self) -> float:
@@ -250,7 +289,14 @@ class AlignmentStationer:
     # --------------------------------------------------------------- frames
     def frame(self, distance: float) -> StationFrame:
         d = min(max(float(distance), 0.0), self.length)
-        if self._eval is not None:
+        profiled = True
+        if self._plan is not None and d > self.profile_end + _END_M:
+            # #265: past the vertical's end, the horizontal alone
+            m = self._plan.evaluate(d)
+            p = (m[0][3], m[1][3], 0.0)          # NaN after the placement
+            t = (m[0][0], m[1][0], 0.0)
+            profiled = False
+        elif self._eval is not None:
             p, t = self._kernel(d)
         else:
             p, t = self._interp(d)
@@ -261,11 +307,14 @@ class AlignmentStationer:
             raise ValueError(f"alignment {self.name!r} is vertical at {d} m")
         pt = (t[0] / h, t[1] / h, 0.0)
         n = math.sqrt(t[0] ** 2 + t[1] ** 2 + t[2] ** 2)
+        if not profiled:
+            p = (p[0], p[1], math.nan)
         return StationFrame(
             distance=d, station=self.station_at(d), point=tuple(p),
             tangent=(t[0] / n, t[1] / n, t[2] / n), plan_tangent=pt,
-            left=(-pt[1], pt[0], 0.0), grade=t[2] / h,
-            azimuth=math.degrees(math.atan2(pt[0], pt[1])) % 360.0)
+            left=(-pt[1], pt[0], 0.0), grade=t[2] / h if profiled else math.nan,
+            azimuth=math.degrees(math.atan2(pt[0], pt[1])) % 360.0,
+            profiled=profiled)
 
     def frame_at_station(self, station: float) -> StationFrame:
         return self.frame(self.distance_at(station))
@@ -473,6 +522,18 @@ def format_offset(offset_left_m: float, unit: str = "ft",
     if round(v, 2) == 0:
         return "CL"
     return f"{v:.2f} {'Lt' if offset_left_m > 0 else 'Rt'}"
+
+
+def _vertical_start(alignment) -> float:
+    """Where the alignment's vertical starts along its horizontal (project
+    units): its first segment's StartDistAlong, 0 with none."""
+    import ifcopenshell.api.alignment as api
+    try:
+        v = api.get_vertical_layout(alignment)
+        segs = api.get_layout_segments(v) if v is not None else []
+    except Exception:                   # older ifcopenshell, odd nests
+        return 0.0
+    return float(segs[0].DesignParameters.StartDistAlong) if segs else 0.0
 
 
 def _plan_dist2(p, x, y):

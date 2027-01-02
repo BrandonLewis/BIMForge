@@ -121,7 +121,10 @@ def fix_terminator(api, ifc_al) -> None:
 
 
 def _vertical(f, layout, al, prof, origin, k):
-    """The profile over the whole traverse, cut at every BVC/EVC.
+    """The profile over the traverse, cut at every BVC/EVC; to the
+    profile's `end` where it stops before the traverse does (#265: IFC 4.3
+    asks only that vertical segments join end to start, and buildingSMART's
+    ALB / ALS rules compare no extents).
 
     A piece inside a vertical curve is a PARABOLICARC (a sub-span of a
     parabola is a parabola of the same rate, so a VC clipped by the traverse
@@ -129,6 +132,12 @@ def _vertical(f, layout, al, prof, origin, k):
     """
     import ifcopenshell.api.alignment as api
     s0, s1 = al.s_start, al.s_end
+    if prof.end is not None:
+        if prof.end <= s0 + 1e-6:
+            raise ValueError(f"alignment {al.name}: its profile ends at "
+                             f"{sta(prof.end)}, at or before the line's start "
+                             f"{sta(s0)}")
+        s1 = min(s1, prof.end)
     cuts = sorted({s0, s1, *prof.breaks(s0, s1)})
     for a, b in zip(cuts, cuts[1:]):
         eps = 1e-9 * (b - a)
@@ -205,7 +214,20 @@ def emit_alignments(run, f, models, ctx, site) -> dict:
     k = ctx.ft_to_m
     out = _Directrices(f)
     names: dict[str, int] = {}
+    # #265: two objects with the same profile on one line (two corridor
+    # pieces, each with its own copy) are the one IfcAlignment, not "NAME (2)"
+    written: dict[tuple, tuple] = {}
     for al, prof, origin in found:
+        key = (id(al), id(prof), id(origin))
+        same = (id(al), None if prof is None else prof.signature(), id(origin))
+        if same in written:
+            first = written[same]
+            if first in out.flat:
+                out.flat[key] = out.flat[first]
+            else:
+                out[key] = out.curves[first]
+            continue
+        written[same] = key
         n = names[al.name] = names.get(al.name, 0) + 1
         ifc_al = api.create(f, al.name if n == 1 else f"{al.name} ({n})",
                             include_vertical=prof is not None)
@@ -224,7 +246,6 @@ def emit_alignments(run, f, models, ctx, site) -> dict:
             out.sources.append((ifc_al, {"document": al.source,
                                          "location": al.source}))
         curve = api.get_curve(ifc_al)
-        key = (id(al), id(prof), id(origin))
         if prof is None:
             out.flat[key] = (curve, (al.s_end - al.s_start) * k)
         else:

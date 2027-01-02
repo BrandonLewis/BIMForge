@@ -80,9 +80,12 @@ class SharedAlignment:
         # cited by the IfcAlignment (#208)
         self.alignment.source = data.get("source")
         prof = data.get("profile")
-        if prof is not None and not isinstance(prof, list):
-            raise ValueError(f"alignment {name!r}: profile is a list of curves")
-        self.profile = Profile(prof) if prof else None
+        if prof is not None and not isinstance(prof, list) and not (
+                isinstance(prof, dict) and isinstance(prof.get("curves"), list)):
+            raise ValueError(f"alignment {name!r}: profile is a list of curves, "
+                             f"or {{curves: [...], end: STA}}")
+        self.profile = (Profile.from_params(prof, f"alignment {name!r}: profile")
+                        if prof else None)
         self.ties = list(data.get("ties") or [])
         self.profile_ties = list(data.get("profile_ties") or [])
         for t in self.ties:
@@ -198,7 +201,7 @@ def family_line(params: dict, name: str = "P") -> tuple:
     if prof_p:
         prof = prof_p.get("_object")
         if prof is None:
-            prof = Profile(prof_p["curves"])
+            prof = Profile.from_params(prof_p)
     return al, prof
 
 
@@ -409,25 +412,43 @@ def ifc_alignment_problems(model, ifc_path, *, plan_tol_ft: float = 0.005,
     if not found:
         return []
     k = model.ctx.ft_to_m
-    out, st_by = [], {}
+    out, st_by, seen = [], {}, set()
     for al, prof, origin in model_alignments([model]):
+        # one line with one profile in several copies is one IfcAlignment
+        # (emit_alignment, #265): checked once
+        same = (id(al), None if prof is None else prof.signature(), id(origin))
+        if same in seen:
+            continue
+        seen.add(same)
         ia = found.get(al.name)
         if ia is None:
             out.append(f"alignment {al.name}: not in the IFC")
             continue
         st = AlignmentStationer(f, ia)
         st_by[al.name] = st
+        # #265: the model's profile may end before its line; the file's
+        # vertical must end with it
+        p_end = getattr(prof, "end", None)
+        p_end = al.s_end if p_end is None else p_end
+        if prof is not None and st.has_profile:
+            f_end = st.station_at(st.profile_end) * st.unit_scale / k
+            if abs(f_end - p_end) > plan_tol_ft:
+                out.append(f"alignment {al.name}: the IFC's profile ends at "
+                           f"{f_end:.2f}, the model's at {p_end:.2f}")
+                continue
         for i in range(samples + 1):
             s = al.s_start + (al.s_end - al.s_start) * i / samples
             fr = st.frame_at_station(s * k / st.unit_scale)
             n, e, _ = al.point_az(s)
-            want = to_model(origin, n, e, prof.elev(s) if prof else 0.0)
+            want = to_model(origin, n, e, prof.elev(s) if prof and s <= p_end else 0.0)
             d = math.hypot(fr.point[0] / k - want[0], fr.point[1] / k - want[1])
             if d > plan_tol_ft:
                 out.append(f"alignment {al.name} at {s:.2f}: the IFC's line is "
                            f"{d:.4f} ft off the model's")
                 break
-            if prof is not None and st.has_profile:
+            # past the profile's end (checked above) the file gives no height:
+            # its z is NaN, which no tolerance would catch, so it is skipped
+            if prof is not None and st.has_profile and fr.profiled:
                 dz = abs(fr.point[2] / k - want[2])
                 if dz > z_tol_ft:
                     out.append(f"alignment {al.name} profile at {s:.2f}: the IFC's "

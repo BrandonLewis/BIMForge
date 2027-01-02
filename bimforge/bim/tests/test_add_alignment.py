@@ -167,11 +167,33 @@ def test_the_alignment_checks_have_nothing_to_say_on_ifc4():
     assert alignment_issues(_model(schema="IFC4", georef=False)) == []
 
 
-def test_a_profile_that_does_not_span_the_horizontal_is_refused():
+def test_a_profile_that_stops_short_of_the_line_is_written_to_its_end():
+    # #265: the ZIGZAG runs 450 ft; a profile 10+00 to 11+00 rising 1 ft is
+    # the vertical over its first 100 ft only, and the line still 450 ft
     f = _model()
     block = dict(ZIGZAG, profile={"pvis": [{"station": 1000.0, "elevation": 90.0},
                                            {"station": 1100.0, "elevation": 91.0}]})
-    with pytest.raises(AlignmentGateError, match="must match exactly"):
+    (rep,) = add_alignments(f, [block])
+    assert rep["vertical"]
+    (al,) = f.by_type("IfcAlignment")
+    segs = [s.DesignParameters for s in alapi.get_layout_segments(alapi.get_vertical_layout(al))]
+    span = sum(s.HorizontalLength for s in segs) / M_PER_FT
+    assert span == pytest.approx(100.0, abs=1e-6)
+    last = segs[-1]
+    assert (last.StartDistAlong + last.HorizontalLength) / M_PER_FT == pytest.approx(100.0)
+    assert sum(s.SegmentLength for s in _h_segments(al)) / M_PER_FT == pytest.approx(450.0)
+
+
+@pytest.mark.parametrize("pvis, match", [
+    ([(1050.0, 90.0), (1100.0, 91.0)], r"profile starts at 1050\.0 but the horizontal at "
+                                       r"1000\.0 - a profile must start where its line"),
+    ([(1000.0, 90.0), (1500.0, 91.0)], r"profile runs to 1500\.0, past the horizontal's "
+                                       r"end at 1450\.0000"),
+])
+def test_a_profile_off_its_line_is_refused(pvis, match):
+    f = _model()
+    block = dict(ZIGZAG, profile={"pvis": [{"station": s, "elevation": z} for s, z in pvis]})
+    with pytest.raises(AlignmentGateError, match=match):
         add_alignments(f, [block])
 
 
@@ -201,8 +223,8 @@ def test_cli_writes_on_a_pass_and_nothing_on_a_failure(tmp_path):
 
     bad = tmp_path / "bad.yaml"
     bad.write_text(yaml.safe_dump({"alignments": [dict(
-        ZIGZAG, profile={"pvis": [{"station": 1000.0, "elevation": 1.0},
-                                  {"station": 1001.0, "elevation": 1.0}]})]}),
+        ZIGZAG, profile={"pvis": [{"station": 1050.0, "elevation": 1.0},  # a late start
+                                  {"station": 1100.0, "elevation": 1.0}]})]}),
         encoding="utf-8")
     before = ifc.read_bytes()
     assert cli_main(["add-alignments", str(ifc), "--spec", str(bad),

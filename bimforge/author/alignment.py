@@ -437,10 +437,38 @@ class Alignment:
 
 # --------------------------------------------------------------------- profile
 class Profile:
-    """Symmetric parabolic vertical curves joined by grade tangents."""
+    """Symmetric parabolic vertical curves joined by grade tangents.
 
-    def __init__(self, curves: list[dict]) -> None:
+    `end`: the station the designer's profile grade stops at, where it stops
+    before its line does (#265); None runs it the line's whole length, its
+    last grade carried on. Nothing may be built on the line past it."""
+
+    def __init__(self, curves: list[dict], end: float | None = None) -> None:
         self.curves = curves
+        self.end = None if end is None else float(end)
+
+    @classmethod
+    def from_params(cls, value, where: str = "profile") -> "Profile":
+        """A Profile from a spec's `{curves: [...], end: STA}` or the bare
+        curves list."""
+        if isinstance(value, list):
+            return cls(value)
+        end = value.get("end")
+        if end is not None and (isinstance(end, bool) or not isinstance(end, (int, float))):
+            raise ValueError(f"{where}.end: a station (ft), not {end!r}")
+        return cls(value["curves"], end)
+
+    def check_span(self, s0: float, s1: float, what: str) -> None:
+        """Refuse `what` built from s0 to s1 past the profile's end (#265)."""
+        if self.end is not None and s1 > self.end + 1e-6:
+            raise ValueError(f"{what} runs to {sta(s1)}, past its profile's end at "
+                             f"{sta(self.end)} (the vertical there is not the "
+                             f"designer's)")
+
+    def signature(self) -> tuple:
+        """What the profile IS, for telling two objects with the same
+        curves apart from two profiles (emit_alignment, #265)."""
+        return (tuple(tuple(sorted(c.items())) for c in self.curves), self.end)
 
     @classmethod
     def from_pvis(cls, pvis: list[dict]) -> "Profile":
