@@ -43,6 +43,7 @@ Examples:
 """
 from __future__ import annotations
 
+import os
 import uuid
 
 PSET = "BIMForge_LinearReference"
@@ -51,6 +52,8 @@ _NS = uuid.UUID("6c1b3f0e-5a4e-4b8f-9d61-2b7d4c0e9a11")
 #: plan points per element used to CHOOSE its alignment when there are
 #: several (the ranges use every point)
 MAX_POINTS = 4000
+#: geometry iterator threads for _bodies
+THREADS = max(1, min(8, os.cpu_count() or 1))
 
 
 def _guid(*parts) -> str:
@@ -61,18 +64,25 @@ def _guid(*parts) -> str:
 def _bodies(f) -> dict:
     """{element id: (n, 3) world points (metres: the geometry iterator's
     SI coordinates, not project units)} for every IfcElement
-    with a body."""
+    with a body.
+
+    Each body is drawn whole, its openings not subtracted (#261): a void only
+    removes material, so the range barely changes, and the boolean of a
+    terrain's dig voids took hours on a real site. Drawn on THREADS threads,
+    which hand the shapes back in any order: the result is keyed and sorted
+    by id, so nothing downstream sees the order."""
     import ifcopenshell.geom as geom
     import numpy as np
     s = geom.settings()
     s.set("use-world-coords", True)
     s.set("weld-vertices", False)
+    s.set("disable-opening-subtractions", True)
     from bimforge.bim.ifc_mesh import quiet_stdout
     out = {}
     # ifcopenshell 0.9 dumps the topology of every IfcSectionedSolidHorizontal
     # it draws to fd 1 (IfcOpenShell#9820): thousands of lines for a corridor
     with quiet_stdout():
-        it = geom.iterator(s, f)
+        it = geom.iterator(s, f, THREADS)
         if not it.initialize():
             return out
         while True:
@@ -84,7 +94,7 @@ def _bodies(f) -> dict:
                     out[sh.id] = (np.vstack([out[sh.id], v]) if sh.id in out else v)
             if not it.next():
                 break
-    return out
+    return dict(sorted(out.items()))
 
 
 def _texts(st, s0, s1, o0, o1) -> dict:
