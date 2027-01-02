@@ -283,6 +283,28 @@ def test_earthworks_cut_and_fill_stay_outputs_under_a_removal():
     assert list(rel.RelatedObjects) == [pave] and rel.RelatingProcess == task
 
 
+def test_an_unhosted_dig_stays_an_output_under_a_removal():
+    """#209: a dig written unhosted (#364: IfcEarthworksElement, ObjectType
+    EXCAVATION) is ground removed, done work like a cut; another earthworks
+    element is not, and a removal takes it as its input."""
+    from bimforge.bim.schedule4d import link_elements
+    f = ifcopenshell.file(schema="IFC4X3_ADD2")
+    root.create_entity(f, ifc_class="IfcProject")
+    ws = sq.add_work_schedule(f, name="S")
+    task = sq.add_task(f, work_schedule=ws, name="Remove roadway",
+                       predefined_type="REMOVAL")
+    dig = root.create_entity(f, ifc_class="IfcEarthworksElement", name="dig")
+    dig.ObjectType = "excavation"
+    mound = root.create_entity(f, ifc_class="IfcEarthworksElement",
+                               name="stockpile")
+    mound.ObjectType = "STOCKPILE"
+    assert link_elements(f, [(dig, task), (mound, task)]) == 1
+    (out,) = f.by_type("IfcRelAssignsToProduct")
+    assert out.RelatingProduct == dig
+    (rel,) = f.by_type("IfcRelAssignsToProcess")
+    assert list(rel.RelatedObjects) == [mound]
+
+
 def test_a_userdefined_removal_type_is_read_from_object_type():
     from bimforge.bim.schedule4d import takes_away
     f = ifcopenshell.file(schema="IFC4")

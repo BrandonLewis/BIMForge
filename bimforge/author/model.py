@@ -208,7 +208,10 @@ class Element:
     #: `voids` is emitted as itself, related to that host by
     #: IfcRelVoidsElement, so viewers draw the ground with the hole and do not
     #: draw the cut as a solid, while its quantities and pay codes stay on it.
-    #: Without `voids` an IfcEarthworksCut is emitted as before (#364).
+    #: Without `voids` an IfcEarthworksCut is emitted as before (#364). A
+    #: host in another file (the terrain's) is written that way too, naming
+    #: it (emit_ifc.UNHOSTED_SET), and federate voids it once both are in
+    #: one file (#209).
     voids: str | None = None
     #: A fill placed back into an excavation: the name of the cut it fills
     #: (G.10h). Emitted as IfcRelInterferesElements, the cut relating, the

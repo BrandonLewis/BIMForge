@@ -94,8 +94,8 @@ def test_takeoff_counts_the_hosted_cut_as_excavation(tmp_path):
 
 
 def test_voids_must_name_another_element_and_only_a_cut_voids():
-    m = _model(voids="no such thing")
-    with pytest.raises(ValueError, match="not another element"):
+    m = _model(voids="structure excavation")
+    with pytest.raises(ValueError, match="itself, not another element"):
         emit_ifc(m, "/dev/null")
     m = _model()
     m.elements[2].voids = "existing ground"          # a footing cannot
