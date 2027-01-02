@@ -4,6 +4,27 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For model readers: a profile may stop before its line does (#265).**
+An agency's profile grade often covers only part of a line. A spec's
+`profile:` (and a shared alignment's) may now give `end`, the station the
+grade stops at. The IfcAlignment keeps its whole horizontal and writes its
+vertical only to there: IFC 4.3 asks only that vertical segments join end to
+start, the gradient curve is parametrized by its base curve, and
+buildingSMART's alignment rules (ALB, ALS) compare no extents. It used to
+carry the last grade on to the line's end, a profile the plans do not give.
+A road corridor or bridge that runs past its profile's end is refused. Two
+pieces on one line with the same profile are now one IfcAlignment, not
+"NAME" and "NAME (2)". Stationing follows (`AlignmentStationer`): a line
+runs its horizontal's whole length, so `est-bim stations`, the GIS export's
+station columns and developed elevations station and locate past the
+profile's end. There a frame's height and grade are NaN (`profiled` False),
+and `profile_end` / `profile_covers` say where the profile stops. An empty
+cross section past it is refused, as it has no height to hang on. A vertical
+that starts after its horizontal does is refused for now. `est-bim
+add-alignments` takes a profile that ends before its traverse and refuses
+one that starts late or runs past it. A file whose vertical spans its
+horizontal stations exactly as before.
+
 **For earthwork readers: a structure excavation voids the ground once
 federated (#209).** A project is built as several files, the structure's
 digs in one and the existing ground (the roadway's TERRAIN) in another, so

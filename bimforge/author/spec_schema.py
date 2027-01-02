@@ -119,9 +119,12 @@ SHARED_DEFS = {
     "profile": {
         "type": "object",
         "description": "a vertical profile: {ref: NAME} into "
-                       "project.alignments, or inline {curves: [...]}",
+                       "project.alignments, or inline {curves: [...]}; `end`, "
+                       "the station its grade stops at where that is before "
+                       "the line's end (#265)",
         "properties": {"ref": {"type": "string", "minLength": 1},
-                       "curves": {"type": "array"}},
+                       "curves": {"type": "array"},
+                       "end": {"type": "number"}},
         "anyOf": [{"required": ["ref"], "maxProperties": 1},
                   {"required": ["curves"]}]},
 }

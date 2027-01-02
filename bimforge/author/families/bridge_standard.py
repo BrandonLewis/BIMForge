@@ -288,6 +288,8 @@ def build(params: dict, ctx) -> "StructureModel":
     if missing:
         raise ValueError(f"bridge-standard params missing {missing}")
     al, prof = family_line(params)
+    if prof is not None:
+        prof.check_span(al.s_start, al.s_end, "bridge-standard")
     roll = [tuple(r) for r in params["superelevation"]] \
         if params.get("superelevation") else None
     camber = [tuple(c) for c in params["camber"]] \

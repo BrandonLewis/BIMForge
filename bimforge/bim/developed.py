@@ -680,6 +680,12 @@ def cross_section(f, view: SectionView) -> Drawing:
     if zs:
         drawing.extent = (0.0, min(zs), drawing.length, max(zs))
     else:
+        if not fr.profiled:
+            # #265: past a vertical that ends before its horizontal there is
+            # no grade to hang an empty section on
+            raise ValueError(f"{view.name}: station {view.station} is past the end "
+                             f"of {st.name}'s profile and cuts nothing: no height "
+                             f"to draw it at")
         g = st.to_unit(st.elevation_m(fr.point[2]), unit) * ex
         drawing.extent = (0.0, g - 1.0, drawing.length, g + 1.0)
     return drawing

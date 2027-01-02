@@ -874,6 +874,8 @@ def build(params: dict, ctx) -> "StructureModel":
     if missing:
         raise ValueError(f"road-corridor params missing {missing}")
     al, prof = family_line(params, "ML")
+    if prof is not None:
+        prof.check_span(al.s_start, al.s_end, "road-corridor")
     c = parse(params, al.s_start, al.s_end, alignment=al, profile=prof)
     model = StructureModel("road-corridor", ctx)
     def log(msg):

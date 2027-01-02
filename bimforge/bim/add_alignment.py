@@ -23,8 +23,13 @@ frame as the elements.
 Vertical (optional): a block may carry `profile:` with
 `pvis: [{station, elevation}, ...]` (feet, the CRS vertical datum),
 `vc_length_ft` (parabolic vertical curve length at each interior PVI,
-0 = an angle point) and an optional `desc`. It must span the horizontal
-exactly, from the POB station to the traverse end. Elevations go to model Z
+0 = an angle point) and an optional `desc`. It starts at the POB station
+and ends at the traverse end or before it, where the designer's profile
+grade stops short of the line (#265: IFC 4.3 asks only that vertical
+segments join end to start; buildingSMART's ALB / ALS rules compare no
+extents, and the vertical's segments are placed by distance along the
+horizontal). A profile that starts after the POB is refused: stationing one
+is not supported (bim.alignment_station). Elevations go to model Z
 through the IfcMapConversion: (EL - OrthogonalHeight) / Scale.
 
 Gated before the caller writes anything. Each alignment's start and end,
@@ -167,6 +172,13 @@ def _rename_referents(f, ifc_al) -> list[float]:
     return out
 
 
+def _profile_end(prof, A, tol_ft) -> float:
+    """Where the written vertical ends: the traverse end, or the profile's
+    last PVI where that is before it (#265)."""
+    last = prof["pvis"][-1]["station"]
+    return A.s_end if abs(last - A.s_end) <= tol_ft else last
+
+
 def _gate(f, alapi, ifc_al, A, hp, radii, prof, mc, oh, tol_ft) -> list[str]:
     """Why this written alignment misses its traverse (empty: it matches)."""
     import ifcopenshell.geom
@@ -199,9 +211,10 @@ def _gate(f, alapi, ifc_al, A, hp, radii, prof, mc, oh, tol_ft) -> list[str]:
              f"worst PVI miss {worst:.4f} ft")
         if worst > tol_ft:
             problems.append(f"PVI elevation miss {worst:.4f} ft")
-        if abs(span - (A.s_end - A.s_start)) > tol_ft:
-            problems.append(f"vertical spans {span:.3f} ft, horizontal "
-                            f"{A.s_end - A.s_start:.3f} ft")
+        want = _profile_end(prof, A, tol_ft) - A.s_start
+        if abs(span - want) > tol_ft:
+            problems.append(f"vertical spans {span:.3f} ft, its profile "
+                            f"{want:.3f} ft")
     # every angle point (radius-0 PI) must start a written segment; the start/end
     # check below cannot see a dropped interior PI. Compared on the segments'
     # StartPoint, not the tessellated curve, which the kernel densifies.
@@ -266,12 +279,17 @@ def add_alignments(f, alignments: list[dict], tol_ft: float = 0.01,
         prof = al.get("profile")
         if prof:
             pv = prof["pvis"]
-            if abs(pv[0]["station"] - A.s_start) > tol_ft or abs(pv[-1]["station"] - A.s_end) > tol_ft:
+            if abs(pv[0]["station"] - A.s_start) > tol_ft:
                 raise AlignmentGateError(
-                    f"{al['name']}: profile spans {pv[0]['station']}..{pv[-1]['station']} "
-                    f"but the horizontal spans {A.s_start}..{A.s_end:.4f} - it must match exactly")
+                    f"{al['name']}: profile starts at {pv[0]['station']} but the "
+                    f"horizontal at {A.s_start} - a profile must start where its "
+                    f"line does (#265)")
+            if pv[-1]["station"] > A.s_end + tol_ft:
+                raise AlignmentGateError(
+                    f"{al['name']}: profile runs to {pv[-1]['station']}, past the "
+                    f"horizontal's end at {A.s_end:.4f}")
             vp = [((p["station"] - A.s_start) * M_PER_FT, (p["elevation"] - oh) / mc[3]) for p in pv]
-            vp[-1] = ((A.s_end - A.s_start) * M_PER_FT, vp[-1][1])
+            vp[-1] = ((_profile_end(prof, A, tol_ft) - A.s_start) * M_PER_FT, vp[-1][1])
             vlen = [float(prof.get("vc_length_ft", 0.0)) * M_PER_FT] * (len(vp) - 2)
         # any profile is written: two PVIs (no interior one, so no curve
         # lengths) are one gradient, which the PI method lays out from an
