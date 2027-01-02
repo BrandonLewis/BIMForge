@@ -308,6 +308,40 @@ def test_federate_keeps_the_ground_in_the_site(tmp_path, schema):
     assert res.products == 2 and res.facilities == 0
 
 
+def _ground_only(path):
+    """A site-kind source holding only its existing ground (TERRAIN): the
+    site's ground written on its own, as a file every model's digs void."""
+    import dataclasses
+
+    from bimforge.author.emit_ifc import emit_combined_ifc
+    from bimforge.author.spatial import Facility
+    from bimforge.terrain.attach import add_terrain
+    m = StructureModel("ground", dataclasses.replace(_ctx(), facility=Facility("site")))
+    add_terrain(m, "Existing ground", [(-9.0, -9.0, -1.0), (9.0, -9.0, -1.0),
+                                       (-9.0, 9.0, -1.0), (9.0, 9.0, -1.0)],
+                [(0, 1, 2), (1, 3, 2)], {"Source": "test"})
+    emit_combined_ifc([m], str(path))
+
+
+def test_a_ground_only_source_is_a_site_source(tmp_path):
+    """A 4X3 source with no building or storey, whose site holds only its
+    ground, federates into the site: no storey is made for it."""
+    import ifcopenshell
+    import ifcopenshell.util.element as E
+    src = tmp_path / "g.ifc"
+    _ground_only(src)
+    s = ifcopenshell.open(str(src))
+    assert not s.by_type("IfcBuildingStorey") and not s.by_type("IfcBuilding")
+    assert _uses_facility_tree(s)
+    out = tmp_path / "fed.ifc"
+    res = federate([(src, "Existing ground")], str(out), _ctx())
+    f = ifcopenshell.open(str(out))
+    (ground,) = f.by_type("IfcGeographicElement")
+    assert E.get_container(ground) == f.by_type("IfcSite")[0]
+    assert res.storeys == 0 and not f.by_type("IfcBuildingStorey")
+    assert res.products == 1
+
+
 def test_a_finished_grade_in_the_site_keeps_a_building_source(tmp_path):
     """G.10: a finished grade is a ground surface, contained in the IfcSite
     as the TERRAIN is, so it does not make a building/storey source read as
