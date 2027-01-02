@@ -4,6 +4,13 @@ Newest first. Versions follow `pyproject.toml`; a tag `vX.Y.Z` releases to PyPI.
 
 ## Unreleased
 
+**For model writers: a ground-only source federates into the site (#266).**
+A 4X3 file that holds only the site's existing ground, with no building or
+storey, is now placed in the federated site. It used to get a building
+storey made for it, because a ground surface alone did not mark the file as
+site-kind. A building/storey file with its TERRAIN still federates under its
+storey.
+
 **For earthwork readers: a structure excavation voids the ground once
 federated (#209).** A project is built as several files, the structure's
 digs in one and the existing ground (the roadway's TERRAIN) in another, so
