@@ -376,12 +376,17 @@ def _uses_facility_tree(src) -> bool:
     site (a `site`-kind source) — as opposed to a building/storey tree. A
     ground surface (the TERRAIN, a finished grade) is in the site on every
     tree (emit_ifc's _Home), so it does not make a building/storey source a
-    `site`-kind one."""
+    `site`-kind one. A source with no building or storey at all is
+    `site`-kind whatever its site holds: the site's ground written on its
+    own is placed in the site, not under a storey made for it."""
     if not _is_4x3(src):
         return False
     subtree, _roots = _facility_subtree(src)
+    site_ids = _site_contained_ids(src)
+    if site_ids and not (src.by_type("IfcBuilding") or src.by_type("IfcBuildingStorey")):
+        return True
     return bool(subtree) or any(not _is_ground_surface(src.by_id(i))
-                                for i in _site_contained_ids(src))
+                                for i in site_ids)
 
 
 def _carry_relationships(tgt, src, added: dict, roots: dict,
